@@ -66,6 +66,27 @@ Illustrations (personas, accessoires, scènes) : **décision du 28 novembre : pa
 | Dictionnaires | Passerelle (Мост en russe) |
 | Théorie du calcul | Rosette |
 
+### Objectif de chaque édition
+
+| Édition | Objectif | Contenu de chaque livre |
+|---|---|---|
+| Sésame | Donner des idées d'entreprise en ligne prêtes à lancer, et comment en vivre | Une idée par livre : niche, produit, prix, vente, acquisition sans budget, erreurs |
+| Innovation Engine · Étincelle | Proposer un angle neuf sur un sujet de vie, fabriqué par le moteur d'idées | Un tirage par livre (thème × principe × image × stratégie) développé en méthode |
+| Prométhée | Expliquer une innovation technologique de façon rigoureuse et vérifiable | Une technologie par livre : fonctionnement, état réel, limites, enjeux ; établi et spéculatif séparés |
+| Chœur | Offrir des chansons originales adaptées à un public précis | Une catégorie de public par livre : environ 40 chansons (paroles, style, tempo, description pour générateur de musique) |
+| Babel | Créer des chansons dans une langue inventée | Règles et lexique de la langue, puis des chansons avec 2 phrases accrocheuses dans cette langue |
+| Atelier | Base de tenues réutilisables pour l'IA | Fiches V : pièces, impression, variantes, prompt, prompt négatif |
+| Horizons | Base de décors et d'ambiances, réels ou imaginaires, pour l'IA | Fiches S : plans, lumière, météo, éléments animés, impression, prompt |
+| Anima | Décrire personnages et mouvements avec précision, un domaine par livre | Fiches P : visage, corps, expressions, mains, jambes, arts martiaux, équations de mouvement |
+| Travelling | Apprendre les mouvements de caméra, leur effet et quand les utiliser | Fiches C : mouvement, vitesse, intention, prompt vidéo |
+| Charnière | Vêtements et protections qui ne se déchirent pas aux articulations | Patronage, goussets, renforts, rembourrage, calculs et figures exactes ; corps humain et machines |
+| Panthéon | Base de personas fantastiques et de héros costumés originaux pour l'IA | 20 fiches H par livre : costume pièce par pièce, attitude, palette, prompt |
+| Écrin | Accessoires de mode pour gadgets, à vendre et à mettre en image | Fiche produit (matières, coût, prix, vente) et fiche visuelle E par accessoire |
+| Passerelle (Мост) | Apprendre une langue par ses 10 000 mots les plus fréquents | Une page par mot : sens, exemples, tournures, pièges, carte mémoire |
+| Rosette | Théorie du calcul : ce qui se conserve quand on traduit un modèle de calcul dans un autre | Un modèle de calcul par tome et ses traductions |
+
+Les éditions Atelier, Horizons, Anima, Travelling, Panthéon et Écrin forment une base pour la vidéo IA : une scène combine un personnage (P ou H), une tenue (V), un accessoire (E), un décor (S) et un mouvement de caméra (C).
+
 - **Dictionnaires, édition gamma** : les PDF gamma vont dans l'artifact de l'édition gamma (https://claude.ai/artifact/KAJ3EQ5qmxUQmw71i3CDRi), **pas** dans la bibliothèque. Leur structure suit ce que l'application gamma attend ; Oussama prépare les changements et donne le signal.
 
 ## 6. Contenu
