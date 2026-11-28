@@ -44,7 +44,11 @@ Illustrations (personas, accessoires, scènes) : **décision du 28 novembre : pa
 
 ## 5. Bibliothèque et éditions
 
-- Bibliothèque : https://claude.ai/artifact/QcemggvA5hWLGW8SwJ3yNf
+- **Une bibliothèque par édition** (décision du 28 novembre : un artifact contient au plus 256 Mo).
+- **Portail des éditions** : https://claude.ai/artifact/FueMjt28gS5n3abhCAwWVd (un lien par édition ; tableau `SERIES` dans la page, à mettre à jour à chaque nouvelle bibliothèque ou nouveau livre).
+- Bibliothèques ouvertes : Sésame https://claude.ai/artifact/43BC1doBFzra7VAxZjXYuY · Étincelle https://claude.ai/artifact/D3WUtFuhMFtx42kdrHxKK2 · Anima https://claude.ai/artifact/VdbaomJjCA8KAPAYyywXrB
+- Fabrication : `outils/gen_edition.py CLE URL_PORTAIL` à partir de `outils/editions.json` (nom, objectif, livres, url). Gabarit : la page de la bibliothèque historique.
+- Bibliothèque historique (pleine, ne plus y ajouter de livres) : https://claude.ai/artifact/QcemggvA5hWLGW8SwJ3yNf
 - **Lire sa version actuelle avant de la modifier. Garder tous les livres déjà présents.** Ajouter le PDF et la fiche, avec la note et le nom d'édition.
 - Les gros envois se publient en plusieurs fois (64 Mo au plus par envoi).
 - Le nom d'édition s'affiche sur la couverture (champ `edition`) à la place de « Bibliothèque O. Ghorbel ».
