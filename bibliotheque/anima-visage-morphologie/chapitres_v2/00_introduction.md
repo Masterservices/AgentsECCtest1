@@ -128,6 +128,6 @@ Et maintenant, un premier pas, tout de suite, avant le Chapitre 1.
 
 Choisissez un visage que vous connaissez bien. Décrivez-le en douze mots. Une seule règle : aucun terme évaluatif. Interdits, donc, « beau », « doux », « sévère », « fatigué », « intelligent », « sympathique ». Autorisés : les formes, les positions, les rapports, les matières, les couleurs. Douze mots, pas treize.
 
-Vous allez probably buter au septième. C'est normal, et c'est exactement le diagnostic dont ce livre part. Notez vos douze mots quelque part — un carnet, un fichier, la marge de cette page. Nous y reviendrons au Chapitre 24, et vous mesurerez vous-même le chemin parcouru.
+Vous allez probablement buter au septième. C'est normal, et c'est exactement le diagnostic dont ce livre part. Notez vos douze mots quelque part — un carnet, un fichier, la marge de cette page. Nous y reviendrons au Chapitre 24, et vous mesurerez vous-même le chemin parcouru.
 
 Les mille mots du titre ne sont pas ailleurs, dans un manuel ésotérique ou une liste secrète. Ils sont déjà en vous, épars, inutilisés, en attente d'ordre. Il ne s'agit pas de les importer. Il s'agit de les ranger.
