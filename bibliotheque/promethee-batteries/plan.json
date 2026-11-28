@@ -1,0 +1,609 @@
+{
+ "titre": "Le Cœur Électrique",
+ "sous_titre": "Batteries, stockage et grandes batailles de l'énergie au XXIe siècle",
+ "bibliographie": [
+  {
+   "auteur": "David Linden, Thomas B. Reddy",
+   "titre": "Handbook of Batteries",
+   "annee": "2010 (4e éd.)",
+   "idee": "Encyclopédie de référence couvrant tous les types de piles et accumulateurs, de l'électrochimie fondamentale aux applications industrielles.",
+   "apport": "Base technique pour les chapitres de principes, ordres de grandeur des densités d'énergie et tableaux comparatifs de chimies."
+  },
+  {
+   "auteur": "Jean-Marie Tarascon, Michel Armand",
+   "titre": "Issues and challenges facing rechargeable lithium batteries (Nature)",
+   "annee": "2001",
+   "idee": "Article fondateur posant les verrous scientifiques du lithium-ion et les pistes post-lithium.",
+   "apport": "Fil narratif historique et scientifique pour la partie sur la révolution Li-ion et ses limites."
+  },
+  {
+   "auteur": "M. Stanley Whittingham",
+   "titre": "Lithium Batteries and Cathode Materials",
+   "annee": "2004",
+   "idee": "Synthèse par l'un des pères du Li-ion sur l'évolution des cathodes à insertion.",
+   "apport": "Chapitres sur les chimies de cathode (LCO, NMC, LFP) et leur généalogie."
+  },
+  {
+   "auteur": "John B. Goodenough, Youngsik Kim",
+   "titre": "Challenges for Rechargeable Li Batteries",
+   "annee": "2010",
+   "idee": "Analyse des limites de tension, stabilité des électrolytes et sécurité des accumulateurs.",
+   "apport": "Sections sur la sécurité, les électrolytes et l'état solide."
+  },
+  {
+   "auteur": "Akira Yoshino",
+   "titre": "The Birth of the Lithium-Ion Battery",
+   "annee": "2012",
+   "idee": "Récit de première main sur l'invention de l'anode en carbone et la commercialisation par Sony.",
+   "apport": "Encadrés historiques et contextualisation industrielle des chapitres 5 à 7."
+  },
+  {
+   "auteur": "Gholamabbas Nazri, Gianfranco Pistoia",
+   "titre": "Lithium Batteries: Science and Technology",
+   "annee": "2009",
+   "idee": "Couverture exhaustive des matériaux, interfaces SEI, électrolytes et techniques de caractérisation.",
+   "apport": "Détails sur la SEI, les additifs d'électrolyte et le vieillissement calendaire/cyclage."
+  },
+  {
+   "auteur": "Peter Bruce, Scrosati, Tarascon",
+   "titre": "Nanomaterials for Rechargeable Lithium Batteries",
+   "annee": "2008",
+   "idee": "Apport des nanostructures à la puissance et à la tenue en cyclage.",
+   "apport": "Chapitre sur densité de puissance, architectures d'électrodes et charge rapide."
+  },
+  {
+   "auteur": "Yi Cui et collaborateurs",
+   "titre": "Nanostructured electrodes for lithium-ion batteries",
+   "annee": "2010",
+   "idee": "Anodes silicium et nanofils pour absorber les dilatations volumiques.",
+   "apport": "Sections sur les anodes haute capacité et les défis mécaniques du silicium."
+  },
+  {
+   "auteur": "V. Etacheri, R. Marom, R. Elazari, G. Salitra, D. Aurbach",
+   "titre": "Challenges in the development of advanced Li-ion batteries",
+   "annee": "2011",
+   "idee": "Vue d'ensemble des verrous matériaux et interfaces pour batteries de nouvelle génération.",
+   "apport": "Structure de la partie 'au-delà du Li-ion' : Li-S, Li-air, Na-ion."
+  },
+  {
+   "auteur": "Brian Scrosati, Jürgen Garche",
+   "titre": "Lithium batteries: Status, prospects and future",
+   "annee": "2010",
+   "idee": "Panorama des applications, du portable au véhicule électrique et au réseau.",
+   "apport": "Pont entre les parties techniques et les chapitres sur le stockage stationnaire."
+  },
+  {
+   "auteur": "Daniel H. Doughty, E. Peter Roth",
+   "titre": "A general discussion of Li ion battery safety",
+   "annee": "2012",
+   "idee": "Mécanismes d'emballement thermique et stratégies de mitigation.",
+   "apport": "Chapitre dédié à la sécurité : emballement, BMS, tests normalisés."
+  },
+  {
+   "auteur": "Agnes Jullien, Aurore Valiron",
+   "titre": "Géopolitique des métaux critiques",
+   "annee": "2022",
+   "idee": "Analyse des chaînes d'approvisionnement en lithium, cobalt, nickel, graphite et terres rares.",
+   "apport": "Partie sur les matières premières, la dépendance stratégique et la souveraineté."
+  },
+  {
+   "auteur": "Gwenaëlle Rousse, David Gonbeau et coll.",
+   "titre": "Énergie : des piles et des hommes",
+   "annee": "2020",
+   "idee": "Histoire culturelle et sociale des accumulateurs, de Volta à Tesla.",
+   "apport": "Ouvertures historiques en début de chaque partie pour ancrer le récit."
+  },
+  {
+   "auteur": "Amory Lovins, Rocky Mountain Institute",
+   "titre": "Reinventing Fire / Grid-scale storage reports",
+   "annee": "2011-2020",
+   "idee": "Rôle du stockage dans la transition électrique et complémentarité avec les ENR intermittentes.",
+   "apport": "Partie sur le stockage réseau : STEP, CAES, hydrogène, batteries stationnaires."
+  },
+  {
+   "auteur": "IEA (Agence Internationale de l'Énergie)",
+   "titre": "Global EV Outlook / Battery and Critical Minerals reports",
+   "annee": "2023-2025",
+   "idee": "Données de marché, projections de demande, politiques publiques et recyclage.",
+   "apport": "Ordres de grandeur économiques, courbes d'apprentissage et scénarios de déploiement."
+  },
+  {
+   "auteur": "Gavin Harper, Paul Anderson",
+   "titre": "Lithium-Ion Battery Recycling and the Circular Economy",
+   "annee": "2021",
+   "idee": "Techniques de recyclage (pyro, hydro, direct) et économie circulaire des batteries.",
+   "apport": "Chapitre entier sur la fin de vie, seconde vie automobile et recyclage hydrométallurgique."
+  },
+  {
+   "auteur": "Jürgen Janek, Wolfgang Zeier",
+   "titre": "A solid future for battery development",
+   "annee": "2016",
+   "idee": "État de l'art et défis des électrolytes solides (sulfures, oxydes, polymères).",
+   "apport": "Chapitre sur les batteries tout-solide : promesses, interfaces, densités réalistes."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Les fondations invisibles : électrochimie et vocabulaire des accumulateurs",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "De Volta à nos jours : une brève histoire de l'électricité emprisonnée",
+     "objectif": "Poser le cadre historique et montrer pourquoi le stockage chimique de l'électricité est devenu un enjeu civilisationnel.",
+     "sections": [
+      "La pile de Volta et la naissance de l'électrochimie",
+      "Plomb-acide : la première batterie rechargeable industrielle",
+      "Le XXe siècle : nickel-cadmium, nickel-métal hydrure et conquête du portable",
+      "Le choc pétrolier et les premières batteries lithium",
+      "Sony 1991 : la commercialisation du lithium-ion",
+      "De 2000 à 2025 : ère du véhicule électrique et du stockage réseau",
+      "Pourquoi ce livre, et comment le lire"
+     ],
+     "exercices": [
+      "Frise chronologique annotée des ruptures technologiques",
+      "Quiz : associer une invention à sa décennie",
+      "Débat structuré : 'La batterie est-elle l'invention la plus sous-estimée du XXe siècle ?'"
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Anode, cathode, électrolyte : le trio fondamental",
+     "objectif": "Expliquer sans jargon les trois composants d'un accumulateur et leurs rôles distincts.",
+     "sections": [
+      "Qu'est-ce qu'une réaction d'oxydoréduction ?",
+      "L'anode : là où les électrons sont libérés",
+      "La cathode : le siège de la réduction",
+      "L'électrolyte : autoroute des ions, barrière des électrons",
+      "Le séparateur : membrane discrète mais vitale",
+      "Analogie du château d'eau pour comprendre tension et courant"
+     ],
+     "exercices": [
+      "Schéma à légender d'une cellule en décharge",
+      "Calcul simple : énergie stockée = tension × capacité",
+      "Identifier anode et cathode sur trois technologies différentes"
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Tension, capacité, énergie, puissance : le lexique quantifié",
+     "objectif": "Maîtriser les grandeurs physiques et leurs unités pour lire une fiche technique.",
+     "sections": [
+      "La tension en volts : une différence de potentiel chimique",
+      "La capacité en ampères-heures",
+      "L'énergie en wattheures : la formule E = U × I × t",
+      "La puissance en watts : débit d'énergie",
+      "Densités massique (Wh/kg) et volumique (Wh/L)",
+      "C-rate : parler de la vitesse de charge et de décharge",
+      "Rendement énergétique et pertes par effet Joule"
+     ],
+     "exercices": [
+      "Conversion d'une batterie de téléphone (3,8 V ; 4 000 mAh) en Wh",
+      "Calcul du C-rate pour une charge en 30 minutes",
+      "Comparaison ordre de grandeur : batterie smartphone vs voiture vs réseau"
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Thermodynamique et cinétique : pourquoi les batteries ont des limites",
+     "objectif": "Comprendre ce qui fixe la tension théorique et ce qui limite la vitesse réelle d'une réaction.",
+     "sections": [
+      "Potentiels standards et série électrochimique",
+      "Équation de Nernst : la tension dépend de la concentration",
+      "Surpotentiels et résistance interne",
+      "Diffusion des ions dans les solides : le goulot d'étranglement",
+      "Polarisation : activation, ohmique, de concentration",
+      "Loi d'Arrhenius et effet de la température"
+     ],
+     "exercices": [
+      "Tracer une courbe tension-courant typique et identifier les zones",
+      "Calculer un potentiel de cellule à partir de deux demi-équations",
+      "Estimer l'effet d'une baisse de température sur la puissance disponible"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — La révolution lithium-ion : chimies, architectures et compromis",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Pourquoi le lithium ? Le tableau périodique comme carte au trésor",
+     "objectif": "Justifier le choix du lithium par ses propriétés atomiques et électrochimiques.",
+     "sections": [
+      "Le lithium : le plus léger des métaux alcalins",
+      "Potentiel d'oxydoréduction le plus bas du tableau",
+      "Masse atomique et capacité spécifique théorique",
+      "Abondance crustale et répartition géographique",
+      "Lithium métal vs lithium ion : le dilemme dendrites",
+      "Pourquoi pas le sodium, le magnésium, l'aluminium ?"
+     ],
+     "exercices": [
+      "Tableau comparatif de 6 éléments candidats (Li, Na, Mg, Al, Zn, K)",
+      "Calcul de capacité spécifique théorique à partir de la masse molaire",
+      "Carte mentale des avantages et inconvénients du lithium"
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "L'anode graphite : un feuilleté de carbone devenu standard",
+     "objectif": "Comprendre le mécanisme d'intercalation et les raisons du succès du graphite.",
+     "sections": [
+      "Structure lamellaire du graphite et plans de graphène",
+      "Intercalation du lithium : formation de LiC6",
+      "Capacité théorique 372 mAh/g : une limite physique",
+      "Formation de la SEI : la couche solide-électrolyte",
+      "Graphite naturel vs synthétique, traitements de surface",
+      "Dilatation volumique et contraintes mécaniques"
+     ],
+     "exercices": [
+      "Schéma de l'intercalation entre plans de graphène",
+      "Calcul de la capacité massique d'une anode composite",
+      "Analyser la courbe tension-capacité typique du graphite"
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Cathodes : LCO, NMC, NCA, LFP, LMO — la guerre des familles",
+     "objectif": "Comparer les grandes familles de cathodes et leurs compromis énergie/puissance/coût/sécurité.",
+     "sections": [
+      "LCO (oxyde de cobalt et lithium) : le pionnier du portable",
+      "NMC (nickel-manganèse-cobalt) : le standard automobile",
+      "NCA (nickel-cobalt-aluminium) : la voie Tesla/Panasonic",
+      "LFP (phosphate de fer-lithium) : le retour du low-cost sûr",
+      "LMO (manganèse spinelle) : puissance et outils électroportatifs",
+      "Richesse en nickel : jusqu'où peut-on monter ?",
+      "Tableau de synthèse : énergie, durée de vie, coût, sécurité"
+     ],
+     "exercices": [
+      "Classer 5 chimies selon un critère donné (coût, énergie, sécurité)",
+      "Lire un diagramme radar multi-critères",
+      "Étude de cas : choisir une chimie pour un bus urbain vs une berline longue distance"
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Électrolytes liquides : sels, solvants et additifs secrets",
+     "objectif": "Décrire la composition des électrolytes et leur rôle critique dans la performance et la sécurité.",
+     "sections": [
+      "Le sel LiPF6 : standard fragile",
+      "Solvants carbonates : EC, DMC, EMC, DEC",
+      "Additifs de formation de SEI (VC, FEC)",
+      "Additifs anti-surcharge et retardateurs de flamme",
+      "Fenêtre électrochimique et stabilité anodique/cathodique",
+      "Électrolytes haute concentration et 'solvent-in-salt'",
+      "Liquides ioniques : promesses et coûts"
+     ],
+     "exercices": [
+      "Associer un additif à sa fonction",
+      "Analyser la dégradation d'un électrolyte à haute tension",
+      "Schéma d'une SEI idéale vs une SEI dégradée"
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "De la cellule au pack : ingénierie mécanique et thermique",
+     "objectif": "Montrer comment des cellules deviennent un pack automobile ou stationnaire.",
+     "sections": [
+      "Formats : cylindrique (18650, 21700, 4680), prismatique, pouch",
+      "Assemblage en série et en parallèle : tensions et capacités",
+      "Gestion thermique : refroidissement air, liquide, plaque froide",
+      "Module, pack, skateboard : architectures véhicules",
+      "BMS : le cerveau électronique de chaque cellule",
+      "Équilibrage passif et actif des cellules",
+      "Homologation et tests (UN38.3, UL, ECE R100)"
+     ],
+     "exercices": [
+      "Calculer la configuration S-P pour obtenir 400 V et 80 kWh",
+      "Dimensionner un système de refroidissement liquide simplifié",
+      "Tracer la chaîne de décision d'un BMS face à une surtension"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Durabilité, sécurité et fin de vie",
+   "chapitres": [
+    {
+     "numero": 10,
+     "titre": "Vieillissement : pourquoi les batteries meurent",
+     "objectif": "Identifier les mécanismes de dégradation calendaire et en cyclage.",
+     "sections": [
+      "Perte de lithium cyclable (LLI)",
+      "Perte de matière active (LAM) côté anode et cathode",
+      "Croissance de la SEI et consommation d'électrolyte",
+      "Dépôts de lithium métallique (plating)",
+      "Fissuration mécanique des particules de cathode",
+      "Dissolution du manganèse et corrosion des collecteurs",
+      "Modèles empiriques de durée de vie"
+     ],
+     "exercices": [
+      "Interpréter une courbe de capacité vs nombre de cycles",
+      "Estimer la durée de vie calendaire selon la température et l'état de charge",
+      "Diagnostic d'un vieillissement à partir de signatures de courbes"
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Sécurité : emballement thermique et gestion des risques",
+     "objectif": "Expliquer les mécanismes d'emballement et les stratégies de prévention.",
+     "sections": [
+      "Court-circuit interne : la cause première",
+      "Emballement thermique : la réaction en chaîne",
+      "Dendrites, contamination, défauts de fabrication",
+      "Abus mécanique, thermique, électrique",
+      "Séparateurs à shutdown céramique",
+      "Architecture cellulaire : prévention par le design",
+      "Essais normalisés : nail penetration, crush, overcharge"
+     ],
+     "exercices": [
+      "Décrire les étapes d'un emballement sur une frise",
+      "Analyser un incident réel anonymisé et identifier les causes",
+      "Concevoir une checklist de sécurité pour un entrepôt de stockage"
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Seconde vie et recyclage : la batterie après la voiture",
+     "objectif": "Explorer les voies de valorisation en fin de première vie automobile.",
+     "sections": [
+      "Quand arrêter une batterie automobile ? Le seuil des 70-80 %",
+      "Seconde vie stationnaire : stockage solaire, lissage réseau",
+      "Recyclage pyrométallurgique : forces et faiblesses",
+      "Recyclage hydrométallurgique : précision et chimie douce",
+      "Recyclage direct : préserver la structure cristalline",
+      "Réglementation européenne et taux de collecte",
+      "Économie circulaire : boucler la boucle des matériaux"
+     ],
+     "exercices": [
+      "Calculer le gain carbone d'une seconde vie de 7 ans",
+      "Comparer trois filières de recyclage sur un tableau multi-critères",
+      "Étude de cas : dimensionner une unité de seconde vie pour 1 000 packs/an"
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Densité, puissance, cycles : le triangle des compromis",
+     "objectif": "Expliquer pourquoi on ne peut pas tout optimiser simultanément.",
+     "sections": [
+      "Le triangle énergie-puissance-durée de vie",
+      "Effet Peukert et pertes à fort courant",
+      "Profondeur de décharge vs nombre de cycles",
+      "Stratégies de dimensionnement selon l'application",
+      "Optimisation par l'électronique de puissance",
+      "Cas concrets : vélo, bus, avion, sous-marin"
+     ],
+     "exercices": [
+      "Tracer le diagramme de Ragone de 4 technologies",
+      "Dimensionner une batterie pour un ferry électrique côtier",
+      "Analyser le compromis d'un taxi électrique urbain"
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Fabrication : l'usine comme œuvre d'art industrielle",
+     "objectif": "Décrire les étapes de fabrication d'une cellule et leurs enjeux.",
+     "sections": [
+      "Synthèse des poudres de cathode et d'anode",
+      "Fabrication des encres et enduction (slurry, coating)",
+      "Calandrage et séchage contrôlé",
+      "Découpe, empilage ou bobinage",
+      "Remplissage d'électrolyte et formation",
+      "Contrôle qualité, tri, vieillissement (aging)",
+      "Gigafactories : échelles et localisations"
+     ],
+     "exercices": [
+      "Ordonnancer les étapes d'une ligne de production",
+      "Calculer le rendement matière d'une ligne d'enduction",
+      "Cartographier les points critiques de contrôle qualité"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Au-delà du lithium-ion : les pistes de la prochaine décennie",
+   "chapitres": [
+    {
+     "numero": 15,
+     "titre": "Batteries tout-solide : le Graal annoncé",
+     "objectif": "Évaluer sobrement l'état de l'art et les verrous des électrolytes solides.",
+     "sections": [
+      "Pourquoi un électrolyte solide ? Sécurité et densité",
+      "Trois familles : oxydes, sulfures, polymères",
+      "Problèmes d'interface électrode/électrolyte",
+      "Dendrites de lithium métal : le mythe du remède universel",
+      "Acteurs industriels et calendriers annoncés",
+      "Ordres de grandeur réalistes à horizon 2030",
+      "Ce que l'état solide ne résoudra pas"
+     ],
+     "exercices": [
+      "Comparer densité et conductivité ionique de 3 familles solides",
+      "Analyser une fiche annonce industrielle avec esprit critique",
+      "Scénariser deux trajectoires de pénétration marché (optimiste/prudente)"
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Sodium-ion : le cousin abondant entre en scène",
+     "objectif": "Présenter la technologie Na-ion, ses atouts et ses limites.",
+     "sections": [
+      "Pourquoi le sodium ? Abondance, géopolitique, coût",
+      "Chimies de cathode : couches, Prussian blue, polyanioniques",
+      "Anodes : carbone dur, pas de graphite",
+      "Densité d'énergie inférieure mais suffisante pour quels usages ?",
+      "Premières productions industrielles (CATL, HiNa, Tiamat)",
+      "Cas d'usage : stockage stationnaire, micro-mobilité, citadines",
+      "Limites : masse, volume, basses températures"
+     ],
+     "exercices": [
+      "Comparer Li-ion et Na-ion sur un tableau à 8 critères",
+      "Identifier 3 applications pertinentes pour le Na-ion",
+      "Estimer le gain économique sur le coût matière"
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Lithium-soufre et lithium-air : rêves et réalités",
+     "objectif": "Distinguer les promesses théoriques et les verrous expérimentaux.",
+     "sections": [
+      "Lithium-soufre : capacité théorique énorme",
+      "Le 'shuttle' des polysulfures et la perte de matière active",
+      "Anode lithium métal : dendrites et sécurité",
+      "Lithium-air : le rêve de l'essence électrique",
+      "Verrous fondamentaux : catalyse, étanchéité, humidité",
+      "État de l'art et horizon temporel réaliste",
+      "Pourquoi ces chimies restent spéculatives à court terme"
+     ],
+     "exercices": [
+      "Calculer la densité d'énergie théorique Li-S vs Li-ion",
+      "Identifier les verrous non résolus dans la littérature",
+      "Classer les pistes selon maturité technologique (TRL)"
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Autres pistes : zinc, flux, batteries organiques",
+     "objectif": "Passer en revue les alternatives moins médiatisées mais potentiellement utiles.",
+     "sections": [
+      "Zinc-ion aqueux : sécurité et applications stationnaires",
+      "Batteries redox-flow (vanadium, zinc-brome, organiques)",
+      "Batteries à électrolyte aqueux haute concentration",
+      "Matériaux organiques et biosourcés",
+      "Batteries sodium-soufre à haute température (NGK)",
+      "Condensateurs et supercondensateurs : frontière avec la batterie",
+      "Hybrides batterie-condensateur"
+     ],
+     "exercices": [
+      "Associer une chimie à un cas d'usage stationnaire",
+      "Comparer coût par kWh cyclé de 4 technologies",
+      "Étude de cas : dimensionner un flux vanadium pour une ferme solaire"
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Charge rapide et recharge bidirectionnelle : les défis d'usage",
+     "objectif": "Aborder les innovations côté usage : charge 10 minutes, V2G, V2H.",
+     "sections": [
+      "Physique de la charge rapide : plating et échauffement",
+      "Chimies et architectures dédiées (anodes titane, silicium)",
+      "Infrastructures de recharge : 350 kW et au-delà",
+      "Vehicle-to-Grid (V2G) : la batterie comme actif réseau",
+      "Vehicle-to-Home (V2H) et résilience domestique",
+      "Recharge par induction et recharge dynamique",
+      "Aspects réglementaires et tarifaires"
+     ],
+     "exercices": [
+      "Calculer le temps de charge 10-80 % selon puissance et batterie",
+      "Simuler un service V2G sur une journée type",
+      "Évaluer la rentabilité d'une borne 350 kW"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Stocker à l'échelle du réseau électrique",
+   "chapitres": [
+    {
+     "numero": 20,
+     "titre": "Le réseau électrique à l'ère des renouvelables intermittents",
+     "objectif": "Expliquer pourquoi le stockage devient indispensable avec l'éolien et le solaire.",
+     "sections": [
+      "Équilibre offre-demande à la seconde près",
+      "Variabilité solaire et éolienne : profils et corrélations",
+      "Courbe de canard (duck curve) et ses implications",
+      "Services système : fréquence, tension, inertie",
+      "Marchés de l'énergie et valorisation du stockage",
+      "Mix électrique et rôle du pilotable",
+      "Quand le stockage devient-il compétitif ?"
+     ],
+     "exercices": [
+      "Tracer une courbe de canard pour une région ensoleillée",
+      "Identifier les services système rémunérés sur un marché donné",
+      "Calculer le LCOE d'un stockage 4 heures"
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Batteries stationnaires : méga-packs et conteneurs",
+     "objectif": "Décrire les systèmes à grande échelle et leurs architectures.",
+     "sections": [
+      "Conteneurs Li-ion : structure type d'un mégapack",
+      "Architectures AC-coupled vs DC-coupled au solaire",
+      "Gestion thermique et HVAC industriels",
+      "Systèmes de conversion (PCS) et transformateurs",
+      "Projets emblématiques : Hornsdale, Vistra, Manatee",
+      "Durée : 1h, 4h, 8h, 12h — des marchés distincts",
+      "Risques incendie et normes NFPA, UL9540"
+     ],
+     "exercices": [
+      "Dimensionner un stockage pour l'arbitrage journalier d'une région",
+      "Comparer deux architectures DC/AC couplées au PV",
+      "Analyser un incident d'incendie et ses leçons"
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "STEP, CAES, volant d'inertie : les stockages mécaniques",
+     "objectif": "Présenter les alternatives mécaniques et leur complémentarité avec les batteries.",
+     "sections": [
+      "STEP (stations de transfert d'énergie par pompage) : le vétéran",
+      "CAES (air comprimé) : conventionnel et adiabatique",
+      "Volants d'inertie : puissance instantanée",
+      "Stockage gravitaire : grues, trains, blocs de béton",
+      "Stockage thermique : sels fondus, céramiques, chaleur latente",
+      "Comparaison durée/puissance/coût avec les batteries",
+      "Rôle dans les mix 100 % renouvelables"
+     ],
+     "exercices": [
+      "Calculer l'énergie stockable d'un réservoir de STEP",
+      "Comparer rendement round-trip de 5 technologies",
+      "Identifier la technologie adaptée à un profil de besoin"
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Hydrogène et power-to-X : stockage intersaisonnier",
+     "objectif": "Évaluer la place de l'hydrogène dans l'écosystème du stockage.",
+     "sections": [
+      "Électrolyse de l'eau : PEM, alcaline, SOEC",
+      "Stockage : gaz comprimé, liquide, hydrures, LOHC",
+      "Pile à combustible pour reconvertir en électricité",
+      "Rendement global : le talon d'Achille",
+      "Usages non électriques : industrie, mobilité lourde",
+      "Power-to-gas, power-to-liquids, e-fuels",
+      "Quand l'hydrogène est-il la bonne réponse ?"
+     ],
+     "exercices": [
+      "Calculer le rendement aller-retour électricité-hydrogène-électricité",
+      "Comparer coût du kWh stocké sur 4h et sur 3 mois",
+      "Cartographier les usages pertinents de l'H2 vert"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — Enjeux économiques, géopolitiques et environnementaux",
+   "chapitres": [
+    {
+     "numero": 24,
+     "titre": "Matières premières, géopolitique et avenir de la filière",
+     "objectif": "Synthétiser les enjeux stratégiques et proposer une vision prospective équilibrée.",
+     "sections": [
+      "Lithium : triangle sud-américain, Australie, Chine",
+      "Cobalt : concentration congolaise et enjeux sociaux",
+      "Nickel de classe 1 : Indonésie et procédés HPAL",
+      "Graphite naturel et synthétique : domination chinoise",
+      "Terres rares et aimants : un autre maillon critique",
+      "Souveraineté européenne, IRA américain, stratégie chinoise",
+      "Scénarios 2030-2050 : demande, substitution, recyclage",
+      "Conclusion : l'énergie stockée, clé de la transition"
+     ],
+     "exercices": [
+      "Cartographier les dépendances par matériau",
+      "Analyser un scénario de demande à 2040",
+      "Rédiger une note de synthèse pour un décideur fictif"
+     ]
+    }
+   ]
+  }
+ ]
+}
