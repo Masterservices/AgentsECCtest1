@@ -1,0 +1,621 @@
+{
+ "titre": "Bouger le regard, déplacer le sens",
+ "sous_titre": "Travellings avant, arrière, latéral, circulaire et variantes — du plateau au prompt IA (collection « Travelling », volume 1)",
+ "bibliographie": [
+  {
+   "auteur": "Sergueï Eisenstein",
+   "titre": "Le Film : sa forme, son sens (recueil d'essais, titre français variable)",
+   "annee": "1949 ; traductions françaises à vérifier (année incertaine)",
+   "idee": "Le montage et le mouvement interne sont des accents rythmiques : un déplacement de caméra se lit comme une ponctuation, jamais comme un simple enregistrement. Incertitude sur le titre exact de l'édition consultée.",
+   "apport": "Nous retenons la distinction entre mouvement-subi et mouvement-signifiant, ainsi que la notion de fréquence des déplacements dans une séquence."
+  },
+  {
+   "auteur": "André Bazin",
+   "titre": "Qu'est-ce que le cinéma ? (recueil en plusieurs volumes)",
+   "annee": "1958–1962 selon les volumes ; édition de référence à préciser",
+   "idee": "La continuité de l'espace et la profondeur de champ font du plan une carte explorable ; le travelling y devient une exploration, non une coupure déguisée.",
+   "apport": "Nous gardons l'idée d'une « carte du plan » : avant de bouger, on sait ce qui reste visible et ce qui disparaît."
+  },
+  {
+   "auteur": "Daniel Arijon",
+   "titre": "Grammaire du langage filmé",
+   "annee": "1976 ; traduction française souvent datée de 1984 (à vérifier)",
+   "idee": "Une taxonomie fonctionnelle des tailles, angles et déplacements de caméra : chaque choix répond d'abord à une question de lisibilité.",
+   "apport": "Nous reprenons la nomenclature claire (avant, arrière, latéral, circulaire) mais nous la rendons opérationnelle pour la vidéo générée par IA."
+  },
+  {
+   "auteur": "David Bordwell et Kristin Thompson",
+   "titre": "Film Art: An Introduction",
+   "annee": "1re édition 1979 ; éditions ultérieures à préciser",
+   "idee": "Mise en scène, prise de vue et montage forment un système de repères ; le mouvement est un indice que le spectateur décode.",
+   "apport": "Grille d'analyse en trois colonnes — trajectoire / cadrage / indice narratif — réutilisée dans nos fiches C."
+  },
+  {
+   "auteur": "David Bordwell, Janet Staiger et Kristin Thompson",
+   "titre": "The Classical Hollywood Cinema",
+   "annee": "1985",
+   "idee": "Le style se construit par conventions et motivations : un procédé est accepté quand il paraît justifié par l'action.",
+   "apport": "Nous distinguons travelling motivé, travelling d'ambiance et travelling d'ornement, avec des critères de choix explicites."
+  },
+  {
+   "auteur": "Joseph V. Mascelli",
+   "titre": "The Five C's of Cinematography",
+   "annee": "1965",
+   "idee": "Clarté avant virtuosité : l'angle, la composition et la continuité priment sur le geste spectaculaire.",
+   "apport": "La checklist « est-ce que je comprends le plan avant de le déplacer ? » ouvre chaque fiche du livre."
+  },
+  {
+   "auteur": "Steven D. Katz",
+   "titre": "Film Directing Shot by Shot",
+   "annee": "1991",
+   "idee": "Visualiser le plan avant le tournage : storyboard et blocage transforment une intention abstraite en trajectoire concrète.",
+   "apport": "Notre passerelle intention → point de départ → point d'arrivée, directement transposable en prompt."
+  },
+  {
+   "auteur": "Michael Rabiger",
+   "titre": "Directing: Film Techniques and Aesthetics",
+   "annee": "1989 ; nombreuses rééditions, édition précise incertaine",
+   "idee": "Le mouvement naît du jeu et de l'espace répétés, non d'une décision isolée prise au dernier moment.",
+   "apport": "Exercices de répétition « à blanc » où l'on teste le travelling sans caméra."
+  },
+  {
+   "auteur": "Bruce Block",
+   "titre": "The Visual Story",
+   "annee": "2001",
+   "idee": "L'image est une structure de lignes, de plans, de rythme et de tension ; bouger la caméra modifie cette structure.",
+   "apport": "Nous parlons de « structure visuelle en déplacement » plutôt que de simple effet."
+  },
+  {
+   "auteur": "American Society of Cinematographers (ouvrage collectif)",
+   "titre": "The American Cinematographer Manual",
+   "annee": "Éditions successives depuis les années 1930 ; édition précise incertaine",
+   "idee": "Référence technique cumulative : optiques, formats, mesures et pratiques de plateau validées par les opérateurs.",
+   "apport": "Vocabulaire et précautions matérielles ; nous actualisons la partie « équivalent IA » sans recopier de tables."
+  },
+  {
+   "auteur": "Dennis Schaefer et Larry Salvato",
+   "titre": "Masters of Light: Conversations with Contemporary Cinematographers",
+   "annee": "1984",
+   "idee": "Entretiens où le choix de caméra, de lumière et de mouvement apparaît comme une négociation collective sur le plateau.",
+   "apport": "La section « équipe et responsabilités » de nos chapitres matériel."
+  },
+  {
+   "auteur": "Blake Newman",
+   "titre": "Cinematography: Theory and Practice",
+   "annee": "2010 environ (à vérifier)",
+   "idee": "Manuel dirigé vers la pratique de l'image : lentilles, exposition et dispositifs de mouvement sont traités comme un seul geste.",
+   "apport": "Le couplage optique / trajectoire, repris dans les chapitres 12 et 13."
+  },
+  {
+   "auteur": "Ken Dancyger",
+   "titre": "The Technique of Film and Video Editing",
+   "annee": "1re édition 1988–1993 selon les sources ; à vérifier",
+   "idee": "Le rythme se fabrique aussi après la prise : un travelling peut être raccourci, prolongé ou contredit par la coupe.",
+   "apport": "Règles de raccord en entrée et sortie de mouvement, et gestion de la durée finale."
+  },
+  {
+   "auteur": "David Stump",
+   "titre": "Digital Cinematography: Fundamentals, Techniques, and Workflows",
+   "annee": "2012 environ (à vérifier)",
+   "idee": "Le passage au numérique déplace la décision vers le flux de travail, de la capture à l'étalonnage.",
+   "apport": "Passerelle conceptuelle vers la génération : même souci de cohérence, autre outil."
+  },
+  {
+   "auteur": "Jacques Aumont et Michel Marie",
+   "titre": "L'analyse des films",
+   "annee": "1988 ; rééditions à vérifier",
+   "idee": "Méthode d'analyse systématique du plan : cadre, échelle, mouvement, son, sens.",
+   "apport": "La fiche d'observation en six cases qui ouvre chaque chapitre du livre."
+  },
+  {
+   "auteur": "Steven Ascher et Edward Pincus",
+   "titre": "The Filmmaker's Handbook",
+   "annee": "1re édition 1984 ; éditions ultérieures à préciser",
+   "idee": "Guide de terrain complet où le matériel est décrit par ce qu'il permet et par ce qu'il coûte en temps.",
+   "apport": "Comparaison rails / stabilisateur / drone en tableau « contrainte gagnée / contrainte payée »."
+  },
+  {
+   "auteur": "John Alton",
+   "titre": "Painting with Light",
+   "annee": "1949",
+   "idee": "La lumière construit l'espace et le sens ; la caméra doit se déplacer sans trahir cette architecture.",
+   "apport": "Rappel que le travelling éclaire autant qu'il transporte : prévoir la lumière aux deux extrémités."
+  },
+  {
+   "auteur": "Jean Mitry",
+   "titre": "Esthétique et psychologie du cinéma",
+   "annee": "1963–1965",
+   "idee": "L'image en mouvement agit par identification et par distance ; le déplacement de caméra module cette participation.",
+   "apport": "Le chapitre sur l'effet au spectateur s'appuie sur cette double tension, sans jargon."
+  },
+  {
+   "auteur": "Henri Alekan",
+   "titre": "Des lumières et des hommes",
+   "annee": "1986 environ (à vérifier)",
+   "idee": "Mémoires d'un chef opérateur : la technique reste au service d'une retenue humaine du geste.",
+   "apport": "Le principe « bouger le moins possible, mais juste » comme fil conducteur de la partie décision."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Fondations : le mouvement comme langage",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le travelling n'est pas un décor : c'est une phrase",
+     "objectif": "Faire comprendre qu'un déplacement de caméra est une unité de sens dotée d'un commencement, d'un milieu et d'une fin. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Définir sans jargon : caméra en déplacement, sujet en relation",
+      "Ce que le mot « travelling » recouvre et ce qu'il exclut",
+      "Mouvement subi, mouvement décidé, mouvement raconté",
+      "Les trois questions préalables : où, pourquoi, jusqu'où",
+      "La phrase filmique : début, progression, point final",
+      "Place du travelling dans la collection « Travelling »"
+     ],
+     "exercices": [
+      "Décrire en 80 mots un déplacement imaginaire sans employer le mot caméra.",
+      "Repérer dans un plan vu récemment le point de départ et le point d'arrivée, sans nommer d'œuvre.",
+      "Écrire trois intentions différentes pour une même trajectoire."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Avant et arrière : deux directions, deux psychologies",
+     "objectif": "Distinguer les effets opposés de l'approche et du retrait sans mettre de film précis en source d'exemple. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Avancer vers : promesse, intimité, pression",
+      "Reculer : révélation, perte, respiration",
+      "Une même distance parcourue dans les deux sens",
+      "Vitesse perçue et sens de marche",
+      "Quand l'avant devient une menace",
+      "Quand l'arrière devient un soulagement",
+      "Erreurs de direction dans un plan simple"
+     ],
+     "exercices": [
+      "Dessiner deux flèches opposées et annoter l'émotion attendue à chaque extrémité.",
+      "Écrire un mini-plan où le même personnage est approché puis quitté, en changeant seulement la vitesse.",
+      "Corriger une description qui confond « reculer » et « zoom arrière »."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Latéral : le monde défile, le regard reste",
+     "objectif": "Comprendre le travelling latéral comme un mode de comparaison et de défilement, distinct du simple panoramique. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Définir l'axe latéral et ses deux sens de lecture",
+      "Sujet fixe, fond mobile : la règle de la fenêtre",
+      "Sujet mobile, caméra parallèle : le suivi",
+      "Défilement et comparaison des éléments du décor",
+      "Vitesse latérale et perception du paysage",
+      "Quand le latéral fatigue l'œil",
+      "Erreurs classiques d'axe et de parallaxe"
+     ],
+     "exercices": [
+      "Observer trois objets alignés et décrire l'ordre dans lequel ils quittent le cadre.",
+      "Transformer un plan fixe en travelling latéral sur une feuille de storyboard.",
+      "Écrire un prompt où le fond défile mais où le sujet reste strictement immobile."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Circulaire : tourner autour sans tourner la page",
+     "objectif": "Explorer le travelling circulaire comme bascule de point de vue, en maîtrisant centre, rayon et durée. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Centre, rayon, angle : les trois paramètres de l'orbite",
+      "Orbites courtes et orbites complètes",
+      "Demi-cercle : révéler une autre face",
+      "Orbite et gravité : le spectateur change de place",
+      "Vitesse angulaire et vitesse linéaire",
+      "Quand le circulaire devient un vertige inutile",
+      "Erreurs de centre et de trajectoire dans la génération IA"
+     ],
+     "exercices": [
+      "Tracer au crayon trois orbites de rayons différents autour d'un même objet.",
+      "Décrire en une phrase ce qui change quand on passe de 60 à 180 degrés.",
+      "Rédiger un prompt négatif qui interdit le changement de centre en cours de plan."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Variantes et hybrides : diagonal, vertical, suivi, contre-suivi",
+     "objectif": "Élargir le vocabulaire aux variantes sans diluer le sujet central du livre. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le travelling diagonal : deux axes à la fois",
+      "Le travelling vertical : monter, descendre, tomber",
+      "L'arc de cercle : entre latéral et circulaire",
+      "Suivi et contre-suivi : la caméra et le sujet négocient",
+      "Le faux travelling par zoom et ses limites",
+      "Hybrides utiles, hybrides illisibles",
+      "Comment nommer une variante dans une fiche C"
+     ],
+     "exercices": [
+      "Inventer trois noms clairs pour des variantes non encore nommées.",
+      "Décrire un contre-suivi en indiquant la vitesse relative des deux mobiles.",
+      "Comparer sur une même image un arc et un circulaire, en dix lignes chacun."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Le corps du mouvement : point, vitesse, durée, intention",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Le point de départ : préparer l'image avant de la bouger",
+     "objectif": "Installer la discipline du premier cadre comme condition de tout travelling réussi. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Choisir le premier cadre avant le premier déplacement",
+      "Ancrage, marge et respiration du bord",
+      "Le sujet mobile et le sujet immobile",
+      "Point d'arrivée : ce que l'on veut voir enfin",
+      "Trajectoire et zone de sécurité au sol",
+      "Du storyboard au repère physique",
+      "Répéter le geste sans caméra"
+     ],
+     "exercices": [
+      "Dessiner le cadre initial et le cadre final sur deux cases jumelles.",
+      "Poser trois repères au sol pour un déplacement de deux mètres.",
+      "Écrire la première phrase d'une fiche C à partir du seul point de départ."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Vitesse : la courbe douce expliquée en mots",
+     "objectif": "Rendre intelligible la courbe d'accélération et de décélération sans œuvres de référence, seulement avec des mots et une formule. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Vitesse constante, vitesse variable, vitesse ressentie",
+      "La formule en mots : position(t) = p_0 + (p_1 − p_0)(3\\tau^2 − 2\\tau^3), \\tau = t/T",
+      "Pourquoi la vitesse est nulle au départ et à l'arrivée",
+      "Accélérer trop tôt, freiner trop tard",
+      "Vitesse et taille du sujet dans le cadre",
+      "Vitesse et bruit de matériel : ce que l'oreille entend",
+      "Noter une vitesse dans une fiche C"
+     ],
+     "exercices": [
+      "Expliquer la courbe à un comédien sans prononcer le mot formule.",
+      "Reformuler p_0 et p_1 comme « là d'où l'on part » et « là où l'on arrive ».",
+      "Comparer à l'oreille trois départs : brutal, linéaire, adouci."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Durée : quand le mouvement devient une durée vécue",
+     "objectif": "Distinguer la durée chronométrée de la durée psychologique et donner des repères concrets. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Durée chronométrée et durée vécue",
+      "Le seuil de perception du déplacement",
+      "Court, moyen, long : trois régimes de durée",
+      "Durée et respiration du spectateur",
+      "Quand couper avant la fin du trajet",
+      "Durée et nombre d'images générées",
+      "Tableau durée / intention"
+     ],
+     "exercices": [
+      "Chronométrer trois versions d'un même trajet : 2, 5 et 9 secondes.",
+      "Décrire ce que l'on comprend à 2 secondes et ce que l'on comprend à 9 secondes.",
+      "Remplir une ligne du tableau durée / intention pour un travelling arrière."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Sujet, intention, direction : la triade de toute fiche",
+     "objectif": "Donner une structure minimale et réutilisable pour passer d'une envie vague à une consigne exécutable. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Sujet : qui ou quoi conduit le plan",
+      "Intention : ce que le spectateur doit comprendre",
+      "Direction : la relation sujet / caméra",
+      "Fiche pré-format : les six champs indispensables",
+      "De l'intention au verbe de mouvement",
+      "Tester la triade à l'envers",
+      "Quand la triade révèle que le plan est inutile"
+     ],
+     "exercices": [
+      "Écrire une intention en un verbe et un complément, sans adjectif.",
+      "Inverser sujet et direction et observez la phrase devenue fausse.",
+      "Compléter une fiche à partir d'une intention imposée par un autre participant."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Le spectateur : effets, attentes et désapprentissage",
+     "objectif": "Relier chaque type de déplacement à un effet prévisible chez le spectateur, puis apprendre à déjouer cet effet. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Ce que l'œil prédit avant même le déplacement",
+      "Effet d'approche : attente, gêne, confiance",
+      "Effet de retrait : contexte, isolement",
+      "Effet latéral : défilement et comparaison",
+      "Effet circulaire : bascule et vertige maîtrisé",
+      "Désapprendre les réflexes du spectateur",
+      "Effet et intention : ne pas confondre les deux"
+     ],
+     "exercices": [
+      "Noter la première émotion ressentie à l'annonce d'un mouvement avant de le voir.",
+      "Écrire un plan qui déçoit volontairement une attente de approximation.",
+      "Reformuler un effet en intention, puis une intention en effet."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Cadre, optique, profondeur et lumière",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "Cadrage en mouvement : marges, respiration, sécurité",
+     "objectif": "Sécuriser le cadre sur toute la trajectoire, du premier au dernier image. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le cadre est une fenêtre qui se déplace",
+      "Marges de sécurité en entrée et en sortie",
+      "Respiration et stabilité du bord",
+      "Garder le sujet dans une zone cible",
+      "Cadrage ouvert et cadrage fermé en mouvement",
+      "Le hors-champ qui entre et qui sort",
+      "Vérification image par image"
+     ],
+     "exercices": [
+      "Tracer une zone cible sur trois cadres successifs d'un storyboard.",
+      "Identifier le moment précis où un sujet frôle le bord.",
+      "Écrire un prompt négatif qui interdit le recadrage automatique."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Optique en mouvement : focales, parallaxe, déformation",
+     "objectif": "Articuler le choix de l'optique et celui de la trajectoire. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Focale longue : compression et glissement",
+      "Focale courte : déformation et vitesse apparente",
+      "Parallaxe : le vrai moteur du travelling",
+      "Zoom et travelling : voisins mais distincts",
+      "Mise au point en cours de route",
+      "Ouverture, flou et déplacement",
+      "Choisir une focale avant de choisir un rail"
+     ],
+     "exercices": [
+      "Décrire la même approche avec une focale longue puis courte.",
+      "Repérer un changement de parallaxe entre deux plans sans nommer d'œuvre.",
+      "Rédiger deux prompts identiques sauf la focale, et comparer les effets attendus."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Profondeur et mise en couches : premier plan, fond, trajectoire",
+     "objectif": "Faire du travelling un révélateur de couches plutôt qu'un simple transport du cadre. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Trois couches : avant, sujet, fond",
+      "Vitesses relatives des couches",
+      "Trajectoire oblique et séparation des plans",
+      "Quand le premier plan bouche le sens",
+      "Densité du fond et lisibilité du sujet",
+      "Exercice de calque sur une photographie fixe",
+      "Profondeur dans le générateur vidéo"
+     ],
+     "exercices": [
+      "Calquer trois calques transparents sur une image et déplacer chacun à une vitesse différente.",
+      "Écrire ce que l'on perd quand le fond devient plus net que le sujet.",
+      "Ajouter une instruction de profondeur à un prompt déjà écrit."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Lumière et travelling : éclairer un trajet, pas un point",
+     "objectif": "Anticiper les changements d'exposition et de reflets sur toute la durée du déplacement. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Éclairer un trajet, pas un point",
+      "Sources hors-champ et ombres portées",
+      "Changement d'exposition en cours de route",
+      "Reflets et surfaces qui bougent",
+      "Lumière naturelle et déplacement lent",
+      "Le travelling comme révélateur de texture",
+      "Contrôle aux deux extrémités du plan"
+     ],
+     "exercices": [
+      "Dessiner l'ombre d'un objet à trois positions Successives du trajet.",
+      "Décrire un plan où la lumière explique le mouvement.",
+      "Écrire un prompt négatif contre les changements de lumière non motivés."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Combinaisons : travelling, panoramique, zoom et coupe",
+     "objectif": "Savoir additionner deux mouvements sans rendre le plan illisible. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Panoramique et travelling : deux axes distincts",
+      "Travelling et zoom : le faux et le vrai",
+      "Travelling et coupe : le raccord dans le mouvement",
+      "Contre-mouvement : caméra et sujet opposés",
+      "Accélération puis arrêt net : danger de rupture",
+      "Combinaisons à éviter",
+      "Noter la combinaison dans la fiche C"
+     ],
+     "exercices": [
+      "Écrire deux versions d'un plan : une avec un seul mouvement, une avec deux.",
+      "Repérer dans un montage imaginaire le point de coupe le plus doux.",
+      "Supprimer un mouvement superflu et réécrire la fiche."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Plateau, matériel et équivalent IA",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Rails, dolly et chariots : la ligne au sol",
+     "objectif": "Comprendre ce que le rail apporte en régularité et ce qu'il coûte en préparation. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Dolly, rails et chariots : vocabulaire précis",
+      "Poser une ligne droite propre",
+      "Dénivelés et transitions",
+      "Longueur de rail et durée maximum",
+      "Bruit, câbles et circulation sur le plateau",
+      "Rails courts pour plans courts",
+      "Du rail au prompt : traduire la contrainte"
+     ],
+     "exercices": [
+      "Calculer la vitesse moyenne pour deux mètres parcourus en quatre secondes.",
+      "Dessiner un plan de rail avec les zones de dégagement.",
+      "Écrire le même trajet d'abord en terme de rail, puis en terme de prompt."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Stabilisateurs et épaule : le corps comme rail",
+     "objectif": "Décrire les dispositifs portés et la manière dont le corps devient une machine de précision. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le corps comme rail : principes",
+      "Épaule, gilet et stabilisateur mécanique",
+      "Marcher sans secouer",
+      "Le micro-tremblement parfois utile",
+      "Montée, descente, escaliers",
+      "Quand le stabilisateur remplace le rail",
+      "Erreurs de démarche et de respiration"
+     ],
+     "exercices": [
+      "Marcher dix mètres en tenant un objet rempli d'eau sans le renverser.",
+      "Comparer à l'écriture trois versions d'un même suivi : rail, épaule, stabilisateur.",
+      "Rédiger un prompt qui garde une légère vie humaine sans tremblement parasite."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Drone et élévation : la troisième dimension",
+     "objectif": "Intégrer l'axe vertical et l'orbite aérienne dans la même grille que les travellings au sol. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "La troisième dimension du travelling",
+      "Décollage, approche, survol",
+      "Orbite aérienne et circulaire au sol",
+      "Vent, lumière et autonomie",
+      "Vitesses sûres et distances",
+      "Cadre aérien et lecture du sol",
+      "Équivalent IA : garder l'altitude stable"
+     ],
+     "exercices": [
+      "Décrire un même cercle vue du sol puis vue d'en haut.",
+      "Écrire une consigne qui interdit la montée parasite en fin de plan.",
+      "Comparer deux durées d'orbite aérienne et leur effet de lecture."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Équivalent IA : prompts, négatifs et cohérence de trajectoire",
+     "objectif": "Traduire une fiche C en instructions pour un générateur vidéo sans perdre l'intention d'origine. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Traduire une trajectoire en mots",
+      "Prompt positif prêt à copier : structure type",
+      "Prompt négatif : interdire glissement, flou et déformation",
+      "Cohérence du sujet entre la première et la dernière image",
+      "Durée, cadence et nombre de plans générés",
+      "Itérer sans perdre l'intention",
+      "Ce que la génération ne sait pas encore faire"
+     ],
+     "exercices": [
+      "Transformer une fiche C complète en un prompt de six lignes maximum.",
+      "Écrire un prompt négatif de dix interdits hiérarchisés.",
+      "Comparer deux générations successives et noter la dérive de trajectoire."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Erreurs visuelles fréquentes et diagnostic",
+     "objectif": "Reconnaître les défauts les plus courants et proposer une réponse adaptée avant de rejouer le plan. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le plan qui commence sans raison",
+      "Accélération en fin de course",
+      "Arrêt brut et traînée du sujet",
+      "Sujet collé au bord du cadre",
+      "Parallaxe absente : le faux travelling",
+      "Orbite qui tourne autour du mauvais centre",
+      "Rappels généraux de sécurité, sans avis médical, juridique ou fiscal personnalisé"
+     ],
+     "exercices": [
+      "Diagnostiquer cinq défauts à partir de descriptions écrites de plans.",
+      "Réécrire un prompt raté en corrigeant un seul paramètre à la fois.",
+      "Construire une grille personnelle de contrôle avant validation."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Décider, normaliser, transmettre : les fiches C",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Choisir, éviter, réparer : la décision en tournage",
+     "objectif": "Offrir un arbre de décision rapide pour utiliser ou écarter un mouvement selon le contexte. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Décider en trois secondes",
+      "Quand utiliser un travelling avant",
+      "Quand l'éviter",
+      "Quand utiliser un travelling arrière",
+      "Quand l'éviter",
+      "Latéral et circulaire : critères de dernier recours",
+      "Réparer un plan déjà tourné ou généré"
+     ],
+     "exercices": [
+      "Classer dix situations fictives en « utile », « inutile », « risqué ».",
+      "Remplacer un travelling jugé inutile par un plan fixe argumenté.",
+      "Écrire la phrase de décision finale d'un chef opérateur."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Le lexique des fiches C : normaliser quarante cartes",
+     "objectif": "Définir un format unique de fiche pour que chaque mouvement soit reproductible au plateau comme en génération IA. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Anatomie d'une fiche C",
+      "Champs obligatoires : mouvement, départ, arrivée, vitesse, durée, sujet, intention",
+      "Le prompt positif prêt à copier",
+      "Le prompt négatif et ses interdits",
+      "Numérotation C-001 à C-040",
+      "Du plateau au générateur sans recopiage servile",
+      "Grille de validation en dix points"
+     ],
+     "exercices": [
+      "Remplir une fiche vide en respectant strictement les sept champs.",
+      "Écrire le prompt négatif correspondant à un prompt positif donné.",
+      "Vérifier une fiche avec la grille en dix points et corriger deux cases."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Atelier : construire ses propres fiches C-001 à C-040",
+     "objectif": "Mettre en pratique le format sur un corpus de quarante fiches réparties entre les quatre mouvements et leurs variantes. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "C-001 à C-010 : travellings avant",
+      "C-011 à C-020 : travellings arrière",
+      "C-021 à C-030 : travellings latéraux",
+      "C-031 à C-040 : circulaires et variantes",
+      "Varier vitesse et durée sur une même trajectoire",
+      "Varier optique et cadrage sur une même intention",
+      "Corriger trois fiches ratées"
+     ],
+     "exercices": [
+      "Compléter la fiche C-007 en changeant seulement la durée.",
+      "Écrire deux prompts positifs pour C-024 avec deux optiques différentes.",
+      "Corriger C-033 en déplaçant le centre de l'orbite d'un mètre."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Méthode d'écriture et ouverture sur la collection « Travelling »",
+     "objectif": "Refermer le volume en montrant comment vingt-quatre chapitres à 3 500 mots forment un corps de 84 000 mots, complété par les fiches pour avoisiner 85 000. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Pourquoi vingt-quatre chapitres à 3 500 mots",
+      "Architecture d'un chapitre type",
+      "Rythme de rédaction et choix du vocabulaire",
+      "Collection « Travelling » : cent livres, un même protocole",
+      "Liens avec les autres mouvements de la collection",
+      "Ce que ce volume ne prétend pas être",
+      "Ouverture : du plan isolé au système de mouvements"
+     ],
+     "exercices": [
+      "Rédiger la fiche d'observation en six cases d'un chapitre choisi.",
+      "Écrire en cent mots le protocole que les autres volumes de la collection devront suivre.",
+      "Proposer une fiche C-041 hypothétique et expliquer pourquoi elle reste hors du volume."
+     ]
+    }
+   ]
+  }
+ ]
+}
