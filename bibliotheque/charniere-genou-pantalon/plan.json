@@ -1,0 +1,546 @@
+{
+ "titre": "Le genou : concevoir un pantalon qui plie à 120° sans se déchirer ni gêner",
+ "sous_titre": "Biomécanique, patronage articulé et ingénierie textile pour les liaisons mobiles (Collection Charnière)",
+ "bibliographie": [
+  {
+   "auteur": "Helen Joseph-Armstrong",
+   "titre": "Patternmaking for Fashion Design",
+   "annee": "2010",
+   "idee": "Bible du patronage détaillant les méthodes de tracé des pantalons et les techniques d'ajout d'aisance dynamique.",
+   "apport": "Base des blocs de pantalon et techniques d'élargissement pour le mouvement."
+  },
+  {
+   "auteur": "Winifred Aldrich",
+   "titre": "Metric Pattern Cutting for Menswear",
+   "annee": "2015",
+   "idee": "Adaptation des blocs masculins pour le mouvement, le travail et les postures contraintes.",
+   "apport": "Cotes métriques de référence et ajustements pour les vêtements de travail robustes."
+  },
+  {
+   "auteur": "Margareta Nordin & Victor Frankel",
+   "titre": "Basic Biomechanics of the Musculoskeletal System",
+   "annee": "2012",
+   "idee": "Cinématique détaillée du genou, centre instantané de rotation et élongation cutanée lors de la flexion.",
+   "apport": "Données chiffrées sur l'allongement de la peau et les angles de flexion pour les calculs LaTeX."
+  },
+  {
+   "auteur": "J. J. Pizzuto",
+   "titre": "Fabric Science",
+   "annee": "2012",
+   "idee": "Structure des tissus, droit-fil, biais et comportement mécanique anisotrope des étoffes.",
+   "apport": "Compréhension de l'anisotropie textile et de la déformation différentielle au biais."
+  },
+  {
+   "auteur": "Ruth E. Glock & Grace I. Kunz",
+   "titre": "Apparel Manufacturing: Sewn Product Analysis",
+   "annee": "2005",
+   "idee": "Analyse approfondie des coutures, des fils et des points selon les contraintes mécaniques subies.",
+   "apport": "Choix des points (chaîne, trame) et calcul de la résistance des coutures sous tension."
+  },
+  {
+   "auteur": "Roshan Paul",
+   "titre": "Smart Textiles for Protection",
+   "annee": "2013",
+   "idee": "Textiles techniques, renforts intégrés et matériaux de protection contre les impacts.",
+   "apport": "Sélection des matériaux pour genouillères intégrées et rembourrages haute performance."
+  },
+  {
+   "auteur": "Rochelle Harper",
+   "titre": "Sewing Outdoor Gear",
+   "annee": "1998",
+   "idee": "Techniques de couture et d'assemblage pour les équipements soumis à de très fortes tensions.",
+   "apport": "Méthodes pratiques pour goussets, empiècements et renforts de terrain."
+  },
+  {
+   "auteur": "David A. Winter",
+   "titre": "Biomechanics and Motor Control of Human Movement",
+   "annee": "2009",
+   "idee": "Modélisation mathématique des articulations, des forces de réaction et des moments de force.",
+   "apport": "Formules de calcul des tensions, des arcs de flexion et des contraintes de cisaillement."
+  },
+  {
+   "auteur": "A. R. Horrocks & S. C. Anand",
+   "titre": "Handbook of Technical Textiles",
+   "annee": "2000",
+   "idee": "Panorama des textiles à haute résistance, géotextiles et tissus industriels de protection.",
+   "apport": "Choix des fils techniques (aramide, UHMWPE) et résistance à l'abrasion sévère."
+  },
+  {
+   "auteur": "Gareth Kershaw",
+   "titre": "Patternmaking for Menswear",
+   "annee": "2013",
+   "idee": "Patronage masculin contemporain avec un focus sur l'aisance dynamique et la morphologie 3D.",
+   "apport": "Techniques de pinces articulées et de coutures 3D pour épouser la flexion."
+  },
+  {
+   "auteur": "R. A. Scott",
+   "titre": "Textiles for Protection",
+   "annee": "2005",
+   "idee": "Conception de vêtements de protection contre les chocs, l'usure et les environnements hostiles.",
+   "apport": "Normes de tests d'usure et intégration du rembourrage sans perte de mobilité."
+  },
+  {
+   "auteur": "Ann Haggar",
+   "titre": "Pattern Cutting for Lingerie, Beachwear and Leisurewear",
+   "annee": "2004",
+   "idee": "Gestion de l'élasticité, du stretch et des tissus extensibles dans le patronage.",
+   "apport": "Calcul des pourcentages d'élasticité et réduction des patrons pour les zones de stretch."
+  },
+  {
+   "auteur": "Robert L. Mott",
+   "titre": "Machine Elements in Mechanical Design",
+   "annee": "2013",
+   "idee": "Conception de soufflets, gaines et protections de liaisons mobiles en ingénierie mécanique.",
+   "apport": "Transposition des principes textiles aux protections de robots et machines industrielles."
+  },
+  {
+   "auteur": "Connie Amaden-Crawford",
+   "titre": "A Guide to Fashion Sewing",
+   "annee": "2012",
+   "idee": "Techniques d'assemblage et finitions pour tissus épais, techniques ou multiples.",
+   "apport": "Montage des doublures et des renforts sans créer de surépaisseur bloquante à l'articulation."
+  },
+  {
+   "auteur": "Natalie Bray",
+   "titre": "Dress Pattern Designing",
+   "annee": "1990",
+   "idee": "Principes fondamentaux du tombé, du droit-fil, de l'aplomb et de la géométrie du vêtement.",
+   "apport": "Règles d'or du placement des pièces sur le tissu pour éviter les vrillages à la flexion."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie 1 : Biomécanique du genou et physique du tissu",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le genou humain : cinématique et élongation cutanée",
+     "objectif": "Comprendre la mécanique de l'articulation pour quantifier l'allongement nécessaire du tissu lors d'une flexion à 120°.",
+     "sections": [
+      "Anatomie fonctionnelle du genou : fémur, tibia, rotule et ligaments",
+      "Le centre instantané de rotation (CIR) et la polycentricité du genou",
+      "Élongation de la peau et des tissus mous à 120° de flexion",
+      "Modélisation mathématique de l'arc antérieur (ΔL ≈ r·θ)",
+      "Mesures anthropométriques et variations morphologiques",
+      "Figure à tracer : schéma cinématique du genou avec repères de rotation et cotes d'allongement cutané"
+     ],
+     "exercices": [
+      "Mesurer l'élongation de sa propre peau au goniomètre de 0° à 120°.",
+      "Calculer l'allongement théorique ΔL ≈ r·θ pour un rayon de 10 cm et θ = 2π/3 radians."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Droit-fil, biais et anisotropie des étoffes",
+     "objectif": "Maîtriser le comportement directionnel des tissus pour placer les pièces du patron de manière optimale.",
+     "sections": [
+      "Structure d'un tissu : chaîne, trame, liages et densité",
+      "Le droit-fil : stabilité dimensionnelle et résistance à la traction",
+      "Le biais : élasticité naturelle, déformation et drapé",
+      "Anisotropie textile et module de Young directionnel",
+      "Impact de l'orientation de la coupe sur la flexion du genou",
+      "Figure à tracer : éprouvette de traction montrant les déformations chaîne, trame et biais sous charge"
+     ],
+     "exercices": [
+      "Réaliser un test de déformation sur 3 échantillons coupés à 0°, 45° et 90°.",
+      "Calculer le module d'élasticité apparent pour chaque orientation."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "L'élasticité : du fil élastomère au tissu stretch",
+     "objectif": "Intégrer les propriétés élastiques des matériaux pour accompagner le mouvement sans compresser l'articulation.",
+     "sections": [
+      "Fibres élastomères : élasthanne, Spandex et alternatives techniques",
+      "Tissage vs tricotage : gestion du stretch mécanique",
+      "Calcul du pourcentage d'extension et du taux de récupération",
+      "Le stretch mécanique (tissage) vs le stretch chimique (fibre)",
+      "Fatigue de l'élastomère, perte de mémoire et durée de vie",
+      "Figure à tracer : courbe contrainte-déformation d'un tissu stretch avec zone d'hystérésis"
+     ],
+     "exercices": [
+      "Calculer le taux d'extension et de récupération d'un jersey de coton/élasthanne.",
+      "Tester la récupération dimensionnelle après 100 cycles d'étirement à 30%."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "L'aisance dynamique : calculer le volume nécessaire",
+     "objectif": "Déterminer et répartir le surplus de matière indispensable pour éviter les points de blocage.",
+     "sections": [
+      "Aisance statique (morphologique) vs aisance dynamique (mouvement)",
+      "Le volume de l'arc postérieur et la gestion du creux poplité",
+      "Calcul géométrique de l'aisance nécessaire en fonction de l'angle de flexion",
+      "Répartition stratégique de l'aisance sur le patron 2D",
+      "L'effet de la morphologie (genu varum/valgum) sur la tension locale",
+      "Figure à tracer : coupe sagittale du genou fléchi avec zones d'aisance positive et négative"
+     ],
+     "exercices": [
+      "Tracer le patron d'un pantalon avec 0° et 120° d'aisance dynamique.",
+      "Mesurer le différentiel de longueur devant/derrière nécessaire pour une flexion assise."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Tensions et frottements : la peau contre le tissu",
+     "objectif": "Analyser les interactions de surface pour prévenir l'inconfort, les échauffements et les restrictions vasculaires.",
+     "sections": [
+      "Tribologie textile : frottement peau-tissu et coefficient de friction",
+      "La compression locale et la restriction vasculaire au creux poplité",
+      "Gestion de la transpiration et de la thermorégulation à l'articulation",
+      "Effet de ventouse, vide d'air et déplacement du tissu à la flexion",
+      "Choix des finitions intérieures et des apprêts glissants",
+      "Figure à tracer : cartographie des pressions de contact et des zones de cisaillement cutané"
+     ],
+     "exercices": [
+      "Tester le glissement tissu/peau avec différents apprêts (silicone, téflon, brut).",
+      "Évaluer la pression de compression avec un capteur souple lors de la flexion."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie 2 : Le patronage articulé : de la 2D à la 3D",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Le bloc de base du pantalon et ses limites à la flexion",
+     "objectif": "Identifier les défauts structurels du patron classique et introduire le concept de charnière textile.",
+     "sections": [
+      "Le bloc de base classique : géométrie et points de blocage à la flexion",
+      "Identification des lignes de tension maximale à 90° et 120°",
+      "Le concept de charnière textile : plier sans casser ni tirer",
+      "Déplacement stratégique des pinces vers les zones neutres",
+      "Adaptation du bassin, de la fourche et de l'enfourchure en position assise",
+      "Figure à tracer : patron de base avec zones de tension colorées et vecteurs de force"
+     ],
+     "exercices": [
+      "Modifier un bloc de base pour ajouter 15° de flexion sans gêne au genou.",
+      "Analyser les plis de tension diagonaux sur un mannequin en position fente avant."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Pinces, plis et soufflets : créer du volume localisé",
+     "objectif": "Utiliser les techniques de mise en forme pour générer du volume exactement là où l'articulation en a besoin.",
+     "sections": [
+      "Pinces d'aisance : géométrie, profondeur et placement optimal",
+      "Plis d'aisance et soufflets d'expansion horizontale",
+      "Le soufflet rapporté : géométrie du losange et du triangle",
+      "Calcul de la profondeur du pli ou du soufflet selon l'angle cible",
+      "Intégration esthétique et structurelle des volumes ajoutés",
+      "Figure à tracer : développement à plat d'un soufflet losange avec cotes de profondeur"
+     ],
+     "exercices": [
+      "Coudre un soufflet losange sous le genou et tester l'amplitude de mouvement.",
+      "Calculer le volume 3D généré par une pince de 3 cm de profondeur sur 10 cm de long."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Coutures articulées et lignes de fracture ergonomiques",
+     "objectif": "Casser la continuité du tissu par des coutures stratégiques pour épouser la biomécanique du genou.",
+     "sections": [
+      "Lignes de fracture : diviser la pièce pour mieux la courber",
+      "Coutures préformées et patronage du genou pré-courbé au repos",
+      "La couture en spirale : avantages biomécaniques et suivi du muscle",
+      "Découpe laser, bords francs et prévention de l'effilochage",
+      "Asymétrie ergonomique : différencier les patrons gauche et droit",
+      "Figure à tracer : patron avec coutures articulées en spirale contournant la rotule"
+     ],
+     "exercices": [
+      "Patronner un pantalon avec coutures décalées et asymétriques.",
+      "Tester la flexion avec une couture horizontale classique vs une couture en spirale."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Goussets et empiècements : la géométrie des losanges et fuseaux",
+     "objectif": "Maîtriser l'insertion de pièces rapportées pour libérer les tensions aux intersections critiques.",
+     "sections": [
+      "Historique et évolution des goussets dans le vêtement de travail et militaire",
+      "Géométrie du gousset d'entrejambe et son extension vers le genou",
+      "Empiècements en biais pour maximiser la mobilité locale",
+      "Coutures courbes, crantage et gestion des rayons de courbure",
+      "Renforts d'angle, points d'arrêt et prévention des déchirures en étoile",
+      "Figure à tracer : gousset intégré à la jambe avec cotes et rayons de courbure aux pointes"
+     ],
+     "exercices": [
+      "Insérer un gousset en losange dans une fente droite et analyser la déformation.",
+      "Calculer le rayon de courbure optimal aux pointes du gousset pour éviter la concentration de contraintes."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Le patronage 3D : moulage et drapé sur genou fléchi",
+     "objectif": "Passer de la théorie 2D à la réalité 3D en créant le volume directement sur la forme en mouvement.",
+     "sections": [
+      "Le moulage sur mannequin articulé : préparation de la toile",
+      "Création de volume par drapé direct et épinglage en tension",
+      "Numérisation 3D et rétro-ingénierie du patron physique",
+      "Du volume 3D à la mise à plat 2D : gestion des distorsions",
+      "Gestion des marges de couture et des crans de montage en 3D",
+      "Figure à tracer : séquence de moulage sur genou à 120° avec repères de coupe"
+     ],
+     "exercices": [
+      "Mouler une toile sur un genou fléchi à 120° et figer les volumes.",
+      "Mettre à plat le volume obtenu et analyser les pinces naturelles générées."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie 3 : Assemblage, coutures et résistance à la tension",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "Choix des fils : ténacité, élasticité et fusion",
+     "objectif": "Sélectionner le fil adéquat pour garantir que la couture ne soit pas le maillon faible de l'assemblage.",
+     "sections": [
+      "Typologie des fils : polyester, polyamide, coton, aramide et UHMWPE",
+      "Titre du fil, torsion et résistance à la rupture (cN/tex)",
+      "Élasticité du fil vs élasticité du tissu : éviter le déséquilibre",
+      "Fils techniques : résistants à la chaleur, aux UV et à l'abrasion",
+      "Le fil comme élément de friction et de remplissage dans la couture",
+      "Figure à tracer : structure microscopique d'un fil câblé vs retors et son comportement à la traction"
+     ],
+     "exercices": [
+      "Réaliser un test de rupture de différents fils sur dynamomètre.",
+      "Choisir le fil adéquat pour assembler un tissu Cordura 1000D."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Points et coutures : quelle résistance pour quelle tension ?",
+     "objectif": "Comprendre la norme ISO 4915 pour choisir le point de couture qui résistera à l'étirement répété.",
+     "sections": [
+      "Classification des points (ISO 4915) : chaînette, noué, surjet",
+      "Point de chaînette (401) vs point noué (301) : élasticité et sécurité",
+      "Le point de recouvrement (504/602) pour les zones de stretch extrême",
+      "Calcul de la consommation de fil et de la résistance théorique de la couture",
+      "Tension du fil, équilibre de la couture et point de rupture",
+      "Figure à tracer : coupes transversales schématiques des points 301, 401 et 504"
+     ],
+     "exercices": [
+      "Coudre 3 types de points sur un tissu stretch et mesurer l'allongement avant rupture.",
+      "Régler la tension de la machine pour obtenir un point équilibré sur tissu épais."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Les coutures de tension : renforts, surpiqûres et points d'arrêt",
+     "objectif": "Renforcer localement les zones critiques où les forces de déchirure sont maximales.",
+     "sections": [
+      "Les coutures de tension : définition, localisation et vecteurs de force",
+      "Surpiqûres de renfort, nervures et points d'arrêt (bartack)",
+      "La couture anglaise, les coutures gansées et la finition des bords",
+      "Renforts par rubans (twill tape) et sangles sous la couture",
+      "Soudure ultrasonique, colles thermocollantes et rubans adhésifs structurels",
+      "Figure à tracer : détail en coupe d'une couture renforcée par ruban sergé et surpiqûre"
+     ],
+     "exercices": [
+      "Renforcer une poche genou avec un ruban sergé pris dans la couture.",
+      "Réaliser un point d'arrêt en triangle (bartack) manuel ou machine sur une zone de tension."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Doublures et triplures : gérer les couches sans bloquer le mouvement",
+     "objectif": "Intégrer des couches internes pour le confort et la protection sans sacrifier la mobilité.",
+     "sections": [
+      "Rôle de la doublure : glissement interne, protection et confort",
+      "Doublure flottante vs doublure fixée : avantages et inconvénients",
+      "La triplure pour la rigidité locale et le maintien des protections",
+      "Gestion des surépaisseurs et des transitions aux articulations",
+      "Choix des matières de doublure : taffetas, mesh, tissus glissants",
+      "Figure à tracer : coupe éclatée montrant l'empilement tissu/doublure/rembourrage et les jeux de coulisse"
+     ],
+     "exercices": [
+      "Monter une doublure flottante au genou avec une tête de manche inversée.",
+      "Tester le glissement interne et l'absence de vrillage lors de 50 flexions rapides."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Réparer et prévenir : l'analyse des points de rupture",
+     "objectif": "Anticiper les défaillances du vêtement et concevoir des solutions de réparation ou de prévention.",
+     "sections": [
+      "Analyse des modes de défaillance textile : fatigue, surcharge, abrasion",
+      "Déchirure par tension pure vs déchirure par cisaillement et torsion",
+      "L'effilochage, la migration des fils et la déstructuration du liage",
+      "Prévention par surfilage, thermocollage local et enduction",
+      "Réparation sur le terrain : le patch, la stoppage et la rustine textile",
+      "Figure à tracer : arbre de défaillance (fault tree) d'une couture de genou sous charge"
+     ],
+     "exercices": [
+      "Provoquer la rupture d'une couture en laboratoire et analyser la cause (fil, tissu ou aiguille).",
+      "Réparer une déchirure en L sur un pantalon de travail avec un patch et une surpiqûre en zigzag."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie 4 : Protections, rembourrages et usages extrêmes",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Anatomie de la genouillère intégrée : poches et insertions",
+     "objectif": "Concevoir des logements pour protections amovibles qui restent en place lors des mouvements complexes.",
+     "sections": [
+      "Normes de protection des genoux (ex: EN 14404) et exigences",
+      "Conception de la poche à genouillère : dimensions et tolérances",
+      "Systèmes d'insertion : par le haut, le bas, le côté ou l'intérieur",
+      "Maintien de la protection lors de la flexion et prévention du glissement",
+      "Fermetures sécurisées : zips, velcros, rabats et boutons pression",
+      "Figure à tracer : patron d'une poche genouillère avec trappe d'accès latérale et crans de positionnement"
+     ],
+     "exercices": [
+      "Patronner une poche à genouillère avec fermeture latérale et soufflet d'expansion.",
+      "Tester le déplacement de la mousse lors de la flexion et ajuster les tolérances."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Rembourrage et absorption des chocs : mousses et gels",
+     "objectif": "Sélectionner et mettre en forme les matériaux d'absorption d'énergie pour protéger l'articulation.",
+     "sections": [
+      "Types de rembourrages : EVA, polyuréthane, gel, D3O et matériaux non-newtoniens",
+      "Mécanique de l'absorption d'énergie et dissipation de la force d'impact",
+      "Épaisseur vs mobilité : trouver le compromis ergonomique optimal",
+      "Préformage 3D des mousses par thermoformage et découpe CNC",
+      "Ventilation, perforation du rembourrage et gestion de la chaleur",
+      "Figure à tracer : profil d'une genouillère préformée avec zones d'amincissement pour la flexion"
+     ],
+     "exercices": [
+      "Comparer l'absorption de choc de 3 mousses différentes avec un test de chute de masse.",
+      "Découper et préformer une mousse EVA à chaud pour épouser un genou fléchi."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Vêtements de travail : le genou à l'épreuve des chantiers",
+     "objectif": "Adapter la conception aux contraintes sévères du BTP, de l'industrie et des métiers à genoux.",
+     "sections": [
+      "Les contraintes spécifiques du BTP, de la plomberie et du carrelage",
+      "Tissus haute ténacité : Cordura, Kevlar, mélanges polyester-coton",
+      "Renforts anti-abrasion aux points de contact et surpiqûres triples",
+      "Le pantalon de travail comme outil : poches, passants et fonctionnalités",
+      "Ergonomie de la position à genoux prolongée et prévention des TMS",
+      "Figure à tracer : cartographie des zones de renfort et des empiècements d'un pantalon de travail"
+     ],
+     "exercices": [
+      "Concevoir un empiècement en Cordura pour un carreleur avec zone de glissement.",
+      "Tester la résistance à l'abrasion d'un tissu renforcé sur papier de verre (test Martindale simplifié)."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Sport et outdoor : flexion extrême et légèreté",
+     "objectif": "Répondre aux exigences de performance, de poids et d'amplitude pour les activités sportives intenses.",
+     "sections": [
+      "Les besoins du sport : alpinisme, cyclisme, ski de randonnée, trail",
+      "Légèreté, compression musculaire et soutien veineux",
+      "Gestion thermique, évacuation de la sueur et membranes respirantes",
+      "Flexion extrême (>120°) en escalade et patronage spécifique",
+      "Aérodynamisme, profilage et réduction des frottements de l'air",
+      "Figure à tracer : pantalon d'alpinisme avec zones de stretch, renforts crampons et guêtres"
+     ],
+     "exercices": [
+      "Patronner un fuseau de ski avec genou pré-courbé et soufflet d'aisance postérieur.",
+      "Tester la compression et le retour veineux d'un legging de trail sur mannequin articulé."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Imperméabilité et respirabilité aux articulations",
+     "objectif": "Maintenir l'étanchéité et le confort thermique dans les zones de mouvement et de plissement.",
+     "sections": [
+      "Le défi de l'étanchéité en mouvement : fissuration des enductions",
+      "Membranes imper-respirantes (Gore-Tex, eVent) et coutures étanchées",
+      "Le soufflet d'étanchéité et la gestion des plis sans rupture de membrane",
+      "Déperdition de chaleur au genou et isolation thermique locale",
+      "Guêtres intégrées, jupes pare-neige et continuité de protection",
+      "Figure à tracer : détail d'une couture étanchée sur soufflet de genou avec bande thermocollante"
+     ],
+     "exercices": [
+      "Étancher une couture courbe complexe avec du ruban thermocollant polyuréthane.",
+      "Tester l'imperméabilité sous pression d'eau (colonne d'eau) en position de flexion."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie 5 : Validation, usure et extension aux machines et robots",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Protocoles de tests d'usure et de fatigue mécanique",
+     "objectif": "Mettre en place des méthodes rigoureuses pour valider la durée de vie et la fiabilité du vêtement.",
+     "sections": [
+      "Protocoles de tests normalisés : Martindale, Wyzenbeek, Taber",
+      "Test de fatigue par flexion répétée sur machine pneumatique",
+      "Simulation de l'usure sur mannequin robotisé et porteur humain",
+      "Mesure de la perte de résistance après lavages, UV et exposition chimique",
+      "Rédaction du cahier des charges de test et critères d'acceptation",
+      "Figure à tracer : schéma de principe de la machine de test de flexion multi-axes"
+     ],
+     "exercices": [
+      "Concevoir un protocole de test accéléré de 10 000 flexions avec charge abrasive.",
+      "Analyser les résultats d'un test Martindale et déterminer la fin de vie du tissu."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "L'abrasion et la durée de vie du genou textile",
+     "objectif": "Comprendre les mécanismes de dégradation par frottement pour prolonger la longévité du produit.",
+     "sections": [
+      "Mécanismes d'abrasion : usure par frottement, par arrachement, par fatigue",
+      "Le rôle du sable, de la poussière et des particules abrasives environnementales",
+      "Traitements de surface anti-abrasion : enductions, silicones, nanotechnologies",
+      "Prédiction de la durée de vie du vêtement et modélisation de l'usure",
+      "L'obsolescence programmée vs la réparabilité et l'économie circulaire",
+      "Figure à tracer : vue au microscope électronique d'un fil abrasé montrant la rupture des fibrilles"
+     ],
+     "exercices": [
+      "Soumettre 3 tissus techniques à un test d'abrasion au sable sec et humide.",
+      "Calculer le taux de perte de masse et la réduction de la résistance à la traction."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Au-delà du vêtement : soufflets et gaines de machines",
+     "objectif": "Transposer les principes du patronage articulé à la protection des liaisons mobiles industrielles.",
+     "sections": [
+      "Transition du textile souple à la mécanique industrielle rigide",
+      "Les soufflets de protection pour vérins, vis à billes et glissières",
+      "Matériaux industriels : PVC, néoprène, Kevlar, tissus enduits haute température",
+      "Géométrie des plis, calcul de compression/extension et angles de pliure",
+      "Fixations, colliers de serrage et intégration aux bâtis machines",
+      "Figure à tracer : soufflet à plis conique avec cotes de compression max/min et rayon de courbure"
+     ],
+     "exercices": [
+      "Calculer le nombre de plis et la profondeur nécessaires pour une course de vérin de 500 mm.",
+      "Patronner et assembler un soufflet conique en tissu enduit pour une glissière CNC."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Protections de robots et articulations artificielles",
+     "objectif": "Explorer les applications avancées du textile technique dans la robotique et les exosquelettes.",
+     "sections": [
+      "Articulations de robots industriels, cobots et exosquelettes médicaux",
+      "Protection des capteurs, des câbles flexibles et des actionneurs pneumatiques",
+      "Textiles intelligents : capteurs de flexion, fils conducteurs et retour haptique",
+      "Le biomimétisme : s'inspirer de la peau humaine et des articulations animales",
+      "Perspectives futures : matériaux auto-cicatrisants, polymères électroactifs",
+      "Figure à tracer : gaine de protection textile pour articulation robotique 6 axes avec passage de câbles"
+     ],
+     "exercices": [
+      "Concevoir une gaine textile extensible pour un bras robotique avec gestion des câbles internes.",
+      "Intégrer un fil conducteur dans une couture articulée pour créer un capteur de flexion résistif."
+     ]
+    }
+   ]
+  }
+ ]
+}
