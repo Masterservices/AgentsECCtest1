@@ -63,6 +63,8 @@ Illustrations (personas, accessoires, scènes) : **décision du 28 novembre : pa
 | 10. Patronage textile et liaisons mobiles | Charnière |
 | 11. Personas fantastiques et héros costumés | Panthéon |
 | 12. Accessoires de mode pour gadgets | Écrin |
+| 13. Mouvements de danse, solo et groupe | Cadence |
+| 14. Marketing et astuces | Vitrine |
 | Dictionnaires | Passerelle (Мост en russe) |
 | Théorie du calcul | Rosette |
 
@@ -82,6 +84,8 @@ Illustrations (personas, accessoires, scènes) : **décision du 28 novembre : pa
 | Charnière | Vêtements et protections qui ne se déchirent pas aux articulations | Patronage, goussets, renforts, rembourrage, calculs et figures exactes ; corps humain et machines |
 | Panthéon | Base de personas fantastiques et de héros costumés originaux pour l'IA | 20 fiches H par livre : costume pièce par pièce, attitude, palette, prompt |
 | Écrin | Accessoires de mode pour gadgets, à vendre et à mettre en image | Fiche produit (matières, coût, prix, vente) et fiche visuelle E par accessoire |
+| Cadence | Décrire des mouvements de danse, en solo et en groupe, pour la vidéo IA | Fiches D : comptes musicaux, axes et niveaux, version de groupe (formation, synchronisation, canon, miroir), prompt |
+| Vitrine | Donner des astuces de marketing concrètes, un levier précis par livre | Méthode, scripts et une liste d'astuces classées par objectif ; sans doublon avec Sésame |
 | Passerelle (Мост) | Apprendre une langue par ses 10 000 mots les plus fréquents | Une page par mot : sens, exemples, tournures, pièges, carte mémoire |
 | Rosette | Théorie du calcul : ce qui se conserve quand on traduit un modèle de calcul dans un autre | Un modèle de calcul par tome et ses traductions |
 
