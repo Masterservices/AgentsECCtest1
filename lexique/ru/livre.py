@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Met en page un tome de l'édition « Le russe en 10 000 mots » (une page ou plus par mot) et exporte les cartes mémoire.
+"""Met en page un tome de l'édition « Passerelle · Le russe en 10 000 mots » (une page ou plus par mot) et exporte les cartes mémoire.
 
 Usage : livre.py DEBUT FIN [--tome 1]
-Sorties : Le-russe-en-10000-mots-Tome-N-Oussama-Ghorbel.pdf et cartes-tomeN.json (entrées complètes + cartes recto/verso).
+Sorties : Passerelle-Le-russe-en-10000-mots-Tome-N-Oussama-Ghorbel.pdf et cartes-tomeN.json (entrées complètes + cartes recto/verso).
 """
 import json
 import sys
@@ -177,11 +177,12 @@ def main():
     for f in sorted((ICI / "entrees").glob("[0-9][0-9][0-9][0-9].json")):
         entrees += [e for e in json.loads(f.read_text(encoding="utf-8")) if e and debut <= e["rang"] <= fin and e.get("sens")]
     entrees.sort(key=lambda e: e["rang"])
-    titre = f"Le russe en 10 000 mots — Tome {tome}"
-    pdf = ICI / f"Le-russe-en-10000-mots-Tome-{tome}-Oussama-Ghorbel.pdf"
+    titre = f"Passerelle · Le russe en 10 000 mots — Tome {tome}"
+    pdf = ICI / f"Passerelle-Le-russe-en-10000-mots-Tome-{tome}-Oussama-Ghorbel.pdf"
     doc = Livre(str(pdf), titre)
     W = doc.width
-    fl = [Spacer(1, 5 * cm), Paragraph("Le russe en 10 000 mots", ST["titre"]), Spacer(1, 10),
+    fl = [Spacer(1, 5 * cm), Paragraph("Passerelle", ST["titre"]), Spacer(1, 10),
+          Paragraph("Le russe en 10 000 mots", ST["sous"]), Spacer(1, 8),
           Paragraph(f"Tome {tome} — les mots {debut} à {fin}, du plus fréquent au moins fréquent", ST["sous"]), Spacer(1, 8),
           Paragraph("Dictionnaire d'apprentissage russe-français pour francophones", ST["sous"]),
           Spacer(1, 5 * cm), Paragraph("Oussama Ghorbel", ST["sous"]), PageBreak(),
@@ -205,7 +206,7 @@ def main():
     fl.append(Paragraph(" · ".join(f"{x(e.get('mot'))} {e['rang']}" for e in sorted(entrees, key=lambda e: e["lemme"])), ST["corps"]))
     doc.build(fl)
     c = cartes(entrees)
-    (ICI / f"cartes-tome{tome}.json").write_text(json.dumps({"edition": "Le russe en 10 000 mots", "auteur": "Oussama Ghorbel",
+    (ICI / f"cartes-tome{tome}.json").write_text(json.dumps({"edition": "Passerelle · Le russe en 10 000 mots", "auteur": "Oussama Ghorbel",
                                                                "tome": tome, "rangs": [debut, fin], "mots": entrees, "cartes": c},
                                                               ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(entrees)} mots | PDF {pdf.name} | {len(c)} cartes")

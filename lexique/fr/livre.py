@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Met en page un tome de l'édition « Французский в 10 000 словах » (le français pour russophones) et exporte les cartes mémoire.
+"""Met en page un tome de l'édition « Мост · Французский в 10 000 словах » (le français pour russophones) et exporte les cartes mémoire.
 
 Usage : livre.py DEBUT FIN [--tome 1]
-Sorties : Frantsuzskiy-v-10000-slovakh-Tom-N-Oussama-Ghorbel.pdf et cartes-tomeN.json (entrées complètes + cartes recto/verso).
+Sorties : Most-Frantsuzskiy-v-10000-slovakh-Tom-N-Oussama-Ghorbel.pdf et cartes-tomeN.json (entrées complètes + cartes recto/verso).
 """
 import json
 import sys
@@ -164,13 +164,14 @@ def main():
     for f in sorted((ICI / "entrees").glob("[0-9][0-9][0-9][0-9].json")):
         entrees += [e for e in json.loads(f.read_text(encoding="utf-8")) if e and debut <= e["rang"] <= fin and e.get("sens")]
     entrees.sort(key=lambda e: e["rang"])
-    titre = f"Французский в 10 000 словах — Том {tome}"
-    pdf = ICI / f"Frantsuzskiy-v-10000-slovakh-Tom-{tome}-Oussama-Ghorbel.pdf"
+    titre = f"Мост · Французский в 10 000 словах — Том {tome}"
+    pdf = ICI / f"Most-Frantsuzskiy-v-10000-slovakh-Tom-{tome}-Oussama-Ghorbel.pdf"
     doc = Livre(str(pdf), titre)
     W = doc.width
-    fl = [Spacer(1, 5 * cm), Paragraph("Французский в 10 000 словах", ST["titre"]), Spacer(1, 10),
+    fl = [Spacer(1, 5 * cm), Paragraph("Мост", ST["titre"]), Spacer(1, 10),
+          Paragraph("Французский в 10 000 словах", ST["sous"]), Spacer(1, 8),
           Paragraph(f"Том {tome} — слова с {debut} по {fin}, от самых частотных", ST["sous"]), Spacer(1, 8),
-          Paragraph("Учебный французско-русский словарь для русскоговорящих · Le français en 10 000 mots", ST["sous"]),
+          Paragraph("Учебный французско-русский словарь для русскоговорящих · Passerelle · Le français en 10 000 mots", ST["sous"]),
           Spacer(1, 5 * cm), Paragraph("Oussama Ghorbel", ST["sous"]), PageBreak(),
           Paragraph("Как пользоваться книгой", ST["h"]),
           Paragraph("Каждое слово начинается с новой страницы. Слова расположены по реальной частотности употребления : зная первую "
@@ -188,7 +189,7 @@ def main():
     fl.append(Paragraph(" · ".join(f"{x(e.get('mot'))} {e['rang']}" for e in sorted(entrees, key=lambda e: e["lemme"])), ST["corps"]))
     doc.build(fl)
     c = cartes(entrees)
-    (ICI / f"cartes-tome{tome}.json").write_text(json.dumps({"edition": "Французский в 10 000 словах", "auteur": "Oussama Ghorbel",
+    (ICI / f"cartes-tome{tome}.json").write_text(json.dumps({"edition": "Мост · Французский в 10 000 словах", "auteur": "Oussama Ghorbel",
                                                                "tome": tome, "rangs": [debut, fin], "mots": entrees, "cartes": c},
                                                               ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(entrees)} mots | PDF {pdf.name} | {len(c)} cartes")
