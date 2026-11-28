@@ -118,7 +118,7 @@ class Livre(BaseDocTemplate):
         c.saveState()
         c.setFont("DV", 7.3)
         c.setFillColor(GRIS)
-        c.drawString(1.9 * cm, 0.95 * cm, f"{self.titre} — © 2026")
+        c.drawString(1.9 * cm, 0.95 * cm, f"{self.titre} — © 2026 Oussama Ghorbel")
         c.drawRightString(A4[0] - 1.9 * cm, 0.95 * cm, f"{self.mot}   {d.page}")
         c.restoreState()
 
@@ -179,14 +179,14 @@ def main():
     d, fin = (tome - 1) * 1000 + 1, tome * 1000
     if ech:
         E = [e for e in E if e["rang"] in ech]
-    titre = f"{f['collection']} · {f['titre']} — {f['tome']} {tome} — O. Ghorbel"
+    titre = f"{f['collection']} · {f['titre']} — {f['tome']} {tome}"
     nom = f["fichier"].format(t=tome)
     if ech:
         nom = nom.replace(".pdf", "-echantillon.pdf")
     doc = Livre(str(sortie / nom), titre)
     S, W = styles(f), doc.width
     fl = [Spacer(1, 4 * cm), Paragraph(f["collection"], S["coll"]), Spacer(1, 14),
-          Paragraph(f"{f['titre']} — O. Ghorbel", S["titre"]), Spacer(1, 12),
+          Paragraph(f["titre"], S["titre"]), Spacer(1, 12),
           Paragraph(f"{f['tome']} {tome} — " + f["mots"].format(d=d, f=fin), S["sous"]), Spacer(1, 8),
           Paragraph(x(f["sous"]), S["sous"]), Spacer(1, 6), Paragraph(f["edition"], S["sous"]),
           Spacer(1, 5 * cm), Paragraph("Oussama Ghorbel", S["sous"]), PageBreak(),
