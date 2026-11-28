@@ -32,7 +32,7 @@ Les livres qui en ont besoin reçoivent des figures : schémas, graphiques, tabl
 3. Claude **vérifie** que la figure correspond au texte.
 4. La figure entre dans le chapitre sous la forme `![légende](chemin.png)`. Les formules s'écrivent en LaTeX (`$...$`) et sont rendues par `outils/mathrender.py`.
 
-Illustrations (personas, accessoires) : Dialagram ne peut pas les faire. Un générateur d'images connecté (Magnific) ne s'utilise qu'avec l'accord d'Oussama, au cas par cas, car il consomme ses crédits.
+Illustrations (personas, accessoires, scènes) : **décision du 28 novembre : pas d'illustration pour l'instant.** La description détaillée et le prompt de chaque fiche portent le concept. Une rénovation avec illustrations viendra plus tard, avec un autre modèle (ChatGPT ou Claude), sur décision d'Oussama. Aucun générateur d'images (Magnific ou autre) n'est utilisé d'ici là.
 
 ## 4. Production
 
