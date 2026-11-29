@@ -103,6 +103,9 @@ Les éditions Atelier, Horizons, Anima, Travelling, Panthéon et Écrin forment 
 - Personnages et designs originaux : pas de nom, logo ou costume d'une œuvre existante, pas de copie de marque.
 - Personnages fictifs et adultes. L'impression d'un personnage est un choix créatif.
 - Pas de conseil médical, juridique ou financier personnalisé.
+- **Suite d'un pilote** (langue inventée, personnages, codes) : le rédacteur ne voit que le plan. Tout ce qu'il doit reprendre passe par une fiche de référence obligatoire (`outils/references/`, champ `reference_fichier` du sujet), injectée dans le brief et dans chaque chapitre. Leçon du 29 novembre : sans elle, un livre Babel a écrit ses accroches en arabe.
+- **Fuites de mots chinois** : Qwen glisse des mots chinois dans le français (environ 60 par livre au palier 2). `outils/fuites_cjk.py` les corrige avant le PDF ; la relecture vérifie qu'il n'en reste aucune et corrige à la main les paragraphes refusés.
+- **Fiches** : chaque fiche (C, P, V, S, H, E, D) porte un âge adulte, un prompt prêt à copier et un prompt négatif. Sinon, `outils/complete_fiches.py` les ajoute à partir de la seule description de la fiche.
 
 ## 7. Outils et dépôt
 
