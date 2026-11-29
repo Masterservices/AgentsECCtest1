@@ -34,7 +34,7 @@ Et lorsque le vent tombe, ou lorsqu'une rafale trop violente déchire la toile, 
 
 ### Perspectives : Le vieillissement comme œuvre d'art continue
 
-Au-delà de notre architecture individuelle, quelle perspective s'ouvre pour notre société ? Nous entrons dans une ère démographique sans précédent, où une part croissante de l'humanité vivra bien au-delà des âges qui, historiquement, marquaient la fin de la contribution active. Si nous continuons à penser le vieillissement avec les paradigmes du XXe siècle — celui de la retraite comme salle d'attente de la fin —, nous ferons face �� une crise de sens et de ressources monumentale.
+Au-delà de notre architecture individuelle, quelle perspective s'ouvre pour notre société ? Nous entrons dans une ère démographique sans précédent, où une part croissante de l'humanité vivra bien au-delà des âges qui, historiquement, marquaient la fin de la contribution active. Si nous continuons à penser le vieillissement avec les paradigmes du XXe siècle — celui de la retraite comme salle d'attente de la fin —, nous ferons face à une crise de sens et de ressources monumentale.
 
 Mais si nous adoptons l'architecture du vieillissement, nous ouvrons la voie à une nouvelle écologie du temps. Les aînés ne sont plus des archives poussiéreuses que l'on consulte à l'occasion, mais des ingénieurs en chef de la résilience sociale. Une société composée d'individus qui ont verrouillé leurs acquis de santé et de sens, et qui maintiennent leurs cerfs-volants en l'air, est une société capable d'affronter les crises avec une profondeur de champ inédite. Le vieillissement devient alors une œuvre d'art continue, une sculpture dont on ne cesse d'affiner les contours, d'ajouter de la matière, de polir les aspérités.
 

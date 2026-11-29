@@ -100,7 +100,7 @@ Aujourd'hui, vous savez que votre esprit est une merveille de la nature, une hor
 
 Le temps continuera de s'écouler. Les saisons changeront, les défis professionnels et personnels se succéderont, et de nouveaux savoirs viendront frapper à la porte de votre conscience. Mais vous ne serez plus le spectateur impuissant de votre propre déclin cognitif. Vous êtes devenu l'artisan de votre vie intellectuelle.
 
-Écoutez. Prêtez l'oreille à ce battement régulier, infime mais indestructible, qui r��sonne désormais au plus profond de vous. Ce n'est pas le bruit d'une machine froide et impersonnelle. C'est le pouls de votre curiosité, le battement de votre volonté, le tic-tac d'un esprit qui a choisi de rester éveillé, affûté et libre, face à l'immensité du monde.
+Écoutez. Prêtez l'oreille à ce battement régulier, infime mais indestructible, qui résonne désormais au plus profond de vous. Ce n'est pas le bruit d'une machine froide et impersonnelle. C'est le pouls de votre curiosité, le battement de votre volonté, le tic-tac d'un esprit qui a choisi de rester éveillé, affûté et libre, face à l'immensité du monde.
 
 L'atelier ferme ses portes. L'œuvre vous appartient.
 À vous, désormais, de faire battre le temps.

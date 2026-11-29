@@ -146,7 +146,7 @@ Sénèque l'avait déjà compris il y a deux millénaires lorsqu'il écrivait da
 
 ### La dette énergétique : emprunter à demain pour survivre à aujourd'hui
 
-L'une des métaphores les plus puissantes pour comprendre l'échec de l'intensité maximale est celle de la dette financi��re. Lorsque vous avez besoin de liquidités immédiates et que vous n'avez pas l'argent, vous pouvez utiliser une carte de crédit. Vous obtenez ce que vous voulez sur le moment, mais vous contractez une dette qui devra être remboursée avec des intérêts.
+L'une des métaphores les plus puissantes pour comprendre l'échec de l'intensité maximale est celle de la dette financière. Lorsque vous avez besoin de liquidités immédiates et que vous n'avez pas l'argent, vous pouvez utiliser une carte de crédit. Vous obtenez ce que vous voulez sur le moment, mais vous contractez une dette qui devra être remboursée avec des intérêts.
 
 L'énergie humaine fonctionne exactement de la même manière. Lorsque les exigences de la journée dépassent vos réserves naturelles, vous pouvez « emprunter » de l'énergie. Comment ? En sacrifiant votre sommeil, en sautant des repas, en ignorant vos besoins de connexion sociale, en noyant votre fatigue sous la caféine, ou en réprimant vos émotions. Sur le moment, cela fonctionne. Vous rendez le rapport à temps, vous survivez à la présentation, vous franchissez la ligne d'arrivée.
 

@@ -76,7 +76,7 @@ Il est probable que vous refermiez ce livre un soir, ou un dimanche après-midi,
 
 Alors voici une proposition concrète, la seule que je me permette de formuler comme un conseil direct, sans grille ni méthode : demain matin, avant d'ouvrir votre boîte mail, prenez quinze minutes. Pas une heure. Quinze minutes. Choisissez un seul recrutement en cours ou à venir dans votre organisation. Un seul. Et posez-vous trois questions, honnêtement, sans chercher à performer :
 
-Première question : *Est-ce que je sais expliquer, en deux phrases simples, pourquoi ce poste existe et ce qu'il changerait s'il n'était pas pourvu ?* Si la r��ponse vous demande plus de deux phrases, c'est que le besoin n'est pas encore assez clair. Revenez au chapitre 3. Ce n'est pas un échec ; c'est un point de départ.
+Première question : *Est-ce que je sais expliquer, en deux phrases simples, pourquoi ce poste existe et ce qu'il changerait s'il n'était pas pourvu ?* Si la réponse vous demande plus de deux phrases, c'est que le besoin n'est pas encore assez clair. Revenez au chapitre 3. Ce n'est pas un échec ; c'est un point de départ.
 
 Deuxième question : *Si j'étais le candidat idéal pour ce poste, en train de parcourir trois offres concurrentes un dimanche soir sur mon téléphone, est-ce que la mienne me donnerait envie d'en savoir plus ?* Pas « est-ce qu'elle est correcte ». Pas « est-ce qu'elle est conforme au modèle RH ». Est-ce qu'elle me donnerait *envie* ? Si vous hésitez, revenez aux chapitres 5 à 10. Réécrivez. Osez.
 

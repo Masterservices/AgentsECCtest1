@@ -64,7 +64,7 @@ Il s'adresse également aux professionnels de l'enfance, aux éducateurs, aux en
 
 Enfin, il s'adresse à toute personne curieuse des sciences de la complexité, désireuse d'appliquer les principes de la systémique et de la cybernétique à la sphère la plus intime et la plus importante de notre existence : nos relations avec ceux que nous aimons et que nous accompagnons vers l'âge adulte.
 
-Il est important de préciser à qui ce livre ne s'adresse *pas*. Il ne s'adresse pas à ceux qui cherchent une formule magique pour obtenir un enfant silencieux, obéissant et prévisible. L'objectif de la cybernétique familiale n'est pas de créer un système stérile, figé dans une obéissance artificielle, mais de cultiver un système r��silient, capable d'absorber les chocs, de gérer les conflits et de s'adapter. Si votre but est le contrôle absolu, vous serez déçu. Le mythe du contrôle absolu est d'ailleurs l'un des premiers obstacles que nous devrons déconstruire ensemble.
+Il est important de préciser à qui ce livre ne s'adresse *pas*. Il ne s'adresse pas à ceux qui cherchent une formule magique pour obtenir un enfant silencieux, obéissant et prévisible. L'objectif de la cybernétique familiale n'est pas de créer un système stérile, figé dans une obéissance artificielle, mais de cultiver un système résilient, capable d'absorber les chocs, de gérer les conflits et de s'adapter. Si votre but est le contrôle absolu, vous serez déçu. Le mythe du contrôle absolu est d'ailleurs l'un des premiers obstacles que nous devrons déconstruire ensemble.
 
 ### Ma démarche : du chaos systémique à l'harmonie réglée
 
@@ -187,7 +187,7 @@ Prenons l'exemple d'un enfant qui refuse systématiquement d'aller se laver les 
 
 Le parent cybernéticien, lui, observera la résistance comme un signal sur le tableau de bord. Que me dit cette résistance ?
 Est-ce un problème de *timing* ? (La consigne arrive alors que l'enfant est en plein pic de dopamine devant son jeu, et la transition est neurologiquement trop coûteuse).
-Est-ce un problème de *capacité* ? (L'enfant est épuisé, son réservoir de volonté est vide, et l'exigence de l'hygi��ne dépasse ses ressources du moment).
+Est-ce un problème de *capacité* ? (L'enfant est épuisé, son réservoir de volonté est vide, et l'exigence de l'hygiène dépasse ses ressources du moment).
 Est-ce un problème de *lien* ? (Le moment du brossage des dents est devenu le seul moment de connexion intense, bien que négative, avec le parent, et l'enfant préfère un conflit à l'indifférence).
 Est-ce un problème de *sensibilité sensorielle* ? (Le goût du dentifrice ou la texture de la brosse génèrent une douleur que l'adulte ne perçoit pas).
 

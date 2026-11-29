@@ -146,7 +146,7 @@ Prendre conscience de votre décalage horaire social est une étape libératrice
 
 ### Protocole d'audit : découvrir votre véritable chronotype
 
-Vous ne pouvez pas architecturer ce que vous n'avez pas mesur��. La plupart des questionnaires en ligne sur les chronotypes sont biaisés car ils vous demandent de rapporter vos habitudes *actuelles*, qui sont souvent déjà déformées par vos contraintes sociales.
+Vous ne pouvez pas architecturer ce que vous n'avez pas mesuré. La plupart des questionnaires en ligne sur les chronotypes sont biaisés car ils vous demandent de rapporter vos habitudes *actuelles*, qui sont souvent déjà déformées par vos contraintes sociales.
 
 Pour découvrir votre véritable chronotype, nous devons observer votre corps lorsqu'il est libéré de ses dettes et de ses contraintes. Voici le protocole de la "Semaine de Vérité Biologique", à idéalement réaliser pendant une période de vacances ou de télétravail flexible.
 

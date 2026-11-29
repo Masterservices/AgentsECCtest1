@@ -1,0 +1,97 @@
+## Conclusion — Trois étages, un seul rythme
+
+### La question restée ouverte
+
+Il y a une question qui m'a accompagné du premier au dernier chapitre, et elle tient en une phrase : pourquoi un corps qui danse trois comptes à la fois paraît-il souvent plus calme qu'un corps qui n'en danse qu'un seul ? On s'attendrait à l'inverse. On imagine la complexité comme une agitation, une surcharge, une espèce de lutte visible entre les membres. Or, dans les polyrythmies que j'ai cherché à décrire ici, la complexité produit plutôt une économie de geste. Le pied grave ne s'énerve pas parce que l'épaule est en retard ; l'épaule ne force pas parce que le bassin compte autrement. Chaque étage reste à sa place, et c'est précisément parce qu'il y reste que l'ensemble tient.
+
+C'est cette économie que ce livre a tenté de rendre transmissible. Pas en la présentant comme un don, ni comme une qualité mystérieuse réservée à quelques danseurs, mais comme une architecture observable : un sol, un médian, un haut ; trois axes dans lesquels on peut lire n'importe quel mouvement ; un compte qui revient toujours, même quand il se cache. La danse afro-contemporaine telle qu'on la pratique et la transmet dans le cadre de la collection Cadence ne se joue pas dans l'accumulation des figures. Elle se joue dans la relation entre des éléments simples qui refusent de se confondre.
+
+Si je devais résumer ce livre en une seule phrase, je dirais ceci : la polyrythmie n'est pas l'empilement de trois rythmes étrangers les uns aux autres, c'est un seul rythme entendu depuis trois hauteurs différentes. Le titre le dit à sa manière — trois étages, un seul rythme. Tout le reste n'est que la mise en pratique de cette idée.
+
+### Le sol : apprendre à compter avant de s'exprimer
+
+La première partie posait le socle. Lire un mouvement dans une boîte à trois axes, c'était déjà refuser l'à-peu-près : devant, latéral, vertical ; chaque geste trouve sa place dans cette grille avant de chercher à séduire. Le pied grave, ensuite, a été notre premier interlocuteur. Ancrage, appuis, transferts : j'ai insisté sur le fait que le sol n'est pas un décor sur lequel on danse, mais un partenaire qui répond. Un transfert mal préparé ne se corrige pas par un regard plus expressif ; il se corrige par un appui mieux distribué.
+
+Le compte propre du pied, de 1 à 8 et en contre-champ, a constitué le deuxième geste fondateur. J'ai voulu montrer que le compte n'est pas une contrainte venue d'en haut, une grille que l'on appliquerait à la musique comme on applique un patron. Le compte est une propriété du pied. Il existe avant le son, il survit au silence, et il reprend sans effort dès que le corps retrouve son axe. Le contre-champ, que j'ai présenté comme un exercice et non comme une exception, est peut-être l'outil le plus utile de tout le livre : il apprend à ne pas confondre « être en retard » et « être en dehors ».
+
+Enfin, le prompt négatif permanent a refermé cette première partie. J'ai pris le parti de l'écrire explicitement plutôt que de le laisser implicite : ne pas aplatir les niveaux, ne pas synchroniser ce qui doit rester décalé, ne pas transformer une isolation en tension générale, ne pas courir après le geste suivant au point d'abandonner le précédent. Un prompt négatif n'est pas une liste d'interdits destinée à refroidir la danse. C'est une garde-fou qui protège la polyrythmie de la simplification. Il dit : garde la différence, même quand personne ne la regarde.
+
+### Le bassin médian : isoler sans couper
+
+La deuxième partie s'est attachée au bassin, cette zone que l'on nomme trop vite « centre » et que l'on traite souvent comme un simple moteur. Isoler le bassin sans isoler le corps m'a paru être l'un des apprentissages les plus délicats à transmettre, parce qu'il demande une nuance que les miroirs ne montrent pas : on peut bouger le bassin sans raidir les épaules, et l'on peut raidir les épaules en croyant bouger le bassin. La différence tient au reste du corps, précisément à ce que l'on laisse tranquille.
+
+Le chapitre sur les côtes et le bassin a introduit l'idée de deux comptes dans un même tors. C'est là que le mot polyrythmie a cessé d'être une étiquette pour devenir une sensation concrète. Les côtes peuvent répondre à une pulsation plus rapide que le bassin, ou la contredire sans la détruire. Le corps ne se divise pas pour autant en deux morceaux : il devient un espace de coexistence. J'ai insisté sur ce point parce qu'il est facile de transformer l'exercice en spectacle, de faire « voir » la séparation au lieu de la ressentir. Le but n'est pas de montrer que l'on sait faire deux choses, mais de faire en sorte que les deux choses aient besoin l'une de l'autre.
+
+Les épaules hautes sont venues compléter ce travail. Écho, décalage, éclat : trois manières de traiter ce qui monte du médian. L'écho répète, le décalage retarde, l'éclat interrompt. Aucune de ces options n'est supérieure aux autres ; chacune produit une impression différente, et c'est l'impression visée qui doit décider. La diagonale intérieure, enfin, a relié bassin, côtes et épaules en une seule ligne de force. Elle empêche le corps de devenir une collection d'articulations indépendantes. Elle rappelle que, même dans l'isolation la plus précise, le mouvement appartient à une continuité.
+
+### La diagonale : du retard à l'impression
+
+La troisième partie a déplacé le regard de l'anatomie vers l'espace et vers le temps. Les diagonales avant-arrière et latéral ont montré qu'une direction n'est jamais neutre : elle raconte quelque chose avant même que le geste soit nommé. Une épaule qui part en avant n'a pas le même sens qu'une épaule qui part en arrière, et les deux ne portent pas le même poids pour le spectateur.
+
+La courbe de retard, notée θ(t), a été pour moi l'outil le plus abstrait du livre, et aussi l'un des plus efficaces au studio. Elle permet de dire : l'épaule n'est pas « en faute », elle suit une trajectoire décalée par rapport au pied, et ce décalage a une forme. Il monte, il se stabilise, il revient. Quand un danseur comprend que son retard a une courbe plutôt qu'une erreur, son geste change immédiatement : il cesse de se corriger et commence à habiter l'écart. Je n'ai pas cherché à faire de ce modèle une équation savante. Je l'ai proposé comme une image de travail, un moyen de rendre visible ce qui, sinon, reste une impression vague.
+
+Les niveaux superposés ont prolongé cette logique : sol, médian et haut simultanés. Là encore, l'enjeu n'est pas la performance, mais la non-interférence. Le pied continue son compte pendant que le bassin en suit un autre et que les épaules en esquissent un troisième. Le chapitre sur le regard, l'énergie et l'impression visée a enfin déplacé la question vers l'extérieur : ce que le danseur éprouve et ce que le spectateur reçoit ne sont pas la même chose, et le travail de studio consiste à négocier entre les deux sans trahir ni l'un ni l'autre.
+
+### Le soliste : trois comptes, une image
+
+La quatrième partie a resserré l'objet sur le danseur seul. « Trois comptes, une seule image » résume l'ambition de toute cette section : la polyrythmie n'a de valeur que si elle produit une lecture unifiée. Si le spectateur voit trois morceaux, l'exercice a échoué, même si chaque morceau est techniquement juste. L'image finale est le critère, et elle est plus exigeante que la justesse isolée.
+
+Vitesse et amplitude — les deux leviers du détail — m'ont permis de montrer qu'un changement minuscule peuttransformer toute la lecture d'une phrase. Accélérer sans agrandir donne une nervosité ; agrandir sans accélérer donne une solennité. Les deux ensemble donnent une présence. J'ai volontairement traité ces paramètres comme des réglages et non comme des ornements : on les ajuste, on les compare, on les remet en question. C'est ce qui permet de travailler une même fiche pendant plusieurs semaines sans la répéter mécaniquement.
+
+Les variantes et erreurs visuelles à éviter ont occupé le chapitre suivant. J'y ai classé les pièges les plus fréquents : l'épaule qui « aide » le pied, le bassin qui rattrape le retard au lieu de le garder, le regard qui quitte l'axe au moment précis où le corps en a besoin, la dernière temps qui précipite la suivante. Ces erreurs ne sont pas des fautes morales ; ce sont des signaux. Elles indiquent quel étage a commencé à empiéter sur un autre. Les corriger, c'est restaurer la frontière, pas ajouter de la force.
+
+Enfin, la phrase de huit temps a refermé la partie sur une idée simple : le motif n'est pas la phrase. Huit temps offrent un cadre suffisant pour qu'un décalage se mette en place, se développe et revienne. C'est la plus petite unité dans laquelle une polyrythmie peut raconter quelque chose. En dessous, on fait de l'exercice ; au-dessus, on commence à composer. Les quarante fiches du livre se tiennent toutes, d'une manière ou d'une autre, dans cette fenêtre de huit temps.
+
+### Le groupe : architecture et écoute
+
+La cinquième partie a changé d'échelle sans changer de principe. Ligne et V, cercle, blocs, appels-réponses : quatre dispositifs, quatre manières de répartir le même rythme entre plusieurs corps. La synchronisation y est traitée comme un cas particulier du décalage, et non comme sa contraire. Dans une ligne, deux danseurs peuvent être « ensemble » tout en étant à des niveaux différents ; dans un V, l'un peut porter l'attaque et l'autre la résonance. L'essentiel est que chacun sache ce qu'il garde et ce qu'il cède.
+
+Le cercle m'a particularly occupé, parce qu'il est souvent compris comme une figure décorative. Centre vide, retours, appels : le cercle est en réalité un dispositif d'écoute. Le rythme y revient à son point de départ sous une forme modifiée, et personne ne le possède vraiment. C'est peut-être le lieu où la notion de « compte propre » devient la plus intéressante : dans un cercle, le compte propre de chacun est indispensable à la tenue du compte commun. Si tout le monde attend le voisin, le cercle s'effondre ; si tout le monde s'écoute, il tourne.
+
+Les blocs ont apporté la densité et le contraste, le déplacement collectif, la masse qui se déplace sans que personne ne semble la pousser. Les appels-réponses, enfin, ont transformé la polyrythmie en dialogue. J'ai aimé ce glissement : le groupe cesse d'être un ensemble de corps alignés pour devenir une conversation où la réponse n'est pas une copie de l'appel, mais une autre hauteur du même rythme.
+
+### Le studio multiplié : canon, miroir, catalogue
+
+La dernière partie a ouvert le livre sur ce qui se passe quand on enregistre, répète et diffuse le travail. Le canon — le même mouvement n'arrive jamais au même moment — a été l'occasion de montrer que le décalage peut être organisé sans être figé. Un canon bien réglé ne ressemble pas à une vague mécanique ; il ressemble à une pensée qui traverse plusieurs corps les uns après les autres.
+
+Le miroir a introduit la symétrie, la dissymétrie et le renvoi. J'ai pris soin de ne pas en faire une simple question de gauche et de droite : le miroir est un outil de comparaison, et la dissymétrie est souvent plus parlante que la symétrie parfaite. Un renvoi imparfait garde une trace de celui qui l'a produit, et c'est précisément cette trace qui rend la scène vivante.
+
+La grille des quarante fiches en version groupe a ensuite fait le pont entre le solo et le collectif. Chaque fiche pouvait être lue à trois échelles : pour soi, à deux, pour un groupe entier. Cette possibilité est, à mes yeux, la raison d'être de la collection Cadence. Une fiche n'est pas une chorégraphie imposée ; c'est une structure suffisamment solide pour accueillir des interprétations différentes et suffisamment souple pour ne pas les écraser.
+
+Les prompts prêts à copier terminent l'ouvrage. Je les ai voulus courts, utilisables tels quels, mais ne sont pas des formules magiques : ils donnent une consigne, pas un résultat. Leur utilité est de faire gagner quelques secondes de formulation au studio, pour que ces secondes soient rendues au mouvement lui-même. Un bon prompt est celui que l'on oublie dès que le corps a compris.
+
+### Ce que ce livre ne promet pas
+
+Je préfère le dire clairement, sans détour : ce livre ne promet aucune maîtrise garantie, aucune transformation rapide, aucune progression linéaire. Il ne promet pas que quarante fiches feront de vous un danseur accompli, ni que huit temps suffiront à résoudre une difficulté installée depuis des années. Il ne promet pas non plus que la polyrythmie deviendra « facile ». Elle restera exigeante, et c'est très bien ainsi.
+
+Ce que je peux dire, c'est que les outils présentés ici sont fiables dans un sens modeste : ils sont vérifiables. On peut les tester, les contredire, les adapter, les abandonner. Si un exercice ne produit rien chez vous, ce n'est pas vous qui avez tort, c'est peut-être l'exercice qui n'est pas le bon pour votre corps à ce moment-là. Le livre propose des chemins, il ne trace pas de destin. Je me méfie des méthodes qui promettent un résultat avant même d'avoir demandé au lecteur ce qu'il cherche. La danse ne se laisse pas presser, et toute promesse de rendement rapide en matière de corps mérite d'être accueillie avec prudence.
+
+Il faut aussi rappeler une évidence que l'on oublie facilement devant une vidéo : l'écart entre ce que l'on voit et ce que l'on fait est normal. Regarder une polyrythmie bien tenue donne l'impression de simplicité. La produire donne l'impression de difficulté. Ces deux impressions sont vraies en même temps, et elles ne se rejoignent que par la répétition patiente, sans drame et sans complaisance.
+
+### Perspectives : ce que les trois étages peuvent encore apprendre
+
+Le travail entamé ici reste ouvert sur plusieurs côtés. Le premier concerne la pédagogie. Les trois étages offrent un vocabulaire commun qui pourrait être utilisé bien au-delà de la danse afro-contemporaine : tout enseignement du mouvement se heurte à la question de savoir comment parler de plusieurs choses à la fois sans perdre l'auditeur. Sol, médian, haut donnent une grille de description relativement neutre. Elle ne juge pas, elle situe. Je souhaite qu'elle continue d'être employée, discutée, critiquée par des professeurs qui en feront un usage différent du mien.
+
+Le deuxième côté concerne la notation. Nous manquons de moyens simples pour écrire un décalage. Nous savons assez bien noter une succession de pas ; nous savons mal noter un retard qui se transforme. La courbe θ(t) est une première réponse, encore rudimentaire. J'imagine volontiers des outils plus visuels, des bandes superposées, des tracés qui montreraient comment un épaulement se déphase progressivement d'un appui. Ce ne serait pas une fin en soi : une notation ne remplace jamais le corps, mais elle permet de garder une trace d'un état que la mémoire efface vite.
+
+Le troisième côté touche à l'enregistrement et à la relecture. Le catalogue vidéo est devenu un compagnon naturel de ce type de travail, à condition de ne pas le transformer en juge. Une vidéo montre ce qui a été capté, pas ce qui a été ressenti. Elle peut révéler une épaule trop haute, mais elle ne dira jamais pourquoi elle l'était. L'enjeu des prochaines années sera, je crois, de faire coexister la précision de l'image et l'incertitude légitime du ressenti. La collection Cadence gagnera à être relue comme un ensemble de questions filmées plutôt que comme une série de modèles à recopier.
+
+Un quatrième chemin enfin me semble particulièrement fertile : celui de la polyrythmie sans hiérarchie. Dans beaucoup de pratiques, un étage commande et les autres obéissent — le pied mène, le bassin suit, les épaules décorent. Rien n'interdit d'inverser la responsabilité. Que se passe-t-il si l'épaule donne le compte et que le pied répond ? Si le regard ouvre la phrase et que le bassin la confirme ? Les fiches de ce livre sont écrites dans un sens, mais elles gagnent à être relues à l'envers. C'est là, je pense, que se trouve une bonne partie de leur avenir.
+
+### Le contre-champ comme éthique
+
+Je voudrais revenir une dernière fois sur le contre-champ, parce qu'il dépasse largement le cadre d'un exercice de compte. Compter en contre-champ, c'est accepter de ne pas être au point que l'on croit être le bon. C'est tenant une pulsation pendant que l'autre avance, sans chercher à la rattraper à tout prix. Cette posture a quelque chose à voir avec la manière dont on écoute un partenaire, un groupe, une musique qui résiste.
+
+Dans le studio, le contre-champ sert souvent de correcteur d'attitude. Quand un danseur se décourage parce qu'il « n'arrive pas à suivre », je préfère lui demander de rester un peu en retrait, de garder son compte propre et de laisser le reste venir à lui. Le retard n'est pas un échec tant qu'il a une forme. Il devient un échec seulement lorsqu'on le nie, ou lorsqu'on le comble en abandonnant l'écoute. C'est cette idée que je voudrais laisser au lecteur comme un outil de vie autant que de danse : on peut être en décalage et rester juste, à condition de savoir où l'on se tient.
+
+Cela vaut aussi pour la lecture de ce livre. Si une page vous a paru obscure, si une fiche vous a résisté, si une consigne vous a semblé inutile, vous n'avez pas manqué la leçon. Vous étiez simplement dans votre contre-champ. Revenez-y plus tard, avec un autre niveau d'attention, et la même phrase dira autre chose. Un texte de pédagogie ne se lit pas comme un roman : il se relit comme on répète, par couches successives.
+
+### Mot final au lecteur
+
+J'écris ces dernières lignes sans conclusions triomphales. Je n'ai pas refermé un système ; j'ai proposé une manière de regarder. Si ce livre vous a été utile, ce ne sera pas parce qu'il vous aura donné des réponses toutes faites, mais parce qu'il vous aura aidé à formuler de meilleures questions devant votre propre mouvement : où est mon appui ? Quel étage commande en ce moment ? Qu'est-ce que je retiens, et qu'est-ce que je laisse partir ? Quelle image le spectateur reçoit-il, et est-ce bien celle que je voulais donner ?
+
+Il y a une phrase que je pourrais répéter à l'infini, et qui résume tout ce que j'ai voulu transmettre : ne cherchez pas à tout faire en même temps, cherchez à ne rien confondre. La polyrythmie naît de cette lucidité tranquille. Elle ne demande pas plus de force, elle demande plus de précision dans l'écoute. Trois étages, un seul rythme : si vous ne retenez que cela de ces quarante fiches, vous aurez retenu l'essentiel.
+
+Alors prenez une fiche — n'importe laquelle, la plus simple en apparence — et ne cherchez pas à la « réussir ». Cherchez seulement à entendre les trois hauteurs du même battement. Le pied d'abord. Puis le bassin qui répond sans le copier. Puis l'épaule qui arrive quand elle veut, avec son retard bien à elle. Le reste viendra, ou ne viendra pas encore, et cela n'a pas d'importance. Ce qui compte, c'est que le rythme ait trouvé trois endroits pour habiter sans se rompre.
+
+Merci d'avoir parcouru ce livre avec votre corps autant qu'avec vos yeux. Je l'ai écrit pour être pris en main, taché, annoté, contredit et remis sur le plan de travail. Les pages ne dansent pas ; c'est vous qui le faites. Et si, en fermant ce livre, vous entendez le sol vous répondre, alors il aura rempli son office. Répondez-lui à votre tour, à votre hauteur, dans votre temps — même en contre-champ. C'est encore de la danse, et c'est peut-être la plus belle.

@@ -153,7 +153,7 @@ On raconte souvent les reconversions comme des histoires de révélation. Untel 
 
 Mais pour la grande majorité des gens — et probablement pour vous qui lisez ces lignes — le déclic n'est pas un événement. C'est une accumulation. C'est la centième réunion inutile qui vous fait soupirer. C'est le millième mail auquel vous répondez en pilote automatique. C'est le jour où vous réalisez que vous ne vous souvenez plus de la dernière fois où vous avez appris quelque chose. C'est le moment où un ami vous demande « ça va ? » et où, pour la première fois, vous n'arrivez pas à dire « oui » sans que votre voix tremble.
 
-Cette accumulation est plus difficile à reconnaître qu'un év��nement spectaculaire, parce qu'elle ne vous donne pas la permission de changer. Il n'y a pas de « raison valable ». Pas de licenciement pour vous libérer de votre engagement. Pas de maladie pour vous obliger à repenser vos priorités. Juste une lente érosion. Et c'est précisément ce qui la rend plus dangereuse : on s'habitue à l'érosion. On la normalise. On se dit que c'est ça, la vie adulte. Que c'est ça, travailler.
+Cette accumulation est plus difficile à reconnaître qu'un événement spectaculaire, parce qu'elle ne vous donne pas la permission de changer. Il n'y a pas de « raison valable ». Pas de licenciement pour vous libérer de votre engagement. Pas de maladie pour vous obliger à repenser vos priorités. Juste une lente érosion. Et c'est précisément ce qui la rend plus dangereuse : on s'habitue à l'érosion. On la normalise. On se dit que c'est ça, la vie adulte. Que c'est ça, travailler.
 
 Non. Ce n'est pas ça. Travailler ne devrait pas être une lente extinction. Et vous n'avez pas besoin d'une raison spectaculaire pour décider que ça suffit.
 

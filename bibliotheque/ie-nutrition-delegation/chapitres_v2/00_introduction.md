@@ -126,7 +126,7 @@ Lorsque vous n'aurez plus à dépenser une énergie folle pour décider de ce qu
 
 Vous êtes sur le point de découvrir comment concevoir un système qui choisit à votre place, qui vous protège de vos propres failles, et qui vous ramène, inlassablement, vers votre équilibre.
 
-Oubliez la volonté. Oubliez la culpabilité. Il est temps de devenir l'architecte de votre propre vie. Tournez la page, et commençons �� bâtir.
+Oubliez la volonté. Oubliez la culpabilité. Il est temps de devenir l'architecte de votre propre vie. Tournez la page, et commençons à bâtir.
 
 ## Chapitre 1 – L'illusion du choix quotidien
 

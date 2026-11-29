@@ -38,7 +38,7 @@ L'ordre nous rassure. Il réduit la charge cognitive de l'instant présent. Mais
 
 ### L'anatomie de l'échec : pourquoi la prévisibilité nous trahit
 
-Pour comprendre pourquoi la mémoire planifiée est intrinsèquement vouée à l'échec dans le monde réel, il faut observer le cerveau non pas comme un disque dur passif, mais comme une machine à prédire. Le cerveau humain est un organe qui déteste l'incertitude et qui cherche constamment �� économiser de l'énergie en anticipant ce qui va suivre.
+Pour comprendre pourquoi la mémoire planifiée est intrinsèquement vouée à l'échec dans le monde réel, il faut observer le cerveau non pas comme un disque dur passif, mais comme une machine à prédire. Le cerveau humain est un organe qui déteste l'incertitude et qui cherche constamment à économiser de l'énergie en anticipant ce qui va suivre.
 
 Lorsque vous étudiez de manière séquentielle et prévisible — par exemple, en révisant tous les problèmes de mathématiques de type A, puis tous ceux de type B, puis tous ceux de type C — votre cerveau ne s'embarrasse pas à encoder la nature profonde du problème. Il encode simplement la séquence. Il apprend que après un problème A, vient un autre problème A. Il n'apprend pas à *identifier* la nature du problème, il apprend à *exécuter* la procédure qui suit la précédente. C'est ce que la science cognitive appelle le piège de la spécificité de l'encodage et de la dépendance au contexte.
 

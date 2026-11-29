@@ -48,7 +48,7 @@ Vous décidez, et dans ce geste, deux choses se produisent simultanément : vous
 
 Le sous-titre du livre évoque une trahison. Il faut en dire un mot, parce que le mot est fort, et qu'il est choisi délibérément.
 
-Vos décisions ne vous trahissent pas au sens où elles vous mentiraient ouvous manipuleraient. Elles vous trahissent au sens où elles révèlent quelque chose que vous auriez préfér�� garder dissimulé — y compris à vous-même. Elles trahissent votre peur là où vous croyiez exprimer votre ambition. Elles trahissent votre dépendance à l'approbation là où vous croyiez affirmer votre indépendance. Elles trahissent une blessure ancienne là où vous croyiez faire un choix d'opportunité. Elles trahissent un mécanisme de défense là où vous croyiez suivre un plan.
+Vos décisions ne vous trahissent pas au sens où elles vous mentiraient ouvous manipuleraient. Elles vous trahissent au sens où elles révèlent quelque chose que vous auriez préféré garder dissimulé — y compris à vous-même. Elles trahissent votre peur là où vous croyiez exprimer votre ambition. Elles trahissent votre dépendance à l'approbation là où vous croyiez affirmer votre indépendance. Elles trahissent une blessure ancienne là où vous croyiez faire un choix d'opportunité. Elles trahissent un mécanisme de défense là où vous croyiez suivre un plan.
 
 Cette trahison n'est pas dramatique. Elle est ordinaire. Elle se produit dans des décisions banales : le soir où vous annulez un projet par « prudence » et où cette prudence ressemble étrangement à la peur d'échouer devant les autres. Le matin où vous acceptez une offre pour « la sécurité » alors que votre corps se rétracte à l'idée d'y aller. Le moment où vous achetez quelque chose de cher non pas parce que vous en avez besoin, mais parce que la possession dit de vous quelque chose que vos mots ne disent pas.
 
@@ -148,7 +148,7 @@ La dernière partie vous ramène au terrain des opérations : la décision telle
 
 Je ne vous promets pas que vous déciderez parfaitement. Il n'existe pas de décision parfaite, et courir après cette idée est elle-même une erreur décisionnelle classique.
 
-Je vous propose quelque chose de plus réaliste et, je crois, de plus précieux : **la fin de l'inconscience d��cisionnelle.**
+Je vous propose quelque chose de plus réaliste et, je crois, de plus précieux : **la fin de l'inconscience décisionnelle.**
 
 À partir de ce livre, vous ne déciderez peut-être pas différemment tout de suite. Mais vous saurez pourquoi vous décidez. Vous verrez le miroir se tendre devant vous au moment même du choix. Vous sentirez l'aimant tirer, et vous pourrez choisir de le suivre ou de le contrer — ce qui n'est pas la même chose que de l'ignorer. Vous apprendrez à distinguer la peur de la prudence, le désir de l'intérêt, l'habitude de la valeur, l'image de l'identité.
 

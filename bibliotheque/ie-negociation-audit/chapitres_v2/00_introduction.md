@@ -30,7 +30,7 @@ Imaginez la scène. Une salle de réunion vitrée, l'air conditionné qui bourdo
 
 C'est un mythe. Et c'est un mythe dangereux.
 
-Une maxime souvent attribuée à Peter Drucker, le père du management moderne, affirme avec une simplicité désarmante : « Ce qui ne peut être mesuré ne peut ��tre géré. » Pourtant, lorsqu'il s'agit de négocier — c'est-à-dire de gérer l'interaction humaine la plus complexe et la plus déterminante pour la création de valeur en affaires — la grande majorité des professionnels abandonnent toute rigueur de mesure. Ils entrent en salle comme des artistes improvisateurs, espérant que l'inspiration les sauvera. Ils comptent sur leur expérience, sur leur « feeling », sur leur capacité à lire le langage corporel ou à placer une anecdote bien sentie.
+Une maxime souvent attribuée à Peter Drucker, le père du management moderne, affirme avec une simplicité désarmante : « Ce qui ne peut être mesuré ne peut être géré. » Pourtant, lorsqu'il s'agit de négocier — c'est-à-dire de gérer l'interaction humaine la plus complexe et la plus déterminante pour la création de valeur en affaires — la grande majorité des professionnels abandonnent toute rigueur de mesure. Ils entrent en salle comme des artistes improvisateurs, espérant que l'inspiration les sauvera. Ils comptent sur leur expérience, sur leur « feeling », sur leur capacité à lire le langage corporel ou à placer une anecdote bien sentie.
 
 Mais l'improvisation a un coût exorbitant : elle laisse de la valeur sur la table, elle crée des accords fragiles qui s'effondrent à la première secousse du réel, et elle transforme la négociation en une épreuve d'endurance émotionnelle plutôt qu'en un processus d'ingénierie stratégique.
 
@@ -126,7 +126,7 @@ En tournant la page de cette introduction, vous vous apprêtez à abandonner une
 
 Ce livre vous demandera de la rigueur. Il vous demandera de créer des tableaux, de remplir des matrices, de chronométrer des séquences, de rédiger des comptes-rendus structurés et de confronter vos intuitions à la froide réalité des faits. Vous pourriez trouver cela fastidieux au début. C'est normal. L'apprentissage d'une nouvelle discipline cognitive ressemble toujours à l'apprentissage d'un nouveau langage ou à la maîtrise d'un instrument de musique complexe : les premiers accords sont maladroits, la charge mentale est élevée.
 
-Mais très vite, la mécanique s'intègre. Ce qui vous semblait être une contrainte deviendra votre seconde nature. Vous entrerez dans les salles de réunion, les conférences tél��phoniques et les face-à-face tendus avec la sérénité de celui qui sait exactement où regarder, quoi écouter et comment mesurer. Vous ne verrez plus des adversaires essayant de vous vaincre ; vous verrez des systèmes de contraintes et d'intérêts qui attendent d'être audités, captés, bouclés.
+Mais très vite, la mécanique s'intègre. Ce qui vous semblait être une contrainte deviendra votre seconde nature. Vous entrerez dans les salles de réunion, les conférences téléphoniques et les face-à-face tendus avec la sérénité de celui qui sait exactement où regarder, quoi écouter et comment mesurer. Vous ne verrez plus des adversaires essayant de vous vaincre ; vous verrez des systèmes de contraintes et d'intérêts qui attendent d'être audités, captés, bouclés.
 
 La table est dressée. Les registres sont ouverts. Il est temps de commencer l'audit.
 
