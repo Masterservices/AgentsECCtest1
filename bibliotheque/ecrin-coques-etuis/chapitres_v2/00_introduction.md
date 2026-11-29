@@ -72,7 +72,7 @@ J'ai écrit ce livre en pensant à six lecteurs, et il est probable que vous soy
 
 **Le designer produit et l'étudiant en design.** Vous y trouverez un cas d'école complet : un objet petit, contraint, à faible complexité mécanique, mais d'une richesse surprising en arbitrages. Peu de sujets permettent d'aborder autant de dimensions — ergonomie, matériaux, coût, récit, image — sur un périmètre aussi maniable.
 
-**Le maker, l'artisan, l'atelier.** Cuir, bois, textile, céramique, liège, résines biosourcées : vous avez un savoir-faire et vous cherchez un débouché当代. Plusieurs fiches sont pensées pour une fabrication en petite série, avec un outillage accessible et des temps de main-d'œuvre assumés.
+**Le maker, l'artisan, l'atelier.** Cuir, bois, textile, céramique, liège, résines biosourcées : vous avez un savoir-faire et vous cherchez un débouché contemporain. Plusieurs fiches sont pensées pour une fabrication en petite série, avec un outillage accessible et des temps de main-d'œuvre assumés.
 
 **L'entrepreneur et la petite marque.** Vous cherchez une collection cohérente, un récit, un positionnement, une grille de prix, des canaux. Les parties III et V sont faites pour vous, avec l'exigence de lucidité qui accompagne tout projet commercial.
 
