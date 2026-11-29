@@ -114,4 +114,6 @@ J’ai cherché, tout au long de ces pages, à rendre cette phrase intelligible 
 
 Si, après avoir fermé ce livre, vous regardez un plan fameux en vous surprenant à deviner le sens de variation de la focale, à repérer l’élément resté immobile et à sentir pourquoi l’arrière-plan vous inquiète, alors cet ouvrage aura atteint son but. Il n’aura pas créé votre regard. Il l’aura simplement rendu plus attentif.
 
+Une règle vaut pour tous les prompts de ce livre : chaque personne filmée est un adulte fictif. Ajoutez *adult* à la description du sujet et *child, teenager, minor* à votre prompt négatif, même lorsque l'exemple ne le répète pas.
+
 Bienvenue dans *Le Zoom Compensé*.

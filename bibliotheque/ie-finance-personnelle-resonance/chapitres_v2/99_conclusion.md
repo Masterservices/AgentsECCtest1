@@ -2,7 +2,7 @@
 
 Avant le début d'un concert symphonique, l'orchestre offre toujours le même spectacle : une cacophonie apparente. Les violons s'accordent, les cuivres testent leur souffle, les percussions résonnent de manière désordonnée. C'est le bruit de fond, la dissonance inévitable avant que l'harmonie ne prenne le relais. Puis, le hautbois joue un seul « La ». Le diapason est frappé. L'onde se propage, et, un par un, chaque instrument s'aligne sur cette fréquence pure. Le chaos s'efface pour laisser place à la musique.
 
-Lorsque nous avons entamé ce voyage ensemble, vos finances ressemblaient probablement à cet orchestre en train de s'accorder. Les flux de trésorerie se croisaient sans se voir, les émotions dictaient des dépenses impulsives, et le bruit de fond du marketing moderne venait perturber votre écoute intérieure. Vous cherchiez la discipline, la rigueur, la contrainte. Mais comme nous l'avons découvert tout au long de ces pages, la v��ritable maîtrise de l'argent ne réside pas dans la force brute de la volonté. Elle réside dans la résonance.
+Lorsque nous avons entamé ce voyage ensemble, vos finances ressemblaient probablement à cet orchestre en train de s'accorder. Les flux de trésorerie se croisaient sans se voir, les émotions dictaient des dépenses impulsives, et le bruit de fond du marketing moderne venait perturber votre écoute intérieure. Vous cherchiez la discipline, la rigueur, la contrainte. Mais comme nous l'avons découvert tout au long de ces pages, la véritable maîtrise de l'argent ne réside pas dans la force brute de la volonté. Elle réside dans la résonance.
 
 En arrivant au terme de cet ouvrage, mon intention n'est pas de vous laisser avec une simple liste de tâches à cocher, mais de vous confier une nouvelle manière d'écouter le monde et votre propre vie. L'Effet Diapason n'est pas une méthode figée ; c'est une posture, une philosophie vibratoire qui transforme votre rapport à l'abondance. Il est temps de dresser le bilan de cette transformation silencieuse et d'ouvrir les perspectives de votre avenir financier.
 
@@ -104,7 +104,7 @@ Nous y sommes. Vous approchez de la dernière ligne de cet ouvrage, mais vous n'
 
 Que faire, là, tout de suite, au moment de fermer ce livre et de le poser sur la table ?
 
-Ne cherchez pas à tout révolutionner ce soir. L'enthousiasme est une onde à haute fréquence mais à très courte durée de vie ; il s'épuise vite et laisse place à la fatigue et à l'abandon. Ne tombez pas dans le piège classique de vouloir redessiner l'intégralité de votre architecture financi��re en une seule nuit de fièvre, pour ensuite tout laisser à l'abandon la semaine suivante.
+Ne cherchez pas à tout révolutionner ce soir. L'enthousiasme est une onde à haute fréquence mais à très courte durée de vie ; il s'épuise vite et laisse place à la fatigue et à l'abandon. Ne tombez pas dans le piège classique de vouloir redessiner l'intégralité de votre architecture financière en une seule nuit de fièvre, pour ensuite tout laisser à l'abandon la semaine suivante.
 
 Choisissez simplement une action. Une seule. Une micro-impulsion.
 

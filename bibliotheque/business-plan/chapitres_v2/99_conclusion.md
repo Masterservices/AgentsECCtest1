@@ -26,7 +26,7 @@ Le deuxième apport est le passage du canvas à la mécanique de revenus. Le Bus
 
 La notion d'unité de compte, d'*Unit Economics*, a été au cœur de cette transition. Comprendre ce qu'un client vous rapporte réellement sur toute sa durée de vie (LTV) et ce qu'il vous coûte réellement à acquérir (CAC), ce n'est pas un exercice réservé aux startups tech. Un artisan, un cabinet de conseil, un distributeur, un industriel : tous disposent d'une unité de compte — un client, une commande, un référencement, une machine, un mètre carré — dont la rentabilité décide de la survie de l'entreprise.
 
-J'ai insisté sur le fait que ces ratios ne sont pas des ornements de pitch deck. Ce sont des diagnostics. Un ratio LTV/CAC inf��rieur à 3 dans un modèle grand public n'est pas une mauvaise nouvelle : c'est un signal. Un délai de remboursement du CAC supérieur à 18 mois n'est pas un détail de trésorerie : c'est un risque existentiel. Les décideurs ne jugent pas vos ambitions ; ils jugent votre compréhension de vos propres mécaniques.
+J'ai insisté sur le fait que ces ratios ne sont pas des ornements de pitch deck. Ce sont des diagnostics. Un ratio LTV/CAC inférieur à 3 dans un modèle grand public n'est pas une mauvaise nouvelle : c'est un signal. Un délai de remboursement du CAC supérieur à 18 mois n'est pas un détail de trésorerie : c'est un risque existentiel. Les décideurs ne jugent pas vos ambitions ; ils jugent votre compréhension de vos propres mécaniques.
 
 #### 3. Le storytelling financier n'est pas un ornement, c'est une infrastructure
 

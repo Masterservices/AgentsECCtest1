@@ -42,7 +42,7 @@ La cinquième partie a fait entrer le temps et le point de vue. À l'arrêt, le 
 
 En marche, la description devient une suite d'états : appui, passage, propulsion, puis retour du bras opposé. La ceinture pelvienne tourne, la ceinture scapulaire tourne en sens inverse, la tête cherche à garder le regard horizontal. Une phrase comme « bras gauche en avant quand la jambe droite est en avant, regard horizontal, bassin tourné de dix degrés vers la droite » contient plus de mouvement qu'une longue description d'allure « dynamique ».
 
-Les angles de vue ont ensuite montré que chaque caméra sélectionne ses repères. La face révèle les horizontales et la symétrie; le trois quarts révèle la profondeur et la torsion ; le profil révèle les courbes cervicale et lombaire, le menton, le talon ; le dos révèle les omoplates, les sillons, les mollets ; la contre-plongée raccourcit les jambes, agrandit la mâchoire, expose les narines et les clavicules. Un prompt qui omet le point de vue laisse le modèle choisir à notre place.
+Les angles de vue ont ensuite montré que chaque caméra sélectionne ses repères. La face révèle les horizontales et la symétrie； le trois quarts révèle la profondeur et la torsion ; le profil révèle les courbes cervicale et lombaire, le menton, le talon ; le dos révèle les omoplates, les sillons, les mollets ; la contre-plongée raccourcit les jambes, agrandit la mâchoire, expose les narines et les clavicules. Un prompt qui omet le point de vue laisse le modèle choisir à notre place.
 
 L'éclairage, les valeurs et les matières sont venus fermer cette partie. Une lumière principale, une lumière de remplissage, un liseré : ces trois seconds mots suffisent à séparer les plans. Les valeurs disent quel volume avance et quel volume recule. Les matières — peau, tissu, cheveux, métal — changent la qualité des contours. Un corps décrit est toujours un corps vu de quelque part et éclairé d'une certaine façon. L'oublier, c'est confier la moitié de l'image au hasard.
 
@@ -70,7 +70,7 @@ Le canon de huit têtes est une convention, et il faut le dire clairement. Il vi
 
 Ce livre n'est pas un manuel médical. Il ne pose pas de diagnostic, ne propose pas de protocole thérapeutique et ne doit pas être utilisé pour des décisions de santé, d'identification ou de vérification d'image. Pour cela, seul un professionnel habilité est compétent. Les images générées, elles, peuvent comporter des distorsions même avec une consigne soigneuse : vérification et esprit critique restent nécessaires.
 
-Il faut aussi se méfier de la sur-spécification. Une consigne trop dense peut produire une image raide, où chaque repère est respect�� mais où le corps perd son naturel. Parfois, deux repères bien choisis suffisent. La grille est un service rendu à l'œil, pas un filet. Une carte n'est pas le territoire : elle permet de s'orienter, elle ne remplace pas la marche.
+Il faut aussi se méfier de la sur-spécification. Une consigne trop dense peut produire une image raide, où chaque repère est respecté mais où le corps perd son naturel. Parfois, deux repères bien choisis suffisent. La grille est un service rendu à l'œil, pas un filet. Une carte n'est pas le territoire : elle permet de s'orienter, elle ne remplace pas la marche.
 
 Les fiches C ne remplacent pas la pratique du dessin, l'étude de l'anatomie, ni l'observation directe. Elles les rendent plus conscientes. C'est tout, et c'est déjà beaucoup.
 

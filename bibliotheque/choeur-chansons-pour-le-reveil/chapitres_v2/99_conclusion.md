@@ -14,7 +14,7 @@ La leçon qui se dégage de cette architecture tient en une phrase : le tempo n'
 
 ### Le refrain pré-conscient, encore une fois
 
-Si un seul concept devait rester de ce livre, ce serait peut-être celui du refrain pré-conscient. Avant le raisonnement, avant le « il faut que je me lève », il y a une courbe mélodique que l'oreille reconnaît. Elle n'a pas besoin de paroles complexes. Elle a besoin d'un intervalle, d'une respiration, d'un retour. Un refrain n'impose pas un sens ; il rend le sens possible. Il dit : nous sommes déjà ici, encore une fois, et cela suffit.
+Si un seul概念devait rester de ce livre, ce serait peut-être celui du refrain pré-conscient. Avant le raisonnement, avant le « il faut que je me lève », il y a une courbe mélodique que l'oreille reconnaît. Elle n'a pas besoin de paroles complexes. Elle a besoin d'un intervalle, d'une respiration, d'un retour. Un refrain n'impose pas un sens ; il rend le sens possible. Il dit : nous sommes déjà ici, encore une fois, et cela suffit.
 
 C'est pourquoi j'ai insisté, dans les chapitres consacrés aux chansons, sur la répétition sans lassitude. Le matin n'a pas envie d'une nouveauté permanente. Il a envie d'un repère qui revient. Les quarante chansons originales ne cherchent pas à étonner ; elles cherchent à être reconnues. Certaines ne tiennent que sur trois notes. Ce n'est pas une faiblesse : c'est une économie de moyens adaptée à une conscience encore engourdie. Le vide autour de la mélodie compte autant que la mélodie elle-même. Le silence entre deux reprises est une chambre dans la chambre.
 
@@ -30,7 +30,7 @@ Cette attention au vocabulaire ouvre une perspective que je n'avais qu'esquissé
 
 ### Diriger l'IA sans lui céder la dernière mesure
 
-Le chapitre consacré au prompt musical était le plus technique, mais il prolonge le même geste. Demander à une IA générative « une chanson motivationnelle pour le matin », c'est obtenir une chanson déjà entendue cent fois : énergique, brillante, un peu creuse. Diriger l'IA, c'est au contraire lui donner une contrainte précise : un tempo de 72 BPM, une tessiture basse, trois images domestiques, un refrain de quatre mesures, un dernier couplet qui se tait presque. Le prompt n'est pas une formule magique ; c'est une partition d'intentions.
+Le chapitre consacré au prompt musical était le plus technique, mais il prolonge le même geste. Demander à une IA générative « une chanson motivationnelle pour le matin », c'est obtenir une chanson déjà entendue cent fois : énergique, brillante, un peu creuse. Diriger l'IA, c'est au contraire lui donner une contrainte précise : un tempo de 72 BPM, une tessiture basse, trois images domestiques, un refrain de quatre mesures, un最后一个 couplet qui se tait presque. Le prompt n'est pas une formule magique ; c'est une partition d'intentions.
 
 J'ai appris à considérer l'outil comme un instrument et non comme un auteur. Il propose, il accélère, il offre des variantes. Mais il ne sait pas ce que votre parquet vous dit à six heures. Il ne sait pas que votre café a un goût de noisette, ni que votre chambre est fraîche en hiver. Le dernier millimètre — celui qui fait qu'une phrase vous regarde — reste entre vos mains. C'est pourquoi je n'ai jamais présenté les prompts comme des recettes garantes d'un résultat. On obtient parfois une belle ébauche, parfois un rebut, parfois un seul accord à garder. Le travail d'écriture consiste autant à choisir qu'à produire.
 

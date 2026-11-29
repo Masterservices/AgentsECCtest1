@@ -34,7 +34,7 @@ La réponse ne peut être uniquement défensive. Elle est structurelle : choisir
 
 Un sol s'use. Il s'érode, se compacte, s'appauvrit, se déséquilibre. Il peut aussi se reconstruire — lentement, avec méthode. La différence entre ces deux trajectoires n'est pas une question de morale, c'est une question de pratiques répétées dans le temps. Labour systématique sans apport organique, travail du sol humide, monoculture sans couverture, usage mal dosé des intrants : chaque décision prise indépendamment des autres creuse lentement un déficit. À l'inverse, matière organique incorporée, couverts végétaux, rotations réfléchies, réduction du travail du sol là où elle est pertinente : chaque décision raisonnable accumule un capital.
 
-Ce capital a une traduction économique que l'on sous-estime trop souvent : un sol vivant retient mieux l'eau, rend plus régulier les rendements, réduit parfois la dépendance aux engrais de synthèse, améliore la structure — donc la travailabilité —, et peut soutenir la qualité des produits, elle-même facteur de différenciation commerciale. Le sol n'est pas un poste de coût : c'est un actif de bilan, m��me s'il n'apparaît pas dans les colonnes habituelles.
+Ce capital a une traduction économique que l'on sous-estime trop souvent : un sol vivant retient mieux l'eau, rend plus régulier les rendements, réduit parfois la dépendance aux engrais de synthèse, améliore la structure — donc la travailabilité —, et peut soutenir la qualité des produits, elle-même facteur de différenciation commerciale. Le sol n'est pas un poste de coût : c'est un actif de bilan, même s'il n'apparaît pas dans les colonnes habituelles.
 
 ### La rentabilité, condition de survie et de choix
 

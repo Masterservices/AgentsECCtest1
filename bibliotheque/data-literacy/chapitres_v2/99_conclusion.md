@@ -98,7 +98,7 @@ Cette transition prend du temps. Elle se heurtera à des résistances. Certains 
 
 ### L'héritage de vos choix
 
-Au crépuscule de cette réflexion, je vous invite à prendre de la hauteur. Qu'est-ce qu'une décision, au fond ? C'est le point de bascule où l'intention rencontre le monde réel. Chaque choix que vous faites, éclairé ou non, modifie imperceptiblement la trajectoire de votre entreprise, de votre carri��re, et par extension, de la société.
+Au crépuscule de cette réflexion, je vous invite à prendre de la hauteur. Qu'est-ce qu'une décision, au fond ? C'est le point de bascule où l'intention rencontre le monde réel. Chaque choix que vous faites, éclairé ou non, modifie imperceptiblement la trajectoire de votre entreprise, de votre carrière, et par extension, de la société.
 
 Les données nous offrent le privilège inouï de réduire l'angle mort de notre ignorance. Elles nous permettent de voir les conséquences de nos actions passées et de modéliser les répercussions de nos choix futurs. Mais cette clarté accrue s'accompagne d'une responsabilité accrue. Si nous avons les outils pour comprendre l'impact environnemental de notre chaîne logistique, l'effet de nos algorithmes sur la polarisation sociale, ou les conséquences à long terme de nos politiques de ressources humaines, alors nous n'avons plus l'excuse de l'ignorance.
 

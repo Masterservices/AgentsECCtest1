@@ -30,7 +30,7 @@ Placer. Mettre des contrepoids là où la charge risque de s'accumuler. Un autre
 
 Mesurer. Distinguer la pression de l'amour. Lire les cases de la fiche sans chercher un coupable. Remarquer le soufflet bloqué, le contrepoids devenu poids mort, la vigilance qui s'est transformée en contrôle.
 
-Laisser. Ne pas confondre laisser faire et laisser respirer. Laisser le mouvement advenir dans un cadre qui tient. Laisser le signal faible parler avant qu'il ne devienne un signal fort. Laisser la reprise succéder au raté sans drame supplémentaire.
+Laisser. Ne pas confondre laisser faire et laisser respirer. Laisser le mouvement advenir dans un cadre qui tient. Laisser le signal faible parler avant qu'il ne devienne un信号 fort. Laisser la reprise succéder au raté sans drame supplémentaire.
 
 Entretenir. Réécrire la carte quand la masse change. Effacer ce qui n'est plus juste. Accepter que l'architecture soit vivante, donc perfectible, donc à reprendre.
 

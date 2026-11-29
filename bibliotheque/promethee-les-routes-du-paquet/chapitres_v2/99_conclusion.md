@@ -26,7 +26,7 @@ La résolution est une traversée. Le résolveur récursif ne connaît pas tout 
 
 La mobilité, les alias, les noms canoniques, la proximité géographique et les services répartis viennent compliquer le tableau. Un même nom peut désigner plusieurs lieux. Un même lieu peut servir plusieurs noms. Une requête peut être attirée vers un point proche non pas parce que le chemin est plus court en nombre de sauts, mais parce qu'un système de diffusion a décidé que ce point était le bon répondant. Puis vient la porte de sortie : le domaine local s'arrête quelque part, et le paquet doit être confié à quelqu'un d'autre. Enfin, la première milliseconde du serveur rappelle que l'arrivée n'est pas la fin. Le serveur doit encore acceptor, lire, ordonner, répondre. La latence perceptuelle se construit des deux côtés de la frontière.
 
-Ce que cette partie m'a permis de dire, c'est que la résolution n'est pas un préambule au voyage. Elle en fait déjà partie. Avant même que le premier paquet de données ne soit émis, une série de requêtes a déjà circulé, souvent dans le même réseau, souvent avec les m��mes contraintes de perte et de délai. La requête qui « trouve son chemin » commence souvent par une autre requête qui cherche comment nommer le chemin.
+Ce que cette partie m'a permis de dire, c'est que la résolution n'est pas un préambule au voyage. Elle en fait déjà partie. Avant même que le premier paquet de données ne soit émis, une série de requêtes a déjà circulé, souvent dans le même réseau, souvent avec les mêmes contraintes de perte et de délai. La requête qui « trouve son chemin » commence souvent par une autre requête qui cherche comment nommer le chemin.
 
 ### La congestion était une négociation, pas une absence de route
 

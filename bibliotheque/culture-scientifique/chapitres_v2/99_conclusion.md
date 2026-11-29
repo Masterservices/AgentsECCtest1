@@ -72,7 +72,7 @@ Cette exigence de lucidité nous oblige également à changer d'échelle tempore
 
 Pourtant, la science nous enseigne aussi le « temps long ». La géologie et l'astrophysique nous ont appris à penser en millions, voire en milliards d'années. Nous sommes les héritiers d'une histoire cosmique et biologique d'une profondeur insondable. Les atomes de carbone qui constituent notre ADN ont été forgés au cœur d'étoiles mourantes bien avant la formation de notre système solaire. Cette perspective vertigineuse, loin de nous écraser, nous élève. Elle nous confère une dignité et une responsabilité immenses.
 
-Les décisions que nous prenons aujourd'hui concernant l'émission de gaz à effet de serre, l'ingénierie du génome ou le déploiement de l'intelligence artificielle ne façonneront pas seulement les prochaines décennies, mais les prochains millénaires. Nous sommes devenus les ancêtres d'un futur lointain. Penser le progrès, ce n'est plus seulement chercher �� améliorer le confort immédiat de notre génération ; c'est s'inscrire dans la continuité de la grande aventure du vivant, en veillant à ne pas briser la chaîne qui nous relie à ceux qui naîtront dans mille ans.
+Les décisions que nous prenons aujourd'hui concernant l'émission de gaz à effet de serre, l'ingénierie du génome ou le déploiement de l'intelligence artificielle ne façonneront pas seulement les prochaines décennies, mais les prochains millénaires. Nous sommes devenus les ancêtres d'un futur lointain. Penser le progrès, ce n'est plus seulement chercher à améliorer le confort immédiat de notre génération ; c'est s'inscrire dans la continuité de la grande aventure du vivant, en veillant à ne pas briser la chaîne qui nous relie à ceux qui naîtront dans mille ans.
 
 ### Épilogue : L'aube perpétuelle
 

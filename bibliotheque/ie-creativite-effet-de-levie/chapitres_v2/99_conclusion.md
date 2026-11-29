@@ -36,7 +36,7 @@ Cette approche vous libère du poids écrasant de l'originalité pure. Elle vous
 
 ### Perspectives : Le levier à l'ère de l'abondance artificielle
 
-Alors que nous avançons dans cette décennie, le paysage de la création subit une mutation sismique. L'avènement et la démocratisation des intelligences artificielles génératives ont radicalement modifié la donne. Il est impératif d'ouvrir une perspective sur ce que signifie l'Effet de Levier Créatif dans un monde où la gén��ration de contenu, de textes, d'images et de codes devient quasi instantanée et abondante.
+Alors que nous avançons dans cette décennie, le paysage de la création subit une mutation sismique. L'avènement et la démocratisation des intelligences artificielles génératives ont radicalement modifié la donne. Il est impératif d'ouvrir une perspective sur ce que signifie l'Effet de Levier Créatif dans un monde où la génération de contenu, de textes, d'images et de codes devient quasi instantanée et abondante.
 
 Certains pourraient craindre que ces outils ne rendent obsolète la réflexion sur le levier créatif. Si une machine peut produire mille idées en une seconde, à quoi bon chercher son point d'appui ? C'est là une erreur fondamentale de compréhension de la mécanique.
 

@@ -8,7 +8,7 @@ Nous avons d'abord exploré les fondations de ce levier. Dans la première parti
 
 Ensuite, nous nous sommes penchés sur la vitrine de votre message : l'objet et le préheader. Loin des tactiques d'appâtage qui détruisent la confiance à long terme pour un clic éphémère, nous avons appris à annoncer sans tromper. Nous avons vu que les trois premières lignes de votre corps de texte ne servent pas à conclure, mais à gagner le droit d'être lu jusqu'à la fin.
 
-Puis, la technique a repris ses droits. La délivrabilité, souvent perçue comme une boîte noire réservée aux ingénieurs, s'est révélée être le reflet direct de votre éthique. Protéger sa réputation d'expéditeur, comprendre les protocoles d'authentification et, surtout, embrasser le désabonnement comme un actif de confiance plut��t que comme un échec, sont devenus des piliers de notre approche.
+Puis, la technique a repris ses droits. La délivrabilité, souvent perçue comme une boîte noire réservée aux ingénieurs, s'est révélée être le reflet direct de votre éthique. Protéger sa réputation d'expéditeur, comprendre les protocoles d'authentification et, surtout, embrasser le désabonnement comme un actif de confiance plutôt que comme un échec, sont devenus des piliers de notre approche.
 
 Nous avons ensuite orchestré le temps. Les scénarios de bienvenue, les relances, les automatisations à voix humaine : nous avons structuré la cadence pour qu'elle serve le lecteur et non l'urgence de l'expéditeur. Enfin, nous avons mesuré ce qui compte vraiment, au-delà des vanity metrics, et nous avons exploré ensemble 45 fiches pratiques pour ne jamais rester bloqué devant une page blanche.
 

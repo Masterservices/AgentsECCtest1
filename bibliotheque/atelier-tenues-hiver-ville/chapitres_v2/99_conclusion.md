@@ -32,7 +32,7 @@ Il y a là une leçon plus générale. La main juge avant l’œil, mais l’œi
 
 ### La proportion avant le détail
 
-La quatrième idée force est que la proportion commande. Manteau long, base fuselée : cette formule a traversé les chapitres de coupe comme un fil conducteur. Le manteau long donne l’axe ; la base fuselée donne la vitesse. Si l’axe s’allonge sans que la vitesse suive, la silhouette s’alourdit. Si la vitesse augmente sans axe, elle devient nerveuse. L’équilibre est donc une relation, pas une mesure absolue. C’est pour cela que les longueurs, ourlets et ruptures m��ritent autant d’attention que les matières.
+La quatrième idée force est que la proportion commande. Manteau long, base fuselée : cette formule a traversé les chapitres de coupe comme un fil conducteur. Le manteau long donne l’axe ; la base fuselée donne la vitesse. Si l’axe s’allonge sans que la vitesse suive, la silhouette s’alourdit. Si la vitesse augmente sans axe, elle devient nerveuse. L’équilibre est donc une relation, pas une mesure absolue. C’est pour cela que les longueurs, ourlets et ruptures méritent autant d’attention que les matières.
 
 Les bottes hautes prolongent la colonne vertébrale du vêtement ; les bottines et les derbies la terminent plus court, plus sec. Aucune des deux solutions n’est supérieure. Elles répondent à des scènes différentes. Une botte haute sous un manteau long produit une continuité presque monumentale, utile dans un trajet métro où l’on est vu de loin. Une derbie sous un pantalon fuselé produit une interruption nette, utile dans un rendez-vous où l’on est vu de près. La question n’est jamais « laquelle est belle ? » mais « quelle lecture est demandée ici ? ».
 

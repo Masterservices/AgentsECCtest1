@@ -77,12 +77,14 @@ def _parse_sse_stream(response):
     content_parts: list[str] = []
     usage = {}
     buffer = ""
+    # Décodeur incrémental : un caractère accentué coupé entre deux blocs reste entier
+    decodeur = __import__("codecs").getincrementaldecoder("utf-8")(errors="replace")
 
     while True:
         chunk = response.read(4096)
         if not chunk:
             break
-        buffer += chunk.decode("utf-8", errors="replace")
+        buffer += decodeur.decode(chunk)
 
         while "\n" in buffer:
             line, buffer = buffer.split("\n", 1)

@@ -42,7 +42,7 @@ Face à eux, vous aurez votre sécateur.
 
 Votre premier coup de sécateur, vous le donnerez peut-être dès demain matin. Ce sera un petit coup, sans doute. Peut-être simplement la résiliation d’un vieux contrat d’assurance obsolète. Peut-être la clôture d’un compte bancaire dormant qui vous coûtait des frais injustifiés. Peut-être la décision de ne pas souscrire à cette nouvelle offre commerciale qui semblait si alléchante il y a encore quelques semaines. Ce premier coup sera modeste, mais il aura une valeur inestimable : il marquera votre entrée dans le cercle fermé des jardiniers de leur propre fortune.
 
-Ne cherchez pas la perfection dans votre élagage. Cherchez la progression. Acceptez que votre patrimoine soit un œuvre en constante ��volution, un jardin vivant qui nécessite attention, amour et rigueur. Soyez indulgent avec vous-même si vous avez laissé certaines branches mortes s’installer par le passé ; vous savez maintenant comment les couper.
+Ne cherchez pas la perfection dans votre élagage. Cherchez la progression. Acceptez que votre patrimoine soit un œuvre en constante évolution, un jardin vivant qui nécessite attention, amour et rigueur. Soyez indulgent avec vous-même si vous avez laissé certaines branches mortes s’installer par le passé ; vous savez maintenant comment les couper.
 
 Gardez en mémoire que la simplicité est la sophistication suprême. Un patrimoine simple, transparent, concentré et aligné avec vos valeurs profondes est un patrimoine robuste. Il résistera aux tempêtes économiques, aux krachs boursiers, aux changements de fiscalité. Il sera votre roc, votre refuge, et le moteur de vos plus belles ambitions.
 

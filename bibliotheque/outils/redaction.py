@@ -75,6 +75,8 @@ def call_api(messages: list[dict]) -> tuple[str, dict]:
 
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         buffer = ""
+        # Décodeur incrémental : un caractère accentué coupé entre deux blocs de 4096 octets reste entier
+        decodeur = __import__("codecs").getincrementaldecoder("utf-8")(errors="replace")
         while True:
             try:
                 raw = resp.read(4096)
@@ -87,7 +89,7 @@ def call_api(messages: list[dict]) -> tuple[str, dict]:
                 raise
             if not raw:
                 break
-            buffer += raw.decode("utf-8", errors="replace")
+            buffer += decodeur.decode(raw)
             while "\n" in buffer:
                 line, buffer = buffer.split("\n", 1)
                 line = line.strip().replace("\r", "")

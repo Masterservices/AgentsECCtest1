@@ -44,7 +44,7 @@ Enfin, vous êtes peut-être un **parent, un enseignant, un proche** à qui quel
 
 L'architecture de l'ouvrage suit une logique progressive, du socle conceptuel vers l'action concrète. Cinq parties, vingt-quatre chapitres. Vous pouvez lire linéairement, et c'est ce que je recommande pour une première lecture. Vous pouvez aussi piocher selon vos besoins, car chaque chapitre est conçu pour être largement autonome.
 
-**La Partie 1 — Comprendre les fondations** pose les bases. Qu'est-ce qu'une blockchain, concrètement, mécaniquement ? D'où vient Bitcoin et pourquoi a-t-il été créé ? Qu'est-ce qu'Ethereum a chang�� ? Comment parler de tout cela sans se perdre dans un vocabulaire d'initiés ? Quatre chapitres pour construire un socle solide. Si vous ne devez lire qu'une partie, commencez par celle-ci.
+**La Partie 1 — Comprendre les fondations** pose les bases. Qu'est-ce qu'une blockchain, concrètement, mécaniquement ? D'où vient Bitcoin et pourquoi a-t-il été créé ? Qu'est-ce qu'Ethereum a changé ? Comment parler de tout cela sans se perdre dans un vocabulaire d'initiés ? Quatre chapitres pour construire un socle solide. Si vous ne devez lire qu'une partie, commencez par celle-ci.
 
 **La Partie 2 — Explorer l'écosystème** ouvre les fenêtres. La finance décentralisée, les NFT et la propriété numérique, les stablecoins et les monnaies numériques de banque centrale, les organisations autonomes décentralisées, l'infrastructure technique du quotidien. C'est la partie « état des lieux ». Elle vous montre ce qui existe, ce qui fonctionne, ce qui balbutie, ce qui relève encore de la promesse.
 

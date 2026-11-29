@@ -32,7 +32,7 @@ Ce livre procède autrement. Il commence par la grammaire. Avant de vous propose
 
 Une fois cette grammaire assimilée, le livre bascule dans la pratique. Soixante fiches, numérotées de V-001 à V-060, chacune décrivant une tenue complète. Mais ces fiches ne sont pas de simples descriptions. Elles suivent un format rigoureux — que j'appelle le format V — qui décompose chaque silhouette en éléments contrôlables : les pièces, les matières, les proportions, les superpositions, les accessoires, le personnage adulte fictif qui la porte. Chaque fiche se termine par un prompt prêt à copier et un prompt négatif qui élimine les dérives courantes de la génération d'images.
 
-Cette structure permet trois choses. D'abord, la reproductibilité : vous pouvez générer exactement la silhouette décrite, encore et encore, avec une cohérence visuelle forte. Ensuite, la variabilité : vous pouvez modifier un paramètre — remplacer le manteau par une veste, changer la couleur dominante, ajuster la longueur — et obtenir une variante maîtrisée. Enfin, l'archivage : chaque fiche devient une brique r��utilisable, indexable, combinable avec d'autres.
+Cette structure permet trois choses. D'abord, la reproductibilité : vous pouvez générer exactement la silhouette décrite, encore et encore, avec une cohérence visuelle forte. Ensuite, la variabilité : vous pouvez modifier un paramètre — remplacer le manteau par une veste, changer la couleur dominante, ajuster la longueur — et obtenir une variante maîtrisée. Enfin, l'archivage : chaque fiche devient une brique réutilisable, indexable, combinable avec d'autres.
 
 Ce n'est pas un livre que l'on lit une fois avant de le ranger. C'est un atelier que l'on ouvre, que l'on consulte, que l'on enrichit.
 
