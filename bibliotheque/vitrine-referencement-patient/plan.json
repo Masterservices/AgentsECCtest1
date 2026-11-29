@@ -1,0 +1,580 @@
+{
+ "titre": "La page qui dure",
+ "sous_titre": "Le référencement patient : rendre une page utile, trouvable et durable sans raccourcis opaques",
+ "bibliographie": [
+  {
+   "auteur": "Eric Enge, Stephan Spencer, Jessie Stricchiola",
+   "titre": "The Art of SEO",
+   "annee": "2016 (3e édition ; 1re édition 2009)",
+   "idee": "Une cartographie complète des leviers techniques, éditoriaux et relationnels du référencement. L’ouvrage traite la recherche comme un système de parties reliées, non comme une liste d’astuces.",
+   "apport": "Nous retenons la vision systémique, mais nous la recentrons sur le temps long et nous écartons toute promesse de position."
+  },
+  {
+   "auteur": "Louis Rosenfeld, Peter Morville",
+   "titre": "Information Architecture for the World Wide Web",
+   "annee": "1998 (1re édition)",
+   "idee": "Classer, nommer et relier l’information pour qu’un visiteur s’y retrouve. La structure du site y est traitée comme un service rendu avant d’être un signal pour les machines.",
+   "apport": "Nous en gardons la discipline de la hiérarchie et du vocabulaire, traduite en règles d’URL, de rubriques et de maillage patient."
+  },
+  {
+   "auteur": "Kristina Halvorson, Melissa Rach",
+   "titre": "Content Strategy for the Web",
+   "annee": "2012 (2e édition ; 1re édition 2009)",
+   "idee": "Un contenu n’existe vraiment que s’il a un propriétaire, un cycle de vie et une raison d’être. La stratégie de contenu commence par les besoins des lecteurs, pas par le calendrier de publication.",
+   "apport": "Nous reprenons la gouvernance et l’entretien comme moteurs de durabilité, sans transformer la stratégie en usine à pages."
+  },
+  {
+   "auteur": "Avinash Kaushik",
+   "titre": "Web Analytics 2.0",
+   "annee": "2009",
+   "idee": "Mesurer pour apprendre, pas pour remplir des tableaux. L’auteur insiste sur la distinction entre données d’audience, comportement réel et décision.",
+   "apport": "Nous conservons l’exigence de question avant mesure et le refus des tableaux de bord rassurants mais muets."
+  },
+  {
+   "auteur": "Steve Krug",
+   "titre": "Don’t Make Me Think",
+   "annee": "2000 (3e édition revisitée 2014)",
+   "idee": "L’utilisateur veut comprendre une interface sans effort supplémentaire. La clarté immédiate prime sur l’ingéniosité graphique.",
+   "apport": "Nous appliquons ce principe à la page de recherche : répondre tôt, nommer clairement, ne pas faire travailler le lecteur."
+  },
+  {
+   "auteur": "Steve Souders",
+   "titre": "High Performance Websites",
+   "annee": "2007",
+   "idee": "La lenteur vient souvent de dettes minuscules et cumulées : requêtes, scripts, images, ordre de chargement. La performance se gagne par des arbitrages concrets et mesurables.",
+   "apport": "Nous en gardons la sobriété technique, reliée à la politesse envers le lecteur plutôt qu’à la course à un score."
+  },
+  {
+   "auteur": "Jeffrey Zeldman",
+   "titre": "Designing with Web Standards",
+   "annee": "2001 (3e édition 2009)",
+   "idee": "Des balises propres et des standards ouverts rendent les pages plus lisibles, plus stables et plus faciles à faire évoluer. La structure sémantique profite à tous les publics.",
+   "apport": "Nous retenons le lien entre code propre, accessibilité et durée de vie d’une page, sans fétichiser la technique."
+  },
+  {
+   "auteur": "Mike Moran, Bill Hunt",
+   "titre": "Search Engine Marketing, Inc.",
+   "annee": "2005 (3e édition 2012)",
+   "idee": "La recherche payante et la recherche organique doivent être lues dans un même budget d’attention, avec des objectifs d’affaires explicites. La mesure précède l’arbitrage.",
+   "apport": "Nous gardons le raisonnement économique, en montrant pourquoi le clic organique.convertit selon une logique différente du clic acheté."
+  },
+  {
+   "auteur": "Ann Handley",
+   "titre": "Everybody Writes",
+   "annee": "2014 (2e édition 2018)",
+   "idee": "Écrire sur le web est un métier de précision : phrases courtes, promesses honnêtes, voix reconnaissable. Le bon texte se lit à voix haute avant d’être publié.",
+   "apport": "Nous conservons l’exigence de style comme signal de confiance, au service de l’intention de recherche."
+  },
+  {
+   "auteur": "Ron Kohavi, Diane Tang, Ya Xu",
+   "titre": "Trustworthy Online Controlled Experiments",
+   "annee": "2020",
+   "idee": "Un test n’a de valeur que si l’hypothèse, la mesure et les garde-fous sont définis avant le résultat. Les effets modestes et les faux positifs exigent de la patience.",
+   "apport": "Nous adoptons le protocole d’hypothèse pour les exemples chiffrés, présentés comme scénarios et jamais comme garanties."
+  },
+  {
+   "auteur": "Sarah Horton, Whitney Quesenbery",
+   "titre": "A Web for Everyone: Designing Accessible User Experiences",
+   "annee": "2014",
+   "idee": "L’accessibilité est une manière de concevoir pour la variété réelle des corps, des appareils et des situations. Elle commence par l’expérience, pas par une checklist finale.",
+   "apport": "Nous intégrons l’accessibilité comme levier de clarté et de durabilité, sans promettre de certification ni de position."
+  },
+  {
+   "auteur": "Alistair Croll, Benjamin Yoskovitz",
+   "titre": "Lean Analytics",
+   "annee": "2013",
+   "idee": "Choisir une seule métrique qui compte vraiment à une étape donnée, puis tester vite et humblement. Les chiffres servent à décider, pas à rassurer.",
+   "apport": "Nous en retenons la discipline du indicateur unique par décision, appliquée aux pages et aux fiches d’amélioration."
+  },
+  {
+   "auteur": "Tom Tullis, Bill Albert",
+   "titre": "Measuring the User Experience",
+   "annee": "2008 (2e édition 2013)",
+   "idee": "Observer l’usage réel permet de distinguer ce que les gens disent de ce qu’ils font. Les mesures d’expérience rendent visibles les frictions invisibles dans les rapports.",
+   "apport": "Nous gardons l’observation et les tâches utilisateur comme contre-poids aux seules métriques de recherche."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — La recherche avant la page",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Pourquoi le trafic organique ne ressemble à aucun autre",
+     "objectif": "Comprendre en quoi un clic obtenu par une réponse diffère d’un clic acheté, et poser le principe du mérite patient. Cible : 3 500 mots.",
+     "sections": [
+      "Le clic organique comme réponse, pas comme interruption",
+      "Le coût de l’attention : la confiance précède la conversion",
+      "L’absence d’enchère et le temps de la preuve",
+      "Trois scénarios chiffrés à traiter comme hypothèses",
+      "Les limites du livre : ni diagnostic médical, ni avis juridique, ni conseil financier personnel",
+      "Le cahier de bord du lecteur",
+      "Ce que nous ne promettons pas : positions, délais et garanties"
+     ],
+     "exercices": [
+      "Racontez trois décisions personnelles prises après une recherche et notez ce qui vous a fait cliquer.",
+      "Relevez dans vos outils la différence de comportement entre visiteurs venus d’une recherche et visiteurs venus d’un lien direct ; formulez une hypothèse, pas une conclusion.",
+      "Écrivez en cinq lignes ce que votre page promet et ce qu’elle tient réellement."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "L’intention derrière la requête",
+     "objectif": "Passer du mot saisi à la tâche que le visiteur cherche à accomplir. Cible : 3 500 mots.",
+     "sections": [
+      "Quatre familles d’intention et leurs nuances",
+      "Le mot est un indice, le contexte est la réponse",
+      "Questions, comparatifs, erreurs et objets introuvables",
+      "Découper une requête en tâches à accomplir",
+      "La carte intention, étape, format",
+      "Le piège de la requête unique",
+      "Quand l’intention change en cours de lecture"
+     ],
+     "exercices": [
+      "Prenez dix requêtes de votre domaine et classez-les par tâche plutôt que par mot-clé.",
+      "Pour chaque requête, écrivez la phrase que le visiteur pourrait prononcer à voix haute.",
+      "Repérez une page qui répond à deux intentions distinctes et décidez laquelle elle doit servir en priorité."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Lire une page de résultats sans en faire une cible",
+     "objectif": "Observer ce que la page de résultats raconte sans transformer chaque observation en objectif de position. Cible : 3 500 mots.",
+     "sections": [
+      "Ce qu’une page de résultats montre et ce qu’elle cache",
+      "Variations personnelles, locales et temporelles",
+      "Les blocs de réponse et la place du clic",
+      "Observer sans sur-interpréter : un protocole simple",
+      "Noter ses hypothèses avant ses conclusions",
+      "Quand les résultats changent : que faire et quoi ne pas faire",
+      "La tentation du suivi quotidien"
+     ],
+     "exercices": [
+      "Observez une même requête sur deux appareils différents et décrivez les écarts sans les expliquer.",
+      "Tenez un journal de trois semaines avec date, requête, observation et hypothèse.",
+      "Supprimez de votre vocabulaire l’expression être premier et remplacez-la par être utile à cette requête."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Choisir ses batailles : requêtes, pertinence et patience",
+     "objectif": "Décider quelles requêtes méritent une page, avec un critère d’utilité plutôt que de volume. Cible : 3 500 mots.",
+     "sections": [
+      "Le vocabulaire du lecteur plutôt que celui du service",
+      "Longue traîne, tête de requête et coût de la preuve",
+      "Prioriser avec un score simple : utilité, faisabilité, durabilité",
+      "Formuler une hypothèse avant d’écrire",
+      "Délimiter un sujet sans l’étouffer",
+      "Le refus raisonné des requêtes hors champ",
+      "Le coût d’une page ouverte par habitude"
+     ],
+     "exercices": [
+      "Classez vingt requêtes avec le score utilité, faisabilité, durabilité et justifiez les trois refus.",
+      "Écrivez une hypothèse testable pour la requête la plus prometteuse.",
+      "Identifiez une page que vous gardez seulement parce qu’elle existe déjà ; imaginez sa fermeture."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Les hypothèses chiffrées : parler de nombres sans promettre",
+     "objectif": "Utiliser des exemples chiffrés comme scénarios de travail, jamais comme garanties de résultat. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi un chiffre illustrative n’est pas une promesse",
+      "Impressions, clics, taux de clic : le triangle de base",
+      "Construire un scénario à trois branches",
+      "La marge d’erreur et le temps long",
+      "Écrire un résultat attendu en forme d’hypothèse",
+      "Le tableau des incertitudes",
+      "Les chiffres qu’il vaut mieux ne pas afficher"
+     ],
+     "exercices": [
+      "Réécrivez une affirmation du type nous gagnerons des clics en une hypothèse datée et révisable.",
+      "Construisez trois scénarios prudents, optimiste, central, pessimiste, avec les mêmes hypothèses de départ.",
+      "Notez les données que vous ne possédez pas encore et décidez comment les obtenir sans dépenser beaucoup."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Le terrain : architecture, liens et adresses",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "L’architecture comme promesse tenue",
+     "objectif": "Concevoir une hiérarchie de site qui reflète les tâches des visiteurs et reste compréhensible dans le temps. Cible : 3 500 mots.",
+     "sections": [
+      "Une hiérarchie qui reflète les tâches du lecteur",
+      "Le modèle mental du visiteur contre l’organigramme interne",
+      "Profondeur, largeur et coût du chemin",
+      "Catégories, rubriques et règles de classement",
+      "Quand refondre et quand réparer",
+      "Le test de la navigation à voix haute",
+      "Les traces laissées par une refonte"
+     ],
+     "exercices": [
+      "Dessinez votre arborescence actuelle en trois niveaux, puis dessinez celle que vous aimeriez avoir.",
+      "Demandez à une personne extérieure de trouver une page en trois clics et notez ses hésitations.",
+      "Supprimez une rubrique sur le papier et vérifiez ce qui devient introuvable."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Des adresses qu’on peut lire à voix haute",
+     "objectif": "Faire des URL des résumés stables et compréhensibles plutôt que des codes opaques. Cible : 3 500 mots.",
+     "sections": [
+      "Une adresse est un résumé, pas un code",
+      "Slugs, langues, casse et séparateurs",
+      "Paramètres, doublons et canonicalisation",
+      "Que faire des anciennes adresses : redirection et continuité",
+      "Les noms de fichiers et les extensions",
+      "La checklist de l’URL durable",
+      "Les changements d’adresse évitables"
+     ],
+     "exercices": [
+      "Lisez dix URL de votre site à voix haute et réécrivez celles qui restent incompréhensibles.",
+      "Listez les paramètres inutiles et décidez lesquels ne doivent jamais générer de page indexable.",
+      "Construisez une table d’anciennes adresses vers de nouvelles, avec la raison de chaque redirection."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Le maillage interne comme conversation",
+     "objectif": "Faire des liens internes un service de lecture et une carte des sujets, sans gonfler artificiellement la popularité. Cible : 3 500 mots.",
+     "sections": [
+      "Lien entrant, lien sortant et responsabilité du propriétaire",
+      "Ancres descriptives : dire ce que contient la cible",
+      "Pages piliers, pages satellites et boucles de retour",
+      "Équilibrer popularité et utilité",
+      "Les liens orphelins et les pages trop liées",
+      "Un audit de maillage en trente minutes",
+      "Le lien posé pour plaire plutôt que pour aider"
+     ],
+     "exercices": [
+      "Repérez cinq ancres vagues comme cliquez ici et remplacez-les par des的描述 précises.",
+      "Trouvez trois pages orphelines et décidez si elles doivent être liées, fusionnées ou retirées.",
+      "Mesurez le nombre de liens sortants d’une page pilier et jugez s’ils aident vraiment le lecteur."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Navigation, filtres et facettes sans pièges",
+     "objectif": "Éviter que la navigation et les filtres ne produisent des pages vides, dupliquées ou déroutantes. Cible : 3 500 mots.",
+     "sections": [
+      "La navigation principale comme squelette",
+      "Filtres, tri et pagination : laisser le choix à la machine",
+      "Les pages générées et le risque de duplication",
+      "Fil d’Ariane : repère pour l’humain, indice pour la machine",
+      "La recherche interne comme alliée",
+      "Règles de décision : indexer ou non",
+      "Le cas des combinaisons de filtres improbables"
+     ],
+     "exercices": [
+      "Énumérez les combinaisons de filtres possibles et marquez celles qui méritent une adresse propre.",
+      "Ouvrez une page de résultats filtrée et demandez-vous si elle apporte une information nouvelle.",
+      "Rédigez une règle de trois lignes pour décider de l’indexation d’une page générée."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "La technique au service de la lecture",
+     "objectif": "Démystifier les signaux techniques et les mettre au service d’un contenu accessible et stable. Cible : 3 500 mots.",
+     "sections": [
+      "Ce qu’un robot peut et ne peut pas voir",
+      "Robots.txt et directives : le vocabulaire de l’autorisation",
+      "Plan du site et cartes de présence",
+      "Contenu rendu par script : prudence et prévisibilité",
+      "Les erreurs serveur et les pages d’erreur utiles",
+      "Le journal de route technique",
+      "La technique comme entretien, pas comme événement"
+     ],
+     "exercices": [
+      "Vérifiez que la version imprimable et la version ordinaire racontent la même chose.",
+      "Testez une page avec scripts désactivés et notez ce qui disparaît.",
+      "Rédigez une page d’erreur qui propose une vraie sortie plutôt qu’un simple message."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Les mots qui restent : contenu, fiches, expérience",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "La page pilier : un centre de gravité, pas un fourre-tout",
+     "objectif": "Définir une page pilier par la promesse qu’elle tient et les tâches qu’elle organise. Cible : 3 500 mots.",
+     "sections": [
+      "Définir la promesse d’une page pilier",
+      "Choisir la requête maîtresse et ses satellites",
+      "La structure en questions",
+      "La profondeur sans remplissage",
+      "L’entretien comme discipline",
+      "Le pilier et ses pages enfants",
+      "Quand deux piliers se font concurrence"
+     ],
+     "exercices": [
+      "Écrivez en une phrase la promesse de votre page pilier, puis supprimez tous les adjectifs inutiles.",
+      "Listez les questions satellites et décidez lesquelles restent sur la page, lesquelles partent ailleurs.",
+      "Fixez une date de révision et un propriétaire pour ce pilier."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Écrire pour répondre, puis pour être cité",
+     "objectif": "Produire un texte qui répond d’abord, se lit ensuite et peut être repris honnêtement par d’autres. Cible : 3 500 mots.",
+     "sections": [
+      "Le premier paragraphe comme contrat",
+      "Répondre avant de raconter",
+      "Preuves, exemples et hypothèses explicites",
+      "La voix, le rythme et les phrases qui restent",
+      "Les microcopies utiles : titres, légendes, messages d’erreur",
+      "Relire pour l’oreille du lecteur",
+      "Les chiffres sans source et les avis inventés"
+     ],
+     "exercices": [
+      "Réécrivez l’introduction d’une page pour que la réponse apparaisse dans les trois premières lignes.",
+      "Remplacez un chiffre non sourcé par une hypothèse datée ou retirez-le.",
+      "Lisez votre page à voix haute et corrigez les phrases qui vous font perdre le souffle."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "La mise à jour comme avantage concurrentiel",
+     "objectif": "Faire de l’entretien éditorial une pratique ordinaire et visible, plutôt qu’une campagne ponctuelle. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi une page datée perd de la valeur",
+      "Le calendrier d’entretien par type de contenu",
+      "Signaler la date sans théâtre",
+      "Réécrire, fusionner, archiver",
+      "Les signaux d’expérience : ce que les visiteurs font réellement",
+      "Le coût de la négligence",
+      "La mise à jour qui ne change rien"
+     ],
+     "exercices": [
+      "Classez vos pages en trois catégories : à garder, à réécrire, à retirer.",
+      "Définissez une fréquence de révision réaliste pour chaque catégorie.",
+      "Comparez les parcours de deux visiteurs sur une page avant et après réécriture, sans regarder les positions."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Quarante fiches requête — page — amélioration, première série : être trouvé",
+     "objectif": "Fournir vingt fiches classées par objectif pour rendre une page trouvable par une meilleure adéquation intention, structure et liens. Cible : 3 500 mots.",
+     "sections": [
+      "Mode d’emploi des fiches : lire, adapter, mesurer",
+      "Objectif un, clarifier l’intention, fiches 1 à 5",
+      "Objectif deux, structurer la page, fiches 6 à 10",
+      "Objectif trois, mailler et nommer, fiches 11 à 15",
+      "Objectif quatre, sortir du doute technique, fiches 16 à 20",
+      "Comment transformer une fiche en test",
+      "Le piège de la fiche appliquée sans diagnostic"
+     ],
+     "exercices": [
+      "Choisissez trois fiches correspondant à trois pages différentes et écrivez l’hypothèse associée à chacune.",
+      "Pour une fiche, notez ce que vous changerez exactement et ce que vous refuserez de changer.",
+      "Créez une ligne de journal avec requête, page, amélioration, date et indicateur choisi."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Quarante fiches requête — page — amélioration, deuxième série : être choisi et gardé",
+     "objectif": "Fournir les vingt fiches restantes, classées par objectif, pour être choisi, lu jusqu’au bout et revisité. Cible : 3 500 mots.",
+     "sections": [
+      "Objectif cinq, renforcer la preuve, fiches 21 à 25",
+      "Objectif six, fluidifier la lecture, fiches 26 à 30",
+      "Objectif sept, convertir sans presser, fiches 31 à 35",
+      "Objectif huit, entretenir la durée, fiches 36 à 40",
+      "Le journal des fiches appliquées",
+      "Quand une fiche ne marche pas",
+      "Comment ne pas transformer les fiches en recette aveugle"
+     ],
+     "exercices": [
+      "Appliquez une fiche de preuve à une page contenant une affirmation hasardeuse.",
+      "Choisissez une fiche de lecture et mesurez le temps passé avant et après, en restant prudent sur l’interprétation.",
+      "Écrivez la conclusion d’une fiche qui n’a rien donné et décidez de l’ arrêt ou de la révision."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Les fondations silencieuses : balisage, vitesse, accessibilité",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Données structurées : décrire sans promettre",
+     "objectif": "Comprendre le balisage comme une description honnête de la page, jamais comme un raccourci de position. Cible : 3 500 mots.",
+     "sections": [
+      "Ce qu’est le balisage et ce qu’il ne fait pas",
+      "Choisir le type de données selon la page",
+      "Les champs essentiels et la cohérence avec le visible",
+      "Valider, surveiller, corriger",
+      "Ne pas inventer d’avis, de prix ou de disponibilité",
+      "Les données structurées et la prudence éditoriale",
+      "Le refus des promesses de position"
+     ],
+     "exercices": [
+      "Relevez sur une page trois informations visibles qui pourraient être décrites plus clairement.",
+      "Vérifiez qu’un champ structuré correspond exactement à ce que le lecteur voit.",
+      "Supprimez un balisage qui ne décrit rien d’utile et justifiez la suppression."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "La vitesse comme politesse",
+     "objectif": "Réduire le poids des pages par des arbitrages simples et mesurables, sans courir après un score. Cible : 3 500 mots.",
+     "sections": [
+      "Ce que mesure réellement la vitesse",
+      "Images, polices, scripts : les trois suspects habituels",
+      "Le coût d’une page lourde sur mobile",
+      "Prioriser ce qui est visible en premier",
+      "Mesures de terrain et mesures de laboratoire",
+      "Un plan de sobriété en cinq gestes",
+      "L’effet du poids sur la lecture, pas seulement sur le chargement"
+     ],
+     "exercices": [
+      "Pesez une page et listez ses trois éléments les plus lourds.",
+      "Comprimez une image sans perte visible et décrivez le changement obtenu.",
+      "Testez le chargement sur une connexion lente simulée et notez ce qui apparaît en premier."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Mobile d’abord, dans les faits",
+     "objectif": "Traiter le petit écran comme un contexte de lecture exigeant, pas comme une version réduite du grand écran. Cible : 3 500 mots.",
+     "sections": [
+      "Le mobile n’est pas un écran réduit",
+      "Lisibilité : taille, contraste, espacement",
+      "Les gestes, les formulaires et la patience",
+      "Tableaux et listes sur petit écran",
+      "Tester avec son propre téléphone",
+      "Les limites du responsive",
+      "Quand la version mobile raconte autre chose"
+     ],
+     "exercices": [
+      "Ouvrez une page sur votre téléphone et notez trois gestes qui vous agacent.",
+      "Remplissez un formulaire au pouce et corrigez un champ trop étroit.",
+      "Comparez le titre affiché sur grand et petit écran : dit-il la même chose ?"
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "L’accessibilité comme discipline de clarté",
+     "objectif": "Faire de l’accessibilité une habitude de conception qui profite à tous les lecteurs, sans promesse de conformité. Cible : 3 500 mots.",
+     "sections": [
+      "L’accessibilité profite à tous les lecteurs",
+      "Structure sémantique et titres",
+      "Images, vidéos et textes alternatifs",
+      "Clavier, focus et formulaires",
+      "Contraste, zoom et préférences du système",
+      "Vérifier sans se croire expert",
+      "Les recommandations internationales comme repère"
+     ],
+     "exercices": [
+      "Parcourez une page au clavier seul et notez les endroits où le focus disparaît.",
+      "Réécrivez trois textes alternatifs qui décrivent l’image au lieu de raconter son rôle.",
+      "Augmentez le zoom du navigateur et vérifiez que la phrase de réponse reste lisible."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Mesurer, corriger, durer",
+   "chapitres": [
+    {
+     "numero": 20,
+     "titre": "Le tableau de bord qui ne ment pas",
+     "objectif": "Relier impressions, clics, positions et conversions dans une lecture prudente et utile à la décision. Cible : 3 500 mots.",
+     "sections": [
+      "Quatre niveaux : impressions, clics, positions, conversions",
+      "La console de recherche comme journal, pas comme verdict",
+      "Relier audience et recherche sans confondre les causes",
+      "Choisir trois indicateurs de succès",
+      "La périodicité : quotidien, hebdomadaire, trimestriel",
+      "Le piège du tableau de bord trop beau",
+      "Les données manquantes et ce qu’elles nous disent"
+     ],
+     "exercices": [
+      "Construisez un tableau avec une seule décision par indicateur.",
+      "Notez une variation récente et listez trois explications possibles avant d’en choisir une.",
+      "Supprimez un indicateur que vous regardez par habitude et expliquez pourquoi."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "De la donnée à la décision",
+     "objectif": "Transformer une observation en décision révisable, avec une baseline et un protocole simple. Cible : 3 500 mots.",
+     "sections": [
+      "Établir une référence avant toute modification",
+      "Isoler une variable autant que possible",
+      "Lire les variations avec prudence",
+      "Quand arrêter un test",
+      "Le carnet des décisions",
+      "La tentation de l’attribution parfaite",
+      "Les effets modestes et le temps long"
+     ],
+     "exercices": [
+      "Écrivez une baseline datée pour une page avant de la modifier.",
+      "Décidez à l’avance de la durée d’observation et du signe qui vous fera arrêter.",
+      "Racontez une décision passée prise trop vite et ce que vous feriez autrement."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Erreurs qui coûtent la confiance du moteur et du lecteur",
+     "objectif": "Repérer les pratiques qui abiment la relation de confiance et les réparer sans spectacularisation. Cible : 3 500 mots.",
+     "sections": [
+      "Promettre ce que la page ne contient pas",
+      "Le contenu dupliqué et le copier-coller",
+      "Les liens achetés, les échanges et les gonflages",
+      "Fenêtres intrusives et lecture contrariée",
+      "Les chiffres sans source et les avis inventés",
+      "La correction publique et la réparation durable",
+      "Les erreurs qu’on refuse de voir"
+     ],
+     "exercices": [
+      "Recherchez une promesse excessive dans vos titres et réécrivez-la.",
+      "Repérez un passage repris d’ailleurs et décidez de le citer ou de le réécrire.",
+      "Rédigez une note de correction courte, honnête, sans jargon et sans excuse."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Gouvernance : qui tient la page dans dix ans",
+     "objectif": "Organiser la responsabilité des pages pour que la qualité survive aux changements d’équipe et d’outils. Cible : 3 500 mots.",
+     "sections": [
+      "Un propriétaire par page",
+      "Le budget temps de la mise à jour",
+      "Former les rédacteurs au référencement patient",
+      "La documentation des choix",
+      "Les reprises, les départs et la continuité",
+      "Refuser l’empilement d’outils",
+      "Ce qui doit être écrit, pas seulement su"
+     ],
+     "exercices": [
+      "Attribuez un propriétaire à dix pages importantes, même si c’est vous.",
+      "Calculez le temps réel nécessaire à l’entretien annuel de ces pages.",
+      "Rédigez une fiche de trois paragraphes expliquant pourquoi une page a été construite ainsi."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Le programme patient sur douze mois",
+     "objectif": "Transformer le livre en calendrier d’action réaliste, progressive et révisable, sans garantie de résultat. Cible : 3 500 mots.",
+     "sections": [
+      "Mois un à deux : dessiner le périmètre",
+      "Mois trois à cinq : architecture et piliers",
+      "Mois six à huit : fiches et expérience de lecture",
+      "Mois neuf à dix : mesure et arbitrages",
+      "Mois onze à douze : entretien et transmission",
+      "Écrire la suite : ce que le livre ne promet pas",
+      "Le dernier geste : rendre la page à son lecteur"
+     ],
+     "exercices": [
+      "Remplissez votre calendrier de douze mois avec une seule action prioritaire par mois.",
+      "Choisissez la première fiche à appliquer et la date de son premier examen.",
+      "Rédigez une lettre d’une page à votre futur vous, expliquant ce que vous avez refusé de faire pour gagner du temps."
+     ]
+    }
+   ]
+  }
+ ]
+}

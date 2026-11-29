@@ -128,7 +128,7 @@ $$
 \tag{1.2}
 $$
 
-Le modèle apprend ainsi des relations relatives ��� « deux positions plus loin », « bien plus tôt dans le contexte » — plutôt que des coordonnées absolues. C'est un inducteur puissant, et c'est aussi un piège pour la génération d'images.
+Le modèle apprend ainsi des relations relatives à « deux positions plus loin », « bien plus tôt dans le contexte » — plutôt que des coordonnées absolues. C'est un inducteur puissant, et c'est aussi un piège pour la génération d'images.
 
 Une image n'est pas une ligne. C'est une grille. Lorsque nous aplatirons une carte latente $16 \times 16$ en une séquence de 256 éléments, la RoPE unidimensionnelle verra deux patches adjacents verticalement comme séparés de seize positions, alors que deux patches adjacents horizontalement ne seront séparés que d'une. Cette distorsion n'est pas fatale : le modèle peut l'apprendre. Mais elle gaspille de la capacité et ralentit la convergence.
 

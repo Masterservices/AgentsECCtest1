@@ -148,7 +148,7 @@ Le concept de « Moins, mais mieux » commence ici. Il s'agit d'arrêter de s'é
 
 ### Le poids caché : la notion de sac à dos écologique
 
-Pour bien comprendre nos émissions, il faut intégrer une notion fondamentale : celle des émissions indirectes, ou « intrinsèques ». Lorsque vous achetez un objet, vous n'achetez pas seulement la matière qui le compose. Vous achetez, sans le voir, tout le cortège d'énergie et de ressources qui a été nécessaire pour l'extraire, le transformer, le transporter et le mettre en rayon. C'est ce que les experts appellent le « sac à dos écologique �� ou le « poids caché ».
+Pour bien comprendre nos émissions, il faut intégrer une notion fondamentale : celle des émissions indirectes, ou « intrinsèques ». Lorsque vous achetez un objet, vous n'achetez pas seulement la matière qui le compose. Vous achetez, sans le voir, tout le cortège d'énergie et de ressources qui a été nécessaire pour l'extraire, le transformer, le transporter et le mettre en rayon. C'est ce que les experts appellent le « sac à dos écologique à ou le « poids caché ».
 
 Prenons l'exemple d'une voiture thermique neuve d'une tonne. Avant même qu'elle ne roule son premier kilomètre et ne brûle sa première goutte d'essence, sa fabrication a déjà généré l'émission de 5 à 7 tonnes de CO2e dans l'atmosphère. C'est son sac à dos. Chaque fois que nous achetons un bien manufacturé (un meuble, un vêtement, un ordinateur, un livre), nous endossons ce sac à dos.
 
