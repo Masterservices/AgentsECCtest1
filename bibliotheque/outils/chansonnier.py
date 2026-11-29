@@ -105,11 +105,14 @@ def format_champs(cfg):
     lignes.update({"latin": "le vers en écriture latine / translittération (la balise recopiée pour une balise)",
                    "api": "le vers en API, entre barres obliques /…/ (vide pour une balise)",
                    "fr": "traduction française du vers (vide pour une balise)"})
+    if cfg.get('sans_traduction'):  # chansons déjà en français : pas de ligne de traduction
+        del lignes["fr"]
+        champs["titre_fr"] = "le même titre"
     champs["lignes"] = [lignes]
     return champs, ar
 
 
-def valide(c, ar):
+def valide(c, ar, trad=True):
     """Rend None si la chanson est bonne, sinon le motif du refus."""
     try:
         if not (c.get('titre') and c.get('titre_fr')):
@@ -126,7 +129,7 @@ def valide(c, ar):
             return f'{len(balises)} balises, {len(vers)} vers'
         if not any(re.search('chorus|hook|refrain', tag(l), re.I) for l in balises):
             return 'pas de refrain'
-        manque = sum(1 for v in vers if not (v.get('latin', '').strip() and v.get('fr', '').strip() and v.get('api', '').strip()))
+        manque = sum(1 for v in vers if not (v.get('latin', '').strip() and (v.get('fr', '').strip() or not trad) and v.get('api', '').strip()))
         if manque > 1:
             return f'{manque} vers sans latin, API ou traduction'
         if ar and sum(1 for v in vers if not ARABE.search(v.get('arabe', ''))) > 1:
@@ -157,14 +160,14 @@ def chansons(cfg, d, T, lot=5, par=3):
 {cfg.get('consignes', '')}
 Idées à développer, dans l'ordre : {json.dumps(reste, ensure_ascii=False)}
 Chaque chanson : 2 à 3 couplets, un refrain (Chorus ou Hook) répété, éventuellement un pont ; balises Suno en anglais entre crochets, chacune sur sa propre ligne ([Intro], [Verse 1], [Chorus], [Verse 2], [Bridge], [Outro]…). 20 à 40 vers.
-Pour CHAQUE vers : la forme {'en écriture arabe ET en translittération latine' if ar else 'dans la langue'}, la prononciation en API (alphabet phonétique international, précise, avec l'accent tonique) et la traduction française.
+Pour CHAQUE vers : la forme {'en écriture arabe ET en translittération latine' if ar else 'dans la langue'}, la prononciation en API (alphabet phonétique international, précise, avec l'accent tonique){'' if cfg.get('sans_traduction') else ' et la traduction française'}.
 Dans le JSON, échappe les guillemets à l'intérieur des textes (\\") ou utilise « ».
 {REGLES}
 Réponds UNIQUEMENT avec un JSON : liste de {len(reste)} objets de la forme {json.dumps(champs, ensure_ascii=False)}."""
             try:
                 L = json_de(appel(msg))
                 for idee, c in zip(reste, L):
-                    motif = valide(c, ar)
+                    motif = valide(c, ar, not cfg.get('sans_traduction'))
                     if motif is None:
                         c['theme'] = idee.get('theme', '')
                         gardees[idee['titre']] = c
@@ -280,7 +283,8 @@ def livre(cfg, d, L):
     for k, c in enumerate(L, 1):
         if (k - 1) % 50 == 0:
             F += [PageBreak(), Paragraph(f'Chansons {k} à {min(k + 49, len(L))}', S['h1'])]
-        tete = [Paragraph(f'{k}. {mixte(c["titre"])} — <i>{escape(c["titre_fr"])}</i>', S['ch']),
+        tt = f'{k}. {mixte(c["titre"])}' + ('' if c["titre_fr"].strip() == c["titre"].strip() else f' — <i>{escape(c["titre_fr"])}</i>')
+        tete = [Paragraph(tt, S['ch']),
                 Paragraph(f'{escape(c.get("theme", ""))} · {c.get("bpm", "")} BPM · {escape(str(c.get("tonalite", "")))}', S['meta']),
                 Paragraph('<b>Style (Suno)</b> : ' + escape(c['style_suno']), S['suno'])]
         F.append(KeepTogether(tete))
@@ -292,8 +296,9 @@ def livre(cfg, d, L):
             vers = []
             if l.get('arabe', '').strip():
                 vers.append(Paragraph(ar(l['arabe'].strip()), S['ar']))
-            vers += [Paragraph(escape(la), S['la']), Paragraph(escape(l.get('api', '')), S['api']),
-                     Paragraph(escape(l.get('fr', '')), S['fr'])]
+            vers += [Paragraph(escape(la), S['la']), Paragraph(escape(l.get('api', '')), S['api'])]
+            if l.get('fr', '').strip() and l.get('fr', '').strip() != la:
+                vers.append(Paragraph(escape(l['fr']), S['fr']))
             F.append(KeepTogether(vers))
         F.append(Spacer(1, 8))
     doc.build(F)

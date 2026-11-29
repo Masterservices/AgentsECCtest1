@@ -1,0 +1,602 @@
+{
+ "titre": "L'Inbox précieuse, ou l'art d'écrire un email qu'on ouvre",
+ "sous_titre": "Le levier possédé, la confiance et 45 fiches objet — corps — appel à l'action pour écrire sans harceler",
+ "bibliographie": [
+  {
+   "auteur": "Seth Godin",
+   "titre": "Permission Marketing: Turning Strangers into Friends and Friends into Customers",
+   "annee": "1999",
+   "idee": "La publicité interruptive s'use ; la permission transforme une adresse en relation attendue. La liste devient un actif de confiance plutôt qu'un stock de contacts.",
+   "apport": "Le socle du livre : l'email comme échange consenti. Nous en reprenons la logique, sans lui attribuer de règles techniques actuelles."
+  },
+  {
+   "auteur": "Robert W. Bly",
+   "titre": "The Copywriter's Handbook: A Step-by-Step Guide to Writing Copy That Sells",
+   "annee": "1985",
+   "idee": "Écrire pour vendre est un métier de clarté : bénéfice, preuve, structure, relecture. Les principes valent au-delà du support.",
+   "apport": "La discipline de rédaction et la hiérarchie des arguments, transposées au corps d'email. Ouvrage antérieur aux questions de délivrabilité : nous n'y cherchons que la méthode d'écriture."
+  },
+  {
+   "auteur": "Joseph Sugarman",
+   "titre": "The Adweek Copywriting Handbook",
+   "annee": "2006",
+   "idee": "Le premier mot doit donner envie de lire le second ; l'enchaînement tient lieu d'argument. L'attention se gagne phrase par phrase.",
+   "apport": "La notion d'enchaînement pour l'objet, le préheader et les trois premières lignes."
+  },
+  {
+   "auteur": "Dan S. Kennedy",
+   "titre": "The Ultimate Sales Letter",
+   "annee": "1990",
+   "idee": "La lettre de vente obéit à une architecture d'attention et d'offre. Elle montre qu'un texte long peut être lu s'il reste pertinent.",
+   "apport": "La structure et la place de l'appel à l'action. Nous retenons l'architecture, pas les promesses de résultat ni l'urgence fabriquée."
+  },
+  {
+   "auteur": "Robert B. Cialdini",
+   "titre": "Influence: The Psychology of Persuasion",
+   "annee": "1984",
+   "idee": "Réciprocité, cohérence, preuve sociale et rareté orientent la décision. Leur force devient suspecte quand elle est simulée.",
+   "apport": "Comprendre les leviers d'influence pour les employer honnêtement et repérer les abus dans les objets d'email."
+  },
+  {
+   "auteur": "Chip Heath et Dan Heath",
+   "titre": "Made to Stick: Why Some Ideas Survive and Others Die",
+   "annee": "2007",
+   "idee": "Une idée reste quand elle est simple, concrète, crédible et racontable. L'abstraction est l'ennemie de la mémoire.",
+   "apport": "La concrétisation des promesses d'objet et l'usage d'exemples fictifs plutôt que d'adjectifs."
+  },
+  {
+   "auteur": "Ann Handley",
+   "titre": "Everybody Writes: Your Go-To Guide to Creating Ridiculously Good Content",
+   "annee": "2014",
+   "idee": "Écrire est une compétence professionnelle qui se travaille par la correction et l'habitude. La voix se construit par décisions répétées.",
+   "apport": "La place de la relecture, du style et de la voix dans les scénarios automatisés."
+  },
+  {
+   "auteur": "Steve Krug",
+   "titre": "Don't Make Me Think: A Common Sense Approach to Web Usability",
+   "annee": "2000",
+   "idee": "Un utilisateur ne doit pas avoir à réfléchir pour agir. La clarté de l'interface prime sur la décoration.",
+   "apport": "Le passage de l'ergonomie web à l'email : lien unique, lisibilité, action évidente."
+  },
+  {
+   "auteur": "William Zinsser",
+   "titre": "On Writing Well: The Classic Guide to Writing Nonfiction",
+   "annee": "1976",
+   "idee": "La prose utile se débarrasse de l'encombrement. La voix active et la précision font la lisibilité.",
+   "apport": "Les exercices de coupe et de lecture à voix haute du chapitre 4."
+  },
+  {
+   "auteur": "Daniel Kahneman",
+   "titre": "Thinking, Fast and Slow",
+   "annee": "2011",
+   "idee": "Deux systèmes de jugement coexistent : l'intuition rapide et la délibération lente. Nos réflexes de lecteur sont prévisibles et parfois trompeurs.",
+   "apport": "La prudence dans l'interprétation des tests et des objets qui n'abusent pas du réflexe."
+  },
+  {
+   "auteur": "David Meerman Scott",
+   "titre": "The New Rules of Marketing and PR",
+   "annee": "2007",
+   "idee": "Le contenu publié par l'organisation peut rejoindre directement son public. La distribution ne passe plus seulement par l'intermédiaire.",
+   "apport": "Le rappel du levier possédé, sans confondre email, blog et réseaux sociaux."
+  },
+  {
+   "auteur": "Eric Ries",
+   "titre": "The Lean Startup",
+   "annee": "2011",
+   "idee": "Avancer par hypothèses mesurables plutôt que par plans massifs. Le cycle construire-mesurer-apprendre réduit le gaspillage.",
+   "apport": "La méthode de test des objets et du journal de décision, avec des chiffres toujours présentés comme hypothèses."
+  },
+  {
+   "auteur": "Jonah Berger",
+   "titre": "Contagious: Why Things Catch On",
+   "annee": "2013",
+   "idee": "Ce qui est partagé est utile, surprenant ou lié à une identité sociale. La transmission dépend du contexte autant que du contenu.",
+   "apport": "La réflexion sur le message transférable, sans transformer le transfert en obsession."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le levier possédé : pourquoi l'email reste la base",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "L'email, un canal à nous : ce que posséder veut dire",
+     "objectif": "Cible 3 500 mots — définir le levier owned, ses avantages et ses limites, sans le confondre avec les canaux loués.",
+     "sections": [
+      "Loué, gagné, possédé : distinguer les trois registres",
+      "Ce que la possession apporte : audience directe, historique, continuité",
+      "Ce que la possession n'apporte pas : attention garantie ni croissance automatique",
+      "Le coût marginal d'un envoi et la valeur cumulée d'une liste",
+      "La boîte de réception comme espace de confiance, pas comme terrain d'occupation",
+      "Hypothèse chiffrée : 4 000 adresses, 20 % d'ouvertures, 2,5 % de clics",
+      "Frontières du livre : ce qui relève d'autres leviers"
+     ],
+     "exercices": [
+      "Dresser l'inventaire de ses canaux et classer chacun en loué, gagné ou possédé",
+      "Écrire en 120 mots la promesse qui justifierait qu'on donne son adresse",
+      "Calculer, avec des chiffres hypothétiques, la valeur d'un envoi et le coût d'un désabonnement",
+      "Repérer trois situations où l'email n'est pas le bon canal"
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "La permission avant la portée : consentement et attente",
+     "objectif": "Cible 3 500 mots — comprendre le consentement comme une attente à honorer, dans un cadre général.",
+     "sections": [
+      "Consentement explicite, consentement implicite et zone grise",
+      "L'inscription comme premier message : ce que la case promet",
+      "Attente créée, attente déçue : l'écart qui produit le désabonnement",
+      "Qualité plutôt que volume : une liste petite et vivante",
+      "Double opt-in et confirmation : pourquoi ralentir peut protéger",
+      "Information générale et limites : ne pas transformer ce chapitre en avis juridique",
+      "Hypothèse chiffrée : 1 000 inscriptions, 720 confirmations, 9 désabonnements"
+     ],
+     "exercices": [
+      "Réécrire un formulaire d'inscription pour qu'il annonce exactement ce qui sera envoyé",
+      "Rédiger un email de confirmation en moins de 90 mots",
+      "Inventer trois attentes différentes selon l'origine de l'inscription",
+      "Noter les questions qui doivent être posées à un professionnel compétent"
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Anatomie d'un email qui obtient une réponse",
+     "objectif": "Cible 3 500 mots — identifier les sept éléments qui coopèrent dans un message.",
+     "sections": [
+      "L'expéditeur : nom, fonction et reconnaissance",
+      "L'objet : la porte d'entrée, pas le résumé",
+      "Le préheader : la promesse tenue en second plan",
+      "Les trois premières lignes : contexte, pertinence, raison de lire",
+      "Le corps : une idée, une preuve, une respiration",
+      "L'appel à l'action : un seul geste, nommé",
+      "La signature et l'identité : fermer sans refermer la porte"
+     ],
+     "exercices": [
+      "Découper un email reçu en sept éléments et annoter ce qui manque",
+      "Remplacer trois appels à l'action concurrents par un seul",
+      "Écrire une signature qui donne un motif de réponse",
+      "Relire son propre email en ne lisant que l'expéditeur, l'objet et le préheader"
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Écrire pour un lecteur pressé et distrait",
+     "objectif": "Cible 3 500 mots — réduire la charge de lecture sans appauvrir le fond.",
+     "sections": [
+      "Le lecteur ne lit pas, il survole : conséquences pour la structure",
+      "Une phrase, une idée, un paragraphe court",
+      "Voix active, verbes précis, mots concrets",
+      "Le test du retrait : supprimer sans perdre le sens",
+      "La lecture à voix haute comme outil de révision",
+      "Les détails qui rassurent : dates, chiffres, origine",
+      "Quand allonger : les cas où la brièveté devient superficielle"
+     ],
+     "exercices": [
+      "Couper 30 % d'un brouillon sans changer le message",
+      "Transformer cinq phrases passives en phrases actives",
+      "Lire son texte à voix haute et noter les endroits où l'on bute",
+      "Écrire deux versions : 80 mots et 220 mots, puis comparer l'intention"
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Le contrat de lecture : promesse, continuité, sortie",
+     "objectif": "Cible 3 500 mots — faire de la cohérence et de la sortie une preuve de respect.",
+     "sections": [
+      "La promesse faite à l'inscription engage chaque envoi",
+      "Continuité entre objet, préheader et premier paragraphe",
+      "Le droit de ne pas ouvrir et le droit de partir",
+      "Un lien de désabonnement trouvable, compréhensible, immédiat",
+      "Confidentialité et sobriété des données dans les exemples",
+      "Archives, versions texte et relecture dans le temps"
+     ],
+     "exercices": [
+      "Comparer l'objet et le premier paragraphe de trois emails anciens",
+      "Rédiger une phrase de sortie qui ne culpabilise pas",
+      "Construire une grille de cohérence en cinq cases",
+      "Simuler un lecteur adulte qui se désabonne et décrire ce qu'il ressent"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Objets et préheaders : l'art d'annoncer sans tromper",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "L'objet juste : annoncer, pas appâter",
+     "objectif": "Cible 3 500 mots — poser les règles d'un objet honnête, précis et utile.",
+     "sections": [
+      "Ce qu'un objet doit faire en trois secondes",
+      "Clickbait et déception : le coût caché d'une ouverture gagnée",
+      "Longueur, mots-clés et lisibilité sur mobile",
+      "Les objets qui promettent une information plutôt qu'une émotion",
+      "Éviter les majuscules, les points d'exclamation et les faux urgences",
+      "Objet personnel, objet collectif, objet transactionnel",
+      "Hypothèse chiffrée : deux objets, 21 % contre 18 % d'ouvertures"
+     ],
+     "exercices": [
+      "Réécrire cinq objets clickbait en objets descriptifs",
+      "Écrire trois objets pour le même contenu selon trois intentions",
+      "Tester son objet sur un lecteur fictif qui ne connaît pas le contexte",
+      "Constituer sa propre liste d'objets à ne jamais employer"
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Douze motifs d'objets honnêtes et leurs usages",
+     "objectif": "Cible 3 500 mots — disposer d'un répertoire de formes d'objets sans recettes mécaniques.",
+     "sections": [
+      "Le motif informatif : le fait avant l'adjectif",
+      "Le motif question : utile seulement si la réponse existe",
+      "Le motif numéroté : une liste, un nombre, une limite",
+      "Le motif calendaire : date réelle, pas faux compte à rebours",
+      "Le motif témoignage : une expérience, pas une promesse de résultat",
+      "Le motif suite : continuer une conversation déjà commencée",
+      "Combiner deux motifs sans surcharger"
+     ],
+     "exercices": [
+      "Classer dix objets reçus selon ces motifs",
+      "Produire deux objets par motif sur un même thème fictif",
+      "Repérer le motif le plus adapté à chaque étape du parcours",
+      "Écrire une version courte et une version longue pour chaque motif retenu"
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Le préheader : la seconde ligne qui tient la promesse",
+     "objectif": "Cible 3 500 mots — rédiger un préheader qui prolonge l'objet sans le répéter.",
+     "sections": [
+      "Ce que le préheader affiche selon les clients de messagerie",
+      "Répéter, compléter, contredire : trois risques",
+      "La première phrase du corps comme préheader",
+      "Préheader et rupture de stock : annoncer sans créer de panique",
+      "Longueur et troncature : écrire pour être lu avant coupure",
+      "Hypothèse chiffrée : préheader réécrit, ouverture stable, clic en hausse"
+     ],
+     "exercices": [
+      "Écrire cinq préheaders pour un même objet",
+      "Vérifier l'affichage de son préheader dans trois contextes fictifs",
+      "Supprimer tout mot déjà présent dans l'objet",
+      "Rédiger un préheader qui contient une information nouvelle"
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Tester les objets sans perdre sa voix",
+     "objectif": "Cible 3 500 mots — mettre en place des tests modestes et lisibles, avec des incertitudes assumées.",
+     "sections": [
+      "Ce qu'un test d'objet peut et ne peut pas apprendre",
+      "Deux variantes, une hypothèse, une décision écrite à l'avance",
+      "Taille d'échantillon et patience : pourquoi les chiffres hypothétiques trompent",
+      "Tester sur un sous-groupe plutôt que sur toute la liste",
+      "Le biais des ouvertures : empreinte et paramètres de confidentialité",
+      "Conserver la voix quand le gagnant est le plus tapageur",
+      "Journal de tests : noter même les échecs"
+     ],
+     "exercices": [
+      "Formuler une hypothèse de test en une phrase",
+      "Décider à l'avance du critère de victoire",
+      "Lire un résultat hypothétique et écrire la décision",
+      "Classer trois tests comme inconclusifs et expliquer pourquoi"
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Les trois premières lignes : gagner les secondes",
+     "objectif": "Cible 3 500 mots — construire une entrée de message qui donne une raison de continuer.",
+     "sections": [
+      "Le réflexe du lecteur : qui écrit, pourquoi maintenant",
+      "Commencer par le contexte plutôt que par la vente",
+      "La phrase de continuité avec l'objet",
+      "L'hypothèse de lecture : ce que le lecteur sait déjà",
+      "Les ouvertures inutiles : excuses, compliments, généralités",
+      "Cas particuliers : relance, remerciement, mauvaises nouvelles",
+      "Hypothèse chiffrée : deux entrées, même suite, lecture différente"
+     ],
+     "exercices": [
+      "Écrire quatre premières phrases puis en choisir une seule",
+      "Supprimer la première phrase de son brouillon et relire",
+      "Adapter une même entrée à trois publics adultes fictifs",
+      "Écrire une entrée qui s'excuse sans se justifier"
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Le corps : structure, preuve et une seule action",
+     "objectif": "Cible 3 500 mots — organiser le corps pour être lu jusqu'au bout et suivi d'un geste.",
+     "sections": [
+      "Le corps comme une conversation, pas comme une brochure",
+      "Une idée centrale, trois appuis maximum",
+      "Preuve, exemple, chiffre hypothétique : distinguer les registres",
+      "Rythme : alternance de phrases courtes et moyennes",
+      "Les blocages : jargon, conditions, excès de précision",
+      "L'appel à l'action unique et son placement",
+      "La dernière phrase : clore sans mettre la pression"
+     ],
+     "exercices": [
+      "Résumer son corps de message en une phrase avant de l'écrire",
+      "Remplacer un argument général par un exemple fictif précis",
+      "Déplacer l'appel à l'action et comparer",
+      "Écrire une dernière phrase qui respecte le droit de dire non"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Confiance et délivrabilité : la technique au service du message",
+   "chapitres": [
+    {
+     "numero": 12,
+     "titre": "Consentement et règles : principes généraux, limites claires",
+     "objectif": "Cible 3 500 mots — exposer les principes de collecte et d'envoi sans donner de conseil juridique personnalisé.",
+     "sections": [
+      "Pourquoi ce chapitre parle de principes et pas de cas particuliers",
+      "Consentement, finalité, transparence : trois mots à comprendre",
+      "Les origines d'adresses et ce qu'elles impliquent",
+      "Les mentions qui aident le lecteur à comprendre qui écrit",
+      "Les archives et la preuve de l'inscription",
+      "Le point où s'arrête l'information générale",
+      "Hypothèse chiffrée : une liste achetée fictive et ses effets supposés"
+     ],
+     "exercices": [
+      "Cartographier l'origine de chaque adresse d'une liste fictive",
+      "Rédiger une phrase transparente sur la finalité des envois",
+      "Écrire trois questions à poser à un professionnel compétent",
+      "Décider quel message retirer d'une campagne douteuse"
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Délivrabilité : la réputation d'expéditeur",
+     "objectif": "Cible 3 500 mots — comprendre les signaux de confiance et les gestes qui les protègent.",
+     "sections": [
+      "Ce que signifie être délivré, puis être placé en indésirables",
+      "Les signaux de réputation : plaintes, rebonds, engagement",
+      "L'authentification expliquée simplement et sans promesse",
+      "La régularité d'envoi et la cohérence d'expéditeur",
+      "Le nettoyage de liste : adresses inactives et dangereuses",
+      "Hypothèse chiffrée : 2 % de rebonds, 0,05 % de plaintes",
+      "Ce qui reste incertain sans accès aux données réelles"
+     ],
+     "exercices": [
+      "Construire une maquette de tableau de bord hypothétique",
+      "Décider, sur un cas fictif, quelles adresses retirer",
+      "Écrire un plan de remontée en douceur après une pause",
+      "Noter trois signaux qu'on ne sait pas interpréter"
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Le désabonnement comme actif de confiance",
+     "objectif": "Cible 3 500 mots — faire du lien de sortie un élément de respect et de qualité de liste.",
+     "sections": [
+      "Le réflexe qui pousse à cacher le lien, et pourquoi il coûte cher",
+      "Un lien visible, sans détour, sans culpabilité",
+      "Le désabonnement partiel : choisir la fréquence ou le thème",
+      "La page de confirmation : clore proprement",
+      "Les préférences comme alternative au départ",
+      "Hypothèse chiffrée : 0,4 % de désabonnements, baisse des plaintes",
+      "Après le départ : ne pas harceler pour revenir"
+     ],
+     "exercices": [
+      "Rédiger trois versions d'une phrase de désabonnement",
+      "Concevoir une page de préférences en cinq options maximum",
+      "Simuler un désabonnement et écrire le message de confirmation",
+      "Analyser un courriel de retour qui insiste trop"
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Accessibilité et sobriété : être lisible pour tous",
+     "objectif": "Cible 3 500 mots — rendre les messages lisibles, robustes et respectueux de l'attention.",
+     "sections": [
+      "Le texte d'abord : le message doit survivre sans images",
+      "Contraste, taille, alternative textuelle",
+      "Lien clair et action compréhensible hors contexte",
+      "Les pièges des modèles trop décorés",
+      "Dark patterns et fausse urgence : repérer, retirer",
+      "Hypothèse chiffrée : version texte seule, clic stable",
+      "Mesurer le respect sans traiter l'attention comme ressource infinie"
+     ],
+     "exercices": [
+      "Réécrire un email illustré en version texte seule",
+      "Vérifier la lisibilité d'un lien lu isolément",
+      "Repérer trois motifs trompeurs dans un modèle fictif",
+      "Rédiger une alternative textuelle utile"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Scénarios, cadence et automatisations humaines",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Cadence : le rythme qui se tient dans le temps",
+     "objectif": "Cible 3 500 mots — choisir une fréquence soutenable plutôt qu'une intensité ponctuelle.",
+     "sections": [
+      "La fréquence est une promesse, pas une variable isolée",
+      "Déclarer son rythme dès l'inscription",
+      "Signes de fatigue : ouverture stable, clic qui baisse",
+      "Réduire plutôt que multiplier les prétextes",
+      "Calendrier éditorial simple : un rythme hebdomadaire ou mensuel assumé",
+      "Hypothèse chiffrée : passage de trois à deux envois par semaine",
+      "Les périodes creuses et l'honnêteté du silence"
+     ],
+     "exercices": [
+      "Écrire une phrase de rythme pour le formulaire d'inscription",
+      "Construire un calendrier hypothétique de quatre semaines",
+      "Décider quoi supprimer d'un calendrier surchargé",
+      "Rédiger un message pour annoncer une pause"
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Segmentation : peu de critères, beaucoup de pertinence",
+     "objectif": "Cible 3 500 mots — segmenter pour mieux écrire sans fragmenter jusqu'à l'absurde.",
+     "sections": [
+      "Segmenter répond à une question de lecture, pas de base de données",
+      "Trois critères utiles : origine, intérêt déclaré, comportement récent",
+      "Le piège de la sur-segmentation",
+      "Les segments qui se tiennent : nommer, décrire, entretenir",
+      "Contenu commun et variations minimales",
+      "Hypothèse chiffrée : deux segments, deux objets, un même fond",
+      "Quand ne pas segmenter du tout"
+     ],
+     "exercices": [
+      "Définir trois segments fictifs adultes en une phrase chacun",
+      "Écrire l'objet et la première phrase pour chaque segment",
+      "Supprimer un segment et expliquer ce qu'on gagne",
+      "Rédiger la version unique qui remplace deux variants"
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Le scénario de bienvenue : du premier jour au quatorzième",
+     "objectif": "Cible 3 500 mots — concevoir une séquence courte qui installe une relation.",
+     "sections": [
+      "Le jour zéro : confirmation, promesse, premier geste",
+      "Jour un : livrer immédiatement ce qui a été promis",
+      "Jours deux à quatre : donner un repère, pas un catalogue",
+      "Jours cinq à sept : une question, une réponse utile",
+      "Jours huit à quatorze : proposer sans presser",
+      "Sortie de scénario : ce qui se passe après le quatorzième jour",
+      "Hypothèse chiffrée : séquence de cinq messages, clics décroissants"
+     ],
+     "exercices": [
+      "Écrire les cinq objets de la séquence avant les corps",
+      "Rédiger le message du jour un en 140 mots",
+      "Insérer une question ouverte dans le message du jour cinq",
+      "Décider quel message supprimer si la séquence paraît trop longue"
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Relance, abandon, rupture de stock : écrire sous contrainte",
+     "objectif": "Cible 3 500 mots — traiter les situations d'urgence sans transformer l'urgence en harcèlement.",
+     "sections": [
+      "La relance n'est pas une répétition : elle apporte une information nouvelle",
+      "Abandon de panier fictif : utile, sensible, limité dans le temps",
+      "Rupture de stock : annoncer, proposer une alternative, ne pas mentir",
+      "Réapprovisionnement : prévenir qui l'a demandé",
+      "Le nombre maximum de relances et l'espacement",
+      "Sortie de scénario : arrêter dès la réponse ou l'achat",
+      "Hypothèse chiffrée : trois relances, puis un silence"
+     ],
+     "exercices": [
+      "Écrire trois relances avec une information différente à chaque fois",
+      "Rédiger un message de rupture de stock en 100 mots",
+      "Décider la phrase qui arrête la séquence",
+      "Remplacer une menace de rareté par un fait vérifiable"
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Réactivation et automatisations à voix humaine",
+     "objectif": "Cible 3 500 mots — réveiller une liste endormie et garder une écriture vivante dans les scénarios.",
+     "sections": [
+      "Réactiver n'est pas relancer : demander plutôt que réclamer",
+      "La série de réactivation en trois temps",
+      "Le message de consentement renouvelé",
+      "Le silence comme décision : partir quand personne ne répond",
+      "Automatiser la logique, pas la voix",
+      "Les variables personnelles : utiles et dangereuses",
+      "Hypothèse chiffrée : 6 000 inactifs, 180 réponses"
+     ],
+     "exercices": [
+      "Écrire un message de réactivation qui demande une préférence",
+      "Remplacer trois variables automatiques par des phrases naturelles",
+      "Décider le seuil d'inactivité dans un cas fictif",
+      "Relire un scénario automatisé comme s'il venait d'un collègue adulte"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Mesurer, composer, corriger",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Mesurer ce qui compte : ouverture, clic, désabonnement, conversion",
+     "objectif": "Cible 3 500 mots — définir les indicateurs et leur lecture prudente, avec des chiffres hypothétiques.",
+     "sections": [
+      "Quatre indicateurs, quatre questions différentes",
+      "Taux d'ouverture : ce qu'il mesure et ce qu'il masque",
+      "Taux de clic : l'intention, pas la vente",
+      "Désabonnement et plaintes : les signaux de santé",
+      "Conversion : relier l'email à la suite sans surestimer",
+      "Hypothèse chiffrée : 10 000 envoyés, 2 200 ouvertures, 310 clics, 24 ventes",
+      "Aucun chiffre ne garantit un résultat"
+     ],
+     "exercices": [
+      "Construire un tableau d'indicateurs hypothétique et le commenter",
+      "Écrire une phrase qui distingue ouverture et lecture",
+      "Repérer l'indicateur qui alerte le plus tôt",
+      "Formuler une conclusion prudente à partir d'un résultat fictif"
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Interpréter sans se tromper : tests, attribution, incertitude",
+     "objectif": "Cible 3 500 mots — résister aux conclusions rapides et documenter les décisions.",
+     "sections": [
+      "Corrélation, causalité et calendrier : les trois pièges",
+      "Comparer dans le temps sans oublier les saisons fictives",
+      "L'attribution au dernier clic et ses limites",
+      "Petits effectifs, grandes variations",
+      "Le journal de décision : hypothèse, résultat, action",
+      "Ce qui ne peut pas être suivi sans outil et sans consentement",
+      "Hypothèse chiffrée : un pic de clic avec une baisse de conversion"
+     ],
+     "exercices": [
+      "Rédiger un journal de décision pour un test fictif",
+      "Explorer trois explications à un même résultat",
+      "Décider de ne pas conclure et écrire pourquoi",
+      "Reformuler une affirmation trop certaine"
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "45 fiches objet — corps — appel à l'action",
+     "objectif": "Cible 3 500 mots — fournir quarante-cinq modèles courts, classés par objectif, à adapter et jamais à recopier.",
+     "sections": [
+      "Fiches 1 à 8 — éveiller l'attention et obtenir l'ouverture",
+      "Fiches 9 à 16 — nourrir la relation sans vendre",
+      "Fiches 17 à 24 — convertir sans presser",
+      "Fiches 25 à 32 — relancer, réparer, réactiver",
+      "Fiches 33 à 40 — fidéliser, demander, remercier",
+      "Fiches 41 à 45 — dire non, s'excuser, se retirer",
+      "Comment adapter une fiche sans la dénaturer"
+     ],
+     "exercices": [
+      "Choisir cinq fiches et les réécrire pour un public fictif adulte",
+      "Créer sa propre fiche en respectant les trois champs",
+      "Classer ses propres emails dans les six familles",
+      "Supprimer une fiche qui ne tient pas la promesse de l'objet"
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Erreurs qui font classer un message comme indésirable — et la check-list finale",
+     "objectif": "Cible 3 500 mots — reconnaître les erreurs fréquentes et fermer le livre sur une posture de respect.",
+     "sections": [
+      "Les objets qui mentent et les préheaders qui contredisent",
+      "Les listes mal obtenues et les adresses anciennes",
+      "Le désabonnement invisible ou compliqué",
+      "La cadence qui épuise et la relance qui insiste",
+      "Les pièces jointes, les liens douteux et les modèles surchargés",
+      "Hypothèse chiffrée : une campagne qui cumule les erreurs",
+      "Check-list en douze points et ce que le livre ne promet pas"
+     ],
+     "exercices": [
+      "Auditer un email fictif avec la check-list",
+      "Réécrire le pire exemple du chapitre en trois versions",
+      "Établir sa liste personnelle de cinq interdits",
+      "Écrire en 150 mots la promesse qu'on tiendra à sa liste"
+     ]
+    }
+   ]
+  }
+ ]
+}
