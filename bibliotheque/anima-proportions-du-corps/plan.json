@@ -1,0 +1,572 @@
+{
+ "titre": "Le Corps en Huit Têtes",
+ "sous_titre": "Canon, repères articulaires, silhouettes et 40 fiches C : décrire un adulte entier pour l'IA générative — collection Anima",
+ "bibliographie": [
+  {
+   "auteur": "Albrecht Dürer",
+   "titre": "Vier Bücher von menschlicher Proportion (Quatre livres sur les proportions humaines)",
+   "annee": "1528",
+   "idee": "Quatre livres de constructions géométriques et de séries de proportions humaines.\nLa mesure y est un outil créatif, non une vérité unique.",
+   "apport": "Notre canon relatif et l'idée qu'une même stature peut avoir plusieurs constructions valides."
+  },
+  {
+   "auteur": "Paul Richer",
+   "titre": "Anatomie artistique : description des formes extérieures du corps humain",
+   "annee": "1890",
+   "idee": "Description des reliefs visibles sous la peau et des formes extérieures du corps.\nLe squelette et les muscles sont lus par leur effet sur la silhouette.",
+   "apport": "Le vocabulaire des repères : clavicules, sternum, crêtes iliaques, coccyx, hanches, genoux, chevilles."
+  },
+  {
+   "auteur": "Eadweard Muybridge",
+   "titre": "Animal Locomotion",
+   "annee": "1887",
+   "idee": "Séries photographiques du corps en marche, en course et en actions quotidiennes.\nLe mouvement est découpé en phases et en appuis successifs.",
+   "apport": "Les chapitres sur la marche et l'arrêt : séquencer les appuis, le balancier et les transferts de poids."
+  },
+  {
+   "auteur": "Henry Gray",
+   "titre": "Anatomy of the Human Body",
+   "annee": "1858",
+   "idee": "Nomenclature de référence des os, articulations et muscles du corps humain.\nElle sépare les structures profondes de ce qui est perceptible en surface.",
+   "apport": "Les noms précis des segments et articulations, employés ici à des fins descriptives uniquement, sans conseil médical."
+  },
+  {
+   "auteur": "George B. Bridgman",
+   "titre": "Constructive Anatomy",
+   "annee": "1920",
+   "idee": "Le corps est construit par volumes simples et articulations mécaniques.\nLa charpente précède le détail et le relief.",
+   "apport": "La règle « d'abord la charpente, puis les masses » appliquée à chaque prompt de fiche C."
+  },
+  {
+   "auteur": "Kimon Nicolaïdes",
+   "titre": "The Natural Way to Draw",
+   "annee": "1941",
+   "idee": "Dessiner d'après le modèle par le geste, le poids et la mémoire.\nLa forme naît du mouvement ressenti plus que du contour copié.",
+   "apport": "Les exercices de lecture gestuelle et de silhouette à l'arrêt, sans illustration fournie."
+  },
+  {
+   "auteur": "Andrew Loomis",
+   "titre": "Figure Drawing for All It's Worth",
+   "annee": "1943",
+   "idee": "Canon en têtes, construction de la figure et du torse par masses simples.\nProportions pratiques mises au service du dessin de personnage.",
+   "apport": "Notre unité tête/épaules/bassin et la logique de mesures relatives traduites en langage d'IA."
+  },
+  {
+   "auteur": "Andrew Loomis",
+   "titre": "Drawing the Head and Hands",
+   "annee": "1956",
+   "idee": "Construction de la tête et des mains dans toutes les orientations.\nPlans, lignes de tour et proportions du crâne et de la paume.",
+   "apport": "Les chapitres tête et main : vocabulaire de plans et de tournures, reformulé sans reproduction de planches."
+  },
+  {
+   "auteur": "Burne Hogarth",
+   "titre": "Dynamic Figure Drawing",
+   "annee": "1970",
+   "idee": "La figure est pensée comme rythme, force et élan.\nLignes d'action, torsion et déséquilibre maîtrisé structurent le corps.",
+   "apport": "L'axe du tronc, le contrapposto et la dynamique de marche dans les fiches C."
+  },
+  {
+   "auteur": "Eliot Goldfinger",
+   "titre": "Human Anatomy for Artists: The Elements of Form",
+   "annee": "1991",
+   "idee": "Anatomie détaillée traduite en formes pour l'artiste.\nOs, muscles et insertions sont expliqués par leur résultat visible.",
+   "apport": "Le traitement des volumes musculaires et graisseux comme formes neutres, jamais comme diagnostics."
+  },
+  {
+   "auteur": "Sarah Simblet",
+   "titre": "Anatomy for the Artist",
+   "annee": "2001",
+   "idee": "Anatomie visuelle présentée par superpositions et modèles.\nLa structure est montrée sous la surface du corps.",
+   "apport": "La description par couches successives : squelette, volumes, puis peau et éclairage."
+  },
+  {
+   "auteur": "Richard Williams",
+   "titre": "The Animator's Survival Kit",
+   "annee": "2001",
+   "idee": "Principes d'animation : timing, espacement, suivi et chevauchement.\nLa marche et le poids sont appliqués au personnage en mouvement.",
+   "apport": "Le séquençage de la marche et le vocabulaire précis des appuis et des compensations."
+  },
+  {
+   "auteur": "Michael Hampton",
+   "titre": "Figure Drawing: Design and Invention",
+   "annee": "2007",
+   "idee": "Construction de la figure par formes imbriquées et invention de设计.\nLa simplification rend la silhouette lisible immédiatement.",
+   "apport": "La méthode des fiches C : passer d'une mesure à un design original et lisible."
+  },
+  {
+   "auteur": "Betty Edwards",
+   "titre": "Drawing on the Right Side of the Brain",
+   "annee": "1979",
+   "idee": "Observer par contours et relations spatiales plutôt que par étiquettes.\nLes espaces négatifs aident à contrôler la forme.",
+   "apport": "Les exercices d'observation verbale et de contrôle de la silhouette dans les vues de face et de dos."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Fondations : la mesure avant le trait",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le corps entier comme problème de description",
+     "objectif": "Cadrer l'ouvrage comme manuel de description pour IA générative, sans conseil médical, juridique ou fiscal, et situer la collection Anima ; cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi une IA perd le corps entier",
+      "La description comme contrat de génération",
+      "Choisir ses unités : tête, fraction, pourcentage",
+      "Fiction, adulte, original : le périmètre",
+      "Impression artistique, jamais jugement de caractère",
+      "Parcours du livre et usage des fiches C"
+     ],
+     "exercices": [
+      "Écrire 120 mots décrivant un adulte fictif debout sans adjectif moralisant",
+      "Repérer et corriger trois termes vagues dans un prompt existant",
+      "Construire une mini-fiche : hauteur en têtes, trois largeurs, trois repères"
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Le canon : la tête comme unité",
+     "objectif": "Installer la mesure relative comme langue commune et comparer les canons adultes ; cible : 3 500 mots.",
+     "sections": [
+      "Canon, convention, outil",
+      "Sept, sept et demi, huit têtes",
+      "Hauteur totale et hauteur de tête",
+      "Les horizontales du corps : menton, clavicules, mamelons, nombril, pubis",
+      "Largeurs relatives : épaules, taille, hanches",
+      "Fourchettes et nuances : éviter le chiffre faux"
+     ],
+     "exercices": [
+      "Dresser une table de 7,5 têtes avec cinq horizontales",
+      "Réécrire « grand » en fraction de tête et en fourchette",
+      "Comparer deux canons en notant trois écarts mesurables"
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Repères osseux visibles : du crâne au coccyx",
+     "objectif": "Nommer les points saillants qui structurent la silhouette et les traduire en reliefs décrivibles ; cible : 3 500 mots.",
+     "sections": [
+      "Crâne, mâchoire, menton",
+      "Clavicules et sternum : le plateau supérieur",
+      "Gril costal et creux sus-sternal",
+      "Colonne : cervicales, dorsales, lombaires",
+      "Crêtes iliaques, hanches et sacrum",
+      "Coccyx : le point terminal du tronc",
+      "Du nom anatomique au mot de prompt"
+     ],
+     "exercices": [
+      "Étiqueter dix repères dans une description de profil",
+      "Décrire le même torse avec et sans sternum nommé",
+      "Relier chaque repère à un relief visible"
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Axe du tronc, horizontales et torsion",
+     "objectif": "Décrire la ligne centrale du corps et ses inclinaisons sans jargon médical ; cible : 3 500 mots.",
+     "sections": [
+      "Ligne polaire et colonne en vue de face",
+      "Les quatre horizontales de lecture",
+      "Angle d'épaule, angle de bassin",
+      "Contrapposto : décalage des masses",
+      "Torsion du tronc et contre-torsion des hanches",
+      "Pièges : axe cassé, horizontales ignorées"
+     ],
+     "exercices": [
+      "Décrire un axe en trois phrases : face, trois quarts, dos",
+      "Mesurer verbalement un décalage épaule-bassin",
+      "Corriger un prompt où le tronc semble penché sans raison"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Le haut : tête, épaules, tronc",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "La tête adulte : hauteur, largeur, plans",
+     "objectif": "Traiter la tête comme unité de mesure et comme segment décrit, sans la transformer en portrait psychologique ; cible : 3 500 mots.",
+     "sections": [
+      "Hauteur de tête et rapports avec cou et épaules",
+      "Largeur crânienne, pommettes, mâchoire",
+      "Lignes de tour et plans frontaux",
+      "Profil : front, nez, lèvres, menton",
+      "Cheveux et contour : ce qui change la silhouette",
+      "Vocabulaire de tête prêt à copier"
+     ],
+     "exercices": [
+      "Décrire une tête en 80 mots avec trois rapports de mesure",
+      "Transformer « visage ordinaire » en plans et proportions",
+      "Écrire deux variantes de contour sans changer le canon"
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Cou et clavicules : la jonction",
+     "objectif": "Rendre lisible la transition tête-épaules, souvent source d'incohérence ; cible : 3 500 mots.",
+     "sections": [
+      "Longueur et largeur du cou",
+      "Trapèzes et creux sus-claviculaires",
+      "Clavicules : ligne, angle, visibilité",
+      "Piège du cou trop court ou trop large",
+      "Cou de profil et de trois quarts",
+      "Formules de prompt pour la jonction"
+     ],
+     "exercices": [
+      "Écrire la jonction tête-tronc en deux phrases mesurées",
+      "Comparer cou droit et cou incliné dans un prompt",
+      "Corriger une description où les clavicules disparaissent"
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Épaules et ceinture scapulaire",
+     "objectif": "Définir la largeur d'épaules et les volumes qui la produisent ; cible : 3 500 mots.",
+     "sections": [
+      "Largeur des épaules en têtes",
+      "Acromion, deltoïdes et point d'épaule",
+      "Omoplates et reliefs du dos",
+      "Angle d'épaule et symétrie naturelle",
+      "Épaules lues par le volume, non par un adjectif d'humeur",
+      "Lexique des épaules et variantes"
+     ],
+     "exercices": [
+      "Calculer une largeur d'épaules en fractions de tête",
+      "Décrire trois épaules différentes par le volume, non par un adjectif d'humeur",
+      "Écrire une variante asymétrique naturelle"
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Tronc : thorax, taille, abdomen",
+     "objectif": "Décrire le tronc comme une succession de volumes entre clavicules et bassin ; cible : 3 500 mots.",
+     "sections": [
+      "Caisson thoracique et sternum",
+      "Côtes, plexus et creux",
+      "Taille : hauteur et largeur relatives",
+      "Abdomen : volume, plis et transition",
+      "Dos : colonne, omoplates, lombaires",
+      "Du tronc au prompt complet"
+     ],
+     "exercices": [
+      "Décrire le tronc en cinq lignes de mesure",
+      "Réécrire un ventre vague en volume et en transition",
+      "Comparer tronc droit et tronc en torsion"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Le bas : bassin, bras, jambes",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "Bassin, hanches et fesses",
+     "objectif": "Fixer la largeur du bassin et sa relation avec les épaules ; cible : 3 500 mots.",
+     "sections": [
+      "Crêtes iliaques et largeur de bassin",
+      "Hanches, trochanters et point de pivot",
+      "Sacrum et coccyx : le triangle terminal",
+      "Volumes fessiers et pli fessier",
+      "Bassin de face, de profil, de dos",
+      "Vocabulaire du bassin et asymétries"
+     ],
+     "exercices": [
+      "Établir un rapport épaules-bassin chiffré",
+      "Décrire le coccyx sans jargon complexe",
+      "Écrire deux bassins différents par largeur et inclinaison"
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Le bras : de l'épaule au poignet",
+     "objectif": "Séquencer le membre supérieur en segments mesurables et articulés ; cible : 3 500 mots.",
+     "sections": [
+      "Longueur totale du bras en têtes",
+      "Bras : biceps, triceps, bras relaxé",
+      "Coude : point, pli, axe",
+      "Avant-bras : volume proximal et distal",
+      "Poignet et transition vers la main",
+      "Bras suspendu, plié, porté"
+     ],
+     "exercices": [
+      "Décrire un bras en quatre segments avec mesures",
+      "Comparer bras tendu et coude plié dans le prompt",
+      "Corriger un avant-bras trop court"
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "La main : paume, doigts, prise",
+     "objectif": "Donner à la main des proportions cohérentes avec le reste du corps ; cible : 3 500 mots.",
+     "sections": [
+      "Longueur de main rapportée à la tête",
+      "Paume, métacarpes, pouce",
+      "Doigts : ordre, longueurs, phalanges",
+      "Main ouverte, main fermée, main en appui",
+      "Main de profil et raccourcis",
+      "Lexique de main pour prompt"
+     ],
+     "exercices": [
+      "Décrire une main ouverte en 60 mots",
+      "Écrire une main fermée sans parler de force",
+      "Aligner main, poignet et avant-bras dans une phrase"
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "La jambe : cuisse, genou, cheville, pied",
+     "objectif": "Construire le membre inférieur jusqu'au sol, base de la stature et de l'appui ; cible : 3 500 mots.",
+     "sections": [
+      "Longueur de jambe et part du bassin",
+      "Cuisse : volumes et pli de l'aine",
+      "Genou : rotule, creux, axe",
+      "Mollet et tendon d'Achille",
+      "Cheville et malléoles",
+      "Pied : longueur, voûte, appui au sol"
+     ],
+     "exercices": [
+      "Décrire une jambe en cinq repères",
+      "Comparer jambe droite et jambe légèrement fléchie",
+      "Écrire un appui au sol explicite"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Masses, variations, asymétries",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Volumes musculaires : groupes et reliefs",
+     "objectif": "Nommer les volumes par leur forme visible, sans prescrire d'entraînement ni de santé ; cible : 3 500 mots.",
+     "sections": [
+      "Muscle au repos et muscle en contraction",
+      "Épaule, bras, avant-bras",
+      "Torse : pectoraux, abdominaux, obliques",
+      "Dos : trapèzes, grand dorsal, lombaires",
+      "Cuisses, fessiers, mollets",
+      "De la masse au mot : verbes et comparaisons"
+     ],
+     "exercices": [
+      "Traduire trois reliefs en phrases de prompt",
+      "Décrire le même bras au repos et tendu",
+      "Éviter tout vocabulaire de performance ou de diagnostic"
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Volumes graisseux : répartition et transitions",
+     "objectif": "Décrire les rondeurs et les plis comme formes neutres et variables ; cible : 3 500 mots.",
+     "sections": [
+      "Répartition adulte non pathologique",
+      "Plis, transitions et adoucissement des angles",
+      "Zones de transition : taille, hanches, cuisses",
+      "Peau, tension et relief léger",
+      "Vocabulaire neutre des volumes doux",
+      "Ce que le prompt négatif doit éviter"
+     ],
+     "exercices": [
+      "Réécrire un adjectif de jugement en description de volume",
+      "Décrire trois répartitions différentes sans comparaison de valeur",
+      "Écrire une transition taille-hanche en deux phrases"
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Symétries et asymétries naturelles",
+     "objectif": "Intégrer les écarts naturels entre côté gauche et droit sans les transformer en pathologie ; cible : 3 500 mots.",
+     "sections": [
+      "Symétrie de construction et symétrie apparente",
+      "Épaule basse, hanche haute : micro-décalages",
+      "Dominance et usage du bras",
+      "Asymétries de volume et de posture",
+      "Asymétrie dans le prompt : dose et cohérence",
+      "Éviter le langage de correction ou de diagnostic"
+     ],
+     "exercices": [
+      "Écrire une asymétrie en moins de dix mots",
+      "Corriger un prompt trop symétrique",
+      "Décrire une asymétrie qui reste naturelle"
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Silhouettes adultes non pathologiques",
+     "objectif": "Proposer une typologie descriptive des morphologies adultes fictives, sans jugement ni conseil ; cible : 3 500 mots.",
+     "sections": [
+      "Typologie par rapports, pas par étiquettes",
+      "Silhouette longiligne, silhouette compacte",
+      "Épaules dominantes, bassin dominant",
+      "Volumes réguliers, volumes contrastés",
+      "Âge apparent comme repère visuel, pas comme diagnostic",
+      "Cadre éthique : fiction, adulte, imagination"
+     ],
+     "exercices": [
+      "Créer trois silhouettes par rapports chiffrés",
+      "Réécrire une étiquette en cinq mesures",
+      "Vérifier qu'aucun adjectif de caractère n'a été utilisé"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Arrêt, marche, caméra",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "La silhouette à l'arrêt",
+     "objectif": "Décrire le poids, les appuis et l'équilibre d'un corps debout ; cible : 3 500 mots.",
+     "sections": [
+      "Debout : colonne, bassin, pieds",
+      "Répartition du poids sur les deux jambes",
+      "Contrapposto complet : épaules, bassin, genoux",
+      "Main en appui, hanche décalée",
+      "Ombre portée et contact au sol",
+      "Prompt d'arrêt prêt à copier"
+     ],
+     "exercices": [
+      "Décrire un appui sur une jambe en 70 mots",
+      "Écrire la même posture vue de dos",
+      "Corriger un corps qui semble flotter"
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "La silhouette en marche",
+     "objectif": "Séquencer la marche en phases décrivibles pour un prompt ou une suite de prompts ; cible : 3 500 mots.",
+     "sections": [
+      "Cycle de marche : appui, passage, oscillation",
+      "Contact talon, pied plat, déroulé",
+      "Balancier des bras et contre-rotation du tronc",
+      "Bassin qui avance, épaules qui compensent",
+      "Vitesse lente, rapide, hésitante",
+      "Marche de face, de profil, de trois quarts",
+      "Du geste au prompt unique ou à la série"
+     ],
+     "exercices": [
+      "Écrire trois images successives d'un même pas",
+      "Décrire le balancier des bras sans parler d'émotion",
+      "Transformer une marche de profil en trois quarts"
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Angles de vue : face, trois quarts, profil, dos, contre-plongée",
+     "objectif": "Adapter la description au point de vue sans perdre les mesures ; cible : 3 500 mots.",
+     "sections": [
+      "Face : symétrie et largeurs",
+      "Trois quarts : chevauchement et profondeur",
+      "Profil : hauteur de tête et axe",
+      "Dos : omoplates, colonne, fesses",
+      "Contre-plongée : raccourcis et élargissement",
+      "Changer d'angle sans changer de corps"
+     ],
+     "exercices": [
+      "Écrire le même corps sous quatre angles",
+      "Corriger une contre-plongée qui allonge trop le cou",
+      "Repérer les mesures conservées d'une vue à l'autre"
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Éclairage, valeurs et matières",
+     "objectif": "Décrire la lumière comme outil de lecture des volumes, sans illustration ; cible : 3 500 mots.",
+     "sections": [
+      "Lumière frontale, latérale, arrière",
+      "Valeurs et séparation des plans",
+      "Ombres portées sur le sol",
+      "Matières de peau et reflets doux",
+      "Contraste doux, contraste dur",
+      "Éclairage et variations de silhouette dans les fiches C"
+     ],
+     "exercices": [
+      "Écrire trois éclairages pour une même fiche C",
+      "Remplacer « bien éclairé » par une direction et une dureté",
+      "Décrire une ombre portée en une phrase"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — L'atelier des prompts et les fiches C",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Grammaire du prompt : le vocabulaire par segment",
+     "objectif": "Fournir la syntaxe normalisée des fiches C et un lexique segment par segment ; cible : 3 500 mots.",
+     "sections": [
+      "Ordre des informations dans un prompt",
+      "Tête, cou, épaules : formules types",
+      "Tronc, bassin, membres : formules types",
+      "Mesures relatives et fourchettes",
+      "Impression visée : choix artistique explicite",
+      "Texte seul : aucun visuel, aucun nom, aucun logo",
+      "Champs obligatoires de la fiche C"
+     ],
+     "exercices": [
+      "Assembler un prompt complet à partir de dix jetons de mesure",
+      "Supprimer tout nom propre et toute marque d'un prompt",
+      "Étiqueter une impression visée en termes de formes"
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Fiches C-001 à C-010 : méthode et premiers profils",
+     "objectif": "Poser le gabarit de fiche et livrer dix adultes fictifs décrits trait par trait ; cible : 3 500 mots.",
+     "sections": [
+      "Anatomie d'une fiche C : âge apparent, mesures, impression",
+      "C-001 à C-003 : silhouettes longilignes",
+      "C-004 à C-006 : épaules marquées",
+      "C-007 à C-010 : bassin large et volumes doux",
+      "Prompt prêt à copier et prompt négatif",
+      "Variantes de silhouette et d'éclairage"
+     ],
+     "exercices": [
+      "Reconstruire C-005 à partir de ses seules mesures",
+      "Écrire le prompt négatif d'une fiche",
+      "Proposer deux variantes d'éclairage pour C-009"
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Fiches C-011 à C-030 : vingt variations contrôlées",
+     "objectif": "Étendre la série à vingt profils en variant un seul paramètre à la fois ; cible : 3 500 mots.",
+     "sections": [
+      "C-011 à C-015 : hauteurs de tête et axes",
+      "C-016 à C-020 : largeurs d'épaules et de bassin",
+      "C-021 à C-025 : volumes musculaires et graisseux",
+      "C-026 à C-030 : symétries, posture, âge apparent",
+      "Contrôle de cohérence d'une fiche à l'autre",
+      "Négatifs et variantes associés"
+     ],
+     "exercices": [
+      "Repérer le paramètre variant entre C-014 et C-015",
+      "Écrire une fiche C-031 fictive respectant le gabarit",
+      "Corriger une fiche où l'âge apparent contredit les volumes"
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Fiches C-031 à C-040, négatifs et contrôle final",
+     "objectif": "Compléter les quarante fiches et verrouiller la méthode de génération et de vérification ; cible : 3 500 mots.",
+     "sections": [
+      "C-031 à C-035 : marche, appui, mouvement",
+      "C-036 à C-040 : vues multiples et contre-plongée",
+      "Prompt négatif standard : noms, logos, costumes, marques",
+      "Pas de chorégraphie, pas d'illustration : le concept par le texte",
+      "Grille de contrôle en douze points",
+      "Anima : passer au livre suivant sans mélanger les domaines",
+      "Éthique finale : fiction, adulte, impression choisie"
+     ],
+     "exercices": [
+      "Appliquer la grille en douze points à C-040",
+      "Réécrire un prompt négatif oubliant les costumes",
+      "Décrire une contre-plongée sans raccourci excessif"
+     ]
+    }
+   ]
+  }
+ ]
+}
