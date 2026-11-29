@@ -1,0 +1,556 @@
+{
+ "titre": "Le Paquet n'a pas de carte",
+ "sous_titre": "Des prochains sauts aux câbles sous-marins : comment une requête trouve son chemin d'un poste à un serveur",
+ "bibliographie": [
+  {
+   "auteur": "Leonard Kleinrock",
+   "titre": "Queueing Systems, Volume 1: Theory",
+   "annee": "1975",
+   "idee": "Il fonde l'analyse des files d'attente ; il rend mesurables délais, variabilité et saturation.",
+   "apport": "Nous en retenons le vocabulaire de la file et de la gigue, tout en refusant les chiffres présentés sans contexte."
+  },
+  {
+   "auteur": "Andrew S. Tanenbaum",
+   "titre": "Computer Networks",
+   "annee": "1981",
+   "idee": "Il organise les réseaux en couches ; il rend lisible la division du travail entre protocoles.",
+   "apport": "Nous en retenons la clarté, mais nous racontons le trajet depuis la requête, pas depuis la suite des couches."
+  },
+  {
+   "auteur": "Douglas E. Comer",
+   "titre": "Internetworking with TCP/IP, Volume 1: Principles, Protocols, and Architecture",
+   "annee": "1984",
+   "idee": "Il explique l'interconnexion des réseaux par les principes, protocoles et architecture d'IP ; il sépare l'adressage de bout en bout du transport.",
+   "apport": "Nous en retenons la distinction entre étiquette globale et décision locale, sans faire de la taxonomie une fin."
+  },
+  {
+   "auteur": "Paul Albitz et Cricket Liu",
+   "titre": "DNS and BIND",
+   "annee": "1992",
+   "idee": "Il présente le DNS comme une base distribuée, hiérarchique et mise en cache ; il montre que la réponse dépend de délégations et de durées de vie.",
+   "apport": "Nous en retenons que résoudre un nom est déjà une traversée, pas une simple consultation."
+  },
+  {
+   "auteur": "Dimitri Bertsekas et Robert Gallager",
+   "titre": "Data Networks",
+   "annee": "1992",
+   "idee": "Ils relient réseaux, files et optimisation ; ils donnent des modèles pour la congestion et le routage.",
+   "apport": "Nous en retenons la prudence : un modèle éclaire une décision, il ne la remplace pas."
+  },
+  {
+   "auteur": "Ravindra K. Ahuja, Thomas L. Magnanti et James B. Orlin",
+   "titre": "Network Flows: Theory, Algorithms, and Applications",
+   "annee": "1993",
+   "idee": "Ils traitent les flots sur graphes comme un problème d'optimisation ; ils fournissent un langage précis pour chemins, coûts et capacités.",
+   "apport": "Nous en retenons les outils graphiques, en rappelant qu'une route réelle suit aussi des règles politiques."
+  },
+  {
+   "auteur": "W. Richard Stevens",
+   "titre": "TCP/IP Illustrated, Volume 1: The Protocols",
+   "annee": "1994",
+   "idee": "Il dissèque des échanges réels paquet par paquet ; il montre que la trace vaut mieux qu'une description abstraite.",
+   "apport": "Nous en retenons la méthode du récit trace, avec des scénarios fictifs et aucun texte copié."
+  },
+  {
+   "auteur": "Larry L. Peterson et Bruce S. Davie",
+   "titre": "Computer Networks: A Systems Approach",
+   "annee": "1996",
+   "idee": "Ils adoptent une vue système, de l'application au lien ; ils insistent sur les compromis entre couches.",
+   "apport": "Nous en retenons le décloisonnement : le débit ressenti dépend d'étages qui se répondent."
+  },
+  {
+   "auteur": "Sam Halabi",
+   "titre": "Internet Routing Architectures",
+   "annee": "1997",
+   "idee": "Il décrit les réseaux autonomes et les politiques d'annonce de chemins ; il montre que le chemin choisi est un accord avant d'être une distance.",
+   "apport": "Nous en retenons que la frontière entre réseaux est un lieu de décision, pas une simple ligne."
+  },
+  {
+   "auteur": "Radia Perlman",
+   "titre": "Interconnections: Bridges, Routers, Switches, and Internetworking Protocols",
+   "annee": "1999",
+   "idee": "Elle compare ponts, routeurs et protocoles d'interconnexion ; elle explique boucles, apprentissage d'adresses et limites des extensions locales.",
+   "apport": "Nous en retenons la séparation entre voisinage local et routage global, sans matériel nommé."
+  },
+  {
+   "auteur": "James F. Kurose et Keith W. Ross",
+   "titre": "Computer Networking: A Top-Down Approach Featuring the Internet",
+   "annee": "2000",
+   "idee": "Ils partent de l'application pour redescendre vers le réseau ; ils rendent les protocoles accessibles par des questions concrètes.",
+   "apport": "Nous en retenons le point de départ humain, tout en gardant une ligne physique et politique plus forte."
+  },
+  {
+   "auteur": "Gerd Keiser",
+   "titre": "Optical Fiber Communications",
+   "annee": "2000",
+   "idee": "Il expose la propagation optique, l'atténuation et la dispersion ; il relie la physique du verre à la capacité des liaisons.",
+   "apport": "Nous en retenons que la bande passante a un coût physique, et que la lumière garde une vitesse finie."
+  },
+  {
+   "auteur": "Behrouz A. Forouzan",
+   "titre": "TCP/IP Protocol Suite",
+   "annee": "2000",
+   "idee": "Il parcourt la suite de protocoles couche par couche ; il sert de repère pour les formats et les rôles.",
+   "apport": "Nous en retenons la cartographie, mais nous la subordonnons à la question du chemin."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "I. Le poste et la naissance du paquet",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le clic comme événement physique",
+     "objectif": "Suivre une requête fictive depuis un poste d'adulte, poser les trois régimes de certitude et installer le vocabulaire du trajet. Format visé : 3 500 mots.",
+     "sections": [
+      "Un poste, une requête, une question mal posée",
+      "Du texte saisi à l'octet : la couche application",
+      "Trame, paquet, segment : trois mots pour une même traversée",
+      "Trois régimes de certitude : établi, en développement, spéculatif",
+      "Ordres de grandeur d'un début de parcours",
+      "Ce que le poste sait et ce qu'il ignore"
+     ],
+     "exercices": [
+      "Décrire en dix étapes la vie d'une requête fictive de Nadia, cartographe adulte fictive, depuis la frappe jusqu'à la première trame.",
+      "Relever dans un paragraphe technique trois affirmations et les classer en établi, en développement ou spéculatif.",
+      "Estimer par un ordre de grandeur le temps entre la frappe et le départ du premier octet, sans chiffre précis."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Adresses locales et premier saut",
+     "objectif": "Distinguer l'adresse locale de l'adresse de bout en bout et expliquer le premier saut sans nommer d'équipement. Format visé : 3 500 mots.",
+     "sections": [
+      "L'adresse locale : un nom de voisinage",
+      "L'adresse de bout en bout : une étiquette qui voyage",
+      "La table locale : plus courte qu'une carte",
+      "Le premier saut comme décision technique et contextuelle",
+      "Ce qui est établi dans l'encapsulation, ce qui évolue dans les implémentations",
+      "Quand deux étiquettes se contredisent"
+     ],
+     "exercices": [
+      "Dessiner sur une feuille l'empilement d'une trame locale contenant un paquet plus une section de transport.",
+      "Simuler une table locale avec trois voisins fictifs et justifier le choix du premier saut.",
+      "Expliquer pourquoi une adresse locale ne suffit pas hors du domaine local."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Commutation de paquets : pourquoi rien n'est réservé",
+     "objectif": "Comprendre la commutation de paquets et le multiplexage statistique comme des choix de partage, avec leurs coûts. Format visé : 3 500 mots.",
+     "sections": [
+      "Deux métaphores : le circuit et le colis",
+      "Le stockage-retransmission comme mécanisme central",
+      "Multiplexage statistique et partage des files",
+      "Le coût du partage : variabilité et attente",
+      "Établi : datagramme ; en développement : priorités ; spéculatif : réseau sans file",
+      "Ce que le paquet ne transporte pas"
+     ],
+     "exercices": [
+      "Comparer dans un tableau le circuit et le colis pour une conversation fictive entre deux adultes.",
+      "Compter des files avec des jetons de papier et observer l'effet d'un arrivée groupée.",
+      "Formuler une hypothèse spéculative, puis la réfuter avec une contrainte physique simple."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le temps avant le mouvement : latence, propagation, sérialisation",
+     "objectif": "Séparer propagation, sérialisation et attente, puis introduire les ordres de grandeur et les deux formules simples. Format visé : 3 500 mots.",
+     "sections": [
+      "Trois temps souvent confondus",
+      "$t_{\\text{prop}}\\approx d/c$ : la distance qui coûte cher",
+      "Mettre des octets sur le fil : la sérialisation",
+      "La file d'attente, ce temps sans représentation",
+      "$\\text{BDP}=B\\times RTT$ : le tuyau comme réservoir",
+      "Établi, en développement, ouvert : ce que la formule ne dit pas"
+     ],
+     "exercices": [
+      "Calculer un produit bande-passante-délai avec $\\text{BDP}=B\\times RTT$ en utilisant des ordres de grandeur.",
+      "Distinguer propagation et sérialisation dans un trajet fictif de quelques sauts.",
+      "Expliquer pourquoi augmenter le débit nominal ne réduit pas forcément le délai d'un premier bit."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "La panne au premier mètre",
+     "objectif": "Introduire la panne et la redondance dès le premier mètre, avec une méthode de journal et sans chiffre miracle. Format visé : 3 500 mots.",
+     "sections": [
+      "Le câble qui bouge, l'interface qui se tait",
+      "Détecter sans dramatiser : liens, voisins, minuteurs",
+      "Redondance locale : deux chemins, une décision",
+      "La donnée de mesure comme journal intime du réseau",
+      "Ce qui est établi, ce qui se développe, ce qui reste hypothétique",
+      "Le refus des chiffres miracles"
+     ],
+     "exercices": [
+      "Écrire le journal de panne de Rami, technicien adulte fictif, en cinq lignes horodatées.",
+      "Choisir entre deux chemins locaux avec trois critères explicites et un compromis assumé.",
+      "Reformuler une affirmation commerciale en ordre de grandeur vérifiable."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "II. Noms, adresses et portes de sortie",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Le nom n'est pas l'adresse",
+     "objectif": "Expliquer la résolution de noms comme une recherche distribuée et préparer le passage du nom à l'adresse. Format visé : 3 500 mots.",
+     "sections": [
+      "Pourquoi les humains veulent des noms et les machines des numéros",
+      "La hiérarchie des noms : une arborescence sans propriétaire unique",
+      "Zone, délégation, autorité : trois mots à ne pas mélanger",
+      "Résoudre n'est pas router, mais cela ouvre la route",
+      "Établi : hiérarchie ; en développement : nouveaux usages ; spéculatif : nom global parfait",
+      "Le cache comme mémoire qui vieillit"
+     ],
+     "exercices": [
+      "Dessiner une arborescence de noms fictifs avec deux délégations et une zone fictive.",
+      "Expliquer à Nadia la différence entre résoudre un nom et acheminer un paquet.",
+      "Repérer une affirmation sur les noms qui est invérifiable, puis la reformuler prudemment."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "La résolution comme traversée",
+     "objectif": "Décrire une résolution complète, ses caches et ses limites, en distinguant certitude et approximation. Format visé : 3 500 mots.",
+     "sections": [
+      "La question posée au résolveur",
+      "Itératif, récursif : deux manières de déléguer la patience",
+      "Les serveurs de racine comme repères, pas comme chefs",
+      "Le cache : accélérateur et source d'ambiguïté",
+      "Ordres de grandeur d'une résolution",
+      "Ce que la résolution n'explique pas du trajet ultérieur"
+     ],
+     "exercices": [
+      "Mettre en scène sept échanges fictifs entre un poste, un résolveur et des serveurs d'autorité.",
+      "Mesurer conceptuellement l'effet d'un cache à froid et d'un cache tiède.",
+      "Distinguer expiration, rafraîchissement et erreur dans un mini-scénario."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Quand le nom change de route : mobilité, alias, proximité",
+     "objectif": "Montrer qu'un même nom peut mener à plusieurs destinations et que la proximité est une construction. Format visé : 3 500 mots.",
+     "sections": [
+      "Un nom, plusieurs réponses",
+      "Alias et redirections : la route sémantique",
+      "Anycast : le même nom, le plus proche supposé",
+      "Mobilité : l'adresse qui suit ou l'identité qui reste",
+      "Établi : réponses multiples ; en développement : mobilité ; spéculatif : identité stable universelle",
+      "La proximité n'est pas la distance géographique"
+     ],
+     "exercices": [
+      "Comparer deux réponses distinctes pour un même nom fictif et expliquer les critères de choix.",
+      "Dessiner trois points de réponse distribués et justifier un choix sans certitude chiffrée.",
+      "Écrire un scénario où le point le plus proche n'est pas le plus adapté."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "La porte de sortie : du domaine local au monde",
+     "objectif": "Franchir la porte de sortie du domaine local et rétablir le chemin de retour dans le récit. Format visé : 3 500 mots.",
+     "sections": [
+      "Le saut par défaut comme acte de foi raisonnable",
+      "Adresses privées, traduction et limite du vocabulaire interne",
+      "La table locale comme liste d'exceptions",
+      "Le chemin de retour, souvent oublié",
+      "Établi : traduction ; en développement : transitions d'adressage ; ouvert : stratégies de sortie",
+      "Ce qui se perd quand on traverse une porte"
+     ],
+     "exercices": [
+      "Construire une table de sortie minimale pour un poste fictif avec deux destinations locales.",
+      "Suivre une requête aller-retour avec une traduction d'adresse fictive.",
+      "Expliquer pourquoi le retour ne reprend pas nécessairement le même chemin que l'aller."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "La première milliseconde du serveur",
+     "objectif": "Raconter l'ouverture d'une conversation avec le serveur et ce que ses allers-retours révèlent. Format visé : 3 500 mots.",
+     "sections": [
+      "Frapper à la porte : établir une conversation",
+      "Séquence, acquittement, fenêtre : trois idées simples",
+      "La session sécurisée comme échange supplémentaire",
+      "Le serveur n'est pas un point, mais un ensemble",
+      "Établi : poignée de main ; en développement : réductions de tour ; spéculatif : zéro échange",
+      "Ce que le client peut et ne peut pas déduire"
+     ],
+     "exercices": [
+      "Compter les allers-retours d'une ouverture fictive et annoter les étapes.",
+      "Repérer dans un dialogue les mécanismes établis et les optimisations récentes.",
+      "Rédiger une note pour Leïla, administratrice adulte fictive, sur ce qu'une latence initiale révèle."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "III. Le système nerveux du chemin : mesure, débit, congestion",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "La congestion n'est pas une panne",
+     "objectif": "Faire de la congestion un phénomène observable et mesurable, distinct d'une panne. Format visé : 3 500 mots.",
+     "sections": [
+      "Trop de paquets pour le même goulot",
+      "La file comme signal, pas comme ennemi",
+      "Débit offert, débit utile, débit perçu",
+      "La boucle de rétroaction : observer, ajuster, réobserver",
+      "Établi : contrôle de congestion ; en développement : priorités ; spéculatif : réseau sans perte",
+      "La différence entre ralentir et échouer"
+     ],
+     "exercices": [
+      "Simuler un goulot avec des jetons et noter l'apparition de la file.",
+      "Tracer sur papier le débit utile en fonction d'une charge offerte croissante.",
+      "Expliquer pourquoi envoyer plus vite peut parfois réduire le débit utile."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "La politesse des débits",
+     "objectif": "Présenter le contrôle de congestion comme une boucle d'apprentissage, sans chiffre de référence non vérifiable. Format visé : 3 500 mots.",
+     "sections": [
+      "La fenêtre de congestion comme mémoire interne",
+      "Démarrer prudemment, apprendre progressivement",
+      "Addition multiplicative, diminution multiplicative",
+      "Perte, délai, signal : trois manières d'apprendre",
+      "Établi : fenêtre ; en développement : variantes ; ouvert : équité entre flux",
+      "Ce que le contrôle ne sait pas du chemin"
+     ],
+     "exercices": [
+      "Faire évoluer une fenêtre fictive sur douze étapes et commenter chaque changement.",
+      "Comparer deux réactions à une perte simulée : prudente et agressive.",
+      "Justifier, dans un court rapport, l'absence de chiffre précis non vérifié."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Le débit utile et la bande passante réelle",
+     "objectif": "Distinguer capacité, débit utile et ressenti, en revenant sur le produit bande-passante-délai. Format visé : 3 500 mots.",
+     "sections": [
+      "Ce que mesure un compteur, ce que ressent un usager",
+      "En-têtes, retransmissions, acquittements : le coût de la fiabilité",
+      "$\\text{BDP}=B\\times RTT$ revisité : remplir sans noyer",
+      "Ordres de grandeur : du kilobi au téra, sans fétiche",
+      "Établi : limites ; en développement : estimation ; spéculatif : débit sans coût",
+      "Pourquoi une moyenne peut mentir"
+     ],
+     "exercices": [
+      "Convertir un débit annoncé en ordre de grandeur d'octets utiles par seconde.",
+      "Identifier trois sources d'écart entre capacité nominale et ressenti.",
+      "Réécrire une phrase promotionnelle en phrase vérifiable et prudente."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Mesurer sans piéger : latence, gigue, pertes",
+     "objectif": "Apprendre à lire des mesures de latence, de gigue et de perte sans transformer une moyenne en vérité. Format visé : 3 500 mots.",
+     "sections": [
+      "Le piège de la moyenne",
+      "Médiane, queues, gigue : raconter une distribution",
+      "Horloges, horodatages et limites d'observation",
+      "Sondes passives, sondes actives, biais",
+      "Établi : métriques ; en développement : mesures distribuées ; spéculatif : vérité totale",
+      "Le journal de mesure comme récit, pas comme oracle"
+     ],
+     "exercices": [
+      "Construire un petit jeu de données fictif et calculer médiane et queue.",
+      "Dessiner deux distributions ayant la même moyenne mais des queues différentes.",
+      "Décrire un biais d'horloge sans avancer de chiffre précis."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "La carte des goulots",
+     "objectif": "Localiser un goulot par inférence prudente et expliciter le degré de confiance du diagnostic. Format visé : 3 500 mots.",
+     "sections": [
+      "Le goulot n'est pas toujours le lien le plus lent affiché",
+      "Chemin aller, chemin retour : deux histoires",
+      "Identifier une file sans ouvrir le matériel",
+      "Quand la mesure change le phénomène observé",
+      "Établi : inférence ; en développement : corrélation ; spéculatif : diagnostic unique",
+      "La prudence comme méthode"
+     ],
+     "exercices": [
+      "À partir de trois indices fictifs, nommer un goulot probable et donner un degré de confiance.",
+      "Concevoir une mesure qui minimise son propre effet sur le trafic.",
+      "Rédiger une conclusion en séparant fait observé, inférence et hypothèse."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "IV. Frontières, autonomie et proximité",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Réseaux autonomes : la route comme accord",
+     "objectif": "Comprendre le routage inter-réseaux comme une négociation entre unités autonomes. Format visé : 3 500 mots.",
+     "sections": [
+      "Pourquoi le monde n'a pas une seule table",
+      "Le réseau autonome comme unité de décision",
+      "Annoncer un préfixe, accepter une annonce",
+      "Politique avant distance : le chemin choisi n'est pas le plus court",
+      "Établi : annonces ; en développement : validation ; spéculatif : routage global parfait",
+      "La confiance comme ressource fragile"
+     ],
+     "exercices": [
+      "Créer trois réseaux autonomes fictifs et dessiner leurs annonces de préfixes.",
+      "Choisir un chemin selon une politique, pas selon une distance minimale.",
+      "Expliquer une annonce invalide sans nommer d'acteur réel."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Le langage des frontières",
+     "objectif": "Décrire le langage des annonces de chemins, ses règles et ses limites. Format visé : 3 500 mots.",
+     "sections": [
+      "Un protocole qui parle de chemins, pas de paquets",
+      "Attributs, préférences et ordre de décision",
+      "Éviter les boucles sans établir l'optimalité",
+      "Convergence : le temps où la carte se met à jour",
+      "Établi : mécanisme ; en développement : sécurité ; ouvert : convergence rapide",
+      "Ce qu'un réseau fictif ne peut pas établir"
+     ],
+     "exercices": [
+      "Trier quatre annonces fictives selon des règles de préférence données.",
+      "Simuler une boucle, puis expliquer comment elle est supprimée.",
+      "Écrire un paragraphe sur la convergence sans chiffre précis."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "La panne entre réseaux",
+     "objectif": "Suivre une panne à travers les frontières et montrer ce que la redondance change, et ce qu'elle ne change pas. Format visé : 3 500 mots.",
+     "sections": [
+      "Un lien tombe, les annonces changent",
+      "Redondance : plusieurs chemins, plusieurs temporalités",
+      "Détection rapide, décision lente",
+      "Trous noirs et détours invisibles",
+      "Établi : retrait d'annonce ; en développement : détection ; spéculatif : réparation instantanée",
+      "Ce que la donnée de mesure peut révéler après coup"
+     ],
+     "exercices": [
+      "Raconter une panne fictive en cinq horodatages relatifs.",
+      "Comparer deux stratégies de redondance avec leurs compromis.",
+      "Analyser un trou noir simulé à partir de trois sondes fictives."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Le cache comme raccourci géographique",
+     "objectif": "Expliquer le cache comme déplacement de la réponse près de la demande, avec ses coûts de fraîcheur. Format visé : 3 500 mots.",
+     "sections": [
+      "Répondre près plutôt que voyager loin",
+      "Ce qu'on met en cache, et pourquoi",
+      "Durée de vie, fraîcheur, invalidation",
+      "Taux de réussite n'est pas une vérité",
+      "Établi : cache ; en développement : cohérence ; spéculatif : mémoire parfaite",
+      "Le cache déplace la route, il ne la supprime pas"
+     ],
+     "exercices": [
+      "Décider quoi mettre en cache pour trois objets fictifs et justifier le choix.",
+      "Construire un scénario où une réponse périmée trompe un usager adulte fictif.",
+      "Estimer conceptuellement l'effet d'un cache sans annoncer de gain chiffré."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Répartir la charge sans effacer la route",
+     "objectif": "Répartir une charge entre plusieurs destinations tout en préservant la cohérence d'une session. Format visé : 3 500 mots.",
+     "sections": [
+      "Plusieurs serveurs, une seule adresse apparente",
+      "Répartition par hachage, par tourniquet, par charge estimée",
+      "Santé des destinations : qui décide qu'une réponse est disponible ?",
+      "Persistance d'une session : le fil qui reste au même guichet",
+      "Établi : répartition ; en développement : adaptation ; spéculatif : répartition sans état",
+      "Quand la proximité devient une politique"
+     ],
+     "exercices": [
+      "Simuler trois requêtes fictives avec deux algorithmes de répartition.",
+      "Dessiner un scénario où la répartition casse une session en cours.",
+      "Distinguer répartition locale et répartition étendue dans un schéma commenté."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "V. Le monde physique et la vérité des traces",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "La fibre et le câble sous-marin",
+     "objectif": "Relier la lumière dans la fibre et les câbles sous-marins aux délais et capacités observés. Format visé : 3 500 mots.",
+     "sections": [
+      "Un fil de verre et une lumière qui ne va pas plus vite que la lumière",
+      "Atténuation, dispersion, amplification : les ennemis calmes",
+      "Le câble sous-marin comme infrastructure, pas comme mystère",
+      "Topologie sous-marine et détours géographiques",
+      "Établi : physique ; en développement : capacité ; spéculatif : liaison sans limite",
+      "Ordres de grandeur de distance et de délai"
+     ],
+     "exercices": [
+      "Tracer un trajet fictif entre deux continents sans nommer d'acteur.",
+      "Relier distance et délai minimal avec $t_{\\text{prop}}\\approx d/c$.",
+      "Expliquer pourquoi un chemin géographiquement plus court n'est pas toujours retenu."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Le dernier kilomètre et l'accès local",
+     "objectif": "Observer l'accès local et le dernier kilomètre comme une source de partage et d'attente. Format visé : 3 500 mots.",
+     "sections": [
+      "Le premier et le dernier mètre sont souvent les plus chers",
+      "Filaire, sans-fil, cuivre, fibres : vocabulaire sans marque",
+      "Partage local et contention",
+      "La latence d'accès avant le long voyage",
+      "Établi : partage ; en développement : accès multiple ; ouvert : diffusion",
+      "Ce que l'usager voit et ce que le réseau voit"
+     ],
+     "exercices": [
+      "Dessiner un foyer fictif avec trois personnes adultes et leurs usages simultanés.",
+      "Comparer deux accès locaux par compromis, sans chiffre précis.",
+      "Expliquer une file d'attente à l'entrée du réseau avec une image quotidienne."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Quand tout vacille : redondance, réparation, apprentissage",
+     "objectif": "Penser la résilience comme un apprentissage collectif, à partir de pannes fictives et de traces honnêtes. Format visé : 3 500 mots.",
+     "sections": [
+      "Une panne n'a pas une seule cause",
+      "Couches qui se protègent et couches qui s'aveuglent",
+      "Redondance utile, redondance coûteuse",
+      "Le retour d'expérience comme texte collectif",
+      "Établi : mécanismes ; en développement : automatisation ; spéculatif : réseau auto-réparateur total",
+      "L'éthique du chiffre : incertitude et honnêteté"
+     ],
+     "exercices": [
+      "Écrire un compte rendu de panne fictif avec trois causes contributrices.",
+      "Classer chaque affirmation du compte rendu en établi, en développement ou spéculatif.",
+      "Proposer une redondance et nommer son coût en complexité."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "La requête racontée par ses traces",
+     "objectif": "Synthétiser le trajet complet en un récit vérifiable, prudent et original. Format visé : 3 500 mots.",
+     "sections": [
+      "Reprendre la requête de Nadia du chapitre 1",
+      "Aligner noms, adresses, files, annonces et lumière",
+      "La chronologie comme outil, pas comme vérité unique",
+      "Écrire avec des ordres de grandeur et des doutes",
+      "Ce qui est établi, ce qui se construit, ce qui reste une hypothèse",
+      "Dernière ligne : le paquet n'avait pas de carte, il avait des voisins"
+     ],
+     "exercices": [
+      "Rédiger le récit complet d'une requête fictive en environ huit cents mots.",
+      "Annoter le récit avec deux formules simples et trois incertitudes explicites.",
+      "Constituer une mini-checklist de vérification pour la collection."
+     ]
+    }
+   ]
+  }
+ ]
+}
