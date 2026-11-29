@@ -91,7 +91,7 @@ Illustrations (personas, accessoires, scènes) : **décision du 28 novembre : pa
 | Écrin | Accessoires de mode pour gadgets, à vendre et à mettre en image | Fiche produit (matières, coût, prix, vente) et fiche visuelle E par accessoire |
 | Cadence | Décrire des mouvements de danse, en solo et en groupe, pour la vidéo IA | Fiches D : comptes musicaux, axes et niveaux, version de groupe (formation, synchronisation, canon, miroir), prompt |
 | Vitrine | Donner des astuces de marketing concrètes, un levier précis par livre | Méthode, scripts et une liste d'astuces classées par objectif ; sans doublon avec Sésame |
-| Lemoon app | Étudier techniquement et commercialement l'application Lemoon (vidéos courtes de mode), à partir du document de cadrage | Un cahier d'exécution par livre, qu'un agent IA réalise : étude commerciale, étude technique et MVP, modules avancés ; décisions humaines signalées |
+| Lemoon app | Étudier techniquement et commercialement l'application Lemoon (vidéos courtes de mode), à partir du document de cadrage | Un cahier d'exécution par livre, qu'un agent IA réalise, dans cet ordre : étude technique et MVP, modules avancés (comparer les méthodes, prototype, banc d'essai, recommandation), étude commerciale en dernier ; décisions humaines signalées |
 | Passerelle (Мост) | Apprendre une langue par ses 10 000 mots les plus fréquents | Une page par mot : sens, exemples, tournures, pièges, carte mémoire |
 | Rosette | Théorie du calcul : ce qui se conserve quand on traduit un modèle de calcul dans un autre | Un modèle de calcul par tome et ses traductions |
 
