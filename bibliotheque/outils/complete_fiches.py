@@ -74,7 +74,7 @@ def complete(fiche):
 def main():
     dossier, code = Path(sys.argv[1]), sys.argv[2]
     essai = '--essai' in sys.argv
-    debut = re.compile(r'^\*\*' + code + r'-\d{3}\b')
+    debut = re.compile(r'^(\*\*|#{2,4} (Fiche )?)' + code + r'-\d{3}\b')   # « **C-012 — » ou « #### M-021 — »
     taches = []  # (fichier, index du dernier paragraphe de la fiche, texte de la fiche)
     for f in sorted(dossier.glob('*.md')):
         pars = f.read_text(encoding='utf-8').split('\n\n')

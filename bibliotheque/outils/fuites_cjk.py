@@ -22,9 +22,9 @@ from pathlib import Path
 
 API = 'https://dialagram.me/router/v1/chat/completions'
 MODELES = [os.environ.get('FUITES_MODEL', 'qwen-3.8-max-thinking'), 'qwen-3.7-max-thinking']
-CJK = re.compile(r'[぀-ヿ㐀-䶿一-鿿가-힯豈-﫿＀-｠]')
+CJK = re.compile(r'[Ѐ-ӿ぀-ヿ㐀-䶿一-鿿가-힯豈-﫿＀-｠]')
 CONSIGNE = (
-    "Voici un paragraphe d'un livre en français. Des mots chinois, japonais ou coréens y ont été glissés par erreur, "
+    "Voici un paragraphe d'un livre en français. Des mots chinois, japonais, coréens ou russes (ou des lettres cyrilliques au milieu d'un mot français) y ont été glissés par erreur, "
     "parfois au milieu d'un mot français. Remplace chacun de ces fragments par le mot ou l'expression française que le "
     "contexte demande (par exemple « une信息 fiable » → « une information fiable », « trois histoires不同 » → "
     "« trois histoires différentes »). Si le fragment forme une phrase parasite qui n'a pas de sens, supprime-la. "
