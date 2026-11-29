@@ -58,7 +58,11 @@ def json_de(t):
     if t.startswith('```'):
         t = t.split('\n', 1)[1].rsplit('```', 1)[0]
     a, b = min([i for i in (t.find('['), t.find('{')) if i >= 0] or [0]), max(t.rfind(']'), t.rfind('}'))
-    return json.loads(t[a:b + 1])
+    try:
+        return json.loads(t[a:b + 1])
+    except json.JSONDecodeError:
+        import json_repair  # guillemets non échappés, virgules manquantes : fréquents dans les réponses longues
+        return json_repair.loads(t[a:b + 1])
 
 
 REGLES = """RÈGLES ABSOLUES :
