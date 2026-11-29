@@ -15,7 +15,7 @@ open('brief_plan.txt','w').write(f"""MISSION (bibliothèque Oussama Ghorbel, pha
 
 Objectif final : un livre complet et original, en français, d'environ 300 pages (environ 85 000 mots), sur {x['sujet']}. Il rejoint une collection de 100 livres pratiques (argent, entreprise, compétences, relations, bien-être, numérique) : reste centré sur ton sujet.
 
-1. Recense au moins 15 livres de référence sur le sujet (auteur, année, idée centrale en 2 lignes, ce que notre livre en retiendra). Tu n'as pas accès au web : appuie-toi sur tes connaissances et signale toute incertitude.
+1. Recense 8 à 15 livres de référence sur le sujet (auteur, année, idée centrale en 2 lignes, ce que notre livre en retiendra). Tu n'as pas accès au web : ne cite QUE des ouvrages dont tu es certain qu'ils existent, avec le bon auteur et le bon titre ; mieux vaut 8 références sûres que 15 douteuses ; n'invente jamais un titre, un auteur ou un éditeur.
 2. Conçois le plan détaillé d'un livre ORIGINAL qui synthétise et dépasse ces sources (aucune reproduction de texte protégé, citations très courtes et attribuées seulement ; pas de conseil médical, juridique ou fiscal personnalisé). Titre accrocheur, sous-titre, 4 à 6 parties, 24 chapitres. Pour chaque chapitre : titre, objectif, 5 à 7 sections avec titre, exercices pratiques prévus.
 3. Chaque chapitre doit viser 3 500 mots.
 
