@@ -1,0 +1,562 @@
+[
+ {
+  "n": 1,
+  "slug": "lemoon-architecture-modulaire-decoupage",
+  "titre": "Architecture modulaire : découpage en services et principes de communication",
+  "theme": "Architecture modulaire",
+  "sujet": "Objectif exécutable : produire le document d'architecture modulaire de Lemoon, en décomposant la plateforme en services (Identity & Access, Social, Content, Product Catalog, Fashion Scan, Commerce, Affiliate, Supplier, Admin & Trust) conformément au cadrage. Prérequis : aucun. L'IA doit produire : (1) un diagramme de composants avec frontières de chaque module, (2) la liste des dépendances inter-modules avec sens de communication (synchrone REST/gRPC ou asynchrone via file de messages), (3) les règles de couplage faible et de propriété des données par module, (4) un tableau des événements domaine partagés (ex. ProductCreated, OrderPlaced, CommissionEarned), (5) les tâches numérotées de 1 à N pour formaliser chaque contrat. Critères d'acceptation : chaque module possède un propriétaire de données unique ; aucune dépendance circulaire ; les événements sont idempotents. Tests automatisés : script de validation du graphe de dépendances (pas de cycle). Instructions : générer un fichier architecture/modules.md, un fichier architecture/events.yaml et un diagramme Mermaid. Validation humaine requise : arbitrage entre monolithe modulaire et microservices selon la taille d'équipe et le budget initial."
+ },
+ {
+  "n": 2,
+  "slug": "lemoon-choix-stack-backend-compare",
+  "titre": "Choix de stack backend : comparaison argumentée d'au moins deux options",
+  "theme": "Stack backend",
+  "sujet": "Objectif exécutable : comparer au moins deux options de stack backend (ex. Node.js/TypeScript + PostgreSQL vs Go + PostgreSQL, ou Python/Django + PostgreSQL) pour le MVP Lemoon, et produire une recommandation argumentée. Prérequis : livre 1. L'IA doit produire : (1) une grille de critères pondérés (performance vidéo, écosystème 3D/IA, recrutement, coût hosting, maturité des libs paiement/affiliation, scalabilité), (2) un tableau comparatif avec notes justificatives, (3) une analyse de risque par option, (4) la recommandation finale avec justification, (5) les tâches numérotées pour initialiser le squelette projet (arborescence, Dockerfile, CI minimal). Critères d'acceptation : au moins deux options complètes comparées sur six critères minimum ; aucune option présentée comme certaine sans réserve. Tests : le squelette généré compile et passe un health-check. Instructions : produire backend/stack-comparison.md et backend/scaffold/. Validation humaine requise : choix définitif de la stack, validation par le CTO ou lead technique, car le cadrage ne tranche pas."
+ },
+ {
+  "n": 3,
+  "slug": "lemoon-choix-stack-frontend-mobile",
+  "titre": "Choix de stack frontend et mobile : comparaison argumentée",
+  "theme": "Stack frontend",
+  "sujet": "Objectif exécutable : comparer au moins deux options pour le client Lemoon (ex. React Native + Expo vs Flutter, ou React Native vs Swift/Kotlin natif) en tenant compte du feed vidéo vertical, du player, du futur viewer 3D et du design system. Prérequis : livre 1. L'IA doit produire : (1) grille de critères (performance vidéo, intégration 3D future, taille équipe, hot-reload, accès caméra, stores, coût), (2) tableau comparatif argumenté, (3) analyse de la compatibilité avec le pipeline média du livre 10, (4) recommandation avec plan de migration éventuel, (5) tâches numérotées pour initialiser le projet client. Critères d'acceptation : deux options minimum ; le choix doit supporter un feed 60 fps et un player HLS ; aucun engagement présenté comme définitif. Tests : le projet généré affiche un écran vide sur émulateur. Instructions : produire mobile/stack-comparison.md et mobile/scaffold/. Validation humaine : choix définitif par le lead mobile et le product owner."
+ },
+ {
+  "n": 4,
+  "slug": "lemoon-modele-donnees-identite-social",
+  "titre": "Modèle de données : entités identité, rôles et social",
+  "theme": "Modèle de données",
+  "sujet": "Objectif exécutable : concevoir le modèle de données des entités User, Profile, Role, Permission, Video, Story, MediaAsset, ContentTag, Outfit, Follow, Like, Comment, Share, Collection, conformément au cadrage section 19. Prérequis : livres 1, 2. L'IA doit produire : (1) le schéma relationnel avec tous les champs typés (id UUID, timestamps, index, contraintes), (2) les règles métier (unicité email, rôles enum, soft-delete), (3) les migrations SQL numérotées, (4) les endpoints API CRUD associés avec entrées/sorties JSON, (5) les tâches numérotées d'implémentation. Critères d'acceptation : chaque entité possède un identifiant unique, des timestamps, un index sur les clés de recherche ; les relations sont normalisées. Tests automatisés : tests de migration up/down, tests d'intégrité référentielle, tests d'unicité. Instructions : produire db/migrations/001_identity_social.sql, api/schemas/identity.yaml. Validation humaine : confirmation des rôles et permissions avec le product owner et le juridique pour les données personnelles."
+ },
+ {
+  "n": 5,
+  "slug": "lemoon-modele-donnees-catalogue-produit",
+  "titre": "Modèle de données : entités catalogue, produit, variantes et stock",
+  "theme": "Modèle de données",
+  "sujet": "Objectif exécutable : concevoir le modèle de données des entités Product, ProductVariant, Brand, Supplier, Stock, Garment, 3DAsset, Texture, Material, conformément au cadrage section 19 et au périmètre MVP (pas de 3D universelle). Prérequis : livres 1, 2, 4. L'IA doit produire : (1) schéma relationnel complet avec champs (sku, ean, prix multi-devises, tailles, couleurs, matières, statut publication), (2) règles métier (variante active uniquement si produit actif, stock >= 0), (3) migrations SQL, (4) endpoints API catalogue (GET /products, GET /products/:id, POST /products pour fournisseur), (5) tâches numérotées. Critères d'acceptation : une fiche produit est consultable sans authentification ; le stock est décrémenté de manière atomique. Tests : tests de contrainte stock, tests de pagination catalogue, tests de filtrage par catégorie/taille/couleur. Instructions : produire db/migrations/002_catalogue.sql, api/schemas/catalogue.yaml. Validation humaine : règles de prix, TVA et affichage multi-devises à valider avec le juridique."
+ },
+ {
+  "n": 6,
+  "slug": "lemoon-modele-donnees-commerce-affiliation",
+  "titre": "Modèle de données : entités commerce, affiliation, commandes et wallet",
+  "theme": "Modèle de données",
+  "sujet": "Objectif exécutable : concevoir le modèle de données des entités Cart, Order, OrderLine, Payment, Refund, Shipment, AffiliateLink, Click, Attribution, Conversion, Commission, Payout, Campaign, CreatorParticipation, conformément au cadrage sections 19-20. Prérequis : livres 1, 2, 4, 5. L'IA doit produire : (1) schéma relationnel avec champs financiers (montant, devise, statut, timestamps, idempotency_key), (2) règles métier (commission gelée jusqu'à validation, attribution multi-touch, fenêtre de tracking configurable), (3) migrations SQL, (4) endpoints API (POST /cart/items, POST /orders, GET /wallet), (5) tâches numérotées. Critères d'acceptation : toute écriture financière est idempotente et historisée ; aucun montant modifiable rétroactivement sans audit log. Tests : tests d'idempotence, tests de calcul commission, tests de statut de commande. Instructions : produire db/migrations/003_commerce_affiliate.sql, api/schemas/commerce.yaml. Validation humaine : choix du PSP, fenêtre d'attribution, taux de commission à valider avec le business et le juridique."
+ },
+ {
+  "n": 7,
+  "slug": "lemoon-conventions-api-contrat-interface",
+  "titre": "Conventions API, versionnement et contrats d'interface",
+  "theme": "API",
+  "sujet": "Objectif exécutable : définir les conventions d'API REST (ou GraphQL si justifié) pour l'ensemble des modules MVP de Lemoon, incluant versionnement, pagination, erreurs, rate-limiting et authentification des appels. Prérequis : livres 1, 2. L'IA doit produire : (1) un document de conventions (URL naming, verbes HTTP, codes de statut, format d'erreur standardisé, headers), (2) la stratégie de versionnement (URI /v1 ou header), (3) les règles de pagination cursor-based pour le feed et offset pour le catalogue, (4) le contrat OpenAPI 3.1 squelette couvrant les endpoints critiques, (5) les tâches numérotées pour générer un SDK client. Critères d'acceptation : toute réponse d'erreur contient un code machine-readable et un message humain ; le rate-limiting retourne 429 avec Retry-After. Tests : linting OpenAPI automatique, tests de contrat sur chaque endpoint squelette. Instructions : produire api/conventions.md, api/openapi/lemoon-v1.yaml. Validation humaine : choix REST vs GraphQL à confirmer par le lead technique."
+ },
+ {
+  "n": 8,
+  "slug": "lemoon-authentification-roles-permissions",
+  "titre": "Authentification, sessions, rôles et permissions",
+  "theme": "Authentification",
+  "sujet": "Objectif exécutable : implémenter le module Identity & Access : inscription, connexion, refresh token, rôles (utilisateur, créateur, fournisseur, admin, modérateur) et permissions granulaires. Prérequis : livres 2, 4, 7. L'IA doit produire : (1) endpoints POST /auth/register, POST /auth/login, POST /auth/refresh, POST /auth/logout, GET /auth/me, (2) modèle de tokens (access JWT court, refresh opaque rotatif), (3) matrice rôles × permissions, (4) middleware de vérification par route, (5) flux de réinitialisation mot de passe, (6) tâches numérotées. Critères d'acceptation : un token expiré retourne 401 ; un rôle insuffisant retourne 403 ; le refresh token est à usage unique. Tests : tests unitaires du middleware, tests d'intégration login/refresh, tests de refus par rôle. Instructions : produire src/modules/auth/, src/middleware/rbac.ts, tests/auth/. Validation humaine : politique de mots de passe, 2FA, conformité RGPD à valider avec le DPO et le juridique."
+ },
+ {
+  "n": 9,
+  "slug": "lemoon-feed-video-vertical-player",
+  "titre": "Feed vidéo vertical : architecture, player et interactions de base",
+  "theme": "Feed vidéo",
+  "sujet": "Objectif exécutable : concevoir et implémenter le feed vertical de vidéos courtes (swipe, lecture auto, pause, son, sous-titres) et le player intégré, conformément au cadrage section 6. Prérequis : livres 3, 7, 8. L'IA doit produire : (1) le composant FeedScreen avec liste virtualisée et préchargement N+1/N-1, (2) le composant VideoPlayer (HLS/DASH, gesture control, mute/unmute), (3) l'endpoint GET /feed?cursor=&limit= avec algorithme de tri initial (chronologique + score simple), (4) les écrans de likes, commentaires, partage, sauvegarde en overlay, (5) tâches numérotées. Critères d'acceptation : le temps de premier affichage vidéo < 2 s en 4G simulée ; le swipe est fluide à 60 fps ; le feed respecte la pagination cursor. Tests : tests UI du swipe, tests de l'endpoint feed, tests de performance sur émulateur. Instructions : produire mobile/src/screens/Feed/, mobile/src/components/Player/, api/routes/feed.ts. Validation humaine : algorithme de recommandation futur et mix de contenu à valider avec le product owner."
+ },
+ {
+  "n": 10,
+  "slug": "lemoon-pipeline-media-upload-ingestion",
+  "titre": "Pipeline média : upload, validation et ingestion vidéo",
+  "theme": "Pipeline média",
+  "sujet": "Objectif exécutable : concevoir le pipeline d'upload vidéo côté client et serveur : capture/sélection, compression locale, upload chunké, validation (format, durée, taille, codec), ingestion asynchrone. Prérequis : livres 2, 7. L'IA doit produire : (1) le flux client de sélection et compression (résolution cible, bitrate), (2) l'endpoint POST /media/upload (multipart ou presigned URL), (3) le worker d'ingestion (validation virus, vérification durée, extraction métadonnées), (4) la file d'attente (ex. RabbitMQ ou Redis Stream), (5) les tâches numérotées. Critères d'acceptation : un fichier > 500 Mo est refusé ; un upload interrompu reprend via chunks ; le statut passe de UPLOADING → PROCESSING → READY. Tests : tests d'upload chunké, tests de rejet de format invalide, tests de reprise. Instructions : produire src/modules/media/upload/, workers/ingest/, api/routes/media.ts. Validation humaine : limites de taille/durée et coûts de stockage à confirmer avec le product owner et le budget infrastructure."
+ },
+ {
+  "n": 11,
+  "slug": "lemoon-pipeline-media-transcodage-formats",
+  "titre": "Pipeline média : transcodage, formats de sortie et thumbnails",
+  "theme": "Pipeline média",
+  "sujet": "Objectif exécutable : concevoir le pipeline de transcodage vidéo : génération des rendus multi-bitrate (HLS 360p/720p/1080p), extraction de thumbnails, génération de preview animée, conformité codec. Prérequis : livre 10. L'IA doit produire : (1) le worker de transcodage (FFmpeg ou service managé type AWS MediaConvert / GCP Transcoder), (2) la configuration des profils d'encodage (codec H.264/H.265, audio AAC, segments 4 s), (3) la génération de 3 thumbnails par vidéo et d'une preview 3 s, (4) l'endpoint callback POST /media/transcode/complete, (5) les tâches numérotées. Critères d'acceptation : une vidéo de 30 s est transcodée en moins de 90 s ; les 3 rendus HLS sont jouables ; les thumbnails sont au format WebP. Tests : tests d'intégration avec une vidéo fixture, tests de callback, tests de fallback si transcodage échoue. Instructions : produire workers/transcode/, config/encoding-profiles.yaml. Validation humaine : choix du service de transcodage (managé vs self-hosted) à valider selon budget et volume."
+ },
+ {
+  "n": 12,
+  "slug": "lemoon-pipeline-media-stockage-cdn-diffusion",
+  "titre": "Pipeline média : stockage objet, CDN et diffusion streaming",
+  "theme": "Pipeline média",
+  "sujet": "Objectif exécutable : concevoir la couche de stockage et diffusion des médias : stockage objet (S3-compatible), CDN pour distribution mondiale, URLs signées, stratégie de cache et invalidation. Prérequis : livres 10, 11. L'IA doit produire : (1) la configuration du bucket de stockage avec lifecycle policies, (2) la configuration CDN (TTL, compression, geo-routing), (3) le mécanisme de signed URLs avec expiration, (4) la stratégie de cache client (préchargement segment N+1), (5) le plan de coûts estimatif par Go stocké et Go transféré, (6) tâches numérotées. Critères d'acceptation : le temps de chargement d'un segment HLS < 300 ms via CDN ; les URLs expirent après 24 h ; l'invalidation est effective en < 5 min. Tests : tests d'intégration CDN (latence, headers cache), tests de signed URL expirée. Instructions : produire infra/storage/, infra/cdn/, docs/media-delivery.md. Validation humaine : choix du fournisseur cloud/CDN et budget mensuel à valider avec le CTO et le finance."
+ },
+ {
+  "n": 13,
+  "slug": "lemoon-tags-produits-manuels",
+  "titre": "Tags produits manuels dans les vidéos : modèle, interface et parcours",
+  "theme": "Tags produits",
+  "sujet": "Objectif exécutable : implémenter le système de tagging manuel permettant à un créateur ou fournisseur d'associer un produit du catalogue à un moment ou une zone d'une vidéo (Fashion Scan MVP, sans reconnaissance automatique). Prérequis : livres 5, 7, 9. L'IA doit produire : (1) le modèle ContentTag (video_id, product_id, timestamp_start, timestamp_end, position_x, position_y, tag_type, created_by), (2) l'écran de tagging côté créateur (sélection temporelle, recherche produit, position), (3) l'affichage des tags en overlay côté viewer (icône tappable), (4) les endpoints POST /videos/:id/tags, GET /videos/:id/tags, DELETE /tags/:id, (5) tâches numérotées. Critères d'acceptation : un tag pointe vers un produit actif ; le viewer peut ouvrir la fiche produit en un tap ; le créateur peut modifier/supprimer ses tags. Tests : tests CRUD tags, tests d'affichage overlay, tests de produit désactivé. Instructions : produire mobile/src/screens/TagEditor/, api/routes/tags.ts, db/migrations/004_tags.sql. Validation humaine : règle de nombre max de tags par vidéo à confirmer."
+ },
+ {
+  "n": 14,
+  "slug": "lemoon-catalogue-produits-structure-variants",
+  "titre": "Catalogue produits : structure, variantes, stocks et recherche basique",
+  "theme": "Catalogue",
+  "sujet": "Objectif exécutable : implémenter le module Product Catalog côté API et back-office minimal : CRUD produits, variantes (taille, couleur), stocks par variante, catégories, filtres et recherche texte basique. Prérequis : livres 5, 7, 8. L'IA doit produire : (1) les endpoints GET /products (filtres : catégorie, taille, couleur, prix_min, prix_max, tri), GET /products/:id, POST/PUT/DELETE /products (rôle fournisseur/admin), (2) la logique de gestion de stock (décrément atomique, seuil alerte), (3) l'index de recherche basique (PostgreSQL full-text ou Meilisearch), (4) les tâches numérotées. Critères d'acceptation : la recherche retourne des résultats en < 200 ms ; une variante sans stock est affichée comme indisponible ; seul un fournisseur vérifié ou admin peut créer un produit. Tests : tests de filtrage, tests de stock concurrent, tests de recherche. Instructions : produire api/routes/products.ts, src/modules/catalog/, db/migrations/005_stock.sql. Validation humaine : taxonomie de catégories et règles de modération produit à valider avec le product owner."
+ },
+ {
+  "n": 15,
+  "slug": "lemoon-fiches-produit-parcours-utilisateur",
+  "titre": "Fiches produit : affichage, parcours utilisateur et alternatives",
+  "theme": "Fiches produit",
+  "sujet": "Objectif exécutable : concevoir et implémenter l'écran de fiche produit (mobile) et l'API associée : images, description, prix, tailles, couleurs, disponibilité, vendeur, alternatives de style ou de prix. Prérequis : livres 5, 9, 13, 14. L'IA doit produire : (1) l'écran ProductDetailScreen (galerie, infos, sélecteur variante, CTA achat/enregistrer), (2) l'endpoint GET /products/:id/details incluant alternatives (GET /products/:id/alternatives), (3) les règles d'affichage (produit original vs alternative clairement distingués), (4) le bouton « Enregistrer » et « Ajouter au panier », (5) tâches numérotées. Critères d'acceptation : la fiche charge en < 1,5 s ; les alternatives sont visuellement distinguées de l'original ; un produit sans stock affiche un CTA désactivé. Tests : tests d'affichage fiche, tests d'alternatives, tests d'accessibilité. Instructions : produire mobile/src/screens/ProductDetail/, api/routes/product-detail.ts. Validation humaine : règles de conformité affichage prix, mentions légales vendeur à valider avec le juridique."
+ },
+ {
+  "n": 16,
+  "slug": "lemoon-panier-checkout-limite",
+  "titre": "Panier et checkout limité : parcours d'achat MVP",
+  "theme": "Commerce",
+  "sujet": "Objectif exécutable : implémenter le panier et le checkout en périmètre contrôlé (MVP) : ajout/suppression d'articles, calcul de sous-total, adresse de livraison, résumé de commande avant paiement. Prérequis : livres 6, 7, 8, 14. L'IA doit produire : (1) les endpoints POST /cart/items, DELETE /cart/items/:id, GET /cart, POST /checkout/prepare, POST /checkout/confirm, (2) le modèle Cart et CartItem avec session ou user_id, (3) les écrans CartScreen, CheckoutScreen (adresse, résumé, CTA payer), (4) les règles métier (stock vérifié au checkout, prix figé à la confirmation), (5) tâches numérotées. Critères d'acceptation : le panier persiste entre sessions ; le checkout refuse si stock insuffisant ; le prix affiché au checkout est celui facturé. Tests : tests de panier multi-articles, tests de checkout avec stock insuffisant, tests de persistance. Instructions : produire api/routes/cart.ts, mobile/src/screens/Cart/, mobile/src/screens/Checkout/. Validation humaine : pays de livraison supportés, taxes et frais de port à valider avec le business."
+ },
+ {
+  "n": 17,
+  "slug": "lemoon-paiement-integre-limite",
+  "titre": "Paiement intégré limité : PSP, transaction et confirmation",
+  "theme": "Paiement",
+  "sujet": "Objectif exécutable : implémenter l'intégration de paiement pour le checkout MVP en périmètre limité (un PSP, une devise, un pays de lancement), incluant la création d'intention de paiement, la confirmation et la gestion d'échec. Prérequis : livres 6, 16. L'IA doit produire : (1) le module d'intégration PSP abstrait (interface PaymentProvider avec méthodes createIntent, confirm, refund), (2) les endpoints POST /payments/intent, POST /payments/confirm, POST /payments/webhook, (3) le flux client (formulaire ou sheet natif du PSP), (4) la gestion des statuts (PENDING, SUCCEEDED, FAILED, REFUNDED), (5) tâches numérotées. Critères d'acceptation : un webhook est idempotent ; une double confirmation ne crée pas deux commandes ; les erreurs PSP sont traduites en messages utilisateur. Tests : tests d'intégration avec sandbox PSP, tests de webhook dupliqué, tests de timeout. Instructions : produire src/modules/payment/, api/routes/payments.ts. Validation humaine : choix du PSP (Stripe, Adyen, autre), conformité PCI-DSS, contrats de paiement à valider avec le juridique et le finance."
+ },
+ {
+  "n": 18,
+  "slug": "lemoon-affiliation-modele-tracking",
+  "titre": "Affiliation : modèle de tracking, liens et attribution",
+  "theme": "Affiliation",
+  "sujet": "Objectif exécutable : implémenter le système de tracking affilié MVP : génération de liens affiliés, enregistrement des clics, attribution d'une conversion à un créateur/vidéo/campagne. Prérequis : livres 6, 7, 8, 9. L'IA doit produire : (1) le modèle AffiliateLink (creator_id, product_id, video_id, campaign_id, code unique), (2) l'endpoint POST /affiliate/links, GET /affiliate/links/:code/redirect, (3) le middleware de tracking (cookie ou identifiant device, fenêtre configurable), (4) la logique d'attribution last-click MVP avec règle de priorité, (5) tâches numérotées. Critères d'acceptation : chaque clic est enregistré avec timestamp, source, device ; l'attribution respecte la fenêtre définie ; un clic sans conversion est tracé. Tests : tests de génération de lien, tests d'attribution avec fenêtres multiples, tests de déduplication. Instructions : produire src/modules/affiliate/tracking.ts, api/routes/affiliate.ts, db/migrations/006_affiliate.sql. Validation humaine : fenêtre d'attribution (7 j, 30 j), règles multi-touch futures à valider avec le business."
+ },
+ {
+  "n": 19,
+  "slug": "lemoon-affiliation-commissions-wallet-payouts",
+  "titre": "Affiliation : calcul des commissions, wallet créateur et payouts",
+  "theme": "Affiliation",
+  "sujet": "Objectif exécutable : implémenter le calcul des commissions, le Creator Wallet (revenus estimés, validés, en attente, payés) et le processus de payout MVP. Prérequis : livres 6, 17, 18. L'IA doit produire : (1) le moteur de calcul (taux par produit/campagne, application après confirmation de commande, annulation si retour), (2) les endpoints GET /wallet, GET /wallet/transactions, POST /payouts/request, (3) l'écran CreatorWalletScreen (solde, historique, seuil de paiement), (4) les règles métier (commission gelée jusqu'à expiration délai retour, seuil minimum de payout), (5) tâches numérotées. Critères d'acceptation : une commission n'est jamais modifiée sans audit log ; le wallet reflète les statuts en temps réel ; le payout n'est déclenché qu'au-dessus du seuil. Tests : tests de calcul commission, tests d'annulation post-retour, tests de seuil payout. Instructions : produire src/modules/affiliate/commissions.ts, mobile/src/screens/Wallet/, db/migrations/007_wallet.sql. Validation humaine : taux de commission, seuil de paiement, obligations fiscales à valider avec le finance et le juridique."
+ },
+ {
+  "n": 20,
+  "slug": "lemoon-espace-fournisseur-minimal",
+  "titre": "Espace fournisseur minimal : onboarding, catalogue et liens",
+  "theme": "Espace fournisseur",
+  "sujet": "Objectif exécutable : implémenter l'espace fournisseur MVP (Supplier Hub minimal) : inscription vérifiée, gestion des produits, upload d'images, gestion des liens affiliés et accès aux statistiques de base. Prérequis : livres 5, 8, 14, 18. L'IA doit produire : (1) le flux d'onboarding fournisseur (formulaire, documents, statut PENDING/VERIFIED), (2) les écrans SupplierDashboard (liste produits, ajout produit, upload images, gestion stock), (3) les endpoints POST /supplier/onboarding, GET /supplier/products, PUT /supplier/products/:id, (4) le contrôle d'accès (seul le fournisseur accède à ses produits), (5) tâches numérotées. Critères d'acceptation : un fournisseur non vérifié ne peut pas publier ; un produit modifié est soumis à re-modération si changement significatif ; les stats affichent vues et clics. Tests : tests d'onboarding, tests de contrôle d'accès, tests de publication. Instructions : produire mobile/src/screens/Supplier/, api/routes/supplier.ts. Validation humaine : critères de vérification fournisseur, documents requis, SLA à valider avec le business development et le juridique."
+ },
+ {
+  "n": 21,
+  "slug": "lemoon-administration-backoffice",
+  "titre": "Administration et back-office : gestion des comptes, produits et commandes",
+  "theme": "Administration",
+  "sujet": "Objectif exécutable : concevoir et implémenter le back-office d'administration MVP : gestion des utilisateurs, rôles, produits, commandes, fournisseurs et paramètres plateforme. Prérequis : livres 4, 5, 6, 8. L'IA doit produire : (1) l'interface web d'admin (React ou équivalent) avec authentification renforcée, (2) les écrans : liste utilisateurs, détail compte, liste produits, validation produits, liste commandes, gestion fournisseurs, (3) les endpoints admin (GET /admin/users, PUT /admin/users/:id/role, PUT /admin/products/:id/status, GET /admin/orders), (4) le journal d'audit (AuditLog) pour chaque action admin, (5) tâches numérotées. Critères d'acceptation : toute action admin est loguée avec auteur, timestamp et payload ; un admin ne peut pas supprimer une commande mais peut la rembourser ; les rôles sont respectés. Tests : tests de permissions admin, tests d'audit log, tests de workflow validation produit. Instructions : produire admin/src/, api/routes/admin.ts, db/migrations/008_audit.sql. Validation humaine : niveau d'accès par rôle admin, politique de rétention des logs à valider avec le DPO."
+ },
+ {
+  "n": 22,
+  "slug": "lemoon-moderation-contenu-signalement",
+  "titre": "Modération de contenu, signalement et blocage",
+  "theme": "Modération",
+  "sujet": "Objectif exécutable : implémenter le système de modération MVP : signalement de vidéos/commentaires/produits, file de modération admin, actions (masquer, supprimer, avertir, suspendre), blocage utilisateur. Prérequis : livres 9, 14, 21. L'IA doit produire : (1) le modèle Report (target_type, target_id, reason, reporter_id, status, reviewer_id), (2) les endpoints POST /reports, GET /admin/reports, PUT /admin/reports/:id/action, POST /users/:id/block, (3) l'écran de signalement côté utilisateur, (4) la file de modération admin avec filtres et actions, (5) tâches numérotées. Critères d'acceptation : un signalement crée une entrée en file < 1 s ; un contenu masqué n'apparaît plus dans le feed ; l'utilisateur signalé reçoit une notification si action prise. Tests : tests de signalement, tests de masquage, tests de blocage. Instructions : produire api/routes/reports.ts, admin/src/screens/Moderation/, mobile/src/components/ReportSheet.tsx. Validation humaine : politique de modération, délais de traitement, obligations légales de retrait à valider avec le juridique."
+ },
+ {
+  "n": 23,
+  "slug": "lemoon-securite-applicative-acces",
+  "titre": "Sécurité applicative : contrôle d'accès, rate-limiting, OWASP",
+  "theme": "Sécurité",
+  "sujet": "Objectif exécutable : réaliser l'étude et l'implémentation des mesures de sécurité applicative MVP : OWASP Top 10, rate-limiting, CORS, validation d'entrées, secrets management, headers de sécurité. Prérequis : livres 7, 8. L'IA doit produire : (1) un audit OWASP Top 10 appliqué aux endpoints Lemoon avec mitigations, (2) la configuration rate-limiting par endpoint (IP et user-based), (3) les middlewares de validation (schema, sanitization), (4) la gestion des secrets (variables d'environnement, vault), (5) les headers HTTP de sécurité (CSP, HSTS, X-Frame-Options), (6) tâches numérotées. Critères d'acceptation : aucun secret en clair dans le code ; le rate-limiting bloque après N requêtes/min ; toute entrée est validée côté serveur. Tests : tests de rate-limiting, tests d'injection SQL/XSS, scan de dépendances vulnérables. Instructions : produire security/owasp-audit.md, src/middleware/security.ts, .env.example. Validation humaine : politique de sécurité globale, pentest externe à planifier avec le RSSI ou CTO."
+ },
+ {
+  "n": 24,
+  "slug": "lemoon-protection-donnees-conformite",
+  "titre": "Protection des données personnelles et conformité RGPD/locales",
+  "theme": "Conformité",
+  "sujet": "Objectif exécutable : produire l'étude de conformité données personnelles pour le MVP : cartographie des traitements, base légale, durées de rétention, droits des utilisateurs, registre de traitement, mentions d'information. Prérequis : livres 4, 8, 23. L'IA doit produire : (1) la cartographie des données collectées par module (identité, social, commerce, paiement), (2) le tableau des bases légales par traitement, (3) les durées de rétention proposées, (4) les endpoints d'exercice des droits (GET /me/data, DELETE /me/account, POST /me/data/export), (5) le modèle de registre de traitement, (6) tâches numérotées. Critères d'acceptation : chaque donnée a une finalité, une base légale et une durée ; la suppression de compte entraîne la purge ou l'anonymisation ; l'export produit un fichier JSON/CSV. Tests : tests de suppression complète, tests d'export, tests de non-fuite post-suppression. Instructions : produire compliance/data-map.md, compliance/retention.yaml, api/routes/privacy.ts. Validation humaine : validation par un DPO ou juriste spécialisé, pays de lancement et lois applicables à confirmer."
+ },
+ {
+  "n": 25,
+  "slug": "lemoon-strategie-tests-unitaires",
+  "titre": "Stratégie de tests et tests unitaires : cadre, couverture et bonnes pratiques",
+  "theme": "Tests",
+  "sujet": "Objectif exécutable : définir la stratégie de tests du MVP et implémenter le cadre de tests unitaires pour les modules critiques (auth, catalogue, panier, affiliation, paiement). Prérequis : livres 2, 7, 8, 14, 16. L'IA doit produire : (1) le document de stratégie (pyramide de tests, outils, seuil de couverture cible), (2) la configuration du framework de test (Jest/Vitest ou équivalent), (3) les tests unitaires pour chaque module critique (minimum 20 cas par module), (4) les fixtures et factories de données de test, (5) tâches numérotées. Critères d'acceptation : la couverture des modules critiques est mesurable ; les tests s'exécutent en < 30 s ; aucun test ne dépend d'un service externe sans mock. Tests : les tests eux-mêmes sont le livrable ; ajouter un test meta vérifiant que la suite passe. Instructions : produire tests/unit/, tests/fixtures/, jest.config.ts, docs/testing-strategy.md. Validation humaine : seuil de couverture minimal et outils à valider par le lead technique."
+ },
+ {
+  "n": 26,
+  "slug": "lemoon-tests-integration-e2e",
+  "titre": "Tests d'intégration et E2E : parcours critiques du MVP",
+  "theme": "Tests",
+  "sujet": "Objectif exécutable : implémenter les tests d'intégration API et les tests E2E couvrant les parcours critiques : inscription → publication vidéo → tag produit → achat → commission. Prérequis : livres 9, 13, 16, 17, 18, 25. L'IA doit produire : (1) les tests d'intégration API (supertest ou équivalent) pour chaque endpoint critique, (2) les scénarios E2E (Playwright ou Detox) : parcours acheteur, parcours créateur, parcours fournisseur, (3) un environnement de test isolé avec base de données de test, (4) les données de seed pour les scénarios, (5) tâches numérotées. Critères d'acceptation : le parcours complet vidéo → tag → fiche → panier → paiement → commission est testé de bout en bout ; les tests sont reproductibles et indépendants. Tests : la suite E2E passe en CI sans intervention. Instructions : produire tests/integration/, tests/e2e/, tests/seed/. Validation humaine : périmètre des scénarios E2E à prioriser avec le QA et le product owner."
+ },
+ {
+  "n": 27,
+  "slug": "lemoon-observabilite-logging-tracing",
+  "titre": "Observabilité : logging structuré, tracing distribué et corrélation",
+  "theme": "Observabilité",
+  "sujet": "Objectif exécutable : implémenter la couche d'observabilité MVP : logging structuré (JSON), corrélation par request-id, tracing distribué sur les appels inter-services et workers. Prérequis : livres 1, 2, 7. L'IA doit produire : (1) la configuration du logger (niveau, format JSON, champs obligatoires : timestamp, level, service, request_id, user_id), (2) le middleware de génération et propagation du request-id, (3) l'intégration d'un outil de tracing (OpenTelemetry), (4) la centralisation des logs (agrégation type Loki ou CloudWatch), (5) tâches numérotées. Critères d'acceptation : chaque requête HTTP produit un log structuré avec request_id ; un appel inter-service propage le trace ; les logs sont interrogeables par service et par user. Tests : tests de propagation de request_id, tests de format de log. Instructions : produire src/observability/logger.ts, src/middleware/correlation.ts, infra/logging/. Validation humaine : choix de l'outil de centralisation et durée de rétention des logs à valider avec le DPO et le CTO."
+ },
+ {
+  "n": 28,
+  "slug": "lemoon-observabilite-metriques-alerting",
+  "titre": "Observabilité : métriques applicatives, dashboards et alerting",
+  "theme": "Observabilité",
+  "sujet": "Objectif exécutable : implémenter les métriques applicatives (Prometheus ou équivalent), les dashboards de monitoring et les règles d'alerting pour le MVP. Prérequis : livre 27. L'IA doit produire : (1) la liste des métriques par module (latence API, taux d'erreur, uploads vidéo, transcodage en file, paiements, conversions), (2) les dashboards (vue globale, vue feed, vue commerce, vue pipeline média), (3) les règles d'alerte (erreur > seuil, latence > seuil, queue > seuil, paiement en échec), (4) la configuration de l'outil (Grafana ou équivalent), (5) tâches numérotées. Critères d'acceptation : une alerte est déclenchée en < 1 min si le taux d'erreur 5xx dépasse le seuil ; les dashboards affichent les données en < 15 s de délai. Tests : tests de génération de métriques, tests de déclenchement d'alerte simulée. Instructions : produire infra/metrics/, infra/dashboards/, infra/alerts.yaml. Validation humaine : seuils d'alerte et canaux de notification (PagerDuty, Slack) à valider avec le DevOps et le CTO."
+ },
+ {
+  "n": 29,
+  "slug": "lemoon-couts-infrastructure-estimation",
+  "titre": "Estimation des coûts d'infrastructure MVP : compute, stockage, CDN, services",
+  "theme": "Coûts infrastructure",
+  "sujet": "Objectif exécutable : produire une estimation détaillée des coûts d'infrastructure pour le MVP à trois horizons de charge (lancement, 10x, 50x utilisateurs), en hypothèses clairement identifiées. Prérequis : livres 2, 3, 10, 11, 12. L'IA doit produire : (1) un tableur de coûts par poste (compute, base de données, stockage objet, CDN, transcodage, paiement, monitoring, CI/CD), (2) les hypothèses de volumétrie (nombre d'utilisateurs, vidéos/jour, Go stockés, Go transférés), (3) les formules de calcul par poste, (4) trois scénarios (low/medium/high), (5) les recommandations d'optimisation, (6) tâches numérotées. Critères d'acceptation : chaque coût est exprimé en fourchette avec hypothèse associée ; aucun chiffre n'est présenté comme certain ; les postes manquants sont signalés. Tests : validation des formules du tableur par recalcul indépendant. Instructions : produire infra/cost-estimation.md, infra/cost-model.xlsx (ou CSV). Validation humaine : budget infrastructure à valider avec le finance et le CTO ; choix cloud final à confirmer."
+ },
+ {
+  "n": 30,
+  "slug": "lemoon-profils-utilisateurs-identite-sociale",
+  "titre": "Profils utilisateurs et identité sociale : écran profil, bio, collections",
+  "theme": "Profils",
+  "sujet": "Objectif exécutable : implémenter le profil utilisateur MVP : écran profil (avatar, bio, stats followers/following, publications, collections), édition de profil, badge de rôle. Prérequis : livres 3, 4, 8, 9. L'IA doit produire : (1) l'écran ProfileScreen (onglets : vidéos, collections, favoris), (2) l'écran EditProfileScreen (avatar, nom, bio), (3) les endpoints GET /users/:id/profile, PUT /users/me/profile, GET /users/:id/videos, (4) les badges visuels (créateur, fournisseur vérifié), (5) tâches numérotées. Critères d'acceptation : le profil charge en < 1 s ; l'avatar est uploadé et redimensionné ; les badges reflètent le rôle en base. Tests : tests d'affichage profil, tests d'édition, tests de badge. Instructions : produire mobile/src/screens/Profile/, api/routes/users.ts. Validation humaine : critères d'attribution des badges et règles de vérification à valider avec le product owner."
+ },
+ {
+  "n": 31,
+  "slug": "lemoon-interactions-sociales-likes-comments",
+  "titre": "Interactions sociales : likes, commentaires, follows, partage et sauvegarde",
+  "theme": "Interactions sociales",
+  "sujet": "Objectif exécutable : implémenter les interactions sociales MVP : like/unlike, commentaires (ajout, liste, suppression), follow/unfollow, partage (lien profond), sauvegarde en collection. Prérequis : livres 4, 7, 9. L'IA doit produire : (1) les endpoints POST /videos/:id/like, DELETE /videos/:id/like, POST /videos/:id/comments, GET /videos/:id/comments, POST /users/:id/follow, DELETE /users/:id/follow, POST /share, POST /collections/:id/items, (2) les composants UI (bouton like animé, liste commentaires, sheet partage), (3) les règles métier (un like par user par vidéo, commentaire modéré a posteriori), (4) tâches numérotées. Critères d'acceptation : le compteur de likes est cohérent ; un commentaire signalé est masqué après modération ; le follow met à jour le feed. Tests : tests de like/unlike, tests de commentaires, tests de follow. Instructions : produire api/routes/interactions.ts, mobile/src/components/social/. Validation humaine : règles de modération des commentaires et limites de fréquence à valider."
+ },
+ {
+  "n": 32,
+  "slug": "lemoon-recherche-decouverte-basique",
+  "titre": "Recherche et découverte basique : produits, créateurs et hashtags",
+  "theme": "Recherche",
+  "sujet": "Objectif exécutable : implémenter la recherche MVP : recherche de produits (nom, marque, catégorie), recherche de créateurs et recherche par hashtag/tag de contenu. Prérequis : livres 5, 14, 30. L'IA doit produire : (1) l'écran SearchScreen avec barre de recherche et résultats par type, (2) les endpoints GET /search/products?q=, GET /search/creators?q=, GET /search/tags?q=, (3) l'index de recherche (PostgreSQL full-text ou Meilisearch), (4) les suggestions de recherche basiques, (5) tâches numérotées. Critères d'acceptation : la recherche retourne des résultats en < 300 ms ; les résultats sont paginés ; la recherche vide affiche les tendances ou catégories. Tests : tests de pertinence basique, tests de pagination, tests de performance. Instructions : produire mobile/src/screens/Search/, api/routes/search.ts, src/modules/search/. Validation humaine : algorithme de pertinence et personnalisation future à valider avec le product owner."
+ },
+ {
+  "n": 33,
+  "slug": "lemoon-notifications-engagement",
+  "titre": "Notifications push et in-app : événements, préférences et delivery",
+  "theme": "Notifications",
+  "sujet": "Objectif exécutable : implémenter le système de notifications MVP : push (FCM/APNs) et in-app pour les événements clés (nouveau follower, like, commentaire, commande, commission, campagne). Prérequis : livres 4, 8, 9. L'IA doit produire : (1) le modèle Notification (user_id, type, payload, read_at, created_at), (2) les endpoints GET /notifications, PUT /notifications/:id/read, PUT /notifications/preferences, (3) le worker d'envoi push avec template par type, (4) l'écran NotificationListScreen et le badge in-app, (5) les préférences utilisateur (opt-in/opt-out par catégorie), (6) tâches numérotées. Critères d'acceptation : une notification est délivrée en < 5 s ; l'utilisateur peut désactiver une catégorie ; les notifications sont paginées. Tests : tests d'envoi push simulé, tests de préférences, tests de pagination. Instructions : produire workers/notifications/, mobile/src/screens/Notifications/, api/routes/notifications.ts. Validation humaine : fréquence maximale de notifications et conformité opt-in à valider avec le juridique."
+ },
+ {
+  "n": 34,
+  "slug": "lemoon-gestion-commandes-suivi-livraison",
+  "titre": "Gestion des commandes et suivi de livraison : statuts et notifications",
+  "theme": "Commandes",
+  "sujet": "Objectif exécutable : implémenter le cycle de vie d'une commande MVP : confirmation, préparation, expédition, livraison, avec suivi de statut et notifications à l'acheteur. Prérequis : livres 6, 16, 17, 33. L'IA doit produire : (1) la machine à états de commande (CONFIRMED → PROCESSING → SHIPPED → DELIVERED / CANCELLED / RETURNED), (2) les endpoints GET /orders, GET /orders/:id, PUT /orders/:id/status (rôle fournisseur), (3) l'écran OrderDetailScreen (statut, timeline, produit, adresse), (4) les notifications de changement de statut, (5) tâches numérotées. Critères d'acceptation : une commande ne peut pas reculer de statut ; chaque changement est horodaté ; l'acheteur voit le statut en temps réel. Tests : tests de transitions de statut, tests de notification, tests d'accès (acheteur vs fournisseur). Instructions : produire src/modules/orders/, mobile/src/screens/Orders/, api/routes/orders.ts. Validation humaine : responsabilité de livraison, transporteurs et délais à valider avec le business et le juridique."
+ },
+ {
+  "n": 35,
+  "slug": "lemoon-retours-remboursements-litiges",
+  "titre": "Retours, remboursements et litiges : périmètre limité MVP",
+  "theme": "Retours",
+  "sujet": "Objectif exécutable : implémenter le processus de retour et remboursement en périmètre limité : demande de retour par l'acheteur, validation fournisseur, remboursement via PSP, gestion de litige basique. Prérequis : livres 6, 17, 19, 34. L'IA doit produire : (1) le modèle RefundRequest (order_id, reason, status, approved_by), (2) les endpoints POST /orders/:id/return, PUT /returns/:id/approve, POST /refunds/:id/process, (3) l'écran ReturnRequestScreen, (4) la logique d'annulation de commission affiliée en cas de retour, (5) tâches numérotées. Critères d'acceptation : un retour n'est possible que dans la fenêtre définie ; le remboursement est déclenché via le PSP ; la commission est annulée ou ajustée. Tests : tests de demande de retour, tests de remboursement, tests d'annulation commission. Instructions : produire src/modules/returns/, api/routes/returns.ts, mobile/src/screens/Returns/. Validation humaine : politique de retour (délai, conditions), conformité consommation à valider avec le juridique."
+ },
+ {
+  "n": 36,
+  "slug": "lemoon-dashboard-createur-stats-revenus",
+  "titre": "Dashboard créateur : statistiques de contenu, ventes attribuées et revenus",
+  "theme": "Dashboard créateur",
+  "sujet": "Objectif exécutable : implémenter le dashboard créateur MVP : statistiques de vidéos (vues, likes, partages), performances affiliées (clics, conversions, ventes), revenus et historique. Prérequis : livres 9, 18, 19, 30. L'IA doit produire : (1) l'écran CreatorDashboardScreen avec onglets (Contenu, Ventes, Revenus), (2) les endpoints GET /creator/stats/videos, GET /creator/stats/sales, GET /creator/revenue/summary, (3) les agrégations (vues par vidéo, taux de conversion, commission par produit), (4) les graphiques basiques (barres, courbes), (5) tâches numérotées. Critères d'acceptation : les données sont cohérentes avec le ledger d'affiliation ; le dashboard charge en < 2 s ; les données sont mises à jour au plus toutes les 5 min. Tests : tests d'agrégation, tests de cohérence ledger/dashboard, tests de performance. Instructions : produire mobile/src/screens/CreatorDashboard/, api/routes/creator-stats.ts. Validation humaine : KPI affichés et granularité à valider avec le product owner."
+ },
+ {
+  "n": 37,
+  "slug": "lemoon-analytics-produit-kpi-techniques",
+  "titre": "Analytics produit et KPI techniques : instrumentation et tableaux de bord",
+  "theme": "Analytics",
+  "sujet": "Objectif exécutable : instrumenter les KPI produit et techniques du MVP conformément à la section 21 du cadrage : événements de tracking, tableaux de bord internes, métriques de rétention et conversion. Prérequis : livres 9, 14, 16, 27, 28. L'IA doit produire : (1) le plan de tracking (liste des événements : video_view, product_open, add_to_cart, purchase, commission_earned), (2) l'implémentation du SDK d'analytics (événement structuré envoyé au backend), (3) les dashboards internes (rétention J1/J7/J30, funnel vidéo → achat, taux de conversion), (4) les endpoints d'ingestion d'événements POST /analytics/events, (5) tâches numérotées. Critères d'acceptation : chaque événement est horodaté et contient user_id, session_id ; les dashboards sont consultables par l'équipe produit ; aucune donnée personnelle n'est exposée sans consentement. Tests : tests d'envoi d'événements, tests de non-perte en batch. Instructions : produire src/modules/analytics/, infra/dashboards/analytics/. Validation humaine : outils tiers d'analytics, conformité cookies/tracking à valider avec le DPO."
+ },
+ {
+  "n": 38,
+  "slug": "lemoon-cicd-deploiement-environnements",
+  "titre": "CI/CD, déploiement continu et gestion des environnements",
+  "theme": "CI/CD",
+  "sujet": "Objectif exécutable : mettre en place la chaîne CI/CD complète : lint, tests, build, déploiement sur environnements (dev, staging, production), migrations de base de données automatisées. Prérequis : livres 2, 3, 25, 26. L'IA doit produire : (1) le pipeline CI (GitHub Actions, GitLab CI ou équivalent) avec étapes : lint → test → build → deploy, (2) la configuration des environnements (variables, secrets, URLs), (3) la stratégie de migration (forward-only, rollback documenté), (4) le déploiement mobile (builds beta via TestFlight/Play Console Internal), (5) les tâches numérotées. Critères d'acceptation : un commit sur main déclenche le pipeline ; un test échoué bloque le déploiement ; le déploiement en staging est automatique, en production avec approbation. Tests : tests de pipeline (dry-run), tests de migration up/down. Instructions : produire .github/workflows/ ou .gitlab-ci.yml, infra/deploy/, docs/deployment.md. Validation humaine : stratégie de release, accès production et approbation à valider avec le CTO."
+ },
+ {
+  "n": 39,
+  "slug": "lemoon-performance-scalabilite-resilience",
+  "titre": "Performance, scalabilité et résilience : dimensionnement MVP",
+  "theme": "Performance",
+  "sujet": "Objectif exécutable : produire l'étude de performance et de scalabilité du MVP : dimensionnement des serveurs, caching, pooling de connexions, résilience aux pics, plan de dégradation. Prérequis : livres 1, 2, 12, 29. L'IA doit produire : (1) le dimensionnement par module (CPU, RAM, connexions DB) pour 1 000, 10 000 et 100 000 utilisateurs simultanés en hypothèses, (2) la stratégie de cache (Redis pour feed, sessions, compteurs), (3) le plan de résilience (circuit breaker, retry, fallback feed dégradé), (4) les tests de charge (k6 ou Locust) sur les endpoints critiques, (5) tâches numérotées. Critères d'acceptation : le feed répond en < 200 ms au P95 à charge cible ; le système ne s'effondre pas si le transcodage est en retard ; un plan de dégradation est documenté. Tests : tests de charge automatisés, tests de résilience (coupure cache). Instructions : produire infra/scaling-plan.md, tests/load/, src/middleware/resilience.ts. Validation humaine : objectifs de SLA, budget de scaling à valider avec le CTO et le finance."
+ },
+ {
+  "n": 40,
+  "slug": "lemoon-revue-coherence-mvp-cadrage",
+  "titre": "Revue de cohérence du MVP : conformité au cadrage et critères de lancement",
+  "theme": "Revue MVP",
+  "sujet": "Objectif exécutable : réaliser la revue finale de cohérence entre le MVP implémenté et le document de cadrage Lemoon, vérifier qu'aucune fonction avancée n'a été livrée prématurément et produire la checklist de lancement technique. Prérequis : livres 1 à 39. L'IA doit produire : (1) une matrice de traçabilité (section du cadrage → livre → module livré → statut), (2) la liste des fonctions explicitement différées (Fashion Scan automatique, 3D universelle, AI Content Studio, patronage, commandes groupées) avec vérification d'absence dans le code, (3) la checklist de readiness (sécurité, tests, observabilité, coûts, conformité, parcours vidéo → vêtement → achat → commission), (4) le registre des décisions humaines encore ouvertes avec responsable et échéance proposée, (5) les tâches numérotées de clôture. Critères d'acceptation : chaque exigence MVP du cadrage est couverte ou marquée écart justifié ; aucune donnée financière ni taux n'est présenté comme certain ; les validations juridiques et paiement sont tracées. Tests : script de vérification automatique de la matrice (aucune ligne orpheline). Instructions : produire docs/mvp-traceability.csv, docs/launch-checklist.md, docs/open-decisions.md. Validation humaine : go/no-go de lancement par le product owner, le CTO, le finance et le juridique."
+ },
+ {
+  "n": 41,
+  "slug": "lemoon-detection-vetements",
+  "titre": "Fashion Scan — comparer les méthodes de détection des vêtements en vidéo",
+  "theme": "détection vêtements",
+  "sujet": "Objectif : arbitrer la méthode de détection des vêtements dans une vidéo, sans remplacer le tag manuel du livre 13. Prérequis : livres 10, 11, 13, 25, 37, 39, 40. L'IA compare détecteurs à boîtes, segmentation sémantique, points clés et approches hybrides sur un corpus fictif ou sous licence vérifiée. Critères : précision par catégorie, latence par image, coût d'inférence, robustesse au mouvement, facilité de correction. Elle livre un prototype d'inférence par lots, un banc d'essai avec vérité-terrain annotée, les mesures mAP/IoU et temps par image, puis une recommandation argumentée avec seuils de confiance proposés à valider. Acceptation : banc reproductible, deux méthodes minimum comparées, rapport signé. Tests automatisés : chargement du jeu, calcul des métriques, non-régression des seuils. Instruction à copier : « Construis le banc de détection et produis le tableau comparatif ». Validation humaine : choix de méthode, budget d'inférence, droits des images d'entraînement."
+ },
+ {
+  "n": 42,
+  "slug": "lemoon-segmentation-masques",
+  "titre": "Fashion Scan — choisir la segmentation d'instance produisant les masques",
+  "theme": "segmentation masques",
+  "sujet": "Objectif : choisir la méthode de segmentation d'instance produisant les masques utilisés par Fashion Scan. Prérequis : livres 41, 13, 25, 37. L'IA évalue segmentation pleine image proposée, modèles spécialisés vêtement, affinage par boîte et post-traitement morphologique. Critères : qualité des contours, séparation haut/bas/accessoires, stabilité entre images, empreinte modèle, coût GPU, tolérance aux occultations. Elle construit un prototype d'export des masques en PNG avec métadonnées, un banc d'essai mesurant IoU par catégorie, taux de masques rejetés et temps de traitement, puis recommande la chaîne retenue. Acceptation : masques versionnés, seuils de rejet documentés, tests automatisés de format et de métriques. Instruction à copier : « Génère le pipeline de segmentation et son rapport IoU ». Validation humaine : propriété du modèle, hébergement, seuil de rejet, usage des masques pour la 3D."
+ },
+ {
+  "n": 43,
+  "slug": "lemoon-suivi-temporel",
+  "titre": "Fashion Scan — stabiliser les tags vêtement entre les images d'un plan",
+  "theme": "suivi temporel",
+  "sujet": "Objectif : stabiliser les tags vêtement entre les images d'un même plan. Prérequis : livres 41, 42, 9, 11, 27, 37. L'IA compare suivi par boîte, propagation de masques, correspondance de couleurs et lissage par fenêtre. Critères : cohérence des identifiants de garment, scintillement, latence, résilience aux changements d'éclairage. Elle produit un prototype de suivi hors ligne, un banc d'essai sur clips courts avec mesure de fragmentation des identifiants, d'écart de couleur et journal des changements d'identifiant, puis recommande une stratégie avec règles de réinitialisation au changement de plan. Acceptation : identifiants stables sur un plan, tests automatisés de continuité et de détection de coupure. Instruction à copier : « Implémente le suivi et mesure la fragmentation ». Validation humaine : définition d'un plan, seuils de coupure, coût de calcul mobile."
+ },
+ {
+  "n": 44,
+  "slug": "lemoon-verite-terrain",
+  "titre": "Fashion Scan — construire la vérité-terrain et le protocole d'annotation",
+  "theme": "vérité terrain",
+  "sujet": "Objectif : construire la vérité-terrain qui rend le banc d'essai Fashion Scan mesurable et auditable. Prérequis : livres 41, 42, 25, 40. L'IA compare annotation manuelle, annotation assistée et étiquetage à partir d'images de catalogue contrôlées. Critères : couverture des catégories, accord entre annotateurs, coût par clip, traçabilité des licences. Elle produit un protocole d'annotation, un jeu réduit versionné avec numéros de version, masques et étiquettes, un script de calcul d'accord et un rapport de biais, puis recommande la taille minimale de jeu par itération. Acceptation : licence vérifiée pour chaque média, désaccords documentés avec seuil d'accord minimal, tests automatisés de schéma d'annotation. Instruction à copier : « Crée le jeu de test versionné et le rapport de couverture ». Validation humaine : sources des vidéos, consentement, arbitrage des désaccords."
+ },
+ {
+  "n": 45,
+  "slug": "lemoon-recherche-similaire",
+  "titre": "Fashion Scan — comparer les méthodes de recherche d'articles similaires",
+  "theme": "recherche similaire",
+  "sujet": "Objectif : choisir la méthode de recherche d'articles similaires à partir d'un vêtement sélectionné, en distinguant identique et inspiré. Prérequis : livres 5, 14, 15, 41, 42, 37, 40. L'IA compare plongements visuels, descripteurs coupe/couleur/matière, recherche par attributs et combinaison pondérée. Critères : pertinence perçue, séparation original et alternative, latence, coût d'indexation, explicabilité. Elle construit un prototype d'indexation sur catalogue fictif, un banc d'essai avec requêtes étiquetées, mesures de précision et taux de confusion identique/inspiré, puis recommande le score de similarité et ses règles d'affichage. Acceptation : chaque résultat porte son motif de similarité, tests automatisés de classement et de non-contrefaçon. Instruction à copier : « Construis l'index et le banc de similarité ». Validation humaine : politique marques et logos, seuils d'affichage, fournisseurs pilotes."
+ },
+ {
+  "n": 46,
+  "slug": "lemoon-confiance-scan",
+  "titre": "Fashion Scan — présenter la confiance et le parcours de correction",
+  "theme": "confiance scan",
+  "sujet": "Objectif : définir la présentation de la confiance Fashion Scan et le parcours de correction sans bloquer l'achat. Prérequis : livres 13, 15, 36, 37, 41, 42, 45. L'IA compare affichage binaire, score de confiance, liste d'hypothèses et validation fournisseur. Critères : compréhension utilisateur, taux de correction, temps vers la fiche produit, risque de mauvaise attribution. Elle produit un prototype d'écran avec badge de fiabilité, un banc d'essai mesurant taux de correction et temps de parcours, puis recommande le palier de confiance et les libellés à employer. Acceptation : avertissement si référence non confirmée, tests automatisés de tous les états d'interface. Instruction à copier : « Génère l'écran de confiance et son banc d'essai ». Validation humaine : mentions légales, seuil de diffusion, règles d'attribution créateur."
+ },
+ {
+  "n": 47,
+  "slug": "lemoon-formats-3d",
+  "titre": "Viewer 3D — arbitrer les formats de fichiers et le fallback",
+  "theme": "formats 3d",
+  "sujet": "Objectif : arbitrer les formats d'assets 3D pour le viewer et la fabrication, en séparant visualisation et fichier industriel. Prérequis : livres 5, 11, 12, 15, 39, 40. L'IA compare GLB/glTF, USDZ, FBX, OBJ, Draco et KTX2 selon poids après compression, fidélité des textures, compatibilité mobile et chaîne de conversion. Critères : taille de fichier, temps de chargement, perte de couleur, versionnage, droits de redistribution. Elle livre un prototype de conversion, un banc d'essai avec mesures de poids, cadence d'affichage et écart de texture, puis recommande un format principal et un repli en images. Acceptation : aucun format présenté comme prêt à fabriquer, tests automatisés de validation de fichiers. Instruction à copier : « Convertis trois assets et remplis le tableau des formats ». Validation humaine : choix du format principal, fournisseurs d'assets, licences."
+ },
+ {
+  "n": 48,
+  "slug": "lemoon-ingestion-3d",
+  "titre": "Viewer 3D — fiabiliser l'ingestion et le contrôle qualité des assets",
+  "theme": "ingestion 3d",
+  "sujet": "Objectif : fiabiliser l'entrée des fichiers 3D dans le catalogue. Prérequis : livres 5, 14, 20, 26, 40, 47. L'IA compare validation manuelle, contrôle automatique de maillage et revue mixte. Critères : unités, normales, coutures, textures manquantes, nommage, attribution de version. Elle construit un prototype de validateur qui rejette les assets non conformes, un banc d'essai sur assets de test, mesures de taux de rejet et de temps de revue, puis recommande la checklist d'acceptation. Acceptation : chaque asset accepté porte une version et un rapport de contrôle, tests automatisés de schéma et de listes de rejet. Instruction à copier : « Écris le validateur 3D et le rapport de conformité ». Validation humaine : responsable de la revue, seuils de qualité, politique de retrait."
+ },
+ {
+  "n": 49,
+  "slug": "lemoon-viewer-mobile",
+  "titre": "Viewer 3D — retenir l'architecture de rendu mobile et ses limites",
+  "theme": "viewer mobile",
+  "sujet": "Objectif : retenir l'architecture de rendu mobile du viewer 3D avec repli en images. Prérequis : livres 3, 9, 12, 39, 47, 48. L'IA compare rendu natif, moteur web embarqué et rendu côté serveur, avec niveaux de détail et chargement progressif. Critères : cadence d'affichage cible à valider, temps jusqu'au premier rendu, mémoire, gestes tactiles, dégradation gracieuse. Elle produit un prototype de viewer sur appareils de test, un banc d'essai mesurant cadence, mémoire et temps de premier rendu, puis recommande la configuration retenue. Acceptation : repli image si échec, tests automatisés de rotation, zoom et chargement. Instruction à copier : « Construis le viewer et son banc de performance ». Validation humaine : budget de performance, appareils de test, choix de dépendance."
+ },
+ {
+  "n": 50,
+  "slug": "lemoon-materiaux-pbr",
+  "titre": "Viewer 3D — comparer les méthodes de fidélité des couleurs et matériaux",
+  "theme": "matériaux pbr",
+  "sujet": "Objectif : comparer les méthodes de reproduction des couleurs, textures et matériaux dans le viewer. Prérequis : livres 15, 37, 47, 48, 49. L'IA compare rendu physique calibré, textures photographiques et approximation par nuanceur. Critères : écart de couleur mesuré par ΔE, rendu des coutures, coût de création, compatibilité avec les variantes. Elle construit un prototype de calibration avec mires, un banc d'essai mesurant l'écart de couleur et la dérive selon l'éclairage, puis recommande la chaîne de textures par famille de produit. Acceptation : profil de calibration versionné, tests automatisés de chargement des matériaux. Instruction à copier : « Calibre les matériaux et mesure la dérive ». Validation humaine : référence couleur fournisseur, droits sur les textures, tolérances."
+ },
+ {
+  "n": 51,
+  "slug": "lemoon-regles-personnalisation",
+  "titre": "Personnalisation — définir le moteur de règles et ses limites",
+  "theme": "règles personnalisation",
+  "sujet": "Objectif : définir le modèle de règles qui limite la personnalisation aux options réellement réalisables et autorisées. Prérequis : livres 5, 15, 20, 24, 47, 48. L'IA compare règles statiques par produit, moteur de contraintes et validation fournisseur avant affichage. Critères : couverture des options, risque de promesse impossible, droit du fournisseur, maintenabilité. Elle livre un prototype de moteur de règles, un banc d'essai avec cas valides et interdits, mesures de faux positifs et de temps de validation, puis recommande le format de stockage des règles. Acceptation : toute option refusée affiche son motif, tests automatisés de contraintes et de chemins d'erreur. Instruction à copier : « Génère le moteur de règles et son banc de cas ». Validation humaine : liste d'options par fournisseur, contrats de licence, seuil de validation."
+ },
+ {
+  "n": 52,
+  "slug": "lemoon-apercu-variantes",
+  "titre": "Personnalisation — comparer les méthodes d'aperçu des variantes",
+  "theme": "aperçu variantes",
+  "sujet": "Objectif : choisir comment montrer une variante personnalisée sans créer d'asset définitif. Prérequis : livres 15, 47, 49, 50, 51. L'IA compare recoloration par nuanceur, permutation de textures, variantes pré-calculées et rendu différé. Critères : fidélité perçue, temps de génération, poids, coût de stockage, cohérence avec le prix affiché. Elle construit un prototype de prévisualisation, un banc d'essai mesurant écart de couleur, temps de rendu et taux de compréhension, puis recommande la méthode par type d'option. Acceptation : mention d'aperçu non contractuel et tests automatisés des états de variante. Instruction à copier : « Construis la prévisualisation et son banc d'essai ». Validation humaine : mentions contractuelles, fournisseur pilote, politique de retour."
+ },
+ {
+  "n": 53,
+  "slug": "lemoon-estimation-devis",
+  "titre": "Personnalisation — comparer les méthodes d'estimation prix et délai",
+  "theme": "estimation devis",
+  "sujet": "Objectif : comparer les méthodes d'estimation du prix et du délai d'une personnalisation avant devis. Prérequis : livres 6, 20, 29, 40, 51, 52. L'IA compare grille paramétrique, régression sur devis historiques fictifs et demande de devis directe. Critères : écart à la facture finale, délai de réponse, explicabilité, risque de sous-tarification. Elle produit un prototype de calcul, un banc d'essai sur devis fictifs, mesures d'écart et de taux de révision, puis recommande quand afficher une fourchette plutôt qu'un prix. Acceptation : aucune valeur garantie avant confirmation, tests automatisés de calcul et de bornes. Instruction à copier : « Calcule les fourchettes et mesure l'écart ». Validation humaine : marge, règles fournisseur, responsabilité de l'affichage et seuil de confirmation."
+ },
+ {
+  "n": 54,
+  "slug": "lemoon-generation-fidele",
+  "titre": "AI Content Studio — comparer les méthodes de génération vidéo fidèle au vêtement",
+  "theme": "génération fidèle",
+  "sujet": "Objectif : comparer les méthodes de génération de clips mettant en scène un vêtement réel. Prérequis : livres 10, 11, 15, 26, 37, 40. L'IA évalue animation d'image, vidéo conditionnée par référence, composition 3D puis rendu, et montage à partir de plans autorisés. Critères : fidélité de la coupe, stabilité du motif, coût par seconde à valider, délai, droits des sorties. Elle construit un prototype de génération courte, un banc d'essai avec notes de fidélité et mesures automatiques, puis recommande la méthode par format de campagne. Acceptation : chaque sortie horodatée et versionnée, tests automatisés de métadonnées et de traçabilité. Instruction à copier : « Génère trois variantes et remplis le tableau de fidélité ». Validation humaine : fournisseur technologique, licence de sortie, budget."
+ },
+ {
+  "n": 55,
+  "slug": "lemoon-fidelite-logos",
+  "titre": "AI Content Studio — banc d'essai du contrôle des logos, couleurs et coupes",
+  "theme": "fidélité logos",
+  "sujet": "Objectif : construire le banc d'essai de contrôle de fidélité des logos, couleurs et coupes dans la vidéo générée. Prérequis : livres 22, 37, 42, 50, 54. L'IA compare détection de logo, comparaison de couleurs par mires, contrôle de silhouette et revue humaine échantillonnée. Critères : taux de détection des dérives, faux positifs, temps de revue, seuil de blocage à valider. Elle livre un prototype de score de fidélité, un jeu de cas conformes et dérivés, mesures de précision et de rappel, puis recommande la chaîne de validation avant publication. Acceptation : publication bloquée sous seuil proposé, tests automatisés de calcul du score. Instruction à copier : « Évalue la fidélité et propose les seuils ». Validation humaine : seuil de blocage, juridique marques, responsable de publication."
+ },
+ {
+  "n": 56,
+  "slug": "lemoon-pipeline-reference",
+  "titre": "AI Content Studio — choisir la chaîne fiche produit vers clip exploitable",
+  "theme": "pipeline référence",
+  "sujet": "Objectif : choisir la chaîne qui part d'une fiche produit et produit un clip vertical exploitable avec tags et attribution. Prérequis : livres 13, 15, 18, 26, 54, 55. L'IA compare brief texte seul, référence image, asset 3D et combinaison image plus 3D. Critères : fidélité, nombre d'itérations, coût, temps de production, réutilisabilité des assets. Elle construit un prototype de pipeline avec file d'attente et sortie verticale, un banc d'essai mesurant itérations, coût et fidélité, puis recommande la chaîne par type de produit. Acceptation : tags produit et campagne présents dans la sortie, tests automatisés de bout en bout. Instruction à copier : « Orchestre le pipeline et mesure les itérations ». Validation humaine : droits des images source, engagement de délai, prix de vente du service."
+ },
+ {
+  "n": 57,
+  "slug": "lemoon-avatars-droits",
+  "titre": "AI Content Studio — arbitrer avatars et mannequins virtuels sous réserve de droits",
+  "theme": "avatars droits",
+  "sujet": "Objectif : arbitrer les méthodes de mannequins et avatars virtuels en respectant les droits à l'image. Prérequis : livres 22, 24, 26, 37, 54, 55. L'IA compare avatar générique, mannequin synthétique entraîné et incrustation sur plans autorisés. Critères : contrôle du visage, cohérence du vêtement, licence, coût, acceptabilité. Elle produit un prototype de personnage, un banc d'essai avec grille de cohérence et de droits, mesures de dérive et de temps de validation, puis recommande les usages autorisés. Acceptation : chaque avatar porte une fiche de droits, tests automatisés de présence des mentions. Instruction à copier : « Crée la fiche droits et le banc avatars ». Validation humaine : consentement, contrat de licence, avis juridique."
+ },
+ {
+  "n": 58,
+  "slug": "lemoon-danse-mouvement",
+  "titre": "AI Content Studio — comparer les méthodes de danse et de mouvement textile",
+  "theme": "danse mouvement",
+  "sujet": "Objectif : comparer les méthodes de chorégraphie et de transfert de mouvement pour montrer le vêtement en mouvement. Prérequis : livres 22, 37, 54, 55, 57. L'IA évalue mouvements pré-enregistrés libres de droits, captation de danseur consentant, synthèse de mouvement et bibliothèque de poses. Critères : naturel du geste, fidélité du textile, droits, coût par clip à valider, rejet automatique. Elle construit un prototype de clip de danse, un banc d'essai mesurant fidélité, fluidité et taux de rejet, puis recommande la méthode par campagne. Acceptation : refus si dérive textile, tests automatisés de détection du rejet. Instruction à copier : « Produis le clip danse et son rapport ». Validation humaine : droits chorégraphiques, consentement, seuil de publication."
+ },
+ {
+  "n": 59,
+  "slug": "lemoon-musique-licences",
+  "titre": "AI Content Studio — vérifier les droits musique et voix avant publication",
+  "theme": "musique licences",
+  "sujet": "Objectif : définir la méthode de vérification des droits musique et voix pour les contenus générés et sponsorisés. Prérequis : livres 22, 24, 37, 40, 54, 57. L'IA compare catalogue sous licence, musique générée avec licence documentée, voix de synthèse déclarée et silence. Critères : traçabilité de licence, territoire, durée, coût, détectabilité par les plateformes. Elle livre un prototype de registre des licences, un banc d'essai de contrôle avant publication, mesures de couverture et de blocage, puis recommande la politique de déclaration. Acceptation : aucune piste sans preuve de licence, tests automatisés des champs obligatoires. Instruction à copier : « Crée le registre et contrôle les pistes ». Validation humaine : juriste, périmètre géographique, fournisseur de musique."
+ },
+ {
+  "n": 60,
+  "slug": "lemoon-variantes-creatives",
+  "titre": "AI Content Studio — produire et mesurer des variantes créatives",
+  "theme": "variantes créatives",
+  "sujet": "Objectif : choisir la méthode de production et de test des variantes créatives d'une campagne. Prérequis : livres 36, 37, 54, 55, 56. L'IA compare variations de consigne, variations de format, variations d'ambiance et recomposition à partir d'assets communs. Critères : coût par variante à valider, diversité réelle, fidélité, temps de lecture des résultats. Elle construit un prototype de lot de variantes, un banc d'essai mesurant fidélité, diversité et coût, puis recommande le nombre de variantes à tester. Acceptation : résultats versionnés et attribués, tests automatisés de déduplication et de métadonnées. Instruction à copier : « Génère le lot et calcule la diversité ». Validation humaine : budget, seuil statistique, calendrier de campagne."
+ },
+ {
+  "n": 61,
+  "slug": "lemoon-briefs-campagne",
+  "titre": "Campagnes fournisseurs — cadrer le brief, le budget et les objectifs",
+  "theme": "briefs campagne",
+  "sujet": "Objectif : définir la méthode de construction d'une campagne fournisseur avant diffusion. Prérequis : livres 18, 19, 20, 26, 36, 40. L'IA compare campagne guidée par objectif, campagne à budget fixe et campagne à performance, avec règles de commission et de durée. Critères : clarté du brief, mesurabilité, risque de dérive budgétaire, compatibilité avec l'attribution. Elle livre un prototype de formulaire de campagne, un banc d'essai sur briefs fictifs, mesures de complétude et d'ambiguïté, puis recommande le gabarit minimal. Acceptation : mention sponsorisée obligatoire, tests automatisés de validation du brief. Instruction à copier : « Génère le gabarit et le banc de briefs ». Validation humaine : budget réel, contrat fournisseur, juridique publicité."
+ },
+ {
+  "n": 62,
+  "slug": "lemoon-selection-createurs",
+  "titre": "Campagnes fournisseurs — comparer les méthodes de sélection des créateurs",
+  "theme": "sélection créateurs",
+  "sujet": "Objectif : comparer les méthodes de sélection des créateurs pour une campagne. Prérequis : livres 18, 26, 30, 31, 36, 40, 61. L'IA compare invitation manuelle, candidature ouverte, score d'audience et combinaison avec le budget. Critères : pertinence de l'audience, risque de fraude, coût de gestion, transparence des règles. Elle construit un prototype de classement et un banc d'essai avec profils fictifs, mesures de pertinence et de taux de réclamation, puis recommande la règle de sélection. Acceptation : critères affichés aux candidats, tests automatisés d'éligibilité et d'égalité de traitement. Instruction à copier : « Classe les candidats et mesure la pertinence ». Validation humaine : créateurs pilotes, règles d'équité, contrat."
+ },
+ {
+  "n": 63,
+  "slug": "lemoon-roi-campagne",
+  "titre": "Campagnes fournisseurs — mesurer le ROI et l'incrémentalité",
+  "theme": "roi campagne",
+  "sujet": "Objectif : mesurer la valeur réelle d'une campagne au-delà des clics. Prérequis : livres 18, 19, 27, 28, 36, 37, 61, 62. L'IA compare attribution directe, fenêtre multi-touch, groupe témoin et comparaison avant et après. Critères : biais d'attribution, coût de mise en œuvre, lisibilité pour le fournisseur, détection de vues artificielles. Elle livre un prototype de rapport ROI, un banc d'essai sur jeux de données simulés, mesures d'écart et d'incertitude, puis recommande la règle de reporting. Acceptation : hypothèses affichées et aucun ROI garanti, tests automatisés de calcul. Instruction à copier : « Calcule le ROI et ses intervalles ». Validation humaine : fenêtre d'attribution, seuils de fraude, contrat fournisseur."
+ },
+ {
+  "n": 64,
+  "slug": "lemoon-verification-fournisseur",
+  "titre": "Supplier Hub — comparer les procédures de vérification des vendeurs",
+  "theme": "vérification fournisseur",
+  "sujet": "Objectif : comparer les procédures de vérification des fournisseurs et marques dans le Supplier Hub complet. Prérequis : livres 8, 20, 21, 22, 24, 40. L'IA évalue déclaration simple, documents vérifiés, visite d'atelier et score de risque. Critères : fraude d'identité, temps d'onboarding, coût, conservation des preuves. Elle construit un prototype de dossier de vérification, un banc d'essai avec dossiers fictifs, mesures de taux de rejet et de temps de revue, puis recommande le niveau requis par type de vendeur. Acceptation : statut vérifié distinct d'une garantie qualité, tests automatisés des champs obligatoires. Instruction à copier : « Construis le dossier de vérification et son banc ». Validation humaine : juridique, politique de vérification, responsable onboarding."
+ },
+ {
+  "n": 65,
+  "slug": "lemoon-catalogue-synchro",
+  "titre": "Supplier Hub — arbitrer l'import, l'export et la synchronisation du catalogue",
+  "theme": "catalogue synchro",
+  "sujet": "Objectif : arbitrer les méthodes d'import et d'export du catalogue professionnel. Prérequis : livres 5, 7, 14, 40, 48, 64. L'IA compare fichier plat, API poussée, flux planifié et édition directe. Critères : fraîcheur des stocks, conflits de prix, complexité technique, charge de support. Elle livre un prototype de synchronisation, un banc d'essai avec modifications concurrentes, mesures de conflits et de délai de propagation, puis recommande le contrat de données. Acceptation : conflits journalisés et versionnés, tests automatisés d'idempotence et de reprise après erreur. Instruction à copier : « Synchronise deux catalogues et mesure les conflits ». Validation humaine : format imposé aux partenaires, engagement de service, responsabilité des prix."
+ },
+ {
+  "n": 66,
+  "slug": "lemoon-sla-capacite",
+  "titre": "Supplier Hub — mesurer la qualité, les délais et la capacité réels",
+  "theme": "sla capacité",
+  "sujet": "Objectif : choisir comment mesurer la qualité, les délais et la capacité réels des fournisseurs. Prérequis : livres 28, 34, 35, 37, 64, 65. L'IA compare déclaratif, remontée d'événements de commande, revue client et audit échantillonné. Critères : fiabilité de la mesure, latence, coût, risque de manipulation. Elle construit un prototype de score de service, un banc d'essai avec retards simulés, mesures de détection et de faux positifs, puis recommande les indicateurs publiables. Acceptation : score distinct d'une certification, tests automatisés de calcul et de fenêtre d'observation. Instruction à copier : « Calcule le score et teste les retards ». Validation humaine : définitions contractuelles, seuils de retrait, juridique."
+ },
+ {
+  "n": 67,
+  "slug": "lemoon-patron-3d",
+  "titre": "Manufacturing — comparer les méthodes de passage du modèle 3D au patron",
+  "theme": "patron 3d",
+  "sujet": "Objectif : comparer les méthodes de passage du modèle 3D au patron, avec validation professionnelle obligatoire. Prérequis : livres 5, 26, 40, 47, 48, 50. L'IA évalue dépliage automatique, patronage assisté à partir de gabarits et traçage manuel par technicien. Critères : précision des pièces, temps de validation, dépendance au type de vêtement, droit du fournisseur sur le modèle. Elle produit un prototype de dépliage, un banc d'essai comparant pièces et mesures, puis recommande le périmètre où l'automatisation est acceptable. Acceptation : mention « assisté, à valider », tests automatisés de fermeture des pièces. Instruction à copier : « Déplie un vêtement et documente les écarts ». Validation humaine : patronier, droits de copie, seuil d'acceptation."
+ },
+ {
+  "n": 68,
+  "slug": "lemoon-nomenclature-bom",
+  "titre": "Manufacturing — comparer les méthodes de nomenclature et de consommation",
+  "theme": "nomenclature bom",
+  "sujet": "Objectif : choisir la méthode de génération de la nomenclature et de la consommation matières. Prérequis : livres 5, 6, 14, 40, 67. L'IA compare calcul paramétrique, calcul par surface de patron et historique de commandes similaires fictives. Critères : écart de consommation, complétude des composants, gestion des minimums, traçabilité des sources. Elle construit un prototype de nomenclature versionnée, un banc d'essai sur dossiers fictifs, mesures d'écart et de champs manquants, puis recommande la règle de calcul par famille. Acceptation : chaque ligne porte version et source, tests automatisés de sommes et d'unités. Instruction à copier : « Génère la nomenclature et mesure l'écart ». Validation humaine : fournisseurs matières, tolérances, responsable production."
+ },
+ {
+  "n": 69,
+  "slug": "lemoon-gamme-montage",
+  "titre": "Manufacturing — comparer les méthodes de construction de la gamme de montage",
+  "theme": "gamme montage",
+  "sujet": "Objectif : comparer les méthodes de construction de la gamme de montage. Prérequis : livres 26, 40, 67, 68. L'IA évalue modélisation par opérations, import de gamme existante, génération assistée par gabarit et saisie manuelle. Critères : exhaustivité des opérations, temps par opération, machines requises, compréhension par l'atelier. Elle livre un prototype de gamme, un banc d'essai mesurant opérations manquantes et temps de lecture, puis recommande le format de dossier transmis aux ateliers. Acceptation : validation humaine obligatoire avant diffusion, tests automatisés d'ordre des opérations. Instruction à copier : « Construis la gamme et le banc de complétude ». Validation humaine : responsable atelier, normes qualité, confidentialité."
+ },
+ {
+  "n": 70,
+  "slug": "lemoon-gradation-tailles",
+  "titre": "Manufacturing — arbitrer les méthodes de gradation et de mesures par taille",
+  "theme": "gradation tailles",
+  "sujet": "Objectif : arbitrer les méthodes de gradation et de mesures par taille. Prérequis : livres 5, 14, 15, 40, 67. L'IA compare barème de gradation, interpolation à partir de mesures corps et calque manuel. Critères : cohérence entre tailles, taux de retours simulé, temps de contrôle, compatibilité avec le catalogue. Elle construit un prototype de grille de tailles, un banc d'essai mesurant écarts et incohérences, puis recommande la grille de référence et ses exceptions. Acceptation : écarts documentés et non garantis, tests automatisés de cohérence des mesures. Instruction à copier : « Génère les grilles et vérifie la gradation ». Validation humaine : responsable technique, politique de retours, fournisseur pilote."
+ },
+ {
+  "n": 71,
+  "slug": "lemoon-dossier-technique",
+  "titre": "Manufacturing — assembler et versionner le dossier de fabrication",
+  "theme": "dossier technique",
+  "sujet": "Objectif : définir la méthode d'assemblage et de versionnage du dossier de fabrication. Prérequis : livres 7, 27, 40, 67, 68, 69, 70. L'IA compare document unique, lots de fichiers liés et dossier immuable avec révisions. Critères : traçabilité des modifications, lisibilité atelier, droit de révision, preuve de validation. Elle construit un prototype de dossier, un banc d'essai de modifications successives, mesures de reconstruction des versions, puis recommande la règle d'immutabilité. Acceptation : aucune modification rétroactive sans nouvel identifiant, tests automatisés d'empreinte et de journal d'audit. Instruction à copier : « Versionne le dossier et simule une révision ». Validation humaine : signature professionnelle, périmètre de diffusion, juridique."
+ },
+ {
+  "n": 72,
+  "slug": "lemoon-matching-ateliers",
+  "titre": "Supply Network — comparer les méthodes de matching des ateliers",
+  "theme": "matching ateliers",
+  "sujet": "Objectif : comparer les méthodes de sélection des ateliers et fournisseurs de matières. Prérequis : livres 27, 28, 40, 64, 66. L'IA évalue score pondéré, filtre par contraintes strictes, classement supervisé et combinaison des deux. Critères : pertinence réelle, transparence du score, sensibilité aux données manquantes, coût de mise à jour. Elle construit un prototype de moteur de correspondance, un banc d'essai avec profils d'ateliers fictifs, mesures de précision et de stabilité, puis recommande la pondération initiale. Acceptation : proximité jamais seul critère, tests automatisés de contraintes et d'explications. Instruction à copier : « Classe les ateliers et explique le score ». Validation humaine : critères pondérés, partenaires pilotes, politique d'équité."
+ },
+ {
+  "n": 73,
+  "slug": "lemoon-devis-validation",
+  "titre": "Supply Network — comparer les devis et cadrer la validation humaine",
+  "theme": "devis validation",
+  "sujet": "Objectif : choisir la méthode de comparaison des devis et de validation humaine avant engagement. Prérequis : livres 6, 17, 24, 68, 69, 72. L'IA compare tableau de devis normalisé, score prix, délai et qualité, et négociation assistée. Critères : comparabilité des offres, seuils d'alerte, coût total, traçabilité de la décision. Elle livre un prototype de comparateur, un banc d'essai avec devis fictifs, mesures d'erreur de normalisation et de dépassement de seuil, puis recommande la checklist de validation. Acceptation : aucun engagement sans autorisation explicite, tests automatisés de seuils et de blocage. Instruction à copier : « Compare les devis et bloque hors seuil ». Validation humaine : budget, signataire, conditions contractuelles."
+ },
+ {
+  "n": 74,
+  "slug": "lemoon-achats-matieres",
+  "titre": "Supply Network — sécuriser les commandes de matières et leur traçabilité",
+  "theme": "achats matières",
+  "sujet": "Objectif : définir les garde-fous des commandes de matières déclenchées par le système. Prérequis : livres 17, 34, 40, 68, 72, 73. L'IA compare commande automatique, proposition avec acceptation et demande manuelle. Critères : risque de surstock, montant maximal à valider, annulation, preuve de commande, impact environnemental déclaré. Elle construit un prototype de flux avec seuils, un banc d'essai simulant dépassement et annulation, mesures de blocage et de traçabilité, puis recommande le niveau d'autorisation. Acceptation : journal complet des décisions, tests automatisés de seuils et d'annulation. Instruction à copier : « Simule un achat et vérifie les garde-fous ». Validation humaine : budget autorisé, acheteur responsable, fournisseurs matières."
+ },
+ {
+  "n": 75,
+  "slug": "lemoon-commandes-groupees",
+  "titre": "Commandes groupées — comparer les mécaniques de seuil et de regroupement",
+  "theme": "commandes groupées",
+  "sujet": "Objectif : comparer les mécaniques de regroupement des demandes avant production. Prérequis : livres 6, 15, 34, 37, 72, 73. L'IA évalue compteur simple, paliers par volume, fenêtre de regroupement et réservation avec acompte. Critères : risque de seuil non atteint, complexité du remboursement, variantes compatibles, confiance utilisateur. Elle construit un prototype de regroupement, un banc d'essai avec demandes simulées, mesures de réussite et de délai, puis recommande la règle d'affichage. Acceptation : prix garanti uniquement après confirmation, tests automatisés de seuils et de remboursement. Instruction à copier : « Simule le regroupement et ses échecs ». Validation humaine : atelier pilote, conditions de remboursement, juridique consommation."
+ },
+ {
+  "n": 76,
+  "slug": "lemoon-paliers-volume",
+  "titre": "Commandes groupées — cadrer l'affichage des paliers et conditions de volume",
+  "theme": "paliers volume",
+  "sujet": "Objectif : arbitrer la présentation des paliers de prix et des conditions de volume. Prérequis : livres 19, 36, 40, 68, 73, 75. L'IA compare prix fixe confirmé, fourchette, paliers indicatifs et affichage conditionné. Critères : compréhension, risque de promesse, pilotage par le fournisseur, gestion des demandes insuffisantes. Elle livre un prototype d'écran de paliers, un banc d'essai mesurant compréhension et réclamations simulées, puis recommande les mentions obligatoires. Acceptation : aucune économie présentée comme acquise, tests automatisés de textes et d'états. Instruction à copier : « Génère l'écran des paliers et son banc ». Validation humaine : devis atelier, seuils de validation, service client."
+ },
+ {
+  "n": 77,
+  "slug": "lemoon-anti-fraude",
+  "titre": "Anti-fraude — comparer les méthodes de détection des abus d'affiliation",
+  "theme": "anti fraude",
+  "sujet": "Objectif : comparer les méthodes de détection de la fraude d'affiliation et des vues artificielles. Prérequis : livres 18, 19, 23, 27, 28, 36, 63. L'IA évalue règles statiques, score de risque, détection de motifs et revue humaine. Critères : taux de détection, faux positifs, latence de décision, explicabilité pour le créateur. Elle construit un prototype de score, un banc d'essai avec comportements simulés, mesures de précision, de rappel et de délai, puis recommande les règles de blocage et de recours. Acceptation : voie de recours possible, tests automatisés de cas limites. Instruction à copier : « Évalue le score de fraude et ses faux positifs ». Validation humaine : politique de sanctions, juridique, seuils de gel des commissions."
+ },
+ {
+  "n": 78,
+  "slug": "lemoon-reversements-commissions",
+  "titre": "Anti-fraude — comparer les méthodes de reversement après retour ou annulation",
+  "theme": "reversements commissions",
+  "sujet": "Objectif : définir la méthode de gestion des retours, annulations et reversements de commissions. Prérequis : livres 6, 18, 19, 34, 35, 77. L'IA compare annulation immédiate, période de grâce, écriture de compensation et recalcul différé. Critères : exactitude du portefeuille créateur, délai de paiement, risque de litige, charge de support. Elle livre un prototype de registre de compensation, un banc d'essai avec ventes puis retours simulés, mesures d'écart et de temps de recalcul, puis recommande la fenêtre de gel. Acceptation : chaque mouvement historisé, tests automatisés de réversibilité et de rapprochement. Instruction à copier : « Simule un retour et réconcilie le portefeuille ». Validation humaine : seuil de paiement, politique retours, finance."
+ },
+ {
+  "n": 79,
+  "slug": "lemoon-classement-feed",
+  "titre": "Recommandation du feed — comparer les méthodes de classement du contenu",
+  "theme": "classement feed",
+  "sujet": "Objectif : comparer les méthodes de recommandation du feed sans transformer le divertissement en publicité. Prérequis : livres 9, 27, 28, 31, 32, 37, 40. L'IA évalue règles éditoriales, score d'affinité, modèles de classement et mélange contrôlé. Critères : rétention, diversité, part de contenu sponsorisé, qualité perçue, coût de calcul. Elle construit un prototype de classement, un banc d'essai hors ligne avec historiques simulés, mesures de diversité et de pertinence, puis recommande la pondération initiale. Acceptation : contrôle utilisateur et étiquette sponsorisée conservés, tests automatisés de diversité. Instruction à copier : « Classe le feed et mesure la diversité ». Validation humaine : politique éditoriale, seuil de sponsoring, conformité données."
+ },
+ {
+  "n": 80,
+  "slug": "lemoon-evaluation-en-ligne",
+  "titre": "Recommandation du feed — choisir le protocole d'évaluation en ligne et ses garde-fous",
+  "theme": "évaluation en ligne",
+  "sujet": "Objectif : choisir le protocole d'évaluation en ligne de la recommandation avant déploiement. Prérequis : livres 27, 28, 37, 40, 63, 79. L'IA compare test A/B, bascule progressive, groupe témoin et arrêt automatique. Critères : risque d'usage excessif, biais de mesure, puissance statistique, réversibilité. Elle livre un prototype d'expérience, un banc d'essai avec arrêt sur dérive, mesures de rétention et de satisfaction, puis recommande le protocole de lancement. Acceptation : aucun déploiement sans garde-fous et journal, tests automatisés de déclenchement de l'arrêt. Instruction à copier : « Lance l'expérience et vérifie les garde-fous ». Validation humaine : comité produit, seuils d'arrêt, autorité de protection des données."
+ }
+]

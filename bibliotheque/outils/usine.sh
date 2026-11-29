@@ -11,7 +11,7 @@ livre() {  # $1 = slug
   python3 - "$s" <<'PY'
 import json,sys
 s=sys.argv[1]; x=[b for b in json.load(open('/home/user/AgentsECCtest/bibliotheque/outils/sujets.json')) if b['slug']==s][0]
-rf=x.get('reference_fichier'); ref=("\nRÉFÉRENCE OBLIGATOIRE — la langue inventée de la collection est le SOLANE, défini ci-dessous. Toutes les phrases en langue inventée sont en solane, conformes à ces règles et à ce lexique ; jamais d'arabe, d'anglais ni d'une autre langue réelle. Les mots nouveaux se forment par les règles de dérivation ci-dessous.\n\n"+open('/home/user/AgentsECCtest/bibliotheque/'+rf).read()) if rf else ''
+rf=x.get('reference_fichier'); ref=("\n"+x['reference_titre']+"\n\n"+open('/home/user/AgentsECCtest/bibliotheque/'+rf).read()) if rf and x.get('reference_titre') else ("\nRÉFÉRENCE OBLIGATOIRE — la langue inventée de la collection est le SOLANE, défini ci-dessous. Toutes les phrases en langue inventée sont en solane, conformes à ces règles et à ce lexique ; jamais d'arabe, d'anglais ni d'une autre langue réelle. Les mots nouveaux se forment par les règles de dérivation ci-dessous.\n\n"+open('/home/user/AgentsECCtest/bibliotheque/'+rf).read()) if rf else ''
 open(s+'.ref','w').write(ref)
 open('brief_plan.txt','w').write(f"""MISSION (bibliothèque Oussama Ghorbel, phase 1 : recherche et plan) — Tu es l'auteur pour le compte de l'écrivain Oussama Ghorbel. Claude ne fait que te transmettre la mission.
 
