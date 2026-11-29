@@ -16,7 +16,7 @@ Car il faut le dire d'emblée : écrire beaucoup n'est pas écrire bien. Envoyer
 
 Avant de dire ce qu'il est, je préfère déposer ce qu'il n'est pas. Cela évite les malentendus et cela fixe le ton.
 
-Ce n'est pas un manuel de « growth hacking ». Vous n'y trouverez pas de formule magique pour obtenir un taux d'ouverture de quatre-vingt-dix pour cent, ni de tableau qui transforme une phrase en machine à clics. Les chiffres qui circulent dans ce domaine sont souvent des moyennes sans contexte, parfois des conversations de salon reconduites d'année en année. Je préfère une incertitude honnête à une certitude публиcity. (Pardonnez cet accident de clavier, il sera le seul de ce livre.) Disons plutôt : je préfère une incertitude assumée à une certitude publicitaire.
+Ce n'est pas un manuel de « growth hacking ». Vous n'y trouverez pas de formule magique pour obtenir un taux d'ouverture de quatre-vingt-dix pour cent, ni de tableau qui transforme une phrase en machine à clics. Les chiffres qui circulent dans ce domaine sont souvent des moyennes sans contexte, parfois des conversations de salon reconduites d'année en année. Je préfère une incertitude assumée à une certitude publicitaire.
 
 Ce n'est pas non plus un traité de droit, ni un guide juridique. Le chapitre consacré au consentement et aux règles donne des principes généraux et des limites claires, avec une prudence qui doit rester la vôtre : selon votre pays, votre secteur et votre situation, les obligations varient. quand le doute subsiste, la bonne réponse n'est pas dans un livre, elle est auprès d'un professionnel compétent ou du texte officiel applicable.
 
