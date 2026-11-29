@@ -213,7 +213,7 @@ def livre(cfg, d, L):
     from xml.sax.saxutils import escape
 
     D = '/usr/share/fonts/truetype/dejavu/'
-    for n, f in [('DV', 'DejaVuSerif.ttf'), ('DVB', 'DejaVuSerif-Bold.ttf'), ('DVI', 'DejaVuSerif-Italic.ttf'),
+    for n, f in [('DV', 'DejaVuSerif.ttf'), ('DVB', 'DejaVuSerif-Bold.ttf'), ('DVI', 'DejaVuSerif.ttf'),
                  ('DS', 'DejaVuSans.ttf'), ('DSB', 'DejaVuSans-Bold.ttf'), ('DM', 'DejaVuSansMono.ttf')]:
         pdfmetrics.registerFont(TTFont(n, D + f))
     encre, doux, accent = HexColor('#1c1c1c'), HexColor('#5f5f5f'), HexColor(cfg.get('couleur', '#7a1f1f'))
@@ -237,6 +237,14 @@ def livre(cfg, d, L):
 
     def ar(t):
         return escape(get_display(arabic_reshaper.reshape(t)))
+
+    def mixte(t, police='DSB'):
+        """Texte qui mêle écriture arabe et latine (titres) : l'arabe passe en DejaVu Sans, mis en forme."""
+        if not ARABE.search(t):
+            return escape(t)
+        v = escape(get_display(arabic_reshaper.reshape(t)))
+        return re.sub(r'([\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF\s]*)',
+                      lambda m: f'<font name="{police}">{m.group(1)}</font>', v)
 
     def md(t):
         t = escape(t)
@@ -272,7 +280,7 @@ def livre(cfg, d, L):
     for k, c in enumerate(L, 1):
         if (k - 1) % 50 == 0:
             F += [PageBreak(), Paragraph(f'Chansons {k} à {min(k + 49, len(L))}', S['h1'])]
-        tete = [Paragraph(f'{k}. {escape(c["titre"])} — <i>{escape(c["titre_fr"])}</i>', S['ch']),
+        tete = [Paragraph(f'{k}. {mixte(c["titre"])} — <i>{escape(c["titre_fr"])}</i>', S['ch']),
                 Paragraph(f'{escape(c.get("theme", ""))} · {c.get("bpm", "")} BPM · {escape(str(c.get("tonalite", "")))}', S['meta']),
                 Paragraph('<b>Style (Suno)</b> : ' + escape(c['style_suno']), S['suno'])]
         F.append(KeepTogether(tete))
