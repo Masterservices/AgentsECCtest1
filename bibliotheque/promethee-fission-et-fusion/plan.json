@@ -1,554 +1,554 @@
 {
- "titre": "La Chaleur Empruntée",
- "sous_titre": "Fission, fusion et la facture cachée du temps long",
- "bibliographie": [
-  {
-   "auteur": "John R. Lamarsh et Anthony J. Baratta",
-   "titre": "Introduction to Nuclear Engineering",
-   "annee": "2001",
-   "idee": "Manuel de référence qui articule physique des neutrons, modération, cinétique et thermohydraulique autour du réacteur. Il montre comment un bilan de neutrons devient une machine à chaleur contrôlée.",
-   "apport": "Le cadre du livre : raisonner en bilans — masse, neutrons, énergie, temps, argent — plutôt qu'en slogans."
-  },
-  {
-   "auteur": "James J. Duderstadt et Louis J. Hamilton",
-   "titre": "Nuclear Reactor Analysis",
-   "annee": "1976",
-   "idee": "Traitement mathématique du transport et de la diffusion des neutrons, de la criticité et des méthodes multiniveaux. Il donne la discipline des équations et des approximations.",
-   "apport": "La rigueur des modèles simples : écrire ce que l'on néglige avant de faire confiance à un résultat."
-  },
-  {
-   "auteur": "Weston M. Stacey",
-   "titre": "Nuclear Reactor Physics",
-   "annee": "2001",
-   "idee": "Synthèse moderne de la physique des réacteurs : cinétique, épuisement du combustible, rétroactions et couplages avec la sûreté. Elle relie le cœur au système complet.",
-   "apport": "Le chapitre sur l'évolution isotopique et les retours thermiques du cœur."
-  },
-  {
-   "auteur": "David Bodansky",
-   "titre": "Nuclear Energy: Principles, Practices, and Prospects",
-   "annee": "2004",
-   "idee": "Vue d'ensemble équilibrée de la physique, des filières, du cycle du combustible, des déchets, de l'économie et des contraintes institutionnelles. Le ton reste comparatif plutôt que militant.",
-   "apport": "Le refus du podium simpliste et l'habitude de toujours préciser le critère de comparaison."
-  },
-  {
-   "auteur": "Neil A. Chapman et Ian G. McKinley",
-   "titre": "The Geological Disposal of Nuclear Waste",
-   "annee": "1987",
-   "idee": "Référence sur le stockage géologique : multi-barrières, caractérisation du site, scénarios d'évolution et démonstration de sûreté à long terme. Elle traite l'incertitude comme un objet d'ingénierie.",
-   "apport": "La mémoire longue envisagée comme architecture et comme chaîne de preuves, pas comme formule.incantatoire."
-  },
-  {
-   "auteur": "Hiromitsu Kumamoto et Ernest J. Henley",
-   "titre": "Probabilistic Risk Assessment and Management for Engineers and Scientists",
-   "annee": "1996",
-   "idee": "Méthodes d'analyse probabiliste : arbres d'événements, arbres de défaillances, quantification des fréquences et gestion des incertitudes. Elle distingue la mesure du risque de sa perception.",
-   "apport": "Le chapitre risque : scénarios, barrières, fréquence, gravité, et prudence face aux chiffres trop nets."
-  },
-  {
-   "auteur": "Francis F. Chen",
-   "titre": "Introduction to Plasma Physics and Controlled Fusion, Volume 1: Fundamental Processes",
-   "annee": "1984",
-   "idee": "Introduction classique à la physique des plasmas : particules chargées, ondes, instabilités et premiers éléments de confinement. Elle reste lisible sans renoncer aux mécanismes.",
-   "apport": "La capacité de vulgariser la fusion sans transformer le plasma en métaphore magique."
-  },
-  {
-   "auteur": "Jeffrey P. Freidberg",
-   "titre": "Plasma Physics and Fusion Energy",
-   "annee": "2007",
-   "idee": "Relie la physique du plasma à la conception d'un système de puissance : équilibre, stabilité, chauffage, particules alpha et bilan énergétique. Il sépare clairement plasma réussi et centrale viable.",
-   "apport": "Le critère de Lawson et la ligne mince entre démonstration physique et viabilité industrielle."
-  },
-  {
-   "auteur": "Stefano Atzeni et Jürgen Meyer-ter-Vehn",
-   "titre": "The Physics of Inertial Fusion: Beam Plasma Interaction, Hydrodynamics, Hot Dense Matter",
-   "annee": "2004",
-   "idee": "Référence technique sur la fusion inertielle : couplage faisceau-plasma, implosion d'une cible, hydrodynamique et allumage. Elle donne la chronologie très courte des phénomènes.",
-   "apport": "Le contraste net avec le confinement magnétique : impulsion brève contre confinement durable."
-  },
-  {
-   "auteur": "Herbert B. Callen",
-   "titre": "Thermodynamics and an Introduction to Thermostatistics",
-   "annee": "1985",
-   "idee": "Présentation rigoureuse de l'entropie, de l'exergie et des limitations thermodynamiques. Elle rappelle que toute chaleur ne peut pas être convertie en travail.",
-   "apport": "La formule $\\eta\\leq 1-T_c/T_h$ et le rappel que la chaleur n'est pas déjà de l'électricité."
-  },
-  {
-   "auteur": "Paul R. Portney et John P. Weyant (dir.)",
-   "titre": "Discounting and Intergenerational Equity",
-   "annee": "1999",
-   "idee": "Recueil consacré au taux d'actualisation et aux générations futures. Il montre qu'un choix de taux est aussi un choix éthique et politique.",
-   "apport": "Le traitement du coût actualisé et des passifs longs : qui paie, quand, et avec quelle hypothèse."
-  },
-  {
-   "auteur": "Richard Rhodes",
-   "titre": "The Making of the Atomic Bomb",
-   "annee": "1986",
-   "idee": "Histoire sociale et technique de la première ère nucléaire. Elle montre que les choix scientifiques sont aussi des choix d'organisation, de financement et de secret.",
-   "apport": "La méthode narrative : faire apparaître les institutions derrière les équations, sans reprendre d'anecdotes protégées."
-  }
- ],
- "parties": [
-  {
-   "titre": "I. Le défaut de masse : d'où vient la chaleur",
-   "chapitres": [
+  "titre": "La Chaleur Empruntée",
+  "sous_titre": "Fission, fusion et la facture cachée du temps long",
+  "bibliographie": [
     {
-     "numero": 1,
-     "titre": "Le noyau comme réservoir de déséquilibre",
-     "objectif": "Comprendre pourquoi le noyau libère de l'énergie sans brûler au sens chimique, poser les trois comptes du livre — masse, neutrons, chaleur — et installer le fil conducteur : deux adultes fictifs sans noms propres, une ingénieure et un archiviste, qui vérifient chaque promesse. Cible : 3 500 mots.",
-     "sections": [
-      "Atomes, noyaux et isotopes : le vocabulaire minimal",
-      "La masse d'un noyau n'est pas la somme de ses morceaux",
-      "Énergie de liaison : la courbe en collines et ses deux pentes",
-      "Pourquoi la fission et la fusion libèrent toutes deux de l'énergie",
-      "Ordres de grandeur : du MeV au kilowattheure",
-      "Ce qui est établi, ce qui se mesure, ce qui s'interprète"
-     ],
-     "exercices": [
-      "Estimer en ordre de grandeur l'énergie correspondant à un défaut de masse de l'ordre du pourcent, sans chiffre précis non vérifié.",
-      "Dessiner la courbe d'énergie de liaison par nucléon et placer une zone lourde, une zone légère et une zone intermédiaire.",
-      "Rédiger un paragraphe expliquant pourquoi « brûler » est une métaphore et non une description nucléaire."
-     ]
+      "auteur": "John R. Lamarsh et Anthony J. Baratta",
+      "titre": "Introduction to Nuclear Engineering",
+      "annee": "2001",
+      "idee": "Manuel de référence qui articule physique des neutrons, modération, cinétique et thermohydraulique autour du réacteur. Il montre comment un bilan de neutrons devient une machine à chaleur contrôlée.",
+      "apport": "Le cadre du livre : raisonner en bilans — masse, neutrons, énergie, temps, argent — plutôt qu'en slogans."
     },
     {
-     "numero": 2,
-     "titre": "E=mc^2 et la comptabilité du défaut",
-     "objectif": "Manier $E=mc^2$ comme outil de comptage, pas comme incantation, et relier masse perdue, chaleur produite et puissance thermique. Cible : 3 500 mots.",
-     "sections": [
-      "Lire $E=mc^2$ : masse, énergie, unités",
-      "Du MeV par réaction au joule par kilogramme",
-      "Puissance thermique : multiplier les réactions, pas les promesses",
-      "Chaleur, neutrinos et pertes : ce qui ne devient pas utile",
-      "Exemple borne : une journée de chaleur à partir d'un petit défaut de masse",
-      "Pièges classiques : confondre énergie libérée et énergie électrique"
-     ],
-     "exercices": [
-      "Convertir un nombre de réactions par seconde en puissance thermique avec une seule hypothèse d'énergie par réaction.",
-      "Estimer l'ordre de grandeur de la masse convertie pour produire une chaleur donnée.",
-      "Repérer dans un texte imaginaire trois endroits où le mot « énergie » change de sens."
-     ]
+      "auteur": "James J. Duderstadt et Louis J. Hamilton",
+      "titre": "Nuclear Reactor Analysis",
+      "annee": "1976",
+      "idee": "Traitement mathématique du transport et de la diffusion des neutrons, de la criticité et des méthodes multiniveaux. Il donne la discipline des équations et des approximations.",
+      "apport": "La rigueur des modèles simples : écrire ce que l'on néglige avant de faire confiance à un résultat."
     },
     {
-     "numero": 3,
-     "titre": "Les neutrons : monnaie du réacteur",
-     "objectif": "Faire du neutron le personnage central : naissance, fuite, capture, diffusion, fission et bilan. Cible : 3 500 mots.",
-     "sections": [
-      "Naître d'une fission : spectre et anisotropy",
-      "Sections efficaces : probabilités, pas certitudes",
-      "Capture, diffusion, fuite : le bilan en trois cases",
-      "Facteur de multiplication $k$ : pile, équilibre, emballement",
-      "Le rôle des matériaux autour du combustible",
-      "Lire un schéma de bilan sans calcul compliqué"
-     ],
-     "exercices": [
-      "Classer dix événements neutroniques en gain, perte ou effet neutre.",
-      "Construire un bilan simplifié de $k$ avec quatre termes et dire s'il est sous-critique.",
-      "Expliquer pourquoi un matériau peut être bon modérateur et mauvais absorbeur."
-     ]
+      "auteur": "Weston M. Stacey",
+      "titre": "Nuclear Reactor Physics",
+      "annee": "2001",
+      "idee": "Synthèse moderne de la physique des réacteurs : cinétique, épuisement du combustible, rétroactions et couplages avec la sûreté. Elle relie le cœur au système complet.",
+      "apport": "Le chapitre sur l'évolution isotopique et les retours thermiques du cœur."
     },
     {
-     "numero": 4,
-     "titre": "De la chaleur au travail : le plafond de Carnot",
-     "objectif": "Introduire le prix thermique avec $\\eta\\leq 1-T_c/T_h$, l'exergie et l'idée qu'un réacteur est d'abord une chaudière contrainte. Cible : 3 500 mots.",
-     "sections": [
-      "Température de la source, température du puits",
-      "La formule $\\eta\\leq 1-T_c/T_h$ et son domaine de validité",
-      "Exergie : la partie de la chaleur qui peut devenir travail",
-      "Cycles réels : pompes, échangeurs et irréversibilités",
-      "Pourquoi les filières nucléaires ne sont pas toutes à la même température",
-      "Ordres de grandeur de rendement sans chiffres de vitrine"
-     ],
-     "exercices": [
-      "Calculer un rendement maximal théorique à partir de deux températures fournies.",
-      "Comparer deux boucles de refroidissement par leur écart de température.",
-      "Réécrire une phrase promotionnelle en phrase thermodynamique prudente."
-     ]
+      "auteur": "David Bodansky",
+      "titre": "Nuclear Energy: Principles, Practices, and Prospects",
+      "annee": "1996",
+      "idee": "Vue d'ensemble équilibrée de la physique, des filières, du cycle du combustible, des déchets, de l'économie et des contraintes institutionnelles. Le ton reste comparatif plutôt que militant.",
+      "apport": "Le refus du podium simpliste et l'habitude de toujours préciser le critère de comparaison."
+    },
+    {
+      "auteur": "Neil A. Chapman et Ian G. McKinley",
+      "titre": "The Geological Disposal of Nuclear Waste",
+      "annee": "1987",
+      "idee": "Référence sur le stockage géologique : multi-barrières, caractérisation du site, scénarios d'évolution et démonstration de sûreté à long terme. Elle traite l'incertitude comme un objet d'ingénierie.",
+      "apport": "La mémoire longue envisagée comme architecture et comme chaîne de preuves, pas comme formule.incantatoire."
+    },
+    {
+      "auteur": "Hiromitsu Kumamoto et Ernest J. Henley",
+      "titre": "Probabilistic Risk Assessment and Management for Engineers and Scientists",
+      "annee": "1996",
+      "idee": "Méthodes d'analyse probabiliste : arbres d'événements, arbres de défaillances, quantification des fréquences et gestion des incertitudes. Elle distingue la mesure du risque de sa perception.",
+      "apport": "Le chapitre risque : scénarios, barrières, fréquence, gravité, et prudence face aux chiffres trop nets."
+    },
+    {
+      "auteur": "Francis F. Chen",
+      "titre": "Introduction to Plasma Physics and Controlled Fusion, Volume 1: Fundamental Processes",
+      "annee": "1984",
+      "idee": "Introduction classique à la physique des plasmas : particules chargées, ondes, instabilités et premiers éléments de confinement. Elle reste lisible sans renoncer aux mécanismes.",
+      "apport": "La capacité de vulgariser la fusion sans transformer le plasma en métaphore magique."
+    },
+    {
+      "auteur": "Jeffrey P. Freidberg",
+      "titre": "Plasma Physics and Fusion Energy",
+      "annee": "2007",
+      "idee": "Relie la physique du plasma à la conception d'un système de puissance : équilibre, stabilité, chauffage, particules alpha et bilan énergétique. Il sépare clairement plasma réussi et centrale viable.",
+      "apport": "Le critère de Lawson et la ligne mince entre démonstration physique et viabilité industrielle."
+    },
+    {
+      "auteur": "Stefano Atzeni et Jürgen Meyer-ter-Vehn",
+      "titre": "The Physics of Inertial Fusion: Beam Plasma Interaction, Hydrodynamics, Hot Dense Matter",
+      "annee": "2004",
+      "idee": "Référence technique sur la fusion inertielle : couplage faisceau-plasma, implosion d'une cible, hydrodynamique et allumage. Elle donne la chronologie très courte des phénomènes.",
+      "apport": "Le contraste net avec le confinement magnétique : impulsion brève contre confinement durable."
+    },
+    {
+      "auteur": "Herbert B. Callen",
+      "titre": "Thermodynamics and an Introduction to Thermostatistics",
+      "annee": "1985",
+      "idee": "Présentation rigoureuse de l'entropie, de l'exergie et des limitations thermodynamiques. Elle rappelle que toute chaleur ne peut pas être convertie en travail.",
+      "apport": "La formule $\\eta\\leq 1-T_c/T_h$ et le rappel que la chaleur n'est pas déjà de l'électricité."
+    },
+    {
+      "auteur": "Paul R. Portney et John P. Weyant (dir.)",
+      "titre": "Discounting and Intergenerational Equity",
+      "annee": "1999",
+      "idee": "Recueil consacré au taux d'actualisation et aux générations futures. Il montre qu'un choix de taux est aussi un choix éthique et politique.",
+      "apport": "Le traitement du coût actualisé et des passifs longs : qui paie, quand, et avec quelle hypothèse."
+    },
+    {
+      "auteur": "Richard Rhodes",
+      "titre": "The Making of the Atomic Bomb",
+      "annee": "1986",
+      "idee": "Histoire sociale et technique de la première ère nucléaire. Elle montre que les choix scientifiques sont aussi des choix d'organisation, de financement et de secret.",
+      "apport": "La méthode narrative : faire apparaître les institutions derrière les équations, sans reprendre d'anecdotes protégées."
     }
-   ]
-  },
-  {
-   "titre": "II. La fission gouvernée : la réaction en chaîne apprivoisée",
-   "chapitres": [
+  ],
+  "parties": [
     {
-     "numero": 5,
-     "titre": "La réaction en chaîne : critique, pas explosive",
-     "objectif": "Distinguer criticité, supercriticité et emballement, et comprendre le rôle du délai des neutrons. Cible : 3 500 mots.",
-     "sections": [
-      "Une génération de neutrons, puis une autre",
-      "Neutrons prompts et neutrons retardés : le temps comme sécurité",
-      "$k=1$ : équilibre fragile, pas stabilité magique",
-      "Cinétique lente : réactivité, période, inertie thermique",
-      "Démarrer, arrêter, redémarrer : gestes et états",
-      "Ce que « contrôlé » veut dire et ce que cela ne veut pas dire"
-     ],
-     "exercices": [
-      "Simuler sur papier cinq générations avec un facteur de multiplication fourni.",
-      "Expliquer en une phrase pourquoi les neutrons retardés comptent pour la conduite.",
-      "Dresser une mini-table des états sous-critique, critique et supercritique."
-     ]
+      "titre": "I. Le défaut de masse : d'où vient la chaleur",
+      "chapitres": [
+        {
+          "numero": 1,
+          "titre": "Le noyau comme réservoir de déséquilibre",
+          "objectif": "Comprendre pourquoi le noyau libère de l'énergie sans brûler au sens chimique, poser les trois comptes du livre — masse, neutrons, chaleur — et installer le fil conducteur : deux adultes fictifs sans noms propres, une ingénieure et un archiviste, qui vérifient chaque promesse. Cible : 3 500 mots.",
+          "sections": [
+            "Atomes, noyaux et isotopes : le vocabulaire minimal",
+            "La masse d'un noyau n'est pas la somme de ses morceaux",
+            "Énergie de liaison : la courbe en collines et ses deux pentes",
+            "Pourquoi la fission et la fusion libèrent toutes deux de l'énergie",
+            "Ordres de grandeur : du MeV au kilowattheure",
+            "Ce qui est établi, ce qui se mesure, ce qui s'interprète"
+          ],
+          "exercices": [
+            "Estimer en ordre de grandeur l'énergie correspondant à un défaut de masse de l'ordre du pourcent, sans chiffre précis non vérifié.",
+            "Dessiner la courbe d'énergie de liaison par nucléon et placer une zone lourde, une zone légère et une zone intermédiaire.",
+            "Rédiger un paragraphe expliquant pourquoi « brûler » est une métaphore et non une description nucléaire."
+          ]
+        },
+        {
+          "numero": 2,
+          "titre": "E=mc^2 et la comptabilité du défaut",
+          "objectif": "Manier $E=mc^2$ comme outil de comptage, pas comme incantation, et relier masse perdue, chaleur produite et puissance thermique. Cible : 3 500 mots.",
+          "sections": [
+            "Lire $E=mc^2$ : masse, énergie, unités",
+            "Du MeV par réaction au joule par kilogramme",
+            "Puissance thermique : multiplier les réactions, pas les promesses",
+            "Chaleur, neutrinos et pertes : ce qui ne devient pas utile",
+            "Exemple borne : une journée de chaleur à partir d'un petit défaut de masse",
+            "Pièges classiques : confondre énergie libérée et énergie électrique"
+          ],
+          "exercices": [
+            "Convertir un nombre de réactions par seconde en puissance thermique avec une seule hypothèse d'énergie par réaction.",
+            "Estimer l'ordre de grandeur de la masse convertie pour produire une chaleur donnée.",
+            "Repérer dans un texte imaginaire trois endroits où le mot « énergie » change de sens."
+          ]
+        },
+        {
+          "numero": 3,
+          "titre": "Les neutrons : monnaie du réacteur",
+          "objectif": "Faire du neutron le personnage central : naissance, fuite, capture, diffusion, fission et bilan. Cible : 3 500 mots.",
+          "sections": [
+            "Naître d'une fission : spectre et anisotropy",
+            "Sections efficaces : probabilités, pas certitudes",
+            "Capture, diffusion, fuite : le bilan en trois cases",
+            "Facteur de multiplication $k$ : pile, équilibre, emballement",
+            "Le rôle des matériaux autour du combustible",
+            "Lire un schéma de bilan sans calcul compliqué"
+          ],
+          "exercices": [
+            "Classer dix événements neutroniques en gain, perte ou effet neutre.",
+            "Construire un bilan simplifié de $k$ avec quatre termes et dire s'il est sous-critique.",
+            "Expliquer pourquoi un matériau peut être bon modérateur et mauvais absorbeur."
+          ]
+        },
+        {
+          "numero": 4,
+          "titre": "De la chaleur au travail : le plafond de Carnot",
+          "objectif": "Introduire le prix thermique avec $\\eta\\leq 1-T_c/T_h$, l'exergie et l'idée qu'un réacteur est d'abord une chaudière contrainte. Cible : 3 500 mots.",
+          "sections": [
+            "Température de la source, température du puits",
+            "La formule $\\eta\\leq 1-T_c/T_h$ et son domaine de validité",
+            "Exergie : la partie de la chaleur qui peut devenir travail",
+            "Cycles réels : pompes, échangeurs et irréversibilités",
+            "Pourquoi les filières nucléaires ne sont pas toutes à la même température",
+            "Ordres de grandeur de rendement sans chiffres de vitrine"
+          ],
+          "exercices": [
+            "Calculer un rendement maximal théorique à partir de deux températures fournies.",
+            "Comparer deux boucles de refroidissement par leur écart de température.",
+            "Réécrire une phrase promotionnelle en phrase thermodynamique prudente."
+          ]
+        }
+      ]
     },
     {
-     "numero": 6,
-     "titre": "Modérer : ralentir sans perdre",
-     "objectif": "Comprendre la modération comme arbitrage entre ralentissement utile et absorption nuisible. Cible : 3 500 mots.",
-     "sections": [
-      "Le ralentissement élastique : heurter des noyaux légers",
-      "Rapport de ralentissement et longueur de diffusion",
-      "Eau légère, eau lourde, graphite, gaz : profils sans classement",
-      "Le piège des résonances : lorsque ralentir augmente la capture",
-      "Modérateur, réflecteur, absorbant : trois fonctions distinctes",
-      "Maîtrise du spectre et stabilité de la réaction"
-     ],
-     "exercices": [
-      "Choisir un modérateur pour un scénario fictif et justifier en deux critères.",
-      "Représenter schématiquement une trajectoire de neutron ralenti.",
-      "Distinguer « mauvais conducteur de neutrons » et « bon absorbeur »."
-     ]
+      "titre": "II. La fission gouvernée : la réaction en chaîne apprivoisée",
+      "chapitres": [
+        {
+          "numero": 5,
+          "titre": "La réaction en chaîne : critique, pas explosive",
+          "objectif": "Distinguer criticité, supercriticité et emballement, et comprendre le rôle du délai des neutrons. Cible : 3 500 mots.",
+          "sections": [
+            "Une génération de neutrons, puis une autre",
+            "Neutrons prompts et neutrons retardés : le temps comme sécurité",
+            "$k=1$ : équilibre fragile, pas stabilité magique",
+            "Cinétique lente : réactivité, période, inertie thermique",
+            "Démarrer, arrêter, redémarrer : gestes et états",
+            "Ce que « contrôlé » veut dire et ce que cela ne veut pas dire"
+          ],
+          "exercices": [
+            "Simuler sur papier cinq générations avec un facteur de multiplication fourni.",
+            "Expliquer en une phrase pourquoi les neutrons retardés comptent pour la conduite.",
+            "Dresser une mini-table des états sous-critique, critique et supercritique."
+          ]
+        },
+        {
+          "numero": 6,
+          "titre": "Modérer : ralentir sans perdre",
+          "objectif": "Comprendre la modération comme arbitrage entre ralentissement utile et absorption nuisible. Cible : 3 500 mots.",
+          "sections": [
+            "Le ralentissement élastique : heurter des noyaux légers",
+            "Rapport de ralentissement et longueur de diffusion",
+            "Eau légère, eau lourde, graphite, gaz : profils sans classement",
+            "Le piège des résonances : lorsque ralentir augmente la capture",
+            "Modérateur, réflecteur, absorbant : trois fonctions distinctes",
+            "Maîtrise du spectre et stabilité de la réaction"
+          ],
+          "exercices": [
+            "Choisir un modérateur pour un scénario fictif et justifier en deux critères.",
+            "Représenter schématiquement une trajectoire de neutron ralenti.",
+            "Distinguer « mauvais conducteur de neutrons » et « bon absorbeur »."
+          ]
+        },
+        {
+          "numero": 7,
+          "titre": "Familles de réacteurs : une taxonomie des compromis",
+          "objectif": "Cartographier les grandes familles par spectre, caloporteur, pression et cycle, sans hiérarchie simpliste. Cible : 3 500 mots.",
+          "sections": [
+            "Réacteurs thermiques et rapides : deux manières de fermer le bilan",
+            "Circuit primaire, secondaire, tertiaire : pourquoi séparer",
+            "Eau, gaz, métaux liquides, sels fondus : ce que le caloporteur change",
+            "Géométrie du cœur : grappes, canaux, empilements",
+            "Combustible solide, liquide, dispersion : formes et conséquences",
+            "Lire une fiche technique sans se laisser impressionner"
+          ],
+          "exercices": [
+            "Remplir une grille à quatre colonnes pour trois familles fictives.",
+            "Relier une augmentation de température à une contrainte de matériau.",
+            "Écrire une notice de 200 mots pour une famille de réacteur imaginaire."
+          ]
+        },
+        {
+          "numero": 8,
+          "titre": "Le cœur respire : rétroactions, poisons et contrôle",
+          "objectif": "Expliquer la stabilité dynamique d'un cœur par les coefficients, les poisons neutroniques et les actions de conduite. Cible : 3 500 mots.",
+          "sections": [
+            "Coefficient de température : une boucle de retour",
+            "Dilatation du modérateur et effet Doppler",
+            "Poisons neutroniques : production, décroissance, équilibre",
+            "Xénon et iode : le fantôme après l'arrêt",
+            "Barres, diluant, absorption soluble : actions et limites",
+            "Instrumentation : ce que l'on mesure, ce que l'on déduit"
+          ],
+          "exercices": [
+            "Dessiner une boucle de rétroaction négative avec trois flèches.",
+            "Expliquer pourquoi un arrêt peut être suivi d'une récupération de réactivité.",
+            "Lister trois grandeurs mesurées et trois grandeurs inférées."
+          ]
+        }
+      ]
     },
     {
-     "numero": 7,
-     "titre": "Familles de réacteurs : une taxonomie des compromis",
-     "objectif": "Cartographier les grandes familles par spectre, caloporteur, pression et cycle, sans hiérarchie simpliste. Cible : 3 500 mots.",
-     "sections": [
-      "Réacteurs thermiques et rapides : deux manières de fermer le bilan",
-      "Circuit primaire, secondaire, tertiaire : pourquoi séparer",
-      "Eau, gaz, métaux liquides, sels fondus : ce que le caloporteur change",
-      "Géométrie du cœur : grappes, canaux, empilements",
-      "Combustible solide, liquide, dispersion : formes et conséquences",
-      "Lire une fiche technique sans se laisser impressionner"
-     ],
-     "exercices": [
-      "Remplir une grille à quatre colonnes pour trois familles fictives.",
-      "Relier une augmentation de température à une contrainte de matériau.",
-      "Écrire une notice de 200 mots pour une famille de réacteur imaginaire."
-     ]
+      "titre": "III. Le cycle du combustible : du minerai à la mémoire",
+      "chapitres": [
+        {
+          "numero": 9,
+          "titre": "L'amont : minerai, conversion, enrichissement sans raccourci",
+          "objectif": "Suivre le combustible avant le cœur et montrer que l'énergie nucléaire a une préhistoire industrielle et matérielle. Cible : 3 500 mots.",
+          "sections": [
+            "Ressource, gisement, concentration : parler en ordres de grandeur",
+            "Extraction et concentration : impacts et mesures",
+            "Conversion chimique et forme du combustible",
+            "Enrichissement : séparer des isotopes voisins",
+            "Fabrication des assemblages et contrôle qualité",
+            "Traçabilité : d'où vient chaque gramme"
+          ],
+          "exercices": [
+            "Construire une chaîne de quatre étapes avec une entrée et une sortie à chaque fois.",
+            "Estimer l'ordre de grandeur du volume de minerai pour une masse de combustible donnée.",
+            "Rédiger une question auditable à poser à un fournisseur fictif."
+          ]
+        },
+        {
+          "numero": 10,
+          "titre": "Brûler : évolution isotopique et bilan de masse",
+          "objectif": "Comprendre ce qui change dans le combustible pendant l'irradiation et pourquoi « usé » ne veut pas dire « vide ». Cible : 3 500 mots.",
+          "sections": [
+            "Consommation, transmutation, production",
+            "Plutonium in situ : naissance et fission",
+            "Produits de fission : une bibliothèque d'isotopes",
+            "Actinides mineurs : les traces tenaces",
+            "Burnup : dose d'énergie extraite du combustible",
+            "Du combustible usé comme mélange, pas comme déchet unique"
+          ],
+          "exercices": [
+            "Dresser un tableau entrées/sorties d'un combustible irradié.",
+            "Comparer deux scénarios de burnup par énergie extraite et composition résiduelle.",
+            "Expliquer pourquoi deux combustibles « usés » peuvent être très différents."
+          ]
+        },
+        {
+          "numero": 11,
+          "titre": "Recycler, fermer, transmuter : promesses et limites",
+          "objectif": "Explorer les cycles fermés sans les confondre avec une solution miracle, en distinguant démontré, pilote et spéculatif. Cible : 3 500 mots.",
+          "sections": [
+            "Cycle ouvert, cycle fermé : définitions",
+            "Séparation chimique : ce que l'on peut retrouver",
+            "Recyclage du plutonium et des actinides : bilans et contraintes",
+            "Réacteurs rapides et fermeture du cycle",
+            "Transmutation : séduisante, difficile, partielle",
+            "Prolifération et garde-fous : le coût institutionnel"
+          ],
+          "exercices": [
+            "Classer six affirmations en établi, en développement ou spéculatif.",
+            "Faire un schéma de flux avec trois boucles de recyclage.",
+            "Écrire un paragraphe qui refuse le mot « zéro déchet »."
+          ]
+        },
+        {
+          "numero": 12,
+          "titre": "Le déchet comme objet de temps",
+          "objectif": "Aborder déchets, démantèlement et mémoire longue comme problèmes de conception, de preuve et de société. Cible : 3 500 mots.",
+          "sections": [
+            "Trier les déchets : catégories et responsabilités",
+            "Refroidissement et confinement : les premières décennies",
+            "Stockage géologique : multi-barrières et incertitude",
+            "Démantèlement : déconstruire une installation nucléaire",
+            "Mémoire longue : garder un message au-delà des institutions",
+            "Le coût de la surveillance et le coût de l'oubli"
+          ],
+          "exercices": [
+            "Concevoir une étiquette de conteneur lisible sans jargon.",
+            "Comparer deux stratégies de mémoire : marqueurs physiques et archives répétées.",
+            "Établir une chronologie à trois échelles : décennies, siècles, millénaires."
+          ]
+        }
+      ]
     },
     {
-     "numero": 8,
-     "titre": "Le cœur respire : rétroactions, poisons et contrôle",
-     "objectif": "Expliquer la stabilité dynamique d'un cœur par les coefficients, les poisons neutroniques et les actions de conduite. Cible : 3 500 mots.",
-     "sections": [
-      "Coefficient de température : une boucle de retour",
-      "Dilatation du modérateur et effet Doppler",
-      "Poisons neutroniques : production, décroissance, équilibre",
-      "Xénon et iode : le fantôme après l'arrêt",
-      "Barres, diluant, absorption soluble : actions et limites",
-      "Instrumentation : ce que l'on mesure, ce que l'on déduit"
-     ],
-     "exercices": [
-      "Dessiner une boucle de rétroaction négative avec trois flèches.",
-      "Expliquer pourquoi un arrêt peut être suivi d'une récupération de réactivité.",
-      "Lister trois grandeurs mesurées et trois grandeurs inférées."
-     ]
+      "titre": "IV. La sûreté : architecture du doute",
+      "chapitres": [
+        {
+          "numero": 13,
+          "titre": "Défense en profondeur : empiler les barrières",
+          "objectif": "Présenter la sûreté comme couches successives et non comme absence de risque. Cible : 3 500 mots.",
+          "sections": [
+            "Le principe des barrières multiples",
+            "Combustible, gaine, circuit, enveloppe : quatre remparts",
+            "Prévention, protection, mitigation : trois temps",
+            "Séparation des fonctions et redondance",
+            "Facteurs humains et organisation",
+            "La sûreté comme processus, pas comme un certificat"
+          ],
+          "exercices": [
+            "Dessiner une coupe simplifiée avec quatre barrières et leur rôle.",
+            "Identifier une défaillance unique et deux barrières qui la compensent.",
+            "Réécrire « sûr à 100 % » en formulation prudentielle."
+          ]
+        },
+        {
+          "numero": 14,
+          "titre": "Analyser le risque : arbres, scénarios et fréquences",
+          "objectif": "Initier au risque probabiliste sans donner l'illusion d'une précision totale. Cible : 3 500 mots.",
+          "sections": [
+            "Lire $R \\approx F \\times C$ sans hyperboles",
+            "Arbres d'événements : branches et séquences",
+            "Arbres de défaillances : porte ET, porte OU",
+            "Données de fiabilité et incertitude",
+            "Au-delà de la conception : scénarios rares et couplages",
+            "Ce que l'analyse probabiliste ne remplace pas"
+          ],
+          "exercices": [
+            "Construire un arbre d'événements à trois branches.",
+            "Calculer un ordre de grandeur de fréquence à partir de deux hypothèses fournies.",
+            "Distinguer risque individuel, risque collectif et perception du risque."
+          ]
+        },
+        {
+          "numero": 15,
+          "titre": "Apprendre des accidents sans les spectacles",
+          "objectif": "Tirer des leçons générales de l'histoire des accidents, sans noms propres ni sensationnalisme. Cible : 3 500 mots.",
+          "sections": [
+            "Pourquoi parler d'accidents sans les mettre en scène",
+            "Séquences types : perte de refroidissement, perte de confinement",
+            "Erreurs de conception, erreurs d'exploitation, erreurs d'organisation",
+            "Le rôle des lignes de défense indépendantes",
+            "Retour d'expérience et culture de la question",
+            "Ce qui change après un accident : normes, formation, transparence"
+          ],
+          "exercices": [
+            "Décrire un scénario fictif en cinq états sans nommer de site.",
+            "Repérer trois points où une barrière aurait pu agir.",
+            "Rédiger une consigne de communication sobre en 120 mots."
+          ]
+        },
+        {
+          "numero": 16,
+          "titre": "Démanteler, assainir, transmettre",
+          "objectif": "Relier sûreté en fonctionnement et sûreté en fin de vie, sans promesse de coût précis. Cible : 3 500 mots.",
+          "sections": [
+            "Le démantèlement comme projet nucléaire à part entière",
+            "Inventaire radioactif et cartographie des matériaux",
+            "Décontamination, découpe, conditionnement",
+            "Déchets de démantèlement : quantités et hétérogénéité",
+            "Financement et responsabilité : qui paie à la fin ?",
+            "Transmettre les savoir-faire avant qu'ils ne partent"
+          ],
+          "exercices": [
+            "Faire un plan de démantèlement fictif en six phases.",
+            "Estimer un ordre de grandeur de volumes de déchets à partir d'hypothèses fournies.",
+            "Rédiger une note de cadrage sans annoncer de chiffre garanti."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "V. La fusion : deux manières de tromper la répulsion",
+      "chapitres": [
+        {
+          "numero": 17,
+          "titre": "La fusion et le critère de Lawson",
+          "objectif": "Poser les conditions physiques de la fusion : température, densité, temps de confinement et gain, en séparant démonstration et viabilité. Cible : 3 500 mots.",
+          "sections": [
+            "Pourquoi fusionner des noyaux légers coûte cher",
+            "Température, densité, temps : la triade de Lawson",
+            "Le produit $n\\tau T$ et ce qu'il résume",
+            "Réactions possibles et choix du combustible",
+            "Allumage, gain et puissance nette : ne pas confondre",
+            "État des expériences : ce qui est démontré, ce qui reste à faire"
+          ],
+          "exercices": [
+            "Comparer deux scénarios fictifs avec le produit $n\\tau T$.",
+            "Expliquer la différence entre gain du plasma et gain global.",
+            "Classer trois affirmations sur la fusion en établi, développement ou spéculatif."
+          ]
+        },
+        {
+          "numero": 18,
+          "titre": "Confinement magnétique : tenir un plasma sans toucher",
+          "objectif": "Comprendre les configurations toroïdales et le rôle des champs, sans entrer dans une course aux records. Cible : 3 500 mots.",
+          "sections": [
+            "Chargées, les particules suivent les champs",
+            "Boucle toroïdale et dérives : le problème de base",
+            "Configuration à champ torsadé et configuration à courant interne",
+            "Chauffage, courant, profil de pression",
+            "Instabilités et transport : le vrai ennemi",
+            "Du plasma au module de puissance : ce qui manque encore"
+          ],
+          "exercices": [
+            "Dessiner une particule en spirale autour d'une ligne de champ.",
+            "Expliquer pourquoi un champ purement circulaire ne suffit pas.",
+            "Lister trois pertes d'énergie dans un plasma confiné."
+          ]
+        },
+        {
+          "numero": 19,
+          "titre": "Confinement inertiel : comprimer en un instant",
+          "objectif": "Décrire l'approche inertielle comme une suite d'étapes rapides et fragiles, avec ses propres critères de réussite. Cible : 3 500 mots.",
+          "sections": [
+            "Une micro-capsule, une impulsion, une implosion",
+            "Ablation, compression, point chaud",
+            "Stabilité de l'implosion et asymétrie",
+            "Couplage faisceau-plasma et conversion d'énergie",
+            "Diagnostic d'une expérience de nanoseconde",
+            "Cadence, répétabilité et rendement global"
+          ],
+          "exercices": [
+            "Chronogrammer une implosion en cinq phases.",
+            "Expliquer pourquoi la symétrie compte plus que la puissance brute.",
+            "Comparer confinement inertiel et magnétique sur trois critères."
+          ]
+        },
+        {
+          "numero": 20,
+          "titre": "Le génie manquant : tritium, parois, couverture",
+          "objectif": "Montrer que la difficulté de la fusion est aussi industrielle : matériaux, tritium, bilan énergétique et maintenance. Cible : 3 500 mots.",
+          "sections": [
+            "Le tritium : ressource, production, inventaire",
+            "Couverture fertile et multiplication des neutrons",
+            "Matières premières légères, mais pas abondance sans contrainte",
+            "Parois, irradiation, activation et remplacement",
+            "Bilan de puissance : chauffage, pompage, conversion",
+            "Feuille de route honnête : établi, pilote, spéculatif"
+          ],
+          "exercices": [
+            "Faire un bilan simplifié de tritium avec production, pertes et inventaire.",
+            "Dessiner une chaîne énergétique du plasma jusqu'au réseau.",
+            "Réécrire une promesse de fusion en jalons vérifiables."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "VI. Le compte : rendement, coût, comparaison",
+      "chapitres": [
+        {
+          "numero": 21,
+          "titre": "Rendement thermique et facteur de charge",
+          "objectif": "Distinguer ce que le noyau produit, ce que la turbine convertit et ce que le réseau reçoit, sans classement de vitrine. Cible : 3 500 mots.",
+          "sections": [
+            "Puissance thermique, puissance électrique, puissance nette",
+            "Rendement $\\eta$ et plafond de Carnot",
+            "Facteur de charge : énergie sur une période",
+            "Disponibilité, arrêts, recharge et maintenance",
+            "Rampes, suivi de charge et contraintes thermiques",
+            "Ordres de grandeur sans palmarès"
+          ],
+          "exercices": [
+            "Calculer une énergie annuelle à partir d'une puissance et d'un facteur de charge fournis.",
+            "Comparer deux profils de production sur une journée fictive.",
+            "Expliquer pourquoi un haut facteur de charge n'est pas une garantie économique."
+          ]
+        },
+        {
+          "numero": 22,
+          "titre": "Coût actualisé : le temps dans la facture",
+          "objectif": "Introduire le coût actualisé comme indicateur méthodologique, sans conseil financier personnalisé. Cible : 3 500 mots.",
+          "sections": [
+            "Pourquoi comparer des flux dans le temps est difficile",
+            "Actualisation et taux d'escompte : $V_0=\\sum V_t/(1+r)^t$",
+            "Coût actualisé de l'électricité comme indicateur, pas comme vérité",
+            "Capital, exploitation, combustible, fin de vie",
+            "Sensibilité : taux, durée, inflation, incertitude",
+            "Éthique de l'actualisation et générations futures"
+          ],
+          "exercices": [
+            "Comparer deux scénarios avec deux taux d'actualisation fournis.",
+            "Identifier quatre hypothèses cachées dans un coût annoncé.",
+            "Rédiger une mise en garde méthodologique de 150 mots."
+          ]
+        },
+        {
+          "numero": 23,
+          "titre": "Comparer sans classer : énergie, matériaux, territoires",
+          "objectif": "Mettre fission, fusion et autres sources sur des plans comparables sans podium simpliste. Cible : 3 500 mots.",
+          "sections": [
+            "Choisir les critères avant de comparer",
+            "Énergie primaire, énergie utile, émissions, occupation",
+            "Matériaux, eau, terres rares et contraintes logistiques",
+            "Variabilité, stockage, réseaux et complémentarités",
+            "Externalités et responsabilités intergénérationnelles",
+            "Trois études de cas fictives et contradictoires"
+          ],
+          "exercices": [
+            "Construire un tableau de comparaison à cinq critères sans note globale.",
+            "Démonter un classement simpliste en trois phrases.",
+            "Écrire une conclusion qui dit « selon le critère » plutôt que « le meilleur »."
+          ]
+        },
+        {
+          "numero": 24,
+          "titre": "Ce que nous savons, ce que nous construisons, ce que nous espérons",
+          "objectif": "Clore le livre par une cartographie épistémique; les deux voix adultes fictives reviennent pour transformer la synthèse en grille de lecture critique. Cible : 3 500 mots.",
+          "sections": [
+            "Établi : physique, bilans et barrières",
+            "En développement : filières, cycles, expériences",
+            "Spéculatif : promesses, calendriers, ruptures",
+            "La chaleur empruntée : récapitulatif du fil conducteur",
+            "Grille de lecture pour un article ou une annonce",
+            "Dernière page : questions ouvertes, pas de verdict"
+          ],
+          "exercices": [
+            "Relire une page du livre et étiqueter chaque affirmation.",
+            "Rédiger une mini-note de synthèse en 300 mots sans chiffre précis non sourcé.",
+            "Formuler trois questions à poser avant de croire une annonce technologique."
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "titre": "III. Le cycle du combustible : du minerai à la mémoire",
-   "chapitres": [
-    {
-     "numero": 9,
-     "titre": "L'amont : minerai, conversion, enrichissement sans raccourci",
-     "objectif": "Suivre le combustible avant le cœur et montrer que l'énergie nucléaire a une préhistoire industrielle et matérielle. Cible : 3 500 mots.",
-     "sections": [
-      "Ressource, gisement, concentration : parler en ordres de grandeur",
-      "Extraction et concentration : impacts et mesures",
-      "Conversion chimique et forme du combustible",
-      "Enrichissement : séparer des isotopes voisins",
-      "Fabrication des assemblages et contrôle qualité",
-      "Traçabilité : d'où vient chaque gramme"
-     ],
-     "exercices": [
-      "Construire une chaîne de quatre étapes avec une entrée et une sortie à chaque fois.",
-      "Estimer l'ordre de grandeur du volume de minerai pour une masse de combustible donnée.",
-      "Rédiger une question auditable à poser à un fournisseur fictif."
-     ]
-    },
-    {
-     "numero": 10,
-     "titre": "Brûler : évolution isotopique et bilan de masse",
-     "objectif": "Comprendre ce qui change dans le combustible pendant l'irradiation et pourquoi « usé » ne veut pas dire « vide ». Cible : 3 500 mots.",
-     "sections": [
-      "Consommation, transmutation, production",
-      "Plutonium in situ : naissance et fission",
-      "Produits de fission : une bibliothèque d'isotopes",
-      "Actinides mineurs : les traces tenaces",
-      "Burnup : dose d'énergie extraite du combustible",
-      "Du combustible usé comme mélange, pas comme déchet unique"
-     ],
-     "exercices": [
-      "Dresser un tableau entrées/sorties d'un combustible irradié.",
-      "Comparer deux scénarios de burnup par énergie extraite et composition résiduelle.",
-      "Expliquer pourquoi deux combustibles « usés » peuvent être très différents."
-     ]
-    },
-    {
-     "numero": 11,
-     "titre": "Recycler, fermer, transmuter : promesses et limites",
-     "objectif": "Explorer les cycles fermés sans les confondre avec une solution miracle, en distinguant démontré, pilote et spéculatif. Cible : 3 500 mots.",
-     "sections": [
-      "Cycle ouvert, cycle fermé : définitions",
-      "Séparation chimique : ce que l'on peut retrouver",
-      "Recyclage du plutonium et des actinides : bilans et contraintes",
-      "Réacteurs rapides et fermeture du cycle",
-      "Transmutation : séduisante, difficile, partielle",
-      "Prolifération et garde-fous : le coût institutionnel"
-     ],
-     "exercices": [
-      "Classer six affirmations en établi, en développement ou spéculatif.",
-      "Faire un schéma de flux avec trois boucles de recyclage.",
-      "Écrire un paragraphe qui refuse le mot « zéro déchet »."
-     ]
-    },
-    {
-     "numero": 12,
-     "titre": "Le déchet comme objet de temps",
-     "objectif": "Aborder déchets, démantèlement et mémoire longue comme problèmes de conception, de preuve et de société. Cible : 3 500 mots.",
-     "sections": [
-      "Trier les déchets : catégories et responsabilités",
-      "Refroidissement et confinement : les premières décennies",
-      "Stockage géologique : multi-barrières et incertitude",
-      "Démantèlement : déconstruire une installation nucléaire",
-      "Mémoire longue : garder un message au-delà des institutions",
-      "Le coût de la surveillance et le coût de l'oubli"
-     ],
-     "exercices": [
-      "Concevoir une étiquette de conteneur lisible sans jargon.",
-      "Comparer deux stratégies de mémoire : marqueurs physiques et archives répétées.",
-      "Établir une chronologie à trois échelles : décennies, siècles, millénaires."
-     ]
-    }
-   ]
-  },
-  {
-   "titre": "IV. La sûreté : architecture du doute",
-   "chapitres": [
-    {
-     "numero": 13,
-     "titre": "Défense en profondeur : empiler les barrières",
-     "objectif": "Présenter la sûreté comme couches successives et non comme absence de risque. Cible : 3 500 mots.",
-     "sections": [
-      "Le principe des barrières multiples",
-      "Combustible, gaine, circuit, enveloppe : quatre remparts",
-      "Prévention, protection, mitigation : trois temps",
-      "Séparation des fonctions et redondance",
-      "Facteurs humains et organisation",
-      "La sûreté comme processus, pas comme un certificat"
-     ],
-     "exercices": [
-      "Dessiner une coupe simplifiée avec quatre barrières et leur rôle.",
-      "Identifier une défaillance unique et deux barrières qui la compensent.",
-      "Réécrire « sûr à 100 % » en formulation prudentielle."
-     ]
-    },
-    {
-     "numero": 14,
-     "titre": "Analyser le risque : arbres, scénarios et fréquences",
-     "objectif": "Initier au risque probabiliste sans donner l'illusion d'une précision totale. Cible : 3 500 mots.",
-     "sections": [
-      "Lire $R \\approx F \\times C$ sans hyperboles",
-      "Arbres d'événements : branches et séquences",
-      "Arbres de défaillances : porte ET, porte OU",
-      "Données de fiabilité et incertitude",
-      "Au-delà de la conception : scénarios rares et couplages",
-      "Ce que l'analyse probabiliste ne remplace pas"
-     ],
-     "exercices": [
-      "Construire un arbre d'événements à trois branches.",
-      "Calculer un ordre de grandeur de fréquence à partir de deux hypothèses fournies.",
-      "Distinguer risque individuel, risque collectif et perception du risque."
-     ]
-    },
-    {
-     "numero": 15,
-     "titre": "Apprendre des accidents sans les spectacles",
-     "objectif": "Tirer des leçons générales de l'histoire des accidents, sans noms propres ni sensationnalisme. Cible : 3 500 mots.",
-     "sections": [
-      "Pourquoi parler d'accidents sans les mettre en scène",
-      "Séquences types : perte de refroidissement, perte de confinement",
-      "Erreurs de conception, erreurs d'exploitation, erreurs d'organisation",
-      "Le rôle des lignes de défense indépendantes",
-      "Retour d'expérience et culture de la question",
-      "Ce qui change après un accident : normes, formation, transparence"
-     ],
-     "exercices": [
-      "Décrire un scénario fictif en cinq états sans nommer de site.",
-      "Repérer trois points où une barrière aurait pu agir.",
-      "Rédiger une consigne de communication sobre en 120 mots."
-     ]
-    },
-    {
-     "numero": 16,
-     "titre": "Démanteler, assainir, transmettre",
-     "objectif": "Relier sûreté en fonctionnement et sûreté en fin de vie, sans promesse de coût précis. Cible : 3 500 mots.",
-     "sections": [
-      "Le démantèlement comme projet nucléaire à part entière",
-      "Inventaire radioactif et cartographie des matériaux",
-      "Décontamination, découpe, conditionnement",
-      "Déchets de démantèlement : quantités et hétérogénéité",
-      "Financement et responsabilité : qui paie à la fin ?",
-      "Transmettre les savoir-faire avant qu'ils ne partent"
-     ],
-     "exercices": [
-      "Faire un plan de démantèlement fictif en six phases.",
-      "Estimer un ordre de grandeur de volumes de déchets à partir d'hypothèses fournies.",
-      "Rédiger une note de cadrage sans annoncer de chiffre garanti."
-     ]
-    }
-   ]
-  },
-  {
-   "titre": "V. La fusion : deux manières de tromper la répulsion",
-   "chapitres": [
-    {
-     "numero": 17,
-     "titre": "La fusion et le critère de Lawson",
-     "objectif": "Poser les conditions physiques de la fusion : température, densité, temps de confinement et gain, en séparant démonstration et viabilité. Cible : 3 500 mots.",
-     "sections": [
-      "Pourquoi fusionner des noyaux légers coûte cher",
-      "Température, densité, temps : la triade de Lawson",
-      "Le produit $n\\tau T$ et ce qu'il résume",
-      "Réactions possibles et choix du combustible",
-      "Allumage, gain et puissance nette : ne pas confondre",
-      "État des expériences : ce qui est démontré, ce qui reste à faire"
-     ],
-     "exercices": [
-      "Comparer deux scénarios fictifs avec le produit $n\\tau T$.",
-      "Expliquer la différence entre gain du plasma et gain global.",
-      "Classer trois affirmations sur la fusion en établi, développement ou spéculatif."
-     ]
-    },
-    {
-     "numero": 18,
-     "titre": "Confinement magnétique : tenir un plasma sans toucher",
-     "objectif": "Comprendre les configurations toroïdales et le rôle des champs, sans entrer dans une course aux records. Cible : 3 500 mots.",
-     "sections": [
-      "Chargées, les particules suivent les champs",
-      "Boucle toroïdale et dérives : le problème de base",
-      "Configuration à champ torsadé et configuration à courant interne",
-      "Chauffage, courant, profil de pression",
-      "Instabilités et transport : le vrai ennemi",
-      "Du plasma au module de puissance : ce qui manque encore"
-     ],
-     "exercices": [
-      "Dessiner une particule en spirale autour d'une ligne de champ.",
-      "Expliquer pourquoi un champ purement circulaire ne suffit pas.",
-      "Lister trois pertes d'énergie dans un plasma confiné."
-     ]
-    },
-    {
-     "numero": 19,
-     "titre": "Confinement inertiel : comprimer en un instant",
-     "objectif": "Décrire l'approche inertielle comme une suite d'étapes rapides et fragiles, avec ses propres critères de réussite. Cible : 3 500 mots.",
-     "sections": [
-      "Une micro-capsule, une impulsion, une implosion",
-      "Ablation, compression, point chaud",
-      "Stabilité de l'implosion et asymétrie",
-      "Couplage faisceau-plasma et conversion d'énergie",
-      "Diagnostic d'une expérience de nanoseconde",
-      "Cadence, répétabilité et rendement global"
-     ],
-     "exercices": [
-      "Chronogrammer une implosion en cinq phases.",
-      "Expliquer pourquoi la symétrie compte plus que la puissance brute.",
-      "Comparer confinement inertiel et magnétique sur trois critères."
-     ]
-    },
-    {
-     "numero": 20,
-     "titre": "Le génie manquant : tritium, parois, couverture",
-     "objectif": "Montrer que la difficulté de la fusion est aussi industrielle : matériaux, tritium, bilan énergétique et maintenance. Cible : 3 500 mots.",
-     "sections": [
-      "Le tritium : ressource, production, inventaire",
-      "Couverture fertile et multiplication des neutrons",
-      "Matières premières légères, mais pas abondance sans contrainte",
-      "Parois, irradiation, activation et remplacement",
-      "Bilan de puissance : chauffage, pompage, conversion",
-      "Feuille de route honnête : établi, pilote, spéculatif"
-     ],
-     "exercices": [
-      "Faire un bilan simplifié de tritium avec production, pertes et inventaire.",
-      "Dessiner une chaîne énergétique du plasma jusqu'au réseau.",
-      "Réécrire une promesse de fusion en jalons vérifiables."
-     ]
-    }
-   ]
-  },
-  {
-   "titre": "VI. Le compte : rendement, coût, comparaison",
-   "chapitres": [
-    {
-     "numero": 21,
-     "titre": "Rendement thermique et facteur de charge",
-     "objectif": "Distinguer ce que le noyau produit, ce que la turbine convertit et ce que le réseau reçoit, sans classement de vitrine. Cible : 3 500 mots.",
-     "sections": [
-      "Puissance thermique, puissance électrique, puissance nette",
-      "Rendement $\\eta$ et plafond de Carnot",
-      "Facteur de charge : énergie sur une période",
-      "Disponibilité, arrêts, recharge et maintenance",
-      "Rampes, suivi de charge et contraintes thermiques",
-      "Ordres de grandeur sans palmarès"
-     ],
-     "exercices": [
-      "Calculer une énergie annuelle à partir d'une puissance et d'un facteur de charge fournis.",
-      "Comparer deux profils de production sur une journée fictive.",
-      "Expliquer pourquoi un haut facteur de charge n'est pas une garantie économique."
-     ]
-    },
-    {
-     "numero": 22,
-     "titre": "Coût actualisé : le temps dans la facture",
-     "objectif": "Introduire le coût actualisé comme indicateur méthodologique, sans conseil financier personnalisé. Cible : 3 500 mots.",
-     "sections": [
-      "Pourquoi comparer des flux dans le temps est difficile",
-      "Actualisation et taux d'escompte : $V_0=\\sum V_t/(1+r)^t$",
-      "Coût actualisé de l'électricité comme indicateur, pas comme vérité",
-      "Capital, exploitation, combustible, fin de vie",
-      "Sensibilité : taux, durée, inflation, incertitude",
-      "Éthique de l'actualisation et générations futures"
-     ],
-     "exercices": [
-      "Comparer deux scénarios avec deux taux d'actualisation fournis.",
-      "Identifier quatre hypothèses cachées dans un coût annoncé.",
-      "Rédiger une mise en garde méthodologique de 150 mots."
-     ]
-    },
-    {
-     "numero": 23,
-     "titre": "Comparer sans classer : énergie, matériaux, territoires",
-     "objectif": "Mettre fission, fusion et autres sources sur des plans comparables sans podium simpliste. Cible : 3 500 mots.",
-     "sections": [
-      "Choisir les critères avant de comparer",
-      "Énergie primaire, énergie utile, émissions, occupation",
-      "Matériaux, eau, terres rares et contraintes logistiques",
-      "Variabilité, stockage, réseaux et complémentarités",
-      "Externalités et responsabilités intergénérationnelles",
-      "Trois études de cas fictives et contradictoires"
-     ],
-     "exercices": [
-      "Construire un tableau de comparaison à cinq critères sans note globale.",
-      "Démonter un classement simpliste en trois phrases.",
-      "Écrire une conclusion qui dit « selon le critère » plutôt que « le meilleur »."
-     ]
-    },
-    {
-     "numero": 24,
-     "titre": "Ce que nous savons, ce que nous construisons, ce que nous espérons",
-     "objectif": "Clore le livre par une cartographie épistémique; les deux voix adultes fictives reviennent pour transformer la synthèse en grille de lecture critique. Cible : 3 500 mots.",
-     "sections": [
-      "Établi : physique, bilans et barrières",
-      "En développement : filières, cycles, expériences",
-      "Spéculatif : promesses, calendriers, ruptures",
-      "La chaleur empruntée : récapitulatif du fil conducteur",
-      "Grille de lecture pour un article ou une annonce",
-      "Dernière page : questions ouvertes, pas de verdict"
-     ],
-     "exercices": [
-      "Relire une page du livre et étiqueter chaque affirmation.",
-      "Rédiger une mini-note de synthèse en 300 mots sans chiffre précis non sourcé.",
-      "Formuler trois questions à poser avant de croire une annonce technologique."
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }
