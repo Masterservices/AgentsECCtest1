@@ -1,0 +1,562 @@
+{
+ "titre": "La Main, mot pour mot",
+ "sous_titre": "Anatomie, prises et vocabulaire visuel pour générer des interactions cohérentes — 40 fiches M",
+ "mots_par_chapitre": 3500,
+ "bibliographie": [
+  {
+   "auteur": "Charles Bell",
+   "titre": "Essays on the Anatomy of Expression in Painting",
+   "annee": "1806",
+   "idee": "L'expression des émotions est étudiée à partir des muscles et des gestes visibles, dans la tradition académique.\nLa main y est observée comme un ensemble de signes fins, jamais comme un diagnostic moral.",
+   "apport": "Nous retenons l'attention portée au micro-mouvement et à la nuance, en écartant toute lecture du caractère : l'impression reste un choix d'auteur."
+  },
+  {
+   "auteur": "Henry Gray",
+   "titre": "Anatomy of the Human Body",
+   "annee": "1858",
+   "idee": "Inventaire descriptif des os, des ligaments, des muscles et des vaisseaux du corps humain.\nLa main y est traitée comme un assemblage de pièces nettement repérables, une à une.",
+   "apport": "Nous en conservons la rigueur du vocabulaire osseux et tendineux : phalanges, métacarpiens, gaines, insertions — sans reprendre ni planches ni texte."
+  },
+  {
+   "auteur": "Paul Richer",
+   "titre": "Anatomie artistique",
+   "annee": "1890",
+   "idee": "Description des formes du corps humain en vue du dessin, avec un souci constant de volume et de proportion.\nLa main est appréhendée par ses reliefs et ses masses plutôt que par un contour seul.",
+   "apport": "Nous adoptons la méthode de description par plans et par volumes, utile pour passer d'un os nommé à une phrase de prompt lisible."
+  },
+  {
+   "auteur": "Arthur Thomson",
+   "titre": "A Handbook of Anatomy for Art Students",
+   "annee": "1896",
+   "idee": "Manuel d'anatomie destiné aux étudiants en art, centré sur ce que la surface laisse deviner des structures profondes.\nLes articulations et les tendons y sont expliqués par leur effet visible.",
+   "apport": "Nous reprenons le principe de décrire ce qui se voit : cordes tendues, renflements, sillons, en évitant le jargon clinique inutile."
+  },
+  {
+   "auteur": "Andrew Loomis",
+   "titre": "Figure Drawing for All It's Worth",
+   "annee": "1943",
+   "idee": "Approche pédagogique de la figure humaine qui simplifie les formes complexes en volumes mémorisables.\nLa main y est traitée comme un problème de construction et de gesture clair.",
+   "apport": "Nous gardons l'idée de packs descriptifs réutilisables : une forme simple d'abord, les détails ensuite, pour stabiliser les prompts d'IA."
+  },
+  {
+   "auteur": "Eliot Goldfinger",
+   "titre": "Human Anatomy for Artists: The Elements of Form",
+   "annee": "1991",
+   "idee": "Analyse détaillée du squelette et des muscles comme fondement des formes artistiques.\nChaque relief est relié à une structure précise, avec un vocabulaire exact.",
+   "apport": "Nous retenons la discipline terminologique et le lien systématique entre os, tendon et apparence, sans reproduire ses diagrammes."
+  },
+  {
+   "auteur": "Sarah Simblet",
+   "titre": "Anatomy for the Artist",
+   "annee": "2001",
+   "idee": "Présentation visuelle de l'anatomie pour artistes, avec des vues multiples et des commentaires sur la pose.\nLa main est montrée sous différents angles et en action.",
+   "apport": "Nous reprenons le parti pris des vues multiples : dessus, dessous, profil, trois quarts, traduit ici en sections de prompt."
+  },
+  {
+   "auteur": "John Napier",
+   "titre": "Hands",
+   "annee": "1980",
+   "idee": "Étude anthropologique de la main humaine : évolution du pouce, préhension de précision et préhension de force.\nLes gestes y sont classés selon leur fonction mécanique et leur usage.",
+   "apport": "Nous en tirons la distinction opérationnelle entre pince, cylindrique, à plat et crochet, pierre angulaire de notre taxonomie."
+  },
+  {
+   "auteur": "John Napier et Prudence Napier",
+   "titre": "The Hand: A Mirror of Mankind",
+   "annee": "1976",
+   "idee": "La main est présentée comme outil et comme langage culturel, dans la vie quotidienne comme dans le travail.\nLes gestes techniques et sociaux y sont décrits avec neutralité.",
+   "apport": "Nous retenons l'idée de variantes gestuelles selon l'usage, en les appliquant à des personnages fictifs adultes et à des impressions choisies."
+  },
+  {
+   "auteur": "Desmond Morris",
+   "titre": "Manwatching: A Field Guide to Human Behaviour",
+   "annee": "1977",
+   "idee": "Catalogue observationnel de gestes humains, notés comme des comportements visibles plutôt que comme des jugements.\nLes micro-gestes des mains y sont traités au même titre que les autres mouvements.",
+   "apport": "Nous adoptons une notation neutre : effleurer, retenir, réajuster, lâcher — jamais en déduire un tempérament."
+  },
+  {
+   "auteur": "David S. Ebert, F. Kenton Musgrave, Darwyn Peachey, Ken Perlin, Steven Worley",
+   "titre": "Texturing and Modeling: A Procedural Approach",
+   "annee": "1994",
+   "idee": "Méthodes de génération de textures par bruit et règles procédurales pour les surfaces numériques.\nLa variation contrôlée y est préférée à la répétition uniforme.",
+   "apport": "Nous utilisons ce principe pour décrire peau, pores, ridules et ongles comme des textures modulées, sans jamais figer un aspect unique."
+  },
+  {
+   "auteur": "Matt Pharr et Greg Humphreys",
+   "titre": "Physically Based Rendering: From Theory to Implementation",
+   "annee": "2004",
+   "idee": "Modélisation de la lumière et des matériaux pour la synthèse d'images.\nLes reflets, les ombres et l'occlusion y sont traités de manière cohérente.",
+   "apport": "Nous en retenons une grille simple de cohérence lumineuse pour les prompts : source, ombre portée, reflet sur l'ongle, occlusion entre doigts."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le squelette et l'architecture de la main",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Vingt-sept os, un seul langage",
+     "objectif": "Nommer les pièces osseuses de la main et les décrire comme volumes repérables, afin que chaque prompt parte d'une structure stable. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "L'inventaire osseux : carpe, métacarpe, phalanges",
+      "Les huit os du carpe et la voûte du poignet",
+      "Les cinq métacarpiens et leur arcade",
+      "Phalanges proximales, moyennes, distales",
+      "Le pouce : deux phalanges et un métacarpien particulier",
+      "Repères palpables : tête, base, diaphyse, tubérosité",
+      "Du nom d'os à la phrase de description"
+     ],
+     "exercices": [
+      "Reconstituer l'inventaire osseux de mémoire, puis le légender sans aide.",
+      "Décrire à l'oral une main vue de trois quarts en nommant dix repères osseux.",
+      "Convertir une description osseuse en phrase de prompt de 40 mots.",
+      "Comparer deux versions d'un mêmeprompt : une vague, une structurée."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Articulations et axes : le jeu des charnières",
+     "objectif": "Décrire les articulations et les axes de mouvement avec des mots simples, pour éviter les doigts tordus ou les pouces flottants dans les images générées. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "MCP, IPP, IPD : trois niveaux de flexion",
+      "L'articulation métacarpo-phalangienne du pouce",
+      "Axes de rotation et plans de mouvement",
+      "Amplitudes décrites, non prescrites",
+      "Doigts longs, doigts courts : incidence des rapports",
+      "Vocabulaire angulaire : flexion, extension, abduction, adduction, opposition"
+     ],
+     "exercices": [
+      "Écrire trois descriptions d'une même main : ouverte, à demi fermée, fermée.",
+      "Repérer dans un prompt les mots qui imposent un axe de flexion clair.",
+      "Réécrire une phrase fautive où deux articulations sont inverties."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Paume, pouce et arches",
+     "objectif": "Comprendre la paume comme un volume concave et le pouce comme un pilier mobile, afin de décrire correctement l'espace entre les doigts. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "La concavité palmaire comme volume",
+      "Éminence thénar et éminence hypothénar",
+      "La colonne du pouce et l'espace interdigital",
+      "Arche longitudinale et arche transversale",
+      "La paume vue de dessous : reliefs et ombres",
+      "Du poing ouvert à la main plate : transition des arches"
+     ],
+     "exercices": [
+      "Décrire la paume en cinq phrases sans employer le mot creux.",
+      "Faire varier uniquement l'écart du pouce dans trois prompts.",
+      "Établir une liste de mots pour l'espace entre les doigts."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Les plis palmaires : une cartographie sans lecture",
+     "objectif": "Cartographier les plis de la paume et des doigts comme des accidents de surface, jamais comme des signes de personnalité. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Le pli de flexion du poignet",
+      "Le pli palmaire proximal",
+      "Le pli palmaire distal",
+      "Le pli de l'index et la zone thénar",
+      "Les plis digitaux : IPP et IPD",
+      "Les plis du pouce et les micro-plis de la paume",
+      "Règle d'or : décrire la forme, jamais le tempérament"
+     ],
+     "exercices": [
+      "Légender les sept plis principaux sur une description textuelle.",
+      "Réécrire une phrase vague sur la paume en trois précisions de plis.",
+      "Créer un mini-lexique des plis interdits à l'interprétation."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Tendons et reliefs : ce que la peau laisse deviner",
+     "objectif": "Relier les tendons visibles aux reliefs de la peau pour rendre crédibles la tension et le relâchement. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Flexisseurs et extenseurs : deux familles de cordes",
+      "Les tendons extenseurs sur le dos de la main",
+      "Gaines, articulations et renflements discrets",
+      "Le canal carpien comme zone de passage",
+      "Tendons du pouce et tabatière anatomique",
+      "Reliefs visibles selon l'angle de vue",
+      "Lexique des reliefs : corde, crête, sillon, nodosité"
+     ],
+     "exercices": [
+      "Décrire le dos d'une main fermée en nommant trois cordes tendues.",
+      "Opposer deux descriptions : main au repos, main en traction.",
+      "Supprimer d'un prompt tout terme médical non visible à l'image."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Matière, proportion et lumière",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Longueur, largeur, proportions : la main adulte",
+     "objectif": "Décrire les rapports de longueur et de largeur des doigts sans mesures absolues, pour guider des mains adultes cohérentes. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Rapport entre longueur de la paume et longueur des doigts",
+      "Index, majeur, annulaire, auriculaire : hiérarchie des longueurs",
+      "Largeur des phalanges et effilement",
+      "Épaisseur du pouce et rapport d'opposition",
+      "Variations adultes : mains longues, mains larges, mains compactes",
+      "Mesures relatives plutôt que chiffres absolus"
+     ],
+     "exercices": [
+      "Écrire trois silhouettes de main avec les mêmes os et des proportions différentes.",
+      "Remplacer une mesure chiffrée par un rapport lisible dans un prompt.",
+      "Comparer l'effet de « doigts effilés » et de « phalanges larges »."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Peau et textures : pores, ridules, douceur",
+     "objectif": "Construire un vocabulaire de texture précis et neutre pour la peau, de la paume au dos de la main. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Le grain de peau : lisse, fin, légèrement granuleux",
+      "Pores, ridules et zones de friction",
+      "Paume plus rugueuse, dos de la main plus fin",
+      "Pigmentation et variation tonale",
+      "Hydration, sécheresse, desquamation discrète",
+      "Apparence mature : rides, élasticité, taches",
+      "Mots de texture : mat, satiné, cireux, velouté"
+     ],
+     "exercices": [
+      "Décrire une paume et un dos de main en opposant deux textures.",
+      "Créer une échelle de trois niveaux de grain de peau.",
+      "Réécrire un prompt où la peau est simplement dite « normale »."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Les ongles : petites surfaces, grands repères",
+     "objectif": "Faire des ongles des indices fiables de forme, de lumière et de soin, sans jamais glisser vers un jugement sur la personne. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "La plaque unguéale et le lit de l'ongle",
+      "Lunule, cuticules, replis latéraux",
+      "Formes : rectangulaire, arrondi, en amande, spatulé",
+      "Longueur, bord libre, micro-striations",
+      "Reflets et transparence selon la lumière",
+      "Ongles courts, soignés, usés : vocabulaire neutre"
+     ],
+     "exercices": [
+      "Décrire quatre formes d'ongles en une phrase chacune.",
+      "Ajouter un reflet d'ongle cohérent à un prompt de vue de dessus.",
+      "Remplacer un adjectif évaluatif par une description visible."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Poignet et avant-bras : l'orientation avant tout",
+     "objectif": "Définir l'orientation du poignet et de l'avant-bras avant la prise, pour éviter les ruptures de continuité dans l'image. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Le poignet comme charnière d'orientation",
+      "Avant-bras en pronation, supination, position neutre",
+      "Axes du radius et du cubitus comme repères de rotation",
+      "Continuité musculaire de l'avant-bras vers la paume",
+      "Poignet fléchi, étendu, dévié : effets sur la prise",
+      "Cadrer le poignet dans le plan et hors plan"
+     ],
+     "exercices": [
+      "Écrire trois orientations de poignet pour une même pince.",
+      "Vérifier la continuité avant-bras / poignet dans un prompt existant.",
+      "Décrire une main dont l'avant-bras sort du cadre."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Lumière, ombre portée et contact",
+     "objectif": "Donner au prompt une lumière cohérente avec les volumes de la main et l'objet touché. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Direction de la lumière et lecture des volumes",
+      "Ombre portée de la main sur l'objet et sur la paume",
+      "Occlusion mutuelle entre les doigts",
+      "Reflets spéculaires sur peau et sur ongle",
+      "Contraste doux, contraste franc : conséquence sur le pli",
+      "Cohérence entre lumière, surface et heure suggérée",
+      "Check-list lumière avant validation du prompt"
+     ],
+     "exercices": [
+      "Réécrire un prompt avec une source de lumière nommée et une ombre portée.",
+      "Décrire la même prise sous lumière rasante puis sous lumière diffuse.",
+      "Cocher une grille de cohérence lumière en sept points."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Préhension et dynamique",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "La prise en pince : précision et force",
+     "objectif": "Distinguer pince fine, moyenne et forte, et décrire le point de contact exact entre pulpes et objet. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Pince fine : pouce et index",
+      "Pince moyenne : pouce et majeur",
+      "Pince forte : pouce, index et majeur",
+      "Pince latérale et pince de bout en bout",
+      "Angle d'approche et point de contact",
+      "Pressions légère, moyenne, ferme"
+     ],
+     "exercices": [
+      "Décrire trois pinces sur le même objet générique.",
+      "Identifier le doigt manquant dans une pince décriteIncorrectement.",
+      "Écrire une transition pince fine vers pince forte."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "La prise cylindrique : poignées, barres, tiges",
+     "objectif": "Envelopper un axe imaginaire avec les doigts et le pouce, en précisant diamètre apparent et répartition des contacts. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Doigts autour de l'axe, pouce en opposition",
+      "Cylindrique oblique et cylindrique transverse",
+      "Diamètre apparent et écartement des doigts",
+      "Prise enveloppante et prise suspensive",
+      "Contact paume, contact pulpes",
+      "Le poids de l'outil suggéré par la tension"
+     ],
+     "exercices": [
+      "Décrire une barre fine puis une poignée large avec la même main.",
+      "Faire varier uniquement l'obliquité de l'axe.",
+      "Remplacer « il tient un bâton » par une prise cylindrique complète."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "La prise à plat : surfaces et appuis",
+     "objectif": "Décrire les contacts de la main posée à plat, du talon de la paume aux pulpes, avec une intention de geste claire. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Paume posée, doigts étendus",
+      "Appui des pulpes, appui du dos des doigts",
+      "Main à plat sur table, sur papier, sur surface lisse",
+      "Glisser, pousser, retenir : trois intentions de contact",
+      "Écartement et parallélisme des doigts",
+      "Le poignet dans le prolongement de l'avant-bras"
+     ],
+     "exercices": [
+      "Écrire trois appuis à plat avec la même orientation de poignet.",
+      "Distinguer verbalement glisser et pousser.",
+      "Corriger une description où la paume flotte au-dessus de la surface."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "La prise en crochet : anses, bords, charges",
+     "objectif": "Rendre lisible une main accrochée, avec doigts fléchis, pouce en butée et direction de traction explicite. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Doigts fléchis, pouce en butée",
+      "Crochet à quatre doigts et crochet à deux doigts",
+      "Accrocher un bord, une anse, un fil",
+      "Charge suspendue et direction de la traction",
+      "Relief des tendons sur le dos de la main",
+      "Crochet et relâchement : transition à décrire"
+     ],
+     "exercices": [
+      "Décrire un crochet à deux doigts puis à quatre doigts.",
+      "Ajouter la direction de la traction à un prompt de suspension.",
+      "Écrire le relâchement progressif d'un crochet."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "La prise à deux mains : symétrie et complémentarité",
+     "objectif": "Coordonner deux mains sur un même objet sans duplication accidentelle de doigts ni axes contradictoires. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Deux mains, un même objet : alignement des axes",
+      "Main directrice et main d'appui",
+      "Objets longs : portée, équilibre, rotation",
+      "Prise symétrique, prise décalée, prise en miroir",
+      "Contacts simultanés et contacts successifs",
+      "Éviter la duplication accidentelle des doigts"
+     ],
+     "exercices": [
+      "Décrire un objet long tenu à deux mains avec deux rôles distincts.",
+      "Corriger un prompt où les deux mains ont le même pouce du même côté.",
+      "Écrire une prise décalée en trois phrases."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Outil générique, pression et micro-ajustements",
+     "objectif": "Décrire le contact avec un outil sans marque, puis doser pression, relâchement et micro-ajustements des doigts. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "L'outil générique : forme simple, sans marque",
+      "Pincer sans écraser : dosage de la pression",
+      "Le relâchement : ouverture progressive des phalanges",
+      "Micro-ajustements : rotations de deux à cinq degrés",
+      "Réajustement du pouce, glissement d'une pulpe",
+      "Suite de trois états : saisir, tenir, lâcher",
+      "Verbes de transition pour prompt"
+     ],
+     "exercices": [
+      "Écrire la séquence complète saisir, tenir, lâcher en trois prompts.",
+      "Remplacer un outil identifié par un outil générique.",
+      "Ajouter deux micro-ajustements à une pince déjà décrite."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Vues, vocabulaire et prompts",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Angles de vue : dessus, dessous, profil, trois quarts",
+     "objectif": "Choisir et nommer un angle de vue sans modifier la prise décrite, en anticipant ce qui est caché. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Vue de dessus : dos de la main, tendons, ongles",
+      "Vue de dessous : paume, plis, pulpes",
+      "Vue de profil : empilement des phalanges et épaisseur",
+      "Vue de trois quarts : le compromis le plus lisible",
+      "Raccourci et perspective : ce qui disparaît",
+      "Changer d'angle sans changer la prise",
+      "Mentions de caméra dans le prompt"
+     ],
+     "exercices": [
+      "Décrire une même pince sous quatre angles.",
+      "Repérer dans un prompt les détails invisibles depuis l'angle choisi.",
+      "Réécrire une vue de profil en vue de trois quarts."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Le vocabulaire exact : doigts, plis, prises",
+     "objectif": "Disposer d'un lexique unique et stable pour les doigts, les faces, les plis et les types de prise. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Noms des doigts et adjectifs qui leur conviennent",
+      "Pulpe, face dorsale, face palmaire, bord radial, bord cubital",
+      "Noms des plis et des reliefs",
+      "Noms des prises et de leurs variantes",
+      "Verbes de contact : effleurer, saisir, enserrer, retenir",
+      "Mots à éviter : vagues, moraux, publicitaires"
+     ],
+     "exercices": [
+      "Créer une fiche de lexique personnel de trente termes.",
+      "Remplacer cinq mots vagues par des termes exacts dans un prompt.",
+      "Vérifier qu'aucun adjectif de jugement ne subsiste."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "La grammaire du prompt : ordre, poids, négation",
+     "objectif": "Structurer le prompt pour que l'IA lise d'abord la main, puis la prise, l'objet, la lumière et la caméra. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Ordre des descripteurs : main, prise, objet, lumière, caméra",
+      "Poids relatifs et répétitions utiles",
+      "Prompt positif : une phrase longue et structurée",
+      "Prompt négatif : ce qu'on exclut et pourquoi",
+      "Ne pas nommer de marque, de costume ni de chorégraphie",
+      "Pas d'illustration : le texte seul porte le concept",
+      "Version courte et version longue d'un même prompt"
+     ],
+     "exercices": [
+      "Réécrire un prompt désordonné selon l'ordre des cinq descripteurs.",
+      "Composer un prompt négatif de douze éléments maximum.",
+      "Produire une version courte et une version longue d'un même geste."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Cohérence de l'interaction : main, objet, corps, regard",
+     "objectif": "Vérifier que la main, l'objet, l'avant-bras et l'attention forment une seule action crédible. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Le contact doit être réciproque : objet déformé ou déplacé",
+      "Continuité avant-bras, poignet, prise",
+      "Regard et attention : où se dirige l'action",
+      "Erreurs fréquentes : six doigts, pouce flottant, plis inversés",
+      "Cohérence avec l'âge apparent et l'impression visée",
+      "Grille de validation en douze points"
+     ],
+     "exercices": [
+      "Appliquer la grille en douze points à trois prompts.",
+      "Corriger une main à six doigts par une description explicite.",
+      "Ajouter la réaction de l'objet à un contact décrit."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Les fiches M et l'atelier Anima",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Le protocole M : fabriquer une fiche réutilisable",
+     "objectif": "Définir le format des quarante fiches de personnages fictifs adultes, avec champs fixes, impression choisie et éthique explicite. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Anatomie d'une fiche M : sept champs obligatoires",
+      "Code M-001 à M-040 : numérotation et indexation",
+      "Description trait par trait, de l'os à l'ongle",
+      "Âge apparent : formulation neutre et adulte",
+      "Impression visée : choix créatif, jamais jugement d'une personne réelle",
+      "Prompt prêt à copier et prompt négatif",
+      "Variantes de prise et variantes de tension"
+     ],
+     "exercices": [
+      "Remplir une fiche vierge avec les sept champs.",
+      "Réécrire une impression visée en choix d'auteur explicite.",
+      "Créer trois variantes de tension pour une même fiche."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Fiches M-001 à M-020 : vingt mains adultes",
+     "objectif": "Rédiger les vingt premières fiches complètes, trait par trait, avec âge apparent, impression visée, prompt, négatif et variantes. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "M-001 à M-005 : mains longues, pince fine, lumière douce",
+      "M-006 à M-010 : mains larges, cylindrique, contraste franc",
+      "M-011 à M-015 : paumes lisibles, prise à plat, trois quarts",
+      "M-016 à M-020 : crochets, tendons saillants, profil",
+      "Champs remplis pour chaque fiche : âge, impression, prompt, négatif",
+      "Variantes de tension par fiche : légère, ferme, relâchée"
+     ],
+     "exercices": [
+      "Compléter une fiche de la série en respectant l'ordre des champs.",
+      "Décliner une fiche en trois tensions opposées.",
+      "Vérifier qu'aucun nom, logo ou marque n'apparaît dans les prompts."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Fiches M-021 à M-040 : vingt autres mains, vingt autres gestes",
+     "objectif": "Compléter la collection avec des textures, des prise à deux mains et des transitions, tout en gardant des personnages originaux et adultes. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "M-021 à M-025 : ongles courts, outils génériques, vue de dessus",
+      "M-026 à M-030 : deux mains, objets longs, axes alignés",
+      "M-031 à M-035 : micro-ajustements et transitions saisir, tenir, lâcher",
+      "M-036 à M-040 : textures variées, peaux matures, lumière rasante",
+      "Impressions visées : calme, attention, énergie, délicatesse",
+      "Prompts négatifs adaptés à chaque série",
+      "Index croisé fiche, prise, angle, texture"
+     ],
+     "exercices": [
+      "Remplir l'index croisé pour dix fiches.",
+      "Écrire une transition saisir, tenir, lâcher pour une fiche M-031 à M-035.",
+      "Adapter un prompt négatif à une peau mature sans jugement."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Atelier final : du chapitre au livre, du livre à Anima",
+     "objectif": "Assembler l'ouvrage de vingt-quatre chapitres, vérifier l'originalité et l'éthique, et le présenter comme base de prompts pour la collection. Cible rédactionnelle : 3 500 mots.",
+     "sections": [
+      "Assembler vingt-quatre chapitres de 3 500 mots sans redite",
+      "Routine de révision : exactitude anatomique, clarté, originalité",
+      "Vérification éthique : personnages fictifs adultes, aucun jugement réel",
+      "Vérification d'originalité : aucun nom, logo, costume, marque",
+      "Le livre comme base de prompts pour la collection « Anima »",
+      "Tableau de bord : 40 fiches, 5 prises, 4 angles, 3 tensions",
+      "Ouverture : les domaines voisins de la collection"
+     ],
+     "exercices": [
+      "Établir un plan de révision chapitre par chapitre.",
+      "Contrôler la présence des sept champs dans les quarante fiches.",
+      "Rédiger la page de présentation du livre dans la collection « Anima »."
+     ]
+    }
+   ]
+  }
+ ]
+}
