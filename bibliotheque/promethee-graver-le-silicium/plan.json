@@ -1,0 +1,561 @@
+{
+ "titre": "La Grille et le Grain",
+ "sous_titre": "Comment un wafer devient un processeur et pourquoi la miniaturisation ralentit",
+ "bibliographie": [
+  {
+   "auteur": "Adel S. Sedra et Kenneth C. Smith",
+   "titre": "Microelectronic Circuits",
+   "annee": "1982",
+   "idee": "Un traité de référence sur les circuits à semi-conducteurs, où le transistor est appréhendé comme un élément de circuit avant d'être un objet de physique. Il rend lisibles le gain, la polarisation et les approximations de petits signaux.",
+   "apport": "Nous en retenons la discipline du modèle utile : simplifier sans trahir. Chaque relation du livre sera présentée avec son domaine de validité, par exemple la loi quadratique du canal inversé."
+  },
+  {
+   "auteur": "Robert F. Pierret",
+   "titre": "Semiconductor Device Fundamentals",
+   "annee": "1996",
+   "idee": "Une introduction systématique aux principes physiques des dispositifs à semi-conducteurs : porteurs, jonctions, champs et équations de transport. L'ouvrage relie la matière au comportement électrique.",
+   "apport": "Nous gardons la chaîne logique dopage → concentration → champ → courant, mais nous la racontons sous forme de récits de fabrication plutôt que comme un cours d'équations."
+  },
+  {
+   "auteur": "S. M. Sze et Ng K. K. Kwong",
+   "titre": "Physics of Semiconductor Devices",
+   "annee": "2007",
+   "idee": "Un ouvrage de référence sur la physique des dispositifs, des jonctions aux transistors à effet de champ. Il est particulièrement précieux sur les mécanismes de transport et les effets de champ.",
+   "apport": "Nous en retenons la rigueur des mécanismes, en traduisant les effets de canal court et les courants de fuite en conséquences concrètes pour la conception et la consommation."
+  },
+  {
+   "auteur": "Sung-Mo Kang et Yusuf Leblebici",
+   "titre": "CMOS Digital Integrated Circuits: Analysis and Design",
+   "annee": "1996",
+   "idee": "Une présentation technique des circuits numériques CMOS, de la porte logique au bloc mémoire. Elle insiste sur le compromis entre vitesse, surface et dissipation.",
+   "apport": "Nous reprenons le triangle vitesse-surface-énergie comme fil conducteur, en le reliant aux étapes de fabrication qui le rendent possible ou le contrarient."
+  },
+  {
+   "auteur": "Jan M. Rabaey, Anantha Chandrakasan et Borivoje Nikolić",
+   "titre": "Digital Integrated Circuits: A Design Perspective",
+   "annee": "1996",
+   "idee": "Une approche de conception où l'architecture, le circuit et la technologie sont traités ensemble. Le livre donne une vision systémique du coût énergétique du calcul.",
+   "apport": "Nous conservons cette vision systémique pour montrer qu'une grille plus petite ne vaut rien si les données chaminent trop loin ou si la mémoire domine le budget."
+  },
+  {
+   "auteur": "Yuan Taur et Tak H. Ning",
+   "titre": "Fundamentals of Modern VLSI Devices",
+   "annee": "1998",
+   "idee": "Un traité moderne sur les dispositifs VLSI, attaché à la physique du transistor à effet de champ à grille isolée et à ses limites d'échelle.",
+   "apport": "Nous en retenons l'idée que la miniaturisation est d'abord un problème de contrôle électrostatique, prolongé ensuite par les architectures à grille enveloppante."
+  },
+  {
+   "auteur": "Chenming C. Hu",
+   "titre": "Modern Semiconductor Devices for Integrated Circuits",
+   "annee": "2010",
+   "idee": "Un manuel clair sur les dispositifs utilisés dans les circuits intégrés modernes, avec un souci constant de relier équations simples et comportements observés.",
+   "apport": "Nous adoptons sa pédagogie des ordres de grandeur et des approximations explicites, sans prétendre à une précision que le lecteur ne pourrait pas vérifier."
+  },
+  {
+   "auteur": "Michael Quirk et Julian Serda",
+   "titre": "Semiconductor Manufacturing Technology",
+   "annee": "2001",
+   "idee": "Une vue d'ensemble des étapes de fabrication : préparation du silicium, dépôt, lithographie, gravure, dopage, métallisation et test.",
+   "apport": "Nous utiliserons cette cartographie comme squelette narratif, mais nous la réorganiserons autour de la question : qui tient le canal, et comment la couche suivante le rejoint ?"
+  },
+  {
+   "auteur": "Hong Xiao",
+   "titre": "Introduction to Semiconductor Manufacturing Technology",
+   "annee": "2012",
+   "idee": "Une introduction technique aux procédés de fabrication, avec des explications détaillées sur les équipements, les couches et les séquences de procédé.",
+   "apport": "Nous en gardons la rigueur séquentielle : chaque chapitre de la partie atelier montrera une couche ajoutée, retirée ou planarisée, et son effet sur le transistor fini."
+  },
+  {
+   "auteur": "Richard C. Jaeger",
+   "titre": "Introduction to Microelectronic Fabrication",
+   "annee": "2002",
+   "idee": "Un manuel compact sur les procédés de microélectronique, apprécié pour sa clarté sur l'oxydation, la diffusion, l'implantation et la métallisation.",
+   "apport": "Nous en retenons la neutralité de ton et la distinction entre procédé possible en laboratoire et procédé industrialisable à grand volume."
+  },
+  {
+   "auteur": "John L. Hennessy et David A. Patterson",
+   "titre": "Computer Architecture: A Quantitative Approach",
+   "annee": "1990",
+   "idee": "Un classique de l'architecture des ordinateurs qui évalue les choix de conception par des mesures et des compromis quantitatifs.",
+   "apport": "Nous empruntons la méthode quantitative, mais appliquée au silicium : latence, bande passante, énergie par bit et rendement sont traités comme des grandeurs liées."
+  },
+  {
+   "auteur": "Bruce Jacob, Spencer W. Ng et David T. Wang",
+   "titre": "Memory Systems: Cache, DRAM, Disk",
+   "annee": "2008",
+   "idee": "Une synthèse détaillée des systèmes de mémoire, des caches au stockage, centrée sur la hiérarchie, la cohérence et le coût d'accès.",
+   "apport": "Nous en retenons que le processeur ne calcule jamais seul : la hiérarchie mémoire est une extension géométrique du transistor, pas un simple logiciel."
+  },
+  {
+   "auteur": "Chris Miller",
+   "titre": "Chip War: The Fight for the World's Most Critical Technology",
+   "annee": "2022",
+   "idee": "Une histoire géopolitique et industrielle de la chaîne des semi-conducteurs, montrant comment la conception, la fabrication et les équipements se sont répartis entre acteurs spécialisés.",
+   "apport": "Nous conservons l'attention à la chaîne d'approvisionnement et aux dépendances matérielles, tout en restant sur les objets et les flux plutôt que sur des garanties de marché."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le grain : du sable au wafer",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le sable n'est pas encore du silicium",
+     "objectif": "Faire comprendre la chaîne minérale qui mène du quartz au wafer de qualité électronique, en distinguant les transformations chimiques, thermiques et mécaniques. Cible de 3 500 mots.",
+     "sections": [
+      "Du quartz au silicium métallurgique : la réduction au four à arc",
+      "Le raffinage chimique et le dépôt en lit fluidisé",
+      "Du polycristallin au monocristal : pourquoi l'ordre atomique compte",
+      "Lingot, coupe, dopage de départ et résistivité",
+      "Le wafer : diamètre, épaisseur, planéité et convention de face",
+      "Ordres de grandeur de pureté, de masse et d'incertitude"
+     ],
+     "exercices": [
+      "Estimer l'ordre de grandeur de la masse d'un wafer de 300 mm en multipliant volume et densité, puis comparer avec la masse d'une plaquette de laboratoire.",
+      "Tracer sur une page le chemin quartz → silicium métallurgique → silicium électronique → lingot → wafer, en annotant à chaque étape l'impureté que l'on cherche à éliminer.",
+      "Expliquer en trois phrases pourquoi une pureté annoncée à neuf chiffres ne suffit pas à garantir un circuit fonctionnel."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "La pureté comme discipline",
+     "objectif": "Montrer que la pureté n'est pas un chiffre unique mais une pratique de mesure, de ségrégation et de contrôle. Cible de 3 500 mots.",
+     "sections": [
+      "Impuretés substituelles, interstitielles et niveaux profonds",
+      "Donneurs, accepteurs et pièges : trois rôles différents",
+      "Solubility et ségrégation lors de la solidification",
+      "Résistivité, concentration et mobilité : une relation utile",
+      "Particules, métaux et contamination croisée dans l'atelier",
+      "Ce qui est mesuré, ce qui est déduit, ce qui reste incertain"
+     ],
+     "exercices": [
+      "Classer trois contaminants imaginaires en donneurs, accepteurs ou pièges, puis prévoir l'effet de chacun sur la conductivité.",
+      "Dessiner une courbe simplifiée de ségrégation et expliquer pourquoi la queue d'un lingot est souvent plus contaminée que sa tête.",
+      "Rédiger une mini-procédure de propreté en cinq étapes en indiquant, pour chacune, quelle mesure permettrait de vérifier son effet."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Le lingot et ses défauts invisibles",
+     "objectif": "Comprendre comment la croissance cristalline produit un matériau utilisable malgré les contraintes thermiques et les défauts résiduels. Cible de 3 500 mots.",
+     "sections": [
+      "Croissance par tirage et croissance par zone fondue",
+      "Interface solide-liquide et vitesse de tirage",
+      "Dislocations, lacunes et interstitiels",
+      "Oxygène, carbone et précipitations contrôlées",
+      "Du lingot à la plaquette : tronçonnage, meulage, polissage",
+      "État de surface et début du procédé"
+     ],
+     "exercices": [
+      "Comparer deux scénarios de tirage, l'un très lent et l'autre rapide, en prédisant l'effet sur laUniformité du dopage.",
+      "Repérer sur un schéma descriptif d'un lingot les zones où l'on attendrait le plus de défauts, puis justifier le choix.",
+      "Expliquer pourquoi un polissage chimio-mécanique n'est pas seulement une étape cosmétique."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Doper sans dessiner : le silicium comme terrain",
+     "objectif": "Introduire les moyens de créer des régions n et p dans le wafer avant même que le premier motif ne soit gravé. Cible de 3 500 mots.",
+     "sections": [
+      "Implantation ionique : energy, dose et profondeur",
+      "Recuit thermique et réparation du réseau",
+      "Diffusion et profils de concentration",
+      "La jonction pn comme frontière intérieure",
+      "Isolation locale et puits de transistor",
+      "Lire un profil de dopage sans sur-interpréter les chiffres"
+     ],
+     "exercices": [
+      "Dessiner un profil de dopage en profondeur et annoter la zone où la jonction change de type.",
+      "Expliquer pourquoi un recuit trop long peut étaler un profil que l'implantation avait rendu net.",
+      "Écrire un paragraphe qui distingue la dose implantée de la concentration électriquement active."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — La grille : le transistor comme objet de pensée",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Le transistor comme un robinet commandé",
+     "objectif": "Établir le modèle mental du transistor à effet de champ à grille isolée et la raison pour laquelle la grille commande sans conduire. Cible de 3 500 mots.",
+     "sections": [
+      "Métal, isolant, semi-conducteur : la structure de départ",
+      "La tension de seuil comme franchissement, pas comme interrupteur parfait",
+      "Inversion faible, inversion forte et régimes de fonctionnement",
+      "La relation utile I ~ (Vg − Vt)^2 et son domaine de validité",
+      "Pourquoi la grille est une commande et non une alimentation",
+      "Ce que le modèle ignore déjà : fuite, capacités et bruit"
+     ],
+     "exercices": [
+      "Reproduire le schéma d'un transistor vu de côté en plaçant source, drain, canal, oxyde et grille.",
+      "À partir de la relation simplifiée, prédire qualitativement l'effet d'une hausse de Vg et d'une hausse de Vt sur le courant.",
+      "Rédiger une mise en garde de deux phrases contre l'usage de la loi quadratique hors de son domaine."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "La grille face au canal court",
+     "objectif": "Expliquer pourquoi réduire la longueur du canal affaiblit l'autorité de la grille et comment les effets parasites deviennent dominants. Cible de 3 500 mots.",
+     "sections": [
+      "Longueur dessinée et longueur effective",
+      "Effets de queue et contrôle electrostatique perdu",
+      "La barrière de potentiel et son abaissement par le drain",
+      "Courant sous le seuil : quand l'interrupteur fuit",
+      "Capacités parasites et ralentissement local",
+      "Métriques de comparaison sans classement commercial"
+     ],
+     "exercices": [
+      "Dessiner deux profils de potentiel le long du canal, l'un pour un transistor long et l'autre pour un transistor court.",
+      "Expliquer en quatre phrases pourquoi une plus petite tension d'alimentation n'efface pas tous les problèmes de fuite.",
+      "Proposer trois mesures simples pour détecter qu'un transistor se comporte mal à faible courant."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "De la grille plate à la grille enveloppante",
+     "objectif": "Suivre l'évolution architecturale qui rend le contrôle electrostatique au canal, du transistor planaire aux structures enveloppantes. Cible de 3 500 mots.",
+     "sections": [
+      "Le transistor planaire et ses limites géométriques",
+      "La feuille verticale : multiplier les faces de commande",
+      "Les nanofils et le contrôle sur tout le pourtour",
+      "La grille enveloppante comme réponse, pas comme miracle",
+      "Contraintes mécaniques, surface active et capacités additionnelles",
+      "Établi, en développement, spéculatif : ranger les affirmations"
+     ],
+     "exercices": [
+      "Comparer schématiquement un transistor planaire et une structure enveloppante en comptant le nombre de contacts grille-canal.",
+      "Expliquer pourquoi envelopper le canal améliore le contrôle mais augmente certaines capacités.",
+      "Classer trois affirmations entendues sur les transistors de nouvelle génération selon qu'elles sont établies, en développement ou spéculatives."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "L'interrupteur imparfait et le budget d'énergie",
+     "objectif": "Relier la physique du transistor à la consommation du circuit, en séparant dissipation dynamique et dissipation statique. Cible de 3 500 mots.",
+     "sections": [
+      "Deux façons de consommer : commuter et maintenir",
+      "La relation P = CV^2f et ce qu'elle cache",
+      "Le courant de fuite comme taxe permanente",
+      "Variation de seuil et dispersion entre transistors",
+      "Énergie par opération et énergie par bit déplacé",
+      "Pourquoi baisser la fréquence ne suffit pas toujours"
+     ],
+     "exercices": [
+      "Calculer l'ordre de grandeur de P pour une capacité et une fréquence données, puis refaire le calcul avec une tension réduite.",
+      "Distinguer dans un scénario imaginaire la part dynamique et la part statique de la consommation.",
+      "Expliquer pourquoi un processeur peut consommer beaucoup alors qu'il ne change presque pas d'état logique."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — L'atelier : graver, déposer, recommencer",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "L'empilement comme langage",
+     "objectif": "Décrire le wafer comme un empilement de couches fonctionnelles et donner le vocabulaire minimal pour lire un procédé. Cible de 3 500 mots.",
+     "sections": [
+      "Oxydation thermique : faire pousser un isolant",
+      "Dépôt chimique, dépôt physique et dépôt atomique",
+      "Gravure humide et gravure sèche : retirer avec intention",
+      "Planarisation chimio-mécanique et retour à la platitude",
+      "Masque, résine, motif et transfert",
+      "Lire une coupe de procédé comme une phrase"
+     ],
+     "exercices": [
+      "Annoter une coupe simplifiée en nommant substrate, isolant, grille, contact et métal.",
+      "Choisir entre oxydation et dépôt pour obtenir une couche donnée, en justifiant le choix par l'épaisseur et le rôle.",
+      "Décrire en six verbes la séquence minimale qui transforme un wafer nu en une grille isolée."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Le masque et la lumière",
+     "objectif": "Expliquer comment un dessin logique devient une image physique sur la résine, et pourquoi la lithographie fixe le rythme de la miniaturisation. Cible de 3 500 mots.",
+     "sections": [
+      "Le masque comme négatif opérationnel",
+      "Photorésine, exposition et révélation",
+      "Résolution, profondeur de champ et compromis optiques",
+      "Corrections de proximité et formes qui ne sont plus des rectangles",
+      "Immersion et découpage d'un motif en plusieurs passages",
+      "Ultraviolet extrême : miroirs, vide et coût de la complexité"
+     ],
+     "exercices": [
+      "Dessiner l'enchaînement masque → résine → couche gravée pour un motif simple.",
+      "Expliquer pourquoi un motif dessiné droit peut donner une forme arrondie après exposition.",
+      "Comparer deux stratégies, un seul passage très précis contre deux passages moins précis, en listant avantages et inconvénients."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Graver et déposer sans abîmer voisin",
+     "objectif": "Comprendre la sélectivité, l'anisotropie et la conformité comme conditions d'une gravure et d'un dépôt utilisables. Cible de 3 500 mots.",
+     "sections": [
+      "Gravure isotrope et gravure directionnelle",
+      "Plasma, ions et chimie de surface",
+      "Sélectivité : attaquer une couche sans toucher la suivante",
+      "Dépôt conforme et remplissage de structures étroites",
+      "Effets de bord, microfissures et résidus",
+      "Quand le défaut vient de l'étape précédente"
+     ],
+     "exercices": [
+      "Prédire la forme d'un trait gravé dans deux cas : attaqueisotrope et attaque directionnelle.",
+      "Choisir un dépôt conforme plutôt qu'un dépôt directionnel pour remplir un trou profond, en expliquant pourquoi.",
+      "Raconter en cinq phrases comment un résidu de résine peut se transformer en panne électrique."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Le séquencement des couches",
+     "objectif": "Montrer qu'un processeur est le résultat d'un ordre de opérations, pas d'une liste d'étapes indépendantes. Cible de 3 500 mots.",
+     "sections": [
+      "Avant, entre et après la ligne : trois territoires de procédé",
+      "Contacts, vias et première métallisation",
+      "Multiples niveaux de métal et résistance des pistes",
+      "Capacité des interconnexions et retard de propagation",
+      "Planification d'un flux simplifié du wafer nu au circuit testable",
+      "Apprendre d'un wafer à l'autre sans garantir le résultat"
+     ],
+     "exercices": [
+      "Ordonner huit étapes de procédé données dans le désordre en justifiant chaque dépendance.",
+      "Repérer dans une coupe imaginaire le niveau où une résistance excessive ralentirait le signal.",
+      "Écrire un court compte rendu d'itération expliquant pourquoi une correction de gravure change la capacité d'un niveau métallique."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — La mémoire : là où le calcul attend son matériau",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "La mémoire comme propriété physique",
+     "objectif": "Faire comprendre que chaque type de mémoire est une manière différente de retenir une charge ou un état dans le silicium. Cible de 3 500 mots.",
+     "sections": [
+      "Le bit n'est pas un chiffre : tension, charge et seuil",
+      "SRAM : six transistors et stabilité",
+      "DRAM : un transistor, un condensateur et un rafraîchissement",
+      "FLASH : piéger une charge et la relire",
+      "Endurance, rétention et Effets d'usure",
+      "Volatilité et non-volatilité comme choix de conception"
+     ],
+     "exercices": [
+      "Dessiner la cellule SRAM la plus simple et expliquer pourquoi elle garde son état sans rafraîchissement.",
+      "Comparer DRAM et FLASH sur trois axes : densité, persistance, usure.",
+      "Expliquer pourquoi une mémoire non volatile n'est pas automatiquement plus rapide."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "La hiérarchie des caches",
+     "objectif": "Décrire la hiérarchie mémoire comme une réponse géométrique à la distance entre calcul et donnée. Cible de 3 500 mots.",
+     "sections": [
+      "Localité de temps et localité d'espace",
+      "Niveaux proches, niveaux lointains : taille et latence",
+      "Lignes de cache, associativité et remplacement",
+      "Cohérence quand plusieurs cœurs voient la même adresse",
+      "Bande passante, files d'attente et goulots d'étranglement",
+      "Ce qu'un cache ne peut pas réparer"
+     ],
+     "exercices": [
+      "Simuler sur papier trois accès répétés et indiquer quels restent dans le niveau proche.",
+      "Expliquer pourquoi augmenter la taille d'un cache peut parfois augmenter sa latence.",
+      "Décrire un scénario où deux cœurs lisent la même donnée et où la cohérence devient critique."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Le coût du déplacement des données",
+     "objectif": "Montrer que déplacer un bit coûte souvent plus cher que de le traiter, et relier ce coût au rendement du transistor. Cible de 3 500 mots.",
+     "sections": [
+      "Un fil est une capacité avant d'être un conducteur",
+      "Revoir P = CV^2f du côté des interconnexions",
+      "Énergie par bit sur puce, entre puces et hors puce",
+      "Répétiteurs, buffers et their propre consommation",
+      "Réseau sur puce et routage des blocs",
+      "Ordes de grandeur prudents et limites de l'estimation"
+     ],
+     "exercices": [
+      "Estimer l'énergie relative de deux transferts, l'un court et l'autre long, en faisant varier seulement la capacité.",
+      "Expliquer pourquoi un signal doit parfois être régénéré le long d'une piste.",
+      "Justifier l'absence de chiffre précis dans une comparaison énergétique entre deux architectures hypothétiques."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Quand la mémoire commande l'architecture",
+     "objectif": "Renverser le récit habituel en montrant comment la contrainte de mémoire façonne l'organisation du calcul. Cible de 3 500 mots.",
+     "sections": [
+      "Le goulot d'étranglement n'est pas une opinion",
+      "Préchargement, spéculation et devinettes utiles",
+      "Mémoire locale et mémoire partagée",
+      "Traitement au voisinage de la mémoire : état des recherches",
+      "Calcul en mémoire : promesses et obstacles",
+      "Ce qui est établi, ce qui reste à démontrer"
+     ],
+     "exercices": [
+      "Décrire un programme simple où le temps est passé attendre la mémoire plutôt qu'à calculer.",
+      "Comparer deux organisations, une avec mémoire locale et une avec mémoire partagée, pour un même traitement répétitif.",
+      "Rédiger une phrase qui présente une piste de recherche sans en promettre le succès."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Le rendement : la vérité statistique du wafer",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Le rendement est une statistique",
+     "objectif": "Introduire les modèles simples de rendement et montrer pourquoi un wafer ne donne jamais autant de bons circuits que de emplacements dessinés. Cible de 3 500 mots.",
+     "sections": [
+      "Densité de défauts et superficie d'une puce",
+      "Modèles de Poisson et leurs limites",
+      "Défauts aléatoires et défauts systématiques",
+      "Nombre de puces par wafer et perte en bordure",
+      "Courbe d'apprentissage d'un procédé",
+      "Pourquoi les modèles ne sont pas des promesses"
+     ],
+     "exercices": [
+      "Estimer le nombre approximatif de puces par wafer à partir du diamètre et d'une surface de puce supposée.",
+      "Comparer deux densités de défauts et prédir laquelle pénalise le plus les grandes puces.",
+      "Expliquer pourquoi un même wafer peut avoir un bon rendement global et un mauvais rendement sur une petite zone."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Trouver le défaut",
+     "objectif": "Décrire les méthodes d'inspection et de diagnostic qui transforment une panne électrique en cause physique identifiable. Cible de 3 500 mots.",
+     "sections": [
+      "Inspection optique et détection de particules",
+      "Mesure de dimensions critiques et de superposition",
+      "Cartographie électrique et signatures de faute",
+      "Analyse de défaillance et préparation d'échantillon",
+      "Défaut matériel, défaut de masque, défaut de séquence",
+      "Traçabilité et retour d'expérience"
+     ],
+     "exercices": [
+      "À partir d'une carte de fautes imaginaire, proposer une cause physique plausible et une vérification.",
+      "Distinguer un défaut répété à la même position d'un défaut dispersé au hasard.",
+      "Rédiger une note de diagnostic en cinq lignes sans affirmer une cause non vérifiée."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Le test comme contrat",
+     "objectif": "Comprendre ce que le test garantit, ce qu'il estime et ce qu'il ne peut pas garantir. Cible de 3 500 mots.",
+     "sections": [
+      "Structures de test et mesures de procédé",
+      "Test numérique, scan et auto-test intégré",
+      "Test de vitesse, de fuite et de fonction",
+      "Tri des puces en catégories de performance",
+      "Couverture de faute et fautes non couvertes",
+      "Traçabilité du circuit testé au circuit livré"
+     ],
+     "exercices": [
+      "Expliquer pourquoi un circuit peut passer un test fonctionnel mais échouer plus tard en usage réel.",
+      "Dessiner un flux simple de tri en trois catégories à partir de vitesse et de consommation.",
+      "Formuler une phrase prudente sur ce qu'un résultat de test permet d'affirmer."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "La fiabilité dans le temps",
+     "objectif": "Présenter les mécanismes d'usure qui font changer un transistor après sa sortie d'usine. Cible de 3 500 mots.",
+     "sections": [
+      "Dégradation par injection de porteurs chauds",
+      "Dérive de seuil sous contrainte de tension",
+      "Percement progressif de l'isolant de grille",
+      "Électromigration dans les interconnexions",
+      "Température, accélération et profil d'usage",
+      "Fiabilité sans promesse de durée de vie garantie"
+     ],
+     "exercices": [
+      "Relier une hausse de température à une accélération plausible d'un mécanisme d'usure, sans chiffre précis.",
+      "Distinguer une panne immédiate d'une dérive lente de paramètre.",
+      "Écrire une mise en garde sur l'usage d'un test accéléré comme preuve directe de durée de vie réelle."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — Le ralentissement : économie, architecture et matière",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "La loi de Moore comme observation",
+     "objectif": "Replacer la loi de Moore dans son contexte historique et montrer pourquoi elle ne doit pas être lue comme une promesse. Cible de 3 500 mots.",
+     "sections": [
+      "L'observation initiale et son objet précis",
+      "Doublement du nombre de composants et ses réinterprétations",
+      "Nœuds, noms et mesures : la confusion des échelles",
+      "Rétroaction entre densité, coût et marché",
+      "Pourquoi le rythme ralentit sans s'arrêter",
+      "Ce que la loi n'a jamais affirmé"
+     ],
+     "exercices": [
+      "Reformuler l'observation de départ en une phrase qui ne parle ni de vitesse ni de prix.",
+      "Comparer deux interprétations d'un même nœud, l'une géométrique et l'autre fonctionnelle.",
+      "Rédiger un paragraphe qui corrige une idée reçue selon laquelle la loi de Moore serait une garantie."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Le coût du possible",
+     "objectif": "Relier les choix technologiques à l'économie de la fabrication, sans transformer l'analyse en conseil financier. Cible de 3 500 mots.",
+     "sections": [
+      "Le coût d'une usine et la question de l'échelle",
+      "Équipements, outils de mesure et maintenance",
+      "Amortissement, volume et coût par circuit",
+      "Coût d'une étape de lithographie difficile",
+      "Chaîne d'approvisionnement et spécialisation des métiers",
+      "Ce que l'on peut dire d'un coût, et ce que l'on ne peut pas garantir"
+     ],
+     "exercices": [
+      "Décrire qualitativement comment le coût fixe d'une ligne se répartit sur un grand nombre de circuits.",
+      "Expliquer pourquoi une étape plus précise peut coûter plus cher qu'une étape plus lente.",
+      "Lister trois dépendances de la chaîne d'approvisionnement et imaginer l'effet d'une rupture sur la production."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Chiplets et empilement : le processeur devient une assemblée",
+     "objectif": "Explorer les réponses architecturales à la fin de la réduction simple des dimensions, en distinguant pratiques établies et recherches en cours. Cible de 3 500 mots.",
+     "sections": [
+      "Pourquoi découper un grand circuit en morceaux",
+      "Interposeurs et connexions entre puces",
+      "Via traversants et empilement vertical",
+      "Liaison directe entre surfaces et défis thermiques",
+      "Rendement mixte et hétérogénéité des blocs",
+      "Interfaces ouvertes, dépendances et scénarios spéculatifs"
+     ],
+     "exercices": [
+      "Dessiner deux architectures, une monolithe et une en chiplets, puis indiquer où se situent les nouvelles interfaces.",
+      "Expliquer comment le rendement d'un petit bloc peut compenser la complexité d'un assemblage.",
+      "Classer trois scénarios d'empilement selon qu'ils sont déjà industrialisés, en développement ou spéculatifs."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "L'empreinte matérielle et les récits de l'après",
+     "objectif": "Conclure en reliant le processeur à ses consommations matérielles et en proposant une grille de lecture prudente des scénarios futurs. Cible de 3 500 mots.",
+     "sections": [
+      "Eau, énergie et produits chimiques dans la fabrication",
+      "Matières premières, transport et fin de vie",
+      "Empreinte d'un calcul et empreinte d'un objet",
+      "Ce qui ralentit réellement la miniaturisation",
+      "Trois scénarios : continuité, recomposition, rupture",
+      "Méthode finale : distinguer fait, développement et spéculation"
+     ],
+     "exercices": [
+      "Construire un tableau à deux colonnes séparant les coûts visibles d'un circuit des coûts matériels diffus.",
+      "Choisir un scénario d'avenir et lui associer trois signes qui le soutiendraient et trois signes qui l'infirmeraient.",
+      "Rédiger une conclusion personnelle de deux paragraphes en évitant toute promesse de résultat garanti."
+     ]
+    }
+   ]
+  }
+ ]
+}
