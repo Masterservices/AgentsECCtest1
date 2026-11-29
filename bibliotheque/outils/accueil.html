@@ -1,0 +1,100 @@
+<title>Éditions Oussama Ghorbel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout : un portail. En-tête de la maison d'édition, puis une étagère de « dos de livres » : une tranche colorée par édition, qui mène à sa bibliothèque. */
+:root {
+  --bg: #eceeea; --panel: #f8f9f6; --ink: #1c2421; --muted: #5a6560; --line: #d3d8d2;
+  --accent: #2f5d50; --accent-ink: #ffffff; --wait: #8a6d1f;
+  --display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --r: 4px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --panel: #1c2320; --ink: #e6ebe7; --muted: #9aa69f; --line: #2d3632;
+  --accent: #7fb8a6; --accent-ink: #0f1714; --wait: #d9b45a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #141917; --panel: #1c2320; --ink: #e6ebe7; --muted: #9aa69f; --line: #2d3632;
+  --accent: #7fb8a6; --accent-ink: #0f1714; --wait: #d9b45a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; display: grid; gap: 32px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+header { display: grid; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+.eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; }
+header p { margin: 0; max-width: 64ch; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stats b { color: var(--ink); font-weight: 600; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 1.5rem; }
+.groupe { display: grid; gap: 14px; }
+.groupe > p { margin: 0; color: var(--muted); font-size: .92rem; max-width: 70ch; }
+.etagere { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.ed { display: grid; grid-template-columns: 54px minmax(0, 1fr); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; color: inherit; text-decoration: none; }
+a.ed:hover { border-color: var(--accent); }
+a.ed:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dos { background: var(--c1); color: var(--c2); display: flex; align-items: center; justify-content: center; box-shadow: inset -5px 0 0 rgba(0,0,0,.18); }
+.dos span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--display); font-weight: 700; font-size: .95rem; letter-spacing: .04em; white-space: nowrap; }
+.corps { padding: 14px 16px; display: grid; gap: 6px; min-width: 0; align-content: start; }
+.corps h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; line-height: 1.15; }
+.corps p { margin: 0; font-size: .88rem; color: var(--muted); }
+.etat { font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
+.etat.ok { color: var(--accent); }
+.etat.att { color: var(--wait); }
+.num { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: .78rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Maison d'édition · 2026</span>
+    <h1>Éditions Oussama Ghorbel</h1>
+    <p>Chaque édition a sa propre bibliothèque. Choisissez une édition pour voir ses livres, leur note sur 20 et télécharger les PDF. La bibliothèque historique garde les livres publiés avant les éditions.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+  <section class="groupe"><h2>Les éditions</h2><p>Une série de 100 livres par édition. Une édition sans lien est en cours de production.</p><div class="etagere" id="series"></div></section>
+  <section class="groupe"><h2>Collections permanentes</h2><p>Ces collections se trouvent dans la bibliothèque historique.</p><div class="etagere" id="fonds"></div></section>
+  <footer>© 2026 Oussama Ghorbel. Tous droits réservés.</footer>
+</div>
+
+<script>
+// Mettre à jour ici : url = lien de la bibliothèque de l'édition, livres = nombre de livres publiés.
+const SERIES = [
+  { n: 1, nom: "Sésame", obj: "Idées d'entreprise en ligne prêtes à lancer, et comment en vivre.", c1: "#5b3a1e", c2: "#f2dcb3", url: "https://claude.ai/artifact/43BC1doBFzra7VAxZjXYuY", livres: 3 },
+  { n: 2, nom: "Innovation Engine · Étincelle", obj: "Un angle neuf sur un sujet de vie, fabriqué par le moteur d'idées.", c1: "#24453a", c2: "#f0c75e", url: "https://claude.ai/artifact/D3WUtFuhMFtx42kdrHxKK2", livres: 3 },
+  { n: 3, nom: "Prométhée", obj: "L'innovation technologique expliquée avec rigueur.", c1: "#7a2e1f", c2: "#f6dcc8", url: "https://claude.ai/artifact/DTSRyTYhtFTmLpcPW87tyU", livres: 3 },
+  { n: 4, nom: "Chœur", obj: "Des chansons originales pour un public précis.", c1: "#1f3a5f", c2: "#dce6f2", url: "https://claude.ai/artifact/S2VT3X4GSBvJLaWdaxc8Lj", livres: 2 },
+  { n: 5, nom: "Babel", obj: "Des chansons dans une langue inventée.", c1: "#4a2c4f", c2: "#efe2ec", url: "https://claude.ai/artifact/9TA2tKvc4ABLtdcDEZ2fbd", livres: 2 },
+  { n: 6, nom: "Atelier", obj: "Une base de tenues pour l'image et la vidéo IA.", c1: "#3d3a2f", c2: "#ece3c8", url: "https://claude.ai/artifact/7xLoq9NaKtQoM2i35Gp9bz", livres: 3 },
+  { n: 7, nom: "Horizons", obj: "Une base de décors et d'ambiances pour l'IA.", c1: "#14505c", c2: "#d6eef0", url: "https://claude.ai/artifact/T1azSFktQ4DiJoM7PSWFGL", livres: 3 },
+  { n: 8, nom: "Anima", obj: "Personnages et mouvements décrits avec précision, un domaine par livre.", c1: "#3a2b4a", c2: "#e6dcf0", url: "https://claude.ai/artifact/VdbaomJjCA8KAPAYyywXrB", livres: 3 },
+  { n: 9, nom: "Travelling", obj: "Les mouvements de caméra, leur effet et le moment de les utiliser.", c1: "#2b3f63", c2: "#dfe6f2", url: "https://claude.ai/artifact/Wj4pLXS51XEDGJ9RWi5Uoi", livres: 3 },
+  { n: 10, nom: "Charnière", obj: "Vêtements et protections qui ne se déchirent pas aux articulations.", c1: "#5b4a1e", c2: "#efe3bf", url: "https://claude.ai/artifact/5TreCaqkzrzcmDNuMmk1za", livres: 3 },
+  { n: 11, nom: "Panthéon", obj: "Personas fantastiques et héros costumés originaux pour l'IA.", c1: "#2d2a4a", c2: "#e3def6", url: "https://claude.ai/artifact/Py7j7tCobi1rLoV5foFjdV", livres: 2 },
+  { n: 12, nom: "Écrin", obj: "Accessoires de mode pour gadgets, à vendre et à mettre en image.", c1: "#4a3a2d", c2: "#f0e8df", url: "https://claude.ai/artifact/Vobt4w4bs1Crw9arWwrDF8", livres: 3 },
+  { n: 13, nom: "Cadence", obj: "Mouvements de danse, en solo et en groupe, pour la vidéo IA.", c1: "#7a1f4b", c2: "#f5dbe7", url: "https://claude.ai/artifact/18y6yGfELCD58sfepcicmd", livres: 2 },
+  { n: 14, nom: "Vitrine", obj: "Astuces de marketing concrètes, un levier par livre.", c1: "#1f4d3a", c2: "#d9efe4", url: "https://claude.ai/artifact/7pZWTofvHiSb2UhYTRR8NY", livres: 2 },
+  { n: 15, nom: "Lemoon app", obj: "L'étude technique et commerciale de l'application Lemoon, exécutable par une IA.", c1: "#1d2b4a", c2: "#e6ecf7", url: "https://claude.ai/artifact/Mb4TGkEUay7wdFkseZTTbT", livres: 1 },
+];
+const HISTO = "https://claude.ai/artifact/QcemggvA5hWLGW8SwJ3yNf";
+const FONDS = [
+  { nom: "Bibliothèque historique", obj: "Les 236 livres publiés avant les éditions : guides pratiques, livres phares, 100 Innovation Engine d'origine.", c1: "#2f5d50", c2: "#e9efe9", url: HISTO, txt: "236 livres" },
+  { nom: "Passerelle · Мост", obj: "Apprendre une langue par ses 10 000 mots les plus fréquents : russe pour francophones, français pour russophones.", c1: "#8c1f2f", c2: "#f6e9eb", url: HISTO, txt: "20 tomes" },
+  { nom: "Rosette", obj: "Théorie du calcul : ce qui se conserve quand on traduit un modèle de calcul dans un autre.", c1: "#1f3b4d", c2: "#dcebf2", url: HISTO, txt: "5 tomes" },
+];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const carte = (e, num, etat) => {
+  const tag = e.url ? "a" : "div";
+  const href = e.url ? ` href="${esc(e.url)}"` : "";
+  return `<${tag} class="ed"${href} style="--c1:${e.c1};--c2:${e.c2}">
+    <div class="dos" aria-hidden="true"><span>${esc(e.nom.split(" · ").pop())}</span></div>
+    <div class="corps">${num}<h3>${esc(e.nom)}</h3><p>${esc(e.obj)}</p>${etat}</div></${tag}>`;
+};
+document.getElementById("series").innerHTML = SERIES.map((e) => carte(e, `<span class="num">Édition ${e.n}</span>`,
+  e.url ? `<span class="etat ok">${e.livres} livre${e.livres > 1 ? "s" : ""} · ouvrir la bibliothèque →</span>` : `<span class="etat att">Livre 1 en production</span>`)).join("");
+document.getElementById("fonds").innerHTML = FONDS.map((e) => carte(e, "", `<span class="etat ok">${esc(e.txt)} · ouvrir →</span>`)).join("");
+const total = SERIES.reduce((s, e) => s + e.livres, 0);
+document.getElementById("stats").innerHTML = `<span><b>${SERIES.length}</b> éditions</span><span><b>${SERIES.filter((e) => e.url).length}</b> bibliothèques ouvertes</span><span><b>${total}</b> livres dans les éditions</span><span><b>236</b> livres dans la bibliothèque historique</span>`;
+</script>
