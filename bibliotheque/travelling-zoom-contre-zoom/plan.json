@@ -1,0 +1,519 @@
+{
+ "titre": "Le Zoom Compensé",
+ "sous_titre": "L'art de déplacer l'espace sans bouger le sujet — Du tournage réel à la vidéo générée par IA",
+ "bibliographie": [
+  {
+   "auteur": "Joseph V. Mascelli",
+   "titre": "The Five C's of Cinematography",
+   "annee": "1965",
+   "idee": "Les cinq principes fondamentaux de la prise de vue : angles, continuité, montage, gros plans et composition.",
+   "apport": "Cadre méthodologique pour analyser comment le zoom modifie la continuité spatiale et la perception des distances."
+  },
+  {
+   "auteur": "David Bordwell et Kristin Thompson",
+   "titre": "Film Art: An Introduction",
+   "annee": "1979",
+   "idee": "Analyse systématique des choix formels du cinéma : mise en scène, cinematographie, montage, son.",
+   "apport": "Grille d'analyse des fonctions narratives du zoom et de la compression optique dans la construction du sens."
+  },
+  {
+   "auteur": "Blain Brown",
+   "titre": "Cinematography: Theory and Practice",
+   "annee": "2002",
+   "idee": "Synthèse technique et esthétique des choix du directeur de la photographie, de l'exposition aux mouvements.",
+   "apport": "Explication technique des objectifs à focale variable, de la profondeur de champ et de la compression perspective."
+  },
+  {
+   "auteur": "Gustavo Mercado",
+   "titre": "The Filmmaker's Eye: Learning the Rules of Cinematic Composition",
+   "annee": "2010",
+   "idee": "Chaque type de plan et de mouvement sert une intention narrative précise, illustré par des exemples filmiques.",
+   "apport": "Approche par intention dramatique : quand le zoom avant lent crée la tension, quand le zoom compensé révèle la psychologie."
+  },
+  {
+   "auteur": "Steven Katz",
+   "titre": "Film Directing Shot by Shot",
+   "annee": "1991",
+   "idee": "Visualisation préalable du film plan par plan, avec storyboards et choix de focales.",
+   "apport": "Méthode de planification des mouvements de caméra complexes incluant la coordination travelling-zoom."
+  },
+  {
+   "auteur": "Roy Thompson",
+   "titre": "Grammar of the Shot",
+   "annee": "1997",
+   "idee": "Règles grammaticales du montage et du cadrage pour assurer la lisibilité visuelle.",
+   "apport": "Critères de stabilité du centre de gravité et de cohérence des lignes directrices pendant un zoom."
+  },
+  {
+   "auteur": "Christopher Kenworthy",
+   "titre": "Master Shots: 100 Advanced Camera Techniques",
+   "annee": "2009",
+   "idee": "Catalogue de mouvements de caméra avancés avec justification narrative et mise en œuvre technique.",
+   "apport": "Répertoire de combinaisons zoom-travelling et variations de vitesse pour enrichir la bibliothèque de fiches."
+  },
+  {
+   "auteur": "Bruce Block",
+   "titre": "The Visual Story: Creating the Visual Structure of Film, TV and Digital Media",
+   "annee": "2001",
+   "idee": "L'espace, la ligne, la forme, le ton, la couleur, le mouvement et le rythme structurent l'émotion du spectateur.",
+   "apport": "Théorie de l'espace profond vs espace plat : le zoom compensé comme transition contrôlée entre les deux régimes."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Fondements optiques et perceptifs",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "La focale comme langage",
+     "objectif": "Comprendre comment la longueur focale transforme la perception de l'espace, des visages et des distances avant même tout mouvement.",
+     "sections": [
+      "Définition physique de la focale et angle de champ",
+      "Compression téléobjectif vs expansion grand-angle",
+      "Déformation des visages selon la distance et la focale",
+      "Profondeur de champ et isolation du sujet",
+      "Équivalence 35 mm et capteurs numériques",
+      "Perception psychologique : intimité vs distance"
+     ],
+     "exercices": [
+      "Photographier un même visage à 24, 50, 85, 135 mm en ajustant la distance pour conserver la taille du sujet",
+      "Mesurer la distance apparente entre deux objets fixes à trois focales différentes",
+      "Analyser trois portraits célèbres et identifier la focale probable"
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Le zoom mécanique : anatomy d'un objectif à focale variable",
+     "objectif": "Maîtriser le fonctionnement réel d'un zoom optique pour distinguer variation de focale et recadrage numérique.",
+     "sections": [
+      "Architecture d'un zoom : groupes mobiles, came, compensation",
+      "Zoom à pompe vs zoom rotatif",
+      "Ouverture variable vs ouverture constante",
+      "Bague de zoom, bague de mise au point, tirette motorisée",
+      "Parafocalité : garder le point pendant le zoom",
+      "Respiration optique (focus breathing) et ses conséquences"
+     ],
+     "exercices": [
+      "Tester la parafocalité d'un objectif en zoomant sur une mire",
+      "Mesurer la variation d'exposition d'un zoom à ouverture variable",
+      "Identifier la respiration optique sur trois objectifs différents"
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Le recadrage numérique : ce que le zoom n'est pas",
+     "objectif": "Distinguer radicalement zoom optique (changement de perspective) et crop numérique (simple agrandissement).",
+     "sections": [
+      "Recadrage post-production : perte de résolution, pas de changement de perspective",
+      "Zoom numérique en caméra : interpolation et artefacts",
+      "Pourquoi les IA génératives confondent souvent les deux",
+      "Banding, pixelisation, flou sur les dégradés",
+      "Cas limites : capteurs haute résolution et sur-échantillonnage",
+      "Vocabulaire à imposer dans les prompts IA"
+     ],
+     "exercices": [
+      "Comparer un zoom optique 50→100 mm et un crop 2× d'une image 50 mm",
+      "Générer une vidéo IA avec prompt « zoom » puis avec prompt « variation de focale »",
+      "Identifier trois erreurs visuelles typiques du faux zoom IA"
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Perception humaine du mouvement optique",
+     "objectif": "Comprendre pourquoi le cerveau interprète le zoom comme une attention qui se resserre, et le travelling comme un déplacement corporel.",
+     "sections": [
+      "Vision fovéale vs vision périphérique : analogie avec le zoom",
+      "Indicateurs de profondeur : parallaxe, occlusion, gradient de texture",
+      "Pourquoi le zoom compresse la profondeur perçue",
+      "Vertige et malaise : quand l'optique contredit le vestibulaire",
+      "Seuils de perception de la vitesse angulaire",
+      "Attention soutenue et fatigue visuelle"
+     ],
+     "exercices": [
+      "Filmer un couloir en zoom lent et en travelling, faire juger la distance parcourue",
+      "Mesurer le seuil de détection d'un zoom sur fond uniforme",
+      "Tester l'inconfort d'un zoom compensé trop rapide sur cinq sujets"
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Courbes de mouvement : la focale qui glisse",
+     "objectif": "Maîtriser la fonction d'interpolation cubique qui rend le zoom organique au lieu de mécanique.",
+     "sections": [
+      "Équation focale(t) = f0 + (f1 − f0)(3τ² − 2τ³)",
+      "Interprétation : retenue au départ, accélération médiane, stabilisation finale",
+      "Comparaison avec easing linéaire, exponentiel, sinusoïdal",
+      "Durée optimale selon l'amplitude du zoom",
+      "Points d'inflexion et sensation de « respiration »",
+      "Implémentation dans les logiciels de montage et les prompts IA"
+     ],
+     "exercices": [
+      "Tracer la courbe pour un zoom 35→85 mm en 4 secondes",
+      "Comparer cinq courbes d'easing sur un même mouvement",
+      "Ajuster la durée pour qu'un zoom 24→200 mm reste confortable"
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Stabilité du cadre pendant le zoom",
+     "objectif": "Maintenir le sujet centré et les lignes droites pendant la variation de focale.",
+     "sections": [
+      "Centre optique vs centre mécanique de l'objectif",
+      "Dérive du point de vue pendant le zoom",
+      "Lignes de fuite et convergence",
+      "Recadrage compensatoire en post-production",
+      "Stabilisation 5 axes et correction électronique",
+      "Prompts IA : « centre de gravité stable, lignes architecturales maintenues »"
+     ],
+     "exercices": [
+      "Filmer une grille orthogonale en zoom et mesurer la dérive",
+      "Corriger un zoom décentré par recadrage dynamique",
+      "Générer une vidéo IA avec et sans contrainte de stabilité"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Typologie des zooms simples",
+   "chapitres": [
+    {
+     "numero": 7,
+     "titre": "Zoom avant lent : l'attention qui se resserre",
+     "objectif": "Utiliser le zoom avant lent pour guider le regard vers un détail significatif sans brusquerie.",
+     "sections": [
+      "Plage de focales recommandée : 35→70 mm ou 50→100 mm",
+      "Durée type : 6 à 12 secondes",
+      "Intention narrative : révélation, prise de conscience, focalisation",
+      "Sujets privilégiés : visage, objet symbolique, horizon",
+      "Combinaison avec profondeur de champ réduite",
+      "Erreurs : zoom trop rapide, sujet qui sort du cadre, flou de suivi",
+      "Fiche Z-001 : zoom avant lent sur regard"
+     ],
+     "exercices": [
+      "Tourner trois versions d'un zoom avant sur un visage (4s, 8s, 12s) et évaluer l'impact émotionnel",
+      "Générer une vidéo IA avec prompt Z-001 et analyser la courbe de focale",
+      "Identifier cinq films utilisant le zoom avant lent et comparer les intentions"
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Zoom arrière révélateur : dévoiler le contexte",
+     "objectif": "Élargir le champ pour révéler l'environnement, l'isolement ou la menace cachée.",
+     "sections": [
+      "Plage inverse : 100→35 mm ou 85→24 mm",
+      "Révélation spatiale : le sujet n'est pas seul, le lieu est vaste",
+      "Révélation temporelle : retour au présent après un flashback",
+      "Zoom arrière combiné à un travelling avant (paradoxe)",
+      "Gestion de l'arrière-plan qui envahit le cadre",
+      "Fiches Z-002 à Z-004 : zoom arrière sur personnage seul, sur couple, sur paysage"
+     ],
+     "exercices": [
+      "Tourner un zoom arrière révélant un second personnage hors champ",
+      "Comparer l'effet d'un zoom arrière pur vs zoom arrière + travelling avant",
+      "Générer trois variations d'un prompt de zoom arrière révélateur"
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Zoom avant brusque : choc et surprise",
+     "objectif": "Créer un effet de surprise, d'impact ou de violence par un zoom rapide et court.",
+     "sections": [
+      "Durée : 0,3 à 1,5 seconde",
+      "Amplitude : souvent 50→135 mm ou plus",
+      "Usage : réaction, coup, realization soudaine",
+      "Risque de désorientation et nausée",
+      "Version atténuée pour publics sensibles",
+      "Combinaison avec shake de caméra et flash",
+      "Fiches Z-005 à Z-007 : zoom brusque sur visage, sur objet qui tombe, sur porte qui s'ouvre"
+     ],
+     "exercices": [
+      "Tourner un zoom brusque de 0,5 s et le même étiré à 2 s, comparer l'impact",
+      "Créer une version « amplitude réduite » d'un zoom brusque",
+      "Analyser l'usage du zoom brusque dans le cinéma d'action des années 70"
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Zoom pulsé : respiration optique",
+     "objectif": "Utiliser des micro-zooms rythmiques pour créer une sensation de vie, de tension ou d'anxiété.",
+     "sections": [
+      "Amplitude faible : ±5 à ±15 mm autour d'une focale centrale",
+      "Fréquence : 0,2 à 0,5 Hz (une pulsation toutes les 2 à 5 secondes)",
+      "Courbe sinusoïdale plutôt que cubique",
+      "Usage : personnage anxieux, attente, suspense",
+      "Synchronisation avec respiration du personnage ou musique",
+      "Fiches Z-008 à Z-010 : pulsation lente sur visage pensif, pulsation rapide sur personnage traqué"
+     ],
+     "exercices": [
+      "Tourner une scène de 30 secondes avec pulsation optique synchronisée sur la respiration de l'acteur",
+      "Générer une vidéo IA avec prompt de zoom pulsé et vérifier la régularité",
+      "Comparer pulsation optique et pulsation de luminosité sur la même scène"
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Zoom et profondeur de champ : isolation progressive",
+     "objectif": "Combiner variation de focale et variation d'ouverture pour isoler ou réintégrer le sujet dans son environnement.",
+     "sections": [
+      "Zoom avant + ouverture constante : profondeur de champ diminue naturellement",
+      "Zoom avant + fermeture d'ouverture : profondeur de champ stable",
+      "Rack focus pendant le zoom : transfert d'attention",
+      "Bokeh qui change de forme et de taille",
+      "Prompts IA : « profondeur de champ qui se réduit progressivement »",
+      "Fiches Z-011 à Z-013 : zoom avec isolation, zoom avec rack focus, zoom avec bokeh animé"
+     ],
+     "exercices": [
+      "Tourner un zoom 50→100 mm à f/2.8 constant et observer l'évolution du bokeh",
+      "Réaliser un rack focus de l'avant-plan vers le sujet pendant un zoom avant",
+      "Générer une vidéo IA avec prompt spécifiant l'évolution de la profondeur de champ"
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Zoom et déformation des visages",
+     "objectif": "Exploiter ou éviter la déformation des traits selon la focale et la distance.",
+     "sections": [
+      "Grand-angle proche : nez proéminent, oreilles reculées, effet caricatural",
+      "Téléobjectif lointain : visage aplati, oreilles avancées, effet portrait",
+      "Zone neutre : 50 à 85 mm à distance de conversation",
+      "Zoom qui traverse ces zones : déformation évolutive",
+      "Usage expressif : malaise, ivresse, transformation",
+      "Fiches Z-014 à Z-016 : zoom sur visage de 24 à 85 mm, zoom compensé sur visage, zoom arrière sur visage qui se déforme"
+     ],
+     "exercices": [
+      "Photographier un visage à 1 m avec 24, 35, 50, 85, 135 mm en cadrant serré",
+      "Tourner un zoom continu de 24 à 135 mm en reculant pour garder la taille du visage",
+      "Générer une vidéo IA avec prompt spécifiant « déformation progressive du visage »"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Le zoom compensé (dolly zoom)",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Principe du zoom compensé : le sujet stable, le monde qui change",
+     "objectif": "Comprendre la mécanique et l'effet perceptif du dolly zoom : la caméra recule pendant que la focale augmente, ou inversement.",
+     "sections": [
+      "Équation de base : distance × focale = constante pour taille constante du sujet",
+      "Exemple : 2 m à 50 mm → 4 m à 100 mm → 8 m à 200 mm",
+      "Effet visuel : l'arrière-plan se comprime ou se dilate",
+      "Sensation psychologique : vertige, dissociation, révélation",
+      "Historique : Hitchcock, Spielberg, et au-delà",
+      "Pourquoi aucun film n'est cité comme source de plan dans ce livre"
+     ],
+     "exercices": [
+      "Calculer les distances pour un zoom compensé 35→70→140 mm",
+      "Tourner un zoom compensé manuel sur rails et mesurer l'erreur de taille du sujet",
+      "Générer une vidéo IA avec prompt « dolly zoom » et analyser la stabilité du sujet"
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Mise en œuvre technique du zoom compensé réel",
+     "objectif": "Maîtriser le matériel nécessaire pour réaliser un dolly zoom en prise de vue réelle.",
+     "sections": [
+      "Rails de travelling : longueur, stabilité, motorisation",
+      "Tirette pour zoom motorisé : vitesse synchronisée avec le travelling",
+      "Calculateur de vitesse : tableur ou application dédiée",
+      "Répétition et marqueurs au sol",
+      "Assistant caméra pour le suivi de point",
+      "Systèmes tout-en-un : tête motarisée avec zoom intégré"
+     ],
+     "exercices": [
+      "Construire un tableur de calcul de vitesse travelling-zoom pour cinq combinaisons",
+      "Tourner un zoom compensé sur 4 m de rails avec zoom 50→100 mm",
+      "Évaluer la précision de trois systèmes motorisés différents"
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Zoom compensé en vidéo générée par IA",
+     "objectif": "Formuler des prompts qui produisent un vrai dolly zoom et non un simple recadrage.",
+     "sections": [
+      "Vocabulaire IA : « dolly zoom », « vertigo effect », « camera pulls back while zooming in »",
+      "Spécifier la variation de perspective, pas juste la variation de taille",
+      "Prompt négatif : « no digital crop, no simple zoom, no static camera »",
+      "Contrôle de la vitesse et de la courbe",
+      "Limitations actuelles des modèles et workarounds",
+      "Fiches Z-017 à Z-020 : dolly zoom sur personnage debout, assis, de dos, de profil"
+     ],
+     "exercices": [
+      "Générer cinq variations d'un prompt de dolly zoom et évaluer la qualité de la perspective",
+      "Comparer les résultats de trois modèles IA sur le même prompt",
+      "Créer un prompt négatif complet interdisant les artefacts courants"
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Zoom compensé et compression de l'arrière-plan",
+     "objectif": "Exploiter la variation de compression perspective pour créer des effets dramatiques.",
+     "sections": [
+      "Arrière-plan qui se rapproche optiquement (zoom in + dolly out)",
+      "Arrière-plan qui s'éloigne optiquement (zoom out + dolly in)",
+      "Choix du décor : éléments à forte profondeur (couloir, route, forêt)",
+      "Échelle des éléments d'arrière-plan : bâtiments, montagnes, nuages",
+      "Vitesse relative : sujet stable, arrière-plan en mouvement apparent",
+      "Fiches Z-021 à Z-023 : dolly zoom dans couloir, sur route, devant façade"
+     ],
+     "exercices": [
+      "Tourner un dolly zoom dans un couloir avec portes latérales comme repères",
+      "Mesurer la variation de taille apparente d'un bâtiment à l'arrière-plan",
+      "Générer une vidéo IA avec prompt spécifiant « arrière-plan qui se comprime »"
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Zoom compensé et émotion : vertige, révélation, dissociation",
+     "objectif": "Associer le dolly zoom à des intentions narratives précises et éviter la gratuité.",
+     "sections": [
+      "Vertige physique : acrophobie, chute imminente, déséquilibre",
+      "Révélation psychologique : prise de conscience, souvenir refoulé",
+      "Dissociation : déréalisation, choc traumatique, transe",
+      "Amplitude et durée selon l'intensité émotionnelle",
+      "Version à amplitude réduite pour publics sensibles",
+      "Combinaison avec son design : basse fréquences, silence, battement de cœur"
+     ],
+     "exercices": [
+      "Tourner trois dolly zooms d'amplitudes différentes sur la même scène de révélation",
+      "Faire évaluer l'intensité émotionnelle par dix spectateurs",
+      "Créer une version « amplitude réduite » d'un dolly zoom intense"
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Erreurs fréquentes du zoom compensé et comment les éviter",
+     "objectif": "Identifier et corriger les défauts visuels qui trahissent un dolly zoom mal exécuté ou mal généré.",
+     "sections": [
+      "Sujet qui change de taille : erreur de synchronisation",
+      "Flou de mise au point erratique : suivi de point défaillant",
+      "Visage qui se dilate ou se comprime : mauvaise distance de départ",
+      "Arrière-plan qui grandit avec le sujet : confusion zoom/dolly",
+      "Respiration de l'image : instabilité de la courbe",
+      "Banding sur les dégradés : compression vidéo ou génération IA",
+      "Prompt négatif complet pour IA"
+     ],
+     "exercices": [
+      "Analyser dix dolly zooms ratés et identifier l'erreur principale",
+      "Corriger un dolly zoom avec dérive de taille par recadrage dynamique",
+      "Générer une vidéo IA avec prompt négatif étendu et vérifier l'absence d'artefacts"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Combinaisons avancées et narration",
+   "chapitres": [
+    {
+     "numero": 19,
+     "titre": "Zoom combiné au travelling latéral",
+     "objectif": "Explorer les combinaisons de zoom avec des mouvements de caméra non axiaux.",
+     "sections": [
+      "Travelling latéral + zoom avant : suivi de personnage qui avance",
+      "Travelling latéral + zoom arrière : révélation du contexte pendant le déplacement",
+      "Courbes de vitesse indépendantes pour travelling et zoom",
+      "Stabilisation et parallélisme des lignes",
+      "Usage narratif : course-poursuite, exploration, découverte",
+      "Fiches Z-024 à Z-026 : travelling latéral avec zoom sur piéton, sur véhicule, sur foule"
+     ],
+     "exercices": [
+      "Tourner un travelling latéral de 5 m combiné à un zoom 35→70 mm",
+      "Synchroniser les courbes de vitesse pour un effet de glissement fluide",
+      "Générer une vidéo IA avec prompt spécifiant travelling latéral et zoom simultanés"
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Zoom combiné au panoramique",
+     "objectif": "Utiliser le zoom pendant un panoramique pour recadrer et réorienter l'attention.",
+     "sections": [
+      "Panoramique horizontal + zoom avant : recentrage sur nouveau sujet",
+      "Panoramique vertical + zoom arrière : révélation de hauteur",
+      "Vitesse angulaire vs vitesse de zoom : coordination",
+      "Lignes de fuite qui pivotent et se compriment",
+      "Usage : dialogue champ-contrechamp en un seul plan, découverte d'un paysage",
+      "Fiches Z-027 à Z-029 : panoramique avec zoom sur dialogue, sur paysage, sur action sportive"
+     ],
+     "exercices": [
+      "Tourner un panoramique de 90° avec zoom 50→100 mm pour suivre un personnage qui s'éloigne",
+      "Calculer la vitesse de zoom pour compenser l'éloignement pendant le panoramique",
+      "Générer une vidéo IA avec prompt de panoramique et zoom combinés"
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Zoom et steadicam : fluidité organique",
+     "objectif": "Intégrer le zoom dans des mouvements de caméra stabilisés pour un effet immersif.",
+     "sections": [
+      "Steadicam + zoom : opérateur qui marche et zoome",
+      "Gimbal motorisé + zoom télécommandé",
+      "Respiration de l'opérateur et micro-mouvements",
+      "Zoom lent pendant un long plan-séquence",
+      "Usage : subjectivité, rêve, mémoire",
+      "Fiches Z-030 à Z-032 : steadicam avec zoom dans escalier, dans foule, dans forêt"
+     ],
+     "exercices": [
+      "Tourner un plan-séquence de 60 secondes en steadicam avec trois zooms lents",
+      "Évaluer la stabilité d'un zoom sur gimbal vs sur steadicam",
+      "Générer une vidéo IA avec prompt de steadicam et zoom organique"
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Zoom et montage : continuité et rupture",
+     "objectif": "Intégrer le zoom dans la grammaire du montage pour créer du rythme et du sens.",
+     "sections": [
+      "Cut sur zoom : interruption brutale du mouvement",
+      "Zoom in → cut → zoom out : ellipse temporelle",
+      "Zoom compensé comme transition entre deux espaces mentaux",
+      "Raccord de focale entre deux plans",
+      "Rythme : zoom lents pour contemplation, zooms rapides pour action",
+      "Fiches Z-033 à Z-035 : zoom in cut zoom out, zoom compensé transition, raccord focale"
+     ],
+     "exercices": [
+      "Monter une séquence de trois plans avec zoom in, cut, zoom out",
+      "Créer une transition par zoom compensé entre deux lieux différents",
+      "Analyser le rythme d'une scène avec cinq zooms de durées variées"
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Zoom et son : synchronisation sensorielle",
+     "objectif": "Renforcer l'impact du zoom par un design sonore cohérent.",
+     "sections": [
+      "Zoom avant + son qui se rapproche (augmentation de volume, réverbération réduite)",
+      "Zoom compensé + basse fréquences ou infrabasses",
+      "Silence pendant le zoom : concentration de l'attention",
+      "Battement de cœur ou respiration synchronisés au zoom pulsé",
+      "Musique : crescendo sur zoom avant, decrescendo sur zoom arrière",
+      "Fiches Z-036 à Z-038 : zoom avec design sonore complet"
+     ],
+     "exercices": [
+      "Créer un design sonore pour un zoom avant de 8 secondes sur un visage",
+      "Synchroniser un zoom pulsé avec une piste de battement de cœur",
+      "Comparer l'impact émotionnel d'un zoom compensé avec et sans infrabasses"
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Bibliothèque de 40 fiches : mode d'emploi",
+     "objectif": "Utiliser les fiches Z-001 à Z-040 comme catalogue de référence pour tournage réel et génération IA.",
+     "sections": [
+      "Structure d'une fiche : mouvement, focales, vitesse, durée, sujet, intention, prompt, prompt négatif",
+      "Index par intention narrative",
+      "Index par amplitude de focale",
+      "Index par durée",
+      "Adaptation des fiches pour différents modèles IA",
+      "Combinaison de fiches pour créer des séquences complexes"
+     ],
+     "exercices": [
+      "Sélectionner cinq fiches pour une scène de révélation et les enchaîner",
+      "Adapter une fiche pour un modèle IA spécifique en modifiant le vocabulaire",
+      "Créer une fiche personnalisée à partir de la structure fournie"
+     ]
+    }
+   ]
+  }
+ ]
+}
