@@ -97,7 +97,14 @@ def _braced_commands(tex):
 
 
 def adapt(tex):
-    tex = _braced_commands(tex.strip())
+    tex = re.sub(r"\\sqrt\s*(\d+|[A-Za-z])", r"\\sqrt{\1}", tex.strip())   # \sqrt2 -> \sqrt{2}
+    tex = re.sub(r"\\boxed\{", "{", tex)                                    # \boxed non pris en charge
+    tex = re.sub(r"\\implies", r"\\Rightarrow", tex)
+    tex = re.sub(r"\\iff", r"\\Leftrightarrow", tex)
+    tex = re.sub(r"\\[td]frac", r"\\frac", tex)
+    tex = re.sub(r"\\frac\s*(\d)\s*(\d)", r"\\frac{\1}{\2}", tex)            # \frac12 -> \frac{1}{2}
+    tex = re.sub(r"\\[;:,!]|\\quad|\\qquad", " ", tex)                     # espacements fins
+    tex = _braced_commands(tex)
     for pattern, repl in _SIMPLE:
         tex = re.sub(pattern, repl, tex)
     return re.sub(r"\s+", " ", tex).strip()

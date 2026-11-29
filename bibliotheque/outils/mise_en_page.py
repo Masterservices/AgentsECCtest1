@@ -586,10 +586,17 @@ def no_header_footer(canvas, doc):
 
 # ─── Lecture fichier ─────────────────────────────────────────────────────────
 
+def normalise_maths(text: str) -> str:
+    """\\( … \\) -> $…$ et \\[ … \\] -> $$…$$ : le moteur de formules ne lit que les dollars."""
+    text = re.sub(r'\\\[(.+?)\\\]', lambda m: '\n$$' + m.group(1).strip() + '$$\n', text, flags=re.S)
+    text = re.sub(r'\\\((.+?)\\\)', lambda m: '$' + m.group(1).strip() + '$', text, flags=re.S)
+    return text
+
+
 def read_file_safe(path: str) -> str:
     try:
         with open(path, 'r', encoding='utf-8', errors='replace') as f:
-            return f.read()
+            return normalise_maths(f.read())
     except Exception as e:
         print(f"\u26a0 Erreur lecture {path} : {e}", file=sys.stderr)
         return ""
