@@ -112,7 +112,32 @@ def format_champs(cfg):
     return champs, ar
 
 
-def valide(c, ar, trad=True):
+VOY = set('aeiouyɛɔœøəɑɐæɪʊʏɨʉɯɤʌɒɜɞɘɵ')
+
+
+def rime(api):
+    """Rime d'un vers d'après son API : dernière voyelle (nasale comprise) et consonnes qui suivent."""
+    s = re.sub(r"[/ˈˌ.,;:!?«»'’‿\-\s]+$", '', api.strip().rstrip('/').strip())
+    s = re.sub(r"[ˈˌ‿]", '', s)
+    i = len(s) - 1
+    while i >= 0 and s[i] not in VOY:
+        i -= 1
+    if i < 0:
+        return ''
+    j = i
+    while j > 0 and (s[j - 1] in VOY or s[j] == '\u0303' or s[j - 1] == '\u0303'):
+        j -= 1
+    return s[j:].replace('ɑ̃', 'ã').replace('ɛ̃', 'ẽ')
+
+
+def taux_rimes(vers):
+    """Part des vers dont la rime revient dans un vers voisin (1 ou 2 vers avant ou après)."""
+    R = [rime(v.get('api', '')) for v in vers]
+    ok = sum(1 for k, r in enumerate(R) if r and any(0 <= k + d < len(R) and R[k + d] == r for d in (-2, -1, 1, 2)))
+    return ok / max(1, len(R))
+
+
+def valide(c, ar, trad=True, rimes=0):
     """Rend None si la chanson est bonne, sinon le motif du refus."""
     try:
         if not (c.get('titre') and c.get('titre_fr')):
@@ -134,6 +159,8 @@ def valide(c, ar, trad=True):
             return f'{manque} vers sans latin, API ou traduction'
         if ar and sum(1 for v in vers if not ARABE.search(v.get('arabe', ''))) > 1:
             return 'vers sans écriture arabe'
+        if rimes and taux_rimes(vers) < rimes:
+            return f'rimes faibles ({taux_rimes(vers):.0%})'
         if CJK.search(json.dumps(c, ensure_ascii=False)):
             return 'caractères chinois'
         return None
@@ -167,7 +194,7 @@ Réponds UNIQUEMENT avec un JSON : liste de {len(reste)} objets de la forme {jso
             try:
                 L = json_de(appel(msg))
                 for idee, c in zip(reste, L):
-                    motif = valide(c, ar, not cfg.get('sans_traduction'))
+                    motif = valide(c, ar, not cfg.get('sans_traduction'), cfg.get('rimes_min', 0))
                     if motif is None:
                         c['theme'] = idee.get('theme', '')
                         gardees[idee['titre']] = c
