@@ -1,0 +1,556 @@
+{
+ "titre": "Serrures sans magie",
+ "sous_titre": "Serrures et clés : la cryptographie comme mécanisme de confiance, de l'entropie aux preuves et à la migration post-quantique — Collection « Prométhée »",
+ "bibliographie": [
+  {
+   "auteur": "David Kahn",
+   "titre": "The Codebreakers: The Story of Secret Writing",
+   "annee": "1967",
+   "idee": "Une fresque historique des écritures secrètes, des chiffres antiques aux machines du XXe siècle.\nLa cryptologie y apparaît comme une suite d'ingénieries et d'erreurs, jamais comme un don mystérieux.",
+   "apport": "Nous retenons le refus du mystère : chaque serrure sera expliquée par des gestes, des règles et des pannes, avec des adultes fictifs."
+  },
+  {
+   "auteur": "Bruce Schneier",
+   "titre": "Applied Cryptography: Protocols, Algorithms, and Source Code in C",
+   "annee": "1994 (2e éd. 1996)",
+   "idee": "Un catalogue systématique des algorithmes et des protocoles, attentif aux modes d'emploi et aux pièges.\nLa sécurité y naît de la combinaison de primitives simples et de procédures exactes.",
+   "apport": "Nous gardons la taxonomie des mécanismes et le goût des protocoles en phases, mais nous remplaçons les recettes par des raisonnements vérifiables."
+  },
+  {
+   "auteur": "Alfred J. Menezes, Paul C. van Oorschot, Scott A. Vanstone",
+   "titre": "Handbook of Applied Cryptography",
+   "annee": "1996",
+   "idee": "Une référence rigoureuse qui définit précisément primitives, hypothèses et complexités.\nElle sépare ce qui est démontré, ce qui est conjecturé et ce qui est observé en pratique.",
+   "apport": "Nous adoptons le vocabulaire et la discipline des définitions, ainsi que l'usage d'ordres de grandeur plutôt que de chiffres non vérifiables."
+  },
+  {
+   "auteur": "Ross Anderson",
+   "titre": "Security Engineering: A Guide to Building Dependable Distributed Systems",
+   "annee": "2001",
+   "idee": "Une ingénierie de la sécurité qui intègre organisations et incitations dans le modèle de menace.\nLes défaillances y sont étudiées comme des systèmes, pas comme des fautes individuelles.",
+   "apport": "Nous retenons l'attention portée à la gestion des clés, au stockage des secrets et aux erreurs d'usage, sans glisser vers le marché."
+  },
+  {
+   "auteur": "Bruce Schneier",
+   "titre": "Secrets and Lies: Digital Security in a Networked World",
+   "annee": "2000",
+   "idee": "La sécurité est présentée comme une gestion de risques et de confiance, non comme une liste de produits.\nL'auteur insiste sur la différence entre ce que l'on croit et ce que l'on peut démontrer.",
+   "apport": "Nous conservons le cadre risque/confiance et la prudence rhétorique : aucune promesse de sécurité absolue."
+  },
+  {
+   "auteur": "Jonathan Katz, Yehuda Lindell",
+   "titre": "Introduction to Modern Cryptography",
+   "annee": "2007 (2e éd. 2015)",
+   "idee": "Une introduction formelle où chaque primitive est définie par une expérience et une garantie.\nLes preuves de sécurité et les hypothèses sont au centre de l'exposition.",
+   "apport": "Nous reprenons la distinction entre garantie démontrée et intuition, et la présentation mesurée des preuves à divulgation nulle."
+  },
+  {
+   "auteur": "Douglas R. Stinson",
+   "titre": "Cryptography: Theory and Practice",
+   "annee": "1995",
+   "idee": "Un traité mathématique couvrant chiffrements, fonctions de hachage, secret partagé et protocoles.\nIl donne des fondations combinatoires et algébriques sans dépendance à une application commerciale.",
+   "apport": "Nous gardons l'angle mathématique : groupes, collisions, exposants discrets et partage de secrets."
+  },
+  {
+   "auteur": "Wade Trappe, Lawrence C. Washington",
+   "titre": "Introduction to Cryptography with Coding Theory",
+   "annee": "2002",
+   "idee": "Une introduction qui relie arithmétique modulaire, théorie des codes et constructions cryptographiques.\nLes exemples numériques rendent tangibles les notions de groupe et de logarithme discret.",
+   "apport": "Nous empruntons la pédagogie des petits exemples calculables avant les ordres de grandeur."
+  },
+  {
+   "auteur": "Lawrence C. Washington",
+   "titre": "Elliptic Curves: Number Theory and Cryptography",
+   "annee": "2003 (2e éd. 2008)",
+   "idee": "Un ouvrage consacré aux courbes elliptiques, de la théorie des nombres aux protocoles.\nIl montre comment une loi de groupe sur une courbe remplace une loi modulo un premier.",
+   "apport": "Nous retenons la comparaison des tailles de clés et la prudence vis-à-vis des paramètres choisis localement."
+  },
+  {
+   "auteur": "Oded Goldreich",
+   "titre": "Foundations of Cryptography, Volume 1: Basic Tools",
+   "annee": "2001",
+   "idee": "Une fondation théorique qui formalise les primitives et les preuves de sécurité.\nLe traitement des preuves à divulgation nulle y est particulièrement rigoureux.",
+   "apport": "Nous simplifions ces exigences pour un lecteur curieux sans en trahir le sens : complétude, solidité, divulgation nulle."
+  },
+  {
+   "auteur": "Jean-Philippe Aumasson",
+   "titre": "Serious Cryptography: A Practical Introduction to Modern Encryption",
+   "annee": "2017",
+   "idee": "Une présentation moderne des primitives réellement employées : chiffrement authentifié, hachage, dérivation.\nElle insiste sur les attaques génériques et les erreurs d'usage plutôt que sur la théorie pure.",
+   "apport": "Nous retenons le primat du chiffrement authentifié, du nonce et de la séparation des contextes."
+  },
+  {
+   "auteur": "Niels Ferguson, Bruce Schneier, Tadayoshi Kohno",
+   "titre": "Cryptography Engineering: Design Principles and Practical Applications",
+   "annee": "2010",
+   "idee": "Un guide de conception qui part des objectifs et des contraintes d'ingénierie.\nIl explique pourquoi les détails d'implémentation et la gestion des clés comptent autant que l'algorithme.",
+   "apport": "Nous gardons l'esprit d'atelier : spécifier, dériver, vérifier, puis documenter les hypothèses."
+  },
+  {
+   "auteur": "Johannes Buchmann, Jintai Ding (dir.)",
+   "titre": "Post-Quantum Cryptography",
+   "annee": "2009",
+   "idee": "Un recueil de pistes pour la cryptographie post-quantique au moment où les candidats étaient encore nombreux.\nIl donne un cadre utile pour comparer familles et hypothèses.",
+   "apport": "Nous l'utilisons comme jalon historique : distinguer ce qui a été standardisé, ce qui reste évalué et ce qui est spéculatif, sans figer les statuts."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Fondations : qu'est-ce qu'une serrure sans gardien ?",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Une serrure n'est pas un secret, c'est une relation",
+     "objectif": "Objectif (3 500 mots) : installer le vocabulaire de la confiance vérifiable et refuser toute promesse d'absolu.",
+     "sections": [
+      "La confiance comme propriété vérifiable, pas comme vertu",
+      "Alice, Bob et l'adversaire : trois rôles, pas trois héros",
+      "Ce que l'on protège : confidentialité, intégrité, authenticité, fraîcheur",
+      "Établi, en développement, spéculatif : la carte des régimes",
+      "La mécanique et ses limites : du loquet au bit",
+      "Lire une garantie cryptographique sans exiger une certitude totale"
+     ],
+     "exercices": [
+      "Reformuler trois scénarios de la ville fictive de Verrières en propriétés : confidentialité, intégrité, authenticité, fraîcheur.",
+      "Repérer dans un texte de vulgarisation une affirmation de sécurité absolue et la réécrire sous forme de borne prudente.",
+      "Dresser le tableau établi / en développement / spéculatif pour une technique décrite dans le chapitre."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Bits, groupes et fonctions : le minimum mathématique",
+     "objectif": "Objectif (3 500 mots) : donner au lecteur le bagage mathématique suffisant pour lire la suite sans raccourci mystérieux.",
+     "sections": [
+      "Alphabets, bits et octets : compter sans se tromper",
+      "Fonctions, injections, surjections et collisions",
+      "Groupes finis et lois de composition : l'exemple des restes modulo n",
+      "Ordres, sous-groupes et générateurs",
+      "Notation employée dans l'ouvrage et conventions de lecture",
+      "Ce que la théorie énonce et ce qu'elle ne dit pas du déploiement"
+     ],
+     "exercices": [
+      "Vérifier qu'une loi donnée sur les restes modulo 7 forme un groupe et identifier l'ordre d'un élément.",
+      "Montrer qu'une fonction d'un ensemble fini vers un ensemble plus petit ne peut pas être injective.",
+      "Traduire une phrase courante en notation $f: X \\to Y$ et commenter les deux ensembles."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Entropie : mesurer ce que l'adversaire ne sait pas",
+     "objectif": "Objectif (3 500 mots) : relier surprises, devinettes et ordres de grandeur à la longueur réelle d'un secret.",
+     "sections": [
+      "Surprise, entropie de Shannon et incertitude résiduelle",
+      "Entropie par lettre, par mot, par secret entier",
+      "Deviner, épuiser, réutiliser : trois attaques distinctes",
+      "Échelles utiles : $2^{40}$, $2^{80}$, $2^{128}$",
+      "Sources physiques, biais et extracteurs : principes seulement",
+      "L'entropie n'est pas la longueur : le piège des phrases familières"
+     ],
+     "exercices": [
+      "Estimer l'entropie d'un secret formé de quatre mots tirés d'une liste de 2 000 mots.",
+      "Comparer 60 bits d'entropie et 60 caractères d'un texte quotidien.",
+      "Calculer le nombre moyen d'essais avant succès pour un secret uniforme sur $2^{40}$ valeurs."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le triangle des garanties : adversaire, coût, erreur",
+     "objectif": "Objectif (3 500 mots) : apprendre à énoncer une garantie avec son modèle d'adversaire et sa marge d'erreur.",
+     "sections": [
+      "Adversaire passif, actif, adaptatif : trois mondes différents",
+      "Sécurité calculatoire et sécurité informationnelle : deux régimes",
+      "Avantage de l'adversaire et négligeabilité",
+      "Réductions : pourquoi une preuve ne prouve pas tout",
+      "Hypothèses cachées : aléa, matériel, implémentation",
+      "Vocabulaire prudent : ce que l'ouvrage s'interdit d'écrire"
+     ],
+     "exercices": [
+      "Écrire une borne d'avantage sous la forme $Adv$ ≤ ε et expliquer le sens de ε.",
+      "Repérer l'hypothèse cachée dans une affirmation du type « même un adversaire omniscient ».",
+      "Distinguer une preuve de sécurité d'une assurance de déploiement en trois lignes."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Symétrie : la même clé de part et d'autre",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Chiffrement symétrique : $c = E_k(m)$ et $m = D_k(c)$",
+     "objectif": "Objectif (3 500 mots) : expliquer la mécanique du chiffrement symétrique et pourquoi le chiffre seul ne suffit pas.",
+     "sections": [
+      "La même clé, deux directions : définition et lecture des formules",
+      "Chiffrements par blocs et par flux : deux mécaniques",
+      "Modes d'opération et répétition de blocs",
+      "Valeurs d'initialisation et nonces : la fraîcheur comme ingrédient",
+      "Chiffrement authentifié : ajouter une étiquette au chiffré",
+      "Ce qui est établi et ce qui demande un choix délibéré"
+     ],
+     "exercices": [
+      "Montrer qu'un bloc répété donne le même chiffré dans un mode déterministe.",
+      "Expliquer pourquoi réutiliser un nonce avec une même clé change la garantie.",
+      "Choisir un mode pour un fichier de registre et justifier le choix en trois lignes."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "La clé secrète : génération, durée de vie, rotation",
+     "objectif": "Objectif (3 500 mots) : suivre une clé de sa naissance à sa destruction sans jargon commercial.",
+     "sections": [
+      "Naître d'une source d'aléa : la naissance d'une clé",
+      "Durée de vie, usage unique, dérivation et séparation des rôles",
+      "Rotation et révocation : deux gestes différents",
+      "Copies, sauvegardes et restes dans la mémoire",
+      "Petits secrets et grands secrets : le passage par mot de passe",
+      "Checklist d'un cycle de vie écrit pour un atelier fictif"
+     ],
+     "exercices": [
+      "Décrire le cycle de vie complet d'une clé de session dans l'atelier de la Lanterne.",
+      "Décider quelles copies d'une clé sont nécessaires et lesquelles deviennent des risques.",
+      "Écrire une règle de séparation entre clé de chiffrement et clé de signature."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Échanger une clé sans la dire : du canal au protocole",
+     "objectif": "Objectif (3 500 mots) : comprendre ce qu'un échange apporte et ce qu'il ne peut pas apporter seul.",
+     "sections": [
+      "Le problème de la rencontre préalable",
+      "Canaux authentifiés et canaux publics",
+      "Accord de clé et transport de clé : ne pas confondre",
+      "Secrets partagés, secrets pré-installés et tiers limité",
+      "Échange symétrique assisté par un registre fictif",
+      "Ce que l'échange règle et ce qu'il laisse ouvert"
+     ],
+     "exercices": [
+      "Dessiner le schéma d'un échange avec un serveur de registre fictif et annoter les flux.",
+      "Identifier le point exact où une substitution peut intervenir.",
+      "Reformuler en une phrase la différence entre accord et transport de clé."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Dériver et séparer : faire plusieurs clés d'un peu d'aléa",
+     "objectif": "Objectif (3 500 mots) : présenter la dérivation comme un outil de séparation, jamais comme une source d'entropie.",
+     "sections": [
+      "D'une graine à plusieurs clés : le principe de dérivation",
+      "Fonctions de dérivation et salage : rôle et limites",
+      "Séparer les contextes : domaine d'usage et étiquettes",
+      "Mots de passe lents par conception : coût et patience",
+      "Hiérarchies de clés dans un cabinet d'archivistes fictif",
+      "Ce qui reste impossible : fabriquer de l'entropie par magie"
+     ],
+     "exercices": [
+      "Dériver trois clés distinctes d'une même graine à l'aide d'étiquettes différentes.",
+      "Expliquer pourquoi un sel n'est pas nécessairement un secret.",
+      "Comparer le coût d'un étirement volontaire et le coût d'une recherche hors ligne."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Atelier symétrique : de la boîte aux lettres au fichier reçu",
+     "objectif": "Objectif (3 500 mots) : intégrer clé, mode, nonce, étiquette et vérification dans un scénario unique.",
+     "sections": [
+      "Scénario : la boîte aux lettres de la Lanterne",
+      "Choisir clé, mode, nonce et étiquette de contexte",
+      "Décrire le format du message envoyé",
+      "Détecter une altération avant de déchiffrer",
+      "Journal, horodatage et fraîcheur locale",
+      "Ce que l'atelier démontre et ce qu'il ne démontre pas"
+     ],
+     "exercices": [
+      "Écrire en dix lignes le pseudo-code d'envoi et de réception.",
+      "Introduire une faute dans le message et prévoir la réaction du récepteur.",
+      "Rédiger un rapport d'incident d'une page sans nommer de produit réel."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Empreintes : hacher pour reconnaître, pas pour cacher",
+   "chapitres": [
+    {
+     "numero": 10,
+     "titre": "$h = H(m)$ : la fonction de hachage comme outil de reconnaissance",
+     "objectif": "Objectif (3 500 mots) : définir l'empreinte et ses trois résistances sans surestimer sa taille.",
+     "sections": [
+      "Une fonction courte, déterministe et publique",
+      "Résistance aux préimages et aux secondes préimages",
+      "Résistance aux collisions : le paradoxe des anniversaires",
+      "Taille de sortie et taille de la source",
+      "Empreinte d'un fichier et empreinte d'un message",
+      "Ce que l'empreinte ne révèle pas et ce qu'elle trahit"
+     ],
+     "exercices": [
+      "Estimer l'ordre de grandeur d'une collision pour $2^{24}$ messages et $2^{128}$ empreintes.",
+      "Distinguer préimage, seconde préimage et collision dans trois exemples.",
+      "Expliquer pourquoi une empreinte courte ne peut pas identifier de façon unique un long texte."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Détecter l'altération : empreinte, clé et contexte",
+     "objectif": "Objectif (3 500 mots) : séparer hachage public et empreinte avec clé, puis lier le tout au contexte.",
+     "sections": [
+      "Comparer deux empreintes : le geste minimal",
+      "Pourquoi $H(m)$ seul ne prouve rien contre un adversaire actif",
+      "Code d'authentification de message : une empreinte avec clé",
+      "Lier l'étiquette au destinataire, au protocole et à la version",
+      "Longueur de l'étiquette et risque de confusion",
+      "Confidentialité, intégrité, authenticité : trois cases distinctes"
+     ],
+     "exercices": [
+      "Fabriquer un scénario où $H(m)$ est remplacé en même temps que le message.",
+      "Écrire $t = MAC_k(m || contexte)$ et commenter chaque terme.",
+      "Décider où placer la vérification, avant ou après le déchiffrement, et justifier."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Hacher dans les protocoles : engagement, sel, mémoire",
+     "objectif": "Objectif (3 500 mots) : montrer comment une empreinte sert à cacher provisoirement, à saler et à vérifier par morceaux.",
+     "sections": [
+      "Engagement : cacher puis révéler une valeur",
+      "Salage des registres de secrets",
+      "Arbres d'empreintes et vérification partielle : principe",
+      "Chaînes d'empreintes et journal d'atelier",
+      "Hachage et stockage : une empreinte n'est pas une copie",
+      "Limites : collisions théoriques et collisions réellement exploitées"
+     ],
+     "exercices": [
+      "Construire un engagement en deux phases avec une valeur fictive.",
+      "Vérifier une branche d'arbre d'empreintes sur un exemple à quatre feuilles.",
+      "Expliquer pourquoi changer le sel réduit l'intérêt d'une table de correspondance."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Résistance et migration des fonctions d'empreinte",
+     "objectif": "Objectif (3 500 mots) : situer les familles d'empreintes dans le temps et préparer une transition sans annonce fracassante.",
+     "sections": [
+      "Familles d'empreintes et générations : vue d'ensemble",
+      "Ce qui a été affaibli, ce qui reste recommandé, ce qui est projeté",
+      "Longueur de sortie et marges de sécurité",
+      "Agilité cryptographique : changer d'empreinte sans tout casser",
+      "Coexistence et transition dans un registre fictif",
+      "Spéculation à éviter : annonces de cassage non vérifiées"
+     ],
+     "exercices": [
+      "Planifier la transition d'une ancienne empreinte vers une nouvelle en quatre étapes.",
+      "Évaluer l'effet d'une sortie de 160 bits sur une marge visée de 80 bits.",
+      "Rédiger une note de cadrage distinguant fait établi, évaluation et rumeur."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Atelier d'intégrité : du fichier au registre",
+     "objectif": "Objectif (3 500 mots) : mettre en pratique calcul, conservation et vérification des empreintes dans un建档 fictif.",
+     "sections": [
+      "Scénario : archives d'un atelier coopératif",
+      "Calculer, étiqueter et conserver les empreintes",
+      "Vérification périodique et coût de la vérification",
+      "Horodatage et ordre des événements",
+      "Que faire lors d'une empreinte inattendue",
+      "Bilan : ce que l'atelier a gagné et ce qu'il a supposé"
+     ],
+     "exercices": [
+      "Écrire la procédure de vérification en cinq étapes.",
+      "Simuler une divergence et proposer une investigation méthodique.",
+      "Chiffrer en ordre de grandeur le coût de vérification pour mille documents."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Clé publique : deux clés, une relation mathématique",
+   "chapitres": [
+    {
+     "numero": 15,
+     "titre": "La clé publique comme serrure ouverte, la clé privée comme secret",
+     "objectif": "Objectif (3 500 mots) : dissiper la confusion entre chiffrement public et signature privée.",
+     "sections": [
+      "Deux clés liées, une direction facile, une direction difficile",
+      "Fonctions à sens unique avec trappe : l'idée sans mystique",
+      "Chiffrement public et signature privée : deux usages distincts",
+      "Public ne veut pas dire sans importance : la question de l'authenticité",
+      "Le registre de clés comme chaîne de confiance limitée",
+      "Ce que la dissymétrie apporte et ce qu'elle coûte"
+     ],
+     "exercices": [
+      "Décrire un scénario où une clé publique frauduleuse suffit à tromper les participants.",
+      "Choisir entre chiffrement et signature pour trois besoins distincts.",
+      "Expliquer en quatre phrases le rôle d'une autorité de registre fictive."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Exposants discrets : $y = g^x$ dans un groupe fini",
+     "objectif": "Objectif (3 500 mots) : rendre tangible le problème du logarithme discret et l'accord de clé qui en découle.",
+     "sections": [
+      "Le groupe multiplicatif modulo un premier",
+      "Puissances, ordres et générateurs",
+      "Problème du logarithme discret : énoncé et difficulté",
+      "Accord de clé : construire un secret commun sans le transmettre",
+      "Sous-groupes et paramètres : pourquoi la taille du groupe compte",
+      "Établi, évalué, spéculatif : l'état des hypothèses"
+     ],
+     "exercices": [
+      "Calculer les puissances de 3 modulo 11 et identifier l'ordre obtenu.",
+      "Reconstituer un accord de clé entre deux intervenants avec de petits nombres.",
+      "Comparer en ordres de grandeur la difficulté selon la taille du groupe."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Courbes elliptiques : la même idée sur un autre terrain",
+     "objectif": "Objectif (3 500 mots) : expliquer la loi de groupe sur une courbe et comparer les tailles de clés.",
+     "sections": [
+      "Points, addition et loi de groupe sur une courbe",
+      "Doublement et additions répétées : la puissance comme parcours",
+      "Logarithme discret sur courbe : autre sol, même question",
+      "Tailles comparées : symétrique, modular, courbe",
+      "Paramètres standards et paramètres maison : prudence",
+      "Ce qui est largement déployé et ce qui reste en évaluation"
+     ],
+     "exercices": [
+      "Vérifier qu'une petite liste de points est stable par l'addition définie.",
+      "Estimer le gain de taille entre groupes modulaires et courbes elliptiques.",
+      "Justifier pourquoi l'on ne choisit pas ses paramètres au hasard."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Signature : $s = Sign_{sk}(H(m))$ et $V_{pk}(m, s)$",
+     "objectif": "Objectif (3 500 mots) : expliquer la vérification d'une signature et les limites de sa valeur probante.",
+     "sections": [
+      "Signer l'empreinte plutôt que le texte : raisons et conventions",
+      "Vérification : une relation entre clé publique, message et signature",
+      "Non-répudiation : une expression à manier avec précaution",
+      "Signature détachée, signature enveloppée, contexte lié",
+      "Renouvellement des clés et validité dans le temps",
+      "Ce que la signature garantit et ce qu'elle ne garantit pas"
+     ],
+     "exercices": [
+      "Vérifier conceptuellement une signature appliquée à un message modifié.",
+      "Ajouter une étiquette de protocole au message signé et expliquer le gain.",
+      "Rédiger une phrase prudente sur la valeur d'une signature sans promesse juridique."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Infrastructure de confiance : chaînes, registres, confiance limitée",
+     "objectif": "Objectif (3 500 mots) : montrer comment on lie une clé à une identité et comment on cesse d'y croire.",
+     "sections": [
+      "Lier une clé à une identité : le rôle du registre",
+      "Chaînes de certificats et délégation",
+      "Révocation : distribuer le « ne plus croire »",
+      "Épinglage et confiance locale : principes",
+      "Réseaux de confiance et web de confiance : principes",
+      "Limites humaines et organisationnelles"
+     ],
+     "exercices": [
+      "Dessiner une chaîne de trois certificats et repérer son point de rupture.",
+      "Comparer révocation par liste et vérification en ligne.",
+      "Décider où placer la confiance dans un atelier municipal fictif."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Atelier asymétrique : signer, vérifier, conserver",
+     "objectif": "Objectif (3 500 mots) : intégrer génération, publication, signature, vérification et archivage.",
+     "sections": [
+      "Scénario : le registre des délibérations de Verrières",
+      "Génération et protection de la clé privée",
+      "Publication de la clé publique et annonce",
+      "Signature des procès-verbaux et vérification par un tiers",
+      "Archivage des preuves de vérification",
+      "Ce que l'atelier montre et ce qu'il ne prouve pas"
+     ],
+     "exercices": [
+      "Écrire le protocole de publication de la clé publique en cinq étapes.",
+      "Simuler une contestation et la procédure de vérification associée.",
+      "Comparer deux stratégies de conservation de la clé privée."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Protocoles et preuves : la confiance en plusieurs phases",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Authentification : prouver qui l'on est sans tout dire",
+     "objectif": "Objectif (3 500 mots) : distinguer authentification, autorisation et fraîcheur d'une session.",
+     "sections": [
+      "Authentifier une personne, une machine, une session",
+      "Défi-réponse : la fraîcheur comme garde-fou",
+      "Mots de passe et vérificateurs : ne pas stocker le secret",
+      "Facteurs multiples : addition ou illusion de somme",
+      "Attaques par rejeu et par substitution",
+      "Ce que l'authentification ne dit pas sur les droits"
+     ],
+     "exercices": [
+      "Concevoir un échange défi-réponse avec un nonce de session.",
+      "Repérer un rejeu possible dans un scénario de bureau fictif.",
+      "Distinguer authentification et autorisation dans deux exemples concrets."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Protocoles en plusieurs phases : états, transcriptions, attaques",
+     "objectif": "Objectif (3 500 mots) : apprendre à découper un échange et à lier ses phases entre elles.",
+     "sections": [
+      "Découper un échange en phases nominales",
+      "État, mémoire et transcription : ce que chaque participant sait",
+      "Interception, réflexion et confusion de rôles",
+      "Lier les phases : identifiants de session et contextes",
+      "Vérification formelle légère : énoncer les propriétés",
+      "Erreurs classiques de conception, sans nom de produit"
+     ],
+     "exercices": [
+      "Décrire un protocole en quatre phases et l'état attendu à chaque étape.",
+      "Introduire une attaque par réflexion puis la bloquer par une étiquette.",
+      "Énoncer trois propriétés vérifiables d'une transcription."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Preuves à divulgation nulle : démontrer sans transmettre",
+     "objectif": "Objectif (3 500 mots) : présenter les principes des preuves à divulgation nulle et leurs limites réelles.",
+     "sections": [
+      "La question : convaincre sans révéler",
+      "Complétude, solidité, divulgation nulle : les trois exigences",
+      "Exemple jouet de la grotte et des deux chemins : une analogie",
+      "Interactif, non interactif et rôle du hasard",
+      "Ce que la preuve ne cache pas : taille, temps, hypothèses",
+      "Usages étudiés et limites pratiques"
+     ],
+     "exercices": [
+      "Jouer l'analogie de la grotte en trois tours et discuter la fuite d'information.",
+      "Énoncer les trois propriétés pour un exemple fictif de connaissance secrète.",
+      "Distinguer une preuve de connaissance d'une simple affirmation vérifiée."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Post-quantique : standardisé, évalué, spéculatif",
+     "objectif": "Objectif (3 500 mots) : clore l'ouvrage par une cartographie prudente de la migration et de ses incertitudes.",
+     "sections": [
+      "Ce que le calcul quantique change en théorie, sans gadget",
+      "Familles de primitives : réseaux, codes, empreintes, isogénies",
+      "Ce qui est standardisé et ce qui reste en évaluation",
+      "Migration : inventaire, agilité, coexistence, calendrier",
+      "Hybridation : prudence et complexité",
+      "Dernière page : la confiance comme discipline, non comme promesse"
+     ],
+     "exercices": [
+      "Dresser l'inventaire d'un atelier fictif avant migration.",
+      "Classer trois techniques dans établi / en évaluation / spéculatif et justifier chaque classement.",
+      "Rédiger une note de clôture sans promesse de sécurité absolue ni conseil personnalisé."
+     ]
+    }
+   ]
+  }
+ ]
+}
