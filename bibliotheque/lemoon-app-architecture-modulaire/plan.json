@@ -31,7 +31,7 @@
    "apport": "Nous utilisons cette règle de direction pour justifier l'acyclicité du graphe Lemoon et pour interdire qu'Admin & Trust ou Commerce soit appelé en sens inverse par un module de niveau inférieur."
   },
   {
-   "auteur": "Gregor Hohpe",
+   "auteur": "Gregor Hohpe et Bobby Woolf",
    "titre": "Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions",
    "annee": "2003",
    "idee": "Vocabulaire et patterns de l'intégration asynchrone : canal, message, transformateur, routeur, agrégateur, file de messages, garanties de livraison.",
@@ -66,23 +66,23 @@
    "apport": "Nous intégrons timeouts, retries bornés, file d'attente et mode dégradé dans les contrats inter-modules, en particulier pour Content et Fashion Scan."
   },
   {
-   "auteur": "Nick Rozanski",
+   "auteur": "Nick Rozanski et Eoin Woods",
    "titre": "Software Systems Architecture: Working With Stakeholders Using Viewpoints and Perspectives",
    "annee": "2005",
    "idee": "Une architecture se documente par vues multiples (fonctionnelle, intégration, information, déploiement, opérations) et par perspectives transverses (sécurité, performance, évolutivité).",
    "apport": "Nous structurons architecture/modules.md en vues complémentaires et traitons Admin & Trust comme perspective transverse sans en faire un service qui appelle tout le monde."
   },
   {
-   "auteur": "Jez Humble",
+   "auteur": "Jez Humble et David Farley",
    "titre": "Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation",
    "annee": "2010",
    "idee": "Rendre le logiciel toujours livrable : pipeline de build, tests automatisés, environnements reproductibles et boucle de retour rapide.",
    "apport": "Nous transformons le script de validation du graphe en étape de pipeline : un cycle de dépendances fait échouer la construction, comme un test rouge."
   },
   {
-   "auteur": "Len Bass",
+   "auteur": "Len Bass, Paul Clements et Rick Kazman",
    "titre": "Software Architecture in Practice",
-   "annee": "1997",
+   "annee": "1998",
    "idee": "L'architecture se justifie par des exigences de qualité (modifiabilité, disponibilité, performance, sécurité) et par des décisions tracées plutôt que par un diagramme unique.",
    "apport": "Nous appendons à chaque frontière une exigence de qualité mesurable et un journal de décisions, y compris les décisions laissées ouvertes au humain."
   }
