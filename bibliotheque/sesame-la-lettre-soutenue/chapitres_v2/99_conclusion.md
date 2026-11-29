@@ -18,7 +18,7 @@ La contrainte bien posée ne rétrécit pas le travail. Elle le rend transportab
 
 ### Une promesse tenable un mardi de pluie
 
-J'ai insisté sur ce point : une promesse éditoriale doit pouvoir être tenue un mardi de pluie, sans énergie exceptionnelle, sans撮 nouveau lecteur, sans coup d'éclat. Une promesse qui n'est tenable que les jours faciles n'est pas une promesse, c'est une humeur.
+J'ai insisté sur ce point : une promesse éditoriale doit pouvoir être tenue un mardi de pluie, sans énergie exceptionnelle, sans nouveau lecteur, sans coup d'éclat. Une promesse qui n'est tenable que les jours faciles n'est pas une promesse, c'est une humeur.
 
 Cela veut dire qu'il faut écrire moins que ce dont on est capable un bon jour, et plus que ce que l'on peut faire un mauvais jour. La justesse est dans cet écart. Le numéro moyen, le numéro sans anecdote brillante, le numéro qui répond simplement à la question récurrente : c'est lui qui bâtit la confiance. Les numéros remarquables viennent ensuite, par surcroît, jamais par obligation.
 
@@ -118,7 +118,7 @@ Où cela peut-il mener ? Pas à un média, je l'espère. Pas à une plateforme, 
 
 Le faible coût n'est pas une forme d'austérité. C'est une forme d'indépendance : moins il faut d'argent fixe, moins on a besoin de plaire à quelqu'un qui paie pour décider à votre place. On peut imaginer plusieurs petites lettres partageant la même méthode plutôt qu'une grande lettre cherchant à les absorber. On peut imaginer un lectorat qui se reconnaît comme un commun, avec des règles simples d'entrée et de sortie. On peut imaginer une archive entretenue par son auteur et consultable même si l'auteur change de logiciel.
 
-La question ouverte, désormais, n'est pas technique. Elle est la suivante : comment rester答utable à un petit groupe quand tous les outils poussent à viser la moyenne ? Je n'ai pas de réponse définitive. J'ai une méthode pour la reposer chaque semaine.
+La question ouverte, désormais, n'est pas technique. Elle est la suivante : comment rester redevable à un petit groupe quand tous les outils poussent à viser la moyenne ? Je n'ai pas de réponse définitive. J'ai une méthode pour la reposer chaque semaine.
 
 ### Ce que je n'ai pas promis
 
