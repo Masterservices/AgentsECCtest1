@@ -1,0 +1,580 @@
+{
+ "titre": "Le Regard qui tourne",
+ "sous_titre": "Panoramiques : pivoter l'axe, lire le temps, écrire le décor — 40 fiches P-001 à P-040 pour la collection Travelling et la vidéo IA",
+ "bibliographie": [
+  {
+   "auteur": "Rudolf Arnheim",
+   "titre": "Film as Art",
+   "annee": "1933",
+   "idee": "Le film devient art par des moyens qui ne se réduisent pas à enregistrer le réel : cadrage, angle, mouvement, montage.\nLe pan y est une découpe active du visible, pas un simple déplacement mécanique.",
+   "apport": "Nous gardons l'idée que l'angle impose une lecture ; la vitesse angulaire devient un choix esthétique mesurable."
+  },
+  {
+   "auteur": "American Society of Cinematographers",
+   "titre": "The American Cinematographer Manual",
+   "annee": "1937",
+   "idee": "Manuel technique de référence pour la prise de vue : optiques, exposition, formats, lumière, stabilité.\nLa fiabilité du geste dépend d'abord de réglages concrets.",
+   "apport": "Nous retenons la discipline du matériel : tête à friction, trépied à contrepoids, repères de niveau."
+  },
+  {
+   "auteur": "Sergei Eisenstein",
+   "titre": "The Film Sense",
+   "annee": "1942",
+   "idee": "Le montage produit du sens par choc de plans et dirige l'attention du spectateur.\nLe mouvement interne dans un plan propose une autre grammaire, plus continue.",
+   "apport": "Nous opposons la coupe au pivot : le pan révèle sans interrompre, mais il doit être ponctué comme une phrase."
+  },
+  {
+   "auteur": "Béla Balázs",
+   "titre": "Theory of the Film: Character and Growth of a New Art",
+   "annee": "1952",
+   "idee": "Le gros plan et le mouvement de caméra dévoilent des rapports invisibles entre les êtres et les objets.\nLa caméra choisit ce qui compte avant que le spectateur ne le sache.",
+   "apport": "Nous retenons le pan comme acte d'attention, avec un sujet adulte fictif au centre du geste."
+  },
+  {
+   "auteur": "Karel Reisz",
+   "titre": "The Technique of Film Editing",
+   "annee": "1955",
+   "idee": "Le montage organise rythme et continuité ; chaque coupe porte une décision de temps.\nLa coupe trop rapide ou mal raccordée trahit la lecture.",
+   "apport": "Nous empruntons la notion de ponctuation pour éviter le retour fantôme et doser l'arrêt du pan."
+  },
+  {
+   "auteur": "André Bazin",
+   "titre": "Qu'est-ce que le cinéma ?",
+   "annee": "1958-1962",
+   "idee": "Le plan long, la profondeur de champ et le respect de la durée défendent la continuité de l'espace.\nLe sens surgit de ce que le cadre laisse coexister.",
+   "apport": "Nous transformons cette continuité en phrase spatiale : le décor se lit pendant que l'axe tourne."
+  },
+  {
+   "auteur": "Joseph V. Mascelli",
+   "titre": "The Five C's of Cinematography: Motion Picture Filming Techniques",
+   "annee": "1965",
+   "idee": "Les cinq C — caméra, cadrage, lumière, continuité, coupe — forment une grille pratique de décisions.\nLa lisibilité naît de contraintes simples et répétables.",
+   "apport": "Nous gardons la grille, resserrée sur le cadrage et la continuité angulaire."
+  },
+  {
+   "auteur": "Daniel Arijon",
+   "titre": "Grammar of the Film Language",
+   "annee": "1976",
+   "idee": "La syntaxe filmique se pense en directions, entrées, sorties et raccords de regard.\nLe pan sert souvent de pont entre deux centres d'intérêt.",
+   "apport": "Nous codifions marge avant, marge après, sens gauche-droite et degré d'arrivée."
+  },
+  {
+   "auteur": "David Bordwell et Kristin Thompson",
+   "titre": "Film Art: An Introduction",
+   "annee": "1979",
+   "idee": "Le style est un système de choix formels, pas une suite d'effets isolés.\nComprendre le film demande de relier technique, narration et perception.",
+   "apport": "Nous structurons le livre en familles de mouvements et en fiches comparables."
+  },
+  {
+   "auteur": "Steven Ascher et Jeanne Pincus",
+   "titre": "The Filmmaker's Handbook",
+   "annee": "1984",
+   "idee": "Le tournage est une chaîne de décisions matérielles, de la caméra au son, qui doivent rester compatibles.\nUne méthode fiable vaut mieux qu'une inspiration improvisée.",
+   "apport": "Nous transformons la chaîne en rituel de plateau et en contrôle image par image pour l'IA."
+  },
+  {
+   "auteur": "Steven D. Katz",
+   "titre": "Film Directing Shot by Shot: Visualizing from Concept to Screen",
+   "annee": "1991",
+   "idee": "Visualiser un plan avant de le tourner permet de dessiner le trajet du regard et la place du corps.\nLe storyboard rend négociables les choix de mouvement.",
+   "apport": "Nous en gardons le storyboard angulé : a0, a1, τ, intention, prompt."
+  },
+  {
+   "auteur": "Blain Brown",
+   "titre": "Cinematography: Theory and Practice: Imagemaking for Cinematographers and Directors",
+   "annee": "2000",
+   "idee": "La lumière, la focale, la profondeur et le mouvement forment un langage de prises de vue.\nLe choix d'objectif modifie la perception du déplacement.",
+   "apport": "Nous explicitons le grand angle qui accélère et le téléobjectif qui compresse."
+  },
+  {
+   "auteur": "Bruce Block",
+   "titre": "The Visual Story: Creating the Visual Structure of Film, TV and Digital Media",
+   "annee": "2001",
+   "idee": "L'image construit une structure visuelle de lignes, formes, espaces, temps et sons.\nUn mouvement doit servir cette structure, pas la brouiller.",
+   "apport": "Nous traitons le pan comme une phrase de décor et un rythme de lecture."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le pivot comme langage",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le panoramique n'avance pas : il tourne",
+     "objectif": "Poser la thèse centrale : le point de vue reste au même endroit, seul l'axe de visée pivote ; le temps devient lecture et le décor devient phrase. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le point qui reste, l'axe qui bouge",
+      "Panoramique, travelling, pivot : trois dettes différentes",
+      "Le temps devient lecture : durée d'un regard",
+      "Le décor devient phrase : du détail à la phrase spatiale",
+      "Collection Travelling : la fiche comme unité de pensée",
+      "Promesse du livre : quarante gestes, un seul verbe, aucune translation parasite"
+     ],
+     "exercices": [
+      "Décrire en 120 mots un plan où seul l'azimut change, sans jamais écrire que la caméra avance.",
+      "Comparer deux storyboards : un pan de -20° à +15° et un cercle autour d'une table ; repérer le point fixe.",
+      "Écrire une phrase-décor de 15 mots pour un atelier de cartographe adulte fictif.",
+      "Repérer dans un film vu récemment un pan sans déplacement ; noter les degrés de départ et d'arrivée supposés."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Anatomie d'une fiche P",
+     "objectif": "Donner le format complet des fiches P-001 à P-040 : mouvement, degrés, vitesse, durée, sujet adulte fictif, intention, prompt et prompt négatif. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Les onze champs obligatoires",
+      "Mouvement, degré de départ, degré d'arrivée",
+      "Vitesse angulaire, durée, sens de lecture",
+      "Sujet adulte fictif : biographie minimale et dignité",
+      "Intention avant métrique : ce que le spectateur doit comprendre",
+      "Prompt, prompt négatif, variante lente"
+     ],
+     "exercices": [
+      "Remplir une fiche vierge pour une boulangère fictive à 6 h, de -12° à +18°, en 7 s.",
+      "Traduire une intention simple, comme révéler une seconde porte, en degrés et en vitesse.",
+      "Réécrire un prompt avec rotation verticale seule et zéro translation parasite.",
+      "Ajouter le prompt négatif complet à une fiche déjà rédigée."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "La courbe du regard : hésiter, se décider, reposer",
+     "objectif": "Expliquer la courbe angle(t) = a0 + (a1 − a0)(3τ² − 2τ³), τ = t/T ; la caméra hésite, se décide au milieu du geste, puis repose son regard avant l'arrêt. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Pourquoi une vitesse constante paraît mécanique",
+      "La formule angle(t) = a0 + (a1 − a0)(3τ² − 2τ³), τ = t/T",
+      "Hésiter au départ : l'accommodation avant le geste",
+      "Se décider au milieu : le point d'inflexion",
+      "Reposer son regard avant l'arrêt",
+      "Dessiner la courbe à la main avant de la chiffrer"
+     ],
+     "exercices": [
+      "Calculer l'angle aux instants τ = 0,25 ; 0,5 ; 0,75 pour a0 = -15°, a1 = 25°, T = 8 s.",
+      "Comparer une vitesse linéaire et une courbe douce sur une même fiche ; écrire ce que change l'attention.",
+      "Dessiner trois courbes : pan doux, suivi, fouetté ; légender hésitation, décision, repos.",
+      "Remplacer une vitesse constante de 5°/s par une vitesse instantanée croissante puis décroissante dans un prompt."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le cadre avant le mouvement : marges, respiration, sortie",
+     "objectif": "Faire du cadrage la condition du pan : réserver une marge avant le départ et une marge après l'arrivée pour que la lecture commence et finisse proprement. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "La marge n'est pas du vide : c'est une promesse",
+      "Réserver l'espace du départ avant le premier degré",
+      "Réserver l'espace d'arrivée après le dernier degré",
+      "Bord gauche, bord droit : sens de lecture et culture du regard",
+      "Horizon nivelé : la première des erreurs visuelles",
+      "Cadrer pour la phrase, pas pour le plan fixe"
+     ],
+     "exercices": [
+      "Cadrer un quai de gare fictif avec 18 % de marge à gauche avant un pan de -8° à +22°.",
+      "Corriger un storyboard où le sujet sort du cadre avant l'arrêt réel du mouvement.",
+      "Mesurer l'inclinaison d'un horizon sur trois images et la ramener à zéro.",
+      "Écrire la marge en mots : on voit d'abord le banc vide, puis le regard quitte le banc."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Le spectateur comme lecteur : lisibilité de l'angle",
+     "objectif": "Définir la lisibilité d'un pan par seuils de perception, seuils de fatigue et densité d'information dans le cadre. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Lire une rotation comme on lit une ligne",
+      "Seuil de perception : quand le pan devient visible",
+      "Seuil de fatigue : quand il devient agressif",
+      "La règle des trois temps : annonce, voyage, pose",
+      "La diagonale mentale et le fond qui colle au premier plan",
+      "Tester la lisibilité sans son, puis avec son"
+     ],
+     "exercices": [
+      "Visionner muet un pan de 6 s ; noter le premier et le dernier instant compréhensibles.",
+      "Réduire un pan de 40° à 24° sans perdre l'intention initiale.",
+      "Noter trois signes de fatigue : horizon penché, fond collé, retour fantôme.",
+      "Écrire un mini-protocole de test avec cinq spectateurs adultes fictifs."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Vitesse, optique et matière",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Vitesse angulaire : degrés par seconde et sensations",
+     "objectif": "Relier degrés par seconde, durée et sensation ; distinguer vitesse moyenne, vitesse instantanée et vitesse perçue. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "4°/s : la promenade",
+      "12°/s : le suivi",
+      "25°/s : la surprise contenue",
+      "60°/s et plus : le fouetté sous surveillance",
+      "Vitesse moyenne, vitesse instantanée, vitesse perçue",
+      "Le tableau de conversion pour prompts IA"
+     ],
+     "exercices": [
+      "Calculer la vitesse moyenne d'un pan de -10° à +30° en 8 s.",
+      "Réécrire un fouetté à 70°/s en variante lente à 18°/s avec la même intention.",
+      "Comparer 12°/s en ligne droite et 12°/s en courbe douce.",
+      "Remplir une ligne du tableau de conversion pour un téléobjectif de 135 mm."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Optique : grand angle accélère, téléobjectif compresse",
+     "objectif": "Montrer que la focale ne déplace pas la caméra mais transforme l'impression de vitesse, la marge et la profondeur du décor. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "La focale ne déplace pas la caméra, elle déplace l'impression",
+      "Grand angle : le décor défile, l'horizon respire",
+      "Téléobjectif : l'espace se tasse, le suivi devient intime",
+      "Focale et marge : recalculer le degré utile",
+      "Distance au sujet et parallaxe fantôme en IA",
+      "Choisir la focale avant d'écrire le prompt"
+     ],
+     "exercices": [
+      "Décrire le même pan de 30° en 24 mm puis en 85 mm.",
+      "Corriger une fiche où le téléobjectif exige 12° alors que 20° sont écrits.",
+      "Dessiner deux cases : grand angle à défilement rapide, téléobjectif à compression.",
+      "Écrire un prompt IA avec focal length 35 mm et rotation verticale uniquement."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "La tête panoramique à friction : le métier du geste",
+     "objectif": "Décrire le réglage d'une tête panoramique à friction et son rôle dans l'hésitation, la décision et le repos de la courbe. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Pourquoi une tête à friction rend la courbe audible",
+      "Régler la friction sans bloquer le départ",
+      "Contrepoids et trépied : l'équilibre avant l'esthétique",
+      "La main gauche pour le départ, la droite pour l'arrivée",
+      "Répéter trois fois, garder la deuxième",
+      "Quand la friction trahit le smoothstep"
+     ],
+     "exercices": [
+      "Régler une tête pour un départ hésitant de 1 s sur un geste de 7 s.",
+      "Noter la différence entre une friction trop faible et une friction trop forte.",
+      "Réaliser trois prises et choisir celle où le repos final est le plus net.",
+      "Écrire une note de plateau : degrés, friction, contrepoids, marge."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Stabilisateur, épaule, trépied : trois corps pour un même axe",
+     "objectif": "Choisir le support qui maintient le point fixe et limite les micro-translations, du trépied à contrepoids au stabilisateur. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le trépied comme point fixe",
+      "Le stabilisateur comme point qui accepte de trembler moins",
+      "L'épaule et le risque du micro-déplacement",
+      "Contrepoids, centrage, et horizon qui penche",
+      "Le test du plan fixe avant le pan",
+      "Matériel réel, équivalent IA : traduction fidèle"
+     ],
+     "exercices": [
+      "Filmer 5 s immobile puis 5 s en pan ; comparer l'horizon et le premier plan.",
+      "Ajouter un contrepoids et refaire exactement le même geste.",
+      "Traduire tête à friction et trépied à contrepoids en prompt négatif.",
+      "Identifier une translation parasite dans un plan tourné à l'épaule."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "L'équivalent IA : rotation sur l'axe vertical uniquement",
+     "objectif": "Écrire des prompts génératifs où la caméra pivote autour de l'axe vertical sans dolly, sans orbit, sans zoom et sans translation parasite. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le mot juste : pan, pas dolly, pas orbit",
+      "Verrouiller l'axe : yaw uniquement, pitch et roll à zéro",
+      "Interdire le zoom simultané",
+      "Interdire le retour en arrière fantôme",
+      "Le prompt négatif comme garde-fou systématique",
+      "Relire une sortie IA image par image"
+     ],
+     "exercices": [
+      "Corriger un prompt disant que la caméra fait un pan et avance ; écrire rotate yaw only.",
+      "Insérer le prompt négatif complet : pas de tremblement, pas de zoom simultané, pas de mineur, pas de logo, pas de texte à l'écran, pas de translation parasite.",
+      "Comparer deux générations : l'une avec translation, l'une sans.",
+      "Écrire une variante lente d'un balayage fouetté généré par IA."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Les cinq familles de pan",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "Le pan doux de gauche à droite : la phrase simple",
+     "objectif": "Maîtriser le geste de base : faible amplitude, vitesse modérée, marge avant et marge après, décor lisible. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Droite comme suite naturelle d'une lecture",
+      "De -18° à +18° : la respiration minimale",
+      "Le sujet adulte fictif entre deux repères du décor",
+      "Le grand angle au service du calme",
+      "Les trois erreurs du pan doux",
+      "Variante lente : encore plus lent, jamais plus flou"
+     ],
+     "exercices": [
+      "Écrire la fiche P-001 : libraire fictif, -18° à +18°, 9 s, 4°/s.",
+      "Tourner le même pan avec et sans marge d'arrivée.",
+      "Remplacer un fond qui colle par un repère intermédiaire visible.",
+      "Réécrire le prompt IA en 35 mm, yaw only, translation verrouillée à zéro."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Le pan de suivi : accompagner un adulte qui traverse le cadre",
+     "objectif": "Suivre un adulte fictif sans avaler son mouvement, en convertissant son déplacement en vitesse angulaire et en respectant les marges. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le suivi ne court pas après le sujet, il l'escorte",
+      "Vitesse du pas, vitesse angulaire : convertir distance en degrés",
+      "La marge avant : on attend l'entrée",
+      "La marge après : on laisse la sortie respirer",
+      "Téléobjectif : l'intimité d'un couloir",
+      "Éviter le retour fantôme quand le sujet s'arrête"
+     ],
+     "exercices": [
+      "Fiche P-011 : ingénieure fictive sur une passerelle, -22° à +26°, 6,5 s.",
+      "Estimer la vitesse angulaire d'un adulte marchant à 2 m/s à 8 m de la caméra.",
+      "Filmer un suivi où le sujet reste d'abord à 40 % puis à 60 % du cadre.",
+      "Écrire un prompt négatif interdisant toute translation de la caméra pour suivre le sujet."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Le pan révélateur : attendre l'obstacle, découvrir le second sujet",
+     "objectif": "Construire une révélation différée où l'obstacle agit comme ponctuation avant l'apparition d'un second sujet. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "L'obstacle est une ponctuation, pas un mur",
+      "Premier sujet, silence, second sujet",
+      "Choisir l'angle où l'obstacle quitte le champ",
+      "La courbe qui hésite davantage avant la révélation",
+      "Risque : angle qui dépasse l'image disponible",
+      "Variante lente : la révélation sans surprise violente"
+     ],
+     "exercices": [
+      "Concevoir la fiche P-021 : palissade, cartographe fictif, seconde découverte d'une horloge murale, -5° à +34°.",
+      "Dessiner trois vignettes : avant l'obstacle, obstacle, révélation.",
+      "Corriger une révélation où le téléobjectif cache le second sujet.",
+      "Réécrire le même geste à 14°/s puis à 6°/s."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Balayage fouetté : vitesse, risque, variante lente obligatoire",
+     "objectif": "Utiliser le fouetté comme ellipse maîtrisée, avec flou dosé, repère d'arrivée et proposition systématique d'une variante lente. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le fouetté est une ellipse, pas une punition",
+      "55 à 90°/s : le couloir de sécurité",
+      "Flou de balayage dosé : mouvement lisible, sujet reconnaissable",
+      "Le repère final avant de fouetter",
+      "Retour fantôme et micro-translation en IA",
+      "La variante lente systématique : même sens, même intention"
+     ],
+     "exercices": [
+      "Remplir P-031 : 70°/s sur 0,7 s, de -30° à +19°, puis variante à 16°/s sur 3,1 s.",
+      "Comparer un obturateur à 180° et un à 360° sur une même image.",
+      "Écrire un prompt négatif interdisant zoom, tremblement et retour en arrière.",
+      "Dessiner la courbe accélérée d'un fouetté puis sa variante lente."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Le pivot sur place : tourner sans orbiter",
+     "objectif": "Définir le pivot sur place comme rotation au point fixe : ce n'est pas un travelling circulaire, même quand l'angle parcouru est grand. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Même point, axe vertical : la définition",
+      "Pourquoi ce n'est pas un travelling circulaire",
+      "Les repères qui prouvent l'immobilité du point",
+      "Pivot complet, demi-pivot, quart de pivot",
+      "Horizon et contrepoids : l'épreuve du sol",
+      "En IA : yaw 180°, translation 0"
+     ],
+     "exercices": [
+      "Écrire P-036 : 180° en 6 s, point fixe explicite, adulte fictif changeant de place dans le champ.",
+      "Comparer un pivot et un travelling circulaire autour d'une table ronde en cinq lignes.",
+      "Filmer un pivot avec un verre posé au premier plan : le verre ne doit pas bouger dans l'espace.",
+      "Corriger un prompt IA contenant l'instruction orbit around subject."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Le catalogue commenté des fiches P-001 à P-040",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Fiches P-001 à P-008 : pans doux, deltas modestes",
+     "objectif": "Présenter le premier bloc de fiches, toutes à faible amplitude et à lisibilité prioritaire. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "P-001 à P-002 : la librairie et le quai",
+      "P-003 à P-004 : atelier du cartographe, serre du botaniste",
+      "P-005 à P-006 : horlogerie, laverie nocturne",
+      "P-007 à P-008 : pont piéton, salle d'attente",
+      "Grille commune : a0, a1, vitesse, durée",
+      "Prompt négatif commun et variante lente"
+     ],
+     "exercices": [
+      "Compléter les champs manquants de P-004.",
+      "Réécrire P-006 avec un téléobjectif de 85 mm.",
+      "Ajouter une marge avant et une marge après à P-008.",
+      "Copier le prompt négatif commun dans les huit fiches."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Fiches P-009 à P-016 : suivis d'adultes fictifs",
+     "objectif": "Présenter le bloc de suivi : huit situations originales où un adulte fictif traverse le cadre sans jamais être mineur. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "P-009 à P-010 : passerelle, marché couvert",
+      "P-011 à P-012 : ingénieure, facteur fictif",
+      "P-013 à P-014 : infirmier de nuit, restauratrice",
+      "P-015 à P-016 : archiviste, percussionniste",
+      "Vitesse du sujet et vitesse de l'axe",
+      "Marges de suivi et retour fantôme"
+     ],
+     "exercices": [
+      "Ajuster P-011 à 6,5 s pour 48° parcourus.",
+      "Remplacer un suivi linéaire par une courbe douce sur P-013.",
+      "Écrire le prompt IA de P-016 sans translation parasite.",
+      "Proposer une variante lente pour P-015."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Fiches P-017 à P-024 : révélations différées",
+     "objectif": "Présenter le bloc révélateur : huit obstacles qui retardent la découverte d'un second sujet. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "P-017 à P-018 : rideau de pluie, étagère",
+      "P-019 à P-020 : obstacle mobile, ombre portée",
+      "P-021 à P-022 : palissade, machine à café",
+      "P-023 à P-024 : grille de jardin, vitre embuée",
+      "Angle disponible et second sujet",
+      "Variante lente : attendre sans endormir"
+     ],
+     "exercices": [
+      "Dessiner les trois temps de P-021.",
+      "Corriger P-019 où l'angle d'arrivée dépasse l'image disponible.",
+      "Réécrire P-024 en 24 mm puis en 100 mm.",
+      "Ajouter intention et prompt négatif à P-022."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Fiches P-025 à P-032 : balayages fouettés sous contrôle",
+     "objectif": "Présenter le bloc de balayages rapides, chacun accompagné d'une variante lente obligatoire. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "P-025 à P-026 : atelier de reliure, quai de fret",
+      "P-027 à P-028 : cuisine ouverte, station de mesure",
+      "P-029 à P-030 : terrain de pétanque, couloir d'architecture",
+      "P-031 à P-032 : 70°/s et 82°/s",
+      "Flou dosé et repère d'arrivée",
+      "Variante lente obligatoire pour les huit fiches"
+     ],
+     "exercices": [
+      "Écrire P-031 avec a0 = -30°, a1 = +19°, T = 0,7 s.",
+      "Calculer la variante lente de P-032 à 16°/s.",
+      "Comparer deux prompts négatifs et choisir le plus strict.",
+      "Remplacer un flou excessif par un flou encore lisible."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Fiches P-033 à P-040 : pivots sur place",
+     "objectif": "Présenter le bloc final : huit rotations au point fixe, du quart de pivot au 360°, sans travelling circulaire. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "P-033 à P-034 : quart de pivot, demi-pivot",
+      "P-035 à P-036 : 180° au même point",
+      "P-037 à P-038 : trois-quarts, retour au point de départ",
+      "P-039 à P-040 : 360° et vertige maîtrisé",
+      "Preuve d'immobilité : verre, câble, ombre",
+      "IA : yaw only, translation verrouillée à zéro"
+     ],
+     "exercices": [
+      "Écrire P-036 avec 180° en 6 s et point fixe explicite.",
+      "Distinguer P-040 d'un travelling circulaire en cinq lignes.",
+      "Filmer un pivot avec un repère au sol ; contrôler l'horizon.",
+      "Copier le prompt négatif commun aux huit fiches."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Du geste au volume",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Le prompt prêt à copier : grammaire, ordre, verrouillages",
+     "objectif": "Donner une syntaxe de prompt stable pour générateur vidéo : intention, sujet adulte fictif, axe, angles, courbe, optique, interdits. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Ordre des consignes : sujet, axe, angles, courbe, optique",
+      "Les mots qui verrouillent l'axe vertical",
+      "Intention en une phrase avant la métrique",
+      "Prompt négatif systématique : cinq interdits",
+      "Variante lente intégrée au prompt",
+      "Relire le prompt comme un opérateur le lirait"
+     ],
+     "exercices": [
+      "Construire le prompt complet de P-004.",
+      "Ajouter les cinq interdits à un prompt déjà écrit.",
+      "Réécrire un prompt ambigu où pan côtoie move.",
+      "Produire deux versions d'une même fiche : 55°/s puis 14°/s."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Erreurs visuelles fréquentes : diagnostic et réparation",
+     "objectif": "Identifier et réparer les cinq défauts récurrents : horizon penché, fond collé, angle excessif, flou mal dosé, retour fantôme. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Horizon qui penche : roll parasite",
+      "Fond qui colle au premier plan : parallaxe trahie",
+      "Angle qui dépasse l'image disponible : budget de degrés",
+      "Flou de balayage mal dosé : trop peu, trop tard",
+      "Retour en arrière fantôme : la queue du mouvement",
+      "Grille de réparation en six colonnes"
+     ],
+     "exercices": [
+      "Classer dix plans fictifs dans la grille de réparation.",
+      "Réparer un horizon penché en plateau puis en prompt IA.",
+      "Recalculer l'angle d'arrivée pour un décor disponible de 38°.",
+      "Réécrire une variante lente après un flou excessif."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Répétitions, mesures, validation : du tournage au générateur",
+     "objectif": "Mettre en place un rituel de validation en trois prises, avec mesures angulaires, chronométrage de la courbe et contrôle image par image. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Trois prises, une note, une décision",
+      "Mesurer l'angle avec un repère de décor",
+      "Chronométrer l'hésitation et le repos",
+      "Contrôle image par image en IA",
+      "Fiche de validation en sept cases",
+      "Quand refuser une prise techniquement réussie"
+     ],
+     "exercices": [
+      "Remplir la fiche de validation de P-011.",
+      "Noter les instants τ = 0,25 ; 0,5 ; 0,75 sur un storyboard.",
+      "Comparer la prise 1 et la prise 3, puis justifier le choix.",
+      "Refaire un prompt IA après détection d'une translation parasite de trois pixels."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Assembler le volume : 40 fiches, une théorie, une collection",
+     "objectif": "Synthétiser le livre : le point fixe, l'axe qui tourne, le temps lu, le décor écrit ; relier l'ouvrage à la collection Travelling. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Fil rouge : le point fixe et l'axe qui tourne",
+      "Répartition des 40 fiches dans les cinq familles",
+      "Rituel du prompt négatif et de la variante lente",
+      "Adultes fictifs, situations originales, dignité du regard",
+      "Ce que ce livre apporte à la collection Travelling : cent volumes, un vocabulaire commun",
+      "Ouvrir le livre suivant sans quitter le pivot"
+     ],
+     "exercices": [
+      "Classer les 40 fiches par famille et par vitesse.",
+      "Écrire une préface de 300 mots qui défend la thèse du pivot.",
+      "Créer une fiche P-041 vierge en respectant toutes les règles.",
+      "Résumer le livre en une seule phrase de 25 mots."
+     ]
+    }
+   ]
+  }
+ ]
+}
