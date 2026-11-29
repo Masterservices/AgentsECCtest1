@@ -1,0 +1,591 @@
+{
+ "titre": "Le Prix de la Petite Contrariété",
+ "sous_titre": "Collection Sésame — Transformer une micro-tâche agaçante en outil payant à une seule fonction : modèle économique, scénario d'usage et premiers clients",
+ "bibliographie": [
+  {
+   "auteur": "Eric Ries",
+   "titre": "The Lean Startup",
+   "annee": "2011",
+   "idee": "Construire, mesurer, apprendre en boucles courtes pour réduire le risque avant de grandir.\nLa startup est traitée comme une expérience, pas comme un plan parfait.",
+   "apport": "Nous retenons la boucle courte et le prototype testé très tôt, mais nous la recentrons sur un seul usage payant et sur des hypothèses chiffrées non garanties."
+  },
+  {
+   "auteur": "Rob Fitzpatrick",
+   "titre": "The Mom Test",
+   "annee": "2013",
+   "idee": "Poser des questions sur des faits passés plutôt que sur des opinions futures.\nUn compliment n'est pas une preuve ; une habitude réelle en est une.",
+   "apport": "Nous transformons l'entretien en protocole de trois conversations et en questions sur la dernière occurrence, sans jamais demander « achèterais-tu ? »."
+  },
+  {
+   "auteur": "Steve Blank",
+   "titre": "The Four Steps to the Epiphany",
+   "annee": "2005",
+   "idee": "Développer le client en parallèle du produit, par entretiens et tests.\nLe modèle économique se vérifie hors du bureau, pas seulement dans la planification.",
+   "apport": "Nous gardons la séparation entre chercher l'usage et fabriquer l'outil : le scénario d'usage précède l'interface et le prix précède la version finale."
+  },
+  {
+   "auteur": "Jason Fried et David Heinemeier Hansson",
+   "titre": "Rework",
+   "annee": "2010",
+   "idee": "Faire moins, livrer plus tôt, refuser les réunions qui remplacent le travail.\nLa petitesse est un avantage quand elle protège la clarté.",
+   "apport": "Nous en retenons la discipline du périmètre : une fonction, une promesse, une liste de refus, et surtout aucune fonction ajoutée avant des utilisateurs."
+  },
+  {
+   "auteur": "Rob Walling",
+   "titre": "Start Small, Stay Small: A Developer's Guide to Launching a Startup",
+   "annee": "2010",
+   "idee": "Viser un marché étroit, souvent négligé par les grandes structures, et vendre en direct.\nUn produit modeste peut vivre de revenus réguliers sans levée de fonds.",
+   "apport": "Nous conservons le prisme du petit outil rentable, en traduisant la technique en décisions de facturation, de support et de seuil en heures."
+  },
+  {
+   "auteur": "Sahil Lavingia",
+   "titre": "The Minimalist Entrepreneur",
+   "annee": "2022",
+   "idee": "Construire d'abord pour une communauté proche, puis élargir par confiance.\nLa croissance peut rester lente si le service rendu est précis.",
+   "apport": "Nous en gardons la proximité comme premier canal : quinze conversations, trois essais, annonces ciblées, sans promesse de croissance rapide."
+  },
+  {
+   "auteur": "Pat Flynn",
+   "titre": "Will It Fly?",
+   "annee": "2016",
+   "idee": "Tester une idée d'affaires avant d'investir temps et argent.\nLa validation passe par des questions, des micro-engagements et une décision écrite.",
+   "apport": "Nous empruntons la logique du test préalable : réservation honnête, prix affiché tôt, décision après trois personnes, sans garantie de succès."
+  },
+  {
+   "auteur": "Seth Godin",
+   "titre": "This Is Marketing",
+   "annee": "2018",
+   "idee": "Choisir le plus petit public raisonnable et mériter sa permission.\nLe marketing commence par un groupe précis, pas par une audience immense.",
+   "apport": "Nous retenons le groupe précis et le langage de l'agacement, mais nous refusons tout discours de promesse universelle."
+  },
+  {
+   "auteur": "Mike Cohn",
+   "titre": "User Stories Applied: For Agile Software Development",
+   "annee": "2004",
+   "idee": "Décrire le besoin du point de vue de l'utilisateur avant de spécifier la technique.\nUne histoire courte sert de contrat entre le besoin et la solution.",
+   "apport": "Nous en gardons la forme « Quand ... je veux ... afin de ... » comme squelette du chapitre 2, sans jargon agile inutile."
+  },
+  {
+   "auteur": "Steve McConnell",
+   "titre": "Software Estimation: Demystifying the Black Art",
+   "annee": "2006",
+   "idee": "Estimer par fourchettes et expliciter les hypothèses plutôt que viser un chiffre unique.\nL'incertitude se documente, elle ne se cache pas.",
+   "apport": "Nous appliquons cette règle aux 18 à 30 heures de construction et au budget de support, en affichant les hypothèses comme telles."
+  },
+  {
+   "auteur": "David Allen",
+   "titre": "Getting Things Done: The Art of Stress-Free Productivity",
+   "annee": "2001",
+   "idee": "Capturer les tâches hors de la tête pour les rendre visibles et traitables.\nLe soulagement vient d'une prochaine action claire, pas d'une grosse résolution.",
+   "apport": "Nous utilisons le carnet des irritants et la prochaine action observable pour repérer la micro-tâche, sans transformer le livre en méthode de productivité."
+  },
+  {
+   "auteur": "James Clear",
+   "titre": "Atomic Habits",
+   "annee": "2018",
+   "idee": "Les petites répétitions produisent de grands effets et révèlent les frictions.\nUn système vaut mieux qu'une motivation ponctuelle.",
+   "apport": "Nous retenons la répétition comme critère de repérage : une tâche agaçante une fois est une anecdote, une tâche agaçante chaque semaine est une piste."
+  },
+  {
+   "auteur": "Alan Cooper",
+   "titre": "The Inmates Are Running the Asylum",
+   "annee": "1999",
+   "idee": "Concevoir autour des objectifs humains plutôt que des possibilités techniques.\nL'interface doit réduire la charge cognitive, pas l'augmenter.",
+   "apport": "Nous en gardons la priorité au scénario d'usage et à la démonstration fidèle : l'interface arrive après le résultat attendu."
+  },
+  {
+   "auteur": "Jeff Patton",
+   "titre": "User Story Mapping: Discover the Whole Story, Build the Right Product",
+   "annee": "2014",
+   "idee": "Cartographier le parcours complet puis découper des tranches fines utilisables.\nOn livre une première tranche cohérente avant d'ajouter des étapes.",
+   "apport": "Nous conservons le découpage en cinq étapes observables et la première tranche minimale, avec une liste explicite de ce qui reste manuel."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Repérer la contrariété et écrire le scénario",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "La tâche qui revient et qu'on repousse",
+     "objectif": "Repérer la micro-tâche répétitive qui agace vraiment avant toute idée de produit. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Le carnet des irritants : noter la tâche le jour même",
+      "Fréquence, durée, agacement : le triangle de la contrariété",
+      "La collection Sésame : une idée d'entreprise en ligne, pas un manuel de code",
+      "Mon envie ou leur problème : le test des trois personnes proches",
+      "Le coût caché du « je le ferai plus tard »",
+      "Hypothèse chiffrée : 12 minutes par semaine chez 40 personnes, sans garantie",
+      "Erreur fréquente : confondre une envie personnelle et un besoin répandu"
+     ],
+     "exercices": [
+      "Tenir un carnet des irritants sur sept jours, une ligne par occurrence",
+      "Remplir la grille fréquence / durée / agacement pour les cinq premières tâches",
+      "Demander à trois adultes de raconter leur dernière occurrence, sans proposer de solution",
+      "Écrire la tâche en une phrase : « Quand ... je dois ... et cela m'énerve parce que ... »"
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Écrire le scénario d'usage avant l'interface",
+     "objectif": "Transformeer l'agacement en récit d'usage précis avant de dessiner quoi que ce soit. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Écrire l'usage avant de dessiner l'écran",
+      "Acteur, déclencheur, résultat : la phrase en trois parties",
+      "Le scénario en cinq étapes observables",
+      "Ce que l'utilisateur ne doit pas faire",
+      "Le critère de réussite tenant en une phrase",
+      "Erreur fréquente : dessiner une interface pour se rassurer",
+      "Hypothèse chiffrée : 5 étapes, 90 secondes, 40 scénarios par mois"
+     ],
+     "exercices": [
+      "Rédiger trois scénarios pour la même tâche et en choisir un seul",
+      "Dessiner cinq cases papier sans aucune interface",
+      "Faire lire le scénario à froid à une personne et noter ses questions",
+      "Supprimer une étape sur cinq et vérifier si le résultat tient encore"
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Le besoin répandu n'est pas mon agacement",
+     "objectif": "Distinguer une contrariété personnelle d'un besoin suffisamment partagé pour être payé. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Mon cas n'est pas un échantillon",
+      "Interroger sur le passé, pas sur l'avenir",
+      "Les mots exacts des personnes : verbatim et vocabulaire",
+      "La proximité comme premier laboratoire",
+      "Hypothèse chiffrée : 3 entretiens, 2 occurrences réelles chacun, 1 prix évoqué",
+      "Erreur fréquente : demander « Est-ce que tu achèterais ? »"
+     ],
+     "exercices": [
+      "Préparer six questions sur la dernière occurrence réelle",
+      "Noter les verbes employés par les interviewés sans les corriger",
+      "Comparer trois récits et repérer le point commun",
+      "Rédiger une annonce d'une ligne sans nommer l'outil"
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "La promesse minimale : un verbe, un résultat, un prix",
+     "objectif": "Formuler une promesse assez claire pour être comprise en cinq secondes et vendue sans surenchère. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Le verbe central : ce que l'outil fait exactement",
+      "Une promesse courte, vérifiable, répétable",
+      "La liste des refus : ce que l'outil ne fera pas",
+      "Nommer le résultat, pas la technique",
+      "Le prix comme premier signal de sérieux",
+      "Hypothèse chiffrée : 12 mots, 1 fonction, 9 € affichés sans garantie",
+      "Erreur fréquente : ajouter des fonctions avant d'avoir des utilisateurs"
+     ],
+     "exercices": [
+      "Écrire la promesse en douze mots maximum",
+      "Lister dix fonctions à refuser et n'en garder aucune pour la première version",
+      "Faire un test de compréhension en cinq secondes avec deux personnes",
+      "Justifier le verbe choisi en une phrase"
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Le périmètre avant le prototype",
+     "objectif": "Fixer les frontières de l'outil pour éviter que la première version ne devienne un projet sans fin. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Cartographier les entrées et les sorties",
+      "Les dépendances qui peuvent casser la promesse",
+      "La ligne « fait / ne fait pas »",
+      "Ce qui reste manuel au début",
+      "Hypothèse chiffrée : 18 à 30 heures de construction, marge incluse",
+      "Erreur fréquente : promettre une intégration avant de la maîtriser"
+     ],
+     "exercices": [
+      "Dessiner une flèche entrée → résultat sur une page",
+      "Identifier trois dépendances externes et leur plan B manuel",
+      "Remplir la ligne fait / ne fait pas en dix lignes",
+      "Estimer le temps avec et sans marge de 40 %"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Compter avant de coder",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Estimer le temps en fourchettes",
+     "objectif": "Produire une estimation honnête du temps de construction, présentée comme hypothèse et révisable. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Pourquoi estimer en fourchette plutôt qu'en chiffre unique",
+      "Découper le travail en six blocs",
+      "Hypothèse chiffrée : 18 heures optimistes, 30 heures prudentes",
+      "Le coût de l'incertitude : là où le temps se perd",
+      "Le journal d'heures comme outil de correction",
+      "Erreur fréquente : confondre envie de coder et temps disponible"
+     ],
+     "exercices": [
+      "Découper le prototype en six blocs et estimer chaque bloc",
+      "Tenir un journal d'heures sur cinq jours",
+      "Ré-estimer après le premier bloc sans effacer la première estimation",
+      "Écrire la fourchette finale avec la raison de l'écart"
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Coûts fixes, coûts par utilisateur et vrai seuil",
+     "objectif": "Comprendre où part l'argent et où part le temps avant le premier utilisateur payant. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Distinguer coût fixe, coût variable et temps de support",
+      "La liste des fixes : hébergement, outils, renouvellements",
+      "Hypothèse chiffrée : 40 utilisateurs à 7 € par mois",
+      "Deux heures de support par semaine : le vrai poste de dépense",
+      "Une correction par mois : le coût de la fidélité",
+      "Le seuil de rentabilité en heures, pas seulement en euros",
+      "Erreur fréquente : facturer à l'acte un service qui demande un suivi"
+     ],
+     "exercices": [
+      "Remplir un tableau fixes / variables / temps sur un mois",
+      "Recalculer le seuil pour 10, 40 et 100 utilisateurs",
+      "Fixer un plafond de support hebdomadaire",
+      "Écrire une phrase qui relie prix et suivi"
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Achat unique, mensuel ou palier",
+     "objectif": "Choisir un modèle de facturation cohérent avec l'usage réel, pas avec l'envie de paraître grand. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Achat unique, mensualité, palier : trois logiques",
+      "Quand l'achat unique suffit",
+      "Quand le mensuel achète du suivi, pas un produit miracle",
+      "Le palier : seulement si l'usage diffère vraiment",
+      "Hypothèse chiffrée : 9 € en achat unique ou 7 € par mois",
+      "Erreur fréquente : créer trois paliers pour un seul usage"
+     ],
+     "exercices": [
+      "Remplir une matrice usage / modèle de prix",
+      "Écrire trois versions du même prix et les tester à l'oral",
+      "Décider du modèle retenu en une page",
+      "Prévoir une règle de changement de prix sans surprise"
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Le suivi doit entrer dans le prix",
+     "objectif": "Intégrer bugs, mises à jour et réponses dans le modèle économique dès le départ. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Ce que le mensuel inclut réellement",
+      "Bug, mise à jour, réponse : le triangle du suivi",
+      "Hypothèse chiffrée : 2 heures par semaine et 1 correction par mois",
+      "Une charte de support en cinq lignes",
+      "Communiquer avant d'être parfait",
+      "Erreur fréquente : vendre un suivi sans le budgéter"
+     ],
+     "exercices": [
+      "Rédiger la charte de support en cinq lignes",
+      "Simuler quatre semaines de demandes sur un tableur",
+      "Écrire un message de mise à jour honnête",
+      "Décider d'un délai de réponse réaliste"
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Le tableau de bord de l'incertitude",
+     "objectif": "Suivre quelques hypothèses avec des indicateurs pauvres mais honnêtes, sans promettre de résultat. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Les hypothèses à tracer dès le premier jour",
+      "Des indicateurs pauvres mais honnêtes",
+      "Ne pas promettre de résultat garanti",
+      "Signaler les incertitudes sans décourager",
+      "Hypothèse chiffrée : 3 indicateurs et 15 minutes de revue hebdomadaire",
+      "Erreur fréquente : confondre téléchargement, essai et revenu"
+     ],
+     "exercices": [
+      "Créer un tableau hypothèses / preuve / décision",
+      "Choisir trois indicateurs seulement",
+      "Rédiger une note d'incertitude de cinq lignes",
+      "Décider « continue / arrête / ajuste » en fin de semaine"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Construire minimal et tester vraiment",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "La version minimale ne fait qu'une chose",
+     "objectif": "Livrer une première version tenant la promesse sansideo emporter d'éléments superflus. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "La version minimale comme promesse, pas comme excuse",
+      "Une page, un bouton, un résultat",
+      "Ce qui reste humain au démarrage",
+      "Hypothèse chiffrée : dix jours maximum pour la première version",
+      "Les critères de sortie avant toute annonce",
+      "Erreur fréquente : ajouter des fonctions avant des utilisateurs"
+     ],
+     "exercices": [
+      "Dessiner l'écran unique sur une feuille",
+      "Lister dix fonctions reportées avec une date de réexamen",
+      "Réaliser une fois l'outil à la main pour un testeur",
+      "Cocher les critères de sortie avant publication"
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Trois personnes, pas trente",
+     "objectif": "Tester l'usage avec un petit groupe choisi, en observant des comportements plutôt qu'en collectionnant des compliments. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Pourquoi trois personnes suffisent pour commencer",
+      "Choisir des testeurs proches mais exigeants",
+      "Hypothèse chiffrée : 3 personnes × 20 minutes d'observation",
+      "Observer sans défendre son idée",
+      "La question sur la dernière fois",
+      "Erreur fréquente : demander « Tu aimerais ? »"
+     ],
+     "exercices": [
+      "Écrire un script d'entretien de vingt minutes",
+      "Préparer une grille d'observation silencieuse",
+      "Rédiger un compte rendu par personne",
+      "Prendre une décision après la troisième conversation"
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Tester le paiement avant d'avoir tout terminé",
+     "objectif": "Vérifier l'intérêt réel par une réservation honnête et un prix visible, sans vendre une promesse impossible. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Tester le paiement avant d'avoir tout terminé",
+      "L'annonce ciblée et honnête",
+      "Le bouton de réservation sans promesse excessive",
+      "Hypothèse chiffrée : 40 réservations à 7 €, sans garantie",
+      "Rembourser simplement pour apprendre vite",
+      "Erreur fréquente : vendre une promesse impossible à tenir"
+     ],
+     "exercices": [
+      "Rédiger une annonce de cinq lignes avec le prix visible",
+      "Créer une page de réservation mentionnant ce qui manque encore",
+      "Suivre clics, réservations et questions",
+      "Écrire le message de remboursement ou de livraison"
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "La démonstration courte et fidèle",
+     "objectif": "Présenter l'outil en une démonstration courte qui montre exactement ce que l'utilisateur obtiendra. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Quarante-cinq secondes pour montrer une seule action",
+      "Montrer le vrai produit, pas une maquette",
+      "Dire ce qui manque encore",
+      "Capturer sans logo, sans costume, sans marque",
+      "Hypothèse chiffrée : 3 écrans, 45 secondes, 1 correction",
+      "Erreur fréquente : une vidéo plus belle que l'outil"
+     ],
+     "exercices": [
+      "Écrire le script de démonstration en 45 secondes",
+      "Enregistrer trois écrans réels",
+      "Faire relire la vidéo par deux personnes",
+      "Produire une version corrigée sans trucage"
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Corriger sans grossir",
+     "objectif": "Gérer bugs et demandes sans transformer un outil à une fonction en catalogue. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Trier les bugs avant de les corriger",
+      "Une correction par mois comme rythme par défaut",
+      "Le journal des demandes de fonctionnalités",
+      "Dire non sans fermer la porte",
+      "Hypothèse chiffrée : 1 correction, 3 refus, 0 nouvelle fonction",
+      "Erreur fréquente : transformer chaque demande en fonctionnalité"
+     ],
+     "exercices": [
+      "Créer une matrice bug / demande / silence",
+      "Écrire trois refus polis avec alternative manuelle",
+      "Archiver les demandes non retenues",
+      "Réévaluer le journal après un mois"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Trouver les premiers utilisateurs",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "La proximité comme premier canal",
+     "objectif": "Trouver les premières conversations là où la confiance existe déjà, sans transformer ses proches en clients captifs. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "La proximité comme premier canal",
+      "Parler de la tâche, pas de l'outil",
+      "La présentation en trois phrases",
+      "Dix conversations avant une annonce",
+      "Hypothèse chiffrée : 15 personnes contactées, 3 essais",
+      "Erreur fréquente : transformer ses proches en clients captifs"
+     ],
+     "exercices": [
+      "Lister quinze adultes à contacter",
+      "Écrire trois phrases de présentation",
+      "Noter les réactions sans convaincre",
+      "Envoyer un remerciement après chaque échange"
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Les annonces ciblées sans promesse",
+     "objectif": "Rédiger une annonce qui nomme l'agacement et affiche le prix sans promettre de résultat garanti. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Choisir deux lieux d'annonce ciblés",
+      "Un titre qui nomme l'agacement",
+      "Le corps de l'annonce en cinq lignes",
+      "Afficher le prix et l'incertitude",
+      "Hypothèse chiffrée : 2 annonces, 12 réponses, 3 réservations",
+      "Erreur fréquente : promettre une révolution"
+     ],
+     "exercices": [
+      "Écrire trois titres d'annonce",
+      "Tester deux versions auprès de cinq personnes",
+      "Créer un tableau réponses / questions / réservations",
+      "Préparer une seule relance"
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Le premier euro et le premier doute",
+     "objectif": "Accueillir le premier paiement comme une information, sans en tirer de conseil fiscal ou juridique personnalisé. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Le premier euro comme information, pas comme preuve",
+      "Un reçu simple et une trace claire",
+      "Information générale sur impôts et taxes : vérifier auprès d'un professionnel",
+      "Ne pas donner de conseil fiscal personnalisé",
+      "Hypothèse chiffrée : 1 paiement à 7 € puis 40 paiements",
+      "Erreur fréquente : changer de prix après un seul oui"
+     ],
+     "exercices": [
+      "Noter le premier paiement dans un journal",
+      "Écrire un reçu sobre",
+      "Lister trois questions à poser à un professionnel compétent",
+      "Décider de ne pas toucher au prix pendant quatre semaines"
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Transformer un essai en usage régulier",
+     "objectif": "Accompagner les premiers testeurs sans confondre enthousiasme, essai et habitude durable. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "L'après-inscription en trois étapes",
+      "Le rappel gentil à J+1 et J+7",
+      "Mesurer l'usage réel, pas l'enthousiasme",
+      "Demander un témoignage honnête",
+      "Hypothèse chiffrée : 3 testeurs, 2 usages par semaine, 1 témoignage",
+      "Erreur fréquente : confondre essai et habitude"
+     ],
+     "exercices": [
+      "Préparer deux messages de rappel",
+      "Créer une grille d'usage hebdomadaire",
+      "Poser une question neutre de satisfaction",
+      "Demander autorisation avant de citer un témoignage"
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "La bouche-à-oreille modeste",
+     "objectif": "Faire circuler l'outil par des phrases simples et des demandes respectueuses, sans dispositif de parrainage disproportionné. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Demander une présentation, pas une recommandation forcée",
+      "Deux phrases faciles à transmettre",
+      "Le mini-parrainage sans promesse",
+      "Remercier sans racoler",
+      "Hypothèse chiffrée : 3 utilisateurs, 1 présentation, 1 nouvel essai",
+      "Erreur fréquente : lancer un grand programme de parrainage trop tôt"
+     ],
+     "exercices": [
+      "Écrire les deux phrases transmissibles",
+      "Demander à une personne de les répéter",
+      "Suivre la source de chaque nouvel essai",
+      "Envoyer un remerciement sans obligation de retour"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Faire durer sans devenir une suite",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Bugs, mises à jour et calendrier",
+     "objectif": "Installer une cadence de correction prévisible et communicate, compatible avec un outil minuscule. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Une cadence de mise à jour prévisible",
+      "La note de version en cinq lignes",
+      "Bug critique, bug gênant, bug cosmétique",
+      "Communiquer une interruption ou un arrêt",
+      "Hypothèse chiffrée : 1 correction par mois, 2 heures de support par semaine",
+      "Erreur fréquente : le silence puis la grosse mise à jour"
+     ],
+     "exercices": [
+      "Rédiger une note de version modèle",
+      "Classer dix bugs hypothétiques",
+      "Simuler une panne de trente minutes",
+      "Décider du prochain créneau de correction"
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Le musée des demandes de fonctionnalités",
+     "objectif": "Collecter les envies sans les transformer en feuille de route obligatoire. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Collecter les demandes sans promettre",
+      "Classifier : bloquant, utile, curiosité",
+      "Le coût caché d'une fonction ajoutée",
+      "Répondre non avec une alternative manuelle",
+      "Hypothèse chiffrée : 20 demandes, 1 retenue, 19 archivées",
+      "Erreur fréquente : transformer la feuille de demandes en feuille de route"
+     ],
+     "exercices": [
+      "Ouvrir un registre des demandes",
+      "Noter trois demandes avec leur coût estimé",
+      "Écrire une réponse de refus en quatre phrases",
+      "Réévaluer le registre chaque trimestre"
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "De l'outil unique à la suite d'utilitaires",
+     "objectif": "Décider seulement quand et comment ajouter un deuxième outil sans perdre la clarté du premier. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Le deuxième outil : même tâche ou même client ?",
+      "Garder une fonction par brique",
+      "Le prix groupé comme hypothèse",
+      "Tester la suite auprès de cinq utilisateurs",
+      "Hypothèse chiffrée : 2 outils à 7 €, forfait à 12 €",
+      "Erreur fréquente : construire une suite avant d'avoir des utilisateurs réguliers"
+     ],
+     "exercices": [
+      "Écrire le critère qui autorise le deuxième outil",
+      "Dessiner deux briques séparées",
+      "Proposer un prix groupé à cinq personnes",
+      "Refuser une troisième brique pendant trois mois"
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Passer au forfait sans perdre la ligne claire",
+     "objectif": "Comparer mensualité et forfait, puis écrire une offre lisible avec limites et sortie. Cible : 3 500 mots ; hypothèses chiffrées non garanties ; erreurs fréquentes intégrées.",
+     "sections": [
+      "Forfait ou mensualité : la différence d'engagement",
+      "Ce que le forfait inclut vraiment",
+      "Plafonds, limites et sortie",
+      "Annoncer un changement de prix sans mauvaise surprise",
+      "Hypothèse chiffrée : 40 × 7 € ou 25 × 12 €, sans garantie",
+      "Erreur fréquente : un forfait fourre-tout qui détruit la clarté"
+     ],
+     "exercices": [
+      "Comparer deux scénarios de revenu en une page",
+      "Rédiger la lettre de changement de prix",
+      "Créer la checklist de clôture d'abonnement",
+      "Écrire la dernière ligne du livre : ce que l'auteur refusera toujours"
+     ]
+    }
+   ]
+  }
+ ]
+}
