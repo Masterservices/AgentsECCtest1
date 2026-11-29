@@ -1,0 +1,587 @@
+{
+ "titre": "Debout, précisément",
+ "sous_titre": "Le langage visuel de la posture pour générer des personnages fictifs adultes avec une IA — 40 fiches A, angles de vue et vocabulaire des appuis",
+ "bibliographie": [
+  {
+   "auteur": "Blandine Calais-Germain",
+   "titre": "Anatomy of Movement",
+   "annee": "1993",
+   "idee": "Une lecture du corps humain par les mouvements et les postures, avec des repères d'axes, de plans et d'appuis.\nL'observation y est analytique : on nomme ce qui bouge, ce qui s'oppose, ce qui porte.",
+   "apport": "Notre grille de lecture en douze repères, le vocabulaire des bascules et la distinction entre appui, transfert et contre-appui. Sans aucune prescription de santé."
+  },
+  {
+   "auteur": "Kimon Nicolaïdes",
+   "titre": "The Natural Way to Draw",
+   "annee": "1941",
+   "idee": "Le geste dessiné précède le détail : on apprend à saisir l'action et la masse avant les contours.\nLe dessin de mémoire oblige à retenir l'essentiel d'une pose.",
+   "apport": "Le principe de décrire d'abord la ligne d'action et le poids, puis seulement les segments. La consigne de mémoriser une silhouette en trois secondes."
+  },
+  {
+   "auteur": "Andrew Loomis",
+   "titre": "Figure Drawing for All It's Worth",
+   "annee": "1943",
+   "idee": "Une méthode de construction du corps en volumes simples, avec proportions et repères mesurables.\nL'accent est mis sur la lisibilité de la figure et sur l'équilibre des masses.",
+   "apport": "Le vocabulaire de construction : ceintures, volumes, plans et inclinaisons. La traduction d'un volume en descripteurs textuels ordonnés."
+  },
+  {
+   "auteur": "Eadweard Muybridge",
+   "titre": "The Human Figure in Motion",
+   "annee": "1887",
+   "idee": "Des séquences photographiques de marche, de montée et de gestes quotidiens, décomposées image par image.\nElles rendent visibles les instants de transfert de poids et les contacts au sol.",
+   "apport": "La notation des phases d'appui : pied porteur, pied en passage, talon-orteil. La description du contact au sol comme preuve de poids."
+  },
+  {
+   "auteur": "Eliot Goldfinger",
+   "titre": "Human Anatomy for Artists: The Elements of Form",
+   "annee": "1991",
+   "idee": "Une anatomie destinée aux artistes, centrée sur les repères osseux visibles sous la peau.\nElle relie la structure interne à la forme extérieure et au relief de surface.",
+   "apport": "La nomenclature précise des segments et des points de repère : clavicule, crête iliaque, rotule, malleole. Un vocabulaire sobre, sans langage clinique."
+  },
+  {
+   "auteur": "Frank Thomas",
+   "titre": "The Illusion of Life: Disney Animation",
+   "annee": "1981",
+   "idee": "Un ensemble de principes pour rendre le mouvement lisible, avec la ligne d'action et le contraste entre poses.\nLa silhouette doit rester claire même dans un geste rapide.",
+   "apport": "Le test de la silhouette en noir et blanc et la hiérarchie entre pose principale et micro-ajustements. Aucune reprise de principe sous forme de slogan."
+  },
+  {
+   "auteur": "Richard Williams",
+   "titre": "The Animator's Survival Kit",
+   "annee": "2001",
+   "idee": "Une approche pratique du dessin animé où le poids, l'équilibre et la préparation de la pose sont traités comme des choix visuels.\nLa posture est présentée comme un état de forces lisible.",
+   "apport": "La description du poids comme grandeur picturale et la méthode de correction par un seul descripteur à la fois."
+  },
+  {
+   "auteur": "George B. Bridgman",
+   "titre": "Constructive Anatomy",
+   "annee": "1920",
+   "idee": "Le corps est analysé comme un assemblage de volumes articulés, avec l'accent sur les jointures.\nLes articulations sont comprises comme des charnières qui commandent la silhouette.",
+   "apport": "La description des joints genoux-chevilles et épaules-bassin en termes de charnières, de décalage et de axe de rotation."
+  },
+  {
+   "auteur": "Frank H. Netter",
+   "titre": "Atlas of Human Anatomy",
+   "annee": "1989",
+   "idee": "Un atlas de planches anatomiques d'une grande précision, organisé par régions et par systèmes.\nLa clarté du dessin sert à identifier rapidement chaque structure.",
+   "apport": "La rigueur de la dénomination des segments et des appuis, mise au service du prompt plutôt que du diagnostic."
+  },
+  {
+   "auteur": "Kenneth Laws",
+   "titre": "The Physics of Dance",
+   "annee": "1984",
+   "idee": "Une explication physique de l'équilibre, du centre de gravité et des moments dans le mouvement dansé.\nLes notions sont reliées à des situations concrètes de danse.",
+   "apport": "Les mots de la gravité et de la projection au sol, traduits en consignes visuelles sans formules ni calcul."
+  },
+  {
+   "auteur": "F. Matthias Alexander",
+   "titre": "The Use of the Self",
+   "annee": "1932",
+   "idee": "Une réflexion sur la relation entre tête, cou et dos, et sur la manière dont une habitude peut modifier l'ensemble de la posture.\nL'attention porte sur la coordination globale plutôt que sur un segment isolé.",
+   "apport": "La consigne tête-épaules-bassin formulée comme relation, jamais comme remède. Le refus de toute promesse thérapeutique dans notre livre."
+  },
+  {
+   "auteur": "Moshe Feldenkrais",
+   "titre": "Awareness Through Movement",
+   "annee": "1972",
+   "idee": "Des leçons qui explorent de petites différences de mouvement et la variété des solutions corporelles.\nLa nuance compte autant que l'amplitude.",
+   "apport": "Le vocabulaire des micro-basculements et des variantes de poids, appliqué à des personnages fictifs et adultes."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le socle : gravité, axe, sol",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Décrire une posture, pas deviner un caractère",
+     "objectif": "Poser le périmètre : un outil de description visuelle pour IA, centré sur des personnages fictifs adultes et originaux. Aucune illustration : la description et le prompt portent le concept. Aucun jugement du caractère d'une personne réelle d'après sa posture. Cible : 3 500 mots.",
+     "sections": [
+      "Ce qu'une posture décrivable contient",
+      "Le hors-champ : avis de santé, diagnostic, morale",
+      "Le texte seul porte le concept, sans illustration",
+      "Les douze repères obligatoires du livre",
+      "Fictif, adulte, original : la règle des fiches A",
+      "De la silhouette observée au descripteur textuel"
+     ],
+     "exercices": [
+      "Relever douze repères sur une silhouette neutre et les reformuler en phrases courtes.",
+      "Transformer trois impressions subjectives en trois descripteurs purement visuels.",
+      "Écrire une description sans aucun adjectif de personnalité.",
+      "Bannir d'un prompt tout nom propre, logo, costume reconnu, chorégraphie ou marque."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Ligne de gravité, centre de masse, projection au sol",
+     "objectif": "Doter le lecteur d'un vocabulaire de la gravité utilisable dans un prompt : fil invisible, masse du corps, point d'atterrissage au sol, écart lisible. Cible : 3 500 mots.",
+     "sections": [
+      "La ligne de gravité comme fil invisible",
+      "Le centre de masse : où le placer dans la description",
+      "La projection au sol et l'empreinte d'appui",
+      "Équilibre, déséquilibre lisible, juste écart",
+      "Décalages horizontaux et décalages verticaux",
+      "Traduire la physique en mots, sans formules"
+     ],
+     "exercices": [
+      "Tracer mentalement une verticale sur une silhouette et nommer les segments qu'elle traverse.",
+      "Décrire la même posture avec la ligne passant devant puis derrière la cheville.",
+      "Écrire trois variantes de projection au sol en dix mots chacune.",
+      "Repérer dans un prompt les mots qui créent un déséquilibre involontaire."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "L'axe tête-épaules-bassin-genoux-chevilles",
+     "objectif": "Faire de la chaîne tête-épaules-bassin-genoux-chevilles la colonne vertébrale de toute description de posture. Cible : 3 500 mots.",
+     "sections": [
+      "L'axe comme colonne de lecture",
+      "La tête : direction du regard et inclinaison",
+      "Épaules : la ceinture haute",
+      "Bassin : la ceinture basse",
+      "Genoux et chevilles : les joints de l'axe",
+      "Courbures, contre-courbures et lignes brisées"
+     ],
+     "exercices": [
+      "Écrire l'axe complet en une seule phrase de cinq segments.",
+      "Décrire une tête inclinée avec des épaules restées horizontales.",
+      "Créer une ligne brisée lisible du bassin à la cheville.",
+      "Supprimer un segment de l'axe et observer ce que la description perd."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le sol et les pieds : ancrage, contact, empreinte",
+     "objectif": "Apprendre à décrire le point de contact avec le sol comme la preuve visuelle du poids. Cible : 3 500 mots.",
+     "sections": [
+      "Le plan de contact et la lecture du sol",
+      "Talon, bord externe, métatarses, orteils",
+      "Surface d'appui et pression visible",
+      "Cheville : charnière du transfert",
+      "Ancrage visuel : ombre, aplat, compression",
+      "Vocabulaire du pied en six verbes"
+     ],
+     "exercices": [
+      "Décrire une plante de pied entière puis un simple appui sur les orteils.",
+      "Ajouter une ombre courte au sol et mesurer son effet sur la stabilité perçue.",
+      "Écrire deux versions d'un appui : talon chargé, puis avant-pied chargé.",
+      "Remplacer le mot ancré par trois descripteurs concrets."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — La mécanique des segments",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Répartir le poids : 50/50, 60/40, 70/30",
+     "objectif": "Nommer la répartition du poids sur les deux pieds avec des degrés et des images verbales, pour éviter le flou des poses flottantes. Cible : 3 500 mots.",
+     "sections": [
+      "L'appui symétrique et ses pièges",
+      "Le transfert partiel : 60/40",
+      "L'appui franc et la jambe libre",
+      "Le transfert en cours : posture en transition",
+      "Lire le poids dans la silhouette et les plis",
+      "Noter le poids : chiffres, mots, hiérarchie"
+     ],
+     "exercices": [
+      "Décrire une répartition 50/50 puis la même silhouette en 70/30.",
+      "Écrire une posture où le pied libre effleure le sol sans le charger.",
+      "Transformer un chiffre de répartition en trois indices visibles.",
+      "Corriger un prompt qui laisse croire que les deux pieds portent également."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Bassin : neutre, basculé, incliné, roté",
+     "objectif": "Distinguer les quatre états du bassin et leurs effets sur toute la chaîne du corps. Cible : 3 500 mots.",
+     "sections": [
+      "Le bassin neutre comme référence",
+      "Bascule antérieure et bascule postérieure",
+      "Inclinaison latérale : le haut de la hanche",
+      "Rotation horizontale et vue trois quarts",
+      "Retentissement sur la colonne et sur les épaules",
+      "Vocabulaire du bassin : huit expressions"
+     ],
+     "exercices": [
+      "Décrire un bassin neutre en utilisant deux crêtes iliaques.",
+      "Écrire une bascule antérieure puis sa version postérieure.",
+      "Créer une inclinaison latérale compensée par les épaules.",
+      "Décrire une rotation du bassin sans décrire la rotation des épaules."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Épaules : carrées, décalées, roulées",
+     "objectif": "Donner une grille précise pour la ceinture scapulaire : hauteur, avancé, enroulement, ouverture. Cible : 3 500 mots.",
+     "sections": [
+      "Les épaules carrées : référence frontale",
+      "Décalage vertical d'une épaule",
+      "Décalage sagittal : une épaule en avant",
+      "Protraction, rétraction, enroulement",
+      "Élévation, abaissement et ligne des clavicules",
+      "Vocabulaire de la ceinture scapulaire"
+     ],
+     "exercices": [
+      "Décrire des épaules carrées avec un bassin décalé.",
+      "Écrire une épaule gauche plus haute d'un centimètre, sans jugement.",
+      "Créer un décalage sagittal visible de profil.",
+      "Réécrire des épaules roulées en trois descripteurs neutres."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Genoux et chevilles : souplesse, verrouillage, axes",
+     "objectif": "Rendre lisible la flexion des genoux et le rôle des chevilles dans la répartition du poids. Cible : 3 500 mots.",
+     "sections": [
+      "Le genou souple et le genou verrouillé",
+      "Flexion visible et lecture du poids",
+      "L'axe genou-pied et ses écarts",
+      "Cheville dorsiflexée, cheville effacée",
+      "Talon décollé, orteil en appui",
+      "Vocabulaire des deux joints"
+     ],
+     "exercices": [
+      "Décrire un genou verrouillé puis le même genou légèrement fléchi.",
+      "Écrire un axe genou-pied parfait puis un décalage de deux degrés.",
+      "Créer un appui sur les orteils avec le talon décollé.",
+      "Repérer dans une description le mot qui verrouille involontairement la jambe."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Le langage du corps",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "Contre-appuis des bras et position des mains",
+     "objectif": "Traiter les bras et les mains comme des éléments actifs de l'équilibre visuel, avec un vocabulaire de contrepoids et de contacts. Cible : 3 500 mots.",
+     "sections": [
+      "Le bras comme contrepoids",
+      "Contre-appui unilatéral et contre-appui diagonal",
+      "Bras pendants, bras croisés, bras en appui",
+      "Mains ouvertes, fermées, posées, suspendues",
+      "Coudes et poignets : repères de lecture",
+      "Vocabulaire du bras et de la main"
+     ],
+     "exercices": [
+      "Décrire un bras qui compense un poids porté à droite.",
+      "Écrire une main ouverte puis la même main refermée, sans changer le bras.",
+      "Créer un contre-appui diagonal épaule droite contre hanche gauche.",
+      "Supprimer les bras d'un prompt et décrire ce qui manque à l'équilibre."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Thorax, respiration visible, micro-basculements",
+     "objectif": "Introduire le souffle et les micro-mouvements comme indices de vie d'une posture, sans en faire un diagnostic. Cible : 3 500 mots.",
+     "sections": [
+      "Le thorax en inspiration",
+      "Le thorax en expiration et les côtes basses",
+      "Clavicules, sternum et direction du regard",
+      "Micro-basculement du bassin",
+      "Micro-basculement des épaules et de la tête",
+      "La respiration comme indice de vie, jamais comme抽出 diagnostic"
+     ],
+     "exercices": [
+      "Décrire un thorax ouvert puis un thorax rentré, avec les mêmes épaules.",
+      "Écrire une micro-bascule du bassin en moins de douze mots.",
+      "Ajouter une expiration visible à une posture déjà décrite.",
+      "Distinguer un micro-basculement d'un vrai décalage de poids."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Tension et relâchement sans jugement",
+     "objectif": "Décrire le tonus comme une qualité visuelle, en évitant toute interprétation morale ou psychologique sur une personne réelle. Cible : 3 500 mots.",
+     "sections": [
+      "Tonus global : tonique, neutre, détendu",
+      "Tension localisée : mâchoire, épaules, mains",
+      "Relâchement apparent et maintien actif",
+      "Contraste tonique entre les segments",
+      "De la tension à l'intention de mise en scène",
+      "Vocabulaire du tonus en verbes"
+     ],
+     "exercices": [
+      "Décrire une tension localisée aux mains avec le reste du corps neutre.",
+      "Écrire un relâchement des épaules sans affaissement du thorax.",
+      "Créer un contraste entre un bassin ferme et des mains souples.",
+      "Remplacer un adjectif de personnalité par un verbe de tonus."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "La silhouette comme test final",
+     "objectif": "Vérifier qu'une description tient en noir et blanc, à distance, avant d'être copiée dans un générateur. Cible : 3 500 mots.",
+     "sections": [
+      "Lire la posture en noir et blanc",
+      "Contours, vides et chevauchements",
+      "Le test de lecture à dix mètres",
+      "Dix erreurs de description courantes",
+      "Checklist avant copier-coller",
+      "Réécrire un prompt qui produit une pose molle"
+     ],
+     "exercices": [
+      "Réduire une description de deux cents mots à une silhouette de cinquante mots.",
+      "Repérer trois vides entre les bras et le tronc dans une posture donnée.",
+      "Appliquer la checklist des douze repères à une fiche existante.",
+      "Réécrire trois prompts jugés trop mous en ajoutant un seul appui précis."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Les angles de vue",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Vue de face : symétrie, axes, pièges",
+     "objectif": "Savoir décrire ce que la face révèle et ce qu'elle cache, sans confondre symétrie et immobilité. Cible : 3 500 mots.",
+     "sections": [
+      "Ce que la face montre immédiatement",
+      "Symétrie apparente et vraies asymétries",
+      "Alignements horizontaux : épaules, bassin, genoux",
+      "Pieds de face et lecture de l'appui",
+      "Ce que la face masque et comment le dire",
+      "Modalités de prompt pour une vue de face"
+     ],
+     "exercices": [
+      "Décrire une posture de face avec un bassin parfaitement horizontal.",
+      "Créer une asymétrie visible uniquement par la hauteur d'une épaule.",
+      "Écrire ce que la face ne peut pas montrer du centre de masse.",
+      "Corriger un prompt de face qui produit des jambes flottantes."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Vue de profil : avant, arrière, ligne de gravité",
+     "objectif": "Utiliser le profil pour rendre visible la position du centre de masse par rapport au talon et aux orteils. Cible : 3 500 mots.",
+     "sections": [
+      "Le profil et la ligne de gravité",
+      "Centre de masse devant ou derrière l'appui",
+      "Talon, orteils et surface en profil",
+      "Flexion du genou et du tronc en profil",
+      "Thorax et bassin : courbures visibles",
+      "Pièges du profil strict et correctifs"
+     ],
+     "exercices": [
+      "Décrire une ligne de gravité passant devant le talon.",
+      "Écrire la même posture avec la ligne passant derrière la cheville.",
+      "Créer une flexion de genou lisible uniquement de profil.",
+      "Corriger un profil strict qui aplatit le thorax."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Vue trois quarts : rotation et profondeur",
+     "objectif": "Exploiter le trois quarts pour montrer en même temps la rotation du bassin, le décalage des épaules et la profondeur des appuis. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi le trois quarts est le terrain de jeu",
+      "Rotation du bassin, rotation des épaules",
+      "Chevauchement des segments et lisibilité",
+      "Profondeur de l'appui et ombre au sol",
+      "Bras et mains en trois quarts",
+      "Modalités de prompt pour une vue trois quarts"
+     ],
+     "exercices": [
+      "Décrire un bassin de face avec des épaules de trois quarts.",
+      "Écrire un bras partiellement masqué par le tronc.",
+      "Créer un appui plus proche et un appui plus lointain dans la même phrase.",
+      "Vérifier qu'une rotation du bassin reste compatible avec les pieds."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Vue de dos : omoplates, colonne, mollets",
+     "objectif": "Faire du dos une épreuve de vérité pour la bascule du bassin et la répartition du poids. Cible : 3 500 mots.",
+     "sections": [
+      "Le dos comme lecture du poids",
+      "Omoplates et ceinture scapulaire vues de dos",
+      "Sillons paravertébraux et colonne",
+      "Bassin, fessiers et bascule de dos",
+      "Mollets, talons et ancrage vus de dos",
+      "Modalités de prompt pour une vue de dos"
+     ],
+     "exercices": [
+      "Décrire deux omoplates à des hauteurs différentes.",
+      "Écrire une bascule du bassin visible uniquement de dos.",
+      "Créer un mollet tendu et un mollet souple dans la même posture.",
+      "Réécrire un prompt de dos qui gomme le poids sur les pieds."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Protocole et premières fiches A",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "De l'observation à la phrase : syntaxe du prompt",
+     "objectif": "Installer le protocole de la fiche A en six champs : description trait par trait, âge apparent, impression visée comme choix créatif, prompt prêt à copier, prompt négatif, variantes de poids et d'inclinaison. Rédiger les fiches A-001 à A-005. Cible : 3 500 mots.",
+     "sections": [
+      "Protocole de la fiche A en six champs",
+      "Ordre des descripteurs : du plus large au plus fin",
+      "Règle des adjectifs utiles et de l'impression créative",
+      "A-001 — Appui 50/50, bassin neutre, adulte d'environ 32 ans",
+      "A-002 — Poids à gauche, épaule droite basse, adulte d'environ 28 ans",
+      "A-003 — Talons ancrés, genoux souples, adulte d'environ 41 ans",
+      "A-004 — Bassin neutre, mains ouvertes, adulte d'environ 36 ans",
+      "A-005 — Contre-appui du bras gauche, adulte d'environ 25 ans"
+     ],
+     "exercices": [
+      "Rédiger intégralement les six champs de la fiche A-001.",
+      "Écrire le prompt négatif de la fiche A-003 en cinq interdits maximum.",
+      "Proposer deux variantes de poids pour A-002 et deux inclinaisons pour A-004.",
+      "Vérifier que l'impression visée reste un choix de mise en scène et non un jugement."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Le prompt négatif comme garde-fou",
+     "objectif": "Apprendre à interdire le flou, les poses flottantes et les effets indésirables sans appauvrir la nuance. Rédiger les fiches A-006 à A-010. Cible : 3 500 mots.",
+     "sections": [
+      "Ce qu'un prompt négatif doit interdire",
+      "Interdire le flou sans interdire la nuance",
+      "A-006 — Appui 70/30 sur le pied droit, adulte d'environ 47 ans",
+      "A-007 — Orteils chargés, talons légers, adulte d'environ 30 ans",
+      "A-008 — Épaules carrées, poids central, adulte d'environ 53 ans",
+      "A-009 — Bassin basculé en arrière, adulte d'environ 39 ans",
+      "A-010 — Main droite à la hanche, main gauche pendante, adulte d'environ 34 ans"
+     ],
+     "exercices": [
+      "Rédiger le prompt négatif commun aux cinq fiches de la série.",
+      "Pour A-007, interdire explicitement le talon plaqué au sol.",
+      "Pour A-009, empêcher la bascule de se propager aux épaules.",
+      "Composer deux variantes d'inclinaison pour A-010."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Variantes de poids et d'inclinaison",
+     "objectif": "Faire varier la répartition et l'inclinaison sans changer l'identité visuelle du personnage fictif. Rédiger les fiches A-011 à A-015. Cible : 3 500 mots.",
+     "sections": [
+      "Faire varier le poids sans changer le personnage",
+      "Inclinaison du tronc et contre-inclinaison du bassin",
+      "A-011 — Tronc à gauche, bassin compensant à droite, adulte d'environ 44 ans",
+      "A-012 — Léger avant du centre de masse, adulte d'environ 29 ans",
+      "A-013 — Inclinaison arrière contenue, adulte d'environ 58 ans",
+      "A-014 — Tête inclinée, épaules horizontales, adulte d'environ 23 ans",
+      "A-015 — Contre-inclinaison des bras, adulte d'environ 50 ans"
+     ],
+     "exercices": [
+      "Produire trois variantes de poids pour A-011 en gardant les mêmes mains.",
+      "Décrire l'avant du centre de masse sans employer le mot penché.",
+      "Créer une contre-inclinaison du bassin pour A-013.",
+      "Comparer deux générations de A-014 et corriger la dérive par un seul mot."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Itérer sans perdre la posture",
+     "objectif": "Corriger une génération par des ajustements minimaux et préserver la cohérence de l'axe d'une itération à l'autre. Rédiger les fiches A-016 à A-020. Cible : 3 500 mots.",
+     "sections": [
+      "Comparer deux générations et repérer la dérive",
+      "Corriger par un seul descripteur à la fois",
+      "A-016 — Appui sur un seul pied, autre pied effleurant, adulte d'environ 37 ans",
+      "A-017 — Genoux fléchis, talons plantés, adulte d'environ 46 ans",
+      "A-018 — Épaule gauche avancée, bassin carré, adulte d'environ 31 ans",
+      "A-019 — Thorax ouvert, abdomen relâché, adulte d'environ 62 ans",
+      "A-020 — Micro-bascule du bassin à droite, adulte d'environ 27 ans"
+     ],
+     "exercices": [
+      "Établir une grille de comparaison en sept lignes pour A-016.",
+      "Corriger A-018 en modifiant uniquement l'épaule.",
+      "Écrire une variante où A-019 respire plus bas, sans changer les épaules.",
+      "Décrire la micro-bascule de A-020 deux fois, en face et de profil."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — Série avancée : quarante postures, quarante intentions",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Série ancrage : appuis francs et contact au sol",
+     "objectif": "Consolider la lecture de l'ancrage et du contact au sol à travers cinq fiches supplémentaires. Cible : 3 500 mots.",
+     "sections": [
+      "Ancrage et lisibilité du contact au sol",
+      "Du talon à la plante entière",
+      "A-021 — Poids intégral sur le pied gauche, adulte d'environ 55 ans",
+      "A-022 — Plante entière au sol, genou droit souple, adulte d'environ 42 ans",
+      "A-023 — Talon droit décollé de deux centimètres, adulte d'environ 33 ans",
+      "A-024 — Deux pieds parallèles, appui symétrique, adulte d'environ 49 ans",
+      "A-025 — Bord externe du pied gauche chargé, adulte d'environ 61 ans"
+     ],
+     "exercices": [
+      "Rédiger les six champs de la fiche A-021.",
+      "Pour A-023, décrire le décollement du talon de face puis de profil.",
+      "Proposer deux variantes de poids pour A-024.",
+      "Écrire un prompt négatif empêchant le pied de A-025 de s'aplatir."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Série dynamique contenue : l'élan arrêté",
+     "objectif": "Décrire des postures où le mouvement est suspendu sans devenir une chorégraphie ni une scène d'action. Cible : 3 500 mots.",
+     "sections": [
+      "Le mouvement arrêté et la pose tenue",
+      "Contre-appuis diagonaux et lignes de force",
+      "A-026 — Pas arrêté, poids entre les deux pieds, adulte d'environ 35 ans",
+      "A-027 — Bras droit en avant, bras gauche en arrière, adulte d'environ 26 ans",
+      "A-028 — Épaule droite haute, bassin gauche haut, adulte d'environ 40 ans",
+      "A-029 — Genou gauche levé, pied posé sur le talon, adulte d'environ 52 ans",
+      "A-030 — Thorax en expiration, mains basses, adulte d'environ 64 ans"
+     ],
+     "exercices": [
+      "Écrire la fiche A-026 avec une seule jambe porteuse.",
+      "Créer le contre-appui diagonal de A-027 en une phrase.",
+      "Vérifier que A-029 ne se transforme pas en pas de danse.",
+      "Ajouter deux variantes d'inclinaison à A-030."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Série rotations et trois quarts",
+     "objectif": "Maîtriser les désaccords lisibles entre bassin, épaules et pieds dans la vue trois quarts. Cible : 3 500 mots.",
+     "sections": [
+      "Rotation sans torsion invraisemblable",
+      "Épaules et bassin en désaccord lisible",
+      "A-031 — Trois quarts vers la gauche, bassin de face, adulte d'environ 38 ans",
+      "A-032 — Épaules de trois quarts, bassin de profil, adulte d'environ 45 ans",
+      "A-033 — Bras droit partiellement masqué par le tronc, adulte d'environ 30 ans",
+      "A-034 — Main gauche à la hanche, coude ouvert, adulte d'environ 57 ans",
+      "A-035 — Appui 60/40 en trois quarts arrière, adulte d'environ 48 ans"
+     ],
+     "exercices": [
+      "Décrire la rotation différée de A-031 en deux phrases distinctes.",
+      "Écrire le prompt négatif de A-032 pour éviter le bassin de face.",
+      "Créer une variante de poids pour A-033 sans changer la rotation.",
+      "Corriger A-035 si le pied arrière devient porteux par erreur."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Série dos et profil, synthèse du livre",
+     "objectif": "Clore la série A par cinq postures vues de dos et de profil, puis faire la synthèse des douze repères. Cible : 3 500 mots.",
+     "sections": [
+      "Synthèse des douze repères en une checklist",
+      "Dos et profil comme épreuve finale",
+      "A-036 — Omoplates basses et écartées, dos, adulte d'environ 34 ans",
+      "A-037 — Colonne en léger S vue de dos, adulte d'environ 59 ans",
+      "A-038 — Profil strict, ligne de gravité devant le talon, adulte d'environ 43 ans",
+      "A-039 — Profil, orteils seuls en appui, adulte d'environ 24 ans",
+      "A-040 — Synthèse de face, poids 55/45, bassin neutre, mains ouvertes, adulte d'environ 50 ans"
+     ],
+     "exercices": [
+      "Rédiger intégralement la fiche A-040 comme modèle final du livre.",
+      "Appliquer la checklist des douze repères aux fiches A-036 à A-039.",
+      "Écrire une variante de poids et une inclinaison pour A-038.",
+      "Composer un prompt négatif unique applicable à l'ensemble des quarante fiches."
+     ]
+    }
+   ]
+  }
+ ]
+}
