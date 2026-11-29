@@ -1,0 +1,647 @@
+{
+ "titre": "L'automne se porte en couches",
+ "sous_titre": "60 tenues urbaines de mi-saison en fiches V : pièces, matières, proportions, superpositions, accessoires, personnages adultes fictifs — avec prompt et prompt négatif prêts à copier pour chaque silhouette (collection Atelier)",
+ "bibliographie": [
+  {
+   "auteur": "Johannes Itten",
+   "titre": "Art de la couleur (Kunst der Farbe)",
+   "annee": "1961",
+   "idee": "La couleur se pense par contrastes : clair-obscur, chaud-froid, complémentaire, quantité. Une harmonie est un rapport de forces, pas une liste de teintes.",
+   "apport": "Nous transposons sa grammaire des contrastes en règles d'associationapplicables à trois pièces maximum, puis en mots de prompt. Aucune reprise de texte ni de planches."
+  },
+  {
+   "auteur": "Josef Albers",
+   "titre": "L'Interaction des couleurs (Interaction of Color)",
+   "annee": "1963",
+   "idee": "Une couleur n'existe jamais seule : ses voisines la modifient. L'œil juge des relations, jamais des valeurs absolues.",
+   "apport": "Fonde nos exercices de voisinage chromatique (écharpe contre col, maille contre manteau) et nos avertissements sur les dérives de teinte des générateurs d'images."
+  },
+  {
+   "auteur": "Carole Jackson",
+   "titre": "Color Me Beautiful",
+   "annee": "1980",
+   "idee": "Propose une typologie saisonnière des carnations et une palette associée à chaque saison. Ouvrage de vulgarisation commerciale, non scientifique.",
+   "apport": "Nous n'en gardons que le vocabulaire (chaud, sourd, profond, clair) et le mot 'automne'. Nous refusons toute typologie normative des personnes : la palette est un outil de composition, pas un verdict."
+  },
+  {
+   "auteur": "Michel Pastoureau",
+   "titre": "Noir. Histoire d'une couleur",
+   "annee": "2008",
+   "idee": "Les couleurs ont une histoire sociale : le noir oscille entre deuil, autorité, élégance et révolte. Le sens d'une teinte est culturel et daté.",
+   "apport": "Alimente la rubrique 'impression donnée' : nous décrivons ce qu'une couleur raconte en ville aujourd'hui, sans essentialiser ni reprendre le récit de l'auteur."
+  },
+  {
+   "auteur": "Alan Flusser",
+   "titre": "Dressing the Man: Mastering the Art of Permanent Fashion",
+   "annee": "2002",
+   "idee": "Bien s'habiller relève de la proportion et du contraste entre le visage et le vêtement, avant le goût ou la mode. L'échelle des détails doit répondre à la stature.",
+   "apport": "Structure notre chapitre sur les proportions : échelle des revers, des poches et des boutons, niveau de contraste près du visage. Principes reformulés, exemples entièrement originaux."
+  },
+  {
+   "auteur": "Bernhard Roetzel",
+   "titre": "Gentleman: A Timeless Guide to Fashion",
+   "annee": "1999 (édition anglaise ; originale allemande vers 1996, à vérifier)",
+   "idee": "Décrit le vêtement classique par sa construction : toiles, coutures, cols, boutons, chaussures. Le détail technique fait la qualité.",
+   "apport": "Source de notre lexique de construction (revers cranté, surpiqûre, patte cachée). Nous en tirons un vocabulaire descriptif, jamais des phrases ni des recommandations de maisons."
+  },
+  {
+   "auteur": "G. Bruce Boyer",
+   "titre": "True Style: The History and Principles of Classic Menswear",
+   "annee": "2015",
+   "idee": "Le style durable naît de l'accord des textures et d'un usage juste, pas de l'accumulation. Tweed, flanelle et daim se répondent.",
+   "apport": "Inspire nos trios de textures pour l'automne et l'idée d'usure crédible (vêtement vécu). Toutes les tenues proposées restent des créations originales."
+  },
+  {
+   "auteur": "Helen Joseph-Armstrong",
+   "titre": "Patternmaking for Fashion Design",
+   "annee": "1987 (éditions révisées nombreuses, 5e vers 2010, à vérifier)",
+   "idee": "Manuel de patronage : chaque volume se construit par pinces, empiècements, manches et plis. La coupe est une géométrie explicite.",
+   "apport": "Nous fournit la nomenclature des coupes (raglan, boxy, fuselée, épaule tombée) pour décrire chaque pièce en six lignes vérifiables à l'image."
+  },
+  {
+   "auteur": "Claire Shaeffer",
+   "titre": "Couture Sewing Techniques",
+   "annee": "1993 (édition révisée vers 2011, à vérifier)",
+   "idee": "Recense les finitions de haute couture : coutures gansées, boutonnières travaillées, doublures, ourlets invisibles. La finition est visible de près.",
+   "apport": "Nous sert à nommer les micro-détails exigés par nos fiches (couture rabattue, surpiqûre double, boutonnière passepoilée) et à les exclure du prompt négatif quand elles sont mal rendues."
+  },
+  {
+   "auteur": "Clive Hallett et Amanda Johnston",
+   "titre": "Fabric for Fashion: The Swatch Book",
+   "annee": "2011",
+   "idee": "Présente les étoffes par échantillons : poids, tombé, main, comportement à la lumière. Une matière se décrit physiquement avant d'être nommée.",
+   "apport": "Base de notre grille matière (grammage, tombé, grain, brillance) et de nos substitutions crédibles dans les variantes. Aucun échantillon ni texte reproduit."
+  },
+  {
+   "auteur": "Gail Baugh",
+   "titre": "The Fashion Designer's Textile Directory",
+   "annee": "2011",
+   "idee": "Classe les textiles par fibres, structures et usages, avec leurs limites. Le choix d'une étoffe répond à une fonction.",
+   "apport": "Garantit la crédibilité technique de nos fiches pluie et vent : quelle matière tient l'averse, laquelle s'effondre, laquelle marque les plis."
+  },
+  {
+   "auteur": "Sarah E. Braddock Clarke et Marie O'Mahony",
+   "titre": "Techno Textiles 2: Revolutionary Fabrics for Fashion and Design",
+   "annee": "2005",
+   "idee": "Décrit les textiles techniques : membranes, enductions, tissus respirants, traitements de surface. La performance est une propriété de structure.",
+   "apport": "Nous permet d'écrire des pièces techniques anonymes (nylon enduit mat, trois couches, coutures scellées) sans citer de procédé propriétaire ni de marque."
+  },
+  {
+   "auteur": "Kate Fletcher",
+   "titre": "Sustainable Fashion and Textiles: Design Journeys",
+   "annee": "2008",
+   "idee": "Pense le vêtement sur sa durée : entretien, réparation, usages répétés. La durabilité est une question de conception et d'usage.",
+   "apport": "Nous retenons la sobriété et la réparabilité comme critères de crédibilité des pièces, sans discours moral ni chiffre avancé sans source."
+  },
+  {
+   "auteur": "Anne Hollander",
+   "titre": "Seeing Through Clothes",
+   "annee": "1978",
+   "idee": "Nous voyons les vêtements à travers les images qui nous précèdent : la silhouette est un fait visuel et culturel. Le corps habillé est une représentation.",
+   "apport": "Fonde notre approche sans illustration : décrire une silhouette, c'est écrire une image. La rubrique 'impression donnée' en découle directement."
+  },
+  {
+   "auteur": "Alison Lurie",
+   "titre": "The Language of Clothes",
+   "annee": "1981",
+   "idee": "Le vêtement fonctionne comme un langage : il informe sur le rôle, l'humeur, le contexte. Chaque pièce est un signe social.",
+   "apport": "Structure notre rubrique 'occasions' : codes implicites du trajet, du bureau, du marché, du dîner, reformulés pour des personnages fictifs contemporains."
+  },
+  {
+   "auteur": "Elizabeth Wilson",
+   "titre": "Adorned in Dreams: Fashion and Modernity",
+   "annee": "1985",
+   "idee": "La mode est indissociable de la ville moderne, de ses foules, de ses ambiguïtés et de ses désirs. S'habiller est un acte urbain.",
+   "apport": "Donne son cadre au livre : la rue, le transport, la vitrine, la pluie comme situations narratives, et non un décor générique de studio."
+  },
+  {
+   "auteur": "Dick Hebdige",
+   "titre": "Subculture: The Meaning of Style",
+   "annee": "1979",
+   "idee": "Le style urbain recycle des objets ordinaires pour produire du sens et de l'écart. Le bricolage précède la mode.",
+   "apport": "Nous en gardons l'énergie de détournement (pièce de travail portée en ville), mais nous interdisons toute reprise d'un uniforme ou d'un costume identifiable d'un groupe ou d'une œuvre."
+  },
+  {
+   "auteur": "Anuschka Rees",
+   "titre": "The Curated Closet",
+   "annee": "2016",
+   "idee": "Propose une méthode de garde-robe : palette personnelle, formules de tenues, achats ciblés. La répétition maîtrisée produit le style.",
+   "apport": "Inspire la structure modulaire de nos fiches et la matrice de variantes, mais nous remplaçons le conseil d'achat par une base de descriptions génératives réutilisables."
+  },
+  {
+   "auteur": "Nina Garcia",
+   "titre": "The One Hundred",
+   "annee": "2008",
+   "idee": "Identifie une centaine de pièces pivots autour desquelles une garde-robe se construit. Certaines pièces font le travail de dix.",
+   "apport": "Nous sert à choisir les pièces récurrentes de nos 60 fiches (trench, maille fine, bottine, blazer non doublé), sans reprendre sa liste ni ses commentaires."
+  },
+  {
+   "auteur": "Tim Gunn avec Kate Moloney",
+   "titre": "A Guide to Quality, Taste and Style",
+   "annee": "2007",
+   "idee": "Trois questions règlent une tenue : silhouette, proportion, ajustement. Le reste est décoration.",
+   "apport": "Devient notre checklist de contrôle en trois passes, appliquée à chaque fiche avant publication et à chaque image générée."
+  },
+  {
+   "auteur": "Scott Schuman",
+   "titre": "The Sartorialist",
+   "annee": "2009",
+   "idee": "Le portrait de rue montre des superpositions réelles, imparfaites, situées. La lumière et le cadrage font la tenue autant que les pièces.",
+   "apport": "Modèle de cadrage et de lumière pour nos prompts (plein pied, trois-quarts, lumière rasante), sans reproduire de photographies ni identifier de personnes."
+  },
+  {
+   "auteur": "John Berger",
+   "titre": "Ways of Seeing",
+   "annee": "1972",
+   "idee": "Voir est un acte construit : le cadrage, le contexte et le regard orientent le sens d'une image. Décrire, c'est déjà choisir.",
+   "apport": "Discipline notre écriture : chaque prompt assume un point de vue explicite, chaque prompt négatif assume ce qu'il refuse de montrer."
+  },
+  {
+   "auteur": "Michael Freeman",
+   "titre": "The Photographer's Eye",
+   "annee": "2007",
+   "idee": "La composition repose sur des lignes, des masses, des rythmes et des points focaux. L'œil suit un parcours.",
+   "apport": "Nous transposons ses principes en blocs de cadrage pour prompts : placement du sujet, lignes de rue, gestion du fond urbain."
+  },
+  {
+   "auteur": "Fil Hunter, Steven Biver et Paul Fuqua",
+   "titre": "Light: Science and Magic",
+   "annee": "1990 (5e édition vers 2021, à vérifier)",
+   "idee": "La lumière se raisonne par direction, taille de source et réflexion selon les surfaces. Le même objet change selon l'éclairage.",
+   "apport": "Fonde nos descriptions de lumière d'automne (ciel couvert diffus, soleil bas, réflexions sur sol mouillé) et le rendu attendu des matières mates ou satinées."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — La grammaire de l'automne urbain",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "La ville en mi-saison : cahier des charges d'un livre sans images",
+     "objectif": "Poser le problème de l'automne urbain et le contrat de lecture : 60 fiches V, 24 chapitres d'environ 3 500 mots, environ 300 pages, aucune illustration. Cible 3 500 mots.",
+     "sections": [
+      "Octobre en ville : climat, rues, transports, dix situations types de la journée",
+      "Les cinq contraintes de la mi-saison : amplitude thermique, pluie, vent, lumière basse, sols mouillés (information générale, sans conseil médical)",
+      "Anatomie de la fiche V : code, pièces une à une, accessoires, chaussures, impression, occasions, variantes, prompt, prompt négatif",
+      "Charte d'originalité : personnages fictifs tous adultes, aucune marque, aucun logo, aucun costume ni personnage d'œuvre existante",
+      "Un livre sans illustration : la phrase descriptive tient lieu de croquis et de specification",
+      "Sources et incertitudes : 24 ouvrages de référence, dates d'édition à vérifier faute d'accès web",
+      "Mode d'emploi et budget de mots : lire, copier, adapter, produire en série"
+     ],
+     "exercices": [
+      "Relever trois tenues croisées en ville et les décrire en 120 mots chacune, sans nommer la moindre marque.",
+      "Remplir un gabarit de fiche V vierge avec une tenue personnelle, prompt négatif et âge adulte inclus.",
+      "Chronométrer la description d'une pièce en six lignes : coupe, matière, couleur, texture, détails de construction, tombé."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "La palette d'automne : terres, encres et lumières sourdes",
+     "objectif": "Construire un système chromatique original de six familles, applicable en trois couleurs maximum par tenue et traduisible en mots de prompt. Cible 3 500 mots.",
+     "sections": [
+      "Six familles : terre cuite, rouille, mousse, encre, crème, gris pluie — définitions et bornes",
+      "Trois curseurs plutôt qu'une saison imposée : valeur, saturation, température",
+      "Les contrastes utiles traduits en prompt : clair-obscur, chaud-froid, complémentaire, quantité",
+      "Couleur et visage : niveau de contraste près de la carnation, sans typologie normative des personnes",
+      "Règle des trois couleurs et placement du point focal : cou, taille, cheville",
+      "Nommer les couleurs pour la machine : noms vernaculaires, synonymes, pièges des teintes sur-saturées",
+      "Palette commune des 60 fiches : tableau de référence, accords sûrs, accords refusés"
+     ],
+     "exercices": [
+      "Constituer une palette de huit teintes nommées et écrire deux synonymes de prompt pour chacune.",
+      "Générer la même tenue en trois niveaux de contraste de valeur et consigner les écarts observés.",
+      "Réduire une tenue de cinq couleurs à trois sans perdre le point focal, en justifiant chaque retrait."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Matières : poids, tombé, grain",
+     "objectif": "Doter le lecteur d'un lexique tactile de douze matières d'automne et d'une méthode pour décrire ce que l'image doit montrer du tissu. Cible 3 500 mots.",
+     "sections": [
+      "Douze matières d'automne : flanelle, tweed, gabardine, velours côtelé, maille côtelée, molleton, cuir mat, daim, coton huilé, nylon enduit, laine bouillie, serge",
+      "Grammage, tombé, main : trois paramètres qui décident du rendu photographique",
+      "Grain et lumière : mat, brossé, satiné, glacé, délavé, chiné",
+      "Pluie et vent : déperlance, enductions, coutures scellées décrites sans procédé propriétaire",
+      "Mailles : jauge, côtes, torsades, point de riz, et leur comportement en image",
+      "Mélanger les textures : trois accords sûrs, trois accords à risque, un accord interdit",
+      "Crédibilité et entretien : usure, plis, marques d'usage, sans discours moral"
+     ],
+     "exercices": [
+      "Décrire cinq matières en 40 mots chacune sans employer les mots élégant, chic ou luxueux.",
+      "Comparer un prompt minimal (un nom de matière) et une description détaillée, puis noter trois différences de rendu.",
+      "Composer un trio de textures pour une tenue entièrement grise et justifier l'accord en cinq lignes."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Proportions : décider la silhouette avant les pièces",
+     "objectif": "Fournir une grille de proportions réutilisable pour les 60 fiches, fondée sur trois lignes horizontales et l'échelle des détails. Cible 3 500 mots.",
+     "sections": [
+      "Trois horizontales décisives : ligne d'épaule, ligne de taille, ligne d'ourlet",
+      "Longueurs et points de rupture : manteau, veste, pantalon, jupe, hauteur de botte",
+      "Volumes : la règle du deux-sur-trois entre ample et ajusté",
+      "Échelle des détails : revers, poches, boutons, cols rapportés à la stature",
+      "Décrire des morphologies variées sans hiérarchie, injonction ni conseil personnalisé",
+      "Silhouette et cadrage : ce que le plein pied, le plan taille et le trois-quarts révèlent ou trahissent",
+      "Grille de proportions de la collection : cinq gabarits de silhouette pour les fiches V"
+     ],
+     "exercices": [
+      "Écrire trois silhouettes distinctes en 100 mots chacune, sans nommer de pièce de marque.",
+      "Faire varier uniquement la longueur du manteau sur une fiche existante et décrire l'effet en trois phrases.",
+      "Repérer trois erreurs d'échelle dans des tenues observées et proposer une correction anonymisée."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Superpositions : l'architecture en trois couches",
+     "objectif": "Formaliser la superposition d'automne en base, isolation et coque, avec des règles de visibilité et de retrait des couches. Cible 3 500 mots.",
+     "sections": [
+      "Base, isolation, coque : rôle, épaisseur et matière de chaque strate",
+      "Cols et poignets : l'art de laisser voir deux à quatre centimètres",
+      "Ourlets étagés : longueurs décroissantes, exceptions assumées, effet sur la silhouette",
+      "Fermetures croisées : boutons, zip, ceinture, ce qui reste ouvert et pourquoi",
+      "Enlever une couche : la tenue doit rester complète à chaque étage",
+      "Emmanchures, épaules tombées, volumes : superposer sans comprimer ni déformer",
+      "Écrire la superposition en prompt : ordre des pièces, clauses de visibilité, erreurs d'empilement"
+     ],
+     "exercices": [
+      "Écrire une tenue en trois étages puis vérifier qu'elle fonctionne encore en deux.",
+      "Lister dix combinaisons col-poignet visibles et les traduire en clauses de prompt en anglais.",
+      "Simuler une journée de 8 à 18 degrés : quelles couches partent, à quel moment, avec quel rendu visuel."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Anatomie d'une pièce : coupes, coutures, revers, boutons",
+     "objectif": "Installer un ordre de description invariant en six lignes par pièce, avec un vocabulaire de construction bilingue vérifiable à l'image. Cible 3 500 mots.",
+     "sections": [
+      "Vocabulaire de coupe : droite, fuselée, évasée, boxy, raglan, manche kimono, épaule tombée",
+      "Cols et revers : cranté, à pointe, châle, montant, Mao, capuche doublée",
+      "Coutures visibles : rabattue, anglaise, gansée, surpiqûre simple ou double",
+      "Fermetures : boutonnière, patte cachée, zip double curseur, pression, agrafe, boucle",
+      "Poches, plis, pinces, empiècements : là où le détail devient signature originale",
+      "Ourlets, fentes, doublures et finitions visibles en mouvement",
+      "Fiche technique type : six lignes par pièce, ordre invariant, longueur cible"
+     ],
+     "exercices": [
+      "Décrire un manteau en six lignes avec trois détails de construction vérifiables sur une image générée.",
+      "Traduire vingt termes de construction du français vers l'anglais et les tester en prompt.",
+      "Inventer une pièce originale, sans marque ni costume connu, et rédiger sa fiche technique complète."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Accessoires, chaussures, maroquinerie : l'échelle du détail",
+     "objectif": "Régler le nombre, l'échelle et l'anonymat des accessoires et chaussures pour les 60 fiches, avec une attention particulière à la zone cheville. Cible 3 500 mots.",
+     "sections": [
+      "Écharpes, bonnets, gants, chapeaux : volumes de tête et de cou, longueurs de pan",
+      "Sacs : formes, portés, bandoulières, quincaillerie anonyme sans poinçon ni monogramme",
+      "Ceintures, boucles, bretelles : marquer la taille sans signe distinctif",
+      "Bijoux et lunettes : métal, écaille unie, échelle, absence totale de marque",
+      "Chaussures d'automne : bottine chelsea, derby, mocassin à semelle crantée, basket minimaliste, botte haute",
+      "Semelles, chaussettes, guêtres : les dix centimètres de la cheville",
+      "Règle du nombre : trois accessoires maximum, un seul élément bruyant"
+     ],
+     "exercices": [
+      "Composer cinq trios d'accessoires pour une même base et décrire l'effet produit à chaque fois.",
+      "Décrire une chaussure en 50 mots : forme, tige, semelle, couture, couleur, usure.",
+      "Traquer tout signe de marque dans une liste d'accessoires et proposer des équivalents anonymes."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Écrire le prompt : la phrase qui remplace le croquis",
+     "objectif": "Fixer la structure canonique du prompt en neuf blocs et la règle absolue du prompt négatif propre à chaque fiche, avec âge adulte explicite. Cible 3 500 mots.",
+     "sections": [
+      "Structure canonique en neuf blocs : sujet adulte, attitude, pièces ordonnées, matières, palette, décor, lumière, cadrage, style d'image",
+      "Âge adulte explicite obligatoire dans la description ET le prompt : « adult woman in her thirties », « adult man in his forties »",
+      "Le prompt négatif propre à la fiche : socle commun plus défauts spécifiques de matière, couleur, coupe et décor",
+      "Socle non négociable, toujours présent : « child, teenager, minor, childlike face or body »",
+      "Anti-marque et anti-franchise : exclure logos, textes, personnages connus, costumes identifiables",
+      "Lumière d'automne, cadrage et focale : décrire utilement, sans jargon décoratif",
+      "Longueur, ordre et poids des mots : ce que les générateurs ignorent et comment le compenser"
+     ],
+     "exercices": [
+      "Écrire un prompt de 110 mots et son prompt négatif de 45 mots pour une fiche test.",
+      "Faire échouer volontairement un prompt en omettant l'âge adulte, puis corriger et documenter l'écart.",
+      "Constituer une bibliothèque de trente clauses négatives classées par défaut : anatomie, matière, décor, texte, style."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Le personnage adulte : attitude, impression, occasions",
+     "objectif": "Créer un casting original de vingt profils adultes fictifs et une méthode pour écrire l'impression produite et les occasions sans stéréotype. Cible 3 500 mots.",
+     "sections": [
+      "Casting original : vingt profils adultes fictifs, sans nom de marque, de célébrité ni d'œuvre",
+      "Écrire l'âge adulte, la posture et le regard sans stéréotype ni caricature",
+      "L'impression donnée : cinq axes — distance, énergie, soin, autorité, chaleur",
+      "Occasions : trajet, bureau, marché, dîner, galerie, voyage, atelier — codes implicites",
+      "Cohérence personnage-tenue-décor : la règle des trois accords",
+      "Diversité des corps, carnations et âges adultes : décrire avec précision, sans exotiser",
+      "Préparer la déclinaison vidéo : micro-action, marche, vent, durée, boucle"
+     ],
+     "exercices": [
+      "Rédiger trois portraits de 60 mots avec âge adulte explicite et zéro référence de marque.",
+      "Noter cinq impressions différentes pour une même tenue selon la posture et le décor.",
+      "Écrire une micro-action vidéo de quinze mots pour trois fiches existantes."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Automne doux : septembre et premières fraîcheurs (V-001 à V-020)",
+   "chapitres": [
+    {
+     "numero": 10,
+     "titre": "Trajets du matin : cinq silhouettes de sept heures trente",
+     "objectif": "Produire les fiches V-001 à V-005 pour les trajets urbains par temps doux. Chaque fiche comporte pièces détaillées, accessoires, chaussures, impression, occasions, deux variantes, un prompt avec âge adulte explicite et un prompt négatif propre incluant child, teenager, minor, childlike face or body. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : palette terre et encre, matières légères, lumière rasante du matin",
+      "V-001 — Trench de gabardine sable, maille fine crème, pantalon fuselé encre (femme adulte, trentaine)",
+      "V-002 — Veste de travail bleu ardoise, chemise rayée sourde, chino terre (homme adulte, quarantaine)",
+      "V-003 — Trench court en coton huilé olive, pull fin rouille, jean brut droit (personne adulte, fin de vingtaine)",
+      "V-004 — Blazer de flanelle gris souris, col roulé mousse, jupe midi plissée (femme adulte, cinquantaine)",
+      "V-005 — Surchemise de velours côtelé brique, tee épais écru, pantalon large anthracite (homme adulte, trentaine)",
+      "Réglages de série : prompts, prompts négatifs spécifiques, pièges de rendu du matin"
+     ],
+     "exercices": [
+      "Générer V-001 et V-003 puis comparer le rendu des ourlets et corriger une clause du prompt.",
+      "Écrire deux variantes météo de V-002, chacune avec son prompt négatif propre.",
+      "Décrire la même silhouette en plein pied et en plan taille, puis choisir le cadrage le plus fidèle."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Bureau ouvert, thermostat incertain",
+     "objectif": "Produire les fiches V-006 à V-010 pour le travail en intérieur tempéré avec sorties fraîches, en respectant integralité du gabarit, l'âge adulte explicite et le prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : netteté des cols, laine froide et flanelle, palette encre-crème-olive",
+      "V-006 — Costume de flanelle encre, chemise crème, mocassins bordeaux (homme adulte, cinquantaine)",
+      "V-007 — Robe pull côtelée prune, long gilet mousse, bottines plates (femme adulte, quarantaine)",
+      "V-008 — Veste non doublée en laine bouillie taupe, pantalon droit camel (personne adulte, trentaine)",
+      "V-009 — Chemisier de soie lavée terre cuite, pantalon taille haute gris, blazer court (femme adulte, soixantaine)",
+      "V-010 — Maille polo brune, pantalon à pinces olive, blouson de laine zippé (homme adulte, vingtaine)",
+      "Réglages de série : tombé des étoffes de bureau, négatifs anti-plastique et anti-logo"
+     ],
+     "exercices": [
+      "Vérifier que chaque tenue reste complète une fois la couche extérieure retirée, et le prouver par un prompt.",
+      "Rédiger le prompt négatif spécifique de V-009 en 45 mots, centré sur le rendu de la soie lavée.",
+      "Produire une variante soirée de V-007 sans changer la palette ni l'âge adulte du personnage."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Marché, café, samedi : le confort qui tient debout",
+     "objectif": "Produire les fiches V-011 à V-015 pour le week-end urbain, avec un travail sur les volumes amples et les textures vécues. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : matières vécues, volumes amples, palette kaki-écru-tabac",
+      "V-011 — Parka courte matelassée kaki, sweat écru, jean délavé droit (homme adulte, trentaine)",
+      "V-012 — Manteau peigné bordeaux, écharpe crème, bottines à semelle crantée (femme adulte, vingtaine)",
+      "V-013 — Blouson de daim tabac, maille torsadée avoine, chino bleu nuit (homme adulte, soixantaine)",
+      "V-014 — Robe chemise de flanelle à carreaux sourds, ceinture large, bottes montantes (femme adulte, trentaine)",
+      "V-015 — Doudoune sans manches grise, pull à col montant rouille, pantalon cargo épuré (personne adulte, quarantaine)",
+      "Réglages de série : usure crédible, motifs discrets, négatifs anti-motif déformé"
+     ],
+     "exercices": [
+      "Générer V-014 en variant uniquement l'échelle des carreaux et documenter trois écarts.",
+      "Écrire une variante pluie de V-011 avec substitution de matière et négatif adapté.",
+      "Décrire la zone cheville des cinq fiches en 30 mots chacune, sans répéter une formule."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "L'heure dorée : sortir quand la lumière baisse",
+     "objectif": "Produire les fiches V-016 à V-020 pensées pour la lumière de fin d'après-midi et les sorties de transition jour-soir. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : soleil bas, matières satinées et mates, palette chocolat-ivoire-vert-de-gris",
+      "V-016 — Trench long chocolat, maille fine ivoire, pantalon fluide noir (femme adulte, quarantaine)",
+      "V-017 — Veste de tweed chiné vert-de-gris, tee blanc cassé, jean droit écru (homme adulte, trentaine)",
+      "V-018 — Combinaison utilitaire de serge encre, foulard rouille noué court (personne adulte, cinquantaine)",
+      "V-019 — Manteau à col châle en alpaga gris perle, bottines vernies (femme adulte, soixantaine avancée)",
+      "V-020 — Blouson de cuir mat aubergine, chemise crème, pantalon fuselé gris (homme adulte, quarantaine)",
+      "Réglages de série : lumière rasante, reflets maîtrisés, négatifs anti-sur-saturation"
+     ],
+     "exercices": [
+      "Écrire pour V-016 trois clauses de lumière différentes et comparer les rendus obtenus.",
+      "Produire le négatif spécifique de V-020 contre l'effet plastique du cuir et le tester.",
+      "Composer une variante où seul le personnage change, en conservant âge adulte explicite et coupe."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Averses : la pluie comme décor et comme contrainte",
+     "objectif": "Produire les fiches V-021 à V-025 pour la pluie urbaine, avec des matières techniques anonymes et des décors mouillés cohérents. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : enductions mates, capuches, sols réfléchissants, palette pétrole-ocre-gris orage",
+      "V-021 — Imperméable à capuche en nylon enduit bleu pétrole, maille grise, pantalon droit (femme adulte, trentaine)",
+      "V-022 — Ciré court ocre sourd, pull marine, jean brut (homme adulte, vingtaine)",
+      "V-023 — Manteau technique trois couches gris orage, bottes de pluie montantes (personne adulte, quarantaine)",
+      "V-024 — Trench de coton déperlant prune, écharpe fine de laine, bottines à semelle gomme (femme adulte, cinquantaine)",
+      "V-025 — Veste à capuche en laine enduite olive, sweat épais crème, pantalon droit noir (homme adulte, cinquantaine)",
+      "Réglages de série : gouttes, reflets, capuches, négatifs anti-tissu plastifié et anti-flou de pluie"
+     ],
+     "exercices": [
+      "Générer V-023 sous pluie fine puis pluie forte et corriger la clause de décor.",
+      "Rédiger le négatif spécifique de V-021 contre les coutures fondues et les zips incohérents.",
+      "Vérifier la crédibilité thermique de V-022 et proposer une couche supplémentaire cohérente."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Vent de couloir : laine, cols et écharpes",
+     "objectif": "Produire les fiches V-026 à V-030 centrées sur le vent, les cols montants et le mouvement des pans d'écharpe. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : laines denses, cols fermés, mouvement contrôlé, palette gris-marine-mousse-brun",
+      "V-026 — Manteau croisé de laine grise, écharpe torsadée rouille (femme adulte, soixantaine)",
+      "V-027 — Caban marine, col roulé écru, pantalon de flanelle anthracite (homme adulte, trentaine)",
+      "V-028 — Cape courte en laine bouillie mousse, maille fine noire, pantalon étroit (personne adulte, quarantaine)",
+      "V-029 — Manteau chevron brun, foulard crème noué court, bottes hautes (femme adulte, vingtaine)",
+      "V-030 — Pardessus droit encre, gilet matelassé sable, chino gris (homme adulte, soixantaine)",
+      "Réglages de série : tissu en mouvement, négatifs anti-déformation de pan et anti-lévitation"
+     ],
+     "exercices": [
+      "Écrire trois clauses de vent d'intensité croissante pour V-028 et comparer les rendus.",
+      "Produire le négatif spécifique de V-026 contre les boutons surnuméraires et les revers asymétriques.",
+      "Préparer une micro-action vidéo de quinze mots pour V-027, avec négatif adapté au mouvement."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Grisaille lumineuse : le monochrome et ses textures",
+     "objectif": "Produire les fiches V-031 à V-035 en camaïeu, où la distinction des pièces repose entièrement sur la texture et la valeur. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : ciel couvert diffus, séparation des pièces par le grain, cinq monochromes",
+      "V-031 — Total gris souris : flanelle, maille côtelée, daim (femme adulte, trentaine)",
+      "V-032 — Camaïeu de bruns : maille torsadée, daim, coton brossé (homme adulte, quarantaine)",
+      "V-033 — Noir mat et noir brillant : cuir mat, maille fine, satin mat (personne adulte, vingtaine)",
+      "V-034 — Beige et écru : lin lavé d'automne, laine peignée, coton épais (femme adulte, cinquantaine)",
+      "V-035 — Vert mousse profond : velours côtelé, flanelle, maille rase (homme adulte, cinquantaine)",
+      "Réglages de série : éviter l'aplat, négatifs anti-fusion des pièces et anti-perte de contours"
+     ],
+     "exercices": [
+      "Générer V-031 et vérifier que les trois pièces restent lisibles, puis renforcer une clause de texture.",
+      "Écrire le négatif spécifique de V-033 en 45 mots contre l'aplat noir et la perte de détail.",
+      "Transposer V-034 dans une autre famille chromatique sans changer coupes ni textures."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Dîner sous la pluie : le soir commence à dix-sept heures",
+     "objectif": "Produire les fiches V-036 à V-040 pour les sorties du soir en automne humide, entre manteau de jour et tenue de nuit. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : éclairage urbain nocturne, matières sourdes et satinées, palette encre-prune-bronze",
+      "V-036 — Manteau long noir, robe midi en satin mat encre, bottines à talon bloc (femme adulte, quarantaine)",
+      "V-037 — Veste de soirée déstructurée en laine noire, chemise crème sans cravate (homme adulte, trentaine)",
+      "V-038 — Combinaison de velours côtelé prune, bottines à talon bloc (personne adulte, cinquantaine)",
+      "V-039 — Blazer croisé gris nuit, maille fine à col bateau, pantalon droit (femme adulte, soixantaine)",
+      "V-040 — Blouson de laine zippé anthracite, chemise de soie lavée bronze (homme adulte, fin de vingtaine)",
+      "Réglages de série : lumières artificielles, reflets mouillés, négatifs anti-halo et anti-brillance excessive"
+     ],
+     "exercices": [
+      "Produire V-036 en lumière de rue puis en intérieur tamisé, et noter trois différences de matière.",
+      "Rédiger le négatif spécifique de V-037 contre les revers déformés et les boutons flottants.",
+      "Écrire une variante où le manteau est porté ouvert, en précisant la clause de visibilité."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Gel léger, ciel clair : la fin novembre",
+     "objectif": "Produire les fiches V-041 à V-045 pour le froid sec de fin d'automne, avec matelassage, mailles épaisses et accessoires de tête. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : air sec, ciel clair, ombres nettes, palette terre cuite-avoine-camel-nuit",
+      "V-041 — Manteau matelassé long terre cuite, bonnet côtelé, bottines fourrées (femme adulte, trentaine)",
+      "V-042 — Doudoune mate bleu nuit, pull épais avoine, pantalon doublé (homme adulte, soixantaine)",
+      "V-043 — Manteau d'alpaga camel, gants de cuir tabac, écharpe large (personne adulte, quarantaine)",
+      "V-044 — Veste en fourrure synthétique rase mousse, maille noire, pantalon droit (femme adulte, vingtaine)",
+      "V-045 — Blouson aviateur de laine brune à col mouton synthétique, jean droit (homme adulte, cinquantaine)",
+      "Réglages de série : matelassage régulier, poils ras, négatifs anti-gonflement et anti-couture fondue"
+     ],
+     "exercices": [
+      "Générer V-041 et contrôler la régularité des surpiqûres matelassées, puis corriger le prompt.",
+      "Écrire le négatif spécifique de V-044 contre l'effet peluche irrégulier et les poils collés.",
+      "Vérifier que chaque fiche reste complète sans la couche extérieure et documenter le résultat."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Soirées urbaines : galerie, concert, table basse",
+     "objectif": "Produire les fiches V-046 à V-050 pour les soirées en ville, sans référence à une maison, un uniforme ou un costume d'œuvre. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : intérieurs urbains, matières à reflet sourd, palette bronze-encre-bordeaux",
+      "V-046 — Robe longue de maille à reflet bronze sourd, manteau droit noir (femme adulte, quarantaine)",
+      "V-047 — Costume de velours côtelé encre, chemise noire, bottines fines (homme adulte, trentaine)",
+      "V-048 — Jupe midi satinée gris orage, pull fin noir, bottines (personne adulte, cinquantaine)",
+      "V-049 — Blazer ample de laine froide noire, pantalon large, bottines à talon (femme adulte, soixantaine)",
+      "V-050 — Manteau ceinturé de laine bouillie bordeaux, col roulé noir (homme adulte, quarantaine)",
+      "Réglages de série : reflets contrôlés, tombé du satin, négatifs anti-brillance plastique et anti-logo"
+     ],
+     "exercices": [
+      "Comparer V-046 et V-048 sur le rendu du satin et rédiger une clause corrective commune.",
+      "Produire le négatif spécifique de V-049 contre l'affaissement du blazer ample.",
+      "Écrire deux variantes d'occasion pour V-047, chacune avec son négatif propre."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Valise cabine : cinq jours, une palette",
+     "objectif": "Produire les fiches V-051 à V-055 comme système modulable de voyage, où les mêmes pièces se recombinent. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : huit pièces, trois couleurs, deux chaussures, combinatoire et froissage",
+      "V-051 — Trench sable, maille crème, pantalon encre : base modulable (femme adulte, trentaine)",
+      "V-052 — Blazer non doublé, chemise crème, chino gris : trois jours, trois cols (homme adulte, quarantaine)",
+      "V-053 — Robe pull, bottines, manteau court : soir improvisé (personne adulte, vingtaine)",
+      "V-054 — Superposition technique compacte pour pluie imprévue (femme adulte, cinquantaine)",
+      "V-055 — Tenue de transit aéroport-gare : confort et netteté (homme adulte, trentaine)",
+      "Réglages de série : cohérence des pièces partagées, négatifs anti-incohérence de couleur entre images"
+     ],
+     "exercices": [
+      "Construire un tableau de recombinaison de huit pièces produisant au moins douze tenues.",
+      "Générer V-051 et V-054 en imposant la même teinte de trench et vérifier la constance.",
+      "Rédiger une clause de cohérence réutilisable pour toutes les fiches partageant une pièce."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Ateliers et métiers de la main : l'urbain qui travaille",
+     "objectif": "Produire les fiches V-056 à V-060 inspirées du vêtement de travail, strictement anonymes et originales. Gabarit complet, âge adulte explicite, prompt négatif propre à chaque fiche. Cible 3 500 mots.",
+     "sections": [
+      "Note de série : toiles denses, coutures apparentes, palette coutil délavé-vert-de-gris-écru",
+      "V-056 — Veste de travail en coutil bleu délavé, tablier court, pantalon droit (homme adulte, quarantaine)",
+      "V-057 — Salopette épurée de toile grise, maille fine noire, bottines (femme adulte, trentaine)",
+      "V-058 — Veste droite vert-de-gris à trois poches plaquées, pantalon écru (personne adulte, soixantaine)",
+      "V-059 — Veste matelassée courte terre, chemise épaisse à carreaux sourds (homme adulte, vingtaine)",
+      "V-060 — Manteau d'atelier long en toile enduite grise, foulard noué (femme adulte, cinquantaine)",
+      "Réglages de série : surpiqûres, poches plaquées, négatifs anti-insigne et anti-texte brodé"
+     ],
+     "exercices": [
+      "Contrôler les cinq fiches pour absence totale d'insigne, d'étiquette et de texte, puis corriger.",
+      "Écrire le négatif spécifique de V-057 contre les bretelles asymétriques et les boucles fondues.",
+      "Produire une variante ville de V-056 en retirant le tablier et en ajustant trois clauses."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Atelier : varier, contrôler, archiver",
+   "chapitres": [
+    {
+     "numero": 22,
+     "titre": "Variantes : une fiche, six images, une vidéo",
+     "objectif": "Fournir une matrice de variation permettant de tirer six images et une courte vidéo de chaque fiche sans perdre l'identité de la tenue. Cible 3 500 mots.",
+     "sections": [
+      "Matrice de variation : météo, palette, longueur, cadrage, heure, morphologie",
+      "Changer le personnage sans casser la tenue : âge adulte explicite, corpulence, carnation",
+      "Changer la matière en gardant la coupe : substitutions crédibles et interdites",
+      "Cohérence d'une série : description invariante, graines, images de référence",
+      "Passer à la vidéo : micro-mouvement, vent, marche, durée, boucle, prompt négatif de mouvement",
+      "Variantes interdites : ce qui ferait dériver vers une marque ou un costume identifiable",
+      "Journal des essais : documenter les réglages qui fonctionnent"
+     ],
+     "exercices": [
+      "Produire six variantes de V-012 et rédiger la fiche de cohérence correspondante.",
+      "Écrire trois micro-actions vidéo avec leur prompt négatif adapté au mouvement.",
+      "Substituer trois matières sur V-027 et vérifier la crédibilité thermique et visuelle."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Contrôle qualité : âge adulte, prompt négatif, cohérence physique",
+     "objectif": "Installer une procédure de vérification en vingt points applicable aux 60 fiches et à chaque image produite, avec le triple verrou d'âge adulte. Cible 3 500 mots.",
+     "sections": [
+      "Checklist en vingt points avant publication d'une fiche",
+      "Triple verrou d'âge adulte : description, prompt, prompt négatif incluant child, teenager, minor, childlike face or body",
+      "Bibliothèque de prompts négatifs : socle plus modules anatomie, matière, décor, texte, style",
+      "Défauts récurrents des générateurs : mains, boutons, coutures, symétrie, ourlets, chaussures",
+      "Zéro marque, zéro logo, zéro personnage identifiable : contrôle rédactionnel puis visuel",
+      "Cohérence physique : ombres, poids du tissu, plis, contact au sol",
+      "Corriger sans réécrire : interventions minimales sur un prompt existant"
+     ],
+     "exercices": [
+      "Auditer cinq fiches tirées au hasard et corriger tous les manquements relevés.",
+      "Rédiger en 45 mots le négatif spécifique de V-033 puis le tester sur deux générateurs différents.",
+      "Construire un tableau de bord de douze critères notés sur deux et l'appliquer à dix fiches."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "La base Atelier : indexer, relier, réutiliser",
+     "objectif": "Transformer les 60 fiches en base réutilisable, interopérable avec les autres volumes de la collection Atelier, et fournir les annexes de travail. Cible 3 500 mots.",
+     "sections": [
+      "Schéma de métadonnées : identifiant V, saison, palette, matières, occasion, météo, personnage adulte",
+      "Index croisés : par pièce, par matière, par occasion, par météo, par famille chromatique",
+      "Composer une capsule de quinze tenues à partir des soixante fiches",
+      "Interopérabilité avec les cent volumes de la collection Atelier : conventions de nommage et gabarits",
+      "Cadre et limites : information sur le vêtement, aucun conseil médical, juridique ou fiscal personnalisé ; citations très courtes et attribuées uniquement",
+      "Feuille de route : retours d'usage, mises à jour, extensions vers les autres saisons",
+      "Annexes : lexique français-anglais, tableau des soixante codes, gabarit de fiche vierge"
+     ],
+     "exercices": [
+      "Renseigner les métadonnées de dix fiches et vérifier le fonctionnement des index croisés.",
+      "Construire une capsule de quinze tenues pour cinq jours en trois couleurs, à partir des fiches existantes.",
+      "Rédiger une fiche hors série en respectant intégralement le gabarit, le prompt négatif propre et le triple verrou d'âge adulte."
+     ]
+    }
+   ]
+  }
+ ]
+}
