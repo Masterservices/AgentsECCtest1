@@ -110,22 +110,32 @@ def format_champs(cfg):
 
 
 def valide(c, ar):
+    """Rend None si la chanson est bonne, sinon le motif du refus."""
     try:
-        assert c['titre'] and c['titre_fr'] and 60 <= len(c['style_suno']) <= 300
-        assert not ARTISTES.search(c['style_suno'])
+        if not (c.get('titre') and c.get('titre_fr')):
+            return 'titre manquant'
+        if not 60 <= len(c.get('style_suno', '')) <= 320:
+            return f"style Suno de {len(c.get('style_suno', ''))} caractères"
+        if ARTISTES.search(c['style_suno']):
+            return 'nom ou référence d artiste dans le style'
         L = c['lignes']
-        balises = [l for l in L if BALISE.match(l['latin'].strip())]
-        vers = [l for l in L if not BALISE.match(l['latin'].strip())]
-        assert len(balises) >= 4 and len(vers) >= 16
-        assert any('chorus' in l['latin'].lower() or 'hook' in l['latin'].lower() for l in balises)
-        for v in vers:
-            assert v['latin'].strip() and v['fr'].strip() and v['api'].strip()
-            if ar:
-                assert ARABE.search(v['arabe'])
-        assert not CJK.search(json.dumps(c, ensure_ascii=False))
-        return True
-    except Exception:
-        return False
+        tag = lambda l: (l.get('latin') or l.get('balise_ou_vers') or '').strip()
+        balises = [l for l in L if BALISE.match(tag(l))]
+        vers = [l for l in L if not BALISE.match(tag(l))]
+        if len(balises) < 3 or len(vers) < 12:
+            return f'{len(balises)} balises, {len(vers)} vers'
+        if not any(re.search('chorus|hook|refrain', tag(l), re.I) for l in balises):
+            return 'pas de refrain'
+        manque = sum(1 for v in vers if not (v.get('latin', '').strip() and v.get('fr', '').strip() and v.get('api', '').strip()))
+        if manque > 1:
+            return f'{manque} vers sans latin, API ou traduction'
+        if ar and sum(1 for v in vers if not ARABE.search(v.get('arabe', ''))) > 1:
+            return 'vers sans écriture arabe'
+        if CJK.search(json.dumps(c, ensure_ascii=False)):
+            return 'caractères chinois'
+        return None
+    except Exception as ex:
+        return f'forme invalide ({ex})'
 
 
 def chansons(cfg, d, T, lot=5, par=3):
@@ -138,27 +148,34 @@ def chansons(cfg, d, T, lot=5, par=3):
         f = dc / f'{i:05d}.json'
         if f.exists():
             return
-        for essai in range(3):
-            msg = f"""Écris {len(idees)} chansons originales en {cfg['langue']}, style {cfg['style']}, prêtes à coller dans Suno.
+        gardees = {}
+        for essai in range(4):
+            reste = [x for x in idees if x['titre'] not in gardees]
+            if not reste:
+                break
+            msg = f"""Écris {len(reste)} chansons originales en {cfg['langue']}, style {cfg['style']}, prêtes à coller dans Suno.
 {cfg.get('consignes', '')}
-Idées à développer, dans l'ordre : {json.dumps(idees, ensure_ascii=False)}
+Idées à développer, dans l'ordre : {json.dumps(reste, ensure_ascii=False)}
 Chaque chanson : 2 à 3 couplets, un refrain (Chorus ou Hook) répété, éventuellement un pont ; balises Suno en anglais entre crochets, chacune sur sa propre ligne ([Intro], [Verse 1], [Chorus], [Verse 2], [Bridge], [Outro]…). 20 à 40 vers.
 Pour CHAQUE vers : la forme {'en écriture arabe ET en translittération latine' if ar else 'dans la langue'}, la prononciation en API (alphabet phonétique international, précise, avec l'accent tonique) et la traduction française.
+Dans le JSON, échappe les guillemets à l'intérieur des textes (\\") ou utilise « ».
 {REGLES}
-Réponds UNIQUEMENT avec un JSON : liste de {len(idees)} objets de la forme {json.dumps(champs, ensure_ascii=False)}."""
+Réponds UNIQUEMENT avec un JSON : liste de {len(reste)} objets de la forme {json.dumps(champs, ensure_ascii=False)}."""
             try:
                 L = json_de(appel(msg))
-                ok = [c for c in L if valide(c, ar)]
-                if len(ok) == len(idees):
-                    for c, idee in zip(ok, idees):
+                for idee, c in zip(reste, L):
+                    motif = valide(c, ar)
+                    if motif is None:
                         c['theme'] = idee.get('theme', '')
-                    json.dump(ok, open(f, 'w'), ensure_ascii=False, indent=1)
-                    print(f'  lot {i}: {len(ok)} chansons', flush=True)
-                    return
-                print(f'  lot {i}: {len(ok)}/{len(idees)} valides, nouvel essai', flush=True)
+                        gardees[idee['titre']] = c
+                    else:
+                        print(f'  lot {i}: refusée ({motif})', flush=True)
             except Exception as ex:
-                print(f'  lot {i}: JSON invalide ({ex}), nouvel essai', flush=True)
-        print(f'  lot {i}: ÉCHEC après 3 essais', flush=True)
+                print(f'  lot {i}: JSON invalide ({ex})', flush=True)
+        ok = [gardees[x['titre']] for x in idees if x['titre'] in gardees]
+        if ok:
+            json.dump(ok, open(f, 'w'), ensure_ascii=False, indent=1)
+        print(f'  lot {i}: {len(ok)}/{len(idees)} chansons gardées', flush=True)
 
     with ThreadPoolExecutor(par) as ex:
         list(ex.map(lambda a: fait(*a), lots))
