@@ -225,6 +225,8 @@ def build_plan_summary(plan: dict) -> str:
     if cadre.get("nom"):
         lines.append(f"Cadre conceptuel propre au livre, à employer et faire vivre dans chaque chapitre : "
                      f"{cadre['nom']} — {cadre.get('description', '')}")
+    if plan.get("reference"):
+        lines.append(plan["reference"])
     for partie in plan.get("parties", []):
         lines.append(f"Partie – {partie.get('titre', '')}")
         for chap in partie.get("chapitres", []):

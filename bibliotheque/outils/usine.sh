@@ -11,9 +11,12 @@ livre() {  # $1 = slug
   python3 - "$s" <<'PY'
 import json,sys
 s=sys.argv[1]; x=[b for b in json.load(open('/home/user/AgentsECCtest/bibliotheque/outils/sujets.json')) if b['slug']==s][0]
+rf=x.get('reference_fichier'); ref=("\nRÉFÉRENCE OBLIGATOIRE — la langue inventée de la collection est le SOLANE, défini ci-dessous. Toutes les phrases en langue inventée sont en solane, conformes à ces règles et à ce lexique ; jamais d'arabe, d'anglais ni d'une autre langue réelle. Les mots nouveaux se forment par les règles de dérivation ci-dessous.\n\n"+open('/home/user/AgentsECCtest/bibliotheque/'+rf).read()) if rf else ''
+open(s+'.ref','w').write(ref)
 open('brief_plan.txt','w').write(f"""MISSION (bibliothèque Oussama Ghorbel, phase 1 : recherche et plan) — Tu es l'auteur pour le compte de l'écrivain Oussama Ghorbel. Claude ne fait que te transmettre la mission.
 
-Objectif final : un livre complet et original, en français, d'environ 300 pages (environ 85 000 mots), sur {x['sujet']}. Il rejoint une collection de 100 livres pratiques (argent, entreprise, compétences, relations, bien-être, numérique) : reste centré sur ton sujet.
+Objectif final : un livre complet et original, en français, d'environ 300 pages (environ 85 000 mots), sur {x['sujet']}. {x.get('brief_collection','Il rejoint une collection de 100 livres pratiques (argent, entreprise, compétences, relations, bien-être, numérique).')} Reste centré sur ton sujet.
+{ref}
 
 1. Recense 8 à 15 livres de référence sur le sujet (auteur, année, idée centrale en 2 lignes, ce que notre livre en retiendra). Tu n'as pas accès au web : ne cite QUE des ouvrages dont tu es certain qu'ils existent, avec le bon auteur et le bon titre ; mieux vaut 8 références sûres que 15 douteuses ; n'invente jamais un titre, un auteur ou un éditeur.
 2. Conçois le plan détaillé d'un livre ORIGINAL qui synthétise et dépasse ces sources (aucune reproduction de texte protégé, citations très courtes et attribuées seulement ; pas de conseil médical, juridique ou fiscal personnalisé). Titre accrocheur, sous-titre, 4 à 6 parties, 24 chapitres. Pour chaque chapitre : titre, objectif, 5 à 7 sections avec titre, exercices pratiques prévus.
@@ -33,6 +36,7 @@ p=json.loads(t);assert sum(len(x['chapitres']) for x in p['parties'])>=20
 json.dump(p,open('plan.json','w'),ensure_ascii=False,indent=1)" 2>/dev/null || { rm -f plan.json; sleep 20; }
   done
   [ -s plan.json ] || { echo "[$s] ERREUR plan"; return; }
+  [ -s $s.ref ] && python3 -c "import json,sys;p=json.load(open('plan.json'));p['reference']=open(sys.argv[1]).read();json.dump(p,open('plan.json','w'),ensure_ascii=False,indent=1)" $s.ref
   # Garde-fou : chaque étape est relancée (reprise) tant qu'il manque des chapitres ; jamais de livre incomplet publié
   for i in 1 2 3; do
     python3 -u $O/redaction.py plan.json chapitres --parallele ${PAR:-3} >> redaction.log 2>&1
