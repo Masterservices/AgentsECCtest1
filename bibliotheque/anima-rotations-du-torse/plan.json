@@ -1,0 +1,575 @@
+{
+ "titre": "L’Axe et l’Écart",
+ "sous_titre": "Collection Anima — 24 × 3 500 mots, soit 84 000 mots : décrire la rotation du torse et de la tête du quart de tour au demi-tour, puis 40 fiches R pour prompts d’IA",
+ "bibliographie": [
+  {
+   "auteur": "Rudolf Laban",
+   "titre": "Effort: Economy of Human Movement",
+   "annee": "1974",
+   "idée": "Le mouvement se lit en qualités d’effort : poids, espace, temps et flux.\nUne rotation devient une manière d’habiter l’espace, pas seulement un angle.",
+   "apport": "Nous gardons les adverbes de qualité pour nuancer un quart de tour lisible, suspendu ou appuyé, sans recopier le système."
+  },
+  {
+   "auteur": "Rudolf Laban",
+   "titre": "The Language of Movement: A Guidebook to Choreutics",
+   "annee": "1966",
+   "idée": "La choréutique organise le corps dans une sphère d’espace structurée par des axes et des niveaux.\nLa direction et la hauteur comptent autant que l’ampleur du geste.",
+   "apport": "Nous retenons l’idée de kinesphère simplifiée : décrire où passe l’axe et où regarde la tête avant de parler de degrés."
+  },
+  {
+   "auteur": "Ann Hutchinson Guest",
+   "titre": "Labanotation: The System of Analyzing and Recording Movement",
+   "annee": "2005",
+   "idée": "Un système de notation découpe le mouvement en parties du corps, directions, niveaux et durées.\nIl rend visibles les décalages entre bassin, tronc et tête.",
+   "apport": "Nous imitons la rigueur de découpage, jamais la notation : chaque phrase nomme d’abord la partie qui tourne."
+  },
+  {
+   "auteur": "Irmgard Bartenieff, Lewis Painter",
+   "titre": "Body Movement: Coping with the Environment",
+   "annee": "1980",
+   "idée": "Le corps se coordonne par des chaînes internes et un dialogue entre centre et périphérie.\nLe poids et la connexion prédéterminent la clarté d’un changement d’orientation.",
+   "apport": "Nous conservons le transfert du poids et la relation bassin-côtes comme repères de description, sans en faire une méthode thérapeutique."
+  },
+  {
+   "auteur": "Bonnie Bainbridge Cohen",
+   "titre": "Sensing, Feeling, and Action: The Experiential Anatomy of Body-Mind Centering",
+   "annee": "1993",
+   "idée": "L’anatomie peut être décrite depuis l’expérience interne du mouvement et du toucher.\nLes étages du tronc et de la nuque deviennent des images utilisables.",
+   "apport": "Nous empruntons des images d’étage, de spirale et de volume pour rendre la torsion lisible au prompt."
+  },
+  {
+   "auteur": "F. Matthias Alexander",
+   "titre": "The Use of the Self",
+   "annee": "1932",
+   "idée": "La relation tête-nuque-dos organise la posture et la direction du mouvement.\nLe geste gagne en clarté quand on renonce à forcer l’alignement.",
+   "apport": "Nous retenons l’attention portée à la nuque et au retour à l’axe comme image d’écriture, non comme conseil médical."
+  },
+  {
+   "auteur": "Donald E. Neumann",
+   "titre": "Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation",
+   "annee": "2017",
+   "idée": "La cinésiologie décrit les plans, les axes et les actions articulaires avec précision.\nElle distingue la rotation du tronc de celle du bassin ou de la tête.",
+   "apport": "Nous prenons le vocabulaire des plans et des axes pour éviter les confusions de degré; aucun contenu clinique individuel n’est repris."
+  },
+  {
+   "auteur": "Sarah Simblet",
+   "titre": "Anatomy for the Artist",
+   "annee": "2001",
+   "idée": "L’anatomie est présentée comme une surface lisible : os, muscles et repères guident le dessin du corps en mouvement.\nLes volumes du bassin et de la cage thoracique expliquent les lignes visibles.",
+   "apport": "Nous gardons les repères de surface pour dire ce que le lecteur doit voir : crêtes iliaques, clavicules, sternum."
+  },
+  {
+   "auteur": "Kimon Nicolaïdes",
+   "titre": "The Natural Way to Draw",
+   "annee": "1941",
+   "idée": "Le dessin commence par le geste, le poids et la continuité plutôt que par le contour.\nUne pose est une action en train de se résoudre.",
+   "apport": "Nous transformons la consigne de geste en phrases de prompt : ligne de poids, direction, arrêt, puis détails."
+  },
+  {
+   "auteur": "Andrew Loomis",
+   "titre": "Figure Drawing for All It's Worth",
+   "annee": "1943",
+   "idée": "Le corps est construit comme des volumes simples placés dans l’espace.\nLes changements de plan se comprennent par la perspective de ces volumes.",
+   "apport": "Nous retenons la construction par volumes pour décrire un torse qui pivote sans changer de proportions."
+  },
+  {
+   "auteur": "Burne Hogarth",
+   "titre": "Dynamic Anatomy",
+   "annee": "1958",
+   "idée": "L’anatomie est enseignée comme un jeu de forces, de courbes et de tenseurs.\nLa torsion naît de la contradiction entre deux masses.",
+   "apport": "Nous gardons l’image de la spirale et du ruban pour nommer la torsion du tronc et le décalage des ceintures."
+  },
+  {
+   "auteur": "Eadweard Muybridge",
+   "titre": "The Human Figure in Motion",
+   "annee": "1901",
+   "idée": "Des séquences photographiques décomposent les phases successives d’un mouvement.\nLa continuité se lit dans les petits décalages entre deux vues.",
+   "apport": "Nous empruntons le principe de décomposition en plans proches pour écrire des variantes cohérentes d’un même pivot."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Poser l’axe",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Pourquoi un prompt de rotation échoue",
+     "objectif": "Cible : 3 500 mots. Cadrer le problème et montrer qu’une rotation crédible s’écrit en paramètres ordonnés, pas en un verbe vague.",
+     "sections": [
+      "Le corps dans la phrase",
+      "Ce qu’un modèle lit mal",
+      "Angle, axe, plan : trois mots à ne pas confondre",
+      "Description avant illustration",
+      "Impression visée : choix créatif, jamais jugement d’une personne réelle",
+      "Limites d’usage : ni diagnostic médical, ni avis juridique ou fiscal",
+      "Règle d’emprunt : paraphrase et citation brève attribuée"
+     ],
+     "exercices": [
+      "Réécrire « il se tourne » en douze paramètres : axe, degrés, bassin, épaules, nuque, bras, mains, poids, pieds, regard, plan de lecture, impression visée.",
+      "Comparer deux prompts : l’un dit « de trois quarts », l’autre précise « bassin à 45°, épaules à 90°, nuque à 20° »; noter ce que le second rend résolu.",
+      "Repérer dans un paragraphe de votre cru les mots qui jugent un caractère et les remplacer par des choix visuels.",
+      "Rédiger un mini-prompt sans image mentale, puis le relire en supprimant tout adjectif inutile."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "L’axe vertical comme contrat",
+     "objectif": "Cible : 3 500 mots. Faire de l’axe vertical le premier repère stable avant tout degré, tout décalage et tout retour.",
+     "sections": [
+      "Ligne imaginaire du sommet au sol",
+      "Centre de masse et colonne verticale",
+      "Axe neutre, axe déplacé, axe rompu",
+      "Repères de hauteur : crâne, clavicules, nombril, bassin, pieds",
+      "Le retour à l’axe sans effacer la rotation",
+      "Vocabulaire de l’alignement"
+     ],
+     "exercices": [
+      "Décrire le même personnage avec l’axe traversant le talon avant, puis entre les deux pieds.",
+      "Écrire trois retours à l’axe : immédiat, différé, interrompu.",
+      "Supprimer tout mot de diagnostic d’une description et le remplacer par une position observable.",
+      "Noter en une phrase ce qui reste tourné après le retour."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Le degré avant l’image",
+     "objectif": "Cible : 3 500 mots. Donner une échelle de degrés utilisable pour que huitième, quart, tiers et demi ne se confondent jamais.",
+     "sections": [
+      "0° : le neutre habité",
+      "Les fractions utilisables : seizième, huitième, quart, tiers, demi",
+      "Mesurer sans compter : repères visuels",
+      "Erreurs fréquentes : confondre plan de caméra et degré du corps",
+      "Micro-échelle et macro-échelle",
+      "Noter l’angle dans la phrase"
+     ],
+     "exercices": [
+      "Écrire cinq degrés avec trois synonymes visuels chacun.",
+      "Transformer « légèrement tourné » en huitième de tour avec repère de regard.",
+      "Décrire verbalement un tiers de tour sans utiliser le mot tiers.",
+      "Créer une ligne de contrôle : angle du bassin, angle des épaules, angle de la nuque."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Les quatre lectures",
+     "objectif": "Cible : 3 500 mots. Distinguer ce que le corps fait de ce que la caméra montre en face, en profil, en trois quarts et de dos.",
+     "sections": [
+      "Face : ce qui se montre et ce qui se cache",
+      "Profil : la netteté du tranchant",
+      "Trois quarts : l’angle le plus bavard",
+      "Dos : la nuque et les omoplates",
+      "Changer de lecture sans changer de corps",
+      "Table de correspondance face, profil, trois quarts, dos"
+     ],
+     "exercices": [
+      "Décrire un même quart de tour dans les quatre lectures.",
+      "Écrire la phrase de transition du face vers le trois quarts en gardant le même poids.",
+      "Repérer dans une description ce qui appartient à la caméra et ce qui appartient au corps.",
+      "Réécrire une vue de dos en précisant l’angle de la nuque."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Grammaire du prompt",
+     "objectif": "Cible : 3 500 mots. Établir une structure de phrase réutilisable pour tous les prompts et toutes les fiches R du livre.",
+     "sections": [
+      "Ordre des informations dans un prompt",
+      "Verbes de rotation et verbes de maintien",
+      "Précisions utiles, précisions parasites",
+      "Prompt positif et prompt négatif",
+      "Variantes d’angle et de pivot",
+      "Relire à voix haute : test de cohérence"
+     ],
+     "exercices": [
+      "Construire un prompt de douze lignes avec la même structure que les fiches R.",
+      "Écrire le prompt négatif qui interdit noms, logos, costumes reconnaissables et marques.",
+      "Produire trois variantes d’angle pour un même 90°.",
+      "Supprimer tout ce qui ne peut pas être vu ou déduit d’une image."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Le corps en torsion",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Hanches et bassin",
+     "objectif": "Cible : 3 500 mots. Décrire le socle du mouvement : hanches, bassin, inclinaison latérale et décalage d’avec les épaules.",
+     "sections": [
+      "Le bassin comme socle",
+      "Rotation des hanches et des crêtes iliaques",
+      "Antéversion, rétroversion, inclinaison latérale : vocabulaire descriptif",
+      "Décalage entre bassin et épaules",
+      "Le bassin vu de profil et de dos",
+      "Mots du bassin et de la hanche"
+     ],
+     "exercices": [
+      "Écrire trois bassins : 0°, 30°, 90°, en gardant les épaules fixes.",
+      "Décrire une inclinaison latérale de bassin sans parler de confort ou de douleur.",
+      "Créer une phrase où le décalage bassin-épaules est de 45°.",
+      "Réécrire une vue de dos en nommant les crêtes iliaques."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Épaules et ceinture thoracique",
+     "objectif": "Cible : 3 500 mots. Rendre la ceinture des épaules aussi précise que le bassin, avec ses propres angles et son retard sur la nuque.",
+     "sections": [
+      "La ceinture des épaules",
+      "Rotation des épaules et des clavicules",
+      "Ouverture et fermeture de la poitrine",
+      "Épaules face au bassin, épaules contre le bassin",
+      "Le retard des épaules sur la nuque",
+      "Mots de l’épaule et de la clavicule"
+     ],
+     "exercices": [
+      "Décrire épaules à 90° avec bassin à 45°, puis inverser.",
+      "Écrire une ouverture de poitrine sans adjectif d’humeur.",
+      "Noter trois degrés de retard des épaules sur la tête.",
+      "Transformer « il hausse les épaules » en rotation lisible."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "La torsion du tronc",
+     "objectif": "Cible : 3 500 mots. Faire de la torsion un objet verbal précis, réparti en étages et visible dans les lignes du tronc.",
+     "sections": [
+      "Le tronc comme ruban",
+      "Étages de la colonne et niveaux de torsion",
+      "Ligne du sternum, ligne du nombril",
+      "Torsion douce, torsion marquée, torsion contrariée",
+      "Contre-torsion et retour",
+      "Lignes du tronc dans le prompt"
+     ],
+     "exercices": [
+      "Écrire une torsion répartie en trois étages avec des angles différents.",
+      "Décrire une ligne du sternum qui ne suit pas la ligne du nombril.",
+      "Créer une contre-torsion lisible de dos.",
+      "Supprimer tout mot médical d’une phrase de torsion."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Nuque et tête",
+     "objectif": "Cible : 3 500 mots. Dériver la direction du regard de la rotation de la nuque, sans jargon inutile et sans confusion avec les épaules.",
+     "sections": [
+      "La tête sur l’axe",
+      "Rotation de la nuque sans jargon clinique",
+      "Tourner, hocher, incliner : trois verbes",
+      "Le regard comme vecteur",
+      "Tête et épaules désynchronisées",
+      "Mots de la nuque et du visage"
+     ],
+     "exercices": [
+      "Décrire une tête à 45° sur des épaules à 90°.",
+      "Écrire trois regards : face, vers l’épaule, vers le sol.",
+      "Remplacer « il regarde ailleurs » par un angle et une direction.",
+      "Décrire une nuque qui ramène le regard après un demi-tour."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Bras, mains, omoplates",
+     "objectif": "Cible : 3 500 mots. Accompagner la rotation par les bras et les mains, ou les faire contredire le tronc de façon lisible.",
+     "sections": [
+      "Le bras accompagne la rotation",
+      "Omoplates et angles",
+      "Avant-bras en retard sur le bras",
+      "Paumes, dos de la main, doigts",
+      "Position des mains dans l’espace",
+      "Quand les bras contredisent le torse"
+     ],
+     "exercices": [
+      "Écrire deux bras avec des retards différents sur le même 90°.",
+      "Décrire une main ouverte, une main fermée, une main à plat.",
+      "Créer une contradiction lisible entre torse tourné et mains face au lecteur.",
+      "Ajouter les mains à un prompt déjà écrit sans changer les degrés."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Poids et pieds",
+     "objectif": "Cible : 3 500 mots. Ancrer la rotation dans le sol par le déplacement du poids et le pivot précis des pieds.",
+     "sections": [
+      "Transfert du poids",
+      "Appui sur un pied, puis sur l’autre",
+      "Pivot du pied avant",
+      "Pivot du pied arrière",
+      "Les talons comme ponctuation",
+      "Ancrage au sol et vocabulaire du pivot"
+     ],
+     "exercices": [
+      "Écrire un pivot sur le pied avant à 90°, puis sur le pied arrière à 45°.",
+      "Décrire le déplacement du poids sans parler d’équilibre mental.",
+      "Créer une phrase où le talon quitte le sol d’un huitième de tour.",
+      "Relier le pivot du pied à l’angle du bassin en une seule phrase."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Vocabulaire des degrés et des arrêts",
+   "chapitres": [
+    {
+     "numero": 12,
+     "titre": "Zéro, un huitième, un seizième",
+     "objectif": "Cible : 3 500 mots. Nommer les micro-rotations qui font vivre un axe sans le dramatiser.",
+     "sections": [
+      "Le neutre habité",
+      "Micro-rotations et seizième de tour",
+      "Le huitième de tour",
+      "Quand le bassin reste et que la nuque bouge",
+      "Vocabulaire du presque",
+      "Du presque au quart"
+     ],
+     "exercices": [
+      "Écrire cinq degrés entre 0° et 45°.",
+      "Décrire un huitième de tour sans utiliser le mot « petit ».",
+      "Créer une phrase où seule la nuque tourne de 15°.",
+      "Transformer un neutre en micro-rotation par trois mots."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Le quart de tour",
+     "objectif": "Cible : 3 500 mots. Traiter 90° comme un arrêt net, avec quatre variantes selon la partie du corps qui tourne.",
+     "sections": [
+      "90° comme arrêt",
+      "Quart de bassin, quart d’épaules",
+      "Le décalage de quart",
+      "Le regard à quatre-vingt-dix degrés",
+      "Le quart vu de trois quarts",
+      "Vocabulaire du quart de tour"
+     ],
+     "exercices": [
+      "Écrire quatre quarts différents : bassin seul, épaules seules, tronc entier, nuque seule.",
+      "Arrêter une rotation sur un quart et la maintenir en trois phrases.",
+      "Décrire le même quart en face, profil et trois quarts.",
+      "Nommer le pivot de pied qui accompagne le quart."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Le demi-tour",
+     "objectif": "Cible : 3 500 mots. Écrire 180° sans confondre dos, profil et trois quarts arrière, en gardant la nuque lisible.",
+     "sections": [
+      "180° comme arrêt",
+      "Dos au lecteur : ce qui reste visible",
+      "Demi-tour du bassin, demi-tour des épaules",
+      "La nuque qui ramène le regard",
+      "Le demi-tour interrompu",
+      "Vocabulaire du demi-tour"
+     ],
+     "exercices": [
+      "Écrire un demi-tour avec bassin à 180° et nuque à 135°.",
+      "Décrire un dos où les omoplates racontent la rotation.",
+      "Créer un demi-tour interrompu à 150° puis un arrêt franc à 180°.",
+      "Rédiger le prompt négatif qui évite de confondre demi-tour et profil."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Trois quarts, sept huitièmes et le retour",
+     "objectif": "Cible : 3 500 mots. Couvrir les grands angles intermédiaires et écrire un retour à l’axe qui ne gomme pas le mouvement.",
+     "sections": [
+      "135° : le trois-quarts du tronc",
+      "Sept huitièmes : presque face",
+      "Le retour en arrière",
+      "Revenir à zéro sans effacer",
+      "Trois manières de revenir",
+      "Vocabulaire du retour à l’axe"
+     ],
+     "exercices": [
+      "Écrire un trois-quarts avec épaules à 135° et bassin à 90°.",
+      "Décrire un retour du demi-tour vers zéro en trois arrêts.",
+      "Créer une phrase où le retour est visible dans les mains avant la tête.",
+      "Nommer chaque pivot du retour."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Arrêter, maintenir, répéter",
+     "objectif": "Cible : 3 500 mots. Maîtriser le point d’arrêt, la tenue d’une torsion et la répétition d’un même pivot entre plusieurs plans.",
+     "sections": [
+      "Le point d’arrêt",
+      "Maintenir une torsion",
+      "Répéter une rotation",
+      "Continuité entre deux poses",
+      "Séquence de trois arrêts",
+      "Vocabulaire de la tenue"
+     ],
+     "exercices": [
+      "Écrire une séquence 0° / 90° / 180° avec le même personnage.",
+      "Maintenir un quart de tour pendant cinq phrases sans le modifier.",
+      "Répéter un pivot en changeant seulement la main.",
+      "Repérer les mots qui trahissent un changement de corps entre deux plans."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Lire et écrire les plans",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Face et trois quarts",
+     "objectif": "Cible : 3 500 mots. Exploiter le face et le trois quarts pour révéler le décalage entre bassin, épaules et regard.",
+     "sections": [
+      "Ce que la face cache",
+      "Le trois-quarts révélateur",
+      "Épaules en trois quarts, bassin en face",
+      "Le nez, le sternum et le nombril",
+      "Erreurs de lecture frontale",
+      "Phrases de transition face vers trois quarts"
+     ],
+     "exercices": [
+      "Décrire un visage de face avec torse à 45°.",
+      "Écrire la transition face vers trois quarts en gardant le poids sur le même pied.",
+      "Corriger une description où la caméra et le corps tournent en sens contraires.",
+      "Produire trois variantes d’angle pour une même lecture."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Profil, trois quarts arrière et dos",
+     "objectif": "Cible : 3 500 mots. Lire les vues arrière et le profil comme des indices de rotation, pas comme des silhouettes plates.",
+     "sections": [
+      "Le profil net",
+      "Le trois quarts arrière",
+      "Le dos qui parle",
+      "Nuque et omoplates de dos",
+      "Quand le profil ment",
+      "Phrases de transition profil vers dos"
+     ],
+     "exercices": [
+      "Décrire un profil avec épaules à 90° et bassin à 45°.",
+      "Écrire un dos où le décalage des ceintures reste lisible.",
+      "Créer une transition profil vers trois quarts arrière.",
+      "Remplacer « vu de dos » par six repères observables."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Continuité entre les plans",
+     "objectif": "Cible : 3 500 mots. Maintenir le même corps, le même poids et le même décalage当 lorsqu’on passe d’une vue à une autre.",
+     "sections": [
+      "D’un plan à l’autre",
+      "Garder le même décalage",
+      "Garder le même poids",
+      "Garder la même main",
+      "Raccord de regard",
+      "Mini-séquences de quatre plans"
+     ],
+     "exercices": [
+      "Écrire quatre plans d’un même quart de tour avec une main identique.",
+      "Vérifier la continuité en comparant trois descriptions ligne à ligne.",
+      "Créer un raccord de regard entre profil et dos.",
+      "Rédiger une variante où seul le pivot du pied change."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Lignes, silhouette, impression",
+     "objectif": "Cible : 3 500 mots. Transformer lignes du tronc, mains et inclinaison latérale en impression visée sans jamais juger le caractère d’une personne réelle.",
+     "sections": [
+      "Ligne du tronc",
+      "Ligne des épaules",
+      "Ligne du bassin",
+      "Inclinaison latérale",
+      "Silhouette lisible et impression visée",
+      "Impression sans jugement du caractère d’une personne réelle"
+     ],
+     "exercices": [
+      "Décrire une inclinaison latérale de 10° sans interpréter l’attitude morale.",
+      "Écrire trois lignes du tronc pour un même 45°.",
+      "Transformer une impression en choix artistique explicite.",
+      "Construire une fiche « adulte fictif, âge apparent, impression visée » en six lignes."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Les fiches R et le livre-outil",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Fiches R-001 à R-010 : quarts calmes",
+     "objectif": "Cible : 3 500 mots. Ouvrir les quarante fiches avec dix orientations adultes fictives centrées sur l’axe et le quart de tour.",
+     "sections": [
+      "Protocole de la fiche R : code, âge apparent, description trait par trait, impression visée, prompt prêt à copier, prompt négatif, variantes",
+      "R-001 à R-003 : axe vertical habité",
+      "R-004 à R-006 : quart de bassin",
+      "R-007 à R-010 : quart d’épaules et nuque",
+      "Prompt prêt à copier : structure commune",
+      "Prompt négatif commun : anonymat et originalité"
+     ],
+     "exercices": [
+      "Rédiger intégralement R-001 à R-010, soit dix fiches de 350 mots chacune dans le chapitre.",
+      "Pour chaque fiche, faire varier l’âge apparent entre 24 et 62 ans, toujours adulte.",
+      "Écrire le prompt négatif sans nom, logo, costume identifiable ni marque.",
+      "Ajouter à chaque fiche deux variantes d’angle et une variante de pivot."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Fiches R-011 à R-020 : torsions marquées",
+     "objectif": "Cible : 3 500 mots. Développer dix fiches où le décalage bassin-épaules et la torsion du tronc deviennent le sujet principal.",
+     "sections": [
+      "Protocole repris et contrôle des degrés",
+      "R-011 à R-014 : décalage bassin-épaules",
+      "R-015 à R-017 : torsion du tronc",
+      "R-018 à R-020 : nuque et regard",
+      "Mains et bras dans la torsion",
+      "Variantes d’angle et variantes de pivot"
+     ],
+     "exercices": [
+      "Rédiger R-011 à R-020 en respectant la structure de R-001.",
+      "Donner à chaque fiche un décalage précis en degrés.",
+      "Écrire un prompt où les mains contredisent le torse de 45°.",
+      "Créer deux variantes de pivot par fiche."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Fiches R-021 à R-030 : demis et trois quarts",
+     "objectif": "Cible : 3 500 mots. Consacrer dix fiches aux grands angles, aux arrêts francs et au retour à l’axe.",
+     "sections": [
+      "Protocole et gestion des grands angles",
+      "R-021 à R-024 : demi-tour",
+      "R-025 à R-027 : trois quarts",
+      "R-028 à R-030 : retour à l’axe",
+      "Arrêts sur un quart et arrêts sur un demi",
+      "Prompt négatif et degrés interdits"
+     ],
+     "exercices": [
+      "Rédiger R-021 à R-030 avec arrêt explicite à 90°, 135° ou 180°.",
+      "Décrire un retour à l’axe en trois étapes dans la fiche R-030.",
+      "Écrire une variante de pivot arrière pour un demi-tour.",
+      "Vérifier que chaque prompt précise l’âge apparent adulte et l’impression choisie."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Fiches R-031 à R-040 : continuité et livre fini",
+     "objectif": "Cible : 3 500 mots. Clore les quarante fiches par la continuité entre plans et livrer la table finale des degrés et des pivots.",
+     "sections": [
+      "Protocole final et cohérence d’ensemble",
+      "R-031 à R-034 : face vers profil",
+      "R-035 à R-037 : profil vers dos",
+      "R-038 à R-040 : retour en face",
+      "Variantes d’angle et de pivot croisées",
+      "Sans illustration, sans nom, sans marque : la phrase tient la scène",
+      "Table finale des degrés et des pivots"
+     ],
+     "exercices": [
+      "Rédiger R-031 à R-040 et clore la collection par la table des angles.",
+      "Relire les quarante fiches pour éliminer tout nom, logo, costume d’œuvre existante et chorégraphie connue.",
+      "Composer un prompt négatif unique réutilisable pour les quarante fiches.",
+      "Vérifier que le livre ne contient aucune image et que chaque concept est porté par la description."
+     ]
+    }
+   ]
+  }
+ ]
+}
