@@ -44,7 +44,7 @@ La troisième partie a ajouté la série. Deux axes parallèles continus, deux a
 
 Si un seul concept devait rester de la lecture, ce serait celui de budget d'allongement. Il transforme une question esthétique en question arithmétique. On ne demande plus « est-ce que ça tire ? », mais « de combien ça tire, et où ai-je prévu de le payer ? ». Le segment intermédiaire en est l'exemple le plus clair : l'allongement nécessaire n'est pas une propriété du matériau, c'est une conséquence de la géométrie. Le changer de rayon ou de longueur coûte parfois moins cher que de changer de matière.
 
-Ce预算 — ce mot me vient naturellement, je le laisse tel quel pour ne pas le travestir — m'a servi de fil conducteur dans les chapitres avancés. Fan patterns, portions de tore, combinaisons d'écailles et de soufflets : chacune de ces solutions est une manière différente de répartir le même budget. L'une le dépense en fentes, l'autre en plis, la troisième en chevauchements. Aucune n'est universellement meilleure. Le bon choix dépend de l'endroit où l'on accepte de voir le mouvement se produire. C'est une décision de lecture, pas de routine.
+Ce raisonnement de budget m'a servi de fil conducteur dans les chapitres avancés. Fan patterns, portions de tore, combinaisons d'écailles et de soufflets : chacune de ces solutions est une manière différente de répartir le même budget. L'une le dépense en fentes, l'autre en plis, la troisième en chevauchements. Aucune n'est universellement meilleure. Le bon choix dépend de l'endroit où l'on accepte de voir le mouvement se produire. C'est une décision de lecture, pas de routine.
 
 ### Le cloisonnement, ou comment le volume se déplace
 
