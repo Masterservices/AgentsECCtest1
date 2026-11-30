@@ -1,0 +1,511 @@
+{
+ "titre": "Le ciel à l'heure",
+ "sous_titre": "Comment une constellation d'horloges transforme le temps en position",
+ "bibliographie": [
+  {
+   "auteur": "Elliott D. Kaplan, Christopher J. Hegarty",
+   "titre": "Understanding GPS/GNSS: Principles and Applications",
+   "annee": "2017",
+   "idee": "Ouvrage de synthèse qui articule signaux, horloges, éphémérides et algorithmes de positionnement ; la position y apparaît comme le résultat d'un ajustement, jamais comme une lecture directe.",
+   "apport": "Nous en retenons le vocabulaire des erreurs et la vue systémique, que nous traduisons en ordres de grandeur et en distinctions entre établi, en développement et spéculatif."
+  },
+  {
+   "auteur": "Bradford W. Parkinson, James J. Spilker Jr. (dir.)",
+   "titre": "Global Positioning System: Theory and Applications, Volumes I and II",
+   "annee": "1996",
+   "idee": "Traité de référence sur la conception d'un système public de navigation par satellite ; il relie la physique des signaux à l'architecture opérationnelle.",
+   "apport": "Nous reprenons la logique de chaîne complète — temps, orbite, signal, récepteur — sans reprendre de texte ni de chiffres non vérifiables."
+  },
+  {
+   "auteur": "Bernhard Hofmann-Wellenhof, Herbert Lichtenegger, James Collins",
+   "titre": "GPS: Theory and Practice",
+   "annee": "2001",
+   "idee": "Manuel qui présente la mesure de pseudo-distance, les modèles d'erreur et le traitement géodésique sous une forme opérationnelle.",
+   "apport": "Nous gardons la rigueur des modèles, en remplaçant les tables précises par des échelles robustes : nanoseconde, mètre, microseconde."
+  },
+  {
+   "auteur": "Alfred Leick",
+   "titre": "GPS Satellite Surveying",
+   "annee": "2004",
+   "idee": "Ouvrage consacré à la précision topographique et géodésique des mesures satellitaires ; il insiste sur la qualité géométrique des observations.",
+   "apport": "Nous en tirons l'idée que la géométrie des satellites pèse souvent plus que le bruit instrumental, et que la dilution doit être expliquée avant d'être chiffrée."
+  },
+  {
+   "auteur": "Peter J. G. Teunissen, Alex Kleusberg (dir.)",
+   "titre": "GPS for Geodesy",
+   "annee": "1998",
+   "idee": "Recueil qui place la navigation satellite dans le cadre plus large de la géodésie, des systèmes de coordonnées et de l'estimation statistique.",
+   "apport": "Nous retenons la leçon selon laquelle une coordonnée n'existe que dans un repère daté, avec une incertitude explicite."
+  },
+  {
+   "auteur": "Oliver Montenbruck, Eberhard Gill",
+   "titre": "Satellite Orbits: Models, Methods and Applications",
+   "annee": "2000",
+   "idee": "Référence de mécanique orbitale appliquée : éléments d'orbite, perturbations, détermination d'éphémérides et dynamique de vol.",
+   "apport": "Nous utilisons sa grammaire — altitude, inclinaison, période, nœuds — pour faire de l'orbite un personnage du récit plutôt qu'un décor."
+  },
+  {
+   "auteur": "William M. Kaula",
+   "titre": "Theory of Satellite Geodesy",
+   "annee": "1966",
+   "idee": "Texte classique qui relie le champ de gravité terrestre au mouvement des satellites et à la détermination de la forme de la Terre.",
+   "apport": "Nous en gardons l'humilité devant le modèle : l'orbite est calculée dans un champ imparfaitement connu, ce qui compte autant que l'horloge."
+  },
+  {
+   "auteur": "Peter W. Fortescue, Graham Swinerd, John Stark (dir.)",
+   "titre": "Spacecraft Systems Engineering",
+   "annee": "2011",
+   "idee": "Manuel d'ingénierie spatiale qui traite la mission dans sa durée : conception, propulsion, fiabilité, fin de vie et contraintes de programme.",
+   "apport": "Nous lui devons le dernier mouvement du livre : une constellation est aussi un objet qui vieillit, se renouvelle et laisse des traces."
+  },
+  {
+   "auteur": "Albert Einstein",
+   "titre": "Relativity: The Special and the General Theory",
+   "annee": "1920",
+   "idee": "Exposé accessible de la relativité restreinte et générale ; le temps propre dépend de la vitesse et du potentiel gravitationnel.",
+   "apport": "Nous retenons le principe physique qui oblige à corriger les horloges en orbite, en restant à l'ordre de grandeur des dizaines de microsecondes par jour."
+  },
+  {
+   "auteur": "W. A. Heiskanen, H. Moritz",
+   "titre": "Physical Geodesy",
+   "annee": "1967",
+   "idee": "Traité fondateur de la géodésie physique qui distingue la forme mathématique de la Terre du champ de gravité réel.",
+   "apport": "Nous conservons la distinction entre hauteur ellipsoïdale et hauteur physique, essentielle pour parler d'altitude sans la confondre avec une distance au centre."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le temps avant l'espace",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "La position comme dette de temps",
+     "objectif": "Établir la thèse centrale : une position fournie par une constellation est d'abord un accord sur le temps, puis une géométrie. Cible : 3 500 mots.",
+     "sections": [
+      "Une coordonnée n'est pas un point : elle est un retard",
+      "Du battement à la distance : $d=c\\,\\Delta t$",
+      "Horloge locale, horloge commune, horloge rapportée",
+      "Établi, en développement, spéculatif : trois régimes de confiance",
+      "Ordres de grandeur : nanoseconde, mètre, microseconde",
+      "Ce que ce livre n'appellera pas une promesse"
+     ],
+     "exercices": [
+      "Estimer la distance parcourue par la lumière en 1 ns, 1 µs et 1 ms, puis commenter l'ordre de grandeur.",
+      "Dessiner la chaîne émission, propagation, réception, calcul, et repérer trois endroits où l'incertitude peut s'introduire."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Battre sans se voir : l'horloge atomique",
+     "objectif": "Comprendre ce qu'une horloge atomique stabilise, ce qu'elle ne garantit pas, et comment se parle une dérive. Cible : 3 500 mots.",
+     "sections": [
+      "De la fréquence au comptage : pourquoi une horloge est un oscillateur",
+      "Stabilité, exactitude, reproductibilité : trois mots distincts",
+      "Familles d'horloges : rubidium, césium, maser à hydrogène, sans palmarès",
+      "Ordres de grandeur de dérive : $10^{-13}$ à $10^{-15}$ par jour",
+      "Établi : la dérive se mesure ; en développement : horloges embarquées plus stables",
+      "Spéculatif prudemment : horloges quantiques en orbite"
+     ],
+     "exercices": [
+      "Convertir une dérive fractionnaire de $10^{-13}$ par jour en nanosecondes, puis en mètres équivalents.",
+      "Comparer deux fiches d'horloge fictives et choisir celle qui servira de référence pour un test, en justifiant le critère."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Synchroniser sans fil : le problème du troisième",
+     "objectif": "Montrer que synchroniser des horloges séparées revient à résoudre une inconnue de biais, pas à imaginer un coup d'envoi simultané. Cible : 3 500 mots.",
+     "sections": [
+      "Simultanéité : une convention opératoire",
+      "Transfert de temps par signal commun et par liaison dédiée",
+      "Boucles, décalages et biais : $\\delta t_i$ comme inconnue",
+      "Pourquoi l'on corrige plus souvent qu'on ne synchronise absolument",
+      "Établi : comparaisons de fréquence ; en développement : liens optiques",
+      "Spéculatif : un temps orbital autonome"
+     ],
+     "exercices": [
+      "Écrire l'équation d'une mesure de différence de temps entre deux noeuds et isoler l'inconnue de biais.",
+      "Imaginer trois pannes de synchronisation et classer leur effet sur une position estimée."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "La relativité dans le tic-tac",
+     "objectif": "Intégrer les corrections relativistes comme des faits physiques mesurés, en garder l'ordre de grandeur et identifier ce qui reste ouvert. Cible : 3 500 mots.",
+     "sections": [
+      "Deux effets qui se combattent : gravité et vitesse",
+      "L'altitude comme terme de potentiel : $\\Delta\\tau/\\Delta t \\approx \\Phi/c^2 - v^2/(2c^2)$",
+      "Ordre de grandeur : dizaines de microsecondes par jour",
+      "L'excentricité et le terme périodique : quand la correction respire",
+      "Établi : ces termes sont appliqués ; en développement : modèles de potentiel plus fins",
+      "Spéculatif : tester la relativité avec des réseaux d'horloges"
+     ],
+     "exercices": [
+      "Calculer à l'ordre près l'équivalent-distance d'une erreur de quelques dizaines de microsecondes par jour.",
+      "Dessiner qualitativement deux courbes : effet gravité presque constant, effet vitesse variable sur une orbite légèrement elliptique."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Le système de temps comme une institution",
+     "objectif": "Faire comprendre qu'une échelle de temps est un objet construit, maintenu et documenté, avant d'être une évidence. Cible : 3 500 mots.",
+     "sections": [
+      "Temps atomique, temps universel, temps de navigation : ne pas confondre",
+      "Échelle continue et sauts : le calendrier des horloges",
+      "Biais d'horloge diffusé : un correctif, pas une vérité",
+      "Qui décide de l'heure ? gouvernance sans nom propre",
+      "Établi : échelles maintenues ; en développement : services de temps distribués",
+      "Spéculatif : une heure sans gardien"
+     ],
+     "exercices": [
+      "Construire un mini glossaire des trois temps et écrire une phrase claire pour chacun.",
+      "Analyser un message fictif contenant un biais d'horloge et dire ce qu'il corrige et ce qu'il ne corrige pas."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — La géométrie du ciel",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Orbiter, ce n'est pas tourner en rond",
+     "objectif": "Donner au lecteur les six mots de l'orbite et relier altitude, inclinaison et période à la question de la position. Cible : 3 500 mots.",
+     "sections": [
+      "Six nombres pour un mouvement : le langage de l'orbite",
+      "Altitude, période et vitesse : $T \\propto a^{3/2}$",
+      "Inclinaison : le ciel vu depuis le sol",
+      "Nœuds, phases et passage : où placer une horloge",
+      "Établi : mécanique képlérienne ; en développement : catalogues plus denses",
+      "Spéculatif : constellations très basses ou très hautes"
+     ],
+     "exercices": [
+      "À partir d'une altitude de l'ordre de 20 000 km, estimer l'ordre de grandeur de la période de révolution.",
+      "Dessiner une orbite inclinée et repérer la bande de latitudes qu'elle survole préférentiellement."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Une constellation est un maillage, pas une foule",
+     "objectif": "Expliquer pourquoi le nombre de satellites compte moins que leur arrangement et leur redondance. Cible : 3 500 mots.",
+     "sections": [
+      "Combien de satellites suffisent ? La question mal posée",
+      "Plans orbitaux, phases et décalages",
+      "Redondance : la quatrième mesure comme filet",
+      "Disponibilité, continuité, intégrité : trois vertus distinctes",
+      "Établi : grilles régulières ; en développement : architectures mixtes",
+      "Spéculatif : maillage auto-reconfigurable"
+     ],
+     "exercices": [
+      "Compter combien de mesures simultanées sont nécessaires pour résoudre trois coordonnées et un biais.",
+      "Comparer deux grilles fictives et repérer celle qui laisse un trou de couverture."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "La couverture est une question d'horizon",
+     "objectif": "Lier visibilité, élévation et latitude, et montrer qu'un satellite visible n'est pas forcément un satellite utile. Cible : 3 500 mots.",
+     "sections": [
+      "L'horizon comme filtre : angle d'élévation",
+      "Nombre de satellites visibles et masque d'élévation",
+      "Latitude, inclinaison et trous de visibilité",
+      "Distances obliques, ombres et passages rapides",
+      "Établi : visibilité calculable ; en développement : prévision dynamique",
+      "Spéculatif : couverture par relais atmosphériques"
+     ],
+     "exercices": [
+      "Pour un satellite à quelques dizaines de milliers de kilomètres, estimer grossièrement la distance oblique à faible élévation.",
+      "Tracer mentalement un histogramme du nombre de satellites visibles quand on relève l'élévation minimale."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "La géométrie pèse plus que le bruit",
+     "objectif": "Expliquer la dilution de la précision sans fétichiser l'indicateur ni promettre un résultat. Cible : 3 500 mots.",
+     "sections": [
+      "Matrice de géométrie $H$ : colonnes vers les satellites",
+      "De la pseudo-distance à l'erreur de position : $\\sigma_{pos} \\approx DOP \\times \\sigma_{\\rho}$",
+      "Indicateurs horizontaux, verticaux et globaux : lire sans idolâtrer",
+      "Satellites alignés : pourquoi quatre visibles peuvent mal mesurer",
+      "Établi : dilution calculable ; en développement : pondération contextuelle",
+      "Spéculatif : géométrie choisie par l'utilisateur"
+     ],
+     "exercices": [
+      "Dessiner trois configurations de satellites : bonne, mauvaise, critique, et expliquer chacune en une phrase.",
+      "Prédire qualitativement l'effet d'un satellite ajouté dans une direction déjà occupée."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "L'intégrité : oser dire que l'on ne sait pas",
+     "objectif": "Distinguer exactitude, précision et intégrité, et faire de l'alerte une partie de la mesure plutôt qu'un aveu de faiblesse. Cible : 3 500 mots.",
+     "sections": [
+      "Précision, exactitude, intégrité, continuité",
+      "Alertes, délais et seuils : le vocabulaire de la confiance",
+      "Détection par redondance et par contrôle externe",
+      "Établi : monitorage de l'état des messages ; en développement : réseaux coopératifs",
+      "Spéculatif : intégrité auto-déclarée par les satellites",
+      "Éthique de l'incertitude : ne pas transformer une estimation en certitude"
+     ],
+     "exercices": [
+      "Rédiger un message d'alerte fictif honnête : ce qui est observé, ce qui est déduit, ce qui reste inconnu.",
+      "Classer quatre défauts — horloge, éphéméride, ionosphère, récepteur — selon leur effet sur l'intégrité."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Le signal traverse le monde",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "Le message dans la porteuse",
+     "objectif": "Décrire le signal comme une architecture de couches, sans entrer dans des détails propriétaires ni donner de recette de fabrication. Cible : 3 500 mots.",
+     "sections": [
+      "Code, porteuse, navigation : trois couches d'un même souffle",
+      "Pourquoi mesurer le code et la phase ne rend pas le même service",
+      "Largeur de bande et résolution : ordres de grandeur",
+      "Bruit, seuil et rapport signal sur bruit",
+      "Établi : modulations robustes ; en développement : signaux plus denses",
+      "Spéculatif : formes d'onde adaptatives"
+     ],
+     "exercices": [
+      "Expliquer pourquoi une mesure de phase est plus fine mais ambiguë.",
+      "Dessiner les trois couches du signal et annoter ce que chacune apporte à la mesure."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "L'ionosphère : le milieu qui ralentit l'heure",
+     "objectif": "Comprendre le retard dispersif, savoir pourquoi deux fréquences aident, et rester à l'échelle du mètre plutôt qu'au chiffre unique. Cible : 3 500 mots.",
+     "sections": [
+      "Électrons libres et indice de réfraction",
+      "Écrire le retard : $\\Delta t_{prop} = \\int (n-1)/c\\,ds$",
+      "Dépendance en fréquence : pourquoi deux mesures aident",
+      "Ordres de grandeur : quelques mètres au zénith, davantage près de l'horizon",
+      "Établi : modèles à deux fréquences ; en développement : cartographies plus rapides",
+      "Spéculatif : correction apprise sans vérité terrain indépendante"
+     ],
+     "exercices": [
+      "Comparer deux fréquences fictives et dire laquelle devrait ralentir le plus, sans calculer de valeur exacte.",
+      "Rédiger une phrase qui distingue retard de groupe et avance de phase."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "La troposphère et les autres ralentisseurs",
+     "objectif": "Séparer les retards non dispersifs des détours locaux et montrer que le voisinage du récepteur compte autant que le ciel. Cible : 3 500 mots.",
+     "sections": [
+      "Vapeur d'eau, pression et température : le retard humide",
+      "Modèles simples et limites : $\\Delta T \\approx ZTD \\cdot m(\\theta)$",
+      "Multipath : le signal qui fait un détour",
+      "Ombres urbaines, surfaces réfléchissantes et environnements confinés",
+      "Établi : modèles empiriques ; en développement : cartes de bruit locales",
+      "Spéculatif : environnements réfléchissants programmés"
+     ],
+     "exercices": [
+      "Estimer l'effet d'un trajet réfléchi allongé d'une trentaine de mètres sur une pseudo-distance.",
+      "Classer trois environnements fictifs selon leur risque de détour du signal."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Le récepteur n'est pas innocent",
+     "objectif": "Faire du récepteur un élément actif du système, avec ses biais, ses seuils et sa petite mécanique. Cible : 3 500 mots.",
+     "sections": [
+      "Le biais du récepteur : une inconnue supplémentaire",
+      "Bruit de code, perte de verrouillage et glissement de cycle",
+      "Antenne, centre de phase et câble : petits décalages, grandes conséquences",
+      "Température, alimentation et horloge locale",
+      "Établi : modèles de bruit ; en développement : récepteurs multi-systèmes",
+      "Spéculatif : récepteur qui apprend son propre biais"
+     ],
+     "exercices": [
+      "Dresser deux colonnes : erreurs qui dépendent du récepteur, erreurs qui dépendent du milieu.",
+      "Simuler une perte de cycle et expliquer pourquoi la solution calculée saute."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Du retard au choix : traiter les erreurs",
+     "objectif": "Présenter le budget d'erreurs comme un langage de décision, pas comme une collection de chiffres rassurants. Cible : 3 500 mots.",
+     "sections": [
+      "Budget d'erreurs : additionner des incertitudes, pas des certitudes",
+      "Pondération par élévation et par qualité estimée",
+      "Ajustement robuste : $\\min \\sum w_i r_i^2$",
+      "Filtres : mémoire courte, mémoire longue",
+      "Établi : ajustements robustes ; en développement : filtres coopératifs",
+      "Spéculatif : décision sans modèle explicite"
+     ],
+     "exercices": [
+      "Construire un budget d'erreurs fictif avec cinq postes et donner un ordre de grandeur final.",
+      "Comparer deux pondérations et dire laquelle protège le mieux contre une mesure aberrante."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Du signal à la position",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Trilatération : quatre inconnues, quatre mesures",
+     "objectif": "Résoudre l'équation de la pseudo-distance et montrer pourquoi le biais du récepteur appartient au système d'inconnues. Cible : 3 500 mots.",
+     "sections": [
+      "Vraie distance et pseudo-distance : $\\rho_i = \\|x-s_i\\| + c\\,\\delta t + \\epsilon_i$",
+      "Pourquoi trois mesures donnent une surface et quatre un point",
+      "Linéarisation autour d'une position approchée",
+      "Résoudre, itérer, vérifier : la boucle du calcul",
+      "Établi : algèbre de base ; en développement : solveurs multi-mesures",
+      "Spéculatif : position sans éphéméride précise"
+     ],
+     "exercices": [
+      "Écrire le système pour quatre satellites et identifier explicitement les quatre inconnues.",
+      "Expliquer en trois phrases pourquoi le biais du récepteur ne peut pas être ignoré."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Quand les mesures se contredisent",
+     "objectif": "Apprivoiser le résidu comme trace d'une hypothèse fausse et étudier l'exclusion d'une mesure sans dramatisation. Cible : 3 500 mots.",
+     "sections": [
+      "Résidu : la trace laissée par une hypothèse fausse",
+      "Détecter une mesure aberrante sans connaître la vérité",
+      "Redondance et test de cohérence",
+      "Exclure une mesure : coût et bénéfice",
+      "Établi : tests de cohérence ; en développement : détection distribuée",
+      "Spéculatif : exclusion apprise"
+     ],
+     "exercices": [
+      "Recevoir quatre résidus fictifs et repérer celui qui mérite une vérification.",
+      "Décrire ce que l'on perd, en géométrie et en confiance, quand on exclut une mesure."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Le sol comme complice",
+     "objectif": "Montrer que les références terrestres et les données ouvertes ne sont pas des accessoires mais une partie de la chaîne de confiance. Cible : 3 500 mots.",
+     "sections": [
+      "Références au sol : corriger avant de calculer",
+      "Stations permanentes et réseaux d'observation",
+      "Données ouvertes : éphémérides, horloges, ionosphère",
+      "Du fichier public au correctif utilisable",
+      "Établi : archives ouvertes ; en développement : services temps réel ouverts",
+      "Spéculatif : sol augmenté par capteurs citoyens"
+     ],
+     "exercices": [
+      "Lire une ligne de métadonnées fictive et repérer l'horodatage, la référence et l'incertitude annoncée.",
+      "Expliquer en trois phrases comment une station au sol peut améliorer une mesure éloignée."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Le cadre de référence : la carte invisible",
+     "objectif": "Rappeler qu'une coordonnée n'a de sens que dans un repère daté, et clarifier hauteur, géoïde et époque. Cible : 3 500 mots.",
+     "sections": [
+      "Un point n'a de sens que dans un repère",
+      "Centre de masse, rotation et époque",
+      "Hauteur ellipsoïdale, hauteur physique, géoïde",
+      "Changer de cadre : translation, rotation, échelle",
+      "Établi : cadres internationaux ; en développement : cadres dynamiques plus fins",
+      "Spéculatif : repère local autoconstruit"
+     ],
+     "exercices": [
+      "Distinguer hauteur au-dessus de l'ellipsoïde et hauteur au-dessus du géoïde à l'aide d'un schéma commenté.",
+      "Expliquer pourquoi une coordonnée doit toujours porter une date ou une époque."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Raconter une position sans promettre",
+     "objectif": "Donner une grammaire honnête de l'incertitude pour les lecteurs non spécialistes, sans chiffre trop propre ni formule rassurante. Cible : 3 500 mots.",
+     "sections": [
+      "Expression de l'incertitude : intervalle, dispersion, niveau de confiance",
+      "Le piège du chiffre trop propre",
+      "Visualiser une incertitude : disque, ellipse, nuage",
+      "Vocabulaire clair pour un usage non spécialisé",
+      "Établi : rapports d'incertitude ; en développement : visualisations interactives",
+      "Spéculatif : récit généré automatiquement"
+     ],
+     "exercices": [
+      "Réécrire une phrase trop affirmative en phrase prudente et chiffrée par ordre de grandeur.",
+      "Dessiner deux représentations d'une même position incertaine et commenter leur lisibilité."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — La vie du système",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Des champs et des camions",
+     "objectif": "Montrer comment une estimation de position devient un outil civil, sans transformer le raisonnement en recette commerciale ni en conseil personnalisé. Cible : 3 500 mots.",
+     "sections": [
+      "Le secteur : tracer une ligne, mesurer une pente",
+      "La logistique : chronométrer un trajet, pas seulement le dessiner",
+      "Ce qui change quand la position devient un service",
+      "Dépendances et redondance : garder un plan B analogique",
+      "Établi : usages courants ; en développement : automatisation prudente",
+      "Spéculatif : fermes coordonnées en continu"
+     ],
+     "exercices": [
+      "Décrire un flux logistique fictif et repérer trois endroits où une estimation suffit.",
+      "Imaginer une panne de signal et proposer une procédure de repli non technologique."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Le ciel se peuple : débris et durée de vie",
+     "objectif": "Relier la durée de vie d'un satellite à la densité de l'espace environnant et à la responsabilité de la fin de mission. Cible : 3 500 mots.",
+     "sections": [
+      "Orbite utile, orbite de rebut, orbite de passage",
+      "Débris : petits objets, grandes conséquences",
+      "Durée de vie : carburant, traînée et fin de mission",
+      "Concevoir pour la fin : désorbitage et passivation",
+      "Établi : suivi des objets ; en développement : retrait actif",
+      "Spéculatif : nettoyage orbital automatisé"
+     ],
+     "exercices": [
+      "Classer trois fins de vie possibles selon leur risque pour les autres orbites.",
+      "Estimer à l'ordre près combien d'années séparent deux renouvellements si la durée de vie est d'environ une décennie."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Le coût du renouvellement",
+     "objectif": "Expliquer la structure de coût d'une constellation en unités relatives, sans montant monétaire et sans conseil financier. Cible : 3 500 mots.",
+     "sections": [
+      "Ce que coûte une horloge, ce que coûte un lancement",
+      "Amortir ou remplacer : logique d'ingénierie",
+      "Coût caché : mesure, validation, formation",
+      "Ordres de grandeur : parler en multiples, pas en devises",
+      "Établi : cycles de remplacement ; en développement : cadences de lancement plus soutenues",
+      "Spéculatif : constellation jetable"
+     ],
+     "exercices": [
+      "Construire un mini budget en unités relatives, sans aucun montant monétaire.",
+      "Comparer deux stratégies — remplacer souvent ou réparer en orbite — et lister trois critères de décision."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Prométhée : garder le feu sans promettre le soleil",
+     "objectif": "Synthétiser le livre autour de sa thèse originale : la position est un temps négocié entre horloges, orbite, milieu et usage. Cible : 3 500 mots.",
+     "sections": [
+      "Retour sur la thèse : la position est un temps négocié",
+      "Ce qui est établi, ce qui se construit, ce qui reste ouvert",
+      "La méthode du livre : ordres de grandeur et dialogue des sources",
+      "Ce que nous n'avons pas dit : limites et humilité",
+      "Pour une culture de l'incertitude mesurée",
+      "Dernier exercice : écrire une page de manuel pour un futur lecteur"
+     ],
+     "exercices": [
+      "Rédiger un paragraphe de 200 mots qui récapitule le livre sans employer de formule assurant un résultat exact.",
+      "Choisir trois ordres de grandeur à retenir et expliquer pourquoi ils sont robustes."
+     ]
+    }
+   ]
+  }
+ ]
+}
