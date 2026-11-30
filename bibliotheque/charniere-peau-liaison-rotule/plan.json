@@ -1,0 +1,580 @@
+{
+ "titre": "La peau des rotules",
+ "sous_titre": "Patronage et rembourrage des liaisons à trois rotations : surface balayée en cône, fuseaux sphériques, densités directionnelles et coutures en hélice",
+ "bibliographie": [
+  {
+   "auteur": "Carl Friedrich Gauss",
+   "titre": "Disquisitiones generales circa superficies curvas",
+   "annee": "1827",
+   "idee": "Le mémoire établit que la courbure gaussienne est invariante par pliage isométrique. Une sphère ne peut donc être développée sur un plan sans distorsion ni déchirure.",
+   "apport": "Nous gardons le principe et mesurons l'erreur résiduelle des fuseaux au lieu de la masquer : nombre de pièces et tolérance d'exemple deviennent des cotes à vérifier."
+  },
+  {
+   "auteur": "Barrett O'Neill",
+   "titre": "Elementary Differential Geometry",
+   "annee": "1966",
+   "idee": "Le livre donne les outils de la longueur d'arc, de la première forme fondamentale et des courbes tracées sur les surfaces. Il rend calculable le déplacement d'un point de peau sur une rotule.",
+   "apport": "Nous empruntons le vocabulaire de paramétrage, méridiennes et parallèles, pour écrire les équations du patron en LaTeX."
+  },
+  {
+   "auteur": "John Stillwell",
+   "titre": "Geometry of Surfaces",
+   "annee": "1992",
+   "idee": "L'ouvrage relie géométrie sphérique, courbure et surfaces de révolution dans un cadre accessible. Il montre comment passer d'un triangle à un gore de sphère.",
+   "apport": "Nous retenons la construction par découpes élémentaires pour expliquer les quartiers et les fuseaux sans jargon inutile."
+  },
+  {
+   "auteur": "John P. Snyder",
+   "titre": "Map Projections: A Working Manual",
+   "annee": "1987",
+   "idee": "Le manuel catalogue les projections du globe et quantifie leurs déformations locales. Il fournit une méthode pour comparer périmètres, aires et angles après aplatissement.",
+   "apport": "Nous transposons la déformation cartographique au patronage : tableaux d'erreur selon le nombre de fuseaux et repères de dilatation tracés sur la peau."
+  },
+  {
+   "auteur": "Hugh Kenner",
+   "titre": "Geodesic Math and How to Use It",
+   "annee": "1976",
+   "idee": "Le livre explique comment subdiviser une sphère en triangles et calculer fréquences, longueurs et angles de coupe. Il rend la géométrie des dômes manipulable à la main.",
+   "apport": "Nous gardons l'idée de subdivision contrôlée pour choisir le nombre de pièces d'une peau en fuseaux ou en quartiers."
+  },
+  {
+   "auteur": "R. Buckminster Fuller et E. J. Applewhite",
+   "titre": "Synergetics: Explorations in the Geometry of Thinking",
+   "annee": "1975",
+   "idee": "L'ouvrage propose une pensée par réseaux, triangles et tensegrité plutôt que par solides pleins. La surface y est décrite par ses lignes et ses tensions.",
+   "apport": "Nous retenons le passage du volume au réseau de lignes : la peau est d'abord un système de coutures avant d'être une étoffe."
+  },
+  {
+   "auteur": "C. R. Calladine",
+   "titre": "Theory of Shell Structures",
+   "annee": "1983",
+   "idee": "Le livre distingue la membrane, la flexion et les modes de déformation peu coûteux en énergie. Il explique pourquoi une coque peut changer de forme sans beaucoup s'étirer.",
+   "apport": "Nous empruntons cette distinction pour séparer allongement, compression et glissement dans l'analyse de chaque chapitre."
+  },
+  {
+   "auteur": "Stephen P. Timoshenko et Sergius Woinowsky-Krieger",
+   "titre": "Theory of Plates and Shells",
+   "annee": "1959",
+   "idee": "Le traité donne les équations classiques des plaques et des coques en flexion. Il sert de référence pour le comportement des enveloppes courbes soumises à chargement.",
+   "apport": "Nous en gardons la prudence : aucun rendement ni durée de vie ne sont annoncés sans essai, seulement des cotes d'exemple."
+  },
+  {
+   "auteur": "Lorna J. Gibson et Michael F. Ashby",
+   "titre": "Cellular Solids: Structure and Properties",
+   "annee": "1988",
+   "idee": "L'ouvrage relie la densité relative d'une mousse à sa raideur et à sa réponse en compression. Il montre que l'anisotropie des cellules change la réponse directionnelle.",
+   "apport": "Nous transposons la densité relative en densité de rembourrage variable selon la direction du mouvement, sans promesse de performance."
+  },
+  {
+   "auteur": "John J. Uicker, Gordon H. Pennock et Joseph E. Shigley",
+   "titre": "Theory of Machines and Mechanisms",
+   "annee": "2003",
+   "idee": "Le manuel traite des liaisons, des degrés de liberté, des mécanismes sphériques et des joints de cardan. Il donne la cinématique nécessaire pour décrire une amplitude d'exemple.",
+   "apport": "Nous prenons la description des liaisons comme première étape de chaque fiche : axes, amplitudes, course et domaine balayé."
+  },
+  {
+   "auteur": "Erik D. Demaine et Joseph O'Rourke",
+   "titre": "Geometric Folding Algorithms: Linkages, Origami, Polyhedra",
+   "annee": "2007",
+   "idee": "Le livre démontre quelles surfaces sont pliables et comment les plis se propagent. Il traite aussi des linkages et de la transformation d'une feuille en polyèdre.",
+   "apport": "Nous retenons les règles de pliage et de compatibilité pour les soufflets, les jupes et les coutures en hélice."
+  },
+  {
+   "auteur": "Winifred Aldrich",
+   "titre": "Fabric, Form and Flat Pattern Cutting",
+   "annee": "1996",
+   "idee": "L'auteure montre comment une forme en trois dimensions naît d'un tracé plat, avec sens du fil, aisance et pinces. Le raisonnement reste celui du gabarit et de l'essayage.",
+   "apport": "Nous conservons la discipline du gabarit annoté et de l'essai, en la déplaçant du corps humain vers la rotule de machine."
+  },
+  {
+   "auteur": "Helen Joseph-Armstrong",
+   "titre": "Patternmaking for Fashion Design",
+   "annee": "2005",
+   "idee": "L'ouvrage codifie la construction de patrons plats et la transformation des pièces de base. Il insiste sur la précision des cotes et sur la répétabilité du tracé.",
+   "apport": "Nous gardons la rigueur du tableau de cotes d'exemple et de la fiche reproductible, sans reprendre les modèles vestimentaires."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — La liaison avant la peau",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "L'enveloppe est une peau, pas un vêtement",
+     "objectif": "Poser l'hypothèse fondatrice : l'enveloppe est la peau d'un robot ou d'une machine fictifs, et chaque rembourrage est dessiné pour une liaison précise et pour la forme dynamique qu'elle balaie. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Hypothèse de départ : une peau solidaire du mouvement, pas un vêtement porté",
+      "Vocabulaire de chantier : liaison, peau, patron, gore, rembourrage, cote d'exemple",
+      "Ce que les livres Charnière consacrés au vêtement humain ne résolvent pas : trois rotations simultanées",
+      "La fiche complète en neuf entrées : liaison, amplitude, forme dynamique, rembourrage, équations, cotes, prompt, négatif, essai",
+      "Règle d'honnêteté technique : angles et matériaux donnés comme exemples, aucun rendement ni étanchéité promis",
+      "Encadré Figure à tracer : vue éclatée d'une rotule avec son enveloppe et son cône de balayage"
+     ],
+     "exercices": [
+      "Décrire en 200 mots une rotule de poignet fictive : axes, amplitudes d'exemple, domaine balayé",
+      "Remplir la trame de fiche vierge avec les neuf rubriques pour une hanche de machine fictive",
+      "Réécrire trois affirmations de catalogue en hypothèses de travail datées et non normatives"
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Trois axes, une sphère : cinématique de la rotule",
+     "objectif": "Donner à chaque fiche une description mécanique rigoureuse : degrés de liberté, axes concourants, ordre des rotations et amplitudes d'exemple, avant toute question de tissu. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "La rotule sphérique : centre O et trois axes concourants",
+      "Amplitudes d'exemple : ±35°, ±50°, ±25° et pourquoi elles ne sont pas des normes",
+      "Composition des rotations en LaTeX : $R=R_z(\\psi)R_y(\\theta)R_x(\\varphi)$ et importance de l'ordre",
+      "Le joint de cardan : deux fourches, axe de transmission et angle d'inclinaison β",
+      "Transmission non uniforme et son effet sur la peau : une coursive qui avance par à-coups",
+      "Domaine balayé : cône de demi-angle $\\alpha=\\arctan(a/h)$, sphère, et intersection des deux",
+      "Tableau de cotes d'exemple : rayon de rotule, rayon d'enveloppe, course et débattement"
+     ],
+     "exercices": [
+      "Calculer le demi-angle de cône pour une amplitude de 40° et un rayon d'exemple de 30 mm",
+      "Tracer à la main le cône balayé par un poignet de manipulateur fictif",
+      "Comparer deux ordres de rotation et dessiner les deux peaux résultantes"
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "La forme dynamique : ce que la peau voit",
+     "objectif": "Apprendre à lire une peau comme un champ de déformation : longueur d'arc, allongement, compression et glissement calculés en fonction de l'angle ou de la course. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "D'un point matériel à sa trajectoire : suivre un point de peau au cours de la rotation",
+      "Longueur d'arc et équation de base $\\Delta L \\approx r\\theta$ avec θ en radians",
+      "Allongement relatif $\\varepsilon=\\Delta L/L_0$ et lecture d'une zone qui s'étire",
+      "Tassement local $\\varepsilon_c=\\delta/t_0$ et lecture d'une zone qui se comprime",
+      "Zones qui glissent : pourquoi tout ne s'allonge pas et comment le repérer",
+      "Cartographie des trois zones sur un quartier de sphère et repères de couleur",
+      "Encadré Figure à tracer : grille de 8 méridiennes et 5 parallèles déformée à 30°"
+     ],
+     "exercices": [
+      "Pour r = 30 mm et θ = 0,52 rad, calculer ΔL puis ε sur une base L0 = 45 mm",
+      "Colorier sur un gabarit les zones allongées, tassées et glissantes d'une cheville fictive",
+      "Écrire en anglais une légende de prompt décrivant la peau en mouvement sans nom de machine"
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Lire une peau : protocole d'observation et d'essai",
+     "objectif": "Doter le lecteur d'une méthode d'observation répétable, sans jamais transformer une cote d'exemple en garantie de rendement, de durée de vie ou d'étanchéité. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Préparer une liaison fictive de banc : repères, axes et原产地 du mouvement simulé",
+      "Marquage d'une grille de contrôle et photographie à angles fixes",
+      "Mesurer ε et ε_c sur coupon avant de parler de rembourrage",
+      "Essais comparatifs sur deux densités d'exemple et lecture des différences",
+      "Sécurité d'atelier et personnages humains éventuels fictifs et adultes uniquement",
+      "Ce que l'essai ne prouve pas : limites, incertitudes et absence de garantie",
+      "Encadré Figure à tracer : schéma de banc avec repères A, B, C et angles repères"
+     ],
+     "exercices": [
+      "Dessiner un protocole de trois mesures pour une rotule fictive à 25° d'amplitude",
+      "Identifier quatre phrases à bannir d'une fiche parce qu'elles promettent un résultat",
+      "Comparer deux jeux de mesures et rédiger une conclusion prudente en 150 mots"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Surfaces balayées, fuseaux et développement",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Le cône balayé par une articulation",
+     "objectif": "Du cône cinématique au secteur plat : calculer le développement d'un manchon conique et rédiger les deux premières fiches complètes de l'ouvrage. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Cône de révolution, demi-angle α et cercle de base de rayon r",
+      "Arc de base $L=r\\theta$ et passage au développement en secteur circulaire",
+      "Rayon de développement $s=R/\\cos\\alpha$ et angle de secteur $\\phi=2\\pi r/s$",
+      "Fiche 1 — Poignet de manipulateur fictif : manchon conique, amplitude et cotes d'exemple",
+      "Fiche 2 — Rotule d'épaule de machine : collerette à demi-angle 42°, densité et essai",
+      "Prompts d'image en anglais, prompts négatifs sans marque, et encadrés Figure à tracer des fiches 1 et 2",
+      "Piège de lecture : confondre ouverture totale et demi-angle α"
+     ],
+     "exercices": [
+      "Construire le secteur de développement pour r = 28 mm, α = 40°, s calculé",
+      "Écrire le prompt négatif de la fiche 1 en excluant tout nom, logo ou robot connu",
+      "Lister trois points à vérifier par essai pour la collerette de la fiche 2"
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Peau sphérique en fuseaux",
+     "objectif": "Comprendre et dessiner une enveloppe en fuseaux, du pôle au pôle, en reliant largeur locale, nombre de pièces et coutures. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le fuseau comme lune de sphère : définition et aire $A=2R^2\\lambda$",
+      "Longueur méridienne d'un fuseau et largeur à la latitude $w(\\vartheta)=2\\pi R\\sin\\vartheta/n$",
+      "Pourquoi le fuseau n'est pas developpable et comment on l'approche par bandes",
+      "Choix du nombre de fuseaux : 6, 8, 12 et leurs consequences sur les coutures",
+      "Fiche 3 — Hanche de marcheur fictif : huit fuseaux et rembourrage axial",
+      "Fiche 4 — Tête orientable de capteur : six fuseaux et couture médiane",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 3 et 4"
+     ],
+     "exercices": [
+      "Calculer la largeur d'un fuseau à θ = 60° pour R = 40 mm et n = 8",
+      "Dessiner huit fuseaux sur une sphère et numéroter les coutures",
+      "Rédiger les neuf rubriques de la fiche 3 avec des cotes explicitement d'exemple"
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Peau sphérique en quartiers",
+     "objectif": "Distinguer le quartier du fuseau, traiter la singularité des pôles et apprendre à placer les lignes de fermeture hors des zones de plus grand glissement. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Quartier, gore et lune : vocabulary précis pour éviter les erreurs de patronage",
+      "Singularité des pôles : cercles de fermeture, rondelles et renforts locaux",
+      "Périmètre à une latitude $C=2\\pi R\\sin\\vartheta$ et répartition sur quatre quartiers",
+      "Décalage des quartiers pour éloigner les coutures des axes de rotation",
+      "Fiche 5 — Rotule de suspension fictive : quatre quartiers et cloisonnement",
+      "Fiche 6 — Coude à cardan : quartiers décalés et zones de cisaillement",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 5 et 6"
+     ],
+     "exercices": [
+      "Tracer un quartier de sphère avec son cercle de fermeture à θ = 75°",
+      "Justifier en 120 words le décalage des coutures d'un quartier de cardan",
+      "Compléter le tableau de cotes d'exemple de la fiche 6"
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Développement approché de la sphère",
+     "objectif": "Quantifier l'erreur du développement par fuseaux et montrer comment le nombre de pièces devient une variable de conception, pas un choix décoratif. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Interduit de Gauss rappelé en mots : on approche, on ne développe pas exactement",
+      "Erreur de corde sur un fuseau $e_n=1-\\sin(\\pi/n)/(\\pi/n)$ et son interprétation",
+      "Tableau comparatif pour n = 6, 8, 12, 16, 24 avec erreurs d'exemple",
+      "Aire et périmètre : deux mesures d'erreur qui ne disent pas la même chose",
+      "Répartition de l'erreur en latitude : là où le défaut se voit le plus",
+      "Fiche 7 — Genou de robot de service : douze fuseaux et tolérance d'exemple",
+      "Fiche 8 — Dôme de capteur fictif : seize fuseaux et erreur de périmètre",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 7 et 8"
+     ],
+     "exercices": [
+      "Vérifier par calcul l'erreur de 1,14 % environ pour douze fuseaux",
+      "Décider entre 12 et 16 fuseaux pour une enveloppe d'exemple et justifier",
+      "Ajouter une ligne au tableau d'erreur pour n = 32"
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Coutures en hélice et torsion de la peau",
+     "objectif": "Traiter la torsion comme une déformation structurante et tracer des coutures hélicoïdales dont la longueur et la phase sont calculées. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Torsion d'une enveloppe cylindrique ou conique : angle τ et longueur parcourue",
+      "Longueur d'une hélice déroulée $\\ell=\\sqrt{(2\\pi R)^2+p^2}$ avec pas p",
+      "Cisaillement approché $\\gamma\\approx r\\tau/L$ et orientation du sens du fil",
+      "Hélice simple, double hélice contrariée et coutures en diagonale",
+      "Fiche 9 — Poignet fictif à torsion 30° : couture hélicoïdale",
+      "Fiche 10 — Cardan de transmission : torsion différentielle et phase de couture",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 9 et 10"
+     ],
+     "exercices": [
+      "Calculer ℓ pour R = 25 mm et p = 40 mm",
+      "Dessiner le développé d'une double hélice et repérer les points de rencontre",
+      "Mesurer sur un manchon d'essai l'écart entre torsion prévue et torsion observée"
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Du fuseau au manchon : collerettes, jupes et soufflets",
+     "objectif": "Prolonger la peau au-delà de la rotule par des éléments qui absorbent la course : collerette, jupe conique et soufflet à plis. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Collerette, jupe et manchon : trois façons de raccorder une peau à un bâti fictif",
+      "Géométrie d'un soufflet : profondeur de pli, pas et ligne neutre",
+      "Hauteur empilée d'un soufflet à n plis et course disponible d'exemple",
+      "Fiche 11 — Cheville de marcheur fictif : jupe à trois plis",
+      "Fiche 12 — Rotule de machine : soufflet conique à cinq plis",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 11 et 12",
+      "Points à vérifier par essi : repli, frottement interne et retour de forme"
+     ],
+     "exercices": [
+      "Dessiner la coupe d'un soufflet à cinq plis avec cotes d'exemple",
+      "Calculer la hauteur empilée pour une profondeur de pli de 6 mm",
+      "Rédiger le prompt d'image de la fiche 11 en anglais avec cadrage et lumière"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Rembourrage à densité variable",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "Densité directionnelle : le rembourrage suit le mouvement",
+     "objectif": "Faire correspondre la densité du rembourrage au champ de déformation calculé, en distinguant direction d'allongement, de compression et de glissement. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Densité relative d'une matière cellulaire $\\rho^*/\\rho_s$ et raideur d'exemple $E^*/E_s\\sim(\\rho^*/\\rho_s)^2$",
+      "Anisotropie des cellules et raison d'une densité différente selon la direction",
+      "Convertir ε en indice de densité : grille de lecture par fuseau",
+      "Deux densités voisines sur une même peau : couture de transition et gradient",
+      "Fiche 13 — Hanche fictive : densité gradient antéro-postérieur",
+      "Fiche 14 — Poignet fictif : densité radiale et zones de glissement",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 13 et 14"
+     ],
+     "exercices": [
+      "Attribuer un indice de densité à trois zones d'une hanche à partir de ε calculé",
+      "Expliquer en 150 mots pourquoi la formule de raideur reste une tendance d'exemple",
+      "Compléter la rubrique points à vérifier par essai de la fiche 14"
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Épaisseur variable, tassement et cloisonnement",
+     "objectif": "Déduire l'épaisseur locale et le cloisonnement du tassement calculé, avec des cotes d'exemple et une méthode de contrôle par coupon. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Épaisseur initiale t0, tassement δ et collerette de sécurité",
+      "Équation $\\varepsilon_c=\\delta/t_0$ et lecture d'une zone critique",
+      "Épaisseur minimale d'exemple $t_{\\min}=t_0(1-\\varepsilon_c)$ et marges de coupe",
+      "Cloisonnement : pas des cloisons, canaux de couture et pochets indépendants",
+      "Fiche 15 — Rotule d'épaule de machine : coussinets cloisonnés",
+      "Fiche 16 — Genou fictif : tassement local et renfort en croisillon",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 15 et 16"
+     ],
+     "exercices": [
+      "Calculer t_min pour t0 = 12 mm et δ = 3 mm",
+      "Dessiner le cloisonnement d'un coussinet à huit pochets",
+      "Comparer deux pas de cloison et relever les différences sur coupon"
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Zones qui glissent : peau seconde et plans de cisaillement",
+     "objectif": "Organiser le glissement intentionnel entre deux couches plutôt que de forcer l'allongement de la peau principale. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Distinguer glissement, cisaillement et allongement sur une même liaison",
+      "Interface à faible frottement : matériaux d'exemple et absence de garantie",
+      "Cisaillement $\\gamma\\approx r\\tau/L$ et calcul de la course de glissement nécessaire",
+      "Peau seconde, doublure flottante et points d'ancrage limités",
+      "Fiche 17 — Cardan fictif : manchon de glissement à ancrage périphérique",
+      "Fiche 18 — Tête orientable : membrane de glissement et anti-torse",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 17 et 18"
+     ],
+     "exercices": [
+      "Calculer la course de glissement pour τ = 0,35 rad et r = 22 mm",
+      "Dessiner les points d'ancrage d'une doublure flottante",
+      "Rédiger trois points à vérifier par essi pour la fiche 18"
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Plis, soufflets, écailles et fuseaux garnis",
+     "objectif": "Constituer un catalogue de réponses constructives : pli programmé, soufflet, écaille imbriquée et fuseau garni, choisies selon la zone de déformation. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Taxonomie des réponses : pli, soufflet, écaille, fuseau garni",
+      "Recouvrement d'écailles s, pas longitudinal et sens d'imbrication",
+      "Fuseau garni : où placer la densité et où laisser le vide",
+      "Fiche 19 — Coude à soufflet et écailles de machine fictive",
+      "Fiche 20 — Cheville fictive à écailles imbriquées et densité dégressive",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 19 et 20",
+      "Points à vérifier par essai : accrochage des écailles et bruit de pli"
+     ],
+     "exercices": [
+      "Choisir entre soufflet et écaille pour une amplitude de 45° et justifier",
+      "Dessiner trois écailles avec recouvrement s = 8 mm",
+      "Compléter le tableau de cotes d'exemple de la fiche 20"
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Le rembourrage à l'épreuve du cardan",
+     "objectif": "Adapter la peau aux particularités du joint de cardan : vitesse angulaire non uniforme, couple secondaire et balayage en lobe plutôt qu'en cône régulier. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Angle d'inclinaison β et ellipse de balayage de la fourche",
+      "Vitesse angulaire non uniforme $\\omega_2/\\omega_1$ et conséquence sur la peau",
+      "Lobe de balayage : dessiner l'enveloppe à deux phases opposées",
+      "Rembourrage de phase : densité forte là où l'à-coup revient",
+      "Fiche 21 — Cardan à 25° : manchon torsadé et densité de phase",
+      "Fiche 22 — Transmission à 35° : collerette flottante et zones de frottement",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 21 et 22"
+     ],
+     "exercices": [
+      "Tracer le lobe d'une fourche à β = 30° et placer les zones d'à-coup",
+      "Comparer une densité uniforme et une densité de phase sur un même gabarit",
+      "Écrire les points à vérifier par essai de la fiche 21"
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Assembler les fiches : tableau de cotes et grille de vérification",
+     "objectif": "Réunir les vingt-quatre premières fiches dans une grille commune et vérifier que chacune contient les neuf rubriques exigées. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Tableau général d'exemple : liaison, amplitude, rayon, nombre de pièces, densité",
+      "Vérification des neuf rubriques fiche par fiche",
+      "Cohérence des unités : radians, degrés, millimètres et pourcentages",
+      "Fiche 23 — Module poignet complet d'un robot de service fictif",
+      "Fiche 24 — Module hanche complet d'une machine fictive",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 23 et 24",
+      "Rappel final : aucune garantie sans essai, y compris pour une fiche complète"
+     ],
+     "exercices": [
+      "Contrôler les neuf rubriques sur trois fiches choisies au hasard",
+      "Corriger une fiche où θ a été donné en degrés dans ΔL ≈ rθ",
+      "Dresser un index provisoire des vingt-quatre premières fiches"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Patronage : équations, tracés, gabarits",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Équations du patron : arc, corde, allongement",
+     "objectif": "Rassembler dans un seul chapitre les équations qui transforment une observation cinématique en tracé de patron, avec tableau de cotes d'exemple. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      " Trois équations pivots en LaTeX : $\\Delta L \\approx r\\theta$, $\\varepsilon=\\Delta L/L_0$, $\\varepsilon_c=\\delta/t_0$",
+      "Arc et corde : pourquoi le gabarit diffère de la surface réelle",
+      "Aisance de patronage q et allowance de couture : vocabulaire et calcul",
+      "Tableau worked example : r, θ, ΔL, ε, t0, δ pour six cas",
+      "Fiche 25 — Patron à huit fuseaux avec marges et flèches de sens",
+      "Fiche 26 — Patron à quatre quartiers avec allowance de fermeture",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 25 et 26"
+     ],
+     "exercices": [
+      "Recalculer une ligne du tableau en radians puis en degrés convertis",
+      "Tracer un patron de fuseau avec q = 3 mm d'aisance d'exemple",
+      "Vérifier par essai l'écart entre corde et arc sur un gabarit papier"
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Développement du cône et du tronc de cône",
+     "objectif": "Maîtriser le secteur circulaire et le secteur annulaire pour dessiner collerettes et manchons coniques sans approximation inutile. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Cône complet : rayon de développement $s=R/\\cos\\alpha$ et angle $\\phi=2\\pi r/s$",
+      "Tronc de cône : deux rayons, deux cercles et secteur annulaire",
+      "Placement du sens du fil et des lignes de pli dans le secteur",
+      "Coupe de couture, recouvrement et position de la fermeture hors zone critique",
+      "Fiche 27 — Collerette conique à 42° et deux pièces symétriques",
+      "Fiche 28 — Manchon conique à double pente et jupe rapportée",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 27 et 28"
+     ],
+     "exercices": [
+      "Calculer φ pour r = 30 mm et s = 45 mm",
+      "Dessiner un secteur annulaire avec deux rayons d'exemple",
+      "Indiquer trois points à vérifier par essi sur la fiche 28"
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Patronage des fuseaux : nombre de pièces et erreur",
+     "objectif": "Faire du nombre de fuseaux un arbitrage documenté entre précision géométrique, nombre de coutures et facilité de montage. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Relire $e_n=1-\\sin(\\pi/n)/(\\pi/n)$ en fonction du nombre de pièces",
+      "Tableau d'exemple : 6, 8, 12, 16, 24 fuseaux et erreurs associées",
+      "Erreur de périmètre contre charge de couture : le compromis",
+      "Latitudes critiques : là où l'écart entre corde et arc devient visible",
+      "Fiche 29 — Douze fuseaux avec erreur d'exemple 1,14 % et cinq coutures",
+      "Fiche 30 — Vingt-quatre fuseaux avec erreur d'exemple 0,29 % et coutures fines",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 29 et 30"
+     ],
+     "exercices": [
+      "Vérifier l'erreur annoncée pour n = 8 et n = 24",
+      "Choisir un nombre de fuseaux pour une tête orientable et argumenter",
+      "Compter le nombre total de coutures pour une peau à vingt-quatre fuseaux"
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Coutures en hélice : tracer le patron torsadé",
+     "objectif": "Transformer une hélice spatiale en une droite sur le développé et garantir la concordance des phases entre deux bords de couture. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Développé du cylindre : droite oblique, pas p et angle d'inclinaison",
+      "Longueur $\\ell=\\sqrt{(2\\pi R)^2+p^2}$ et marge de couture rapportée",
+      "Double hélice contrariée : équilibre des torsions et point de croisement",
+      "Repères de phase A, B, C pour éviter l'erreur d'un demi-tour",
+      "Fiche 31 — Hélice simple, pas 40 mm, sur un manchon fictif",
+      "Fiche 32 — Double hélice contrariée sur une peau de cardan",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 31 et 32"
+     ],
+     "exercices": [
+      "Tracer à l'échelle une hélice de R = 25 mm et p = 40 mm",
+      "Calculer l'angle d'inclinaison de la droite sur le développé",
+      "Essayer deux phases de couture et noter celle qui ferme sans torsion parasite"
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Du gabarit papier au patron numérique",
+     "objectif": "Figer chaque fiche sous forme de gabarit annoté, reproductible et révisable, sans perdre les cotes d'exemple ni les avertissements d'essai. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Échelle, unités et cartouche du gabarit : ce qui doit toujours apparaître",
+      "Flèches de sens du fil, numéros de fuseau et repères de latitude",
+      "Empilement des tolérances : addition des erreurs de coupe et de couture",
+      "Version papier et version numérique : mêmes cotes, mêmes avertissements",
+      "Fiche 33 — Gabarit à huit fuseaux prêt à découper",
+      "Fiche 34 — Gabarit quartier plus jupe avec repères de pli",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 33 et 34"
+     ],
+     "exercices": [
+      "Annoter un gabarit avec cinq repères obligatoires",
+      "Additionner trois tolérances d'exemple et commenter le résultat",
+      "Créer une fiche de révision avec date et motif de modification"
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Atelier, fiches, essais et transmission",
+   "chapitres": [
+    {
+     "numero": 22,
+     "titre": "Trente-six fiches, une grille commune",
+     "objectif": "Vérifier la cohérence de l'ensemble des fiches et montrer comment une peau complète se monte à partir des modules déjà calculés. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Récapitulatif des trente-quatre premières fiches par type de liaison",
+      "Grille commune des neuf rubriques et contrôle de présence du prompt négatif",
+      "Assemblage d'une peau complète : fuseaux, collerette, soufflet et rembourrage",
+      "Fiche 35 — Rotule de machine fictive : peau complète à douze fuseaux",
+      "Fiche 36 — Tête orientable fictive : peau complète à quartiers et hélice",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 35 et 36",
+      "Ce que l'assemblage ne garantit pas : nécessité d'un essai dédié"
+     ],
+     "exercices": [
+      "Dresser une matrice liaison × type de patronage sur trente-quatre fiches",
+      "Repérer une fiche incomplète et proposer la rubrique manquante",
+      "Décrire l'ordre de montage de la fiche 35 en six étapes"
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Essais, mesures et points à vérifier",
+     "objectif": "Donner une procédure d'essai commune à toutes les fiches pour vérifier allongement, tassement, glissement et tenue des coutures, sans jamais conclure en garantie. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Plan d'essai minimal : trois angles, deux cycles, une grille de lecture",
+      "Mesure de ε par repères et mesure de ε_c par épaisseur locale",
+      "Observation des zones de glissement et des coutures en hélice",
+      "Critères d'exemple et seuils d'arrêt : les distinguer d'une norme",
+      "Fiche 37 — Cheville de marcheur fictive : peau complète et essai",
+      "Fiche 38 — Cardan fictif : peau complète et essai de phase",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 37 et 38"
+     ],
+     "exercices": [
+      "Rédiger un plan d'essai de trois pages pour la fiche 37",
+      "Comparer deux séries de mesures et décider d'un nouvel essai, sans garantie",
+      "Écrire les points à vérifier par essai de la fiche 38 sous forme de liste"
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Le livre ouvert : quarante fiches et une méthode",
+     "objectif": "Clore l'ouvrage par l'index complet, la synthèse de la méthode et les limites explicites, en laissant le lecteur capable d'inventer la fiche suivante. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Index des quarante fiches : poignets, hanches, chevilles, têtes, cardans et rotules",
+      "Synthèse de la méthode en cinq gestes : liaison, forme, rembourrage, équation, essai",
+      "Tableau croisé amplitude × fuseaux × densité × type de couture",
+      "Fiche 39 — Poignet fictif : peau complète et bilan d'essai",
+      "Fiche 40 — Hanche fictive : peau complète et bilan d'essai",
+      "Prompts d'image en anglais, prompts négatifs et Figures à tracer des fiches 39 et 40",
+      "Limites finales : pas de rendement, durée de vie ni étanchéité garantis, et aucune reprise de texte protégé"
+     ],
+     "exercices": [
+      "Composer une fiche 41 inédite en respectant les neuf rubriques",
+      "Écrire en 300 mots la règle qui relie ε, densité et nombre de fuseaux",
+      "Relire une fiche du début du livre et proposer une version améliorée"
+     ]
+    }
+   ]
+  }
+ ]
+}
