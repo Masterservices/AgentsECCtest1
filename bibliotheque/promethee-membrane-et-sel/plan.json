@@ -1,0 +1,473 @@
+{
+ "titre": "Membrane et sel",
+ "sous_titre": "Dessaler, filtrer et réutiliser l'eau sans miracle",
+ "bibliographie": [
+  {
+   "auteur": "Richard W. Baker",
+   "titre": "Membrane Technology and Applications",
+   "annee": "2012",
+   "idee": "Ouvrage de référence détaillant les principes fondamentaux du transport membranaire et la conception des modules pour tous les procédés sous pression et électromembranaires.",
+   "apport": "Base théorique rigoureuse sur la demi-perméabilité, le compromis perméabilité-sélectivité et l'ingénierie des modules."
+  },
+  {
+   "auteur": "Nikolay Voutchkov",
+   "titre": "Desalination Engineering: Planning and Design",
+   "annee": "2013",
+   "idee": "Guide pratique couvrant les aspects d'ingénierie des usines de dessalement à grande échelle, du captage au rejet des saumures.",
+   "apport": "Ordres de grandeur réalistes pour le prétraitement, les pertes de charge, le colmatage et la gestion environnementale des rejets."
+  },
+  {
+   "auteur": "Jane Kucera",
+   "titre": "Reverse Osmosis: Design, Processes, and Applications for Engineers",
+   "annee": "2010",
+   "idee": "Manuel technique centré sur la conception des systèmes d'osmose inverse, la normalisation des données et la maintenance.",
+   "apport": "Rigueur méthodologique sur le diagnostic du colmatage, les protocoles de nettoyage et le calcul de la consommation spécifique."
+  },
+  {
+   "auteur": "Heiner Strathmann",
+   "titre": "Ion-Exchange Membrane Separation Processes",
+   "annee": "2004",
+   "idee": "Traitement exhaustif de l'électrodialyse, des membranes échangeuses d'ions et de leurs applications industrielles.",
+   "apport": "Fondements physico-chimiques de l'électrodialyse, du courant limite et de la récupération sélective de sels."
+  },
+  {
+   "auteur": "Norman N. Li, Anthony G. Fane, W.S. Winston Ho, Takeshi Matsuura",
+   "titre": "Advanced Membrane Technology and Applications",
+   "annee": "2008",
+   "idee": "Synthèse des technologies membranaires émergentes, incluant l'osmose directe et la distillation membranaire.",
+   "apport": "Distinction claire entre les technologies établies (RO, UF) et celles en développement ou spéculatives (FO, MD)."
+  },
+  {
+   "auteur": "George Tchobanoglous, Franklin L. Burton, H. David Stensel",
+   "titre": "Water Reuse: Issues, Technologies, and Applications",
+   "annee": "2007",
+   "idee": "Référence absolue sur l'ingénierie, les risques sanitaires et les cadres réglementaires de la réutilisation des eaux usées.",
+   "apport": "Approche systémique de la réuse, des barrières multiples et des précautions sanitaires générales sans fausses promesses."
+  },
+  {
+   "auteur": "Gnaneswar G. Gude",
+   "titre": "Sustainable Desalination Handbook",
+   "annee": "2018",
+   "idee": "Analyse de l'empreinte environnementale du dessalement, de l'efficacité énergétique et de la valorisation des saumures.",
+   "apport": "Données sur la récupération d'énergie, le concept de rejet liquide zéro (ZLD) et l'analyse du coût du mètre cube."
+  },
+  {
+   "auteur": "J. Mallevialle, P.E. Odendaal, M.R. Wiesner",
+   "titre": "Water Treatment Membrane Processes",
+   "annee": "1996",
+   "idee": "Texte fondateur sur l'application des membranes en traitement de l'eau, avec un focus sur les mécanismes de colmatage.",
+   "apport": "Compréhension approfondie des interactions membranes-matière organique et des stratégies de prétraitement physique."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie 1 : Fondements physico-chimiques de l'eau et des membranes",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "L'eau salée, une solution pas si simple",
+     "objectif": "Comprendre la nature physico-chimique des eaux salées, saumâtres et usées pour en évaluer la complexité de traitement.",
+     "sections": [
+      "1. La salinité et ses unités (TDS, conductivité, densité)",
+      "2. Les ions majeurs, mineurs et les espèces non ioniques",
+      "3. L'activité chimique face à la concentration molaire",
+      "4. Le diagramme de phase de l'eau salée et les points de précipitation",
+      "5. Les sources d'eau alternatives : mer, aquifères, eaux usées"
+     ],
+     "exercices": [
+      "Calculer la force ionique d'une eau de mer type et d'une eau saumâtre continentale.",
+      "Estimer la salinité totale (TDS) à partir de la conductivité électrique en appliquant les facteurs de conversion usuels."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "La pression osmotique, moteur et barrière",
+     "objectif": "Maîtriser le concept de pression osmotique, son calcul et son rôle central comme barrière énergétique dans les procédés membranaires.",
+     "sections": [
+      "1. Historique et définition thermodynamique de l'osmose",
+      "2. La loi de Van 't Hoff et son approximation ($\\Pi \\approx iCRT$)",
+      "3. Les écarts à l'idéalité : coefficients osmotiques et modèles de Pitzer",
+      "4. Pression osmotique de l'eau de mer, des saumures et des eaux usées",
+      "5. Le paradoxe de l'énergie de mélange et l'osmose retardée"
+     ],
+     "exercices": [
+      "Calculer la pression osmotique théorique d'une eau saumâtre à 3 g/L et d'une eau de mer à 35 g/L.",
+      "Tracer l'évolution de la pression osmotique du rétentat en fonction du taux de conversion volumique."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Demi-perméabilité et transport à travers les polymères",
+     "objectif": "Expliquer les mécanismes microscopiques qui permettent à une membrane de laisser passer l'eau tout en bloquant les sels.",
+     "sections": [
+      "1. Structure et chimie des polymères membranaires (polyamide, polysulfone)",
+      "2. Le modèle de la solution-diffusion : perméation et solubilité",
+      "3. Perméabilité à l'eau (A) et aux solutés (B) : définitions et unités",
+      "4. Le compromis perméabilité-sélectivité (borne de Robeson)",
+      "5. Architecture des membranes : asymétriques vs composites en couche fine (TFC)"
+     ],
+     "exercices": [
+      "Déterminer le coefficient de réflexion d'une membrane à partir de données de flux et de rejet.",
+      "Calculer le rejet théorique d'un ion monovalent en fonction du coefficient de perméabilité au soluté."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Modules et surfaces de contact",
+     "objectif": "Concevoir l'ingénierie macroscopique qui permet d'empiler des membranes pour maximiser la surface de contact dans un volume réduit.",
+     "sections": [
+      "1. De la feuille plane au module spirale : géométrie et enroulement",
+      "2. Les modules tubulaires et capillaires pour les fluides chargés",
+      "3. Les modules à fibres creuses : compacité et fragilité",
+      "4. Hydrodynamique interne, espaceurs (spacers) et perte de charge",
+      "5. La polarisation de concentration : modélisation et impact sur le flux"
+     ],
+     "exercices": [
+      "Calculer la surface membranaire active d'un module spirale standard de 8 pouces de diamètre.",
+      "Estimer l'épaisseur de la couche limite et le facteur de polarisation de concentration dans un canal muni d'espaceurs."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie 2 : Les grands procédés de dessalement et de filtration",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "L'osmose inverse, la reine incontestée",
+     "objectif": "Détailler le fonctionnement, les limites physiques et la domination technique de l'osmose inverse (RO) pour le dessalement.",
+     "sections": [
+      "1. Principe de fonctionnement et bilan de matière (perméat vs rétentat)",
+      "2. Les étages, la recirculation et l'optimisation du taux de conversion",
+      "3. Limites de précipitation et gestion des sels peu solubles",
+      "4. Consommation spécifique : ordres de grandeur et évolution historique",
+      "5. Le rejet des micropolluants, du bore et des espèces neutres"
+     ],
+     "exercices": [
+      "Dimensionner un système à deux étages pour atteindre un taux de conversion global de 60% sur une eau saumâtre.",
+      "Calculer le débit et la salinité de la saumure pour un taux de conversion donné et un rejet membranaire de 99,5%."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "L'osmose directe, jouer avec les gradients naturels",
+     "objectif": "Évaluer le potentiel réel, les verrous techniques et les niches d'application de l'osmose directe (FO).",
+     "sections": [
+      "1. Principe thermodynamique et différence fondamentale avec la RO",
+      "2. Le choix critique de la solution de tirage (draw solution)",
+      "3. La régénération de la solution de tirage : le vrai coût énergétique",
+      "4. Le colmatage réversible et l'effet de dilution interne (ICP)",
+      "5. Applications actuelles : concentration de saumures, zéro rejet liquide et osmose hybride"
+     ],
+     "exercices": [
+      "Calculer le flux d'eau théorique en FO en tenant compte de la polarisation de concentration interne.",
+      "Quantifier les pertes de sel inverses (reverse salt flux) et leur impact sur la solution d'alimentation."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "L'électrodialyse, le sel chassé par le courant",
+     "objectif": "Comprendre l'électrodialyse (ED) et son inversion (EDR) comme alternatives efficaces pour les eaux faiblement à moyennement salées.",
+     "sections": [
+      "1. Membranes échangeuses d'anions (AEM) et de cations (CEM)",
+      "2. Architecture du stack d'électrodialyse et compartiments de dilution/concentration",
+      "3. Le courant limite, la polarisation et la dissociation de l'eau",
+      "4. Électrodialyse inversée (EDR) et auto-nettoyage électrochimique",
+      "5. Comparaison énergétique ED vs RO en fonction de la salinité initiale"
+     ],
+     "exercices": [
+      "Calculer le courant limite pour une géométrie de canal et une vitesse d'écoulement données.",
+      "Estimer la consommation électrique spécifique (kWh/m3) d'un stack ED pour dessaler une eau de 3 g/L à 0,5 g/L."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Nanofiltration et ultrafiltration, les cousines indispensables",
+     "objectif": "Situer la NF et l'UF comme prétraitements de choix ou traitements autonomes selon la qualité visée.",
+     "sections": [
+      "1. Mécanismes de séparation : exclusion stérique (taille) vs exclusion de Donnan (charge)",
+      "2. La NF pour l'adoucissement, l'élimination des sulfates et la rétention de la matière organique",
+      "3. L'UF comme barrière absolue aux bactéries, protozoaires et turbidité",
+      "4. Intégration UF-RO : les systèmes double membrane (IMS)",
+      "5. Limites de la NF/UF face aux virus, aux sels monovalents et aux micropolluants dissous"
+     ],
+     "exercices": [
+      "Tracer la courbe de rejet théorique d'une membrane NF en fonction du pH pour un ion multivalent.",
+      "Calculer l'indice de densité de colmatage (SDI) à partir de mesures de temps de filtration sur membrane de 0,45 µm."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Distillation membranaire et autres voies émergentes",
+     "objectif": "Explorer les technologies en développement couplant membrane et gradient thermique ou de pression, en distinguant le mature du spéculatif.",
+     "sections": [
+      "1. Principe de la distillation membranaire (MD) : pores hydrophobes et vapeur",
+      "2. Configurations : contact direct (DCMD), balayage gazeux (SGMD), vide (VMD)",
+      "3. Le mouillage des pores et le colmatage : le talon d'Achille de la MD",
+      "4. Osmose assistée par pression (PAO) et procédés osmotiques hybrides",
+      "5. Distinction rigoureuse : ce qui est établi, en pilote, ou purement spéculatif"
+     ],
+     "exercices": [
+      "Calculer le flux de vapeur théorique à travers un pore selon le régime de Knudsen.",
+      "Évaluer la perte de chaleur par conduction à travers la matrice polymère d'une membrane MD."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie 3 : L'ennemi invisible : colmatage, prétraitement et maintenance",
+   "chapitres": [
+    {
+     "numero": 10,
+     "titre": "Le colmatage organique et biologique",
+     "objectif": "Analyser le biofouling et le colmatage organique, plaies majeures des membranes, et leurs impacts sur l'exploitation.",
+     "sections": [
+      "1. Formation du biofilm, quorum sensing et adhésion bactérienne",
+      "2. Matière organique naturelle (NOM), acides humiques et polysaccharides",
+      "3. Impact sur la perte de charge, le flux de perméat et la polarisation",
+      "4. Détection précoce, monitoring du potentiel de colmatage biologique",
+      "5. Stratégies de prévention : contrôle de la nutriments et biocides non oxydants"
+     ],
+     "exercices": [
+      "Interpréter une courbe de normalisation de flux et de pression différentielle pour identifier un biofouling naissant.",
+      "Calculer l'augmentation de la perte de charge dans un espaceur en fonction de l'épaisseur du biofilm."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Le colmatage minéral et la précipitation",
+     "objectif": "Maîtriser les équilibres calco-carboniques et les risques d'entartrage par les sels peu solubles.",
+     "sections": [
+      "1. Indices de saturation : Langelier (LSI), Stiff-Davis (S&DS) et produit de solubilité",
+      "2. Précipitation des sulfates (calcium, baryum, strontium) et des fluorures",
+      "3. Le rôle de la silice, de ses polymères et de sa coprecipitation",
+      "4. Inhibiteurs de tartre (antiscalants) : mécanismes de seuil, dispersion et limites",
+      "5. Acidification, dégazage du CO2 et adoucissement par résines"
+     ],
+     "exercices": [
+      "Calculer la dose d'acide sulfurique nécessaire pour abaisser le pH et maintenir un LSI négatif dans le concentrat.",
+      "Déterminer le taux de conversion maximal avant précipitation du gypse en l'absence d'antiscalant."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Le prétraitement, la clé de la survie des membranes",
+     "objectif": "Concevoir la chaîne de prétraitement physico-chimique adaptée à la variabilité de la ressource en eau.",
+     "sections": [
+      "1. Captage en mer ouverte (prises marines) vs puits côtiers (infiltration)",
+      "2. Coagulation, floculation et flottation à air dissous (DAF)",
+      "3. Filtration sur sable, médias granulaires et filtration sur tambour",
+      "4. Les filtres à cartouches (cartridge filters), dernière ligne de défense",
+      "5. Adaptation des prétraitements aux efflorescences algales (red tides) et aux marées noires"
+     ],
+     "exercices": [
+      "Dimensionner un filtre à sable selon la vitesse de filtration et le temps de cycle de lavage.",
+      "Choisir et justifier une chaîne de prétraitement pour une eau de surface à fort SDI et forte teneur en algues."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Nettoyage chimique et récupération de performance",
+     "objectif": "Définir les protocoles de nettoyage en place (CIP) pour restaurer les performances et prolonger la durée de vie.",
+     "sections": [
+      "1. Diagnostic du type de colmatage par autopsie ou analyse de normalisation",
+      "2. Nettoyages acides : dissolution minérale et choix des acides (HCl, citrique)",
+      "3. Nettoyages basiques et détergents : saponification et émulsification de l'organique",
+      "4. Hydrodynamique du nettoyage, température et séquençage des étapes",
+      "5. Fréquence optimale, dégradation chimique cumulative et critères de fin de vie"
+     ],
+     "exercices": [
+      "Rédiger une séquence de nettoyage (CIP) complète pour un module souffrant d'un biofouling sévère et d'un dépôt de fer.",
+      "Calculer le volume de solution de nettoyage nécessaire pour un train de membranes donné."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Monitoring, capteurs et jumeaux numériques",
+     "objectif": "Explorer l'instrumentation et la modélisation nécessaires pour piloter une usine membranaire en temps réel.",
+     "sections": [
+      "1. Débitmètres, conductimètres, capteurs de pression et de température",
+      "2. La normalisation des données de performance (flux, pression, rejet)",
+      "3. Capteurs en ligne pour le carbone organique total (COT) et l'ATP",
+      "4. Modélisation prédictive et jumeaux numériques : état de l'art et limites",
+      "5. Limites de l'automatisation face aux chocs de qualité d'eau brute"
+     ],
+     "exercices": [
+      "Normaliser un débit de perméat mesuré pour le ramener aux conditions de référence de température et de pression nette.",
+      "Détecter une fuite interne de membrane (O-ring ou déchirure) par bilan massique et conductivité."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Durée de vie, garanties et démantèlement",
+     "objectif": "Aborder la réalité économique et physique de la dégradation, des garanties et de la fin de vie des modules.",
+     "sections": [
+      "1. Dégradation hydrolytique, oxydative et mécanique des polymères",
+      "2. Le chlore : ami du prétraitement et ennemi mortel de la polyamide",
+      "3. Les garanties prorata des fabricants : ce qu'elles couvrent et excluent",
+      "4. Démantèlement, ouverture des modules et autopsie industrielle",
+      "5. Recyclage des plastiques, des saumures internes et empreinte carbone de la fin de vie"
+     ],
+     "exercices": [
+      "Estimer la perte de rejet cumulative due à une exposition chronique à des traces de chlore libre.",
+      "Calculer le coût annualisé du remplacement membranaire sur la base d'une durée de vie de 5 ans."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie 4 : Énergie, saumures et intégration environnementale",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "La soif énergétique du dessalement",
+     "objectif": "Quantifier la consommation réelle des procédés membranaires et leurs limites thermodynamiques infranchissables.",
+     "sections": [
+      "1. L'énergie minimale de séparation thermodynamique ($E \\approx \\Pi / \\eta$)",
+      "2. Pertes par friction, mélange irréversible et surpression",
+      "3. Consommation spécifique : de 4 à 2 kWh/m3, une histoire d'optimisation",
+      "4. Pompage haute pression, variateurs de fréquence et rendements hydrauliques",
+      "5. L'impact du facteur de concentration et du taux de conversion sur l'énergie globale"
+     ],
+     "exercices": [
+      "Calculer l'énergie thermodynamique minimale (kWh/m3) pour extraire de l'eau pure d'une eau de mer standard.",
+      "Estimer la consommation spécifique d'un système réel en intégrant les rendements des pompes et la pression osmotique moyenne."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Récupération d'énergie sur saumure",
+     "objectif": "Détailer les technologies qui transforment la pression résiduelle de la saumure en énergie mécanique ou électrique.",
+     "sections": [
+      "1. Les turbines hydrauliques (Pelton, Francis) pour les hautes pressions",
+      "2. Les échangeurs de pression isobares à chambre rotative (transfert direct)",
+      "3. Bilan énergétique comparé : systèmes avec et sans récupération d'énergie",
+      "4. Intégration des récupérateurs dans les systèmes à deux étages et inter-étages",
+      "5. Limites, usure cavitationnelle et maintenance des systèmes haute pression"
+     ],
+     "exercices": [
+      "Calculer l'énergie récupérable (kW) sur un débit de saumure donné à une pression résiduelle de 55 bars.",
+      "Dimensionner le débit nominal d'un échangeur de pression pour un système RO de 1000 m3/j."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Saumures et rejets : où va le sel ?",
+     "objectif": "Analyser l'impact environnemental, la dispersion et la gestion des concentrats de dessalement.",
+     "sections": [
+      "1. Composition chimique, température et densité des rejets",
+      "2. Dispersion hydrodynamique en milieu marin : panaches et émissaires",
+      "3. Impact sur les écosystèmes benthiques et les herbiers marins",
+      "4. Rejets en milieu terrestre, bassins d'évaporation et infiltration",
+      "5. La réglementation, les normes de rejet et le suivi environnemental"
+     ],
+     "exercices": [
+      "Calculer le panache de dilution initial d'un émissaire sous-marin multi-ports en fonction du courant marin.",
+      "Estimer la salinité maximale au fond marin à une distance donnée du point de rejet."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Valorisation des saumures, le rêve du zéro rejet",
+     "objectif": "Évaluer la faisabilité technique, économique et énergétique de l'extraction minière et du Zero Liquid Discharge (ZLD).",
+     "sections": [
+      "1. Concentration ultime : évaporateurs sous vide, cristalliseurs et osmose inverse haute pression",
+      "2. Extraction du lithium, du magnésium, du brome et du rubidium",
+      "3. Production de chlore et de soude par électrolyse de la saumure NaCl",
+      "4. Le concept de Zero Liquid Discharge (ZLD) : mythe et réalité industrielle",
+      "5. Distinction entre rentabilité établie (sels industriels) et spéculation minière (terres rares)"
+     ],
+     "exercices": [
+      "Calculer le volume de saumure résiduelle et la masse de sel sec produite dans un système ZLD pour 1000 m3/j d'eau de mer.",
+      "Évaluer l'énergie thermique nécessaire pour évaporer 1 m3 d'eau dans un cristalliseur."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Couplage avec les énergies renouvelables",
+     "objectif": "Étudier la compatibilité, les défis et les solutions pour alimenter le dessalement par des sources intermittentes.",
+     "sections": [
+      "1. Solaire photovoltaïque et osmose inverse : variabilité et rampes de pression",
+      "2. Éolien, variations de fréquence et protection des membranes",
+      "3. Solaire thermique, géothermie et distillation membranaire",
+      "4. Stockage d'énergie (batteries) vs stockage d'eau (bâches et réservoirs)",
+      "5. Les micro-réseaux électriques et l'autonomie des systèmes insulaires"
+     ],
+     "exercices": [
+      "Dimensionner un champ photovoltaïque pour une usine de dessalement fonctionnant uniquement aux heures d'ensoleillement.",
+      "Calculer le volume de bâche de stockage d'eau nécessaire pour lisser la production sur 24h."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie 5 : Économie, réuse et perspectives sociétales",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Le coût du mètre cube, une équation à multiples inconnues",
+     "objectif": "Déconstruire la structure des coûts d'une usine de dessalement et analyser sa viabilité économique.",
+     "sections": [
+      "1. CAPEX : génie civil, équipements haute pression, membranes et instrumentation",
+      "2. OPEX : énergie, produits chimiques, maintenance et remplacement membranaire",
+      "3. Le coût nivelé de l'eau (LCOW) et le taux d'actualisation",
+      "4. Comparaison du coût avec les ressources conventionnelles (eaux de surface, souterraines)",
+      "5. Subventions, tarification progressive et acceptabilité sociale du prix de l'eau"
+     ],
+     "exercices": [
+      "Calculer le LCOW sur 20 ans avec un taux d'actualisation de 5% et une structure de coûts donnée.",
+      "Estimer la part de l'énergie dans le coût total du mètre cube pour une usine d'osmose inverse moderne."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Réuse des eaux usées : fermer la boucle",
+     "objectif": "Présenter le traitement tertiaire membranaire pour la réutilisation, en insistant sur les barrières sanitaires.",
+     "sections": [
+      "1. Bioréacteurs à membrane (MBR) : principe, avantages et consommation énergétique",
+      "2. Osmose inverse pour la réuse potable indirecte (IPR) et directe (DPR)",
+      "3. Élimination des pathogènes, virus et gènes de résistance aux antibiotiques",
+      "4. Le rôle indispensable de l'oxydation avancée (AOP) en étape de polissage",
+      "5. Précautions sanitaires générales, barrières multiples et absence de garantie absolue sans traitement complet"
+     ],
+     "exercices": [
+      "Comparer le coût de production de la réuse potable indirecte (IPR) vs le dessalement d'eau de mer pour une ville côtière.",
+      "Tracer le schéma de traitement complet d'une IPR en identifiant les points de contrôle critique (CCP)."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Usages agricoles et tolérance des plantes au sel",
+     "objectif": "Adapter la qualité de l'eau produite ou traitée aux besoins spécifiques de l'irrigation et de la pédologie.",
+     "sections": [
+      "1. La salinité supportable par les cultures : seuils de rendement et tolérance",
+      "2. Le danger spécifique des ions : bore, chlorure, sodium et phytotoxicité",
+      "3. Le ratio d'adsorption du sodium (SAR) et la perméabilité des sols",
+      "4. Mélange d'eaux (blending), fertigation et gestion des nutriments",
+      "5. Impact à long terme sur la structure des sols, salinisation et lessivage"
+     ],
+     "exercices": [
+      "Calculer le SAR d'une eau d'irrigation issue d'un mélange d'eau dessalée et d'eau saumâtre.",
+      "Déterminer le taux de lessivage (leaching fraction) nécessaire pour maintenir la salinité du sol sous un seuil critique."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Le futur sans miracle : vers une gestion sobre de l'eau",
+     "objectif": "Conclure sur la place réelle des membranes dans la gestion intégrée de la ressource, loin des promesses technologiques excessives.",
+     "sections": [
+      "1. Les limites physiques et thermodynamiques infranchissables du dessalement",
+      "2. L'innovation incrémentale vs les ruptures spéculatives (graphène, MOFs, biomimétisme)",
+      "3. La sobriété : réduire la demande, réparer les réseaux et protéger les bassins versants",
+      "4. L'éthique de l'eau artificielle : qui décide, qui paie, qui subit les rejets ?",
+      "5. Synthèse : dessaler, filtrer, réutiliser, mais avec discernement et rigueur"
+     ],
+     "exercices": [
+      "Rédiger un schéma directeur hydrique pour une ville côtière stressée, intégrant sobriété, réuse et dessalement d'appoint.",
+      "Structurer un débat argumenté sur l'impact moral et écologique de la disponibilité artificielle illimitée de l'eau."
+     ]
+    }
+   ]
+  }
+ ]
+}
