@@ -1,0 +1,560 @@
+{
+ "titre": "Le Panier qui grandit, ou l'art d'ajouter utile",
+ "sous_titre": "Composer des offres et des bundles utiles sans pousser à l'achat inutile — seuil de livraison, lots cohérents, recharges, défaut honnête et 50 fiches déclencheur — proposition — garde-fou",
+ "bibliographie": [
+  {
+   "auteur": "Robert Cialdini",
+   "titre": "Influence: The Psychology of Persuasion",
+   "annee": "1984 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Six leviers de persuasion — réciprocité, engagement, preuve sociale, sympathie, autorité, rareté — expliquent pourquoi une demande paraît légitime. L'ouvrage montre aussi que la pression perçue détruit la confiance lorsqu'elle est déguisée.",
+   "apport": "Nous retenons la cohérence et la preuve sociale comme réassurance, jamais comme masque : une suggestion doit pouvoir être refusée sans gêne."
+  },
+  {
+   "auteur": "Robert Cialdini",
+   "titre": "Pre-Suasion: A Revolutionary Way to Influence and Persuade",
+   "annee": "2016 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Ce que l'on met en avant juste avant une proposition oriente la façon dont elle est jugée. L'attention préparée pèse autant que l'argument lui-même.",
+   "apport": "Nous retenons l'amorçage visible : afficher le seuil avant de suggérer un ajout, et rendre le cadrage vérifiable par le client."
+  },
+  {
+   "auteur": "Daniel Kahneman",
+   "titre": "Thinking, Fast and Slow",
+   "annee": "2011 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Deux régimes de jugement coexistent : une intuition rapide et une délibération lente. Cadrage, aversion à la perte et heuristiques orientent la décision avant toute comparaison rationnelle.",
+   "apport": "Nous retenons le coût cognitif : réduire les calculs du client, rendre les frais saillants, éviter qu'un seuil soit ressenti comme une perte."
+  },
+  {
+   "auteur": "Richard H. Thaler et Cass R. Sunstein",
+   "titre": "Nudge: Improving Decisions About Health, Wealth, and Happiness",
+   "annee": "2008 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Modifier l'architecture du choix sans interdire d'options ni bouleverser les incitations peut orienter la décision. Le défaut et la saillance font une grande partie du travail.",
+   "apport": "Nous en tirons la règle du défaut honnête : pré-cocher seulement ce qui correspond à un usage déjà exprimé, avec une sortie en un geste."
+  },
+  {
+   "auteur": "Richard H. Thaler",
+   "titre": "Misbehaving: The Making of Behavioral Economics",
+   "annee": "2015 (1re éd. ; à vérifier sans accès web)",
+   "idee": "L'économie comportementale documente les écarts entre valeur ressentie et valeur comptable, avec une attention particulière portée à l'équité et à la réciprocité.",
+   "apport": "Nous retenons que le client juge la proposition autant sur son prix que sur l'impression d'équité : d'où l'interdiction des lots qui déguisent une hausse."
+  },
+  {
+   "auteur": "Dan Ariely",
+   "titre": "Predictably Irrational: The Hidden Forces That Shape Our Decisions",
+   "annee": "2008 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Les prix de référence et l'effet du gratuit déforment la perception de la valeur. Le contexte de comparaison prime souvent sur le calcul isolé.",
+   "apport": "Nous retenons la prudence avec la livraison dite gratuite : mieux vaut dire frais inclus dans le seuil que promettre l'absence de coût."
+  },
+  {
+   "auteur": "Barry Schwartz",
+   "titre": "The Paradox of Choice: Why More Is Less",
+   "annee": "2004 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Un grand nombre d'options réduit la satisfaction et complique la décision, même lorsque chaque option est correcte.",
+   "apport": "Nous retenons la présentation par objectif d'usage plutôt que par catalogue, avec trois options maximum par étape."
+  },
+  {
+   "auteur": "Steve Krug",
+   "titre": "Don't Make Me Think",
+   "annee": "2000 (1re éd. ; à vérifier sans accès web)",
+   "idee": "L'utilisateur balaie une page plutôt qu'il ne la lit. Il a besoin de repères visibles et de choix compréhensibles sans effort particulier.",
+   "apport": "Nous retenons le récapitulatif lisible : frais, délais et retours visibles avant la saisie du moyen de paiement."
+  },
+  {
+   "auteur": "Don Norman",
+   "titre": "The Design of Everyday Things",
+   "annee": "1988 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Les objets bien conçus rendent l'action possible et son résultat visible. Les erreurs relèvent souvent de la conception plutôt que de l'utilisateur.",
+   "apport": "Nous retenons le retour d'état et la réversibilité : chaque ajout doit pouvoir être défait sans pénalité ni shame."
+  },
+  {
+   "auteur": "Clayton M. Christensen, Taddy Hall, Karen Dillon et Duncan Simester",
+   "titre": "Competing Against Luck: The Story of Innovation and Customer Choice",
+   "annee": "2016 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Le client embauche un produit pour accomplir une tâche dans un contexte précis. Comprendre cette tâche explique mieux le choix que la seule liste de caractéristiques.",
+   "apport": "Nous en faisons la colonne vertébrale des fiches déclencheur — proposition — garde-fou : on part de la tâche, jamais de l'article à écouler."
+  },
+  {
+   "auteur": "Eric Ries",
+   "titre": "The Lean Startup",
+   "annee": "2011 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Construire, mesurer, apprendre : transformer les décisions en hypothèses testables à faible coût plutôt qu'en convictions.",
+   "apport": "Nous retenons le refus du résultat garanti : tous les chiffres du livre sont des hypothèses à valider sur vos propres données."
+  },
+  {
+   "auteur": "Atul Gawande",
+   "titre": "The Checklist Manifesto: How to Get Things Right",
+   "annee": "2009 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Une checklist courte et utilisée au bon moment réduit les erreurs dans les tâches complexes, à condition de rester opérationnelle.",
+   "apport": "Nous retenons la checklist d'avant-paiement et le garde-fou systématique des cinquante fiches."
+  },
+  {
+   "auteur": "Nir Eyal (avec Ryan Hoover)",
+   "titre": "Hooked: How to Build Habit-Forming Products",
+   "annee": "2014 (1re éd. ; à vérifier sans accès web)",
+   "idee": "Le modèle déclencheur — action — récompense — investissement décrit la formation d'habitudes, avec un risque réel de manipulation.",
+   "apport": "Nous n'en retenons que la première charnière, le déclencheur, et nous l'encadrons par le droit explicite de ne pas ajouter."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Lire le panier avant le paiement",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le panier moyen se construit avant le dernier clic",
+     "objectif": "Comprendre pourquoi la valeur d'une commande se décide dès la fiche produit et non au moment du règlement. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Trois scènes : premier ajout, hésitation, récapitulatif",
+      "Panier moyen, valeur par visite, valeur par client : ne pas confondre",
+      "L'état du panier comme contexte de lecture",
+      "Le coût cognitif d'un ajout : ajouter n'est pas acheter",
+      "Hypothèse chiffrée : 42 €, 3 articles, un seuil à 50 €",
+      "Le principe de non-gaspi : n'ajouter que ce qui servira"
+     ],
+     "exercices": [
+      "Reconstituer sur une feuille le parcours d'un panier-type, du premier ajout au récapitulatif.",
+      "Annoter chaque ajout : besoin réel, curiosité ou pression perçue.",
+      "Réécrire une phrase d'incitation en phrase d'utilité."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Ce que le client achète vraiment : usage, contexte, budget",
+     "objectif": "Relier chaque ajout potentiel à une tâche d'usage rather than à une envie supposée. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "La tâche que le produit accomplit",
+      "Le contexte d'usage : où, quand, avec quoi",
+      "Le budget implicite et le budget déclaré",
+      "Le panier comme brouillon : acheter pour plus tard",
+      "Hypothèse chiffrée : deux paniers sur dix restent des brouillons",
+      "La frontière entre aider et pousser"
+     ],
+     "exercices": [
+      "Mener trois entretiens de dix minutes avec des adultes sur leur dernier achat similaire.",
+      "Remplir une grille besoin exprimé / besoin d'usage / besoin non dit.",
+      "Écrire une proposition qui commence par pour plutôt que par profitez."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Cartographie des déclencheurs : le bon moment n'est pas le dernier moment",
+     "objectif": "Repérer les moments où une suggestion devient utile et ceux où elle devient intrusive. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Six familles de déclencheurs : temps, quantité, contexte, état du panier, hésitation, retour",
+      "Déclencheur observé contre déclencheur supposé",
+      "La fenêtre utile : avant le récapitulatif, jamais pendant la saisie du moyen de paiement",
+      "Amorcer sans dissimuler : le cadrage visible",
+      "Journal de bord des déclencheurs sur une semaine",
+      "Hypothèse chiffrée sur 1 000 visites : 180 ajouts, 22 annulations"
+     ],
+     "exercices": [
+      "Dessiner une frise des moments et y placer douze déclencheurs observés.",
+      "Classer chaque déclencheur en utile, neutre ou intrusif.",
+      "Rédiger cinq propositions liées chacune à un déclencheur précis."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "La règle de la proposition utile : trois tests et un droit de refus",
+     "objectif": "Installer le cadre déontologique qui commande tout le livre. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Test un : utilité — à quoi sert l'ajout dans l'usage déclaré ?",
+      "Test deux : cohérence — l'ajout est-il compatible avec ce qui est déjà là ?",
+      "Test trois : réversibilité — peut-on le retirer en un geste ?",
+      "La structure déclencheur — proposition — garde-fou",
+      "Le coût d'une suggestion inutile : annulation, retour, défiance",
+      "Barème d'honnêteté en six points",
+      "Hypothèse chiffrée : une suggestion inutile sur vingt peut éroder la confiance"
+     ],
+     "exercices": [
+      "Collecter dix suggestions réelles et les passer aux trois tests.",
+      "Réécrire les trois suggestions jugées les plus intrusives.",
+      "Fixer votre plancher d'honnêteté et le noter en tête de vos fiches."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Seuil, lots et cohérence d'usage",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Le seuil de livraison : information ou pression ? (fiches 1 à 3)",
+     "objectif": "Traiter le seuil comme un coût à expliquer, pas comme une contrainte à faire peser. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Ce qu'un seuil représente : un coût à répartir, pas une règle morale",
+      "Seuil fixe, paliers, seuil variable selon la zone",
+      "L'écart restant comme information factuelle",
+      "Afficher le seuil avant de proposer quoi que ce soit",
+      "Hypothèse chiffrée : seuil à 50 €, panier à 42 €, reste 8 €",
+      "Quand le seuil devient un prétexte à acheter inutile",
+      "Fiches 1 à 3 : seuil affiché, reste à atteindre, alternative de groupage"
+     ],
+     "exercices": [
+      "Recalculer trois seuils à partir de coûts hypothétiques.",
+      "Écrire deux versions d'un message : une informative, une pressante.",
+      "Décider du montant minimal d'ajout que vous acceptez de recommander."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Groupage et commande partagée : franchir ensemble sans surenchère (fiches 4 à 6)",
+     "objectif": "Montrer comment le groupage sert l'usage sans transférer de responsabilité au client. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le groupage comme service rendu",
+      "Qui paie quoi : clarifier avant l'ajout",
+      "Seuil partagé et responsabilité de chacun",
+      "Les limites du groupage : délais, retours, désaccord",
+      "Hypothèse chiffrée : trois paniers à 19 € pour un seuil à 50 €",
+      "Fiches 4 à 6 : invitation au groupage, répartition, sortie simplifiée"
+     ],
+     "exercices": [
+      "Rédiger une invitation au groupage en deux phrases maximum.",
+      "Simuler un désaccord sur un article et écrire la règle de sortie.",
+      "Vérifier que le groupage n'allonge pas les délais annoncés."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "L'écart restant : progresser sans braquer (fiches 7 à 9)",
+     "objectif": "Remplacer la relance insistante par une information sobre et un plafond d'ajout. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Afficher un reste à atteindre, pas une dette",
+      "Les paliers intermédiaires et leur honnêteté",
+      "Le piège du plus que 2 € répété",
+      "Quand s'arrêter : le panier est suffisant",
+      "Hypothèse chiffrée : 12 € restants, trois candidats à 4 €",
+      "Fiches 7 à 9 : palier, plafond d'ajout, phrase d'arrêt"
+     ],
+     "exercices": [
+      "Écrire une phrase d'arrêt pour un client qui a déjà assez.",
+      "Tester deux paliers et noter la différence de ton.",
+      "Définir un nombre maximum de rappels de seuil par visite."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Lots cohérents : vendre un usage, pas une quantité (fiches 10 à 13)",
+     "objectif": "Concevoir des bundles qui tiennent debout comme unités d'usage. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le lot comme unité d'usage",
+      "Cohérence d'usage, de format, de moment",
+      "Le lot qui économise réellement",
+      "Le lot qui déguise une hausse de prix",
+      "Hypothèse chiffrée : lot de trois à 18 € contre unité à 7 €",
+      "Fiches 10 à 13 : lot d'essai, lot de réserve, lot de saison, lot de dépannage"
+     ],
+     "exercices": [
+      "Calculer le prix unitaire réel de quatre lots.",
+      "Supprimer le lot qu'on ne peut pas expliquer à l'oral en dix secondes.",
+      "Créer un lot qui règle un problème d'usage précis."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "L'unité de compte du client : doses, jours, usages (fiches 14 à 16)",
+     "objectif": "Traduire les prix en unités compréhensibles sans manipuler l'arrondi. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Parler en doses plutôt qu'en centilitres",
+      "Convertir un prix en coût d'usage sans abuser de l'arrondi",
+      "Comparer des formats comparables",
+      "Le piège du coût par jour trop beau",
+      "Hypothèse chiffrée : 0,40 € l'usage sur trente jours",
+      "Fiches 14 à 16 : dose, durée, tableau d'équivalence"
+     ],
+     "exercices": [
+      "Transformer cinq prix en coût d'usage et vérifier les arrondis.",
+      "Écrire une phrase d'équivalence en une seule ligne.",
+      "Repérer un calcul qui avantage le lot sans le dire."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Complémentaires au bon moment : le cross-sell utile (fiches 17 à 19)",
+     "objectif": "Distinguer le complémentaire réellement compatible de l'ajout d'impulsion. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Complémentaire ne veut pas dire impulsif",
+      "Trois portes d'entrée : avant l'ajout, après l'ajout, avant le récapitulatif",
+      "La compatibilité comme premier critère",
+      "Le complémentaire qui évite un retour",
+      "Hypothèse chiffrée : un accessoire sur quatre vraiment compatible",
+      "Fiches 17 à 19 : compatibilité, accessoire manquant, alternative d'usage"
+     ],
+     "exercices": [
+      "Lister dix complémentaires et cocher ceux qui sont réellement compatibles.",
+      "Placer chaque complémentaire sur la frise des moments.",
+      "Rédiger une phrase qui dit pourquoi l'ajout évite une déception."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Recharges, abonnements et montée en gamme",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "Recharges et consommables : le renouvellement sans surprise (fiches 20 à 22)",
+     "objectif": "Organiser la continuité d'usage sans créer d'obligation déguisée. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "La recharge comme service de continuité",
+      "Calendrier de consommation réel contre calendrier marketing",
+      "Le bon format de recharge",
+      "Le piège de la recharge obligatoire",
+      "Hypothèse chiffrée : trente jours d'usage, recharge suggérée au jour vingt-quatre",
+      "Fiches 20 à 22 : rappel de stock, format de recharge, pause possible"
+     ],
+     "exercices": [
+      "Estimer la consommation réelle à partir de trois cas anonymes.",
+      "Décaler un rappel d'une semaine et observer le ton.",
+      "Prévoir une option de pause en une ligne."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Abonnements : récurrent ne doit pas signifier invisible (fiches 23 à 25)",
+     "objectif": "Rendre prix, fréquence, prélèvement et sortie lisibles avant tout engagement. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Ce qu'un abonnement apporte à l'usage",
+      "Énoncer le prix, la fréquence et la date de prélèvement",
+      "Le défaut d'abonnement doit-il être actif ?",
+      "Résiliation, pause, changement de rythme",
+      "Hypothèse chiffrée : cent abonnements, quatorze pauses demandées",
+      "Fiches 23 à 25 : offre claire, rappel avant renouvellement, sortie en un geste"
+     ],
+     "exercices": [
+      "Réécrire une offre d'abonnement avec trois lignes factuelles.",
+      "Décider si la case est pré-cochée et justifier par écrit.",
+      "Tester la lisibilité de la date de renouvellement sur mobile."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Réapprovisionnement et stock personnel (fiches 26 à 28)",
+     "objectif": "Proposer une réserve à partir de signaux d'usage fiables, non d'objectifs d'entrepôt. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le stock du client plutôt que l'objectif de l'entrepôt",
+      "Signaux d'épuisement fiables, signaux bruités",
+      "Proposer une réserve sans créer d'obligation",
+      "Le cas des produits saisonniers",
+      "Hypothèse chiffrée : sept achats espacés de trente-quatre jours",
+      "Fiches 26 à 28 : réserve, rappel, saison"
+     ],
+     "exercices": [
+      "Distinguer trois signaux fiables de trois signaux bruités.",
+      "Écrire un rappel qui propose sans alarmisme.",
+      "Décider d'un plafond de réserve par foyer."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Up-sell justifié : monter en gamme quand l'usage le demande (fiches 29 à 31)",
+     "objectif": "Fonder la montée en gamme sur une différence d'usage démontrable. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Up-sell et cross-sell : deux logiques distinctes",
+      "Le critère de justification : une différence d'usage démontrable",
+      "Montrer l'écart de prix sans le minimiser",
+      "Le piège de la version haut de gamme présentée par défaut",
+      "Hypothèse chiffrée : 20 € d'écart, six clients sur cent concernés",
+      "Fiches 29 à 31 : comparatif, essai, retour à l'option de base"
+     ],
+     "exercices": [
+      "Écrire un comparatif en trois colonnes : usage, différence, prix.",
+      "Retirer tout adjectif qui juge le client.",
+      "Vérifier que l'option de base reste visible."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "La montée en gamme par petits pas (fiches 32 à 34)",
+     "objectif": "Faire de l'essai une passerelle et mesurer le risque de retour spécifique à l'up-sell. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Progression d'usage plutôt que progression de prix",
+      "Le lot d'essai comme passerelle",
+      "Quand ne pas proposer la montée en gamme",
+      "Le risque du retour produit après up-sell",
+      "Hypothèse chiffrée : 9 % de retours sur articles montés en gamme",
+      "Fiches 32 à 34 : essai, palier intermédiaire, désistement sans gêne"
+     ],
+     "exercices": [
+      "Identifier deux situations où l'up-sell doit rester tu.",
+      "Concevoir un essai limité dans le temps.",
+      "Mesurer le taux de retour de l'option haute séparément."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Options, défaut honnête, timing et réassurance",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Présenter les options : trois choix maximum (fiches 35 à 37)",
+     "objectif": "Réduire la charge de comparaison en structurant l'offre par objectif d'usage. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le coût de la comparaison",
+      "Regrouper par objectif d'usage",
+      "Trois options : sobre, courante, renforcée",
+      "Tableau comparatif lisible sur mobile",
+      "Hypothèse chiffrée : sept options réduites à trois, temps de décision divisé par deux",
+      "Fiches 35 à 37 : triade, tableau, lien vers le détail"
+     ],
+     "exercices": [
+      "Réorganiser sept options en trois groupes d'usage.",
+      "Construire un tableau à trois lignes et quatre colonnes.",
+      "Supprimer une option qui ne sert qu'à faire paraître les autres bonnes."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "La règle du choix par défaut honnête (fiches 38 à 40)",
+     "objectif": "Définir des critères stricts pour toute case pré-cochée et prévoir une sortie visible. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Définir le défaut : ce que le client accepterait sans y penser",
+      "Trois critères : utilité démontrée, réversibilité, transparence",
+      "Pré-cocher une option payante : conditions strictes",
+      "Le défaut neutre comme solution de repli",
+      "Hypothèse chiffrée : 30 % de souscriptions implicites, dont la moitié non souhaitées",
+      "Fiches 38 à 40 : défaut utile, défaut neutre, dé-cochage visible"
+     ],
+     "exercices": [
+      "Auditer toutes vos cases pré-cochées.",
+      "Réécrire une case pré-cochée en case à cocher libre.",
+      "Faire relire une offre par une personne extérieure."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Le timing de l'up-sell et du cross-sell (fiches 41 à 43)",
+     "objectif": "Placer chaque suggestion dans la fenêtre où elle aide, jamais après l'irréversible. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Avant, pendant, après : trois fenêtres",
+      "La fenêtre interdite : pendant la saisie du moyen de paiement",
+      "L'hésitation comme signal d'aide, non de relance",
+      "Le bon moment après l'ajout, pas après le règlement",
+      "Hypothèse chiffrée : 60 % des ajouts utiles ont lieu avant le récapitulatif",
+      "Fiches 41 à 43 : fenêtre, pause, aide contextuelle"
+     ],
+     "exercices": [
+      "Replacer trois suggestions sur la frise des moments.",
+      "Supprimer toute suggestion apparaissant après validation du paiement.",
+      "Écrire une aide contextuelle en une phrase."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Réassurer avant le paiement : frais, délais, retours (fiches 44 à 45)",
+     "objectif": "Faire du récapitulatif un contrat lisible plutôt qu'une formalité. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le récapitulatif comme contrat lisible",
+      "Frais : tout afficher, y compris les options",
+      "Délais : fourchette plutôt que promesse sèche",
+      "Retours : conditions en langage clair, sans jargon",
+      "Hypothèse chiffrée : 8 € de frais surprises, une commande sur douze annulée",
+      "Fiches 44 à 45 : récapitulatif, encart retour"
+     ],
+     "exercices": [
+      "Relire un récapitulatif à haute voix et supprimer les termes juridiques.",
+      "Remplacer une date de livraison unique par une fourchette.",
+      "Faire tester la visibilité des frais sur petit écran."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "La dernière vérification : panier complet, client serein (fiches 46 à 50)",
+     "objectif": "Clore le parcours par une vérification sans nouvelle incitation. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "La checklist d'avant-validation en sept points",
+      "Ce qui doit rester modifiable jusqu'au bout",
+      "Le message final : confirmer sans relancer",
+      "Le cas du panier incomplet : signaler sans culpabiliser",
+      "Hypothèse chiffrée : cinq fiches finales, zéro nouvelle incitation",
+      "Fiches 46 à 50 : contrôle frais, contrôle délais, contrôle retours, contrôle quantités, confirmation"
+     ],
+     "exercices": [
+      "Créer votre checklist en sept points et la placer près du bouton.",
+      "Jouer le rôle d'un client qui renonce et noter pourquoi.",
+      "Décider d'une phrase de confirmation neutre."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Mesurer, classer, éviter les erreurs",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Mesurer sans se tromper de mesure",
+     "objectif": "Définir panier moyen, taux d'ajout et taux de retour avec leurs pièges d'interprétation, sans promesse de causalité. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Panier moyen : définition, période, paniers abandonnés",
+      "Taux d'ajout : ajout net, ajout bruité, ajout différé",
+      "Taux de retour produit : par référence, par motif, par suggestion",
+      "La cohorte avant et après sans promesse de causalité",
+      "Hypothèse chiffrée : plus 6 % de panier moyen, plus 2 points de retours",
+      "Le tableau de bord minimal en cinq lignes"
+     ],
+     "exercices": [
+      "Recalculer votre panier moyen en excluant les paniers abandonnés.",
+      "Étiqueter les ajouts selon l'origine de la suggestion.",
+      "Écrire une conclusion prudente à partir d'un graphique."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Lire les signaux faibles : annulations, hésitations, réclamations",
+     "objectif": "Transformer les frictions en apprentissages sans chercher de responsable. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "L'annulation comme information gratuite",
+      "Les micro-signaux : temps passé, allers-retours, dé-cochages",
+      "Les réclamations classées par suggestion d'origine",
+      "Le retour produit n'est pas seulement un échec de vente",
+      "Hypothèse chiffrée : 1 000 commandes, 31 retours, 9 liés à une suggestion",
+      "Le journal des apprentissages hebdomadaire"
+     ],
+     "exercices": [
+      "Créer une colonne suggestion d'origine dans votre table de retours.",
+      "Analyser cinq annulations sans chercher de coupable.",
+      "Rédiger un mémo d'une page à partir d'une semaine de signaux."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Atlas des 50 fiches : classement par objectif et grille d'audit",
+     "objectif": "Offrir un index opérationnel des cinquante fiches en six objectifs et une grille réutilisable, en restant sur le seul levier du panier. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Objectif un — Franchir un seuil utile : fiches 1 à 9",
+      "Objectif deux — Compléter l'usage : fiches 10 à 22",
+      "Objectif trois — Renouveler et recharger sans surprise : fiches 23 à 28",
+      "Objectif quatre — Monter en gamme pour de vrai : fiches 29 à 34",
+      "Objectif cinq — Présenter les options et garantir un défaut honnête : fiches 35 à 43",
+      "Objectif six — Réassurer au paiement et prévenir le retour : fiches 44 à 50",
+      "La grille d'audit en six colonnes : déclencheur, proposition, garde-fou, mesure, risque, décision"
+     ],
+     "exercices": [
+      "Reclasser vos propres fiches dans les six objectifs.",
+      "Appliquer la grille à dix fiches et supprimer les doublons.",
+      "Numéroter une fiche manquante et la rédiger en trois lignes."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Les erreurs qui font annuler la commande ou générer un retour",
+     "objectif": "Identifier les mécanismes d'échec et poser explicitement les limites du livre. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Erreur un : le seuil présenté comme une dette",
+      "Erreur deux : le lot incompatible avec l'usage",
+      "Erreur trois : la case pré-cochée non justifiée",
+      "Erreur quatre : la suggestion pendant le paiement",
+      "Erreur cinq : les frais révélés trop tard",
+      "Erreur six : l'up-sell qui promet plus que l'usage",
+      "Ce que ce livre ne promet pas : ni résultat garanti, ni conseil médical, juridique, fiscal ou financier personnalisé"
+     ],
+     "exercices": [
+      "Relire vos dix dernières mises en page et cocher les six erreurs.",
+      "Écrire une procédure de retrait d'une suggestion en une heure.",
+      "Rédiger une note de cadrage : ce que nous ne dirons jamais au client."
+     ]
+    }
+   ]
+  }
+ ]
+}
