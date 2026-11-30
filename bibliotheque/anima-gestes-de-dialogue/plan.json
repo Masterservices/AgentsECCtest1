@@ -1,0 +1,592 @@
+{
+ "titre": "Avant la parole, la main",
+ "sous_titre": "Collection Anima · Atlas opérationnel des gestes d'interaction pour personnages fictifs adultes et IA générative — 40 fiches G et vocabulaire des tempos",
+ "bibliographie": [
+  {
+   "auteur": "John Bulwer",
+   "titre": "Chirologia, or the Naturall Language of the Hand (suivi de Chironomia, or the Art of Manual Rhetoricke)",
+   "annee": "1644",
+   "idee": "Première tentative systématique de grammaire de la main : la chirologie nomme les postures, la chironomie les ordonne en discours.\nL'ambition est de rendre le geste décrivable, classable et transmissible.",
+   "apport": "Nous reprenons le principe d'une nomenclature (main ouverte, main fermée, index, paume) mais nous écrivons une terminologie neuve, adaptée aux prompts, sans recopier les formules du XVIIe siècle."
+  },
+  {
+   "auteur": "Andrea de Jorio",
+   "titre": "La mimica degli antichi investigata nel gestire napoletano",
+   "annee": "1832",
+   "idee": "Les gestes des Anciens sont relus à la lumière du répertoire napolitain contemporain.\nComptage, pointage, coupure et rappel y apparaissent comme des signes conventionnels, pas comme des spontanéités.",
+   "apport": "Nous retenons l'idée de gestes codés et d'enchaînements conventionnels pour nos fiches de comptage, de rappel et de coupure, en les réservant à des personnages fictifs."
+  },
+  {
+   "auteur": "Charles Darwin",
+   "titre": "The Expression of the Emotions in Man and Animals",
+   "annee": "1872",
+   "idee": "Les expressions du visage et certains mouvements du corps sont décrits comme des répertoires comparables entre espèces et entre cultures.\nL'observation porte sur la forme visible avant l'interprétation.",
+   "apport": "Nous gardons la discipline descriptive (forme, durée, amplitude du hochement et du haussement d'épaules) et nous refusons toute déduction sur l'état intérieur d'une personne réelle."
+  },
+  {
+   "auteur": "Marcel Mauss",
+   "titre": "Les techniques du corps",
+   "annee": "1934 (publication 1936)",
+   "idee": "Les gestes sont des techniques apprises, transmises et variablement organisées selon les sociétés.\nLe corps est un outil formé avant d'être un expressif.",
+   "apport": "Nous traitons le geste retenu ou amplifié comme un réglage appris, et non comme un trait de caractère : chaque fiche G propose un réglage, jamais un jugement."
+  },
+  {
+   "auteur": "Norbert Elias",
+   "titre": "La civilisation des mœurs",
+   "annee": "1939 (trad. fr. 1973)",
+   "idee": "L'histoire des mœurs déplace les seuils de retenue, de distance et de pudeur du corps.\nLe geste qu'on s'interdit devient aussi significatif que celui qu'on accomplit.",
+   "apport": "Nous en tirons la transition vers l'immobilité et la notion de seuil : un geste esquissé puis abandonné est une donnée générative complète."
+  },
+  {
+   "auteur": "Edward T. Hall",
+   "titre": "The Silent Language",
+   "annee": "1959",
+   "idee": "La culture fonctionne comme un langage silencieux fait de temps, d'espace et de rituels.\nLe rythme et la distance portent du sens avant les mots.",
+   "apport": "Nous structurons le chapitre sur le rythme d'enchaînement et celui sur la distance entre les corps autour de cette idée de trame invisible."
+  },
+  {
+   "auteur": "Edward T. Hall",
+   "titre": "The Hidden Dimension",
+   "annee": "1966",
+   "idee": "L'espace est organisé en cercles : intime, personnel, social, public.\nLa distance elle-même parle et modifie la portée du geste.",
+   "apport": "Nous convertissons ces cercles en quatre distances de fiction, reliées à l'amplitude des mains et au cadrage (face, trois quarts, profil, plan large)."
+  },
+  {
+   "auteur": "Leroi-Gourhan",
+   "titre": "Le geste et la parole, tome I : Technique et langage ; tome II : La mémoire et les rythmes",
+   "annee": "1964-1965",
+   "idee": "Geste et parole sont solidaires dans l'évolution technique et symbolique.\nLa mémoire et le rythme organisent l'enchaînement des mouvements.",
+   "apport": "Nous retenons la paire mémoire/rythme pour les gestes de rappel et le vocabulaire des tempos : attaque, tenue, relâcher."
+  },
+  {
+   "auteur": "Erving Goffman",
+   "titre": "Interaction Ritual: Essays on Face-to-Face Behavior",
+   "annee": "1967",
+   "idee": "L'ordre de l'interaction repose sur des rituels d'alignement, de présentation et de sauvegarde de la face.\nOuverture, clôture et regard structurent la scène.",
+   "apport": "Nous en gardons la logique de séquence : geste d'ouverture, geste d'appui, geste de coupure, retrait, immobilité."
+  },
+  {
+   "auteur": "Ray L. Birdwhistell",
+   "titre": "Kinesics and Context: Essays on Body Motion Communication",
+   "annee": "1970",
+   "idee": "La kinésique traite le mouvement comme un système structuré, fait d'unités et de combinaisons.\nLe geste s'observe en contexte, jamais comme un signe isolé.",
+   "apport": "Nous en tirons la notation en quatre colonnes (geste, temps, amplitude, regard) et l'idée que deux gestes voisins ne valent que par leur enchaînement."
+  },
+  {
+   "auteur": "Albert Mehrabian",
+   "titre": "Silent Messages",
+   "annee": "1971",
+   "idee": "L'ouvrage analyse voix, visage et posture dans la communication d'attitude.\nLa répartition 7/38/55, souvent reprise hors contexte, y est expérimentale et située, non une loi générale.",
+   "apport": "Nous retenons la prudence méthodologique : aucun chiffre ne sera présenté comme une clé de décodage ; seul le réglage visuel des personnages fictifs compte."
+  },
+  {
+   "auteur": "Desmond Morris",
+   "titre": "Manwatching: A Field Guide of Human Behaviour",
+   "annee": "1977",
+   "idee": "Un catalogue des gestes quotidiens : salutations, mains, visage, postures, distances.\nSa force est le recensement trait par trait.",
+   "apport": "Nous transposons ce principe de catalogue en fiches G numérotées, sans illustration, avec description textuelle et prompt prêt à copier."
+  },
+  {
+   "auteur": "David McNeill",
+   "titre": "Hand and Mind: What Gestures Reveal About Thought",
+   "annee": "1992",
+   "idee": "La main et la parole forment un seul système : le geste accompagne la pensée en train de se faire.\nDes pics de geste (« points de croissance ») s'alignent sur des moments du discours.",
+   "apport": "Nous en gardons l'idée d'appui rythmé : le geste tombe sur un mot, puis se retire, ce qui devient une règle d'enchaînement pour l'IA."
+  },
+  {
+   "auteur": "Susan Goldin-Meadow",
+   "titre": "Hearing Gesture: How Our Hands Help Us Think",
+   "annee": "2003",
+   "idee": "Les mains aident à penser et à apprendre, même quand la parole est déjà présente.\nLes décalages entre geste et parole signalent une transition en cours.",
+   "apport": "Nous transformons ce décalage en ressource créative : un geste qui devance la parole ou qui la contredit devient une variante d'enchaînement dans les fiches G."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le geste comme unité :poser le vocabulaire avant l'image",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Décrire sans interpréter",
+     "objectif": "3 500 mots : poser le périmètre éthique et méthodologique ; faire du geste un objet de description pour personnages fictifs adultes, jamais un indice sur une personne réelle.",
+     "sections": [
+      "Le périmètre : personnages fictifs adultes, aucun diagnostic",
+      "Geste, mouvement, posture : trois niveaux distincts",
+      "La fiche G comme contrat de description",
+      "Vocabulaire de base : amplitude, trajectoire, arrêt",
+      "Impression visée comme choix créatif, non comme jugement",
+      "Pas d'illustration : la description et le prompt portent le concept",
+      "Ce que ce livre ne fait pas : ni citation longue, ni conseil médical, juridique ou fiscal"
+     ],
+     "exercices": [
+      "Réécrire « il est nerveux » en trois paramètres visibles : amplitude, répétition, temps d'arrêt.",
+      "Décrire un hochement de tête en cinq mots sans employer le mot « accord ».",
+      "Transformer une impression visée (« attention retenue ») en deux lignes de prompt neutre."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Anatomie opérationnelle de la main et du bras",
+     "objectif": "3 500 mots : doter le lecteur d'un lexique précis des parties, des degrés d'ouverture et de la chaîne épaule-main.",
+     "sections": [
+      "Paume, dos, tranche, pulpe : quatre surfaces",
+      "Doigts : index, majeur, annulaire, auriculaire, pouce",
+      "Poignet, avant-bras, coude, épaule : chaîne de transmission",
+      "Ouverture, fermeture, semi-fermeture : échelle en six crans",
+      "Tensions de fiction : relâché, ferme, crispé sans pathologie",
+      "Repères de hauteur par rapport au torse",
+      "Décrire une main sans adjectif d'appréciation"
+     ],
+     "exercices": [
+      "Nommer les six crans d'ouverture pour une main qui passe de l'appui à la retenue.",
+      "Dessiner par écrit la chaîne épaule > coude > poignet > index en une phrase.",
+      "Écrire deux variantes : même paume, poignet plat puis poignet cassé."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Le temps du geste : attaque, tenue, relâcher",
+     "objectif": "3 500 mots : installer le vocabulaire des tempos et la notation minimale utilisée dans tout le livre.",
+     "sections": [
+      "Attaque nette, attaque amortie, attaque différée",
+      "Tenue courte, tenue longue, tenue suspendue",
+      "Relâcher, retombée, rétraction",
+      "Tempi : lent, mesuré, rapide, saccadé",
+      "Micro-pauses et temps morts",
+      "Noter un enchaînement en quatre colonnes",
+      "Le tempo comme réglage de génération, pas comme humeur"
+     ],
+     "exercices": [
+      "Noter en quatre colonnes une séquence de trois gestes avec leurs durées relatives.",
+      "Réécrire un geste rapide en version mesurée sans changer sa trajectoire.",
+      "Ajouter une micro-pause de deux temps entre un appui et une coupure."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Regard, corps, espace : le cadre avant le geste",
+     "objectif": "3 500 mots : fixer les repères de scène qui conditionnent la lisibilité du geste avant même qu'il commence.",
+     "sections": [
+      "Regard vers l'interlocuteur : axe, durée, déplacement",
+      "Distance entre les corps : quatre cercles fictionnels",
+      "Hauteur des mains : zone basse, zone médiane, zone haute",
+      "Orientation du torse et des épaules",
+      "Le sol, le siège, l'objet comme ancre",
+      "Grille de description en six champs",
+      "Distinguer cadre de scène et indication de caméra"
+     ],
+     "exercices": [
+      "Remplir la grille en six champs pour un personnage assis qui répond.",
+      "Changer uniquement la distance entre les corps et décrire l'effet sur l'amplitude.",
+      "Écrire la même main à hauteur de taille puis à hauteur de sternum."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Ouvrir et appuyer :la première seconde de l'échange",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Gestes d'ouverture : la première seconde",
+     "objectif": "3 500 mots : décrire comment un échange fictif s'engage par le regard, la main et le seuil de bienséance.",
+     "sections": [
+      "Main ouverte présentée avant la parole",
+      "Avancée du bras depuis le torse",
+      "Le regard qui précède la main d'un temps",
+      "Ouverture sans contact : seuil de bienséance fictionnelle",
+      "Ouverture différée : le geste retenu au départ",
+      "Ouverture selon l'angle de vue",
+      "Ouverture et âge apparent du personnage"
+     ],
+     "exercices": [
+      "Écrire trois ouvertures : regard d'abord, main d'abord, simultanées.",
+      "Réduire une ouverture ample à un geste esquissé sans changer l'impression visée.",
+      "Décrire la même ouverture en face puis en trois quarts."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Gestes d'appui : accompagner la parole",
+     "objectif": "3 500 mots : régler les gestes qui soulignent le discours sans le remplacer ni le ponctuer brutalement.",
+     "sections": [
+      "Appui de la paume vers le bas",
+      "Appui du plat de la main vers le haut",
+      "Battements de faible amplitude",
+      "Appui sur un mot, appui sur une idée",
+      "Appui et hauteur de poitrine",
+      "Appui en trois quarts : ce que la caméra voit",
+      "Appui qui s'éteint avant la fin de la phrase"
+     ],
+     "exercices": [
+      "Placer trois appuis sur une phrase de vingt mots en notant le mot visé.",
+      "Transformer un appui ample en appui retenu de moitié.",
+      "Écrire un appui qui s'éteint : dernière position des doigts, dernier temps."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "La paume vers le haut : offrir, recevoir, exposer",
+     "objectif": "3 500 mots : rendre la paume haute lisible par sa surface, sa rotation et sa relation au regard.",
+     "sections": [
+      "Paume ouverte horizontale",
+      "Paume creuse, paume plate",
+      "Rotation du poignet comme transition",
+      "Paume haute et paume basse en alternance",
+      "Paume vers le haut et regard vers l'interlocuteur",
+      "Paume vers le haut en plan large",
+      "Paume haute sans objet réel : convention de fiction"
+     ],
+     "exercices": [
+      "Décrire une paume haute creuse puis plate en conservant la même hauteur.",
+      "Écrire l'alternance haute/basse en deux temps égaux.",
+      "Adapter une paume haute au plan large : que devient l'amplitude ?"
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "La main ouverte : du plat au relief",
+     "objectif": "3 500 mots : épuiser les variantes de la main ouverte, des doigts joints à la demi-extension.",
+     "sections": [
+      "Doigts joints, doigts écartés, doigts effilés en fiction",
+      "Extension complète et demi-extension",
+      "Main ouverte oblique",
+      "Main ouverte qui se referme : amorce de coupure",
+      "Main ouverte retenue à hauteur de taille",
+      "Vocabulaire comparatif des ouvertures",
+      "Main ouverte et prompt négatif : éviter les symboles convenus"
+     ],
+     "exercices": [
+      "Écrire quatre variantes de main ouverte avec la même trajectoire.",
+      "Insérer une demi-extension entre deux ouvertures complètes.",
+      "Rédiger un prompt négatif court écartant tout objet, logo ou costume."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Couper, retenir, s'arrêter :la grammaire de l'interruption",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "Gestes de coupure : interrompre le flux",
+     "objectif": "3 500 mots : décrire la coupure comme une opération de surface, de direction et de regard, sans agressivité implicite.",
+     "sections": [
+      "La tranche de la main comme outil de coupure",
+      "Coupure horizontale courte",
+      "Coupure verticale en deux temps",
+      "L'index de coupure, distinct de l'index pointé",
+      "Coupure et regard : qui coupe qui, en fiction",
+      "Coupure en profil : lisibilité de la tranche",
+      "Coupure retenue puis reprise"
+     ],
+     "exercices": [
+      "Décrire une coupure horizontale puis verticale avec la même main.",
+      "Écrire une coupure où le regard part avant la main.",
+      "Remplacer une coupure nette par une coupure amortie en gardant le sens."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "La main fermée et le poing de retenue",
+     "objectif": "3 500 mots : traiter la main fermée comme un réglage de tension, non comme un symptôme ou un jugement.",
+     "sections": [
+      "Poing relâché, poing serré : échelle de fiction",
+      "Fermeture progressive des doigts, pouce en dernier",
+      "Le poing à hauteur de sternum",
+      "Poing posé, poing suspendu",
+      "De la fermeture à l'ouverture : transition en trois temps",
+      "Main fermée en trois quarts",
+      "Prompt négatif écartant toute lecture de caractère"
+     ],
+     "exercices": [
+      "Noter la fermeture doigt par doigt en cinq temps.",
+      "Écrire le passage poing suspendu > main ouverte sans changer la hauteur.",
+      "Reformuler « poing menaçant » en description pure."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Gestes retenus et gestes amplifiés",
+     "objectif": "3 500 mots : construire une échelle d'amplitude et savoir quand la réduire ou la déployer.",
+     "sections": [
+      "Échelle d'amplitude en sept crans",
+      "Le geste esquissé puis abandonné",
+      "Le geste amplifié sans déplacement du torse",
+      "Retenue du regard, retenue de l'épaule",
+      "Amplification et rythme d'enchaînement",
+      "Retenue en plan large : minimum visible",
+      "Combiner retenue de la main et amplification du regard"
+     ],
+     "exercices": [
+      "Attribuer un cran d'amplitude à six gestes d'une même scène.",
+      "Écrire un geste abandonné à mi-chemin et sa trace finale.",
+      "Amplifier un appui de deux crans sans bouger le coude."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Retrait des mains et transition vers l'immobilité",
+     "objectif": "3 500 mots : décrire la sortie du geste et l'installation d'une immobilité active encore lisible par l'IA.",
+     "sections": [
+      "Retrait vers le torse",
+      "Retrait latéral hors champ",
+      "Dépôt sur une surface ou sur soi",
+      "Le dernier micro-mouvement avant l'arrêt",
+      "Immobilisation des mains, regard maintenu",
+      "Immobilité selon le cadrage",
+      "Différence entre immobilité et absence de geste"
+     ],
+     "exercices": [
+      "Écrire trois retraits : vers le torse, latéral, dépôt.",
+      "Décrire le dernier micro-mouvement d'une main qui s'arrête.",
+      "Rédiger un état final immobile avec regard actif en une phrase de prompt."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Doigts, comptage, rappel, écoute :les gestes à fonction précise",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "L'index pointé : direction sans cible réelle",
+     "objectif": "3 500 mots : codifier le pointage par sa forme, sa durée et son espace visé, sans cible ni menace implicite.",
+     "sections": [
+      "Index tendu, index courbé, index posé",
+      "Pointage vers l'interlocuteur, vers l'espace, vers soi",
+      "Pointage court, pointage maintenu",
+      "Le pouce qui accompagne sans fermer la main",
+      "Pointage et distance entre les corps",
+      "Pointage en face et en trois quarts",
+      "Pointage de rappel distinct du pointage de coupure"
+     ],
+     "exercices": [
+      "Décrire trois pointages vers trois directions avec la même main.",
+      "Raccourcir un pointage maintenu à un battement unique.",
+      "Écrire un pointage qui devient rappel par mouvement du poignet."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Gestes de comptage",
+     "objectif": "3 500 mots : construire un répertoire d'énumération visuelle, régulière ou irrégulière, transposable en prompt.",
+     "sections": [
+      "Comptage sur les doigts d'une main",
+      "Comptage deux mains en miroir",
+      "Comptage au pouce et aux phalanges",
+      "Comptage frappé dans l'air sans contact",
+      "Rythme du comptage : régulier, irrégulier, interrompu",
+      "Comptage en profil : quels doigts restent visibles",
+      "Comptage et regard vers l'interlocuteur"
+     ],
+     "exercices": [
+      "Noter un comptage de un à cinq en cinq temps égaux.",
+      "Écrire un comptage interrompu au troisième item puis repris.",
+      "Adapter un comptage deux mains au profil en précisant les doigts visibles."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Gestes de rappel",
+     "objectif": "3 500 mots : rendre visible le geste qui convoque une idée, avec ses deux phases : chercher, trouver.",
+     "sections": [
+      "Rappel par la main qui revient vers le torse",
+      "Rappel par la paume qui se rouvre",
+      "Rappel par l'index qui tapote l'air",
+      "Rappel et hochement de tête courts",
+      "Rappel en deux temps : chercher puis trouver",
+      "Rappel en plan large",
+      "Rappel sans toucher le front : convention fictive"
+     ],
+     "exercices": [
+      "Écrire un rappel en deux temps avec une micro-pause entre les phases.",
+      "Transformer un rappel par index en rappel par paume.",
+      "Décrire un rappel où le regard trouve avant la main."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Gestes d'écoute : hochement, épaules, inertie",
+     "objectif": "3 500 mots : décrire l'écoute comme une série de微 mouvements réglables, sans psi ou lecture de pensée.",
+     "sections": [
+      "Hochement de tête : amplitude et nombre de battements",
+      "Contre-hochement et inclinaison latérale",
+      "Haussement d'épaules : un, deux, différé",
+      "Les mains qui écoutent : position d'attente",
+      "Le torse qui penche vers l'interlocuteur",
+      "Écoute immobile et regard maintenu",
+      "Hochement et haussement combinés en trois quarts"
+     ],
+     "exercices": [
+      "Compter les battements d'un hochement et leur espacement.",
+      "Écrire un haussement d'épaules différé d'un temps par rapport au regard.",
+      "Décrire une écoute immobile avec une seule main en attente."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Mise en scène du geste :regard, distance, hauteur, rythme",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Le regard vers l'interlocuteur",
+     "objectif": "3 500 mots : traiter le regard comme le premier tempo du geste et le principal repère d'adresse.",
+     "sections": [
+      "Regard continu, regard par éclats",
+      "Regard avant, pendant, après le geste",
+      "Regard et hauteur des mains",
+      "Regard détourné puis revenu : convention fictive",
+      "Regard à trois, regard hors champ",
+      "Regard en profil : ce que la caméra peut voir",
+      "Regard et âge apparent : réglage d'impression"
+     ],
+     "exercices": [
+      "Écrire la même main avec trois régimes de regard différents.",
+      "Insérer un regard détourné d'un temps dans un enchaînement court.",
+      "Décrire un regard en profil sans préciser d'émotion."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Distance entre les corps",
+     "objectif": "3 500 mots : relier les quatre distances fictionnelles à l'amplitude, au cadrage et à la lisibilité du geste.",
+     "sections": [
+      "Quatre distances de fiction : proche, moyenne, sociale, large",
+      "Distance et amplitude de geste",
+      "Se rapprocher sans toucher",
+      "S'éloigner par le geste seul",
+      "Distance et taille du plan",
+      "Distance et angle de vue",
+      "Distance et prompt négatif : éviter le contact imposé"
+     ],
+     "exercices": [
+      "Décrire une paume haute aux quatre distancesfictionnelles.",
+      "Écrire un éloignement sans déplacement des pieds.",
+      "Ajuster un geste au plan large en réduisant l'amplitude d'un cran."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Hauteur des mains par rapport au torse",
+     "objectif": "3 500 mots : faire de la hauteur un paramètre indépendant de l'intention et directement copiable en prompt.",
+     "sections": [
+      "Zone basse : sous la ceinture",
+      "Zone médiane : de la taille au sternum",
+      "Zone haute : au-dessus des épaules",
+      "Hauteur et sens de la paume",
+      "Changement de hauteur en cours de geste",
+      "Hauteur en face, trois quarts, profil",
+      "Hauteur et rythme : montée lente, descente nette"
+     ],
+     "exercices": [
+      "Décrire une même main fermée aux trois hauteurs.",
+      "Écrire une montée lente puis une descente nette en deux temps.",
+      "Convertir une hauteur médiane en hauteur haute sans changer l'impression visée."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Rythme d'enchaînement et vocabulaire des tempos",
+     "objectif": "3 500 mots : donner au lecteur une notation complète et un lexique final des tempos pour générer des suites cohérentes.",
+     "sections": [
+      "Notation en quatre colonnes : geste, temps, amplitude, regard",
+      "Enchaîner deux, trois, quatre gestes",
+      "Rythme régulier, syncopé, retenu",
+      "Le temps d'un plan large",
+      "Accélération et ralentissement de fiction",
+      "Lexique final des tempos et des arrêts",
+      "Vérifier la cohérence d'une séquence de six gestes"
+     ],
+     "exercices": [
+      "Noter une séquence de six gestes en quatre colonnes.",
+      "Réécrire une séquence régulière en version syncopée.",
+      "Supprimer un geste d'une chaîne et rééquilibrer les temps."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — Angles, fiches G et génération :le livre devient outil",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Face, trois quarts, profil, plan large",
+     "objectif": "3 500 mots : apprendre à转 duire un même geste selon le point de vue sans en changer la logique interne.",
+     "sections": [
+      "Face : symétrie et lisibilité",
+      "Trois quarts : profondeur et chevauchement",
+      "Profil : trajectoire et tranche de la main",
+      "Plan large : tout le corps, geste réduit",
+      "Changer d'angle sans changer le geste",
+      "Grille de conversion angle > description",
+      "Angles et prompts négatifs : refuser les effets de style"
+     ],
+     "exercices": [
+      "Écrire une coupure aux quatre angles de vue.",
+      "Décrire un index pointé en profil puis en plan large.",
+      "Convertir une paume haute du face au trois quarts en gardant la hauteur."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Fiches G-001 à G-010 : mains ouvertes et appuis",
+     "objectif": "3 500 mots : livrer les dix premières fiches complètes et figer le format en douze champs réutilisables.",
+     "sections": [
+      "Le format de fiche G en douze champs : code, âge apparent, impression visée, traits, prompt, prompt négatif, variantes",
+      "G-001 à G-003 : ouvertures initiales",
+      "G-004 à G-006 : appuis de parole",
+      "G-007 à G-008 : paumes vers le haut",
+      "G-009 à G-010 : paumes vers le bas",
+      "Variantes d'amplitude croisées sur les dix fiches",
+      "Contrôle d'originalité : aucun nom, logo, costume ou chorégraphie existants"
+     ],
+     "exercices": [
+      "Recopier la fiche G-004 en changeant seulement l'âge apparent.",
+      "Écrire le prompt négatif de la fiche G-007 en huit mots.",
+      "Proposer deux enchaînements différents pour G-001 > G-005."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Fiches G-011 à G-025 : coupures, comptage, rappel, écoute",
+     "objectif": "3 500 mots : livrer quinze fiches à fonction précise avec prompts prêts à copier et variantes d'enchaînement.",
+     "sections": [
+      "G-011 à G-014 : coupures et gestes retenus",
+      "G-015 à G-018 : comptage à une puis deux mains",
+      "G-019 à G-022 : rappel en deux temps",
+      "G-023 à G-025 : hochement, épaules, écoute immobile",
+      "Prompts négatifs partagés à la série",
+      "Enchaînements composés de trois fiches",
+      "Impression visée : formulations créatives sans jugement"
+     ],
+     "exercices": [
+      "Combiner G-012, G-019 et G-024 en une séquence de douze temps.",
+      "Écrire une variante d'amplitude réduite pour G-016.",
+      "Reformuler l'impression visée de G-025 en choix de mise en scène."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Fiches G-026 à G-040 : closures, angles et immobilité",
+     "objectif": "3 500 mots : compléter la série, verrouiller le contrôle qualité et refermer le livre sur la transition vers l'immobilité.",
+     "sections": [
+      "G-026 à G-030 : mains fermées et index pointé",
+      "G-031 à G-034 : retraits et installation de l'immobilité",
+      "G-035 à G-037 : variantes d'angle sur gestes déjà décrits",
+      "G-038 à G-040 : enchaînements longs de six gestes",
+      "Contrôle qualité d'un prompt de gestuelle en neuf points",
+      "Table de compatibilité des quarante fiches entre elles",
+      "Dernière phrase : le geste fictif comme donnée, jamais comme preuve"
+     ],
+     "exercices": [
+      "Vérifier la fiche G-033 avec la grille de contrôle en neuf points.",
+      "Créer un enchaînement G-028 > G-036 > G-031 en notant les temps.",
+      "Écrire la description finale d'un personnage fictif immobile, regard actif, mains retirées."
+     ]
+    }
+   ]
+  }
+ ]
+}
