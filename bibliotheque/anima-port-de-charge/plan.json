@@ -1,0 +1,542 @@
+{
+ "titre": "Poids porté, corps écrit",
+ "sous_titre": "Collection Anima — Grammaire visuelle du port de charge pour l'IA générative : prises, appuis, trajectoires et 40 fiches L",
+ "bibliographie": [
+  {
+   "auteur": "David A. Winter",
+   "titre": "Biomechanics and Motor Control of Human Movement",
+   "annee": "2009",
+   "idee": "Le mouvement humain se lit comme un système de forces, de moments et de commandes.\nLa posture n'est jamais tout à fait figée : elle oscille autour d'une consigne.",
+   "apport": "Nous retenons le vocabulaire des moments, des segments et de la stabilisation, puis le traduisons en indices visuels directement utilisables dans un prompt."
+  },
+  {
+   "auteur": "Susan J. Hall",
+   "titre": "Basic Biomechanics",
+   "annee": "2015",
+   "idee": "Les lois mécaniques rendent compte des leviers, des équilibres et des tensions du corps en mouvement.\nL'analyse reste lisible quand chaque segment est relié à une force et à une direction.",
+   "apport": "Nous empruntons la clarté des leviers et des chaînes de force, sans jamais transformer le livre en manuel de conseil personnel."
+  },
+  {
+   "auteur": "Carol A. Oatis",
+   "titre": "Kinesiology of the Musculoskeletal System: Foundations for Rehabilitation",
+   "annee": "2009",
+   "idee": "L'anatomie fonctionnelle explique comment articulations, muscles et fascias coopèrent dans le geste.\nLa description d'un mouvement gagne en précision quand on nomme ses articulations pivots.",
+   "apport": "Nous gardons la précision des régions : ceinture scapulaire, rachis, bassin, genoux, chevilles, poignets."
+  },
+  {
+   "auteur": "Margareta Nordin, Victor H. Frankel",
+   "titre": "Basic Biomechanics of the Musculoskeletal System",
+   "annee": "2001",
+   "idee": "Le squelette et les tissus mous forment un système mécanique soumis à compression, tension et cisaillement.\nLa charge se propage du point de contact jusqu'au sol.",
+   "apport": "Nous structurons le livre autour de cette propagation : objet, main, épaule, tronc, bassin, pieds."
+  },
+  {
+   "auteur": "Donald B. Chaffin, Gunnar B. J. Andersson, Bernard J. Martin",
+   "titre": "Occupational Biomechanics",
+   "annee": "2006",
+   "idee": "Les tâches de manutention se décrivent par des variables mesurables : charge, distance, hauteur, asymétrie, fréquence.\nLe corps est étudié dans une situation réelle, pas comme un schéma isolé.",
+   "apport": "Nous transformons ces variables en critères de description visuelle, sans émettre de prescription individuelle."
+  },
+  {
+   "auteur": "Etienne Grandjean",
+   "titre": "Fitting the Task to the Human: A Textbook of Occupational Ergonomics",
+   "annee": "1993",
+   "idee": "L'ergonomie part du principe que la tâche doit s'adapter au corps humain.\nPosture, effort et environnement forment un ensemble indissociable.",
+   "apport": "Nous conservons l'idée d'un environnement qui modifie le port : sol, hauteur, distance, encombrement, éclairage de scène."
+  },
+  {
+   "auteur": "Vern L. Waters, Vernon Putz-Anderson, Arun Garg, Lawrence J. Fine",
+   "titre": "Applications Manual for the Revised NIOSH Lifting Equation",
+   "annee": "1994",
+   "idee": "Une équation de manutention rend explicites les facteurs qui changent la difficulté d'un soulèvement.\nElle distingue notamment distance, hauteur, asymétrie et fréquence.",
+   "apport": "Nous retenons la rigueur des facteurs, comme grille de narration et de variantes, jamais comme avis médical personnalisé."
+  },
+  {
+   "auteur": "Frank B. Gilbreth",
+   "titre": "Motion Study",
+   "annee": "1911",
+   "idee": "Le travail peut être decomposé en gestes élémentaires观察ables et répétables.\nSupprimer un geste inutile revient à rendre la séquence plus lisible.",
+   "apport": "Nous découpons soulever, déplacer, poser, pousser et tirer en micro-phases nommables pour l'IA."
+  },
+  {
+   "auteur": "Frank Thomas, Ollie Johnston",
+   "titre": "The Illusion of Life: Disney Animation",
+   "annee": "1981",
+   "idee": "Les principes d'animation rendent le mouvement lisible par l'anticipation, la pose clé et le suivi.\nUne action est crue quand son préparatoire et son après-coup sont visibles.",
+   "apport": "Nous gardons uniquement la lisibilité cinétique : anticipation, arrêt, suivi ; aucun personnage ni chorégraphie existants."
+  },
+  {
+   "auteur": "Alberto Menache",
+   "titre": "Understanding Motion Capture for Computer Animation and Video Games",
+   "annee": "1999",
+   "idee": "La capture de mouvement traduit le corps en repères, angles et trajectoires.\nLa qualité d'une scène dépend de la cohérence des données entre les vues.",
+   "apport": "Nous utilisons cette logique de repères pour écrire des prompts cohérents en face, profil, trois quarts et dos."
+  },
+  {
+   "auteur": "Mark S. Sanders, Ernest J. McCormick",
+   "titre": "Human Factors in Engineering and Design",
+   "annee": "1993",
+   "idee": "L'interface entre le corps et la tâche se conçoit par la charge, la posture et l'information disponible.\nL'utilisateur est un corps qui perçoit, décide etagit.",
+   "apport": "Nous convertissons la charge perceptive et la posture en adjectifs contrôlables, utiles au prompt d'image ou de vidéo."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le poids avant le geste",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le poids comme intention, pas comme chiffre",
+     "objectif": "Définir comment annoncer une charge dans une description sans la réduire à un nombre : masse estimée, densité, volume, prise en main et impression visée. Personnages fictifs adultes, designs originaux, sans nom, logo, costume, chorégraphie ni marque d'oeuvre ou d'entreprise existante. Aucun jugement de caractère, aucun conseil médical, juridique ou fiscal, aucune illustration : la description et le prompt portent le concept. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Choisir l'impression visée avant la masse",
+      "Densité, volume et silhouette de l'objet",
+      "Estimer sans mesurer : fourchettes et comparaisons neutres",
+      "Le vocabulaire du poids : lourd, dense, encombrant, instable",
+      "La première phrase du prompt : qui porte quoi, où, pourquoi",
+      "Cadre éthique, citations courtes et non-copie"
+     ],
+     "exercices": [
+      "Récrire « il porte une caisse » en trois versions : dense, encombrante, fragile, en gardant le même personnage fictif.",
+      "Attribuer à dix objets une fourchette de poids et un indice de prise : poignée, bord, surface lisse.",
+      "Remplacer un adjectif moralisant par une observation de posture neutre."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Deux centres de gravité, une seule équation visuelle",
+     "objectif": "Faire coïncider le centre de gravité de l'objet et celui du corps porteur dans une description lisible, même quand l'objet est irrégulier. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Le centre de l'objet : symétrique, décalé, creux",
+      "Le centre du corps : bassin, thorax, tête",
+      "Le centre commun : ligne d'action entre les appuis",
+      "Objets irréguliers : décalage et compensation",
+      "Décrire le décalage sans jargon excessif",
+      "Erreurs fréquentes : objet collé au buste, hanche oubliée"
+     ],
+     "exercices": [
+      "Pour une valise à roulettes bloquée, placer le centre commun sur une esquisse verbale en trois phrases.",
+      "Décrire un sac à anse unique dont le contenu tombe d'un côté ; nommer la compensation du tronc.",
+      "Comparer deux versions : centre sous les pieds puis centre devant les orteils."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Le point de contact : là où le poids entre dans le corps",
+     "objectif": "Nommer précisément la zone par laquelle la charge touche le porteur, puis enchaîner les contacts secondaires. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Paume pleine, doigts crochetés, prise en pince",
+      "Épaule, clavicule, trapèze : le contact porté",
+      "Hanche, flanc, cuisse : les appuis latéraux",
+      "Dos et nuque : contacts à éviter ou à expliciter",
+      "Le deuxième contact : stabiliser sans serrer",
+      "Vocabulaire des surfaces : bord, anse, angle, pan, poignée"
+     ],
+     "exercices": [
+      "Décrire la même caisse saisie par les bords puis par une anse centrale ; noter trois différences de poignet.",
+      "Écrire une fiche contact pour un sac porté sur l'épaule : point, pression, direction.",
+      "Remplacer « tient » par un verbe précis : crocheter, caler, presser, suspendre, étayer."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "La colonne des appuis : pieds, chevilles, bassin",
+     "objectif": "Ancrer la charge dans le sol en décrivant l'écartement des pieds, la répartition talon/orteils et la réponse du bassin. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Écartement des pieds et base de sustentation",
+      "Talon, métatarses, orteils : où passe la pression",
+      "Cheville souple ou verrouillée",
+      "Bassin : translation, rotation, inclinaison",
+      "Le transfert d'appui avant le soulèvement",
+      "Décrire l'ancrage en une phrase de prompt"
+     ],
+     "exercices": [
+      "Écrire trois assises au sol pour la même charge : pieds serrés, pieds écartés, un pied en avant.",
+      "Décrire le basculement du talon vers les orteils lors d'un repositionnement.",
+      "Corriger une description où le bassin reste immobile malgré une charge sur une hanche."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Les genoux : la première suspension du poids",
+     "objectif": "Doser la flexion des genoux, son rythme et sa direction pour rendre un soulèvement crédible. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Flexion légère, moyenne, profonde : trois lectures",
+      "Genoux qui rentrent ou qui s'écartent",
+      "Le tempo : descendre avant de tirer",
+      "Genoux et bassin : ne pas confondre les mouvements",
+      "Le retour en extension après le dépôt",
+      "Signaux visibles : tension du quadriceps, pli du pantalon"
+     ],
+     "exercices": [
+      "Décrire un même geste avec des genoux légèrement, moyennement et profondément fléchis, sans changer l'objet.",
+      "Écrire la séquence « fléchir—saisir—étendre » en cinq phrases courtes.",
+      "Repérer et reformuler une description où les genoux plient après que l'objet est déjà monté."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "L'angle du dos et les tensions du tronc",
+     "objectif": "Régler l'inclinaison du tronc, le creux lombaire et les tensions visibles des abdominaux et des paraspinaux sans formuler de conseil médical. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Dos droit, dos incliné, dos en charnière",
+      "Bascule du bassin et regard du tronc",
+      "Tensions visibles : gainage, côtes, creux lombaire",
+      "Avant-bras et tronc : coupler les tensions",
+      "Le dos dans les quatre angles de vue",
+      "Éviter le conseil : décrire, ne prescrire"
+     ],
+     "exercices": [
+      "Écrire trois versions d'un même port avec le tronc vertical, à 20°, puis à 40°.",
+      "Nommer trois indices de tension sur le tronc et deux sur les avant-bras.",
+      "Transformer « il se fait mal au dos » en observation neutre de posture."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Le porteur verrouillé",
+   "chapitres": [
+    {
+     "numero": 7,
+     "titre": "Épaules verrouillées, ceinture scapulaire vivante",
+     "objectif": "Distinguer le verrouillage de l'épaule et la mobilité de la clavicule pour que la charge paraisse tenue par un système, pas par un seul bras. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Verrouiller : abaisser, rentrer, aligner",
+      "Clavicule et omoplate : les micro-basculements",
+      "Trapèze supérieur, moyen, inférieur : reliefs visibles",
+      "Épaule chargée et épaule libre",
+      "Le verrouillage dans le profil et le trois quarts",
+      "Quand déverrouiller : le lâcher et le repositionnement"
+     ],
+     "exercices": [
+      "Décrire une épaule qui reçoit une caisse puis une épaule qui se prépare à la recevoir.",
+      "Écrire une phrase où la clavicule monte avant que le coude ne plie.",
+      "Comparer « épaule bloquée » et « épaule ancrée » en deux descriptions."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Coudes, poignets, doigts : les micro-corrections",
+     "objectif": "Rendre la prise crédible par des ajustements minuscules du coude et du poignet, visibles même dans un prompt court. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Coude ouvert, coude coincé, coude flottant",
+      "Poignet neutre, poignet cassé, poignet qui compense",
+      "Doigts crochetés, pouce en opposition, phalanges tendues",
+      "Micro-corrections sous charge changeante",
+      "Le poignet comme indicateur du poids réel",
+      "Vocabulaire des prises : cylindrique, pince, crochet, à plat"
+     ],
+     "exercices": [
+      "Écrire cinq micro-corrections successives d'un poignet pendant un déplacement de trois pas.",
+      "Décrire un coude qui se verrouille une demi-seconde avant le dépôt.",
+      "Remplacer « il serre la poignée » par trois variantes de tension digitale."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Une épaule ou deux : répartir l'asymétrie",
+     "objectif": "Choisir et décrire la répartition entre deux épaules, deux mains ou un seul côté, avec les compensations du tronc et du bassin. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Deux mains symétriques : le port frontal",
+      "Une épaule : la charge qui tire le côté",
+      "Deux épaules inégales : déséquilibre maîtrisé",
+      "Compensations : hanche haute, tronc penché, tête redressée",
+      "Le passage d'une épaule à l'autre",
+      "Décrire la répartition sans chiffre arbitraire"
+     ],
+     "exercices": [
+      "Écrire la même valise portée à deux mains puis sur une épaule ; noter quatre compensations.",
+      "Décrire un transfert d'épaule en trois temps : décharger, glisser, réancrer.",
+      "Créer une répartition nettement asymétrique en mots, sans utiliser de pourcentage."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Porter devant soi : le corps comme pare-chocs",
+     "objectif": "Construire un port devant soi où l'objet, le regard et le centre commun restent alignés pendant la marche. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Distance entre le sternum et l'objet",
+      "Deux prises symétriques ou une prise haute et basse",
+      "Coudes en cadre, avant-bras en rampes",
+      "Le regard par-dessus ou à travers la charge",
+      "Le pas adapté : talon posé, genou souple",
+      "Face, profil, trois quarts : ce qui change"
+     ],
+     "exercices": [
+      "Décrire un carton devant le sternum vu de face puis vu de profil.",
+      "Écrire une marche de quatre appuis avec le même port frontal.",
+      "Corriger un prompt où l'objet semble flotter à trente centimètres du corps."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Porter sur le côté : hanche, flanc, épaule",
+     "objectif": "Décrire les ports latéraux, de la valise à la hanche au long objet calé sous le bras, avec leurs compensations. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "La valise à la hanche : prise, rotation, bras pendant",
+      "Le long objet sous le bras : contact coude et flanc",
+      "Le sac en bandoulière : diagonal et contre-pression",
+      "Hanche haute, épaule basse, tête compensée",
+      "Le pas latéral et le pas croisé",
+      "Vue de dos : révéler l'asymétrie"
+     ],
+     "exercices": [
+      "Écrire une description de valise à la hanche avec trois compensateurs visibles.",
+      "Décrire un objet long calé sous le bras en intégrant le coude comme point d'appui.",
+      "Comparer le même port latéral vu de face et vu de dos."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Porter au-dessus de la tête : verticalité précaire",
+     "objectif": "Rendre crédible un port au-dessus de la tête par l'alignement des poignets, des épaules et du regard, sans basculer le tronc. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Prises au-dessus : poignets sous l'objet, coudes au cadre",
+      "Objets compacts, objets longs, objets plats",
+      "Le centre commun au-dessus des appuis",
+      "Regard vers le haut et cou dégagé",
+      "Le premier pas sous charge verticale",
+      "Le dépôt au-dessus : ralentir avant de lâcher"
+     ],
+     "exercices": [
+      "Décrire une caisse au-dessus de la tête en trois angles : face, profil, dos.",
+      "Écrire la séquence « monter—stabiliser—avancer—poser » en six phrases.",
+      "Repérer une incohérence : objets au-dessus de la tête mais coudes collés au tronc."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Trajectoires, résistances et temps",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Soulever : du sol au premier appui stable",
+     "objectif": "Découper le soulèvement en phases nommables et éviter le raccourci qui fait monter l'objet avant la préparation du corps. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Repérer l'objet : regard, main d'essai, estimation",
+      "Se placer : pieds, genoux, tronc",
+      "La prise : contact avant traction",
+      "Le premier centimètre : rupture d'adhérence",
+      "Le passage par la hanche ou par les genoux",
+      "Le premier arrêt : stabiliser avant de marcher"
+     ],
+     "exercices": [
+      "Écrire une séquence de soulèvement en sept verbes d'action.",
+      "Décrire le premier centimètre d'une caisse lourde vue de profil.",
+      "Remplacer « il soulève » par trois phases distinctes."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Déplacer : pas, inertie et transferts invisibles",
+     "objectif": "Faire avancer le porteur avec la charge sans perdre le centre commun, en décrivant les pas et les micro-transferts. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Longueur du pas sous charge",
+      "Le pied libre et le pied porteur",
+      "Inertie de l'objet : retard, avance, balancement",
+      "Les transferts de poids entre les deux mains",
+      "Tourner avec une charge devant soi ou sur le côté",
+      "Vitesse : deux temps, trois temps, hésitation"
+     ],
+     "exercices": [
+      "Décrire quatre appuis de marche avec une charge frontale.",
+      "Écrire un demi-tour avec une valise à la hanche.",
+      "Ajouter un retard d'inertie à une description déjà correcte."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Poser : la fin du poids",
+     "objectif": "Décrire la décélération, le dernier contact et le relâchement comme une phase active, distincte du simple arrêt. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Ralentir avant la surface",
+      "Le dernier centimètre : guides, doigts, bord",
+      "Le contact double : objet et sol puis main et objet",
+      "Le retrait des doigts et le retour du poignet",
+      "Le bruit implicite et la micro-recul du tronc",
+      "Poser haut, poser bas, poser sur une étagère"
+     ],
+     "exercices": [
+      "Écrire le dépôt d'une caisse sur une table en six phrases.",
+      "Décrire le retrait de la main après le contact au sol.",
+      "Comparer un dépôt brutal et un dépôt amorti sans juger le personnage."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Poussée et traction : quand l'objet résiste",
+     "objectif": "Distinguer pousser et tirer par le point de contact, l'angle du tronc et la direction de la force dans la description. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Pousser : paumes, épaules en avant, dos incliné",
+      "Tirer : prise en crochet, épaules en arrière",
+      "Le centre commun déplacé vers l'objet ou derrière soi",
+      "Appui du pied avant, appui du pied arrière",
+      "Friction, roulettes, seuils : vocabulaire de résistance",
+      "Poussée haute, traction basse, efforts croisés"
+     ],
+     "exercices": [
+      "Décrire la même caisse poussée puis tirée avec trois indices opposés.",
+      "Écrire un effort contre un seuil sans nommer d'objet de marque.",
+      "Corriger un prompt où une traction est décrite avec un dos en avant."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Temps de stabilisation : la seconde invisible",
+     "objectif": "Intégrer les micro-ajustements, la respiration et le regard comme preuves de stabilisation après chaque transfert. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Les trois temps : saisir, corriger, tenir",
+      "Respiration et micro-bascule du bassin",
+      "Regard : fixer l'objet, puis le relever",
+      "Le coude qui recule d'un millimètre",
+      "Stabilisation courte, longue, interrompue",
+      "Décrire le temps sans ralentir la scène"
+     ],
+     "exercices": [
+      "Écrire une seconde de stabilisation en cinq observations.",
+      "Ajouter une micro-correction de poignet après un pas.",
+      "Supprimer un adverbe de facilité et le remplacer par un geste observable."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Quatre angles de vue : face, profil, trois quarts, dos",
+     "objectif": "Adapter la même charge à quatre caméras sans changer la mécanique du port, et écrire des prompts multi-vues cohérents. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "Face : symétrie, épaules, regard",
+      "Profil : angle du dos, genoux, distance au sternum",
+      "Trois quarts : le bonus de profondeur",
+      "Dos : omoplates, trapèzes, asymétrie cachée",
+      "La fiche de cohérence entre les vues",
+      "Prompts multi-vues et négatifs associés"
+     ],
+     "exercices": [
+      "Écrire quatre descriptions de 60 mots pour un même port L.",
+      "Construire une fiche de cohérence : point de contact, centre, appuis, angle du dos.",
+      "Repérer l'incohérence entre une vue de face et une vue de dos."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Catalogue L : quarante ports de fiction",
+   "chapitres": [
+    {
+     "numero": 19,
+     "titre": "L-001 à L-007 — Ports frontaux, deux mains, densité moyenne",
+     "objectif": "Livrer sept fiches complètes de personnages fictifs adultes, avec âge apparent, impression visée comme choix créatif, description trait par trait, prompt prêt à copier, prompt négatif et variantes de poids et de trajectoire. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "L-001 : caisse carton contre sternum, deux paumes",
+      "L-002 : sac de toile lourd, anses courtes",
+      "L-003 : rouleau de papier dense, prise en crochet",
+      "L-004 : glacière compacte, coudes en cadre",
+      "L-005 : panier métallique, poids bas",
+      "L-006 : paquet plat, poignets cassés",
+      "L-007 : bidon carré, épaules verrouillées"
+     ],
+     "exercices": [
+      "Pour chaque fiche, écrire le prompt prêt à copier en une phrase de 80 à 110 mots.",
+      "Ajouter deux variantes de poids et deux trajectoires par fiche.",
+      "Remplacer tout nom propre par une désignation de fiction adulte sans marque."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "L-008 à L-014 — Épaule unique, objets longs, asymétries nettes",
+     "objectif": "Livrer sept fiches où la charge repose sur une épaule, un flanc ou une hanche, avec compensations explicites et vocabulaire de prise précis. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "L-008 : valise rigide à la hanche droite",
+      "L-009 : long tube calé sous le bras",
+      "L-010 : sac en bandoulière diagonale",
+      "L-011 : carton mince sur épaule gauche",
+      "L-012 : outil long, coude comme butée",
+      "L-013 : sac de sport, épaule basse",
+      "L-014 : plateau calé contre le flanc"
+     ],
+     "exercices": [
+      "Décrire pour chaque fiche la hanche haute et la tête compensée.",
+      "Écrire le prompt négatif en excluant symétrie et redressement héroïque.",
+      "Proposer une variante de transfert d'épaule en trois temps."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "L-015 à L-021 — Ports au-dessus de la tête",
+     "objectif": "Livrer sept fiches de charges tenues au-dessus de la tête, avec verticalité, prises et stabilisation spécifiques. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "L-015 : caisse au-dessus, deux poignets dessous",
+      "L-016 : panneau plat, coudes en cadre",
+      "L-017 : ballon dense, doigts en crochet",
+      "L-018 : bobine, centre haut",
+      "L-019 : sac souple, bascule latérale",
+      "L-020 : barre courte, épaules verrouillées",
+      "L-021 : objet irrégulier, micro-corrections"
+     ],
+     "exercices": [
+      "Écrire la séquence monter, tenir, poser pour chaque fiche.",
+      "Ajouter une variante de trajectoire : montée directe ou montée en deux temps.",
+      "Contrôler que le centre commun reste au-dessus des appuis."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "L-022 à L-028 — Poussées, tractions, efforts contre résistance",
+     "objectif": "Livrer sept fiches de corps en poussée ou en traction, avec angle du tronc, appui des pieds et inertie de l'objet. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "L-022 : caisse poussée à deux mains, dos incliné",
+      "L-023 : chariot tiré, prise en crochet",
+      "L-024 : meuble poussé, épaules devant les hanches",
+      "L-025 : câble tendu, traction basse",
+      "L-026 : porte lourde, paume haute",
+      "L-027 : bac à roulettes, micro-correction du poignet",
+      "L-028 : charge poussée en montée, pied arrière"
+     ],
+     "exercices": [
+      "Écrire pour chaque fiche la direction de la force en une phrase.",
+      "Ajouter un prompt négatif excluant les postures de musculation spectaculaires.",
+      "Créer une variante de friction : sol lisse, sol rugueux, seuil."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "L-029 à L-034 — Instabilités, vent, pente, micro-corrections",
+     "objectif": "Livrer six fiches où l'environnement modifie le port : sol incliné, vent, objets qui glissent, corrections successives. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "L-029 : pente légère, genoux asymétriques",
+      "L-030 : coup de vent, tronc en contre-appui",
+      "L-031 : sac glissant, doigts qui reprennent",
+      "L-032 : sol instable, chevilles actives",
+      "L-033 : objets multiples, répartition changeante",
+      "L-034 : arrêt imprévu, stabilisation interrompue"
+     ],
+     "exercices": [
+      "Décrire trois micro-corrections par fiche : coude, poignet, bassin.",
+      "Écrire un prompt négatif sans catastrophe ni blessure.",
+      "Proposer deux variantes de trajectoire : déviation puis retour."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "L-035 à L-040 — Ports composites et index de cohérence",
+     "objectif": "Livrer six fiches combinant soulever, déplacer et poser, puis fermer le volume avec un index des prises, appuis et transferts. Cible de rédaction : 3 500 mots.",
+     "sections": [
+      "L-035 : soulever frontal, tourner, poser bas",
+      "L-036 : hanche, marche, dépôt sur étagère",
+      "L-037 : au-dessus de la tête, descente contrôlée",
+      "L-038 : poussée puis traction sur le même objet",
+      "L-039 : deux porteurs fictifs, répartition asymétrique",
+      "L-040 : port long, quatre angles, stabilisation finale",
+      "Index des prises, appuis et transferts"
+     ],
+     "exercices": [
+      "Rédiger chaque fiche avec son prompt, son négatif et ses variantes.",
+      "Construire l'index croisé L, prise, appui et angle de vue.",
+      "Vérifier que les quarante fiches restent des adultes fictifs et originaux."
+     ]
+    }
+   ]
+  }
+ ]
+}
