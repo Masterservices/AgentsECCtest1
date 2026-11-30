@@ -1,0 +1,593 @@
+{
+ "titre": "L'Horizon Penche",
+ "sous_titre": "Traité du roulis de caméra, de la certitude du spectateur et de 40 fiches R-001 à R-040 pour le plateau et la vidéo générée",
+ "bibliographie": [
+  {
+   "auteur": "André Bazin",
+   "titre": "Qu'est-ce que le cinéma ?",
+   "annee": "1958–1962",
+   "idee": "Le réalisme cinématographique repose sur la continuité de l'espace et le respect de la durée : le plan est une unité de croyance plutôt qu'un assemblage d'effets. Le sens naît de ce que le spectateur sent rester stable.",
+   "apport": "Nous retenons que le redressement doit sembler une correction du monde, non un trucage : la certitude revient parce que l'espace reste solide sous l'inclinaison."
+  },
+  {
+   "auteur": "Gilles Deleuze",
+   "titre": "L'Image-mouvement",
+   "annee": "1983",
+   "idee": "Le mouvement-image pense par le corps et le cadrage ; l'angle de prise n'est pas un décor mais une affection qui précède l'action. Le cadre est déjà une puissance avant d'être un enregistrement.",
+   "apport": "Le roulis est traité comme le passage de l'action au doute : l'inclinaison est une manière de penser du cadre avant d'être un geste de personnage."
+  },
+  {
+   "auteur": "Gilles Deleuze",
+   "titre": "L'Image-temps",
+   "annee": "1985",
+   "idee": "Quand l'action s'arrête, le temps se déplie en images-directes et en fausses continuités ; la perception devient elle-même suspecte. Le plan continue de penser après que le corps s'est tu.",
+   "apport": "La dérive lente en fin de plan et le roulis contrarié sont lus comme des images-temps : le cadre travaille encore quand le sujet adulte a cessé d'agir."
+  },
+  {
+   "auteur": "Jean Mitry",
+   "titre": "Esthétique et psychologie du cinéma",
+   "annee": "1963–1965",
+   "idee": "Le cinéma est à la fois langage et perception ; toute recherche formelle doit rendre compte de l'effet psychologique qu'elle produit chez le spectateur. La technique se juge à son effet ressenti.",
+   "apport": "Nous gardons la double exigence : mesurer l'écart en degrés et demander simultanément ce qu'il fait croire au spectateur."
+  },
+  {
+   "auteur": "Christian Metz",
+   "titre": "Le Signifiant imaginaire",
+   "annee": "1977",
+   "idee": "Le film ne montre pas seulement des objets : il organise un régime de croyance et d'identification perceptive. Le spectateur adhère à une scène avant de la comprendre.",
+   "apport": "L'inclinaison de l'horizon devient un signifiant de déséquilibre : nous documentons comment la certitude se déplace du monde vers le cadre."
+  },
+  {
+   "auteur": "Daniel Arijon",
+   "titre": "Grammar of the Film Language",
+   "annee": "1976",
+   "idee": "La grammaire filmique repose sur des relations spatiales précises entre axe, regard et direction ; le sens naît de la continuité des directions. Une rupture d'axe se lit immédiatement.",
+   "apport": "Nous empruntons cette rigueur de l'axe mais la retournons : ici c'est l'axe vertical qui est délibérément rompu, une seule fois, puis rétabli."
+  },
+  {
+   "auteur": "David Bordwell et Kristin Thompson",
+   "titre": "Film Art: An Introduction",
+   "annee": "1979",
+   "idee": "Les techniques de mise en scène — cadrage, mouvement, optique, montage — sont analysables comme des choix fonctionnels au service de la narration, et non comme des ornements.",
+   "apport": "Chaque fiche R-xxx relie un paramètre mesurable à une intention dramatique explicite, jamais à un simple effet décoratif."
+  },
+  {
+   "auteur": "Joseph V. Mascelli",
+   "titre": "The Five C's of Cinematography",
+   "annee": "1965",
+   "idee": "Camera angles, continuity, cutting, close-ups et composition forment un système de règles pratiques pour rendre le plan lisible et éviter la confusion spatiale.",
+   "apport": "Nous conservons le souci de lisibilité des verticales et des reflets, en ajoutant la règle de prudence : jamais plus de deux plans roulés de suite."
+  },
+  {
+   "auteur": "Steven D. Katz",
+   "titre": "Film Directing: Shot by Shot",
+   "annee": "1991",
+   "idee": "La mise en scène se pense d'abord en plans dessinés : le storyboard rend visibles les intentions avant le tournage et permet de corriger une idée sur le papier.",
+   "apport": "Nos fiches fonctionnent comme des storyboards verbiaux : mouvement, angle de départ, angle d'arrivée, vitesse et durée y sont notés avant l'image."
+  },
+  {
+   "auteur": "Bruce Block",
+   "titre": "The Visual Story",
+   "annee": "2001",
+   "idee": "La structure visuelle d'un film repose sur des contrastes hiérarchisés : espace, ligne, forme, ton, couleur, mouvement et rythme. Toute ligne dominante commande aux autres.",
+   "apport": "Le chapitre sur la hiérarchie des lignes s'appuie sur cette idée : quand l'horizon penche, toutes les autres lignes du cadre doivent obéir au même ordre."
+  },
+  {
+   "auteur": "Blain Brown",
+   "titre": "Cinematography: Theory and Practice",
+   "annee": "2002",
+   "idee": "Manuel complet qui relie lentilles, exposition, filtration et mouvements de caméra aux contraintes concrètes du plateau et de la postproduction.",
+   "apport": "Nous retenons la distinction entre mouvement réel de la tête et illusion d'optique, indispensable pour transcrire fidèlement le roulis en prompt IA."
+  },
+  {
+   "auteur": "Steven Ascher et Edward Pincus",
+   "titre": "The Filmmaker's Handbook",
+   "annee": "1984",
+   "idee": "Référence technique qui décrit le matériel, la prise de vue et la postproduction comme un continuum de décisions, du réglage au fichier final.",
+   "apport": "La partie matériel — tête avec axe de roulis, stabilisateur à inertie, drone incliné — suit cette logique : du geste de l'opérateur à la consigne de génération."
+  },
+  {
+   "auteur": "Kris Malkiewicz",
+   "titre": "Film Lighting",
+   "annee": "1986",
+   "idee": "Les éclairagistes expliquent la lumière comme une écriture : direction, qualité et continuité des ombres construisent la crédibilité du plan et du lieu.",
+   "apport": "Nous en tirons la règle anti-erreur : si le cadre tourne, les ombres et les reflets tournent avec lui, sinon l'illusion cesse immédiatement."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le cadre n'est jamais garant",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Pourquoi l'horizon fait foi",
+     "objectif": "Poser la thèse, situer l'ouvrage dans la collection « Travelling » et distinguer le roulis du pivot, du panoramique et de la translation (≈3 500 mots).",
+     "sections": [
+      "La thèse en une phrase : incliner l'horizon, c'est incliner la certitude",
+      "La collection « Travelling » : cent mouvements, une seule question d'emploi",
+      "Roulis, pivot, inclinaison : distinguer trois gestes voisins",
+      "Ce que le spectateur croit savoir avant le premier degré",
+      "Le plan comme contrat tacite de verticalité",
+      "L'architecture du livre : théorie, mesure, atlas de fiches"
+     ],
+     "exercices": [
+      "Décrire en 150 mots un plan où l'horizon reste droit malgré un désordre apparent dans l'image.",
+      "Repérer dans trois films vus récemment le seul plan qui ose pencher l'horizon, sans le nommer ni le juger.",
+      "Rédiger la phrase de thèse du lecteur : « Quand l'horizon penche, je crois... » et la commenter en dix lignes."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Anatomie d'un déséquilibre",
+     "objectif": "Recenser les cinq figures du roulis et montrer que chacune correspond à une durée de vie et à une intention distinctes (≈3 500 mots).",
+     "sections": [
+      "Les cinq figures du roulis et leur durée de vie",
+      "L'angle incliné maintenu : quand le cap devient un état",
+      "La bascule d'entrée puis le redressement : un aller-retour sans cassure",
+      "La dérive lente en fin de plan : le doute qui s'attarde",
+      "Le roulis contrarié : sujet droit, cadre qui tourne",
+      "Le redressement qui révèle un nouvel équilibre"
+     ],
+     "exercices": [
+      "Classer six situations fictives dans les cinq figures, en justifiant chaque classement par une phrase.",
+      "Écrire deux versions d'une même action : une avec cadre droit, une avec roulis contrarié.",
+      "Dessiner la ligne du haut et la ligne du bas d'un plan avant de dessiner les personnages."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Histoire courte d'un geste suspect",
+     "objectif": "Situer le roulis dans une généalogie prudente des pratiques de caméra sans anecdotes ni attributions hasardeuses (≈3 500 mots).",
+     "sections": [
+      "De la caméra portée à la caméra malade : une généalogie sans anecdote",
+      "Les cinémas expressionnistes et la ligne qui refuse d'être droite",
+      "Le plan subjectif et le droit de douter du réel",
+      "La caméra aérienne et l'inclinaison du paysage",
+      "La vidéo IA : un roulis sans opérateur ni fatigue",
+      "Pourquoi ce livre ne raconte pas une histoire du cinéma"
+     ],
+     "exercices": [
+      "Remplacer toute référence à un film par une description précise de ligne d'horizon.",
+      "Écrire un paragraphe sur un souvenir de caméra tenue à la main sans nommer d'œuvre.",
+      "Formuler une règle personnelle : dans quels cas vous interdisez formellement le roulis."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le lecteur, le spectateur, l'opérateur",
+     "objectif": "Installer un vocabulaire commun et expliquer comment lire une fiche avant d'en écrire une (≈3 500 mots).",
+     "sections": [
+      "Trois regards sur le même degré",
+      "Le vocabulaire de base : r0, r1, T et τ",
+      "L'intention avant le réglage",
+      "Sujet adulte fictif et situation originale : le protocole du livre",
+      "Comment lire une fiche R-xxx en huit champs",
+      "Ce que ce livre ne promet pas"
+     ],
+     "exercices": [
+      "Convertir une intention dramatique en une paire d'angles départ et arrivée.",
+      "Écrire une fiche miniature comportant les huit champs obligatoires.",
+      "Parmi trois situations proposées, retenir celle qui justifie un seul plan roulé et expliquer pourquoi."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — La mesure du doute",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Le degré comme unité de sens",
+     "objectif": "Faire du degré une unité dramatique et non un simple réglage technique (≈3 500 mots).",
+     "sections": [
+      "Pourquoi un degré n'est jamais un décor",
+      "Petites inclinaisons, grands effets : 2°, 5°, 12°",
+      "Mesurer sans instrument : la verticale de référence",
+      "Le seuil où l'œil corrige et le seuil où l'œil croit",
+      "Noter l'écart dans la fiche et dans le prompt",
+      "L'écart en miroir : gauche, droite et sens de la chute"
+     ],
+     "exercices": [
+      "Estimer cinq angles sur des images puis les vérifier au rapporteur.",
+      "Écrire la différence de sens entre +6° et −6° pour un même personnage adulte.",
+      "Construire une échelle personnelle de trois degrés significatifs et la justifier."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "La courbe en S : installer, tenir, corriger",
+     "objectif": "Expliquer la courbe angle(t) = r0 + (r1 − r0)(3τ² − 2τ³), τ = t/T, et la traduire en mots et en consignes (≈3 500 mots).",
+     "sections": [
+      "La formule angle(t) = r0 + (r1 − r0)(3τ² − 2τ³), avec τ = t/T",
+      "En mots : l'inclinaison s'installe, tient son cap, puis se corrige sans à-coup",
+      "Lire la dérivée : pourquoi la vitesse naît à zéro et meurt à zéro",
+      "La durée de tenue avant correction",
+      "Quand la courbe ment : accélération, à-coup et fausse douceur",
+      "Transcrire la courbe en consigne de plateau et en prompt IA"
+     ],
+     "exercices": [
+      "Calculer trois points de la courbe pour r0 = 0°, r1 = 8° et T = 2 s.",
+      "Écrire en une phrase la même courbe, d'abord pour un opérateur, ensuite pour un modèle IA.",
+      "Repérer dans un plan imaginé le moment exact où la tenue commence et le nommer."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Vitesse, durée, tenue",
+     "objectif": "Relier vitesse angulaire, durée totale et durée de tenue pour rendre chaque fiche exécutable (≈3 500 mots).",
+     "sections": [
+      "De la vitesse angulaire au ressenti",
+      "Vitesse en degrés par seconde : convertir la courbe en consigne",
+      "Durée totale, durée de bascule, durée de tenue",
+      "La correction comme second mouvement, non comme effacement",
+      "Le couple rapide et lent : quand la bascule contredit la durée",
+      "Le tableau de bord d'une fiche"
+     ],
+     "exercices": [
+      "Remplir le tableau de bord de trois fiches imaginées : r0, r1, °/s, T et tenue.",
+      "Comparer 12°/s sur 1 s et 3°/s sur 4 s en décrivant le ressenti.",
+      "Décider du moment précis où la correction devient visible pour le spectateur."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Erreurs de mesure et erreurs de lecture",
+     "objectif": "Identifier les cinq erreurs visuelles fréquentes et proposer une correction chiffrée à chacune (≈3 500 mots).",
+     "sections": [
+      "L'horizon qui bascule deux fois",
+      "Les immeubles qui penchent dans le mauvais sens",
+      "Les ombres incohérentes",
+      "Les reflets qui ne suivent pas la rotation",
+      "Le sujet qui tourne au lieu du cadre",
+      "La check-list de vérification avant validation"
+     ],
+     "exercices": [
+      "Diagnostiquer cinq plans décrits et proposer pour chacun une correction chiffrée.",
+      "Réécrire un prompt fautif en interdisant explicitement le pivot de tête et la translation.",
+      "Créer une grille d'auto-évaluation en six cases reprenant les six sections du chapitre."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Le cadrage, l'optique, la lumière",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "Les verticales des lieux fictifs",
+     "objectif": "Construire des décors imaginaires dont les verticales restent vérifiables même quand le cadre tourne (≈3 500 mots).",
+     "sections": [
+      "Un lieu inventé doit avoir une colonne vertébrale",
+      "Portes, fenêtres, lampadaires : les témoins de la verticale",
+      "Quand le décor penche avec le cadre et quand il résiste",
+      "L'horizon naturel et l'horizon architectural",
+      "Le grand angle et l'accentuation de l'inclinaison",
+      "Dessiner le lieu avant de pencher l'image"
+     ],
+     "exercices": [
+      "Décrire un lieu fictif avec trois verticales parfaitement repérables.",
+      "Remplacer un horizon de mer par un horizon de façade dans une fiche existante.",
+      "Vérifier la cohérence des verticales d'une fiche déjà rédigée et corriger les écarts."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Reflets, surfaces, ombres",
+     "objectif": "Imposer la règle des trois témoins : verticale, reflet et ombre doivent obéir à la même rotation (≈3 500 mots).",
+     "sections": [
+      "Le reflet est un témoin du cadre, pas du monde",
+      "Vitres, sols mouillés, écrans : trois pièges",
+      "L'ombre portée et la direction de la chute",
+      "La lumière qui reste droite dans un cadre penché",
+      "Le roulis contrarié face au miroir",
+      "La règle des trois témoins : verticale, reflet, ombre"
+     ],
+     "exercices": [
+      "Écrire la description d'un reflet qui tourne d'exactement 8° avec le cadre.",
+      "Corriger une scène où l'ombre reste verticale pendant une bascule de 10°.",
+      "Tester la règle des trois témoins sur un plan de nuit fictif."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Objectifs : grand angle, normale, longue",
+     "objectif": "Comprendre comment la focale accentue ou atténue la lecture de l'inclinaison (≈3 500 mots).",
+     "sections": [
+      "Ce que la focale fait à l'inclinaison perçue",
+      "Le grand angle qui accentue le roulis",
+      "La focale normale et l'effet minimal",
+      "La longue focale qui compresse le doute",
+      "Distorsion, lignes convergentes et faux roulis",
+      "Choisir l'optique en fonction de l'intention"
+     ],
+     "exercices": [
+      "Comparer le même 7° en 24 mm et en 85 mm en décrivant deux ressentis distincts.",
+      "Identifier un faux roulis causé par la perspective plutôt que par la rotation.",
+      "Justifier le choix d'optique de trois fiches de l'atlas."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Cadrer le déséquilibre",
+     "objectif": "Montrer que le redressement est une recomposition et qu'il révèle un nouvel équilibre, pas un simple retour en arrière (≈3 500 mots).",
+     "sections": [
+      "Le centre ne reste pas au centre quand le cadre tourne",
+      "Ligne du haut, ligne du bas : ce que le spectateur compte inconsciemment",
+      "Placer le sujet adulte dans un cadre incliné",
+      "Le redressement comme recomposition",
+      "Le nouvel équilibre après la correction",
+      "Le dernier plan doit prouver le premier"
+     ],
+     "exercices": [
+      "Repositionner un sujet dans un cadre à +10° en décrivant les nouveaux rapports de lignes.",
+      "Écrire la description du plan qui suit immédiatement le redressement.",
+      "Dessiner deux lignes de cadre et y placer trois repères de composition."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Les mains, la machine, le modèle",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Tête, stabilisateur, drone",
+     "objectif": "Décrire le matériel réel qui produit le roulis et en tirer des consignes vérifiables (≈3 500 mots).",
+     "sections": [
+      "La tête avec axe de roulis : le geste le plus propre",
+      "Le stabilisateur à inertie et la dérive lente",
+      "Le drone incliné et le risque de tout faire tourner",
+      "Réglages, butées et retour au zéro",
+      "Le plateau comme source de vérité pour le prompt",
+      "Ce que l'IA ne peut pas copier du plateau"
+     ],
+     "exercices": [
+      "Noter les réglages d'une tête pour une bascule de 0° à 9° en respectant la courbe du chapitre 6.",
+      "Décrire la dérive d'un stabilisateur en fin de plan sans dépasser 1°/s.",
+      "Écrire la consigne de retour au zéro pour un drone incliné."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "L'équivalent IA : rotation autour de l'axe optique",
+     "objectif": "Définir le roulis généré comme un seul degré de liberté, sans translation ni pivot de tête (≈3 500 mots).",
+     "sections": [
+      "Un seul degré de liberté autorisé",
+      "Rotation autour de l'axe optique seulement",
+      "Interdire la translation et le pivot de tête",
+      "Écrire la rotation dans un prompt lisible par un modèle",
+      "Le sujet reste droit, le cadre tourne : le cas contrarié",
+      "Vérifier le résultat image par image"
+     ],
+     "exercices": [
+      "Réécrire un prompt qui demandait une caméra tournant autour du personnage.",
+      "Formuler la même consigne en trois variantes de vocabulaire équivalentes.",
+      "Comparer un rendu conforme et un rendu avec pivot de tête en listant les différences."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Le prompt prêt à copier",
+     "objectif": "Donner le gabarit en huit champs qui transforme une fiche en prompt directement utilisable (≈3 500 mots).",
+     "sections": [
+      "La structure en huit champs d'une fiche",
+      "Mouvement, angles, vitesse, durée : le bloc technique",
+      "Sujet adulte fictif et intention : le bloc dramatique",
+      "Cadrage, optique, lumière : le bloc visuel",
+      "Le prompt négatif comme garde-fou",
+      "Copier, coller, adapter sans trahir la fiche"
+     ],
+     "exercices": [
+      "Composer un prompt complet à partir d'une fiche donnée en respectant les huit champs.",
+      "Découper un prompt en trois blocs puis les réordonner correctement.",
+      "Supprimer toute ambiguïté du mot « bascule » dans un prompt."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Le prompt négatif",
+     "objectif": "Figer la phrase négative obligatoire et expliquer chaque interdiction (≈3 500 mots).",
+     "sections": [
+      "Interdire le roulis résiduel dans les plans suivants",
+      "Interdire le zoom",
+      "Interdire les mineurs",
+      "Interdire les logos",
+      "Interdire translation, pivot de tête et double bascule",
+      "La phrase négative complète, prête à copier"
+     ],
+     "exercices": [
+      "Composer la phrase négative intégrale en une seule ligne.",
+      "Repérer les oublis dans quatre prompts négatifs proposés.",
+      "Adapter le négatif à un plan sans personnage visible."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — La prudence comme grammaire",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Le roulis est un moment, pas un style",
+     "objectif": "Défendre une esthétique de la retenue : le roulis reste réservé au déséquilibre (≈3 500 mots).",
+     "sections": [
+      "Réserver le roulis aux moments de déséquilibre",
+      "La règle des deux plans maximum",
+      "Quand on penche tout, rien ne penche plus",
+      "Le plan droit qui suit fait partie du roulis",
+      "L'économie du degré",
+      "Dire non à une belle image"
+     ],
+     "exercices": [
+      "Réécrire une séquence de cinq plans roulés en deux plans roulés et un plan droit.",
+      "Justifier l'abstention dans trois situations où l'effet serait tentant.",
+      "Écrire une phrase de refus argumentée en cinq mots ou moins."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Enchaîner, ou ne pas enchaîner",
+     "objectif": "Organiser le montage d'un déséquilibre sans jamais dépasser deux plans consécutifs inclinés (≈3 500 mots).",
+     "sections": [
+      "La continuité d'un déséquilibre",
+      "Premier plan roulé, deuxième plan roulé, troisième plan droit",
+      "Le raccord dans l'inclinaison",
+      "Le raccord dans le redressement",
+      "Le roulis contrarié entre deux plans droits",
+      "La carte de séquence en trois cases"
+     ],
+     "exercices": [
+      "Dessiner une carte de séquence respectant strictement la règle des deux plans.",
+      "Remplacer un troisième plan roulé par un plan droit révélateur.",
+      "Écrire le raccord entre +9° et 0° en une ligne de montage."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "L'intention avant l'angle",
+     "objectif": "Fonder chaque inclinaison sur une intention courte et sur des situations originales mettant en scène des adultes fictifs (≈3 500 mots).",
+     "sections": [
+      "La question posée au plan : que doit croire le spectateur ?",
+      "Le déséquilibre du personnage adulte",
+      "Situations originales : refuser le cliché du cube qui tombe",
+      "L'intention comme phrase courte",
+      "Quand l'angle sert le récit et quand il le décor",
+      "Le journal d'intentions"
+     ],
+     "exercices": [
+      "Écrire trois intentions originales en une ligne chacune.",
+      "Remplacer un cliché visuel par une situation inédite de la vie adulte.",
+      "Apparier une intention et une courbe d'angle en justifiant le choix."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Diriger, vérifier, assumer",
+     "objectif": "Donner un flux de travail complet de la note d'intention au rendu validé, sans prétendre à un avis médical, juridique ou fiscal (≈3 500 mots).",
+     "sections": [
+      "Le conducteur de plan en une page",
+      "Vérification des huit champs avant génération",
+      "Vérification des cinq erreurs après génération",
+      "Le droit de corriger le modèle",
+      "La trace écrite des décisions",
+      "Ce que ce livre n'est pas : un avis médical, juridique ou fiscal personnalisé"
+     ],
+     "exercices": [
+      "Créer sa grille de validation personnelle en deux colonnes : avant et après.",
+      "Documenter une correction apportée à un rendu IA en cinq lignes.",
+      "Rédiger une note d'intention d'une page pour une fiche R-xxx."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — Atlas des fiches R-001 à R-040",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "R-001 à R-010 — Installer le cap",
+     "objectif": "Décliner dix fiches de bascule d'entrée et d'angle incliné maintenu avec tous les champs requis (≈3 500 mots).",
+     "sections": [
+      "Règles de lecture de l'atlas : huit champs par fiche",
+      "Fiches R-001 à R-003 : bascule d'entrée courte",
+      "Fiches R-004 à R-006 : angle incliné maintenu",
+      "Fiches R-007 à R-008 : tenue longue avant correction",
+      "Fiches R-009 à R-010 : bascule puis redressement complet",
+      "Gabarit de prompt et négatif communs aux dix fiches"
+     ],
+     "exercices": [
+      "Fiche R-001 — mouvement : bascule d'entrée ; r0 = 0°, r1 = +6°, 12°/s, bascule 0,5 s puis tenue 2,5 s ; sujet : Nora, traductrice adulte, dans un hall de gare fictif ; intention : faire douter la phrase avant qu'elle soit dite ; prompt prêt à copier : gabarit du chapitre 15 avec ces valeurs ; prompt négatif : phrase intégrale du chapitre 16, avec interdiction du roulis résiduel, du zoom, des mineurs et des logos.",
+      "Fiche R-002 — mouvement : bascule d'entrée ; r0 = 0°, r1 = −5°, 10°/s, 0,5 s puis tenue 3 s ; sujet : Amine, géomètre adulte, penché sur un plan ; intention : le tracé paraît faux avant d'être vrai ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-003 — mouvement : bascule d'entrée ; r0 = 0°, r1 = +8°, 16°/s, 0,5 s ; sujet : Salma, restauratrice adulte, redressant une chaise ; intention : le geste du meuble répond au geste du cadre ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-004 — mouvement : angle incliné maintenu ; +7°, 0°/s pendant 4 s ; sujet : Ilyes, architecte adulte, dans un bureau vide ; intention : l'attente devient une certitude penchée ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-005 — mouvement : angle incliné maintenu ; −9°, 0°/s, 3,5 s ; sujet : Clara, horlogère adulte, face à une pendule ; intention : l'heure paraît soudain suspecte ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-006 — mouvement : angle incliné maintenu ; +4°, 0°/s, 5 s ; sujet : Marc, pêcheur adulte, sur un quai fictif ; intention : le calme garde une faille ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-007 — mouvement : tenue longue ; +12°, 0°/s, 6 s ; sujet : Leïla, cartographe adulte, devant une carte murale ; intention : la carte finit par imposer sa pente ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-008 — mouvement : tenue puis correction partielle ; +10° à +3°, courbe du chapitre 6, T = 5 s ; sujet : Sami, imprimeur adulte, alignant des épreuves ; intention : l'ordre revient par degrés ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-009 — mouvement : bascule puis redressement ; 0° à +11° à 14°/s sur 0,8 s, tenue 2 s, retour 0° à 11°/s sur 1 s, T = 3,8 s ; sujet : Elsa, chimiste adulte, versant un liquide ; intention : l'expérience hésite puis se stabilise ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-010 — mouvement : bascule puis redressement ; 0° à −7° à 9°/s, tenue 3 s, retour 0° sur 4 s ; sujet : Farid, libraire adulte, rangeant un rayon ; intention : le rangement révèle un autre ordre ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Pour les dix fiches, compléter les champs « prompt prêt à copier » et « prompt négatif » en recopiant le gabarit du chapitre 15 et la phrase du chapitre 16, sans oublier l'interdiction du roulis résiduel, du zoom, des mineurs et des logos."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "R-011 à R-020 — La dérive et le contrarié",
+     "objectif": "Décliner dix fiches de dérive lente, de roulis contrarié et de redressement révélateur (≈3 500 mots).",
+     "sections": [
+      "Fiches R-011 à R-013 : dérive lente en fin de plan",
+      "Fiches R-014 à R-016 : roulis contrarié, sujet adulte droit",
+      "Fiches R-017 à R-018 : redressement révélateur",
+      "Fiches R-019 à R-020 : dérive après correction et aveu du cadre",
+      "Le suivi des reflets dans le cas contrarié",
+      "Négatif commun : pas de pivot ni de translation"
+     ],
+     "exercices": [
+      "Fiche R-011 — mouvement : dérive lente ; +2° à +5° sur 6 s, 0,5°/s ; sujet : Jeanne, bibliothécaire adulte, rangeant des fiches ; intention : le doute s'attarde après l'action ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-012 — mouvement : dérive lente ; −3° à −7° sur 5 s, 0,8°/s ; sujet : Karim, météorologue adulte, lisant un graphique ; intention : la prévision se dérobe ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-013 — mouvement : dérive lente ; +6° à +9° sur 7 s, 0,43°/s ; sujet : Inès, couturière adulte, tirant un fil ; intention : le fil tire l'image ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-014 — mouvement : roulis contrarié ; cadre 0° à +10° à 12°/s sur 0,85 s puis tenue 2 s, sujet maintenu droit ; sujet : Théo, danseur adulte, immobile ; intention : le monde tourne, pas le corps ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-015 — mouvement : roulis contrarié ; cadre 0° à −8° à 8°/s sur 1 s, T = 4 s, sujet droit ; sujet : Mina, acrobate adulte, en appui ; intention : l'équilibre du corps devient une protestation ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-016 — mouvement : contrarié avec miroir ; cadre +9°, reflet solidaire, sujet droit ; sujet : Paul, miroitier adulte ; intention : le reflet trahit le cadre ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-017 — mouvement : redressement révélateur ; +12° à 0° à 6°/s sur 2 s ; sujet : Nadia, ingénieure adulte ; intention : l'équilibre découvre une porte ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-018 — mouvement : redressement sans retour à zéro ; +8° à −2° à 5°/s sur 2 s ; sujet : Victor, arpenteur adulte ; intention : nouvel équilibre, non retour en arrière ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-019 — mouvement : dérive après redressement ; 0° à +3° sur 3 s ; sujet : Hélène, régisseuse adulte ; intention : la certitude revenue se met à douter encore ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-020 — mouvement : contrarié puis aveu ; 0° à −10° à 10°/s, tenue 2 s, retour 0° sur 1,5 s ; sujet : Bruno, machiniste adulte ; intention : le cadre avoue son mensonge ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Pour les dix fiches, vérifier que le reflet tourne avec le cadre et que le sujet adulte ne pivote jamais, puis recopier le prompt négatif intégral."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "R-021 à R-030 — Optique, reflets, grand angle",
+     "objectif": "Décliner dix fiches où focale, reflets, ombres et drone modifient la lecture de l'inclinaison (≈3 500 mots).",
+     "sections": [
+      "Fiches R-021 à R-024 : comparaisons de focales",
+      "Fiches R-025 à R-026 : reflets de vitrine et sol mouillé",
+      "Fiche R-027 : ombres cohérentes",
+      "Fiche R-028 : verticales de ville fictive",
+      "Fiche R-029 : faux roulis par perspective",
+      "Fiche R-030 : drone incliné sans translation"
+     ],
+     "exercices": [
+      "Fiche R-021 — mouvement : bascule grand angle 24 mm ; 0° à +9°, 9°/s sur 1 s puis tenue ; sujet : Alice, photographe adulte ; intention : l'objectif amplifie la pente ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-022 — mouvement : maintenu grand angle 20 mm ; −10°, 0°/s, 4 s ; sujet : Omar, vendeur adulte dans une galerie fictive ; intention : les façades paraissent tomber ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-023 — mouvement : bascule 35 mm ; +6°, 7°/s, 0,85 s ; sujet : Élise, conservatrice adulte ; intention : inclinaison discrète, doute discret ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-024 — mouvement : bascule 85 mm ; +6°, 7°/s, 0,85 s ; sujet : Rémi, portraitiste adulte ; intention : même angle, doute compressé ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-025 — mouvement : rotation +8° avec reflets de vitrine solidaires ; sujet : Sarah, vitrinière adulte ; intention : le reflet confirme la rotation ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-026 — mouvement : rotation sur sol mouillé avec correction du reflet retardataire ; sujet : Tom, technicien adulte sur une place fictive ; intention : montrer la correction d'un reflet récalcitrant ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-027 — mouvement : bascule −7° avec ombres cohérentes ; sujet : Lucie, sculptrice adulte ; intention : la lumière obéit au cadre ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-028 — mouvement : maintenu +11° avec immeubles fictifs penchant dans le bon sens ; sujet : Hakim, urbaniste adulte ; intention : la ville entière adhère à la pente ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-029 — mouvement : faux roulis par lignes convergentes, à éviter explicitement ; sujet : Zoé, décoratrice adulte ; intention : distinguer perspective et rotation vraie ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-030 — mouvement : drone incliné 0° à +10°, translation interdite ; sujet : Nils, pilote adulte ; intention : le paysage tourne, le point de vue ne bouge pas ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Pour les dix fiches, annoter la focale, contrôler la règle des trois témoins et interdire toute translation dans le prompt négatif."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "R-031 à R-040 — Matériel, IA, prudence",
+     "objectif": "Décliner les dix dernières fiches, du plateau à l'IA, et refermer le livre sur le nouvel équilibre (≈3 500 mots).",
+     "sections": [
+      "Fiches R-031 à R-033 : tête, stabilisateur, drone",
+      "Fiches R-034 à R-037 : équivalent IA et garde-fous",
+      "Fiche R-038 : respect de la règle des deux plans",
+      "Fiche R-039 : redressement révélateur final",
+      "Fiche R-040 : synthèse et fermeture",
+      "Table finale des 40 fiches et index des paramètres"
+     ],
+     "exercices": [
+      "Fiche R-031 — mouvement : tête avec axe de roulis ; 0° à +5°, 5°/s sur 1 s ; sujet : Ada, régleuse adulte ; intention : geste propre, sans à-coup ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-032 — mouvement : stabilisateur à inertie, dérive ; 0° à +4° sur 5 s, 0,8°/s ; sujet : Noé, opérateur adulte ; intention : la fatigue de la main devient doute ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-033 — mouvement : drone incliné ; −8° maintenu 3 s puis retour 0° ; sujet : Lya, topographe adulte ; intention : le survol devient une inclination du monde ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-034 — mouvement : IA, rotation autour de l'axe optique seul ; +7° maintenu ; sujet : Sonia, éditrice adulte ; intention : transcrire le plateau sans translation ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-035 — mouvement : IA contrariée ; cadre +10°, sujet adulte droit ; sujet : Boris, mime adulte ; intention : le cadre tourne, le corps témoigne ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-036 — mouvement : IA avec interdiction du roulis résiduel au plan suivant ; sujet : Maya, monteuse adulte ; intention : le plan droit reste droit ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-037 — mouvement : IA avec interdiction du zoom, des mineurs et des logos ; sujet : Riad, graphiste adulte ; intention : sécuriser la génération ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-038 — mouvement : deux plans roulés maximum puis plan droit ; sujet : Fanny, réalisatrice adulte ; intention : respecter la règle de prudence ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-039 — mouvement : redressement révélateur final ; +12° à 0° à 4°/s sur 3 s ; sujet : Georges, menuisier adulte ; intention : nouvel équilibre après la correction ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Fiche R-040 — mouvement : synthèse ; 0° à −6° à 8°/s, tenue 4 s, retour 0° à 6°/s, T = 5,75 s ; sujet : Camille, écrivaine adulte ; intention : l'horizon penche, la certitude revient, le livre se ferme ; prompt prêt à copier : gabarit du chapitre 15 ; prompt négatif : chapitre 16 intégral.",
+      "Dresser la table finale des 40 fiches : numéro, mouvement, r0, r1, °/s, durée, tenue, sujet adulte, intention, et confirmer que chaque fiche possède son prompt et son négatif."
+     ]
+    }
+   ]
+  }
+ ]
+}
