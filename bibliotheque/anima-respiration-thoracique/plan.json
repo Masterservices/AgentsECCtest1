@@ -1,0 +1,556 @@
+{
+ "titre": "La Respiration Visible",
+ "sous_titre": "Atlas du thorax et du souffle pour personnages fictifs — vocabulaire, fiches T et prompts pour l’IA générative (collection Anima)",
+ "bibliographie": [
+  {
+   "auteur": "Donna Farhi",
+   "titre": "The Breathing Book",
+   "annee": "1996",
+   "idee": "La respiration y est appréhendée comme une conscience du mouvement du corps, dans une continuité douce entre souffle et posture.\nLe livre propose un vocabulaire sensible du ressenti plutôt qu'une mécanique froide.",
+   "apport": "Nous gardons la continuité souffle–posture et le lexique sensoriel, mais nous le convertissons en signes visibles pour un personnage fictif, sans consigne de santé."
+  },
+  {
+   "auteur": "James Nestor",
+   "titre": "Breath: The New Science of a Lost Art",
+   "annee": "2020",
+   "idee": "Le souffle est présenté comme une fonction ancienne, reliant nez, cage thoracique et rythme.\nL'ouvrage insiste sur la variabilité du rythme et sur la différence entre respiration nasale et buccale.",
+   "apport": "Nous retenons l'idée de variabilité rythmique et le vocabulaire des volumes, en écartant toute recommandation personnelle de santé."
+  },
+  {
+   "auteur": "Blandine Calais-Germain",
+   "titre": "Anatomy of Movement",
+   "annee": "1993",
+   "idee": "L'anatomie est expliquée par le mouvement et l'observation de surface, pas par la seule nomenclature.\nLe corps est décrit en leviers, plans et axes directement lisibles dans une posture.",
+   "apport": "Nous empruntons la méthode « voir avant de nommer » pour côtes, sternum et clavicules, sans recopier ses schémas ni ses formulations."
+  },
+  {
+   "auteur": "Frank Thomas et Ollie Johnston",
+   "titre": "The Illusion of Life: Disney Animation",
+   "annee": "1981",
+   "idee": "Les principes d'animation donnent au mouvement une grammaire de durées, d'anticipation et de suivi.\nIls montrent qu'un petit décalage de timing suffit à rendre une action lisible et vivante.",
+   "apport": "Nous transférons timing et suivi au thorax : retard d'une épaule, rebond du sternum, micro-pause avant l'expiration."
+  },
+  {
+   "auteur": "Richard Williams",
+   "titre": "The Animator's Survival Kit",
+   "annee": "2001",
+   "idee": "Le dessin animé est traité comme une écriture de gestes, avec une attention au poids et à l'à-propos.\nL'ouvrage encourage à construire le mouvement à partir d'observations courtes et répétées.",
+   "apport": "Nous en retenons le travail par essais rapides de cycles respiratoires et la hiérarchie entre mouvement principal et micro-mouvement."
+  },
+  {
+   "auteur": "Ed Hooks",
+   "titre": "Acting for Animators",
+   "annee": "2000",
+   "idee": "L'acteur est abordé comme un être qui agit dans une circonstance, avec des intentions visibles.\nLa performance naît de choix précis plutôt que d'une démonstration d'émotion.",
+   "apport": "Nous transformons l'intention en « impression visée » explicite, chaque fiche T devenant un choix créatif et non un jugement."
+  },
+  {
+   "auteur": "Eric Goldberg",
+   "titre": "Character Animation Crash Course!",
+   "annee": "2008",
+   "idee": "Le contraste entre économie du trait et véhémence du geste y est systématiquement exploité.\nLes personnages sont définis par des habitudes de mouvement minuscules et répétables.",
+   "apport": "Nous retenons l'idée de signature respiratoire : un même personnage garde son amplitude et son décalage d'une scène à l'autre."
+  },
+  {
+   "auteur": "Kristin Linklater",
+   "titre": "Freeing the Natural Voice",
+   "annee": "1976",
+   "idee": "La voix est reliée au flux de l'air et à la liberté du corps, dans une pédagogie progressive.\nL'ouvrage distingue la sensation interne du son produit.",
+   "apport": "Nous gardons la distinction entre ressenti interne et trace visible, sans exercices vocaux ni conseils thérapeutiques."
+  },
+  {
+   "auteur": "Andrew Loomis",
+   "titre": "Figure Drawing for All It's Worth",
+   "annee": "1943",
+   "idee": "Le corps est construit à partir de masses simples, de proportions et de volumes devinés sous la surface.\nLa lumière sert à révéler la structure plutôt qu'à la décorer.",
+   "apport": "Nous utilisons le volume comme outil de description du thorax : caisson, arcs, creux, sans imitation de style."
+  },
+  {
+   "auteur": "Kimon Nicolaïdes",
+   "titre": "The Natural Way to Draw",
+   "annee": "1941",
+   "idee": "Le geste doit être appris par l'observation directe et la mémoire du mouvement avant le contour.\nLe dessin est une suite d'essais vivants plutôt qu'une copie d'image.",
+   "apport": "Nous préconisons des exercices d'observation de souffle sur mannequin ou silhouette fictive, jamais sur une personne réelle."
+  },
+  {
+   "auteur": "Betty Edwards",
+   "titre": "Drawing on the Right Side of the Brain",
+   "annee": "1979",
+   "idee": "Le dessin est présenté comme un acte de perception : percevoir les relations d'abord, les étiquettes ensuite.\nLe changement de regard suffit à rendre visible ce que l'on croyait connaître.",
+   "apport": "Nous appliquons ce renversement au thorax : mesurer l'écart entre côtes et épaules avant de dire « calme » ou « tendu »."
+  },
+  {
+   "auteur": "Declan Donnellan",
+   "titre": "The Actor and the Target",
+   "annee": "2005",
+   "idee": "Le jeu est décrit comme une attention portée à une cible extérieure plutôt qu'à une émotion à produire.\nLe corps suit cette attention avec une précision discrète.",
+   "apport": "Nous en gardons la prudence : une respiration est décrite par ce qu'elle fait, pas par ce qu'elle « prouve » sur un caractère."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Lire la cage : anatomie observable et vocabulaire",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le thorax comme volume visible, pas comme diagnostic",
+     "objectif": "Cible 3 500 mots : installer un regard descriptif sur la cage thoracique et poser la règle d'or du livre : décrire ce qui bouge, jamais juger une personne réelle.",
+     "sections": [
+      "Le périmètre du regard : clavicules, sternum, arcs costaux, creux sous-costal",
+      "Planes de surface et plans profonds : ce que l'œil peut voir d'une structure cachée",
+      "Vocabulaire de base : expansion, soulèvement, retrait, tension, relâchement",
+      "Ce que l'œil voit et ce que l'IA doit recevoir : traduire une perception en mots",
+      "Interdit du diagnostic : l'impression est un choix d'écriture, pas une conclusion",
+      "La fiche T comme unité de travail du livre"
+     ],
+     "exercices": [
+      "Décrire en dix phrases une silhouette fictive en train d'inspirer, sans utiliser de mot d'émotion.",
+      "Transformer trois jugements (« il est nerveux », « elle est calme », « il se retient ») en trois descriptions purement visibles.",
+      "Relever sur un mannequin de bois ou une statuette les cinq repères : sternum, clavicules, côtes hautes, côtes basses, creux sous-costal.",
+      "Rédiger une mini-fiche T d'entraînement avec âge apparent fictif et impression visée assumée comme choix créatif."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Côtes, sternum, clavicules : la mécanique décrite sans jargon",
+     "objectif": "Cible 3 500 mots : donner au lecteur un lexique précis des leviers visibles du thorax, utilisable directement dans un prompt.",
+     "sections": [
+      "Arcs costaux et ombre portée : lire l'écartement latéral",
+      "Le sternum : avancée, recul, bascule et contre-bascule",
+      "Les clavicules comme leviers d'épaule",
+      "L'espace intercostal comme signe graphique",
+      "Dictionnaire des amplitudes : effleuré, discret, franc, ample",
+      "Du mouvement au mot : trois verbes pour décrire un seul déplacement"
+     ],
+     "exercices": [
+      "Écrire quatre variantes d'une même expiration en changeant seulement le verbe principal : rentrer, se resserrer, s'aplatir, se poser.",
+      "Décrire le sternum à trois amplitudes différentes sans jamais parler de santé ni de bien-être.",
+      "Composer un prompt de dix mots où le sternum, une côte et une clavicule sont tous les trois actifs."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Épaules : élévation, abaissement, retenue",
+     "objectif": "Cible 3 500 mots : rendre lisible la participation des épaules au cycle respiratoire, du haussement franc au micro-retard.",
+     "sections": [
+      "Hauteur des épaules et ligne des trapèzes",
+      "Montée synchronisée et montée décalée",
+      "Épaules suspendues et épaules posées",
+      "Le piège du haussement réflexe : quand l'épaule devance la côte",
+      "Vocabulaire : hausser, pointer, libérer, alourdir, retenir",
+      "Micro-tremblement de l'épaule : du frémissement à la secousse"
+     ],
+     "exercices": [
+      "Écrire un cycle où l'épaule gauche monte deux temps avant la droite, puis inverser le décalage.",
+      "Décrire une épaule qui descend en retard sur l'expiration, en trois phrases maximum.",
+      "Créer deux prompts opposés : épaules suspendues / épaules posées, en gardant le même thorax."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Ventre et ceinture : la contre-partie du souffle",
+     "objectif": "Cible 3 500 mots : intégrer la participation abdominale comme contrepoint visible du mouvement thoracique, sans en faire une règle universelle.",
+     "sections": [
+      "Ventre qui accompagne et ventre qui résiste",
+      "La ligne de ceinture comme repère de lecture",
+      "Le diaphragme évoqué par une image, jamais par une consigne",
+      "Creux sous-costal et plis de vêtement",
+      "Amplitudes ventrales : gonflé, retenu, rentré, à peine esquissé",
+      "Couplage haut et bas : qui mène, qui suit, qui refuse de suivre"
+     ],
+     "exercices": [
+      "Décrire un thorax qui s'ouvre pendant que le ventre reste immobile, puis le contraire.",
+      "Écrire trois phrases où la ceinture sert unique repère de progression du souffle.",
+      "Construire un prompt avec priorités explicites : coffre d'abord, ventre en second plan."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Angles de vue et lisibilité : face, profil, trois quarts",
+     "objectif": "Cible 3 500 mots : choisir le point de vue qui rend le mouvement respiratoire le plus lisible selon l'effet visé.",
+     "sections": [
+      "Face : symétrie apparente et micro-asymétries",
+      "Profil : la profondeur du sternum et l'avancée des côtes",
+      "Trois quarts : le compromis le plus riche pour le thorax",
+      "Vues hautes et vues basses : ce que la perspective révèle ou cache",
+      "Ombre, lumière et lecture du relief costal",
+      "Choisir l'angle selon l'impression visée, pas selon l'habitude"
+     ],
+     "exercices": [
+      "Décrire le même cycle respiratoire successivement de face, de profil et en trois quarts.",
+      "Identifier dans une vue de profil le seul signe qui prouve que le sternum avance.",
+      "Rédiger un prompt où l'angle est précisé avant l'émotion : « vue de trois quarts, voir l'écartement des côtes ».",
+      "Comparer deux versions d'une même fiche T : une avec épaules masquées, une avec épaules visibles."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Le cycle : inspiration, expiration, durée",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Le cycle inspiration-expiration comme phrase",
+     "objectif": "Cible 3 500 mots : traiter le souffle comme une unité narrative complète avec ouverture, bascule, chute et virgule finale.",
+     "sections": [
+      "Anatomie d'un cycle : ouverture, plateau, bascule, retour",
+      "Le point de bascule : l'instant imperceptible où le sens s'inverse",
+      "Inspiration silencieuse et expiration visuellement sonore",
+      "Durées relatives : trois-deux, deux-trois, quatre-quatre",
+      "La fin d'expiration comme virgule avant le cycle suivant",
+      "Écrire un cycle entier en une seule phrase française"
+     ],
+     "exercices": [
+      "Écrire douze cycles en une phrase chacun, avec des durées relatives différentes.",
+      "Repérer et nommer le point de bascule dans trois descriptions déjà écrites.",
+      "Créer un prompt où la durée de l'expiration est explicitement supérieure à celle de l'inspiration."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Inspiration : expansion des côtes",
+     "objectif": "Cible 3 500 mots : détailler l'inspiration comme expansion latérale, antéro-postérieure et ascendante du thorax.",
+     "sections": [
+      "Ouverture latérale : les arcs costaux s'écartent",
+      "Ouverture antéro-postérieure : le sternum gagne en profondeur",
+      "Le sternum qui avance sans se lever",
+      "Le haut qui monte avant le bas",
+      "Inspiration haute, moyenne, basse : trois descriptifs, non trois prescriptions",
+      "Vocabulaire : s'élargir, s'arquer, s'ouvrir, se tendre, se gonfler"
+     ],
+     "exercices": [
+      "Décrire une inspiration uniquement par l'écartement des côtes, sans mot pour les épaules.",
+      "Écrire une version « haute » et une version « basse » du même personnage fictif.",
+      "Composer un prompt où l'ordre des signes est : côtes, sternum, clavicules, ventre."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Expiration : retour, creux, abandon",
+     "objectif": "Cible 3 500 mots : faire de l'expiration un mouvement actif de retour et de creusement, distinct d'une simple absence d'inspiration.",
+     "sections": [
+      "Retour des arcs costaux vers l'axe du corps",
+      "Le sternum qui rentre et se repositionne",
+      "Le creux intercostal qui se prononce",
+      "L'épaule qui descend en retard sur la cage",
+      "La dernière expiration avant le calme",
+      "Vocabulaire : se vider, se resserrer, s'aplatir, se poser, se refermer"
+     ],
+     "exercices": [
+      "Écrire une expiration en cinq temps, du creux sous-costal jusqu'au bout des épaules.",
+      "Décrire le même retour de côtes à trois amplitudes : à peine, nettement, largement.",
+      "Rédiger un prompt négatif qui interdit l'immobilité totale du thorax pendant l'expiration."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Le rythme lent",
+     "objectif": "Cible 3 500 mots : rendre la lenteur perceptible par des durées relatives, des plateaux et des micro-pauses plutôt que par des adjectifs vagues.",
+     "sections": [
+      "Compter sans chiffres : la durée suggérée par la route du mouvement",
+      "Longueur du plateau inspiratoire",
+      "Expiration en fil tendu",
+      "Micro-pauses entre deux cycles",
+      "Rythme lent et posture droite : un choix de composition",
+      "Éviter la solennité : la lenteur ordinaire du personnage fictif"
+     ],
+     "exercices": [
+      "Écrire un cycle lent sans employer les mots « lent », « calme » ni « paisible ».",
+      "Ajouter une micro-pause de deux temps à un cycle déjà écrit et observer le changement d'impression.",
+      "Construire trois prompts de rythme lent : plateau long, expiration longue, pause finale longue."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Le rythme rapide et le souffle court",
+     "objectif": "Cible 3 500 mots : décrire la respiration rapide comme une succession de cycles réduits, avec ses décalages et ses contradictions internes.",
+     "sections": [
+      "Cycles courts et superficiels : la cage à peine ouverte",
+      "Le thorax qui travaille sans bruit",
+      "L'épaule qui suit trop vite la côte",
+      "Le ventre qui ne suit pas le haut",
+      "Récupération en deux temps après une série courte",
+      "Vocabulaire : rapide, haché, effleuré, pressé, saccadé"
+     ],
+     "exercices": [
+      "Écrire une série de six cycles courts avec une seule variation d'amplitude sur le dernier.",
+      "Décrire un souffle court où les épaules montent alors que le sternum recule déjà.",
+      "Rédiger un prompt où la rapidité est indiquée par la répétition, pas par l'adjectif « essoufflé »."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Modulations : soupir, effort, rire, sanglot, finale",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "Le soupir",
+     "objectif": "Cible 3 500 mots : construire le soupir comme une expiration qui déborde une inspiration trop pleine, sans psychologie imposée.",
+     "sections": [
+      "Déclencheur visuel : ce qui change juste avant le soupir",
+      "L'inspiration qui déborde le cadre thoracique",
+      "L'expiration longue et tombante",
+      "Épaules qui cèdent après les côtes",
+      "Le visage secondaire : le thorax reste le sujet",
+      "Soupir retenu et soupir rendu : deux amplitudes"
+     ],
+     "exercices": [
+      "Écrire un soupir en deux mouvements seulement : débordement, chute.",
+      "Décrire un soupir retenu où seule la côte basse trahit la sortie de l'air.",
+      "Composer un prompt où l'expiration est plus longue que l'inspiration dans un rapport net."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "L'effort contenu",
+     "objectif": "Cible 3 500 mots : rendre visible un thorax qui se verrouille et retient son mouvement, sans jamais donner de consigne sportive ou médicale.",
+     "sections": [
+      "La cage qui se verrouille autour du sternum",
+      "Le sternum immobile malgré l'envie de bouger",
+      "Les côtes hautes tendues, les côtes basses retenues",
+      "Le ventre durci sous la ceinture",
+      "Micro-tremblement et micro-glissement du haut du torse",
+      "Vocabulaire : retenir, verrouiller, comprimer, tenir, serrer"
+     ],
+     "exercices": [
+      "Décrire un effort contenu où rien ne bouge sauf un frémissement de clavicule.",
+      "Écrire trois niveaux de rétention : légère, nette, verrouillée.",
+      "Rédiger un prompt négatif empêchant toute gymnastique respiratoire visible."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Le rire silencieux",
+     "objectif": "Cible 3 500 mots : traduire le rire sans son en secousses thoraciques courtes, en rebonds du sternum et en décalages d'épaules.",
+     "sections": [
+      "Secousses courtes du thorax : le rire comme série de micro-expirations",
+      "Le sternum qui rebondit vers l'avant puis revient",
+      "Les épaules qui sautent en décalage",
+      "Le ventre qui accompagne par à-coups",
+      "Rire muet et rire sonore seulement suggéré par le mouvement",
+      "Gradient : esquisse, franc, contrôlé"
+     ],
+     "exercices": [
+      "Écrire une série de cinq secousses avec une amplitude décroissante.",
+      "Décrire un rire muet vu de profil, en insistant sur le sternum.",
+      "Composer deux prompts : rire esquissé / rire contrôlé, avec le même âge apparent fictif."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Le sanglot muet",
+     "objectif": "Cible 3 500 mots : décrire le sanglot sans son comme une suite d'inspirations hachées et de reprises, en restant sur le plan du choix créatif.",
+     "sections": [
+      "Inspiration hachée : plusieurs tentatives dans un seul cycle",
+      "Le haut de la cage qui se serre",
+      "L'expiration en deux temps, coupée puis reprise",
+      "Périphérie du mouvement : menton et gorge en second plan",
+      "Le tremblement des mains sur le torse",
+      "Vocabulaire : se briser, se reprendre, se refermer, se défaire"
+     ],
+     "exercices": [
+      "Écrire un sanglot muet où la cage se serre trois fois avant de céder.",
+      "Décrire la même reprise de souffle à deux âges apparents fictifs différents.",
+      "Rédiger une note de méthode rappelant que l'impression visée est un choix d'écriture, jamais un diagnostic."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "La dernière expiration avant le calme",
+     "objectif": "Cible 3 500 mots : écrire l'instant où le mouvement respiratoire s'achève et laisse place à une micro-immobilité lisible.",
+     "sections": [
+      "Le dernier retour des côtes vers l'axe",
+      "L'épaule qui se pose en dernier",
+      "La micro-immobilité qui suit : ce qui reste visible",
+      "Ce que fait le ventre après la dernière expiration",
+      "Arrangement des mains sur le torse au moment du calme",
+      "Écrire l'après-souffle sans phrase d'émotion"
+     ],
+     "exercices": [
+      "Écrire la dernière expiration puis trois phrases de silence visuel.",
+      "Décrire le calme avec un seul signe encore actif : une clavicule, un pli, une main.",
+      "Composer un prompt final où l'immobilité est décrite comme un résultat, pas comme un point de départ."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Dispositif : mains, posture, micro-signaux, prompt",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Les mains sur le torse",
+     "objectif": "Cible 3 500 mots : codifier la manière dont les mains accompagnent, contrarient ou mesurent le mouvement de la cage thoracique.",
+     "sections": [
+      "Paume ouverte au centre du sternum",
+      "Doigts posés sur les côtes hautes",
+      "Main au creux sous-costal",
+      "Mains croisées, mains effleurées, mains à distance",
+      "Pression, poids et simple contact : trois degrés",
+      "Mains qui suivent le mouvement et mains qui le retiennent"
+     ],
+     "exercices": [
+      "Décrire une main qui suit l'expansion des côtes sans jamais parler de carence.",
+      "Écrire trois versions du même contact : effleurement, appui, retenue.",
+      "Rédiger un prompt où la main est un repère de lecture du sternum."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Posture et respiration",
+     "objectif": "Cible 3 500 mots : montrer comment assis, debout, penché ou allongé, le thorax change de lecture sans changer de mécanique.",
+     "sections": [
+      "Assis, debout, penché, allongé : quatre cadres de lecture",
+      "Dos creusé et dos rond : l'ombre derrière les côtes",
+      "La nuque comme écho du mouvement thoracique",
+      "Le poids des épaules dans le dossier d'une chaise",
+      "Décalage entre bassin et cage thoracique",
+      "Posture qui amplifie et posture qui étouffe le geste"
+     ],
+     "exercices": [
+      "Écrire le même cycle en position assise puis en position debout, en gardant trois signes identiques.",
+      "Décrire une posture penchée où le sternum reste le seul élément actif.",
+      "Composer un prompt où le dossier de chaise sert de repère au retard des épaules."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Micro-tremblements et micro-asymétries",
+     "objectif": "Cible 3 500 mots : apprendre à décrire les écarts minuscules qui rendent une respiration singulière sans la transformer en spectacle.",
+     "sections": [
+      "Tremblement de l'épaule : fréquence et durée",
+      "Frémissement intercostal : une côte qui vibre",
+      "Une côte qui mène, l'autre qui répond",
+      "Le retard d'un côté sur l'autre",
+      "Amplitudes micro : un, deux, trois degrés de lecture",
+      "Quand le tremblement devient rythme"
+     ],
+     "exercices": [
+      "Écrire un cycle où le côté gauche mène de deux temps et le droit rattrape à la fin.",
+      "Décrire un frémissement intercostal sans employer les mots « peur » ni « froid ».",
+      "Rédiger un prompt où l'asymétrie est chiffrée en degrés de lecture."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Étoffe, lumière et métaphore visuelle",
+     "objectif": "Cible 3 500 mots : utiliser le vêtement et la lumière comme révélateurs du souffle, en choisissant des métaphores sobres et originales.",
+     "sections": [
+      "Plis qui trahissent l'expansion des côtes",
+      "Ombre sous la clavicule et sur le creux sternum",
+      "Le col qui suit le mouvement ou le résiste",
+      "Matières : toile, laine, soie, surface nue",
+      "Métaphores autorisées : marée, accordéon, vague courte",
+      "Métaphores à éviter : tempête, lutte, combat"
+     ],
+     "exercices": [
+      "Remplacer trois adjectifs d'émotion par trois images de plis ou d'ombre.",
+      "Décrire une inspiration à travers le seul déplacement d'un col.",
+      "Composer un prompt où la lumière révèle le creux intercostal sans dramatiser."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Du geste observé au prompt",
+     "objectif": "Cible 3 500 mots : transformer une observation de respiration en prompt positif et en prompt négatif cohérents, prêts à être copiés.",
+     "sections": [
+      "Décrire avant d'interpréter",
+      "Choisir trois verbes et une amplitude",
+      "Ordre des informations dans le prompt : angle, volume, rythme, épaules, ventre, mains",
+      "Prompt positif : ce qui doit apparaître",
+      "Prompt négatif : ce qui doit disparaître",
+      "Citation courte et attribuée, jamais paraphrase longue",
+      "Contrôle de cohérence sur quatre images consécutives"
+     ],
+     "exercices": [
+      "Prendre une description de trois cents mots et la réduire à un prompt de quatre-vingts mots.",
+      "Écrire le prompt négatif correspondant en interdisant nom, logo, costume reconnaissable, chorégraphie et marque.",
+      "Tester mentalement un même personnage fictif sur trois angles pour vérifier la stabilité de son amplitude.",
+      "Insérer une citation très courte correctement attribuée puis la supprimer pour retrouver une voix personnelle."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Atelier Anima : les quarante fiches T",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Protocole de la fiche T",
+     "objectif": "Cible 3 500 mots : fixer le format unique des fiches T-001 à T-040 et rappeler que le livre ne contient aucune illustration : la description et le prompt portent le concept.",
+     "sections": [
+      "Anatomie d'une fiche T : code, traits, âge apparent, impression visée, prompt, prompt négatif, variantes",
+      "Âge apparent sans identité, sans nom ni marque",
+      "Impression visée = choix créatif, jamais jugement d'une personne réelle",
+      "Prompt prêt à copier, sans illustration",
+      "Prompt négatif anti-marque et anti-copie",
+      "Variantes : rythme, amplitude, angle",
+      "Grille de vérification Anima"
+     ],
+     "exercices": [
+      "Remplir une fiche T vierge avec les dix champs imposés par le protocole.",
+      "Écrire un prompt négatif interdisant toute référence à une œuvre ou une entreprise existante.",
+      "Décliner une même fiche en trois variantes de rythme sans changer l'amplitude.",
+      "Vérifier qu'une fiche ne contient aucun mot de diagnostic et aucune indication médicale."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Fiches T-001 à T-014 — thoraces calmes et quotidiens",
+     "objectif": "Cible 3 500 mots : déployer quatorze fiches de respiration ordinaire, de l'inspiration haute discrète au souffle court, avec越发 de nuance dans l'amplitude.",
+     "sections": [
+      "T-001 à T-004 : inspirations hautes discrètes",
+      "T-005 à T-008 : expirations dominantes",
+      "T-009 à T-011 : rythme lent de tous les jours",
+      "T-012 à T-014 : souffle court sans effort",
+      "Réglages comparés des quatorze fiches",
+      "Comment varier sans changer le personnage fictif"
+     ],
+     "exercices": [
+      "Comparer T-001 et T-007 en dix lignes : sternum, côtes, épaules, ventre.",
+      "Écrire une variante de rythme rapide pour une fiche initialement lente.",
+      "Rédiger le prompt négatif commun aux quatorze fiches."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Fiches T-015 à T-028 — soupir, effort, rire, sanglot",
+     "objectif": "Cible 3 500 mots : proposer quatorze fiches de respirations modulées en gardant chaque impression visée comme décision artistique explicite.",
+     "sections": [
+      "T-015 à T-018 : soupirs retenus et rendus",
+      "T-019 à T-022 : efforts contenus et cages verrouillées",
+      "T-023 à T-025 : rires silencieux",
+      "T-026 à T-028 : sanglots muets",
+      "Le passage d'un état à l'autre dans une même silhouette fictive",
+      "Prompts négatifs spécifiques aux modulations"
+     ],
+     "exercices": [
+      "Transformer une fiche soupir en fiche effort en ne changeant que le sternum et le ventre.",
+      "Écrire deux variantes d'amplitude pour un rire silencieux vu de trois quarts.",
+      "Rédiger une phrase de méthode affirmant que le sanglot muet est un motif visuel, pas un état diagnostiqué."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Fiches T-029 à T-040 — dernières expirations, angles, mains, micro",
+     "objectif": "Cible 3 500 mots : compléter la série avec douze fiches consacrées au calme final, aux trois angles, aux mains et aux micro-tremblements, puis ouvrir la collection Anima.",
+     "sections": [
+      "T-029 à T-032 : dernières expirations avant le calme",
+      "T-033 à T-035 : trois angles, même souffle",
+      "T-036 à T-038 : mains sur le torse",
+      "T-039 à T-040 : micro-tremblement et reprise",
+      "Tableau final des quarante fiches T",
+      "Ouverture : la respiration comme signature fictive dans la collection Anima"
+     ],
+     "exercices": [
+      "Décrire T-033, T-034 et T-035 comme un seul personnage vu sous trois angles.",
+      "Composer une fiche finale où la dernière expiration est le seul mouvement encore visible.",
+      "Écrire une variante de rythme et une variante d'amplitude pour chacune des deux dernières fiches.",
+      "Vérifier sur les quarante fiches l'absence de nom, de marque, de costume identifiable et de chorégraphie existante."
+     ]
+    }
+   ]
+  }
+ ]
+}
