@@ -1,0 +1,549 @@
+{
+ "titre": "Chaleur bien placée, ou l'art de déplacer la chaleur",
+ "sous_titre": "Pompes à chaleur, froid et isolation expliqués par la thermodynamique",
+ "bibliographie": [
+  {
+   "auteur": "Sadi Carnot",
+   "titre": "Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance",
+   "annee": "1824",
+   "idee": "Carnot demande quelle est la meilleure manière d'obtenir de la puissance motrice à partir d'une quantité de chaleur donnée. Il décrit un cycle idéal réversible dont le rendement ne dépend que de deux températures.",
+   "apport": "Le socle du $COP_{\\text{Carnot}}$, présenté comme une boussole et non comme une performance annoncée."
+  },
+  {
+   "auteur": "Enrico Fermi",
+   "titre": "Thermodynamics",
+   "annee": "1937",
+   "idee": "Un exposé court et rigoureux des lois, de la chaleur et de l'entropie, illustré par des exemples physiques simples. Il montre comment quelques principes organisent beaucoup de phénomènes.",
+   "apport": "La discipline du bilan, des conventions de signe et des définitions posées avant tout calcul."
+  },
+  {
+   "auteur": "Herbert B. Callen",
+   "titre": "Thermodynamics and an Introduction to Thermostatistics",
+   "annee": "1960 (2e éd. 1985)",
+   "idee": "Callen construit la thermodynamique à partir de postulats et relie entropie, énergie et description macroscopique. L'ouvrage distingue nettement ce qui est défini, mesuré et déduit.",
+   "apport": "Notre distinction entre établi, en développement et spéculatif, et une lecture sobre de l'entropie."
+  },
+  {
+   "auteur": "Richard P. Feynman, Robert B. Leighton, Matthew Sands",
+   "titre": "The Feynman Lectures on Physics, Volume I",
+   "annee": "1963",
+   "idee": "Les chapitres consacrés à la thermodynamique et à la statistique expliquent la température et l'entropie par le mouvement et le dénombrement des états. Le ton rend intuitives des notions souvent présentées comme abstraites.",
+   "apport": "Des analogies pour expliquer pourquoi la chaleur se déplace et pourquoi un travail est nécessaire pour la faire remonter."
+  },
+  {
+   "auteur": "Frank P. Incropera, David P. DeWitt",
+   "titre": "Fundamentals of Heat and Mass Transfer",
+   "annee": "1981 (1re éd.)",
+   "idee": "L'ouvrage traite conduction, convection et rayonnement avec des modèles et des corrélations d'ingénieur. Il montre que le transfert dépend d'écarts de température, de surfaces et de géométries.",
+   "apport": "Les sections sur les échangeurs, les écarts de quelques kelvins et les résistances en série."
+  },
+  {
+   "auteur": "Yunus A. Çengel, Michael A. Boles",
+   "titre": "Thermodynamics: An Engineering Approach",
+   "annee": "1985 (1re éd.)",
+   "idee": "Manuel d'ingénierie qui enchaîne bilans, cycles, réfrigération et pompes à chaleur avec de nombreux exercices. Il donne des définitions opérationnelles du coefficient de performance.",
+   "apport": "Le vocabulaire du cycle de compression et les exercices de bilan énergétique."
+  },
+  {
+   "auteur": "Michael J. Moran, Howard N. Shapiro",
+   "titre": "Fundamentals of Engineering Thermodynamics",
+   "annee": "1986 (1re éd.)",
+   "idee": "Présentation systématique du premier et du second principe appliqués aux systèmes ouverts et aux cycles. L'accent est mis sur la cohérence des bilans et sur la qualité de l'énergie.",
+   "apport": "La rigueur des bilans de puissance et l'idée de dégradation de l'énergie utilisable."
+  },
+  {
+   "auteur": "John F. Kreider, Peter S. Curtiss, Ari Rabl",
+   "titre": "Heating and Cooling of Buildings: Design for Efficiency",
+   "annee": "1994",
+   "idee": "L'ouvrage relie enveloppe, systèmes et coûts dans une approche de conception du bâtiment. Il montre que l'isolation, l'inertie et les équipements forment un seul système.",
+   "apport": "Notre partie bâtiment et le refus de séparer la machine de l'enveloppe."
+  },
+  {
+   "auteur": "Hugo Hens",
+   "titre": "Building Physics: Heat, Air and Moisture",
+   "annee": "2007",
+   "idee": "Hens traite les transferts de chaleur, d'air et d'humidité dans les parois avec des méthodes d'ingénieur. Il insiste sur les couplages entre ces trois flux.",
+   "apport": "Les sections sur la ventilation, les ponts thermiques et l'humidité, sans recette universelle."
+  },
+  {
+   "auteur": "ASHRAE",
+   "titre": "ASHRAE Handbook: Fundamentals",
+   "annee": "2017",
+   "idee": "Recueil de référence sur les propriétés thermiques, le confort, les bilans et les méthodes de calcul. Les chapitres sont écrits par des comités et révisés périodiquement.",
+   "apport": "Les ordres de grandeur et la prudence propre aux documents collectifs révisés."
+  },
+  {
+   "auteur": "ASHRAE",
+   "titre": "ASHRAE Handbook: Refrigeration",
+   "annee": "2018",
+   "idee": "Recueil consacré aux systèmes frigorifiques, aux fluides, aux composants et aux applications de froid commercial et industriel. Il documente des pratiques sans promettre de résultat.",
+   "apport": "Notre traitement du froid commercial, des cascades et de la récupération de chaleur."
+  },
+  {
+   "auteur": "Roy J. Dossat",
+   "titre": "Principles of Refrigeration",
+   "annee": "1997 (4e éd.)",
+   "idee": "Manuel classique qui explique cycles, composants et calculs de charge avec un vocabulaire d'atelier. Il reste lisible sans référence à des marques.",
+   "apport": "Les exercices de charge et la manière de parler du fluide comme d'un véhicule plutôt que comme d'un combustible."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — La chaleur n'est pas une marchandise, c'est une position",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Trois questions avant toute machine",
+     "objectif": "Installer l'angle original du livre : d'où vient la chaleur, où va-t-elle, combien de travail a servi à la déplacer. Cible : 3 500 mots.",
+     "sections": [
+      "D'où vient la chaleur : sources, puits et voisinage",
+      "Où va-t-elle : le bilan comme carte, pas comme recette",
+      "Combien de travail a-t-il fallu",
+      "Chaleur, travail, énergie interne : trois mots, trois statuts",
+      "Le premier principe écrit sur une serviette : $\\Delta U = Q - W$",
+      "Établi, en développement, spéculatif : nos trois tampons"
+     ],
+     "exercices": [
+      "Décrire un chauffage domestique en trois lignes : source, puits, travail, sans nom de marque.",
+      "Comparer 100 kWh de chaleur obtenus par résistance et par pompe, et commenter le travail consommé.",
+      "Repérer dans un texte de vulgarisation une phrase qui confond chaleur et température."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Température, chaleur et la tentation du thermomètre",
+     "objectif": "Séparer la mesure d'un état d'une quantité d'énergie transférée, et préparer l'usage du kelvin. Cible : 3 500 mots.",
+     "sections": [
+      "Le thermomètre mesure un état, pas un stock",
+      "Kelvin et pourquoi les rapports de température exigent un zéro",
+      "Capacité thermique et inertie : l'eau comme témoin",
+      "Le flux suit un écart, pas une quantité",
+      "Conduction, convection, rayonnement : trois grammaires",
+      "Ordres de grandeur : 1 K, 10 K, 40 K"
+     ],
+     "exercices": [
+      "Convertir 20 °C en kelvin et expliquer pourquoi un COP de Carnot ne s'écrit pas en degrés Celsius.",
+      "Estimer l'énergie nécessaire pour élever 200 litres d'eau de 15 à 50 °C, en ordre de grandeur.",
+      "Classer trois situations domestiques selon le mode de transfert dominant."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Le premier principe comptable",
+     "objectif": "Faire du bilan énergétique un réflexe : système, frontière, puissance, énergie et durée. Cible : 3 500 mots.",
+     "sections": [
+      "Système, frontière, voisinage : dessiner le périmètre",
+      "Bilan ouvert : $\\Delta U = Q - W$ et ses conventions",
+      "Puissance et énergie : kWh, kW et la durée oubliée",
+      "Bilan sur un cycle : retour à l'état initial",
+      "Le bilan d'un bâtiment en hiver : un compte courant",
+      "Ce que le premier principe ne dit pas : la direction des flux"
+     ],
+     "exercices": [
+      "Sur 100 kWh de combustible et 92 kWh transmis, dire où passent les 8 kWh manquants.",
+      "Déterminer la durée de fonctionnement d'un appareil de 3 kW fournissant 12 kWh.",
+      "Écrire le bilan simplifié d'une pièce avec apport solaire et pertes vers l'extérieur."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le second principe, ou la hiérarchie des chaleurs",
+     "objectif": "Comprendre pourquoi la chaleur ne remonte pas d'elle-même et pourquoi le travail est le prix du déplacement. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi la chaleur ne remonte pas d'elle-même",
+      "Entropie : désordre ou nombre de places, deux lectures",
+      "Chaleur de qualité : l'idée d'exergie sans formalisme lourd",
+      "Le cycle réversible comme référence, pas comme projet",
+      "Dégradation et irréversibilités : là où le travail se perd",
+      "Établi, en développement, spéculatif appliqué au second principe"
+     ],
+     "exercices": [
+      "Ranger trois sources à 20 °C, 60 °C et 400 °C selon leur utilité pour chauffer à 40 °C.",
+      "Expliquer pourquoi un émetteur à 35 °C et un émetteur à 70 °C ne se valent pas.",
+      "Repérer une irréversibilité dans le fonctionnement réel d'un compresseur."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Carnot comme boussole",
+     "objectif": "Dériver et lire les expressions du COP maximal, puis montrer l'écart entre limite théorique et_machine réelle. Cible : 3 500 mots.",
+     "sections": [
+      "Le cycle de Carnot raconté comme un aller-retour",
+      "En chauffage : $COP_{\\text{Carnot}}=T_h/(T_h-T_c)$",
+      "En froid : $COP_{\\text{Carnot}}=T_c/(T_h-T_c)$",
+      "Le coût d'un saut de température : 30 K, 50 K, 80 K",
+      "Réversible n'est pas réalisable : boussole et chantier",
+      "Lire un COP affiché sans se tromper de régime"
+     ],
+     "exercices": [
+      "Calculer le COP de Carnot pour une source à 10 °C et un puits à 35 °C, en kelvin.",
+      "Comparer les sauts 20→40 °C et 0→40 °C en ordre de grandeur.",
+      "Expliquer pourquoi un COP annoncé comme très élevé par grand froid appelle la prudence."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — La machine à déplacer : cycle, fluide, performance",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Le cycle de compression en quatre temps",
+     "objectif": "Suivre le fluide dans les quatre organes et situer les entrées et sorties de chaleur et de travail. Cible : 3 500 mots.",
+     "sections": [
+      "Le fluide fait deux voyages : basse pression, haute pression",
+      "Évaporateur : recevoir la chaleur en changeant d'état",
+      "Compresseur : payer en travail ce que la pression exige",
+      "Condenseur : rendre la chaleur au bon endroit",
+      "Détendeur : perdre une pression sans gagner de travail",
+      "Le schéma minimal et ce qu'il cache : surchauffe, sous-refroidissement"
+     ],
+     "exercices": [
+      "Dessiner le cycle de mémoire et annoter les quatre organes.",
+      "Suivre un kilogramme de fluide et dire à chaque étape où entrent $Q$ et $W$.",
+      "Repérer sur un schéma réel le sens de circulation et les deux niveaux de pression."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Le fluide frigorigène : un véhicule, pas un combustible",
+     "objectif": "Expliquer le choix d'un fluide par ses propriétés, sans nom commercial ni classement publicitaire. Cible : 3 500 mots.",
+     "sections": [
+      "Ce qu'on demande à un fluide : evaporation basse, chaleur latente, compatibilité",
+      "La courbe pression-température comme carte de navigation",
+      "Chaleur latente : pourquoi un changement d'état transporte beaucoup",
+      "Choix de fluide : compromis, pas classement",
+      "Fluides naturels et fluides synthétiques : vocabulaire sans publicité",
+      "Ce qui est établi, ce qui évolue, ce qui reste ouvert"
+     ],
+     "exercices": [
+      "Lire une table pression-température générique et en déduire la température d'évaporation.",
+      "Expliquer pourquoi le fluide ne se consomme pas dans un cycle étanche.",
+      "Comparer deux fluides hypothétiques sur trois critères sans marque."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Compresseur : le prix du saut de pression",
+     "objectif": "Relier travail de compression, rapport de pression et réglage de vitesse aux ordres de grandeur domestiques. Cible : 3 500 mots.",
+     "sections": [
+      "Le travail de compression en une ligne",
+      "Compression idéale et compression réelle : rendement isentropique",
+      "Rapport de pression et température de refoulement",
+      "Vitesse variable : quand moins vite coûte moins cher",
+      "Huile, bruit, vibrations : les détails qui comptent",
+      "Ordres de grandeur de puissance électrique pour un usage domestique"
+     ],
+     "exercices": [
+      "Estimer la puissance électrique pour 3 kW thermiques à COP 4.",
+      "Comparer une marche continue à faible régime et des cycles marche-arrêt fréquents.",
+      "Expliquer pourquoi un compresseur chaud n'est pas un chauffage gratuit."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "COP : bien le définir, bien le lire",
+     "objectif": "Distinguer COP de machine, d'installation et de saison, et éviter les confusions de périmètre. Cible : 3 500 mots.",
+     "sections": [
+      "$COP_{\\text{chauffage}}=Q_h/W$ et $COP_{\\text{froid}}=Q_c/W$",
+      "Le périmètre du COP : machine, installation, bâtiment",
+      "COP instantané et COP saisonnier : deux objets distincts",
+      "Auxiliaires, pompes de circulation et COP d'ensemble",
+      "Ce que le COP ne mesure pas : confort, durée, puissance",
+      "Pièges classiques de lecture : plateau, régime, température"
+     ],
+     "exercices": [
+      "Avec $Q_c=3$ kW et $W=1$ kW, calculer les COP de chauffage et de froid.",
+      "Réconcilier un COP unité de 4 avec un COP installation de 2,8.",
+      "Rédiger une phrase prudente pour annoncer un COP sans promesse de résultat."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Échangeurs : là où la chaleur change de mains",
+     "objectif": "Comprendre l'écart de température nécessaire, la géométrie des flux et l'effet de l'encrassement. Cible : 3 500 mots.",
+     "sections": [
+      "Un échangeur, trois résistances en série",
+      "Écart de approche : 2 K, 5 K, 10 K",
+      "Contre-courant et co-courant : la géométrie du gradient",
+      "Surface, turbulence et dépôt : ce qui fait varier l'échange",
+      "Évaporateur et condenseur : deux échangeurs, deux contraintes",
+      "Air, eau, sol : trois couples d'échange"
+     ],
+     "exercices": [
+      "Expliquer qualitativement pourquoi la surface augmente quand l'écart passe de 5 à 2 K.",
+      "Dessiner un échangeur à contre-courant et repérer l'endroit le plus serré.",
+      "Expliquer pourquoi un filtre encrassé modifie le COP."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Les sources et les puits",
+     "objectif": "Comparer air, sol, eau et récupération selon la stabilité de température et la complexité d'accès. Cible : 3 500 mots.",
+     "sections": [
+      "Air extérieur : disponible mais variable",
+      "Sol et sondes : inertie et coût d'accès",
+      "Eau et nappes : stabilité et précautions générales",
+      "Puits de chaleur : eau chaude, plancher, émetteurs basse température",
+      "Récupération sur air extrait et eaux tièdes",
+      "Choisir une source sans chiffre miracle : une grille de questions"
+     ],
+     "exercices": [
+      "Comparer air, sol et eau sur stabilité, écart et complexité.",
+      "Estimer en ordre de grandeur la longueur de capteurs enterrés pour un prélèvement moyen donné.",
+      "Décrire un puits de chaleur compatible avec un fonctionnement basse température."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Le bâtiment comme milieu d'échange",
+   "chapitres": [
+    {
+     "numero": 12,
+     "titre": "Le bâtiment est une frontière, pas un contenant",
+     "objectif": "Poser le bilan de l'enveloppe et séparer transmissions, renouvellement d'air et apports. Cible : 3 500 mots.",
+     "sections": [
+      "Dessiner la frontière du système bâtiment",
+      "Transmissions, renouvellements d'air, apports : les trois postes",
+      "Ponts thermiques et la tentation du mot magique",
+      "Déperdition par volume et par surface : ordres de grandeur",
+      "Informations générales sur l'étiquetage et le cadre (sans cas particulier)",
+      "Ce qui est vérifiable, ce qui est annoncé, ce qui est promis"
+     ],
+     "exercices": [
+      "Faire un bilan de pertes simplifié pour une maison de 100 m².",
+      "Repérer un pont thermique sur une coupe de paroi schématique.",
+      "Distinguer isolation, étanchéité à l'air et ventilation en une phrase chacune."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Isolation : ralentir le flux, pas le supprimer",
+     "objectif": "Expliquer résistance, conductivité et gains décroissants sans recette universelle. Cible : 3 500 mots.",
+     "sections": [
+      "Conduction et résistance : $\\dot{Q}=U A \\Delta T$",
+      "Lambda, R, U : trois lettres et leurs unités",
+      "Épaisseur croissante, gain décroissant",
+      "Matériaux : comparer sans classement commercial",
+      "Ponts thermiques et continuité de l'enveloppe",
+      "Humidité et vieillissement des isolants"
+     ],
+     "exercices": [
+      "Estimer le coefficient $U$ d'une paroi à partir de couches génériques.",
+      "Comparer 10, 20 et 30 cm d'isolant en gain relatif.",
+      "Expliquer pourquoi « plus épais » ne veut pas automatiquement dire « plus confortable »."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Inertie : la chaleur a une mémoire",
+     "objectif": "Décrire déphasage, atténuation et pilotage, en distinguant les effets établis des effets discutés. Cible : 3 500 mots.",
+     "sections": [
+      "Capacité thermique des matériaux : ordres de grandeur",
+      "Déphasage et atténuation : la vague traverse le mur",
+      "Inertie utile, inertie piégeuse",
+      "Inertie et pompe à chaleur : choisir le créneau de fonctionnement",
+      "Matière, couleur, soleil : le bâtiment comme capteur",
+      "Établi et débattu : ce que l'inertie apporte réellement"
+     ],
+     "exercices": [
+      "Estimer le temps de réponse approximatif d'une masse de 10 tonnes de béton.",
+      "Relier déphasage et confort d'été dans un raisonnement qualitatif.",
+      "Décider où placer l'inertie dans un plancher et justifier."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Ventilation : renouveler l'air sans jeter la chaleur",
+     "objectif": "Articuler besoins en air neuf, puissance de chauffe et récupération, en restant sur des principes généraux. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi ventiler malgré une enveloppe isolée",
+      "Débits d'air et kWh de chauffage de l'air neuf",
+      "Récupération de chaleur sur air extrait : principes",
+      "Échangeur air-air et rendement : ordres de grandeur",
+      "Humidité, condensation et points froids : informations générales",
+      "Pilotage : capteurs, périodes et prudence"
+     ],
+     "exercices": [
+      "Estimer la puissance nécessaire pour chauffer 300 m³/h d'air neuf de 10 K.",
+      "Comparer sur une journée un bilan avec et sans récupération.",
+      "Expliquer pourquoi « bien fermé » et « bien ventilé » ne s'opposent pas."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Régler le chauffage : la température comme consigne",
+     "objectif": "Montrer que la qualité du réglage compte autant que la machine, avec basse température et zonage. Cible : 3 500 mots.",
+     "sections": [
+      "Consigne, dérive et retour d'expérience",
+      "Courbe de chauffe : faire varier la température de l'eau",
+      "Basse température : radiateurs, planchers, air soufflé",
+      "Zonage et temps de présence",
+      "Eau chaude sanitaire : un puits souvent oublié",
+      "Ce qu'un thermostat ne sait pas : confort et chiffre"
+     ],
+     "exercices": [
+      "Construire une courbe de chauffe simple pour 10 °C extérieur et 30 °C d'eau.",
+      "Estimer l'effet d'un abaissement de consigne de 1 K en ordre de grandeur.",
+      "Comparer deux stratégies d'abaissement nocturne sur huit heures."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Le froid utile : du comptoir au procédé",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Le froid commercial : une chaîne, pas un frigo",
+     "objectif": "Décomposer le froid commercial en maillons et identifier les postes de charge souvent invisibles. Cible : 3 500 mots.",
+     "sections": [
+      "Du producteur au point de vente : une suite de maillons",
+      "Plages de température : vocabulaire général sans seuil précis",
+      "Meubles ouverts, meubles fermés : le coût de l'air",
+      "Dégivrage : un poste énergétique à part entière",
+      "Charge, ouverture, rotation : le comportement des usagers",
+      "Traçabilité et responsabilité : principes généraux"
+     ],
+     "exercices": [
+      "Établir un bilan simplifié : charge utile, air, dégivrage.",
+      "Expliquer pourquoi fermer une porte change le COP observé.",
+      "Dessiner une chaîne à cinq maillons et indiquer un point de rupture possible."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Chaîne du froid : le maillon le plus faible",
+     "objectif": "Raisonner en couple temps-température et distinguer air, produit et masse tampon. Cible : 3 500 mots.",
+     "sections": [
+      "Le froid est un service rendu dans le temps",
+      "Excursions de température : cumul et récupération",
+      "Inertie des produits et masse tampon",
+      "Transport, entrepôt, quai : les interfaces critiques",
+      "Mesurer et enregistrer : principes sans seuil universel",
+      "Établi et en développement : capteurs et suivi"
+     ],
+     "exercices": [
+      "Estimer la montée en température d'une masse tampon après une courte coupure.",
+      "Distinguer température de l'air et température du produit dans un même meuble.",
+      "Proposer trois points de mesure génériques sans seuil chiffré."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Froid industriel : procédés et niveaux de température",
+     "objectif": "Introduire niveaux de froid, cascades et récupération, en montrant l'écart entre puissance installée et consommation. Cible : 3 500 mots.",
+     "sections": [
+      "Le froid comme outil de procédé, pas comme confort",
+      "Niveaux de température et cascade",
+      "Charge variable et intermittence de production",
+      "Eau, glycol, air : choisir un vecteur",
+      "Récupération sur condenseur : le froid qui chauffe",
+      "Défaillances et redondance : principes généraux"
+     ],
+     "exercices": [
+      "Concevoir sur le papier une cascade à deux niveaux de température.",
+      "Estimer la chaleur récupérable sur un condenseur en ordre de grandeur.",
+      "Expliquer pourquoi la puissance installée n'est pas la consommation annuelle."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Chaleur industrielle et récupération",
+     "objectif": "Montrer qu'une chaleur dite perdue est souvent une chaleur mal placée, sans promesse économique. Cible : 3 500 mots.",
+     "sections": [
+      "La chaleur perdue n'est pas perdue, elle est mal placée",
+      "Sources de chaleur fatale : eaux tièdes, air humide, gaz",
+      "Niveaux et adéquation : analyse de pincement en miniature",
+      "Pompe à chaleur industrielle : quand le saut est petit",
+      "Stockage tampon et lissage des productions",
+      "Limites physiques et prudence : sans garantie"
+     ],
+     "exercices": [
+      "Apparier une source à 40 °C et un besoin à 60 °C.",
+      "Estimer le COP de Carnot pour un saut de 20 K.",
+      "Repérer une perte récupérable sur un schéma de procédé générique."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Quand froid et chaud se rendent service",
+     "objectif": "Développer une pensée de réseau : couplage de besoins simultanés, stockage et limites du spéculatif. Cible : 3 500 mots.",
+     "sections": [
+      "Le condenseur d'un procédé devient l'évaporateur d'un autre",
+      "Réseaux de chaleur et interpénétration : vocabulaire général",
+      "Simultanéité des besoins : la clé du couplage",
+      "Stockage journalier et saisonnier : principes",
+      "Prioriser les usages : une question de qualité",
+      "Spéculatif : pilotage fin et réseaux adaptatifs, sans garantie"
+     ],
+     "exercices": [
+      "Dessiner un couplage entre deux besoins simultanés.",
+      "Lister trois questions à poser avant de parler de réseau.",
+      "Classer trois affirmations en établi, en développement et spéculatif."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Limites, fluides, horizons",
+   "chapitres": [
+    {
+     "numero": 22,
+     "titre": "Fluides, fuites et cadre général",
+     "objectif": "Parler des fluides et des règles qui les entourent sans nom commercial, sans cas particulier et sans conseil juridique. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi un fluide s'échappe : joints, vannes, corrosion",
+      "Détection, étanchéité et traçabilité des interventions",
+      "Familles de fluides : principes de classification sans marque",
+      "Inflammabilité, toxicité, pression : trois dimensions distinctes",
+      "Cadre réglementaire général : pourquoi des règles, sans cas particulier",
+      "Fin de vie et récupération : principes, pas chiffres précis"
+     ],
+     "exercices": [
+      "Rédiger une procédure de contrôle de fuite en cinq étapes génériques.",
+      "Comparer deux fluides hypothétiques sur trois critères de sécurité.",
+      "Expliquer la différence entre fuite et recharge."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Énergie, puissance et temps : lire les chiffres sans se faire avoir",
+     "objectif": "Distinguer kWh thermique et électrique, énergie finale et primaire, et refuser toute promesse d'économie garantie. Cible : 3 500 mots.",
+     "sections": [
+      "kWh thermique et kWh électrique : ne pas additionner des grandeurs différentes",
+      "Puissance nominale et fonctionnement réel",
+      "Facteur de charge et profil annuel",
+      "Énergie finale, énergie primaire : deux conventions",
+      "Ce qu'une simulation peut et ne peut pas dire",
+      "Phrases prudentes pour parler d'économies sans promesse"
+     ],
+     "exercices": [
+      "Convertir 12 000 kWh thermiques à COP 3 en kWh électriques.",
+      "Estimer un facteur de charge à partir de 2 000 heures de fonctionnement par an.",
+      "Réécrire une annonce commerciale en formulation vérifiable."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Ce qui reste ouvert : certitudes, chantiers, hypothèses",
+     "objectif": "Synthétiser le livre autour de l'idée de déplacement bien placé et proposer une méthode réutilisable. Cible : 3 500 mots.",
+     "sections": [
+      "Bilan d'une idée simple : bien placer la chaleur",
+      "Ce que la thermodynamique garantit et ce qu'elle ne garantit pas",
+      "En développement : fluides, compresseurs, pilotage, stockage",
+      "Spéculatif : chaleur comme service et réseaux adaptatifs",
+      "Une méthode en sept questions pour tout projet thermique",
+      "Épilogue : Camille, Farid et le tableau des trois tampons"
+     ],
+     "exercices": [
+      "Appliquer les sept questions à un bâtiment fictif décrit en dix lignes.",
+      "Classer dix affirmations en établi, en développement ou spéculatif.",
+      "Rédiger une page de synthèse sans chiffre précis non vérifiable."
+     ]
+    }
+   ]
+  }
+ ]
+}
