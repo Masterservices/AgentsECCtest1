@@ -1,521 +1,521 @@
 {
- "titre": "L'épaisseur du possible",
- "sous_titre": "Fabrication additive : ce que la couche sait faire, ce que la promesse doit encore prouver",
- "bibliographie": [
-  {
-   "auteur": "Ian Gibson, David W. Rosen, Brent Stucker",
-   "titre": "Additive Manufacturing Technologies: 3D Printing, Rapid Prototyping, and Direct Digital Manufacturing",
-   "annee": "2010",
-   "idee": "Cartographie des grandes familles de procédés, du dépôt de matériau au lit de poudre.\nL'ouvrage pose un vocabulaire physique encore utile pour parler de couche, de support et de densification.",
-   "apport": "Notre trame procédés/matières et le refus des promesses sans mécanisme explicite."
-  },
-  {
-   "auteur": "Chee Kai Chua, Kah Fai Leong, Chu Sing Lim",
-   "titre": "Rapid Prototyping: Principles and Applications",
-   "annee": "2010",
-   "idee": "Classe les procédés par familles et suit la chaîne qui va du modèle numérique à la pièce.\nIl montre que le prototype est déjà un objet de décision, pas seulement une maquette.",
-   "apport": "Notre attention à la chaîne de données et au passage du prototype à l'outillage."
-  },
-  {
-   "auteur": "Paul F. Jacobs",
-   "titre": "Rapid Prototyping & Manufacturing: Fundamentals of Stereolithography",
-   "annee": "1992",
-   "idee": "Traite la photopolymérisation en couches comme un problème d'énergie, de résine et d'interface.\nIl relie la qualité de surface au trajet optique, au retrait et à l'adhésion.",
-   "apport": "Notre vocabulaire de la dose et de l'interface inter-couche, sans recette propriétaire."
-  },
-  {
-   "auteur": "Paul F. Jacobs (direction)",
-   "titre": "Stereolithography and Other RP&M Technologies: From Rapid Prototyping to Rapid Tooling",
-   "annee": "1996",
-   "idee": "Élargit la photopolymérisation aux usages d'outillage et à la rapidité de mise à jour.\nIl documente le passage du prototype à l'outil transitoire.",
-   "apport": "Notre distinction entre outillage direct, indirect et hybride dans la partie économie."
-  },
-  {
-   "auteur": "Andreas Gebhardt",
-   "titre": "Understanding Additive Manufacturing: Rapid Prototyping, Rapid Tooling, Rapid Manufacturing",
-   "annee": "2011",
-   "idee": "Présente la fabrication additive comme un système complet : préparation, procédé, finition.\nIl souligne que la liberté de forme déplace la difficulté vers la validation.",
-   "apport": "Notre idée directrice : la couche est un contrat entre geste, matière et usage."
-  },
-  {
-   "auteur": "Chee Kai Chua, Kah Fai Leong",
-   "titre": "3D Printing and Additive Manufacturing: Principles and Applications",
-   "annee": "2014",
-   "idee": "Actualise la classification pour l'ère de l'impression 3D diffuse et industrielle.\nElle remet la conception et le choix des matériaux au centre du procédé.",
-   "apport": "Notre passage du geste artisanal à la reproductibilité, et nos exercices de conception."
-  },
-  {
-   "auteur": "Ola Harrysson, Evan C. Downs, Harvey A. West",
-   "titre": "Additive Manufacturing of Metals: From Fundamental Technology to Rocket Propulsion Systems",
-   "annee": "2016",
-   "idee": "Relie les procédés métalliques à des exigences d'application exigeantes.\nIl montre que la qualification est un système de preuves, pas une signature isolée.",
-   "apport": "Notre traitement de la porosité, du contrôle et de la certification comme preuve cumulative."
-  },
-  {
-   "auteur": "Swee Leong Sing, J. An, W. Y. Ye, S. J. Na, Chee Kai Chua",
-   "titre": "Additive Manufacturing of Titanium Alloys: State of the Art, Challenges and Opportunities",
-   "annee": "2016",
-   "idee": "Synthèse sur les alliages de titane en fabrication additive : microstructure, paramètres, post-traitements.\nElle illustre qu'un même alliage change de comportement selon son histoire thermique.",
-   "apport": "Notre section sur l'histoire thermique et l'anisotropie, sans extrapolation aux usages médicaux."
-  }
- ],
- "parties": [
-  {
-   "titre": "Partie I — Le geste, la couche, la preuve",
-   "chapitres": [
+  "titre": "L'épaisseur du possible",
+  "sous_titre": "Fabrication additive : ce que la couche sait faire, ce que la promesse doit encore prouver",
+  "bibliographie": [
     {
-     "numero": 1,
-     "titre": "La couche comme unité de décision",
-     "objectif": "Installer l'angle du livre : une couche n'est pas seulement une épaisseur, c'est un contrat entre outil, matière et usage. Visée : 3 500 mots.",
-     "sections": [
-      "Objet, geste, interface : définir la couche",
-      "Trois états de la connaissance : établi, en développement, spéculatif",
-      "Ordonner les grandeurs : $h$, largeur de piste, volume déposé",
-      "Du fichier au bain : la chaîne silencieuse",
-      "Ce que le mot « impression » cache",
-      "Carnet de couche : méthode de lecture du livre"
-     ],
-     "exercices": [
-      "Estimer $h$ pour trois objectifs de finition sans choisir de machine.",
-      "Rédiger une fiche « établi / en développement / spéculatif » pour une affirmation entendue.",
-      "Dessiner une pièce simple et repérer ses interfaces critiques."
-     ]
+      "auteur": "Ian Gibson, David W. Rosen, Brent Stucker",
+      "titre": "Additive Manufacturing Technologies: 3D Printing, Rapid Prototyping, and Direct Digital Manufacturing",
+      "annee": "2010",
+      "idee": "Cartographie des grandes familles de procédés, du dépôt de matériau au lit de poudre.\nL'ouvrage pose un vocabulaire physique encore utile pour parler de couche, de support et de densification.",
+      "apport": "Notre trame procédés/matières et le refus des promesses sans mécanisme explicite."
     },
     {
-     "numero": 2,
-     "titre": "Déposer un filament : la géométrie du geste",
-     "objectif": "Comprendre le dépôt de matériau fondu comme une suite de pistes dont la géométrie commande l'adhésion. Visée : 3 500 mots.",
-     "sections": [
-      "Fil, buse, bain : le triptyque du dépôt",
-      "Largeur de piste, hauteur de couche et recouvrement",
-      "$\\dot V$ de dépôt et cadence réelle",
-      "Adhésion inter-couche : pression, temps, température",
-      "Ponts, porte-à-faux et débuts de tour",
-      "Ce qui est établi, ce qui se discute, ce qui reste à rêver"
-     ],
-     "exercices": [
-      "Calculer un ordre de grandeur de $\\dot V$ à partir d'une section de fil et d'une vitesse.",
-      "Comparer deux stratégies de remplissage sur une pièce à parois minces.",
-      "Observer un tracé de dépôt et repérer les zones de faible recouvrement."
-     ]
+      "auteur": "Chee Kai Chua, Kah Fai Leong, Chu Sing Lim",
+      "titre": "Rapid Prototyping: Principles and Applications",
+      "annee": "2003",
+      "idee": "Classe les procédés par familles et suit la chaîne qui va du modèle numérique à la pièce.\nIl montre que le prototype est déjà un objet de décision, pas seulement une maquette.",
+      "apport": "Notre attention à la chaîne de données et au passage du prototype à l'outillage."
     },
     {
-     "numero": 3,
-     "titre": "Photopolymériser : la lumière comme outil",
-     "objectif": "Expliquer la photopolymérisation par la dose, la pénétration et l'interface, sans recette propriétaire. Visée : 3 500 mots.",
-     "sections": [
-      "Résine, photoinitiateur et énergie reçue",
-      "Dose, pénétration et profondeur de polymérisation",
-      "Bain, surface libre et film d'oxygène : ordres de grandeur",
-      "Du pixel au volume : la géométrie du voxel",
-      "Retrait, contrainte et adhésion au support",
-      "Limites de la transparence et promesses de résolution"
-     ],
-     "exercices": [
-      "Relier temps d'exposition et dose sans recette propriétaire.",
-      "Expliquer pourquoi une couche plus fine n'est pas toujours plus fidèle.",
-      "Schématiser l'effet d'un film inhibiteur sur l'adhésion au bac."
-     ]
+      "auteur": "Paul F. Jacobs",
+      "titre": "Rapid Prototyping & Manufacturing: Fundamentals of Stereolithography",
+      "annee": "1992",
+      "idee": "Traite la photopolymérisation en couches comme un problème d'énergie, de résine et d'interface.\nIl relie la qualité de surface au trajet optique, au retrait et à l'adhésion.",
+      "apport": "Notre vocabulaire de la dose et de l'interface inter-couche, sans recette propriétaire."
     },
     {
-     "numero": 4,
-     "titre": "Lit de poudre : le solide et le vide",
-     "objectif": "Décrire le cycle du lit de poudre et le rôle thermique de la matière non fondue. Visée : 3 500 mots.",
-     "sections": [
-      "Étaler, chauffer, balayer : le cycle du lit",
-      "Énergie locale et bain de fusion",
-      "Poudre environnante : rôle de support thermique",
-      "Porosité naissante : gaz, humidité, manque de fusion",
-      "Cadence, surface balayée et volume de bac",
-      "Établi, en développement, spéculatif dans le lit de poudre"
-     ],
-     "exercices": [
-      "Estimer le temps de balayage à partir d'une surface et d'une vitesse de racle.",
-      "Dessiner une coupe montrant poudre fondue et poudre non fondue.",
-      "Classer trois défauts visuels par mécanisme probable."
-     ]
+      "auteur": "Paul F. Jacobs (direction)",
+      "titre": "Stereolithography and Other RP&M Technologies: From Rapid Prototyping to Rapid Tooling",
+      "annee": "1996",
+      "idee": "Élargit la photopolymérisation aux usages d'outillage et à la rapidité de mise à jour.\nIl documente le passage du prototype à l'outil transitoire.",
+      "apport": "Notre distinction entre outillage direct, indirect et hybride dans la partie économie."
     },
     {
-     "numero": 5,
-     "titre": "Couches, adhésion, anisotropicité",
-     "objectif": "Relier la construction par couches aux propriétés directionnelles sans catastrophisme. Visée : 3 500 mots.",
-     "sections": [
-      "Pourquoi une pièce n'est pas isotrope par construction",
-      "Interface inter-couche : diffusion, fusion, polymérisation",
-      "Directions de construction et propriétés directionnelles",
-      "Contraintes résiduelles et mémoire thermique",
-      "Orienter la pièce : critères et arbitrages",
-      "Le mot « anisotropie » sans déni ni exagération"
-     ],
-     "exercices": [
-      "Orienter un canal interne pour limiter les supports.",
-      "Construire un tableau direction / propriété / précaution.",
-      "Commenter une affirmation commerciale sur une « résistance équivalente »."
-     ]
+      "auteur": "Andreas Gebhardt",
+      "titre": "Understanding Additive Manufacturing: Rapid Prototyping, Rapid Tooling, Rapid Manufacturing",
+      "annee": "2011",
+      "idee": "Présente la fabrication additive comme un système complet : préparation, procédé, finition.\nIl souligne que la liberté de forme déplace la difficulté vers la validation.",
+      "apport": "Notre idée directrice : la couche est un contrat entre geste, matière et usage."
+    },
+    {
+      "auteur": "Chee Kai Chua, Kah Fai Leong",
+      "titre": "3D Printing and Additive Manufacturing: Principles and Applications",
+      "annee": "2014",
+      "idee": "Actualise la classification pour l'ère de l'impression 3D diffuse et industrielle.\nElle remet la conception et le choix des matériaux au centre du procédé.",
+      "apport": "Notre passage du geste artisanal à la reproductibilité, et nos exercices de conception."
+    },
+    {
+      "auteur": "John O. Milewski",
+      "titre": "Additive Manufacturing of Metals: From Fundamental Technology to Rocket Nozzles, Medical Implants, and Custom Jewelry",
+      "annee": "2017",
+      "idee": "Relie les procédés métalliques à des exigences d'application exigeantes.\nIl montre que la qualification est un système de preuves, pas une signature isolée.",
+      "apport": "Notre traitement de la porosité, du contrôle et de la certification comme preuve cumulative."
+    },
+    {
+      "auteur": "Bhaskar Dutta et Francis H. Froes",
+      "titre": "Additive Manufacturing of Titanium Alloys: State of the Art, Challenges and Opportunities",
+      "annee": "2016",
+      "idee": "Synthèse sur les alliages de titane en fabrication additive : microstructure, paramètres, post-traitements.\nElle illustre qu'un même alliage change de comportement selon son histoire thermique.",
+      "apport": "Notre section sur l'histoire thermique et l'anisotropie, sans extrapolation aux usages médicaux."
     }
-   ]
-  },
-  {
-   "titre": "Partie II — Matières : polymères, métaux, céramiques, composites",
-   "chapitres": [
+  ],
+  "parties": [
     {
-     "numero": 6,
-     "titre": "Polymères thermoplastiques : la mémoire du fil",
-     "objectif": "Lier transitions thermiques, cristallinité et hygrométrie au comportement des polymères imprimés. Visée : 3 500 mots.",
-     "sections": [
-      "Chaînes, transitions et fenêtre de mise en forme",
-      "Dépôt à l'état fondu : refroidissement et cristallinité",
-      "Photopolymères : réseau, retrait, fragilité",
-      "Poudres polymériques : fritage partiel et porosité",
-      "Hygrométrie et stockage : grandeur à surveiller",
-      "Ce que la matière sait, ce qu'on lui demande"
-     ],
-     "exercices": [
-      "Relier une transition thermique à un choix de procédé.",
-      "Anticiper l'effet d'une humidité élevée sur un fil.",
-      "Comparer deux familles de polymères pour un boîtier non critique."
-     ]
+      "titre": "Partie I — Le geste, la couche, la preuve",
+      "chapitres": [
+        {
+          "numero": 1,
+          "titre": "La couche comme unité de décision",
+          "objectif": "Installer l'angle du livre : une couche n'est pas seulement une épaisseur, c'est un contrat entre outil, matière et usage. Visée : 3 500 mots.",
+          "sections": [
+            "Objet, geste, interface : définir la couche",
+            "Trois états de la connaissance : établi, en développement, spéculatif",
+            "Ordonner les grandeurs : $h$, largeur de piste, volume déposé",
+            "Du fichier au bain : la chaîne silencieuse",
+            "Ce que le mot « impression » cache",
+            "Carnet de couche : méthode de lecture du livre"
+          ],
+          "exercices": [
+            "Estimer $h$ pour trois objectifs de finition sans choisir de machine.",
+            "Rédiger une fiche « établi / en développement / spéculatif » pour une affirmation entendue.",
+            "Dessiner une pièce simple et repérer ses interfaces critiques."
+          ]
+        },
+        {
+          "numero": 2,
+          "titre": "Déposer un filament : la géométrie du geste",
+          "objectif": "Comprendre le dépôt de matériau fondu comme une suite de pistes dont la géométrie commande l'adhésion. Visée : 3 500 mots.",
+          "sections": [
+            "Fil, buse, bain : le triptyque du dépôt",
+            "Largeur de piste, hauteur de couche et recouvrement",
+            "$\\dot V$ de dépôt et cadence réelle",
+            "Adhésion inter-couche : pression, temps, température",
+            "Ponts, porte-à-faux et débuts de tour",
+            "Ce qui est établi, ce qui se discute, ce qui reste à rêver"
+          ],
+          "exercices": [
+            "Calculer un ordre de grandeur de $\\dot V$ à partir d'une section de fil et d'une vitesse.",
+            "Comparer deux stratégies de remplissage sur une pièce à parois minces.",
+            "Observer un tracé de dépôt et repérer les zones de faible recouvrement."
+          ]
+        },
+        {
+          "numero": 3,
+          "titre": "Photopolymériser : la lumière comme outil",
+          "objectif": "Expliquer la photopolymérisation par la dose, la pénétration et l'interface, sans recette propriétaire. Visée : 3 500 mots.",
+          "sections": [
+            "Résine, photoinitiateur et énergie reçue",
+            "Dose, pénétration et profondeur de polymérisation",
+            "Bain, surface libre et film d'oxygène : ordres de grandeur",
+            "Du pixel au volume : la géométrie du voxel",
+            "Retrait, contrainte et adhésion au support",
+            "Limites de la transparence et promesses de résolution"
+          ],
+          "exercices": [
+            "Relier temps d'exposition et dose sans recette propriétaire.",
+            "Expliquer pourquoi une couche plus fine n'est pas toujours plus fidèle.",
+            "Schématiser l'effet d'un film inhibiteur sur l'adhésion au bac."
+          ]
+        },
+        {
+          "numero": 4,
+          "titre": "Lit de poudre : le solide et le vide",
+          "objectif": "Décrire le cycle du lit de poudre et le rôle thermique de la matière non fondue. Visée : 3 500 mots.",
+          "sections": [
+            "Étaler, chauffer, balayer : le cycle du lit",
+            "Énergie locale et bain de fusion",
+            "Poudre environnante : rôle de support thermique",
+            "Porosité naissante : gaz, humidité, manque de fusion",
+            "Cadence, surface balayée et volume de bac",
+            "Établi, en développement, spéculatif dans le lit de poudre"
+          ],
+          "exercices": [
+            "Estimer le temps de balayage à partir d'une surface et d'une vitesse de racle.",
+            "Dessiner une coupe montrant poudre fondue et poudre non fondue.",
+            "Classer trois défauts visuels par mécanisme probable."
+          ]
+        },
+        {
+          "numero": 5,
+          "titre": "Couches, adhésion, anisotropicité",
+          "objectif": "Relier la construction par couches aux propriétés directionnelles sans catastrophisme. Visée : 3 500 mots.",
+          "sections": [
+            "Pourquoi une pièce n'est pas isotrope par construction",
+            "Interface inter-couche : diffusion, fusion, polymérisation",
+            "Directions de construction et propriétés directionnelles",
+            "Contraintes résiduelles et mémoire thermique",
+            "Orienter la pièce : critères et arbitrages",
+            "Le mot « anisotropie » sans déni ni exagération"
+          ],
+          "exercices": [
+            "Orienter un canal interne pour limiter les supports.",
+            "Construire un tableau direction / propriété / précaution.",
+            "Commenter une affirmation commerciale sur une « résistance équivalente »."
+          ]
+        }
+      ]
     },
     {
-     "numero": 7,
-     "titre": "Métaux : la matière en bain de fusion",
-     "objectif": "Suivre la transformation d'une poudre métallique en bain local puis en solide, en restant prudent sur la qualification. Visée : 3 500 mots.",
-     "sections": [
-      "De la poudre au bain : énergie, mouillage, solidification",
-      "Histoire thermique et microstructure",
-      "Alliages réactifs et atmosphère contrôlée",
-      "Densification et défauts typiques",
-      "Du coupon de qualité à la pièce : prudence",
-      "Établi, en développement, spéculatif pour le métal imprimé"
-     ],
-     "exercices": [
-      "Tracer un cycle thermique simplifié et ses conséquences.",
-      "Distinguer porosité de gaz et manque de fusion sur un schéma.",
-      "Rédiger une phrase de synthèse sans promesse de certification."
-     ]
+      "titre": "Partie II — Matières : polymères, métaux, céramiques, composites",
+      "chapitres": [
+        {
+          "numero": 6,
+          "titre": "Polymères thermoplastiques : la mémoire du fil",
+          "objectif": "Lier transitions thermiques, cristallinité et hygrométrie au comportement des polymères imprimés. Visée : 3 500 mots.",
+          "sections": [
+            "Chaînes, transitions et fenêtre de mise en forme",
+            "Dépôt à l'état fondu : refroidissement et cristallinité",
+            "Photopolymères : réseau, retrait, fragilité",
+            "Poudres polymériques : fritage partiel et porosité",
+            "Hygrométrie et stockage : grandeur à surveiller",
+            "Ce que la matière sait, ce qu'on lui demande"
+          ],
+          "exercices": [
+            "Relier une transition thermique à un choix de procédé.",
+            "Anticiper l'effet d'une humidité élevée sur un fil.",
+            "Comparer deux familles de polymères pour un boîtier non critique."
+          ]
+        },
+        {
+          "numero": 7,
+          "titre": "Métaux : la matière en bain de fusion",
+          "objectif": "Suivre la transformation d'une poudre métallique en bain local puis en solide, en restant prudent sur la qualification. Visée : 3 500 mots.",
+          "sections": [
+            "De la poudre au bain : énergie, mouillage, solidification",
+            "Histoire thermique et microstructure",
+            "Alliages réactifs et atmosphère contrôlée",
+            "Densification et défauts typiques",
+            "Du coupon de qualité à la pièce : prudence",
+            "Établi, en développement, spéculatif pour le métal imprimé"
+          ],
+          "exercices": [
+            "Tracer un cycle thermique simplifié et ses conséquences.",
+            "Distinguer porosité de gaz et manque de fusion sur un schéma.",
+            "Rédiger une phrase de synthèse sans promesse de certification."
+          ]
+        },
+        {
+          "numero": 8,
+          "titre": "Céramiques : le vert, le liant, le feu",
+          "objectif": "Comprendre la spécificité des céramiques : pièce verte, déliantage, frittage et retrait global. Visée : 3 500 mots.",
+          "sections": [
+            "Formes vertes et charges céramiques",
+            "Déliantage : le moment fragile",
+            "Frittage et retrait global",
+            "Canaux internes dans la céramique : opportunité et risque",
+            "Densité, porosité et usage non médical",
+            "La promesse de la céramique imprimée, à distance du four"
+          ],
+          "exercices": [
+            "Estimer un ordre de grandeur de retrait linéaire à partir d'un facteur de dilatation.",
+            "Repérer les étapes où la pièce peut se fissurer.",
+            "Dessiner un canal et discuter de son évacuation de liant."
+          ]
+        },
+        {
+          "numero": 9,
+          "titre": "Composites et renforts : l'ordre des fibres",
+          "objectif": "Distinguer renfort court, renfort continu et charge, et montrer que l'orientation devient une variable de conception. Visée : 3 500 mots.",
+          "sections": [
+            "Renfort continu, court, chargé : trois régimes",
+            "Orientation des fibres et direction de charge",
+            "Interface fibre/matrice et transfert de charge",
+            "Dépôt coaxial et imprégnation en ligne",
+            "Anisotropie voulue, anisotropie subie",
+            "Ce qui est démontré, ce qui reste de laboratoire"
+          ],
+          "exercices": [
+            "Dessiner une trajectoire de fibre pour une charge principale donnée.",
+            "Comparer renfort court et continu sur un même voile.",
+            "Formuler une hypothèse de rupture sans chiffre non vérifié."
+          ]
+        },
+        {
+          "numero": 10,
+          "titre": "Matériaux hybrides et graduels",
+          "objectif": "Explorer les interfaces entre matériaux distincts et séparer démonstration, développement et spéculation. Visée : 3 500 mots.",
+          "sections": [
+            "Passer d'un matériau à l'autre dans une même pièce",
+            "Interfaces graduelles et concentrations locales",
+            "Métal-polymère, céramique-métal : compatibilités",
+            "Fonctions intégrées : conducteur, réservoir, capteur",
+            "Durabilité et vieillissement : questions ouvertes",
+            "Le spéculatif utile : imaginer sans annoncer"
+          ],
+          "exercices": [
+            "Imaginer une pièce à gradient et lister ses interfaces à vérifier.",
+            "Écrire trois critères de compatibilité avant de choisir un procédé.",
+            "Distinguer fonction démontrée et fonction espérée dans un croquis."
+          ]
+        }
+      ]
     },
     {
-     "numero": 8,
-     "titre": "Céramiques : le vert, le liant, le feu",
-     "objectif": "Comprendre la spécificité des céramiques : pièce verte, déliantage, frittage et retrait global. Visée : 3 500 mots.",
-     "sections": [
-      "Formes vertes et charges céramiques",
-      "Déliantage : le moment fragile",
-      "Frittage et retrait global",
-      "Canaux internes dans la céramique : opportunité et risque",
-      "Densité, porosité et usage non médical",
-      "La promesse de la céramique imprimée, à distance du four"
-     ],
-     "exercices": [
-      "Estimer un ordre de grandeur de retrait linéaire à partir d'un facteur de dilatation.",
-      "Repérer les étapes où la pièce peut se fissurer.",
-      "Dessiner un canal et discuter de son évacuation de liant."
-     ]
+      "titre": "Partie III — Concevoir pour l'additif",
+      "chapitres": [
+        {
+          "numero": 11,
+          "titre": "Formes libres : la liberté n'est pas gratuite",
+          "objectif": "Montrer que la suppression des contraintes d'outil crée de nouvelles contraintes de couche. Visée : 3 500 mots.",
+          "sections": [
+            "De la contrainte d'outil à la contrainte de couche",
+            "Surfaces à courbure contrôlée et influenceurs géométriques",
+            "Règles simples : angle, épaisseur, transition",
+            "Auto-support et porte-à-faux",
+            "Esthétique et fonction : qui décide ?",
+            "La forme libre comme hypothèse à vérifier"
+          ],
+          "exercices": [
+            "Reprendre une pièce usinée et proposer une version additivée.",
+            "Lister trois zones où la liberté de forme crée une nouvelle contrainte.",
+            "Croquer une surface sans support et justifier l'orientation."
+          ]
+        },
+        {
+          "numero": 12,
+          "titre": "Canaux internes et réseaux",
+          "objectif": "Faire du canal interne un objet de conception, de nettoyage et de contrôle, pas seulement un effet de mode. Visée : 3 500 mots.",
+          "sections": [
+            "Le canal comme volume oublié par l'outil classique",
+            "Diamètre, longueur, état de surface interne",
+            "Poudre ou résine résiduelle : le problème du nettoyage",
+            "Coudes, bifurcations et accès",
+            "Échange thermique et perte de charge : ordres de grandeur",
+            "Du joli réseau au réseau vérifiable"
+          ],
+          "exercices": [
+            "Dessiner un canal avec accès de nettoyage.",
+            "Estimer une perte de charge relative sans donnée propriétaire.",
+            "Imaginer un protocole de contrôle non destructif générique."
+          ]
+        },
+        {
+          "numero": 13,
+          "titre": "Allègement et structures cellulaires",
+          "objectif": "Relier densité relative, rapport surface/volume et chemin de force pour éviter l'allègement décoratif. Visée : 3 500 mots.",
+          "sections": [
+            "Densité relative et rapport $A/V$",
+            "Nid d'abeille, treillis, mousses : vocabulaire discret",
+            "Charge, fléchissement et chemin de force",
+            "Épaisseur de paroi minimale et échelle de cellule",
+            "Piège de l'allègement : surface accrue, finition accrue",
+            "Alléger pour quoi, jusqu'où ?"
+          ],
+          "exercices": [
+            "Comparer deux cellules à densité relative égale.",
+            "Calculer un ordre de grandeur de masse économisée.",
+            "Repérer où la cellule devient une surface à traiter."
+          ]
+        },
+        {
+          "numero": 14,
+          "titre": "Orienter, découper, supporter",
+          "objectif": "Traiter l'orientation comme un arbitrage multi-critères entre supports, surface, résistance et contrôle. Visée : 3 500 mots.",
+          "sections": [
+            "Orientation comme arbitrage multi-critères",
+            "Support : mal nécessaire",
+            "Découpage en sections et coutures",
+            "Repères, référentiels et tolérances fonctionnelles",
+            "Préparation de données et maillage",
+            "Le fichier n'est pas la pièce"
+          ],
+          "exercices": [
+            "Choisir une orientation et justifier trois compromis.",
+            "Supprimer un support en modifiant une forme.",
+            "Créer un jeu de repères pour une pièce imaginaire."
+          ]
+        },
+        {
+          "numero": 15,
+          "titre": "Conception pour la qualité dès le croquis",
+          "objectif": "Introduire la conception pour l'additif comme discipline de preuve plutôt que comme simple liberté de forme. Visée : 3 500 mots.",
+          "sections": [
+            "La conception pour l'additif comme discipline de preuve",
+            "Zones critiques et plans de contrôle",
+            "Marge, tolérance et empilement d'erreurs",
+            "Défauts acceptables et défauts éliminatoires",
+            "Documenter une décision de conception",
+            "Du croquis au dossier de validation"
+          ],
+          "exercices": [
+            "Remplir une mini-matrice criticité / fonction / contrôle.",
+            "Annoter un croquis avec trois tolérances fonctionnelles.",
+            "Rédiger une note de risque sans chiffre inventé."
+          ]
+        }
+      ]
     },
     {
-     "numero": 9,
-     "titre": "Composites et renforts : l'ordre des fibres",
-     "objectif": "Distinguer renfort court, renfort continu et charge, et montrer que l'orientation devient une variable de conception. Visée : 3 500 mots.",
-     "sections": [
-      "Renfort continu, court, chargé : trois régimes",
-      "Orientation des fibres et direction de charge",
-      "Interface fibre/matrice et transfert de charge",
-      "Dépôt coaxial et imprégnation en ligne",
-      "Anisotropie voulue, anisotropie subie",
-      "Ce qui est démontré, ce qui reste de laboratoire"
-     ],
-     "exercices": [
-      "Dessiner une trajectoire de fibre pour une charge principale donnée.",
-      "Comparer renfort court et continu sur un même voile.",
-      "Formuler une hypothèse de rupture sans chiffre non vérifié."
-     ]
+      "titre": "Partie IV — Du défaut à la preuve",
+      "chapitres": [
+        {
+          "numero": 16,
+          "titre": "État de surface : la couche laisse sa trace",
+          "objectif": "Lire la rugosité comme une signature directionnelle de la couche et du post-traitement. Visée : 3 500 mots.",
+          "sections": [
+            "Marches d'escalier et rugosité directionnelle",
+            "État de surface interne et externe",
+            "Mesure sans mystère : profil, moyenne, longueur d'onde",
+            "Post-traitements mécaniques et chimiques",
+            "Finition et géométrie : le compromis",
+            "Ce que promet une surface, ce qu'elle garantit"
+          ],
+          "exercices": [
+            "Relier $h$ à une hauteur de marche théorique.",
+            "Comparer deux finitions sur une même fonction d'étanchéité.",
+            "Décrire une mesure de rugosité en termes simples."
+          ]
+        },
+        {
+          "numero": 17,
+          "titre": "Tolérances et mesure",
+          "objectif": "Séparer tolérance fonctionnelle, écart de procédé et incertitude de mesure. Visée : 3 500 mots.",
+          "sections": [
+            "Tolérance fonctionnelle et tolérance de procédé",
+            "Rétractions, distorsion et compensation",
+            "Métrologie sans contact et métrologie de contact",
+            "Répétabilité, reproductibilité et incertitude",
+            "Premier article et suivi de série",
+            "La tolérance est une conversation, pas un vœu"
+          ],
+          "exercices": [
+            "Distinguer trois sources d'écart sur une cote.",
+            "Construire un tableau tolérance / méthode / fréquence.",
+            "Commenter une cote trop serrée sans inventer de donnée."
+          ]
+        },
+        {
+          "numero": 18,
+          "titre": "Post-traitements : la pièce n'est pas finie à la sortie",
+          "objectif": "Montrer que dépowderage, traitement thermique, usinage et revêtement font partie du procédé. Visée : 3 500 mots.",
+          "sections": [
+            "Dépoudrage, déliantage, nettoyage",
+            "Traitement thermique et relaxation",
+            "Usinage des interfaces fonctionnelles",
+            "Revêtements et infiltrations",
+            "Chaîne de finition et coût caché",
+            "Le dernier geste change la pièce"
+          ],
+          "exercices": [
+            "Ordonner cinq post-traitements et expliquer l'ordre.",
+            "Repérer une surface à usiner après impression.",
+            "Écrire une check-list de sortie d'atelier."
+          ]
+        },
+        {
+          "numero": 19,
+          "titre": "Porosité et contrôle qualité",
+          "objectif": "Distinguer mécanismes de défaut, méthodes d'observation et limites de l'inférence statistique. Visée : 3 500 mots.",
+          "sections": [
+            "Porosité de gaz, de retrait, de manque de fusion",
+            "Tomographie, coupes, ultrasons : principes et limites",
+            "Coupons témoins et pièces réelles",
+            "Statistique de défaut et taille critique",
+            "Cartographie de confiance",
+            "Contrôler, ce n'est pas certifier"
+          ],
+          "exercices": [
+            "Classer un défaut observé par son mécanisme probable.",
+            "Dessiner un plan de prélèvement de coupons.",
+            "Rédiger une phrase prudente sur un résultat de contrôle."
+          ]
+        },
+        {
+          "numero": 20,
+          "titre": "Certification et responsabilité",
+          "objectif": "Expliquer la certification comme accumulation de preuves traçables, sans fournir de conseil juridique personnalisé. Visée : 3 500 mots.",
+          "sections": [
+            "Qualification du procédé et qualification de la pièce",
+            "Traçabilité du lot de poudre et du paramètre",
+            "Normalisation : vocabulaire commun, garantie limitée",
+            "Dossier technique et preuve cumulative",
+            "Ce que le mot « certifié » ne dit pas",
+            "Sans conseil juridique : poser les bonnes questions"
+          ],
+          "exercices": [
+            "Lister les preuves nécessaires avant d'employer le mot « conforme ».",
+            "Mettre en scène un audit fictif avec deux adultes.",
+            "Distinguer responsabilité du concepteur, de l'opérateur et du contrôleur."
+          ]
+        }
+      ]
     },
     {
-     "numero": 10,
-     "titre": "Matériaux hybrides et graduels",
-     "objectif": "Explorer les interfaces entre matériaux distincts et séparer démonstration, développement et spéculation. Visée : 3 500 mots.",
-     "sections": [
-      "Passer d'un matériau à l'autre dans une même pièce",
-      "Interfaces graduelles et concentrations locales",
-      "Métal-polymère, céramique-métal : compatibilités",
-      "Fonctions intégrées : conducteur, réservoir, capteur",
-      "Durabilité et vieillissement : questions ouvertes",
-      "Le spéculatif utile : imaginer sans annoncer"
-     ],
-     "exercices": [
-      "Imaginer une pièce à gradient et lister ses interfaces à vérifier.",
-      "Écrire trois critères de compatibilité avant de choisir un procédé.",
-      "Distinguer fonction démontrée et fonction espérée dans un croquis."
-     ]
+      "titre": "Partie V — Atelier, économie, horizons",
+      "chapitres": [
+        {
+          "numero": 21,
+          "titre": "Petites séries et personnalisation",
+          "objectif": "Analyser le coût par pièce sans céder au mythe du lot de un gratuit. Visée : 3 500 mots.",
+          "sections": [
+            "Le coût fixe change de nature",
+            "Un lot de un : rêve et réalité",
+            "Temps de préparation, temps de machine, temps de finition",
+            "Personnalisation sans chaos",
+            "Quand la série classique reprend l'avantage",
+            "Le bon volume pour l'additif"
+          ],
+          "exercices": [
+            "Décomposer un prix en quatre postes génériques.",
+            "Comparer deux scénarios : une pièce et cinquante pièces.",
+            "Décrire un flux de personnalisation sans donnée client."
+          ]
+        },
+        {
+          "numero": 22,
+          "titre": "Outillage : moules, gabarits, guides",
+          "objectif": "Montrer que l'outillage imprimé est souvent le terrain le plus convaincant de l'additif industriel. Visée : 3 500 mots.",
+          "sections": [
+            "Outillage direct et indirect",
+            "Inserts conformes et canaux de refroidissement",
+            "Gabarits de montage et aides au contrôle",
+            "Durée de vie et usure",
+            "Quand l'outil imprimé devient un produit",
+            "L'outillage comme terrain d'apprentissage"
+          ],
+          "exercices": [
+            "Dessiner un insert avec canal interne.",
+            "Comparer un gabarit imprimé et un gabarit traditionnel.",
+            "Estimer une durée de vie par ordre de grandeur, sans chiffre précis."
+          ]
+        },
+        {
+          "numero": 23,
+          "titre": "Coût par pièce et environnement",
+          "objectif": "Relier coût, déchets, poudre résiduelle et empreinte sans simplification publicitaire. Visée : 3 500 mots.",
+          "sections": [
+            "Coût par pièce : matériau, machine, main-d'œuvre, rebut",
+            "Poudre résiduelle : recyclage, contamination, fin de vie",
+            "Bacs, supports, déchets et énergie",
+            "Empreinte : comparer sans simplifier",
+            "Écoconception pour l'additif",
+            "Limites environnementales et promesses à tempérer"
+          ],
+          "exercices": [
+            "Construire une mini-grille de coût sans prix unitaire.",
+            "Suivre le devenir d'une poudre sur trois cycles génériques.",
+            "Formuler une allégation environnementale prudente."
+          ]
+        },
+        {
+          "numero": 24,
+          "titre": "Ce que la fabrication additive promet encore",
+          "objectif": "Faire le tri entre acquis, chantiers ouverts et spéculations, et clore le livre sur une méthode de vérification. Visée : 3 500 mots.",
+          "sections": [
+            "Bilan des acquis : ce qui est établi",
+            "Chantiers ouverts : cadence, matériaux, contrôle",
+            "Spéculations raisonnables et lignes rouges",
+            "La couche comme contrat, relecture finale",
+            "Manifeste pour une innovation vérifiable",
+            "Dernier carnet : la pièce que l'on n'a pas encore imprimée"
+          ],
+          "exercices": [
+            "Réécrire une promesse en trois phrases vérifiables.",
+            "Choisir une question de recherche fictive et ses critères de preuve.",
+            "Rédiger la page intérieure : ce que ce livre ne promet pas."
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "titre": "Partie III — Concevoir pour l'additif",
-   "chapitres": [
-    {
-     "numero": 11,
-     "titre": "Formes libres : la liberté n'est pas gratuite",
-     "objectif": "Montrer que la suppression des contraintes d'outil crée de nouvelles contraintes de couche. Visée : 3 500 mots.",
-     "sections": [
-      "De la contrainte d'outil à la contrainte de couche",
-      "Surfaces à courbure contrôlée et influenceurs géométriques",
-      "Règles simples : angle, épaisseur, transition",
-      "Auto-support et porte-à-faux",
-      "Esthétique et fonction : qui décide ?",
-      "La forme libre comme hypothèse à vérifier"
-     ],
-     "exercices": [
-      "Reprendre une pièce usinée et proposer une version additivée.",
-      "Lister trois zones où la liberté de forme crée une nouvelle contrainte.",
-      "Croquer une surface sans support et justifier l'orientation."
-     ]
-    },
-    {
-     "numero": 12,
-     "titre": "Canaux internes et réseaux",
-     "objectif": "Faire du canal interne un objet de conception, de nettoyage et de contrôle, pas seulement un effet de mode. Visée : 3 500 mots.",
-     "sections": [
-      "Le canal comme volume oublié par l'outil classique",
-      "Diamètre, longueur, état de surface interne",
-      "Poudre ou résine résiduelle : le problème du nettoyage",
-      "Coudes, bifurcations et accès",
-      "Échange thermique et perte de charge : ordres de grandeur",
-      "Du joli réseau au réseau vérifiable"
-     ],
-     "exercices": [
-      "Dessiner un canal avec accès de nettoyage.",
-      "Estimer une perte de charge relative sans donnée propriétaire.",
-      "Imaginer un protocole de contrôle non destructif générique."
-     ]
-    },
-    {
-     "numero": 13,
-     "titre": "Allègement et structures cellulaires",
-     "objectif": "Relier densité relative, rapport surface/volume et chemin de force pour éviter l'allègement décoratif. Visée : 3 500 mots.",
-     "sections": [
-      "Densité relative et rapport $A/V$",
-      "Nid d'abeille, treillis, mousses : vocabulaire discret",
-      "Charge, fléchissement et chemin de force",
-      "Épaisseur de paroi minimale et échelle de cellule",
-      "Piège de l'allègement : surface accrue, finition accrue",
-      "Alléger pour quoi, jusqu'où ?"
-     ],
-     "exercices": [
-      "Comparer deux cellules à densité relative égale.",
-      "Calculer un ordre de grandeur de masse économisée.",
-      "Repérer où la cellule devient une surface à traiter."
-     ]
-    },
-    {
-     "numero": 14,
-     "titre": "Orienter, découper, supporter",
-     "objectif": "Traiter l'orientation comme un arbitrage multi-critères entre supports, surface, résistance et contrôle. Visée : 3 500 mots.",
-     "sections": [
-      "Orientation comme arbitrage multi-critères",
-      "Support : mal nécessaire",
-      "Découpage en sections et coutures",
-      "Repères, référentiels et tolérances fonctionnelles",
-      "Préparation de données et maillage",
-      "Le fichier n'est pas la pièce"
-     ],
-     "exercices": [
-      "Choisir une orientation et justifier trois compromis.",
-      "Supprimer un support en modifiant une forme.",
-      "Créer un jeu de repères pour une pièce imaginaire."
-     ]
-    },
-    {
-     "numero": 15,
-     "titre": "Conception pour la qualité dès le croquis",
-     "objectif": "Introduire la conception pour l'additif comme discipline de preuve plutôt que comme simple liberté de forme. Visée : 3 500 mots.",
-     "sections": [
-      "La conception pour l'additif comme discipline de preuve",
-      "Zones critiques et plans de contrôle",
-      "Marge, tolérance et empilement d'erreurs",
-      "Défauts acceptables et défauts éliminatoires",
-      "Documenter une décision de conception",
-      "Du croquis au dossier de validation"
-     ],
-     "exercices": [
-      "Remplir une mini-matrice criticité / fonction / contrôle.",
-      "Annoter un croquis avec trois tolérances fonctionnelles.",
-      "Rédiger une note de risque sans chiffre inventé."
-     ]
-    }
-   ]
-  },
-  {
-   "titre": "Partie IV — Du défaut à la preuve",
-   "chapitres": [
-    {
-     "numero": 16,
-     "titre": "État de surface : la couche laisse sa trace",
-     "objectif": "Lire la rugosité comme une signature directionnelle de la couche et du post-traitement. Visée : 3 500 mots.",
-     "sections": [
-      "Marches d'escalier et rugosité directionnelle",
-      "État de surface interne et externe",
-      "Mesure sans mystère : profil, moyenne, longueur d'onde",
-      "Post-traitements mécaniques et chimiques",
-      "Finition et géométrie : le compromis",
-      "Ce que promet une surface, ce qu'elle garantit"
-     ],
-     "exercices": [
-      "Relier $h$ à une hauteur de marche théorique.",
-      "Comparer deux finitions sur une même fonction d'étanchéité.",
-      "Décrire une mesure de rugosité en termes simples."
-     ]
-    },
-    {
-     "numero": 17,
-     "titre": "Tolérances et mesure",
-     "objectif": "Séparer tolérance fonctionnelle, écart de procédé et incertitude de mesure. Visée : 3 500 mots.",
-     "sections": [
-      "Tolérance fonctionnelle et tolérance de procédé",
-      "Rétractions, distorsion et compensation",
-      "Métrologie sans contact et métrologie de contact",
-      "Répétabilité, reproductibilité et incertitude",
-      "Premier article et suivi de série",
-      "La tolérance est une conversation, pas un vœu"
-     ],
-     "exercices": [
-      "Distinguer trois sources d'écart sur une cote.",
-      "Construire un tableau tolérance / méthode / fréquence.",
-      "Commenter une cote trop serrée sans inventer de donnée."
-     ]
-    },
-    {
-     "numero": 18,
-     "titre": "Post-traitements : la pièce n'est pas finie à la sortie",
-     "objectif": "Montrer que dépowderage, traitement thermique, usinage et revêtement font partie du procédé. Visée : 3 500 mots.",
-     "sections": [
-      "Dépoudrage, déliantage, nettoyage",
-      "Traitement thermique et relaxation",
-      "Usinage des interfaces fonctionnelles",
-      "Revêtements et infiltrations",
-      "Chaîne de finition et coût caché",
-      "Le dernier geste change la pièce"
-     ],
-     "exercices": [
-      "Ordonner cinq post-traitements et expliquer l'ordre.",
-      "Repérer une surface à usiner après impression.",
-      "Écrire une check-list de sortie d'atelier."
-     ]
-    },
-    {
-     "numero": 19,
-     "titre": "Porosité et contrôle qualité",
-     "objectif": "Distinguer mécanismes de défaut, méthodes d'observation et limites de l'inférence statistique. Visée : 3 500 mots.",
-     "sections": [
-      "Porosité de gaz, de retrait, de manque de fusion",
-      "Tomographie, coupes, ultrasons : principes et limites",
-      "Coupons témoins et pièces réelles",
-      "Statistique de défaut et taille critique",
-      "Cartographie de confiance",
-      "Contrôler, ce n'est pas certifier"
-     ],
-     "exercices": [
-      "Classer un défaut observé par son mécanisme probable.",
-      "Dessiner un plan de prélèvement de coupons.",
-      "Rédiger une phrase prudente sur un résultat de contrôle."
-     ]
-    },
-    {
-     "numero": 20,
-     "titre": "Certification et responsabilité",
-     "objectif": "Expliquer la certification comme accumulation de preuves traçables, sans fournir de conseil juridique personnalisé. Visée : 3 500 mots.",
-     "sections": [
-      "Qualification du procédé et qualification de la pièce",
-      "Traçabilité du lot de poudre et du paramètre",
-      "Normalisation : vocabulaire commun, garantie limitée",
-      "Dossier technique et preuve cumulative",
-      "Ce que le mot « certifié » ne dit pas",
-      "Sans conseil juridique : poser les bonnes questions"
-     ],
-     "exercices": [
-      "Lister les preuves nécessaires avant d'employer le mot « conforme ».",
-      "Mettre en scène un audit fictif avec deux adultes.",
-      "Distinguer responsabilité du concepteur, de l'opérateur et du contrôleur."
-     ]
-    }
-   ]
-  },
-  {
-   "titre": "Partie V — Atelier, économie, horizons",
-   "chapitres": [
-    {
-     "numero": 21,
-     "titre": "Petites séries et personnalisation",
-     "objectif": "Analyser le coût par pièce sans céder au mythe du lot de un gratuit. Visée : 3 500 mots.",
-     "sections": [
-      "Le coût fixe change de nature",
-      "Un lot de un : rêve et réalité",
-      "Temps de préparation, temps de machine, temps de finition",
-      "Personnalisation sans chaos",
-      "Quand la série classique reprend l'avantage",
-      "Le bon volume pour l'additif"
-     ],
-     "exercices": [
-      "Décomposer un prix en quatre postes génériques.",
-      "Comparer deux scénarios : une pièce et cinquante pièces.",
-      "Décrire un flux de personnalisation sans donnée client."
-     ]
-    },
-    {
-     "numero": 22,
-     "titre": "Outillage : moules, gabarits, guides",
-     "objectif": "Montrer que l'outillage imprimé est souvent le terrain le plus convaincant de l'additif industriel. Visée : 3 500 mots.",
-     "sections": [
-      "Outillage direct et indirect",
-      "Inserts conformes et canaux de refroidissement",
-      "Gabarits de montage et aides au contrôle",
-      "Durée de vie et usure",
-      "Quand l'outil imprimé devient un produit",
-      "L'outillage comme terrain d'apprentissage"
-     ],
-     "exercices": [
-      "Dessiner un insert avec canal interne.",
-      "Comparer un gabarit imprimé et un gabarit traditionnel.",
-      "Estimer une durée de vie par ordre de grandeur, sans chiffre précis."
-     ]
-    },
-    {
-     "numero": 23,
-     "titre": "Coût par pièce et environnement",
-     "objectif": "Relier coût, déchets, poudre résiduelle et empreinte sans simplification publicitaire. Visée : 3 500 mots.",
-     "sections": [
-      "Coût par pièce : matériau, machine, main-d'œuvre, rebut",
-      "Poudre résiduelle : recyclage, contamination, fin de vie",
-      "Bacs, supports, déchets et énergie",
-      "Empreinte : comparer sans simplifier",
-      "Écoconception pour l'additif",
-      "Limites environnementales et promesses à tempérer"
-     ],
-     "exercices": [
-      "Construire une mini-grille de coût sans prix unitaire.",
-      "Suivre le devenir d'une poudre sur trois cycles génériques.",
-      "Formuler une allégation environnementale prudente."
-     ]
-    },
-    {
-     "numero": 24,
-     "titre": "Ce que la fabrication additive promet encore",
-     "objectif": "Faire le tri entre acquis, chantiers ouverts et spéculations, et clore le livre sur une méthode de vérification. Visée : 3 500 mots.",
-     "sections": [
-      "Bilan des acquis : ce qui est établi",
-      "Chantiers ouverts : cadence, matériaux, contrôle",
-      "Spéculations raisonnables et lignes rouges",
-      "La couche comme contrat, relecture finale",
-      "Manifeste pour une innovation vérifiable",
-      "Dernier carnet : la pièce que l'on n'a pas encore imprimée"
-     ],
-     "exercices": [
-      "Réécrire une promesse en trois phrases vérifiables.",
-      "Choisir une question de recherche fictive et ses critères de preuve.",
-      "Rédiger la page intérieure : ce que ce livre ne promet pas."
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }
