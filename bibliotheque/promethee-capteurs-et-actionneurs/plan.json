@@ -1,0 +1,561 @@
+{
+ "titre": "Le Corps Électrique",
+ "sous_titre": "Capteurs, actionneurs et boucles fermées : anatomie d'une machine qui perçoit, estime et agit",
+ "bibliographie": [
+  {
+   "auteur": "John J. Craig",
+   "titre": "Introduction to Robotics: Mechanics and Control",
+   "annee": "2005",
+   "idee": "Présentation rigoureuse de la cinématique, dynamique et commande des manipulateurs articulés.",
+   "apport": "Cadre formel des chaînes articulées et des transformations homogènes pour la modélisation géométrique."
+  },
+  {
+   "auteur": "Peter Corke",
+   "titre": "Robotics, Vision and Control: Fundamental Algorithms in MATLAB",
+   "annee": "2011",
+   "idee": "Unification de la vision, de la localisation et du contrôle dans une boîte à outils pédagogique.",
+   "apport": "Approche unifiée vision-commande et exemples numériques reproductibles pour la fusion capteur-actionneur."
+  },
+  {
+   "auteur": "Sebastian Thrun, Wolfram Burgard, Dieter Fox",
+   "titre": "Probabilistic Robotics",
+   "annee": "2005",
+   "idee": "La robotique comme problème d'inférence probabiliste sur des états continus et discrets.",
+   "apport": "Fondements bayésiens de la fusion, du filtrage et du SLAM pour notre partie estimation."
+  },
+  {
+   "auteur": "Ernest O. Doebelin",
+   "titre": "Measurement Systems: Application and Design",
+   "annee": "2004",
+   "idee": "Analyse systématique des chaînes de mesure, de la transduction à la lecture, avec modélisation dynamique.",
+   "apport": "Vocabulaire métrologique (bande passante, linéarité, hystérésis) et modèles du second ordre pour capteurs."
+  },
+  {
+   "auteur": "Gene F. Franklin, J. David Powell, Abbas Emami-Naeini",
+   "titre": "Feedback Control of Dynamic Systems",
+   "annee": "2015",
+   "idee": "Commande classique et moderne unifiées par la représentation d'état et le lieu des racines.",
+   "apport": "Analyse de stabilité, marge de phase/gain et synthèse de correcteurs pour la boucle fermée."
+  },
+  {
+   "auteur": "Katsuhiko Ogata",
+   "titre": "Modern Control Engineering",
+   "annee": "2010",
+   "idee": "Synthèse des outils de l'automatique linéaire, du domaine temporel au domaine fréquentiel.",
+   "apport": "Méthodes de réglage PID (Ziegler-Nichols, Cohen-Coon) et critères de performance transitoire."
+  },
+  {
+   "auteur": "Karl Johan Åström, Tore Hägglund",
+   "titre": "PID Controllers: Theory, Design, and Tuning",
+   "annee": "1995",
+   "idee": "Monographie complète sur le régulateur PID, ses variantes numériques et ses règles d'accord.",
+   "apport": "Réglages pratiques, anti-windup et dérivée filtrée pour le chapitre dédié au PID."
+  },
+  {
+   "auteur": "Dan Simon",
+   "titre": "Optimal State Estimation: Kalman, H∞, and Nonlinear Approaches",
+   "annee": "2006",
+   "idee": "Comparaison rigoureuse des estimateurs optimaux, robustes et non linéaires.",
+   "apport": "Dérivation du filtre de Kalman étendu et des observateurs à grand gain pour la fusion non linéaire."
+  },
+  {
+   "auteur": "Herbert E. Merritt",
+   "titre": "Hydraulic Control Systems",
+   "annee": "1967",
+   "idee": "Modélisation physique et linéarisation des servovalves et vérins hydrauliques.",
+   "apport": "Ordres de grandeur, raideur hydraulique et dynamique des actionneurs fluides sous pression."
+  },
+  {
+   "auteur": "David G. Alciatore, Michael B. Histand",
+   "titre": "Introduction to Mechatronics and Measurement Systems",
+   "annee": "2012",
+   "idee": "Vue intégrée mécatronique : capteurs, conditionnement, microcontrôleurs et actionneurs.",
+   "apport": "Chaîne complète de mesure et critères de choix économiques pour les chapitres de synthèse."
+  },
+  {
+   "auteur": "Mark W. Spong, Seth Hutchinson, M. Vidyasagar",
+   "titre": "Robot Modeling and Control",
+   "annee": "2006",
+   "idee": "Modélisation dynamique d'Euler-Lagrange et commandes non linéaires par linéarisation.",
+   "apport": "Commande en couple calculé et retour d'état pour les actionneurs électriques articulés."
+  },
+  {
+   "auteur": "Mohinder S. Grewal, Angus P. Andrews",
+   "titre": "Kalman Filtering: Theory and Practice Using MATLAB",
+   "annee": "2015",
+   "idee": "Implémentation numérique robuste du filtre de Kalman et analyse des erreurs d'arrondi.",
+   "apport": "Forme de Joseph, factorisation UD et pièges numériques pour l'estimation embarquée."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — La machine face au monde : transduire, mesurer, douter",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Transduction : convertir le physique en signal",
+     "objectif": "Poser le vocabulaire commun à tous les capteurs : grandeur d'entrée, transducteur, conditionnement, sortie.",
+     "sections": [
+      "1.1 De la grandeur physique à la tension : schéma général d'une chaîne d'acquisition",
+      "1.2 Principes physiques mobilisés : piézoélectricité, induction, effet Hall, résistivité, capacité",
+      "1.3 Capteurs actifs et capteurs passifs : qui fournit l'énergie ?",
+      "1.4 Conditionnement du signal : ponts, amplificateurs d'instrumentation, filtrage anti-repliement",
+      "1.5 Numérisation : échantillonnage, quantification, convertisseurs SAR et sigma-delta",
+      "1.6 Linéarité, sensibilité, plage et résolution : les six spécifications cardinales"
+     ],
+     "exercices": [
+      "Dimensionner un pont de Wheatstone pour une jauge de contrainte de facteur $k\\approx 2$.",
+      "Calculer le pas de quantification d'un CAN 12 bits sur une plage $\\pm 5\\,$V.",
+      "Tracer la caractéristique statique d'un capteur à partir de points d'étalonnage fournis."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Bruit, résolution et incertitude de mesure",
+     "objectif": "Quantifier ce qui limite toute mesure et distinguer bruit, dérive, biais et erreur systématique.",
+     "sections": [
+      "2.1 Sources de bruit : thermique, grenaille, flicker ($1/f$), interférences",
+      "2.2 Densité spectrale de bruit et bruit équivalent en entrée",
+      "2.3 Biais, répétabilité, reproductibilité : le vocabulaire du GUM",
+      "2.4 Rapport signal sur bruit et dynamique effective (ENOB)",
+      "2.5 Moyennage, filtrage et sur-échantillonnage : gagner des bits",
+      "2.6 Bruit de quantification et dithering",
+      "2.7 Propagation des incertitudes dans une chaîne de calcul"
+     ],
+     "exercices": [
+      "Calculer la tension de bruit thermique d'une résistance de $10\\,$k$\\Omega$ sur $10\\,$kHz.",
+      "Estimer le gain en résolution obtenu par moyenne de $N=256$ échantillons.",
+      "Construire un bilan d'incertitude combinée sur une mesure de température."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Étalonnage, dérive et métrologie embarquée",
+     "objectif": "Montrer que la justesse se construit et se surveille tout au long de la vie du capteur.",
+     "sections": [
+      "3.1 Pourquoi étalonner : traçabilité et chaîne d'étalons",
+      "3.2 Méthodes : points fixes, comparaison, régression polynomiale",
+      "3.3 Dérive en température, vieillissement et hystérésis",
+      "3.4 Auto-étalonnage et étalonnage en ligne",
+      "3.5 Capteurs « smart » avec compensation numérique",
+      "3.6 Intervalles d'étalonnage et métrologie légale"
+     ],
+     "exercices": [
+      "Ajuster un polynôme d'ordre 3 sur une table de thermocouple et évaluer l'erreur résiduelle.",
+      "Simuler une dérive linéaire et concevoir une procédure de remise à zéro périodique.",
+      "Dimensionner un calendrier d'étalonnage à partir d'une dérive spécifiée par le fabricant."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Capteurs inertiels : gyroscopes et accéléromètres",
+     "objectif": "Expliquer comment une masse d'épreuve permet de reconstruire orientation et mouvement.",
+     "sections": [
+      "4.1 Accéléromètres à masse sismique : ressort, amortissement, fréquence propre",
+      "4.2 Technologies : capacitifs MEMS, piézorésistifs, à résonateur",
+      "4.3 Gyroscopes : effet Coriolis et structures vibrantes",
+      "4.4 Centrale inertielle (IMU) : six axes, neuf axes, compas magnétique",
+      "4.5 Erreurs caractéristiques : biais, facteur d'échelle, non-orthogonalités, bruit ARW",
+      "4.6 Classes de performance : grand public, tactique, navigation",
+      "4.7 Ordres de grandeur : dérive en $°/h$, bruit en $\\mu g/\\sqrt{Hz}$"
+     ],
+     "exercices": [
+      "Calculer l'erreur de position accumulée en $60\\,$s pour une dérive gyroscope donnée.",
+      "Simuler l'intégration d'un accéléromètre bruité et observer la divergence quadratique.",
+      "Identifier, sur une fiche technique, la classe de performance d'une IMU."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Les sens étendus : position, distance, image, contact",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Encodeurs et mesure de position angulaire",
+     "objectif": "Couvrir les technologies de mesure d'angle et de vitesse sur arbres tournants.",
+     "sections": [
+      "5.1 Encodeurs incrémentaux : résolution, index, interpolation",
+      "5.2 Encodeurs absolus : code Gray, codeurs multi-tours",
+      "5.3 Résolveurs et synchros : la robustesse avant la précision",
+      "5.4 Capteurs à effet Hall pour la commutation électronique",
+      "5.5 Potentiomètres et LVDT pour les courses linéaires",
+      "5.6 Erreurs de montage : excentricité, tilt, harmoniques d'erreur"
+     ],
+     "exercices": [
+      "Calculer la résolution angulaire d'un encodeur $4096$ points après interpolation $\\times 256$.",
+      "Décoder une trame SSI et en extraire position et statut.",
+      "Estimer l'erreur d'excentricité à partir de mesures sur un tour complet."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Télémétrie : ultrasons, laser, radar",
+     "objectif": "Comparer les principes de mesure de distance sans contact et leurs domaines d'emploi.",
+     "sections": [
+      "6.1 Temps de vol : principe et limites fondamentales",
+      "6.2 Ultrasons : célérité, atténuation, cônes d'ouverture",
+      "6.3 Télémétrie laser : triangulation, temps de vol direct, modulation de phase",
+      "6.4 Lidars mécaniques, solid-state et FMCW",
+      "6.5 Radars millimétriques : FMCW, antennes, résolution angulaire",
+      "6.6 Matériaux, réflectivité et surfaces hostiles",
+      "6.7 Ordres de grandeur : portée, précision, cadence de points"
+     ],
+     "exercices": [
+      "Calculer la résolution en distance d'un radar FMCW en fonction de la bande balayée.",
+      "Estimer la cadence d'un lidar rotatif connaissant son nombre de lasers et sa fréquence.",
+      "Analyser un nuage de points simple et en extraire un plan par moindres carrés."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Vision artificielle et caméras intelligentes",
+     "objectif": "Présenter la caméra comme capteur métrique et non plus seulement comme source d'images.",
+     "sections": [
+      "7.1 Capteurs CMOS/CCD, obturation globale vs rolling shutter",
+      "7.2 Modèle sténopé, calibration intrinsèque et distorsion",
+      "7.3 Stéréo, lumière structurée, temps de vol : trois voies vers la profondeur",
+      "7.4 Détection de caractéristiques, appariement, contraintes géométriques",
+      "7.5 Réseaux de neurones pour la détection et la segmentation",
+      "7.6 Synchronisation, latence et bande passante vidéo"
+     ],
+     "exercices": [
+      "Estimer la matrice intrinsèque à partir d'une mire plane (méthode de Zhang, concept).",
+      "Calculer la disparité et la profondeur pour une paire stéréo de base $B$ et de focale $f$.",
+      "Évaluer la charge de transmission d'un flux $1280\\times 720$ à $30\\,$fps en niveaux de gris."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Capteurs de force, de couple et de contact",
+     "objectif": "Donner à la machine le sens du toucher et de l'effort.",
+     "sections": [
+      "8.1 Jauges de contrainte et capteurs à corps d'épreuve",
+      "8.2 Cellules de charge et balances multi-axes",
+      "8.3 Capteurs de couple sur arbre : à réaction, rotatifs, sans contact",
+      "8.4 Peaux tactiles, réseaux piézorésistifs et capacitifs",
+      "8.5 Capteurs piézoélectriques : mesure dynamique, pas de statique",
+      "8.6 Compensation thermique et couplages mécaniques"
+     ],
+     "exercices": [
+      "Dimensionner un corps d'épreuve cylindrique pour une cellule de charge de $1\\,$kN.",
+      "Lire un capteur six axes et en extraire le torseur d'effort au centre de l'outil.",
+      "Concevoir une matrice tactile $16\\times 16$ et estimer sa fréquence de rafraîchissement."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Fusion de données et estimation d'état",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "Le problème de l'estimation : pourquoi filtrer ?",
+     "objectif": "Poser le cadre probabiliste de l'estimation d'état avant toute formule.",
+     "sections": [
+      "9.1 État caché, mesures bruitées, modèle dynamique",
+      "9.2 Densités de probabilité, espérance, covariance",
+      "9.3 Estimation ponctuelle vs estimation bayésienne complète",
+      "9.4 Modèle linéaire gaussien : le cas privilégié",
+      "9.5 Prédictions, mises à jour, lissages",
+      "9.6 Qualité d'un estimateur : biais, variance, borne de Cramér-Rao"
+     ],
+     "exercices": [
+      "Calculer l'estimateur des moindres carrés pour une droite bruitée.",
+      "Tracer la covariance d'une marche aléatoire en fonction du temps.",
+      "Comparer visuellement moyenne glissante et filtre exponentiel."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Filtre de Kalman et extensions non linéaires",
+     "objectif": "Dériver le filtre de Kalman et en présenter les variantes pratiques.",
+     "sections": [
+      "10.1 Prédiction : $\\hat x_{k|k-1}=F\\hat x_{k-1|k-1}+Bu_k$",
+      "10.2 Mise à jour : gain de Kalman et covariance postérieure",
+      "10.3 Forme de Joseph et stabilité numérique",
+      "10.4 Filtre de Kalman étendu (EKF) : linéarisation jacobienne",
+      "10.5 Unscented Kalman Filter (UKF) : propagation de points sigma",
+      "10.6 Filtres particulaires pour les densités non gaussiennes",
+      "10.7 Réglage des covariances $Q$ et $R$ : art, heuristique, identification"
+     ],
+     "exercices": [
+      "Implémenter un filtre de Kalman 1D pour un capteur de position bruité.",
+      "Calculer les jacobiennes d'un modèle de véhicule à roues (bicycle model).",
+      "Comparer EKF et UKF sur un problème de suivi d'angle à forte non-linéarité."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Localisation et SLAM : où suis-je, et où sont les autres ?",
+     "objectif": "Traiter le problème dual de localisation dans une carte et de construction de la carte.",
+     "sections": [
+      "11.1 Odométrie : roues, visuelle, inertielle, et leurs dérives",
+      "11.2 Localisation par carte connue : Monte-Carlo, MCL",
+      "11.3 SLAM EKF : état augmenté véhicule + amers",
+      "11.4 SLAM par graphe de poses et optimisation",
+      "11.5 SLAM visuel (VIO) et fusion caméra-IMU pré-intégrée",
+      "11.6 Fermetures de boucle et consistance globale"
+     ],
+     "exercices": [
+      "Simuler une odométrie différentielle et observer la dérive angulaire.",
+      "Construire un petit graphe de poses et le résoudre par moindres carrés.",
+      "Analyser l'effet d'une fermeture de boucle sur la covariance des poses."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Redondance, vote et détection de pannes capteur",
+     "objectif": "Détecter, isoler et tolérer les défaillances de capteurs en ligne.",
+     "sections": [
+      "12.1 Types de pannes : dérive, blocage, sauts, pertes",
+      "12.2 Redondance matérielle, analytique, temporelle",
+      "12.3 Résidus et seuils : détection par parité",
+      "12.4 Vote médian et vote majoritaire sur capteurs triples",
+      "12.5 Observateurs dédiés et schémas DIA (Détection-Isolation-Adaptation)",
+      "12.6 Reconfiguration et mode dégradé"
+     ],
+     "exercices": [
+      "Implémenter un vote médian sur trois capteurs dont l'un dérive.",
+      "Concevoir un résidu de parité pour un système à deux capteurs.",
+      "Analyser le délai de détection en fonction du seuil choisi."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Boucle fermée : réguler, stabiliser, commander",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "De la boucle ouverte à la boucle fermée",
+     "objectif": "Justifier le retour d'information comme principe cardinal de la commande.",
+     "sections": [
+      "13.1 Boucle ouverte : avantages, limites et fragilité",
+      "13.2 L'équation fondatrice $e=r-y$ et le principe du retour",
+      "13.3 Rejet de perturbations et insensibilité aux variations de procédé",
+      "13.4 Notions de causalité, de retard pur et d'action anticipatrice",
+      "13.5 Schéma bloc, fonction de transfert, pôles et zéros",
+      "13.6 Exemples historiques : régulateur de Watt, thermostat"
+     ],
+     "exercices": [
+      "Comparer en simulation la réponse à un échelon en boucle ouverte et fermée.",
+      "Calculer la fonction de transfert en boucle fermée pour un procédé du premier ordre.",
+      "Étudier l'effet d'un retard pur sur la stabilité en boucle fermée."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Stabilité, marges et réponse temporelle",
+     "objectif": "Donner les outils pour juger si une boucle tient et comment elle répond.",
+     "sections": [
+      "14.1 Stabilité BIBO et critère de Routh-Hurwitz",
+      "14.2 Lieu des racines (root locus) : géométrie des pôles",
+      "14.3 Réponse fréquentielle : Bode, Nyquist, Black-Nichols",
+      "14.4 Marges de gain et de phase : indicateurs de robustesse",
+      "14.5 Performances : dépassement, temps de montée, erreur statique",
+      "14.6 Compromis rapidité / robustesse / effort de commande"
+     ],
+     "exercices": [
+      "Tracer le lieu des racines d'un second ordre avec gain variable.",
+      "Lire marges de gain et de phase sur un diagramme de Bode fourni.",
+      "Calculer le dépassement à partir du coefficient d'amortissement $\\zeta$."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Le régulateur PID : $u=K_p e+K_i\\int e\\,dt+K_d\\dot e$",
+     "objectif": "Maîtriser le régulateur le plus répandu, de la théorie au réglage pratique.",
+     "sections": [
+      "15.1 Rôle de chaque terme : proportionnel, intégral, dérivé",
+      "15.2 Formes série, parallèle, standard et leurs conversions",
+      "15.3 Filtrage de la dérivée et forme réelle du PID",
+      "15.4 Anti-windup et limitation de l'intégrale",
+      "15.5 Règles de Ziegler-Nichols, Cohen-Coon, méthode du relay",
+      "15.6 PID numériques : discrétisation, dérivée sur mesure, bumpless transfer",
+      "15.7 Quand le PID suffit, quand il ne suffit plus"
+     ],
+     "exercices": [
+      "Appliquer la méthode de Ziegler-Nichols en boucle fermée sur un procédé simulé.",
+      "Concevoir un anti-windup par back-calculation et en choisir la constante.",
+      "Discrétiser un PID par approximation d'Euler arrière et en étudier la stabilité."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Au-delà du PID : commandes avancées",
+     "objectif": "Présenter les alternatives lorsque le PID ne suffit plus.",
+     "sections": [
+      "16.1 Commande par retour d'état et placement de pôles",
+      "16.2 Commande LQR : compromis quadratique optimal",
+      "16.3 Commande prédictive (MPC) : horizon, contraintes, optimisation",
+      "16.4 Commande adaptative : identification en ligne",
+      "16.5 Commande robuste $H_\\infty$ : pire cas, incertitudes structurées",
+      "16.6 Commande par mode glissant et robustesse aux perturbations"
+     ],
+     "exercices": [
+      "Calculer un gain de retour d'état par placement de pôles pour un second ordre.",
+      "Formuler un problème LQR et commenter l'effet des pondérations $Q$ et $R$.",
+      "Écrire un problème MPC simple sur un intégrateur avec saturation."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Retour d'état et observateurs",
+     "objectif": "Reconstruire l'état complet à partir de mesures partielles pour commander.",
+     "sections": [
+      "17.1 Observabilité : condition nécessaire au retour d'état",
+      "17.2 Observateur de Luenberger : principe et synthèse",
+      "17.3 Principe de séparation estimation-commande",
+      "17.4 Filtre de Kalman comme observateur optimal en bruit",
+      "17.5 Observateurs à grand gain et différentiateurs exacts",
+      "17.6 Observateurs non linéaires et par mode glissant"
+     ],
+     "exercices": [
+      "Vérifier l'observabilité d'un système et concevoir un observateur de Luenberger.",
+      "Simuler un observateur sur un moteur CC et comparer à l'état réel.",
+      "Étudier l'effet du bruit de mesure sur le gain d'un observateur à grand gain."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Produire le mouvement : actionneurs et transmission",
+   "chapitres": [
+    {
+     "numero": 18,
+     "titre": "Actionneurs électriques : du courant au couple",
+     "objectif": "Comprendre les moteurs qui dominent la robotique et l'industrie.",
+     "sections": [
+      "18.1 Moteur à courant continu à balais : modèle $u=Ri+L\\dot i+k_e\\omega$",
+      "18.2 Moteurs sans balais (BLDC et PMSM) : commutation électronique",
+      "18.3 Moteurs pas-à-pas : micro-pas, résonances, couple de maintien",
+      "18.4 Moteurs linéaires et bobines mobiles",
+      "18.5 Constantes moteur $k_t$, $k_e$, résistance, inductance, inertie",
+      "18.6 Rendement, échauffement, couple crête vs couple continu"
+     ],
+     "exercices": [
+      "Tracer la caractéristique couple-vitesse d'un moteur CC sous tension fixe.",
+      "Calculer le temps de réponse électrique et mécanique d'un petit servomoteur.",
+      "Dimensionner un moteur pas-à-pas pour une application de positionnement discret."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Variateurs, réducteurs et électronique de puissance",
+     "objectif": "Relier le moteur à la charge avec le couple et la vitesse adaptés.",
+     "sections": [
+      "19.1 Hacheurs, onduleurs et modulation de largeur d'impulsion",
+      "19.2 Commande vectorielle (FOC) pour moteurs synchrones",
+      "19.3 Réducteurs : planétaires, harmoniques, cycloïdaux, vis sans fin",
+      "19.4 Transmission par courroies, câbles, tendons et poulies",
+      "19.5 Adaptation d'impédance : rapport de réduction optimal",
+      "19.6 Jeux, raideur torsionnelle et pertes mécaniques"
+     ],
+     "exercices": [
+      "Calculer le rapport de réduction qui maximise l'accélération de la charge.",
+      "Dimensionner un réducteur planétaire pour un couple de sortie donné.",
+      "Estimer les pertes par commutation d'un onduleur à fréquence de découpage fixée."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Actionneurs hydrauliques et pneumatiques",
+     "objectif": "Donner ses lettres de noblesse au fluide quand il faut force et compacité.",
+     "sections": [
+      "20.1 Pompes, distributeurs, servovalves : architecture d'un axe hydraulique",
+      "20.2 Vérins simple et double effet, moteurs hydrauliques",
+      "20.3 Compressibilité de l'huile et raideur hydraulique",
+      "20.4 Pneumatique : muscles, vérins, logique tout-ou-rien",
+      "20.5 Asservissement de position et de force sur vérin",
+      "20.6 Ordres de grandeur : pression, débit, densité de puissance"
+     ],
+     "exercices": [
+      "Calculer la raideur hydraulique d'un vérin en fonction de la position du piston.",
+      "Dimensionner une servovalve pour un débit et une pression donnés.",
+      "Comparer la densité de puissance d'un axe hydraulique et d'un axe électrique."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Actionneurs souples et matériaux intelligents",
+     "objectif": "Ouvrir la palette vers les actionneurs non conventionnels et bio-inspirés.",
+     "sections": [
+      "21.1 Actionneurs pneumatiques souples (PAM, chambres gonflables)",
+      "21.2 Alliages à mémoire de forme : NiTi, cycles thermique et mécanique",
+      "21.3 Polymères électroactifs et élastomères diélectriques",
+      "21.4 Piézoélectriques : déplacements submicroniques, hautes fréquences",
+      "21.5 Actionneurs à base de tendons et de câbles (séries élastiques)",
+      "21.6 Actionneurs magnétiques et à fluide magnétorhéologique",
+      "21.7 Avantages, limites et maturité technologique"
+     ],
+     "exercices": [
+      "Calculer la course d'un vérin à parois plissantes sous pression donnée.",
+      "Estimer la force d'un muscle SMA à partir de la contrainte de transformation.",
+      "Comparer les bandes passantes de trois actionneurs souples pour une tâche de préhension."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — Limites, sûreté et autonomie en contexte",
+   "chapitres": [
+    {
+     "numero": 22,
+     "titre": "Sûreté de fonctionnement : quand la boucle ne suffit plus",
+     "objectif": "Introduire la notion de système sûr au-delà de la simple stabilité.",
+     "sections": [
+      "22.1 Défaillance, panne, erreur, faute : le vocabulaire de la sûreté",
+      "22.2 Niveaux d'intégrité SIL et PL, normes associées",
+      "22.3 Architectures redondantes : 1oo2, 2oo3, scrutations",
+      "22.4 Limitations logicielles et matérielles de la commande",
+      "22.5 Fonctions de sécurité : arrêt sûr, limitation de couple, de vitesse",
+      "22.6 Cyber-sécurité des boucles de commande connectées"
+     ],
+     "exercices": [
+      "Calculer la probabilité de défaillance d'une architecture 1oo2 à partir des taux de panne.",
+      "Concevoir une fonction STO (Safe Torque Off) sur un variateur.",
+      "Lister les menaces cyber sur une boucle de régulation industrielle."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Niveaux d'autonomie et supervision humaine",
+     "objectif": "Classifier l'autonomie et définir la place de l'opérateur dans la boucle.",
+     "sections": [
+      "23.1 Échelles d'autonomie : de la téléopération à la délégation complète",
+      "23.2 Autorité partagée et commutations de mode",
+      "23.3 Charge cognitive, situation awareness et désengagement",
+      "23.4 Supervision multi-machines et tableaux de bord",
+      "23.5 Reprise de contrôle et transitions critiques",
+      "23.6 Limites éthiques et responsabilité"
+     ],
+     "exercices": [
+      "Classer cinq systèmes réels sur une échelle d'autonomie argumentée.",
+      "Concevoir une interface de supervision pour un parc de machines hétérogènes.",
+      "Analyser un scénario de reprise de contrôle et en estimer le temps critique."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Coût, maintenance, usure et cycle de vie",
+     "objectif": "Replacer la technique dans son contexte économique et organisationnel.",
+     "sections": [
+      "24.1 Coût total de possession : acquisition, intégration, exploitation",
+      "24.2 Maintenance corrective, préventive, prédictive",
+      "24.3 Usure mécanique, fatigue, lubrification, MTBF et MTTR",
+      "24.4 Obsolescence des capteurs et des électroniques",
+      "24.5 Approvisionnement, pénuries et stratégies de second source",
+      "24.6 Recyclage, analyse de cycle de vie et sobriété",
+      "24.7 Ce que l'on sait, ce que l'on cherche, ce que l'on imagine"
+     ],
+     "exercices": [
+      "Comparer le TCO sur dix ans de deux architectures de mesure concurrentes.",
+      "Planifier une campagne de maintenance préventive à partir d'une loi de Weibull.",
+      "Rédiger une fiche d'obsolescence pour un capteur critique en fin de série."
+     ]
+    }
+   ]
+  }
+ ]
+}
