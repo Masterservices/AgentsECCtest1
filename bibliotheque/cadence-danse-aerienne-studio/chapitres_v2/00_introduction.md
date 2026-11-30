@@ -32,7 +32,7 @@ Il s'adresse d'abord aux **chorégraphes et directeurs de mouvement** qui souhai
 
 Il s'adresse ensuite aux **danseurs et interprètes** désireux de comprendre la mécanique profonde de leur art. Loin des recettes techniques propres à chaque agrès (corde, tissu, cerceau), ce livre se concentre sur l'intention spatiale et la qualité d'énergie. Il aide le danseur à habiter le « plateau fictif », à trouver des appuis là où il n'y a que du vide, et à faire de son regard le moteur de sa propre suspension.
 
-Il s'adresse également aux **artistes numériques, vidéastes et créateurs d'IA** qui se heurtent aux limites actuelles de la génération vidéo. Pour ceux qui utilisent des outils comme Runway, Pika, Sora ou Midjourney couplé à l'animation, ce livre fournit une méthodologie de *prompting* rigoureuse. Il enseigne comment structurer une invite, comment utiliser les prompts négatifs pour éviter les hallucinations anatomiques, et comment corriger les erreurs visuelles par une liste de contrôle du regard.
+Il s'adresse également aux **artistes numériques, vidéastes et créateurs d'IA** qui se heurtent aux limites actuelles de la génération vidéo. Pour ceux qui utilisent des outils de génération d'image et de vidéo, ce livre fournit une méthodologie de *prompting* rigoureuse. Il enseigne comment structurer une invite, comment utiliser les prompts négatifs pour éviter les hallucinations anatomiques, et comment corriger les erreurs visuelles par une liste de contrôle du regard.
 
 Enfin, il s'adresse aux **scénographes et créateurs lumières**, car penser la verticalité comme un plan implique de repenser l'éclairage du studio et de la scène. La lumière n'éclaire pas seulement le corps ; elle sculpte le plateau fictif sur lequel ce corps évolue.
 
