@@ -1,0 +1,558 @@
+{
+ "titre": "La Coupe qui marche",
+ "sous_titre": "Collection « Travelling » — Remplacer le montage par une continuité physique : balayages, piliers, directions, surplombs et prompts de plan unique IA",
+ "bibliographie": [
+  {
+   "auteur": "Jacques Aumont, Alain Bergala, Michel Marie, Marc Vernet",
+   "titre": "Esthétique du film",
+   "annee": "1983",
+   "idee": "Le film est un système de signes et de formes sensibles : le mouvement de caméra y organise la perception autant qu'il montre l'action.\nIl rappelle que cadrer, déplacer et rythmer sont des choix de sens, pas des effets décoratifs.",
+   "apport": "Nous traiterons le déplacement comme une syntaxe : chaque transition physique doit modifier la place du spectateur, pas seulement masquer une jointure."
+  },
+  {
+   "auteur": "Karel Reisz, Gavin Millar",
+   "titre": "The Technique of Film Editing",
+   "annee": "1953 ; éd. revue 1968",
+   "idee": "Le montage est une décision de rythme, d'emphase et de continuité : le raccord idéal se fait oublier parce qu'il est motivé par l'action.\nLa direction à l'écran et la correspondance des gestes fondent la lisibilité d'une scène.",
+   "apport": "Nous partirons de cette motivation du raccord pour la déplacer dans le plan : le geste du sujet ou de la caméra devient la couture."
+  },
+  {
+   "auteur": "Walter Murch",
+   "titre": "In the Blink of an Eye: A Perspective on Film Editing",
+   "annee": "1995 ; éd. revue 2001",
+   "idee": "Un bon cut obéit d'abord à la vérité émotionnelle et au dessin du film, avant à la stricte géométrie ; la règle des six critères hiérarchise ces exigences.\nLe spectateur pardonne une imprécision s'il sent pourquoi le changement arrive.",
+   "apport": "Notre occultation et notre balayage devront être voulus, jamais précipités : la vitesse reste lisible avant et après pour que l'émotion tienne."
+  },
+  {
+   "auteur": "David Bordwell, Janet Staiger, Kristin Thompson",
+   "titre": "The Classical Hollywood Cinema: Film Style & Mode of Production to 1960",
+   "annee": "1985",
+   "idee": "Le cinéma classique construit un espace cohérent grâce au raccord regard, à la ligne de 180° et au respect de la direction d'entrée/sortie.\nCette grammaire invisible rend l'action compréhensible sans commentaire.",
+   "apport": "Nous l'absorberons comme grammaire de départ : notre plan continu ne l'enfreint pas, il l'intègre dans une trajectoire observée."
+  },
+  {
+   "auteur": "David Bordwell, Kristin Thompson",
+   "titre": "Film Art: An Introduction",
+   "annee": "1979",
+   "idee": "L'analyse du film sépare mise en scène, cadrage, lumière, montage et son, puis montre leur interaction dans la forme.\nUn mouvement se lit toujours avec ce qu'il déplace dans le cadre et dans l'attention.",
+   "apport": "Chaque fiche T-001 à T-040 sera traitée comme un système complet : repères, débit, lumière, intention et prompt."
+  },
+  {
+   "auteur": "Steven D. Katz",
+   "titre": "Film Directing Shot by Shot: Visualizing from Concept to Screen",
+   "annee": "1991",
+   "idee": "La prévisualisation transforme une intention dramatique en images dessinées : on sait où va le regard avant de tourner.\nLe storyboard est un outil de pensée, pas un simple gabarit de production.",
+   "apport": "Nos fiches sont des storyboards en prose : point de départ, point d'arrivée, vitesse, durée et intention y sont écrits avant le prompt."
+  },
+  {
+   "auteur": "Joseph V. Mascelli",
+   "titre": "The Five C's of Cinematography",
+   "annee": "1965",
+   "idee": "Les cinq C — angle, continuité, coupe, gros plan, composition — présentent la photographie de film comme un art de règles artisanales.\nLa continuité y est une discipline quotidienne de vérification.",
+   "apport": "Nous en garderons la checklist, retournée vers le plan unique : continuité de trajectoire, de lumière et de sens de marche."
+  },
+  {
+   "auteur": "Blain Brown",
+   "titre": "Cinematography: Theory and Practice: Image Making for Cinematographers and Directors",
+   "annee": "2002",
+   "idee": "La prise de vue est un métier de contraintes : optiques, exposition, supports et mouvement doivent servir la scène.\nUne caméra en mouvement déplace aussi l'ombre, le reflet et la perspective.",
+   "apport": "Nous en retiendrons la rigueur matérielle : tête rapide, stabilisateur, grue, drone, et leur équivalence abstraite dans l'IA."
+  },
+  {
+   "auteur": "Steven Ascher, Edward Pincus",
+   "titre": "The Filmmaker's Handbook: A Comprehensive Guide for the Digital Age",
+   "annee": "2013 ; 4e éd.",
+   "idee": "Le manuel relie le choix d'un équipement à une esthétique et à une logistique de tournage.\nIl rappelle que la technologie disponible définit ce qui est filmable, sans garantir ce qui est juste.",
+   "apport": "Nous l'utiliserons pour documenter le passage du réel au génératif sans confondre puissance de l'outil et clarté du geste."
+  },
+  {
+   "auteur": "Barry Salt",
+   "titre": "Film Style and Technology: History and Analysis",
+   "annee": "1983 ; 2e éd. 1992",
+   "idee": "L'histoire du style cinématographique suit les possibles techniques : caméra légère, zoom, pellicule plus sensible ont changé le mouvement.\nLa forme n'est pas séparable de l'appareil qui la rend possible.",
+   "apport": "Notre livre inscrira le plan continu IA dans une lignée de transitions rendues possibles par de nouveaux outils."
+  },
+  {
+   "auteur": "Alexander Mackendrick",
+   "titre": "On Film-making: An Introduction to the Craft of Directing",
+   "annee": "2004",
+   "idee": "Réaliser, c'est décider où porter l'attention et pourquoi ; chaque placement de caméra est une prise de position.\nLe mouvement n'a de valeur que s'il naît d'une intention de mise en scène.",
+   "apport": "Nous ferons de l'intention un champ obligatoire de chaque fiche, avant même le prompt et la vitesse."
+  },
+  {
+   "auteur": "Bruce Block",
+   "titre": "The Visual Story: Creating the Visual Structure of Film, TV and Digital Media",
+   "annee": "2001",
+   "idee": "La structure visuelle repose sur des contrastes hiérarchisés : espace, ligne, forme, ton, couleur, mouvement et rythme.\nL'œil est guidé par ces oppositions, pas par le hasard.",
+   "apport": "Nos règles d'occultation, de redressement d'horizon et de netteté seront formulées comme des commandes de structure visuelle."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le principe : remplacer la couture par le trajet",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "La coupe devient déplacement",
+     "objectif": "Comprendre pourquoi un changement de lieu peut être vécu comme un même geste prolongé, et poser les règles de base de notre grammaire. Cible : 3 500 mots.",
+     "sections": [
+      "Du raccord au trajet : définir la transition physique",
+      "Ce que le cut faisait, et ce que le mouvement reprend",
+      "Motivation, anticipation, confiance : les trois contrats du spectateur",
+      "Le décor comme mémoire du plan : repères avant et après",
+      "Lieu de passage original : choisir un seuil qui n'existe que dans le film",
+      "Limites du procédé : quand la coupe reste préférable"
+     ],
+     "exercices": [
+      "Décrire en 150 mots un raccord classique, puis réécrire la même jonction comme un déplacement continu.",
+      "Choisir deux lieux fictifs adultes reliés par un geste ; lister trois repères visibles qui prouvent le trajet.",
+      "Reprendre une scène mémorisée et noter ce que le cut motivait ; proposer un mouvement de remplacement."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Anatomie d'un plan unique : repères, débit, trajectoire",
+     "objectif": "Apprendre à noter un plan avant de le filmer ou de le prompter. Cible : 3 500 mots.",
+     "sections": [
+      "Le plan comme espace mesuré : départ, milieu caché, arrivée",
+      "Repères et contre-repères : ce qui doit rester stable",
+      "Débit : la quantité d'information qui traverse le cadre",
+      "Vitesse, accélération, décélération : vocabulaire opérationnel",
+      "Durée : T, τ et le sentiment de durée",
+      "La fiche minimale en neuf lignes"
+     ],
+     "exercices": [
+      "Remplir une fiche minimale pour un trajet de 6 secondes entre deux pièces imaginaires.",
+      "Mesurer le débit en notant à la seconde ce qui entre et sort du cadre.",
+      "Dessiner deux trajectoires : une lisible, une illisible ; expliquer la différence en 100 mots."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "La courbe du déplacement : position(t) sans accélération coupable",
+     "objectif": "Maîtriser la formule de lissage et la traduire en geste de caméra. Cible : 3 500 mots.",
+     "sections": [
+      "La formule position(t) = p0 + (p1 − p0)(3τ² − 2τ³)",
+      "Lire τ = t/T : commencement, milieu, fin",
+      "Pourquoi le milieu ne doit pas accélérer pour cacher un défaut",
+      "Vitesse lisible avant et après l'occultation",
+      "Débit constant versus débit dramatique",
+      "Équivalences matérielle et IA d'une même courbe"
+     ],
+     "exercices": [
+      "Calculer trois positions intermédiaires d'un trajet de 8 s et les dessiner sur un plan.",
+      "Comparer deux storyboards : un avec pointe de vitesse au centre, un sans ; dire lequel inspire confiance.",
+      "Écrire une phrase de prompt qui impose une vitesse lisible avant, pendant et après la phase masquée."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le spectateur témoin : perception, anticipation, confiance",
+     "objectif": "Comprendre comment le spectateur accepte un lieu qui change sans coupure. Cible : 3 500 mots.",
+     "sections": [
+      "Le corps du spectateur et l'orientation écran",
+      "Anticiper avant de voir : le rôle du mouvement amorcé",
+      "La phase cachée comme acte de foi",
+      "La confirmation : premier repère après l'occultation",
+      "Adulte fictif, regard adulte : éviter la confusion de point de vue",
+      "Respiration perceptive : préparer la suite"
+     ],
+     "exercices": [
+      "Noter ce que le spectateur croit voir juste avant et juste après une occultation.",
+      "Écrire un mini-scénario de 10 lignes où un adulte fictif traverse un seuil invisible.",
+      "Tester trois durées de confirmation du repère final et choisir la plus lisible."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Six gestes pour changer de lieu sans couper",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Le balayage fouetté : changer de lieu dans un éclair",
+     "objectif": "Concevoir un swipe rapide qui masque le changement de décor tout en gardant une direction claire. Cible : 3 500 mots.",
+     "sections": [
+      "Le fouetté comme déplacement, pas comme effet",
+      "Amorce, voile, révélation : les trois temps",
+      "Choisir l'axe : horizontal, vertical, oblique",
+      "Vitesse compatible entre les deux moitiés",
+      "Le décor qui ne doit jamais changer à découvert",
+      "Variante IA : continuité de flou directionnel"
+     ],
+     "exercices": [
+      "Décrire un balayage de gauche à droite entre deux bureaux fictifs avec trois repères communs.",
+      "Écrire le prompt positif et le prompt négatif d'un fouetté de 1,2 seconde.",
+      "Repérer dans une séquence mémorisée un fouetté réussi et expliquer pourquoi le lieu change sans scandale."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "L'occultation par pilier fictif : passer devant l'objectif",
+     "objectif": "Faire d'un obstacle qui ferme entièrement le cadre un opérateur de transition. Cible : 3 500 mots.",
+     "sections": [
+      "Le pilier comme personnage de passage",
+      "Fermer le cadre : surface, distance, angle",
+      "Le faux pilier, le vrai décor : crédibilité du cache",
+      "Sortie de l'ombre : lumière identique des deux côtés",
+      "Interdire l'ombre du porteur dans le second plan",
+      "L'obstacle qui ne ferme pas : diagnostic et correction"
+     ],
+     "exercices": [
+      "Dessiner un plan où un pilier occupe 100 % du cadre pendant 4 images.",
+      "Rédiger un prompt IA avec décor modifié uniquement pendant l'occultation.",
+      "Lister cinq raisons pour lesquelles un cache peut échouer et une parade pour chacune."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Le raccord de direction : sortir à gauche, entrer à droite",
+     "objectif": "Utiliser le sens de sortie et d'entrée comme une couture invisible. Cible : 3 500 mots.",
+     "sections": [
+      "La ligne imaginaire et le sens de marche",
+      "Sortie à gauche, entrée à droite : la convention revisitée",
+      "Inverser la direction : l'erreur la plus coûteuse",
+      "Le détail qui garantit la continuité : épaule, main, regard",
+      "Caméra qui accompagne ou caméra qui précède",
+      "Prompt IA : verrouiller le vecteur de déplacement"
+     ],
+     "exercices": [
+      "Filmer ou décrire deux plans où un adulte sort à gauche puis entre à droite.",
+      "Écrire un prompt négatif interdisant toute inversion de direction.",
+      "Corriger un storyboard fautif en déplaçant un seul repère."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "La montée : du détail au surplomb en un geste",
+     "objectif": "Conduire le regard d'un détail intime à une vue d'ensemble sans changer de plan. Cible : 3 500 mots.",
+     "sections": [
+      "La montée comme révélation, pas comme ascension décorative",
+      "Le détail d'ancrage : main, écran, grain de poussière",
+      "Le débit en hauteur : ce qui quitte le bas du cadre",
+      "Grue légère, drone, équivalent IA",
+      "Horizon final et intention de surplomb",
+      "Éviter le saut d'échelle à découvert"
+     ],
+     "exercices": [
+      "Choisir un détail adulte fictif et imaginer le surplomb qu'il prépare.",
+      "Noter les trois moments où le débit change pendant la montée.",
+      "Écrire une fiche T courte : départ détail, arrivée surplomb, durée 7 s."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Le corps de la transition : netteté, roulis, lumière",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "La bascule de netteté suivie d'un déplacement",
+     "objectif": "Employer la mise au point comme un relais vers un nouveau lieu. Cible : 3 500 mots.",
+     "sections": [
+      "La netteté comme projecteur d'attention",
+      "Bascule, puis mouvement : ordre des opérations",
+      "Le flou qui masque sans couper",
+      "Profondeur de champ et continuité du sujet adulte",
+      "Bascule trop tardive : le décor change à découvert",
+      "Équivalence IA : netteté progressive et trajectoire stable"
+     ],
+     "exercices": [
+      "Décrire une bascule de netteté entre deux adultes fictifs dans un même plan continu.",
+      "Écrire un prompt qui interdit le cut mais autorise le changement de point de netteté.",
+      "Comparer deux durées de bascule et justifier la plus lisible."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Le roulis qui se redresse sur un nouvel horizon",
+     "objectif": "Utiliser l'inclinaison et son redressement pour faire advenir un autre monde sans coupe. Cible : 3 500 mots.",
+     "sections": [
+      "Le roulis comme état du corps, pas comme gadget",
+      "Incliner, traverser, redresser",
+      "Le nouvel horizon : repère de confirmation",
+      "Rouulis incompatible avec un débit calme",
+      "L'ombre du porteur et le faux horizon",
+      "Prompt IA : redressement continu, horizon unique à l'arrivée"
+     ],
+     "exercices": [
+      "Dessiner trois horizons : incliné, caché, redressé.",
+      "Écrire une transition où le roulis porte un changement de pièce.",
+      "Diagnostiquer un roulis qui se redresse trop tôt."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Vitesse, inertie et continuité de débit",
+     "objectif": "Éviter l'erreur de vitesse incompatible entre les deux moitiés d'une transition. Cible : 3 500 mots.",
+     "sections": [
+      "La même main, le même élan",
+      "Vitesse avant occultation, vitesse après occultation",
+      "Inertie du corps, inertie de la caméra",
+      "Quand accélérer est une faute de perception",
+      "Débit et montage interne du plan",
+      "Table de contrôle pour les fiches T"
+     ],
+     "exercices": [
+      "Mesurer sur papier la vitesse d'un sujet avant et après un pilier.",
+      "Réécrire un prompt où la vitesse change brutalement.",
+      "Créer une table de contrôle pour trois fiches T."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Lumière, ombre et porteur fantôme",
+     "objectif": "Maintenir la lumière à travers la phase cachée et supprimer les traces du dispositif. Cible : 3 500 mots.",
+     "sections": [
+      "La lumière comme signature du lieu",
+      "Saut de lumière : pourquoi il trahit la coupe",
+      "Ombre du porteur dans le second plan : causes et parades",
+      "Reflets, exposition, température : garder la même famille",
+      "Le pilier éclaire-t-il les deux côtés ?",
+      "IA : continuité de lumière dans la phase invisible"
+     ],
+     "exercices": [
+      "Comparer deux descriptions lumineuses et repérer le saut.",
+      "Écrire un prompt négatif interdisant ombre de porteur et changement d'exposition.",
+      "Imaginer un décor fictif où la lumière peut changer sans être vue."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Le montage n'est pas l'ennemi : l'allier sans le trahir",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Le raccord regard dans le plan continu",
+     "objectif": "Greffer la logique du regard sur une trajectoire physique. Cible : 3 500 mots.",
+     "sections": [
+      "Le regard comme vecteur",
+      "Amorcer le regard avant de bouger",
+      "Sortie du cadre, entrée dans le champ d'un autre",
+      "Adulte fictif, regard fictif : cohérence des visages",
+      "Quand le raccord regard devient un déplacement",
+      "IA : direction du regard et continuité de l'axe"
+     ],
+     "exercices": [
+      "Écrire une scène où un regard suffit à préparer un balayage.",
+      "Corriger un plan où le regard contredit la direction de sortie.",
+      "Rédiger un prompt avec verrouillage du regard adulte."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Le raccord mouvement sans cut : l'action qui traverse",
+     "objectif": "Faire porter la jonction par un geste de sujet plutôt que par la caméra seule. Cible : 3 500 mots.",
+     "sections": [
+      "Le geste qui commence dans un lieu et finit dans un autre",
+      "Main, pied, objet : relais de continuité",
+      "Raccord mouvement et débit",
+      "Vitesse du sujet, vitesse de la caméra",
+      "Le faux raccord mouvement dans l'IA",
+      "Hybrider action réelle et action générée"
+     ],
+     "exercices": [
+      "Décrire un geste qui traverse un pilier et se termine ailleurs.",
+      "Écrire prompt et prompt négatif pour un objet porté sans coupure.",
+      "Transformer un raccord mouvement classique en plan unique."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "La respiration : jamais plus de deux transitions rapides",
+     "objectif": "Instaurer une règle de prudence perceptive entre les prouesses. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi deux suffisent",
+      "Le plan de respiration : définition et durée",
+      "Respiration par le débit, pas par l'immobilité",
+      "Respiration sonore et respiration de lumière",
+      "Séquence de trois transitions : où placer la pause",
+      "La règle écrite dans les prompts IA"
+     ],
+     "exercices": [
+      "Construire une séquence de trois fiches T avec un plan de respiration.",
+      "Remplacer une troisième transition rapide par un plan fixe respiré.",
+      "Justifier la pause en 120 mots du point de vue du spectateur."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Quand la coupe revient : hybridiser sans trahir",
+     "objectif": "Décider quand le montage redevient le meilleur outil et comment le voisiner avec le plan continu. Cible : 3 500 mots.",
+     "sections": [
+      "Le droit de couper",
+      "Coupe après respiration : garder la confiance",
+      "Coupe interne assumée, coupe dissimulée",
+      "Alternance plan continu / plan court",
+      "Le fondu interdit dans le prompt, autorisé dans le récit ?",
+      "Documenter le choix dans la fiche"
+     ],
+     "exercices": [
+      "Décider pour une scène donnée : transition physique ou coupe ; justifier.",
+      "Écrire un plan de montage mêlant deux fiches T et une coupe.",
+      "Réécrire un prompt pour interdire le fondu tout en gardant une ellipse."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — L'IA comme complice : prompts, occultation, garde-fous",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Demander un plan unique continu : anatomie du prompt",
+     "objectif": "Écrire une consigne générative qui tienne le plan, le mouvement et l'intention. Cible : 3 500 mots.",
+     "sections": [
+      "Les six verbes du prompt : suivre, traverser, masquer, révéler, maintenir, confirmer",
+      "Départ et arrivée en repères",
+      "Inscrire T, τ et la vitesse lisible",
+      "Sujet adulte fictif : nommer sans décrire excessivement",
+      "Lieux de passage originaux : le seuil inventé",
+      "Du prompt brut au prompt prêt à copier"
+     ],
+     "exercices": [
+      "Composer un prompt complet pour une fiche T choisie.",
+      "Supprimer du prompt tout ce qui autorise une coupe implicite.",
+      "Comparer deux prompts et repérer celui qui laisse le décor changer à découvert."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "L'occultation générée : décor changeant pendant la phase cachée",
+     "objectif": "Faire changer le monde uniquement sous le cache, avec continuité de lumière et de trajectoire. Cible : 3 500 mots.",
+     "sections": [
+      "Le cache comme machine à changement",
+      "Pilier, dos de passant, portière, nuage de poussière",
+      "Pendant l'occultation : ce qui doit changer, ce qui ne doit pas changer",
+      "Lumière identique des deux côtés",
+      "Continuité de trajectoire à travers l'invisible",
+      "Le piège du décor qui change à découvert"
+     ],
+     "exercices": [
+      "Écrire un prompt où le décor change seulement pendant 4 images de cache.",
+      "Lister ce qui reste inchangé : exposition, sens de marche, teinte.",
+      "Corriger un prompt où le changement commence une image trop tôt."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Interdire le cut explicite : le prompt négatif",
+     "objectif": "Construire un garde-fou textuel contre la coupe, le fondu, le texte et les mineurs. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi un prompt négatif est nécessaire",
+      "Interdire cut, fade, split, overwrite",
+      "Interdire le texte, les sous-titres, les logos",
+      "Interdire les mineurs : adultes fictifs uniquement",
+      "Interdire le changement à découvert et l'inversion de direction",
+      "Dernière ligne : la phase cachée autorisée, la coupe non"
+     ],
+     "exercices": [
+      "Rédiger un prompt négatif de dix interdictions maximum.",
+      "Tester un prompt négatif sur une fiche T et corriger les fuites.",
+      "Expliquer pourquoi interdire le fondu n'interdit pas l'ellipse."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Équivalent IA : continuité de trajectoire et de lumière",
+     "objectif": "Traduire tête rapide, stabilisateur, grue et drone en contraintes génératives vérifiables. Cible : 3 500 mots.",
+     "sections": [
+      "Tête rapide : vitesse angulaire contrôlée",
+      "Stabilisateur : inertie et micro-flou",
+      "Grue légère : montée continue et débit",
+      "Drone : vent, horizon et roulis",
+      "Le même geste en réel et en IA",
+      "Grille de validation avant copier-coller"
+     ],
+     "exercices": [
+      "Établir un tableau équivalence matériel / paramètre de prompt.",
+      "Écrire deux versions d'une même fiche : plateau puis IA.",
+      "Valider une fiche avec la grille en cinq points."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — L'atelier du livre : fiches, erreurs, collection",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Construire les fiches T-001 à T-040",
+     "objectif": "Donner le patron complet de quarante fiches originales et immédiatement utilisables. Cible : 3 500 mots.",
+     "sections": [
+      "Les douze champs obligatoires",
+      "Mouvement, point de départ, point d'arrivée",
+      "Repères et débit : la colonne la plus importante",
+      "Vitesse, durée, T et τ",
+      "Sujet adulte fictif et intention",
+      "Prompt prêt à copier + prompt négatif",
+      "Numérotation T-001 à T-040 : progression pédagogique"
+     ],
+     "exercices": [
+      "Remplir entièrement la fiche T-001.",
+      "Écrire le squelette des fiches T-002 à T-005.",
+      "Créer une grille vierge pour T-006 à T-040."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Erreurs visuelles fréquentes : voir, nommer, réparer",
+     "objectif": "Transformer les six fautes les plus courantes en diagnostics rapides. Cible : 3 500 mots.",
+     "sections": [
+      "Le décor change à découvert",
+      "La direction d'entrée inversée",
+      "L'obstacle qui ne ferme pas entièrement le cadre",
+      "La vitesse incompatible entre les deux moitiés",
+      "La lumière qui saute",
+      "L'ombre du porteur visible dans le second plan",
+      "La troisième transition sans respiration"
+     ],
+     "exercices": [
+      "Pour chaque faute, écrire un symptôme et une parade en une ligne.",
+      "Corriger trois fiches volontairement fautives.",
+      "Constituer une checklist de contrôle avant validation d'une fiche."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Matériel réel, équivalent IA : choisir son outil",
+     "objectif": "Relier chaque geste à un support possible et à son pendant génératif. Cible : 3 500 mots.",
+     "sections": [
+      "La tête rapide et le fouetté",
+      "Le stabilisateur et la marche continue",
+      "La grue légère et la montée",
+      "Le drone et le roulis",
+      "Le pilier fictif sur plateau",
+      "Choix raisonné : intention avant équipement",
+      "Simplicité de tournage : rester dans le geste"
+     ],
+     "exercices": [
+      "Associer six fiches T à un support réel.",
+      "Écrire l'équivalent IA de chaque association.",
+      "Justifier le rejet d'un outil trop spectaculaire pour une intention calme."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Écrire pour la collection « Travelling »",
+     "objectif": "Intégrer le livre dans une collection de 100 ouvrages sur les mouvements de caméra et leur moment d'usage. Cible : 3 500 mois.",
+     "sections": [
+      "La collection « Travelling » : 100 livres, un seul questionnement",
+      "Utilité du mouvement et moment de l'employer",
+      "Notre contribution : la transition comme déplacement",
+      "Originalité des lieux de passage",
+      "Personnages fictifs et adultes : exigence constante",
+      "Prudence éditoriale : deux transitions, puis respiration",
+      "Du plan au livre : assembler les 40 fiches en respiration"
+     ],
+     "exercices": [
+      "Rédiger la quatrième de couverture en 180 mots.",
+      "Classer les 40 fiches par geste, puis par intention.",
+      "Écrire une note d'intention pour l'éditeur sans citer de texte protégé."
+     ]
+    }
+   ]
+  }
+ ]
+}
