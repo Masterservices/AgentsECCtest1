@@ -1,0 +1,545 @@
+{
+ "titre": "Du Feed à la Commande",
+ "sous_titre": "Catalogue, panier, paiement et affiliation pour le MVP Lemoon — Architecture exécutable d'une chaîne vidéo-vers-achat",
+ "bibliographie": [
+  {
+   "auteur": "Martin Kleppmann",
+   "titre": "Designing Data-Intensive Applications",
+   "annee": "2017",
+   "idee": "Principes de fiabilité, scalabilité et cohérence des systèmes de données distribués ; compromis entre modèles de cohérence et transactions.",
+   "apport": "Fondations pour le catalogue produit, le ledger de commissions et la cohérence des stocks et paiements."
+  },
+  {
+   "auteur": "Eric Evans",
+   "titre": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+   "annee": "2003",
+   "idee": "Modéliser le domaine métier avant le code ; bounded contexts, agrégats et langage ubiquitous.",
+   "apport": "Découpage du module Commerce/Affiliation en contextes bornés (Catalogue, Panier, Commande, Commission)."
+  },
+  {
+   "auteur": "Vaughn Vernon",
+   "titre": "Implementing Domain-Driven Design",
+   "annee": "2013",
+   "idee": "Mise en œuvre concrète du DDD avec agrégats, événements de domaine et repositories.",
+   "apport": "Patterns appliqués aux entités Order, OrderLine, Commission et Attribution."
+  },
+  {
+   "auteur": "Sam Newman",
+   "titre": "Building Microservices",
+   "annee": "2015",
+   "idee": "Conception, déploiement et orchestration de services autonomes alignés sur les capacités métier.",
+   "apport": "Architecture modulaire du MVP Lemoon et contrats d'API entre modules Catalogue, Commerce et Affiliate."
+  },
+  {
+   "auteur": "Martin Fowler",
+   "titre": "Patterns of Enterprise Application Architecture",
+   "annee": "2002",
+   "idee": "Catalogue de patterns pour la persistance, la couche domaine et les services d'entreprise.",
+   "apport": "Patterns Unit of Work, Money, Event Sourcing pour les commissions et les statuts de commande."
+  },
+  {
+   "auteur": "Michael T. Nygard",
+   "titre": "Release It!: Design and Deploy Production-Ready Software",
+   "annee": "2018",
+   "idee": "Stabilité, circuits breakers, timeouts et patterns de résilience en production.",
+   "apport": "Fiabilisation du checkout, des webhooks de paiement et des pipelines d'attribution."
+  },
+  {
+   "auteur": "Jez Humble et David Farley",
+   "titre": "Continuous Delivery",
+   "annee": "2010",
+   "idee": "Pipeline de déploiement automatisé, tests de bout en bout et livraisons fréquentes à risque réduit.",
+   "apport": "Stratégie de tests E2E pour le parcours vidéo → achat et validation des règles d'attribution."
+  },
+  {
+   "auteur": "Robert C. Martin",
+   "titre": "Clean Architecture",
+   "annee": "2017",
+   "idee": "Séparation stricte entre règles métier, cas d'usage et détails techniques (UI, bases, frameworks).",
+   "apport": "Isolation des règles d'affiliation et de calcul de commission des prestataires de paiement."
+  },
+  {
+   "auteur": "Geoffrey G. Parker, Marshall W. Van Alstyne et Sangeet Paul Choudary",
+   "titre": "Platform Revolution",
+   "annee": "2016",
+   "idee": "Conception des plateformes multi-acteurs, effets de réseau et gouvernance des interactions.",
+   "apport": "Modèle d'interaction créateur / fournisseur / acheteur et logique d'attribution multi-touch."
+  },
+  {
+   "auteur": "Eric Ries",
+   "titre": "The Lean Startup",
+   "annee": "2011",
+   "idee": "Build-Measure-Learn, MVP et validation d'hypothèses par métriques actionnables.",
+   "apport": "Périmètre MVP du livre 4, KPI de conversion et critères de succès du parcours d'achat."
+  },
+  {
+   "auteur": "Nir Eyal",
+   "titre": "Hooked: How to Build Habit-Forming Products",
+   "annee": "2014",
+   "idee": "Modèle Trigger-Action-Reward-Investment pour les produits engageants.",
+   "apport": "Conception du tag produit dans la vidéo comme déclencheur d'achat et boucle de récompense créateur."
+  },
+  {
+   "auteur": "Dave Chaffey et Fiona Ellis-Chadwick",
+   "titre": "Digital Marketing: Strategy, Implementation and Practice",
+   "annee": "2019",
+   "idee": "Cadre complet du marketing digital : attribution, funnel, performance et mesure.",
+   "apport": "Règles d'attribution (last-click, first-click, multi-touch) et fenêtres de tracking testables."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Fondations du catalogue et de la donnée produit",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le catalogue comme colonne vertébrale du MVP",
+     "objectif": "Définir le rôle central du catalogue produit dans la chaîne vidéo-vers-achat et ses contraintes MVP.",
+     "sections": [
+      "1.1 Vision Lemoon : du contenu au vêtement",
+      "1.2 Périmètre MVP du catalogue selon le cadrage",
+      "1.3 Acteurs : fournisseur, marque, vendeur, créateur",
+      "1.4 Hypothèses et limites du premier catalogue",
+      "1.5 Relation avec les livres 1 à 3 de l'édition",
+      "1.6 Décisions humaines à trancher avant implémentation"
+     ],
+     "exercices": [
+      "Cartographier les 5 entités principales du catalogue et leurs dépendances.",
+      "Lister 10 champs minimaux d'une fiche produit MVP avec type et contrainte.",
+      "Rédiger 3 user stories de consultation catalogue côté acheteur."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Modèle de données produit : entités, variantes et nomenclature",
+     "objectif": "Construire le schéma de données produit, variantes, tailles, couleurs et matières.",
+     "sections": [
+      "2.1 Entités Product, ProductVariant, Brand, Supplier",
+      "2.2 Gestion des tailles, couleurs et matières",
+      "2.3 Identifiants, SKU et GTIN : options comparées",
+      "2.4 Versionnage des fiches et traçabilité des modifications",
+      "2.5 Schéma relationnel et indexes de recherche",
+      "2.6 Cohérence et intégrité référentielle"
+     ],
+     "exercices": [
+      "Produire un diagramme Mermaid du schéma produit-variante.",
+      "Écrire un script SQL de création de table ProductVariant avec contraintes.",
+      "Définir 5 règles d'intégrité testables sur les variantes."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Médias produit : images, vidéos et assets 3D",
+     "objectif": "Structurer les assets média associés aux produits dans le MVP.",
+     "sections": [
+      "3.1 Types d'assets : image, vidéo courte, aperçu 3D",
+      "3.2 Stockage, CDN et formats MVP",
+      "3.3 Métadonnées, droits et licences",
+      "3.4 Pipeline d'upload et de validation",
+      "3.5 Fallback mobile et performance",
+      "3.6 Lien entre asset et variante"
+     ],
+     "exercices": [
+      "Dessiner le pipeline d'upload d'une image produit en Mermaid.",
+      "Lister 6 contrôles automatisés à appliquer à chaque asset.",
+      "Rédiger la spec YAML d'un asset image avec toutes ses métadonnées."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Stock, disponibilité et réservation",
+     "objectif": "Modéliser la disponibilité produit et les règles de réservation au panier.",
+     "sections": [
+      "4.1 Modèle de stock simple vs multi-entrepôt",
+      "4.2 Réservation au panier : durée et expiration",
+      "4.3 Précommande et rupture : états visibles",
+      "4.4 Synchronisation avec les systèmes fournisseur",
+      "4.5 Anti-survente et concurrence",
+      "4.6 Décision humaine : périmètre MVP du stock"
+     ],
+     "exercices": [
+      "Définir la machine à états du stock d'une variante en Mermaid.",
+      "Écrire un test de concurrence sur deux réservations simultanées.",
+      "Rédiger 3 règles métier de réservation avec exemples chiffrés fictifs."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Recherche, filtres et alternatives",
+     "objectif": "Concevoir la recherche simple et la proposition d'alternatives de style ou de prix.",
+     "sections": [
+      "5.1 Indexation et moteur de recherche MVP",
+      "5.2 Filtres, tris et facettes",
+      "5.3 Alternatives : similaires vs identiques",
+      "5.4 Recommandation éditoriale et personnalisation minimale",
+      "5.5 Performance et pagination",
+      "5.6 Observabilité des requêtes"
+     ],
+     "exercices": [
+      "Lister 8 filtres MVP avec type et impact sur la requête.",
+      "Écrire une requête de recherche fictive avec 3 filtres combinés.",
+      "Définir 3 critères de similarité pour les alternatives."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Onboarding fournisseur et qualité du catalogue",
+     "objectif": "Définir le parcours minimal d'onboarding fournisseur et les contrôles qualité.",
+     "sections": [
+      "6.1 Statuts fournisseur : invité, vérifié, suspendu",
+      "6.2 Import catalogue : formats acceptés",
+      "6.3 Validation manuelle et automatique",
+      "6.4 Règles de modération produit",
+      "6.5 KPI qualité catalogue",
+      "6.6 Décision humaine : seuils de vérification"
+     ],
+     "exercices": [
+      "Dessiner le workflow d'onboarding en Mermaid.",
+      "Rédiger une checklist de 10 points de contrôle produit.",
+      "Écrire 3 règles de suspension automatique d'un fournisseur."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Du feed vidéo au panier",
+   "chapitres": [
+    {
+     "numero": 7,
+     "titre": "Tags produits manuels dans la vidéo",
+     "objectif": "Spécifier le tagging manuel des produits dans les vidéos (horodatage et zone).",
+     "sections": [
+      "7.1 Modèle de tag : horodatage, zone, produit, variante",
+      "7.2 Outil de pose de tag pour le créateur",
+      "7.3 Validation côté fournisseur et modération",
+      "7.4 Rendu overlay dans le player vidéo",
+      "7.5 Accessibilité et expérience mobile",
+      "7.6 Limites et cas d'erreur"
+     ],
+     "exercices": [
+      "Produire le schéma JSON d'un tag produit avec 4 champs obligatoires.",
+      "Écrire 3 tests d'acceptation du player avec tag cliquable.",
+      "Dessiner l'interaction utilisateur tag → fiche produit en Mermaid."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Fashion Scan MVP : sélection et fiche produit",
+     "objectif": "Décrire le parcours de sélection d'un vêtement et l'ouverture de la fiche produit.",
+     "sections": [
+      "8.1 Déclencheur : tap, swipe, pause",
+      "8.2 Affichage de la liste des vêtements tagués",
+      "8.3 Fiche produit : blocs et hiérarchie",
+      "8.4 Avertissements et correction manuelle",
+      "8.5 Enregistrement, favoris et collections",
+      "8.6 Analytics de sélection"
+     ],
+     "exercices": [
+      "Rédiger la structure d'une fiche produit en 8 blocs.",
+      "Lister 5 événements analytics à émettre depuis la fiche.",
+      "Écrire un test E2E : vidéo → tag → fiche → favori."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Panier : modèle, session et persistance",
+     "objectif": "Concevoir le panier multi-articles, multi-fournisseurs et sa persistance.",
+     "sections": [
+      "9.1 Entités Cart, CartLine, Session",
+      "9.2 Anonyme vs authentifié : fusion de paniers",
+      "9.3 Règles de quantité, limites et doublons",
+      "9.4 Expiration, nettoyage et archivage",
+      "9.5 Estimation prix, taxes et livraison",
+      "9.6 Concurrence et cohérence"
+     ],
+     "exercices": [
+      "Dessiner la machine à états d'une CartLine en Mermaid.",
+      "Écrire un test de fusion de panier anonyme vers authentifié.",
+      "Définir 4 règles métier testables sur les quantités."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Panier multi-fournisseurs et découpage de commande",
+     "objectif": "Gérer un panier contenant des produits de plusieurs fournisseurs.",
+     "sections": [
+      "10.1 Regroupement vs éclatement en sous-commandes",
+      "10.2 Frais de livraison par fournisseur",
+      "10.3 Promotions et codes : scope et priorités",
+      "10.4 Affichage clair pour l'acheteur",
+      "10.5 Cohérence transactionnelle",
+      "10.6 Décision humaine : politique multi-fournisseurs MVP"
+     ],
+     "exercices": [
+      "Comparer 3 stratégies de découpage avec avantages/inconvénients.",
+      "Écrire un algorithme de découpage en pseudo-code.",
+      "Définir 3 tests sur la cohérence des sous-commandes."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Checkout : parcours, validation et UX",
+     "objectif": "Spécifier le parcours de checkout et les validations avant paiement.",
+     "sections": [
+      "11.1 Étapes du checkout MVP",
+      "11.2 Adresse, livraison et options",
+      "11.3 Récapitulatif et confirmation explicite",
+      "11.4 Gestion d'erreur et reprise",
+      "11.5 Protection anti-fraude de base",
+      "11.6 Accessibilité et performance"
+     ],
+     "exercices": [
+      "Dessiner le flow de checkout en Mermaid avec 6 étapes.",
+      "Lister 8 validations serveur obligatoires avant paiement.",
+      "Rédiger 3 messages d'erreur utilisateur clairs et actionnables."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Session, identité et contexte d'achat",
+     "objectif": "Capturer le contexte d'achat (vidéo, créateur, campagne) pour l'attribution.",
+     "sections": [
+      "12.1 Identifiants de session et de clic",
+      "12.2 Capture du contexte : vidéo, créateur, tag, campagne",
+      "12.3 Persistance et expiration du contexte",
+      "12.4 Protection contre la perte de contexte",
+      "12.5 Privacy et minimisation des données",
+      "12.6 Tests de bout en bout du contexte"
+     ],
+     "exercices": [
+      "Produire le schéma JSON d'un contexte d'achat complet.",
+      "Écrire 4 tests de non-perte de contexte sur parcours complexes.",
+      "Lister 5 données à exclure du contexte pour des raisons de privacy."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Paiement, commandes et retours",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Choix du prestataire de paiement générique",
+     "objectif": "Comparer les options de prestataires de paiement pour le MVP et préparer la décision humaine.",
+     "sections": [
+      "13.1 Critères de sélection : couverture, coûts, API, support",
+      "13.2 Options comparées (catégories, pas de noms imposés)",
+      "13.3 Abstraction du prestataire : adaptateur",
+      "13.4 Gestion des devises et taxes",
+      "13.5 Conformité PCI et responsabilités",
+      "13.6 Décision humaine : prestataire retenu"
+     ],
+     "exercices": [
+      "Construire une grille de comparaison sur 10 critères pondérés.",
+      "Dessiner l'architecture en adaptateur du module paiement.",
+      "Rédiger la checklist de conformité PCI minimale MVP."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Orchestration du paiement et états",
+     "objectif": "Modéliser les états de paiement et l'orchestration avec le prestataire.",
+     "sections": [
+      "14.1 Machine à états du paiement",
+      "14.2 Appels API, idempotence et retries",
+      "14.3 Webhooks et réconciliation",
+      "14.4 3D-Secure et authentification forte",
+      "14.5 Échecs, timeouts et reprises",
+      "14.6 Journalisation et audit"
+     ],
+     "exercices": [
+      "Produire la machine à états Payment en Mermaid.",
+      "Écrire 3 tests d'idempotence sur les appels de paiement.",
+      "Définir 5 invariants d'audit sur les événements de paiement."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Commande : machine à états et cycle de vie",
+     "objectif": "Définir la machine à états complète de la commande et de ses lignes.",
+     "sections": [
+      "15.1 États Order et OrderLine",
+      "15.2 Transitions valides et gardes",
+      "15.3 Création de commande après paiement confirmé",
+      "15.4 Notifications aux acteurs",
+      "15.5 Historisation et immutabilité des faits",
+      "15.6 Cas limites et compensation"
+     ],
+     "exercices": [
+      "Produire la machine à états Order complète en Mermaid.",
+      "Écrire un test de transition interdite et sa justification.",
+      "Rédiger 5 événements de domaine émis par la commande."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Statuts, suivi et notifications",
+     "objectif": "Spécifier les statuts visibles par l'acheteur et les notifications associées.",
+     "sections": [
+      "16.1 Statuts internes vs statuts affichés",
+      "16.2 Canal de notifications : push, email, in-app",
+      "16.3 Tracking logistique MVP",
+      "16.4 Cohérence d'affichage multi-fournisseurs",
+      "16.5 Préférences utilisateur et désabonnements",
+      "16.6 Observabilité des envois"
+     ],
+     "exercices": [
+      "Lister 8 statuts affichés avec leur déclencheur.",
+      "Écrire un template de notification pour 3 statuts clés.",
+      "Dessiner le pipeline de notification en Mermaid."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Annulations, retours et remboursements",
+     "objectif": "Concevoir les parcours d'annulation, retour et remboursement et leur impact sur l'affiliation.",
+     "sections": [
+      "17.1 Fenêtres d'annulation et règles",
+      "17.2 Demande de retour et validation",
+      "17.3 Remboursement total et partiel",
+      "17.4 Impact sur stock et logistique inverse",
+      "17.5 Impact sur les commissions (reversal)",
+      "17.6 Litiges et escalade"
+     ],
+     "exercices": [
+      "Dessiner la machine à états d'un retour en Mermaid.",
+      "Écrire 3 règles de reversal de commission testables.",
+      "Rédiger 3 user stories de litige avec critères d'acceptation."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Rapprochement financier et journal de caisse",
+     "objectif": "Mettre en place le rapprochement entre paiements, commandes et commissions.",
+     "sections": [
+      "18.1 Ledger et écritures comptables simplifiées",
+      "18.2 Rapprochement avec le prestataire",
+      "18.3 Détection d'anomalies et écarts",
+      "18.4 Export et reporting",
+      "18.5 Archivage et rétention",
+      "18.6 Décision humaine : obligations comptables locales"
+     ],
+     "exercices": [
+      "Produire un schéma de ledger à double entrée simplifié.",
+      "Écrire un test de détection d'écart > seuil.",
+      "Lister 5 rapports financiers MVP à produire chaque semaine."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Affiliation, attribution et commissions",
+   "chapitres": [
+    {
+     "numero": 19,
+     "titre": "Fondements de l'affiliation Lemoon",
+     "objectif": "Poser les principes de l'affiliation créateur dans l'écosystème Lemoon.",
+     "sections": [
+      "19.1 Rôles : créateur, fournisseur, plateforme",
+      "19.2 Sources de rémunération couvertes au MVP",
+      "19.3 Transparence et confiance",
+      "19.4 Cadre légal à faire valider (pas de conseil)",
+      "19.5 Hypothèses de taux et décision humaine",
+      "19.6 Anti-abus : principes"
+     ],
+     "exercices": [
+      "Lister 5 engagements de transparence envers le créateur.",
+      "Rédiger 3 hypothèses de taux avec conditions (fictives).",
+      "Définir 4 signaux d'abus à surveiller dès le MVP."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Tracking du clic et de la session affiliée",
+     "objectif": "Implémenter le tracking du clic, de la session et de l'attribution au créateur et à la vidéo.",
+     "sections": [
+      "20.1 Identifiants : creator_id, video_id, tag_id, campaign_id",
+      "20.2 Cookie / token de session et expiration",
+      "20.3 Fenêtre d'attribution : options comparées",
+      "20.4 Perte de contexte et reconstitution",
+      "20.5 Protection de la vie privée",
+      "20.6 Décision humaine : durée de fenêtre"
+     ],
+     "exercices": [
+      "Comparer 3 durées de fenêtre avec impacts business.",
+      "Écrire un test de persistance du token sur 3 parcours.",
+      "Produire le schéma Mermaid du cycle de vie du token affilié."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Règles d'attribution testables",
+     "objectif": "Définir des règles d'attribution (last-click, first-click, multi-touch) vérifiables par tests.",
+     "sections": [
+      "21.1 Modèles d'attribution : options",
+      "21.2 Priorité en cas de multi-créateurs",
+      "21.3 Attribution campagne vs organique",
+      "21.4 Règles de tie-break",
+      "21.5 Tests unitaires obligatoires",
+      "21.6 Décision humaine : modèle retenu au MVP"
+     ],
+     "exercices": [
+      "Écrire 6 tests unitaires couvrant 3 modèles d'attribution.",
+      "Produire une matrice de décision multi-touch.",
+      "Rédiger un cas complexe avec 4 touchpoints et sa résolution."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Calcul des commissions et schéma de ledger",
+     "objectif": "Modéliser le calcul des commissions et leur inscription dans le ledger.",
+     "sections": [
+      "22.1 Base de calcul : HT, TTC, frais exclus",
+      "22.2 Taux par produit, campagne ou créateur",
+      "22.3 Arrondis et devises",
+      "22.4 Écritures dans le ledger de commissions",
+      "22.5 Anti-double comptage : règles et verrous",
+      "22.6 Reversal sur retour et remboursement"
+     ],
+     "exercices": [
+      "Produire le schéma du ledger de commissions en Mermaid.",
+      "Écrire 4 tests d'anti-double comptage.",
+      "Calculer 3 exemples fictifs de commission avec reversal."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Relevé, seuil de paiement et payout",
+     "objectif": "Concevoir le relevé de commissions, le seuil de paiement et l'intégration au payout.",
+     "sections": [
+      "23.1 Statuts : estimée, validée, payable, payée",
+      "23.2 Fenêtre de validation post-commande",
+      "23.3 Seuil minimal et report",
+      "23.4 Coordonnées de paiement et KYC minimal",
+      "23.5 Export comptable pour le créateur",
+      "23.6 Décision humaine : fréquence de payout"
+     ],
+     "exercices": [
+      "Dessiner la machine à états d'une Commission en Mermaid.",
+      "Écrire 3 règles de passage validée → payable.",
+      "Rédiger la structure JSON d'un relevé mensuel créateur."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Anti-fraude, audit et tests de bout en bout",
+     "objectif": "Mettre en place la détection de fraude d'affiliation et les tests E2E du parcours complet.",
+     "sections": [
+      "24.1 Signaux de fraude : self-click, bots, retours abusifs",
+      "24.2 Règles automatiques et revue humaine",
+      "24.3 Journal d'audit immutable",
+      "24.4 Tests E2E : vidéo → tag → achat → commission",
+      "24.5 Tests de charge et cohérence",
+      "24.6 Indicateurs de santé de l'affiliation"
+     ],
+     "exercices": [
+      "Lister 8 règles anti-fraude avec seuils fictifs.",
+      "Écrire 2 scénarios E2E complets avec assertions.",
+      "Produire un dashboard de 6 KPI d'affiliation."
+     ]
+    }
+   ]
+  }
+ ],
+ "reference": "\nRÉFÉRENCE OBLIGATOIRE — document de cadrage du projet Lemoon (application Fashion Ecosystem). Le livre y reste fidèle : modules, acteurs, données, MVP d'abord et fonctions avancées différées, risques et décisions à prendre. Il ne contredit jamais ce document et signale ce qu'il laisse ouvert.\nFORMAT OBLIGATOIRE DE CHAQUE CHAPITRE (édition Lemoon app, livres exécutés par un agent IA) : le chapitre explique sa démarche, puis se termine TOUJOURS par une section « ### Instruction pour l'agent IA » contenant, dans cet ordre : **Objectif** (une phrase) ; **Entrées** (fichiers ou livres requis) ; **Tâches** (liste numérotée, chaque tâche vérifiable) ; **Fichiers à produire** (chemins exacts et contenu attendu) ; **Critères d'acceptation** (liste vérifiable) ; **Tests** (tests automatisés à écrire) ; **Décision humaine** (ce que l'agent ne tranche pas seul, ou « aucune »). Les blocs de code (YAML, JSON, Python, Mermaid) sont syntaxiquement valides ; une structure décrite librement va dans un bloc ```text.\n\n# Lemoon — document de cadrage (Fashion Ecosystem, version 1.0)\n\nNom retenu pour l application : Lemoon.\n\n\n FASHION ECOSYSTEM\n Document de cadrage produit, fonctionnel et technologique\nVersion 1.0 — Document de travail destiné aux intervenants du projet\nVision : du contenu au vêtement, du vêtement à la création, de la création à la\n production.\n\n\nComment utiliser ce document\nCe document est un cadrage initial. Il expose la vision, les modules, les acteurs, les parcours, les hypothèses, les risques\net les étapes. Il ne remplace pas les spécifications techniques, les maquettes, les contrats ou les études de faisabilité.\nLes éléments avancés — reconnaissance automatique, génération vidéo fidèle, patronage automatique, routage\nindustriel et achats automatisés — doivent être évalués et prototypés. Les taux, budgets et exemples commerciaux sont\ndes hypothèses, pas des engagements.\nSommaire\n1. 1. Résumé exécutif\n2. 2. Vision, mission et proposition de valeur\n3. 3. Positionnement et périmètre\n4. 4. Personas et rôles\n5. 5. Expérience utilisateur principale : vidéo vers vêtement\n6. 6. Feed social et contenu\n7. 7. Fashion Scan et vêtement interactif\n8. 8. Visualisation 3D et personnalisation\n9. 9. Commerce, marketplace et achats\n10. 10. Affiliation et rémunération des créateurs\n11. 11. AI Content Studio : fournisseurs, danse, chanteurs et personnages virtuels\n12. 12. Campagnes fournisseurs et promotion\n13. 13. Supplier Hub et catalogue professionnel\n14. 14. Manufacturing Engine : du modèle numérique à la production\n15. 15. Supply Network, sélection et achats de matières\n16. 16. Commandes groupées et production à la demande\n17. 17. Profil, identité stylistique et communauté\n18. 18. Architecture fonctionnelle proposée\n19. 19. Données principales\n20. 20. Administration, sécurité et confiance\n21. 21. KPI et analytics\n22. 22. Modèle économique\n23. 23. MVP recommandé\n24. 24. Roadmap indicative\n25. 25. Équipe et intervenants nécessaires\n26. 26. Livrables attendus des intervenants\n27. 27. Risques et points à valider\n28. 28. Décisions à prendre avant développement\n29. 29. Glossaire\n30. 30. Conclusion et direction stratégique\n\n\n1. Résumé exécutif\nFashion Ecosystem est une plateforme sociale et commerciale centrée sur la mode, dans laquelle le contenu vidéo\ndevient un point d’entrée vers la découverte, l’identification, la visualisation 3D, l’achat, la personnalisation et, à terme, la\nfabrication de vêtements.\nL’expérience combine un réseau social de vidéos courtes, un système de vêtements interactifs, une marketplace,\nl’affiliation créateur, des outils de génération vidéo par IA destinés notamment aux fournisseurs, et un réseau de\nfournisseurs et d’ateliers pour la production à la demande.\nLa vision est de relier les univers aujourd’hui séparés du contenu, de la mode numérique, du commerce et de la\nfabrication. L’utilisateur découvre un style dans une vidéo, sélectionne un vêtement, explore ses caractéristiques,\ncompare les options, l’achète ou demande une version personnalisée. Les créateurs peuvent être rémunérés par les\nventes attribuées, des campagnes et éventuellement des programmes de récompenses de performance. Les\nfournisseurs peuvent présenter leurs produits et produire des contenus promotionnels, y compris via des outils IA.\n  Principes : social-first, vêtement interactif, achat intégré, rémunération transparente, production responsable,\n développement progressif et mesure de la valeur réelle.\n2. Vision, mission et proposition de valeur\nVision\nCréer un écosystème où chaque vêtement découvert dans un contenu peut devenir un objet numérique exploré, un\nproduit acheté, une création personnalisée ou un vêtement fabriqué.\nMission\nRéduire la distance entre l’inspiration vestimentaire et l’accès au produit, tout en donnant aux créateurs et aux\nfournisseurs de nouveaux moyens de produire du contenu, de générer des ventes et de développer leurs activités.\nProposition de valeur par acteur\n  Utilisateur : découvrir des styles, retrouver des vêtements, visualiser en 3D, comparer les prix, acheter ou\n personnaliser.\n Créateur/influenceur : publier, développer une audience, taguer des vêtements, suivre les ventes et recevoir des\n commissions ou rémunérations de campagnes.\n Fournisseur/marque : catalogue numérique, visibilité, contenus marketing, affiliation, campagnes, données de\n performance et potentiel de fabrication à la demande.\n Atelier/fabricant : recevoir des demandes structurées, filtrées selon sa capacité, sa qualité, son prix, sa spécialisation\n et sa localisation.\n Plateforme : revenus issus des commissions, campagnes, services professionnels, outils IA et services de production,\n selon le modèle final.\n3. Positionnement et périmètre\nLa plateforme ne doit pas être conçue comme un simple réseau social auquel on ajoute une boutique. Le vêtement est\nl’objet central de l’expérience. Le contenu doit permettre de découvrir un produit et d’ouvrir un parcours commerce ou\ncréation.\nPérimètre cible à terme\n  Réseau social vidéo : feed, stories, profils, follow, likes, commentaires, partage, messages et collections.\n  Fashion Scan : sélection de vêtements dans une vidéo et identification de produits associés.\n  Fashion 3D : viewer, rotation, zoom, textures, couleurs, matériaux et personnalisation, selon les données disponibles.\n  Commerce : fiches produit, alternatives, panier, checkout, commandes, suivi, retours et avis.\n \n\n Creator Economy : liens affiliés, tracking, commissions, campagnes, statistiques et portefeuille.\n  AI Content Studio : création assistée de clips, scènes, personnages, danse, musique autorisée et contenus de\n campagne.\n Supplier Hub : catalogues, stocks, produits, campagnes, analytics et outils de génération de contenu.\n  Manufacturing : modèles techniques, patrons, nomenclature, gamme, matières, ateliers, devis et commandes de\n production.\nLe périmètre complet constitue une vision de long terme. Il ne doit pas être livré dans un seul premier lancement.\n4. Personas et rôles\nUtilisateur / acheteur\n  Regarde des vidéos, recherche des styles, enregistre des looks, sélectionne des vêtements, consulte des produits,\n achète ou personnalise.\nCréateur / influenceur\n  Publie des vidéos, tague des produits, crée des looks, partage des liens affiliés, consulte ses performances et revenus.\n \nDanseur / artiste / créateur vidéo\n  Publie des contenus dans lesquels les vêtements sont visibles en mouvement; peut participer à des challenges et\n campagnes\nFournisseur / marque / vendeur\n  Gère ses produits, images, fichiers 3D, prix, stocks, campagnes, commissions, promotions et statistiques\n \nAtelier / fabricant\n  Gère capacités, spécialités, devis, matières, délais, qualité, production et commandes acceptées\n \nAdministrateur / modérateur\n  Contrôle la plateforme, les contenus, les comptes, les produits, les campagnes, les litiges, les paiements et les règles\n de sécurité\n5. Expérience utilisateur principale : vidéo vers vêtement\nLe parcours différenciant est la possibilité de sélectionner un vêtement dans une vidéo et d’accéder à un objet produit ou\nnumérique.\n 1. L’utilisateur ouvre le feed et regarde une vidéo.\n 2. La vidéo contient des vêtements tagués, détectés ou associés manuellement.\n 3. L’utilisateur active la sélection de vêtement ou touche un tag produit.\n 4. Une fiche produit s’ouvre avec les informations disponibles : nom, marque, prix, tailles, couleurs, disponibilité,\n vendeur et lien d’achat.\n5. Si un modèle 3D existe, l’utilisateur l’ouvre, tourne le vêtement, zoome et explore les détails.\n 6. L’utilisateur choisit : acheter l’original, consulter une alternative, enregistrer, personnaliser ou demander une\n fabrication si cette option est disponible.\n7. La commande et l’attribution de commission sont enregistrées selon les règles de tracking\n L’identification automatique dans une vidéo est une fonctionnalité avancée. Pour un MVP, le tagging manuel par le\ncréateur ou le fournisseur est recommandé afin de fiabiliser le parcours.\n\n\n6. Feed social et contenu\nFonctions de base\n  Feed vertical de vidéos courtes avec lecture, pause, swipe, son et sous-titres lorsque disponibles\n  Likes, commentaires, partages, favoris, collections, follow et profil\n  Stories et contenus temporaires, à définir selon la priorité du MVP\n  Tags produits et tags de look\n  Signalement, blocage, contrôle de confidentialité et modération\n \nMix de contenu\nUne hypothèse éditoriale évoquée est qu’environ la moitié du contenu puisse être lié à la mode, aux outfits, aux\nvêtements, aux fournisseurs ou aux campagnes, et l’autre moitié plus générale. Cette proportion n’est pas une règle fixe :\nle feed doit personnaliser la distribution et préserver une expérience de divertissement non saturée.\n  Contenu fashion organique : outfits, créateurs, danse, streetwear, styling et looks\n  Contenu sponsorisé : campagnes fournisseurs ou marques, clairement signalées\n  Contenu général : humour, culture, lifestyle, créateurs et divertissement\n La publicité doit être identifiable et la recommandation doit tenir compte des préférences, de la qualité, de la pertinence\net des contrôles de l’utilisateur.\n7. Fashion Scan et vêtement interactif\nFashion Scan est le mécanisme de sélection d’un vêtement dans une vidéo. Il peut s’appuyer sur des tags produits, la\nsegmentation visuelle et, dans une phase avancée, la reconnaissance automatique de vêtements.\nFonctions visées\n  Sélectionner un vêtement dans un outfit : haut, pantalon, veste, chaussures, accessoires\n  Afficher la fiche produit associée\n  Afficher la marque, le vendeur, le prix, les tailles, les coloris, la disponibilité et les matières lorsque ces données sont\n renseignées\n Afficher des alternatives de style ou de prix, en distinguant clairement les produits similaires des produits identiques\n  Enregistrer un produit, un outfit ou une collection\n La reconnaissance visuelle peut être imprécise. Le système doit prévoir une correction, un tag manuel et un\navertissement lorsqu’une référence n’est pas confirmée.\n8. Visualisation 3D et personnalisation\nLa 3D doit permettre de visualiser un vêtement, mais les capacités dépendent du type de fichier et de sa qualité. Un\nmodèle destiné à la visualisation ne doit pas être considéré automatiquement comme un modèle prêt à fabriquer.\nViewer 3D\n  Rotation, zoom, vues prédéfinies et contrôle tactile\n  Textures, couleurs et matériaux disponibles\n  Affichage des détails, coutures et éléments de finition selon le modèle\n  Compatibilité mobile, optimisation de chargement et fallback sur images\n \nPersonnalisation possible\n\n\n Couleur, matière, longueur, coupe, poches, accessoires, fermetures, détails graphiques selon le produit\n  Prévisualisation du prix et de l’impact sur la fabrication lorsqu’un calcul est disponible\n Les modifications ne doivent être proposées que si elles sont compatibles avec un modèle, des règles de fabrication et\nles droits du fournisseur. La génération de variantes doit être validée avant de la considérer comme un produit réalisable.\n9. Commerce, marketplace et achats\nFiche produit\n  Images, vidéo, modèle 3D, description, marque, vendeur, prix, variantes, tailles, matières, disponibilité, délai, livraison,\n politique de retour et informations de conformité\nParcours d’achat\n Sélection du produit et de la variante\n Ajout au panier\n Checkout, paiement et adresse\n Confirmation et suivi de commande\n Gestion des annulations, retours, remboursements et litiges\n \nTypes d’offres\n  Produit original vendu par la marque ou un vendeur autorisé\n  Alternative générique ou inspirée, sans usage illicite de marque, logo ou design protégé\n  Produit personnalisé ou fabriqué à la demande\n Le catalogue doit différencier l’original, une alternative et une création personnalisée. L’application ne doit pas organiser\nla vente de contrefaçons ou de produits utilisant des marques sans autorisation.\n10. Affiliation et rémunération des créateurs\nLes créateurs peuvent générer des revenus lorsqu’ils présentent des vêtements, looks ou produits et que les utilisateurs\nachètent à travers leur vidéo, tag, lien ou attribution affiliée.\nSources possibles de rémunération\n  Commission sur ventes attribuées\n  Campagnes rémunérées par marques ou fournisseurs\n  Bonus de performance ou de ventes\n  Programme de récompense de vues qualifiées, si économiquement viable et avec règles anti-fraude\n  Bonus acquisition de nouveaux clients ou objectifs de campagne\n \nTracking\n  Identifiant créateur, vidéo, produit, campagne et clic\n  Attribution des conversions avec fenêtre de tracking définie\n  Règles de priorité en cas de plusieurs créateurs ou points de contact\n  Gestion des retours, annulations, commandes frauduleuses et commissions reversées\n \nCreator Wallet\n  Revenus estimés, validés, en attente et payés\n \n\n Ventes, clics, taux de conversion, produits performants, vidéos performantes\n  Historique, seuil de paiement, coordonnées de paiement et documents fiscaux selon obligations\n Les taux de commission sont à négocier avec les fournisseurs et à configurer par produit, campagne ou créateur. Les\nexemples de taux évoqués précédemment sont illustratifs, pas des engagements.\n11. AI Content Studio : fournisseurs, danse, chanteurs et\npersonnages virtuels\nAI Content Studio permet à un fournisseur de transformer ses produits en contenus audiovisuels. L’objectif est de réduire\nle coût de création de contenu et de produire des formats adaptés au feed social.\nFormats de génération\n  Clips de danse et chorégraphies\n  Clips musicaux et personnages chanteurs virtuels\n  Mannequins et avatars virtuels\n  Fashion films, lifestyle, storytelling, défilés, scènes urbaines et vidéos produit\n  Variations de format, durée, ambiance, décor, cadrage et concept créatif\n \nEntrées possibles\n  Photos produit, images de référence, fichiers 3D, textures, fiches produit et éléments de campagne\n  Brief créatif, style, décor, personnage, mouvement, durée, format et musique autorisée\n \nSorties\n  Vidéo verticale et formats alternatifs\n  Tags produits, liens commerce, attribution campagne et étiquette sponsorisée\n  Variantes créatives à tester et statistiques de performance\n Le réalisme du vêtement dans une vidéo IA est une exigence critique. La plateforme devra contrôler les dérives de logos,\ntextures, couleurs, coupes et détails. Un pipeline de validation humaine ou automatisée est nécessaire avant publication\nde campagnes commerciales.\nLes droits de musique, voix, personnages, images, likeness, marques, contenus générés et licences doivent être vérifiés.\nLes contenus IA et sponsorisés doivent être transparents selon les règles applicables.\n12. Campagnes fournisseurs et promotion\nLes fournisseurs peuvent créer des campagnes de contenu, sélectionner des produits, définir budgets, commissions,\nobjectifs, créateurs, durée et conditions. Les campagnes peuvent être réalisées par créateurs humains, outils IA ou\nformats hybrides\nFonctions fournisseur\n  Création et gestion de campagnes\n  Sélection de produits et commission\n  Brief créatif, cible, formats et dates\n  Budget et règles de rémunération\n  Créateurs invités, candidature ou sélection\n  Promotion sponsorisée et ciblage selon les outils disponibles\n  Statistiques : vues, complétion, engagement, clics, panier, ventes, coût et ROI\n \n\nChallenges\nExemple : un fournisseur lance un challenge autour d’une collection, propose une commission, des récompenses et des\nproduits. Les créateurs publient des contenus, les utilisateurs découvrent les styles et les résultats sont mesurés. Les\nrègles de challenge doivent être transparentes et prévenir les vues ou engagements artificiels.\n13. Supplier Hub et catalogue professionnel\nSupplier Hub est l’espace B2B du fournisseur, marque, vendeur ou fabricant.\n  Profil professionnel, coordonnées vérifiées, statut, spécialités et zones desservies\n  Catalogues de produits, images, vidéos, 3D, matières, tailles, couleurs, prix et stocks\n  Gestion des offres, alternatives, options de personnalisation et délais\n  Gestion des campagnes, affiliation, créateurs, budgets et promotions\n  Gestion des commandes, demandes de devis, retours, qualité et statistiques\n  Import/export de catalogue et outils de mise à jour\n Les fournisseurs doivent être vérifiés selon une procédure définie. Les données de qualité, délais et capacité doivent être\nmesurables, et non uniquement déclaratives.\n14. Manufacturing Engine : du modèle numérique à la\nproduction\nLa vision manufacturing consiste à permettre, lorsque les données et droits sont disponibles, de passer d’un vêtement\nnumérique à un dossier technique et à une demande de fabrication. Cette phase est complexe et nécessite des\nspécialistes du patronage, de la production textile et du contrôle qualité.\nDonnées nécessaires\n  Modèle 3D exploitable et versionné\n  Mesures, tailles et gradation\n  Patron des pièces, marges et repères\n  Matières, grammage, composition et fournisseurs\n  Nomenclature : tissu, fil, boutons, fermetures, accessoires\n  Gamme de montage, opérations, machines et finitions\n  Tolérances, contrôles qualité, emballage et étiquetage\n \nDossier de fabrication\n  Fiche technique\n  Patron et pièces de coupe\n  Nomenclature et consommation estimée\n  Gamme opératoire et instructions de montage\n  Mesures et tolérances\n  Fiche de contrôle qualité\n La génération automatique de patrons et de gammes doit être considérée comme assistée et validée par des\nprofessionnels. Le 3D visuel n’est pas, à lui seul, un fichier industriel.\n\n\n15. Supply Network, sélection et achats de matières\nLa plateforme peut sélectionner des fournisseurs et ateliers en fonction de la pertinence du besoin et de critères\nmesurables. Le routage ne doit pas être fondé uniquement sur la proximité.\nCritères de matching\n  Localisation et coûts de transport\n  Qualité, certifications et historique de conformité\n  Prix et coût total\n  Capacité et disponibilité\n  Délais de production et livraison\n  Spécialisation, équipements et techniques maîtrisées\n  Fiabilité, taux de défaut, retards, litiges et satisfaction\n  Matières disponibles, minimums de commande et impact environnemental\n \nWorkflow de commande\n Le besoin produit et le dossier technique sont validés\n Le système identifie des ateliers et fournisseurs compatibles\n Des devis et disponibilités sont comparés\n Le client ou l’opérateur valide le fournisseur et le coût\n Les matières et accessoires sont commandés auprès de fournisseurs validés\n La production, les contrôles et la livraison sont suivis\n Toute commande automatique de matières ou toute affectation d’atelier doit prévoir des seuils, validations, budgets,\nannulation et traçabilité. Les achats ne doivent pas être déclenchés sans autorisation et règles explicites.\n16. Commandes groupées et production à la demande\nLe système peut regrouper les demandes de plusieurs utilisateurs pour un modèle ou des variantes compatibles, afin de\nréduire le coût de matières, de découpe ou de production\n  Compteur de commandes ou seuil de production\n  Paliers de prix selon volume, uniquement s’ils sont confirmés par le fournisseur\n  Variantes de taille et couleur compatibles avec une même série\n  Date limite de regroupement et estimation de production\n  Confirmation du prix, délai et conditions avant engagement\n  Gestion des commandes insuffisantes, remboursement ou autre option selon les conditions affichées\n Les économies de volume sont des hypothèses à valider avec les ateliers. Le regroupement ne doit pas afficher un prix\ngaranti avant confirmation des coûts et quantités.\n17. Profil, identité stylistique et communauté\nLe profil utilisateur est une identité stylistique et sociale.\n  Avatar, bio, publications, followers et following\n  Collections, outfits, vêtements enregistrés et favoris\n \n\n Looks créés, produits personnalisés et historique de commandes\n  Statuts ou badges : créateur, designer, curateur, fournisseur vérifié, etc., selon critères\n  Stories, challenges, interactions et communautés\n Les badges doivent correspondre à des critères vérifiables. Les statuts ne doivent pas être confondus avec une garantie\nde qualité ou une certification, sauf si un processus de vérification existe.\n18. Architecture fonctionnelle proposée\nL’architecture devra être conçue en modules, avec des API et des données partagées, afin de permettre le\ndéveloppement progressif et l’évolution des services.\n  Identity & Access : authentification, comptes, rôles, permissions, sécurité\n  Social : feed, vidéo, stories, profils, commentaires, likes, follows, messages\n  Content : upload, transcodage, stockage, modération, métadonnées et diffusion\n  Product Catalog : produits, variantes, marques, vendeurs, stocks, matières et fichiers 3D\n  Fashion Scan : tagging, segmentation, identification et associations vidéo-produit\n  3D Viewer : rendu, textures, variantes, optimisation mobile\n  Commerce : panier, checkout, paiement, commande, retour et remboursement\n  Affiliate : tracking, attribution, commissions, ledger et payouts\n  Campaigns : briefs, budgets, créateurs, sponsoring et performance\n  AI Studio : génération, orchestration, stockage, validation et publication\n  Supplier : onboarding, catalogue, capacités, commandes, campagnes et analytics\n  Manufacturing : dossiers techniques, devis, patronage, gamme, matières, ateliers et production\n  Admin & Trust : modération, fraude, support, audit, litiges, conformité et reporting\n La stack technique exacte doit être choisie par l’équipe technique après étude des compétences, coûts, volumes,\nexigences vidéo, 3D et intégrations.\n19. Données principales\nLes principales entités de données à prévoir sont :\n  User, Profile, Role, Permission, Creator\n  Video, Story, MediaAsset, AudioAsset, ContentTag\n  Outfit, Garment, Product, ProductVariant, Brand, Supplier, Stock\n  3DAsset, Texture, Material, Pattern, TechnicalFile, Version\n  Campaign, CampaignBrief, Sponsor, CreatorParticipation\n  AffiliateLink, Click, Attribution, Conversion, Commission, Payout\n  Cart, Order, OrderLine, Payment, Refund, Shipment\n  Manufacturer, Workshop, Capability, Quote, ProductionOrder, QCRecord\n  Fabric, Component, BOM, PatternPiece, Operation, SizeSpec\n  ModerationCase, Report, Review, AuditLog, SupportTicket\n Les données financières et de production doivent être historisées et versionnées. Une commission, un prix ou un fichier\ntechnique ne doit pas être modifié rétroactivement sans traçabilité.\n\n\n20. Administration, sécurité et confiance\n  Modération de contenu et produits\n  Signalement, blocage, restrictions et recours\n  Vérification des fournisseurs et créateurs professionnels\n  Anti-fraude : vues artificielles, clics, commandes, retours et abus d’affiliation\n  Gestion des droits d’accès et des données personnelles\n  Journal d’audit des actions sensibles\n  Paiements, commissions, remboursements et rapprochement\n  Contrôle des contenus IA, licences, droits à l’image, musique, marques et transparence\n Le projet devra faire l’objet d’une revue juridique et de sécurité adaptée aux pays de lancement, notamment pour le\ncommerce électronique, les paiements, les données personnelles, les contenus sponsorisés, les contenus générés par\nIA, la propriété intellectuelle, la consommation et la fabrication.\n21. KPI et analytics\nSocial et contenu\n  Utilisateurs actifs, sessions, durée de session, rétention, complétion vidéo, likes, partages, commentaires, follows et\n sauvegardes\nFashion et commerce\n  Sélections de vêtements, ouvertures de fiches, sessions 3D, ajouts panier, conversion, panier moyen, ventes, retours\n et taux de disponibilité\nCréateurs\n  Créateurs actifs, vidéos publiées, clics affiliés, conversion, ventes attribuées, commission moyenne, fraude et délai de\n payout\nFournisseurs\n  Produits actifs, campagnes, coûts, vues, clics, ventes, taux de conversion, stock, délais, qualité et ROI\n \nManufacturing\n  Demandes de devis, taux d’acceptation, délai, coût, défauts, conformité, retours et satisfaction\n Les KPI doivent servir à améliorer l’expérience, la qualité et la viabilité économique, pas uniquement à maximiser la\npublicité ou le temps passé.\n22. Modèle économique\n  Commission marketplace sur ventes\n  Commission ou frais sur fabrication et commandes personnalisées, selon contrat et rôle de la plateforme\n  Affiliation fournisseur et campagnes créateurs\n  Frais de campagne sponsorisée\n  Services ou crédits de génération IA\n  Abonnement professionnel ou outils avancés pour créateurs et fournisseurs\n  Services B2B : analytics, catalogue, outils de contenu, intégrations ou production\n \n\nLa structure de revenus doit être testée. Les marges, frais de paiement, coûts IA, stockage vidéo, retours, support,\nlogistique et obligations fiscales doivent être intégrés au modèle financier.\n23. MVP recommandé\nLe MVP doit valider l’usage central et la valeur commerciale avant de construire les fonctions industrielles les plus\ncomplexes.\nMVP — fonctions recommandées\n  Inscription, profils et rôles de base\n  Feed vertical vidéo et publication\n  Follow, likes, commentaires, sauvegarde et partage\n  Tags produits ajoutés manuellement dans les vidéos\n  Fiches produits avec images, variantes, prix et fournisseur\n  Liens d’achat ou checkout limité à un périmètre contrôlé\n  Affiliation de base, attribution, dashboard créateur et commissions\n  Espace fournisseur minimal pour gérer produits et liens\n  Outils admin, modération et analytics\n \nÀ différer après validation\n  Reconnaissance automatique de chaque vêtement dans les vidéos\n  3D universelle et personnalisation complexe\n  Génération IA de vidéos réalistes avec vêtement parfaitement fidèle\n  Patronage automatique industriel et gamme de montage\n  Achat automatique de matières, routage complet et production multi-ateliers\n  Commandes groupées automatisées à grande échelle\n \n24. Roadmap indicative\nPhase 0 — Discovery et conception\n  Étude utilisateurs, fournisseurs et créateurs; définition des règles, prototypes UX, architecture, modèle économique et\n plan pilote\nPhase 1 — MVP Social Commerce\n  Feed vidéo, profils, tags produits, catalogue, parcours d’achat limité, affiliation et dashboard\n \nPhase 2 — Fashion Interaction\n  Viewer 3D sur catalogue sélectionné, looks, alternatives, collections et tagging amélioré\n \nPhase 3 — AI Content Studio\n  Création assistée de clips, avatars, danse, scènes et campagnes fournisseurs; validation et publication\n \nPhase 4 — Supplier Campaigns\n  Campagnes, briefs, créateurs, budgets, commission, sponsoring, analytics et optimisation\n \nPhase 5 — Customization\n  Personnalisation limitée et contrôlée, devis, prévisualisation et commandes\n \n\nPhase 6 — Manufacturing Network\n  Fichiers techniques, patronage assisté, gamme, fournisseurs de matières, ateliers, devis, qualité et production\n La roadmap est indicative. Les phases peuvent se chevaucher selon les ressources, les partenaires, les risques et les\nrésultats des pilotes.\n25. Équipe et intervenants nécessaires\n  Product owner / chef de projet : vision, priorités, arbitrages, coordination\n  UX/UI designer : parcours, feed, fiches produit, dashboard, prototypage et design system\n  Développeurs mobile/front-end : application, feed, player, interactions et 3D\n  Backend/API : comptes, catalogue, social, commerce, tracking, campagnes et données\n  Infrastructure/DevOps : stockage média, transcodage, CDN, monitoring, sécurité et déploiement\n  Spécialiste vidéo : pipeline upload, compression, streaming, formats, qualité et coûts\n  Spécialiste 3D : formats, viewer, assets, textures, optimisation et pipeline\n  AI/ML : segmentation vêtements, identification, génération vidéo et évaluation de fidélité\n  Fashion product / technical designer : produits, matières, patronage, tailles, gammes et validation\n  Business development : marques, fournisseurs, créateurs, ateliers, contrats et partenariats\n  Finance/operations : paiements, commissions, remboursements, production et logistique\n  Juridique, privacy et trust : propriété intellectuelle, contrats, données, publicité, IA, marketplace et conformité\n \n26. Livrables attendus des intervenants\n  Product : PRD, priorisation, user stories, critères d’acceptation, roadmap et décisions\n  UX/UI : user flows, wireframes, prototype testable, design system, écrans et états\n  Technique : architecture, API, modèle de données, choix de stack, estimation, risques, plan de sécurité et déploiement\n  Vidéo : pipeline média, formats, coûts, qualité, streaming, stockage et modération\n  3D : formats supportés, pipeline assets, performance mobile, viewer et limitations\n  IA : cas d’usage, fournisseurs/modèles, workflow, coût par génération, garde-fous et évaluation\n  Commerce : catalogue, checkout, commissions, attribution, payouts, retours et rapprochement\n  Supplier : onboarding, catalogue, campagnes, SLA, qualité, capacité et workflow de commandes\n  Manufacturing : dossier technique, faisabilité, patronage, BOM, gamme, devis, QC et intégrations\n  Business : hypothèses, modèle financier, pilotes, partenaires, métriques et stratégie de lancement\n \n27. Risques et points à valider\n  Coût et complexité du streaming vidéo, stockage et CDN\n  Fidélité des vêtements dans la génération IA : logos, motifs, couleurs, coupe et textures\n  Qualité des modèles 3D et disponibilité des fichiers\n  Droits de propriété intellectuelle, marques, designs et contrefaçon\n  Droits à l’image, voix, musique et personnages générés\n  Fraude affiliée, manipulation des vues, retours et attribution\n \n\n Qualité, délais et capacité réelle des fournisseurs et ateliers\n  Coûts de fabrication, minimums de commande, logistique, retours et contrôle qualité\n  Adoption : équilibrer divertissement, découverte et commerce sans rendre le feed publicitaire\n  Protection des données, sécurité, modération, contenus illicites et exigences légales\n Chaque risque doit avoir un responsable, une mesure de mitigation, un indicateur et un statut dans le suivi projet.\n28. Décisions à prendre avant développement\n  Nom de marque, pays de lancement, audience cible et positionnement\n  iOS, Android, web ou combinaison; stratégie de lancement\n  MVP exact, fonctions exclues et critères de succès\n  Marketplace : vendeur, stock, paiement, livraison, retours et responsabilités\n  Affiliation : fenêtre d’attribution, taux, règles multi-touch, seuil de paiement et retours\n  Contenus sponsorisés et IA : labels, règles de publication et contrôle\n  3D : formats, sources des modèles et coûts de création\n  Génération vidéo : fournisseur technologique, droits, fidélité, coût et limites\n  Fournisseurs pilotes et ateliers; catalogue initial et conditions\n  Budget, équipe, financement, calendrier et KPI\n  Responsabilités juridiques, sécurité, support et gestion de litiges\n \n29. Glossaire\n  Affiliate / affiliation : commission versée pour une vente attribuée à un créateur ou lien\n  Attribution : règle permettant de déterminer quel créateur, contenu ou campagne reçoit le crédit d’une vente\n  BOM / nomenclature : liste des matières et composants nécessaires à la fabrication\n  Fashion Scan : sélection ou reconnaissance de vêtements dans une vidéo\n  Garment asset : fichier numérique représentant un vêtement\n  Gamme de montage : séquence d’opérations nécessaires à la confection\n  Patronage : création des pièces et patrons permettant de couper et assembler un vêtement\n  Supplier Hub : espace professionnel des fournisseurs et marques\n  3D garment : modèle numérique 3D du vêtement; ne signifie pas automatiquement prêt à fabriquer\n  UGC : contenu créé par les utilisateurs\n  QC / Quality Control : contrôle qualité du produit ou de la production\n  MVP : première version limitée permettant de valider les usages essentiels\n \n30. Conclusion et direction stratégique\nFashion Ecosystem doit être construit autour d’une idée simple : le contenu fait découvrir le vêtement, le vêtement ouvre\nun parcours numérique et commercial, et le commerce peut à terme connecter la demande à la création et à la\nfabrication.\nLa différenciation repose sur l’interaction entre feed social, vêtement sélectionnable, 3D, affiliation, génération de\ncontenus IA, fournisseurs et production. Le succès dépendra toutefois d’un MVP maîtrisé, d’une expérience fluide, de\n\n\nproduits fiables, d’un catalogue de qualité et de partenariats réels.\nLa première priorité est de valider le parcours vidéo → vêtement → fiche produit → achat et la capacité à rémunérer\ncorrectement les créateurs. Les fonctions 3D, AI Content Studio et manufacturing seront ensuite développées par\nétapes, avec des pilotes et des critères de qualité.\nCe document constitue une base de cadrage commune. Chaque intervenant doit le traduire en livrables détaillés,\nestimations, décisions techniques, tests et plan d’exécution.\n"
+}
