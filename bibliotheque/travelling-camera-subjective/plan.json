@@ -1,0 +1,572 @@
+{
+ "titre": "Le Regard qui marche",
+ "sous_titre": "Petit traité du mouvement intentionnel, de la caméra tenue à la main au prompt vidéo IA",
+ "bibliographie": [
+  {
+   "auteur": "Rudolf Arnheim",
+   "titre": "Film as Art",
+   "annee": "1957",
+   "idee": "Dès l'original allemand Film als Kunst de 1932, Arnheim soutient que le film n'enregistre pas seulement le réel : cadrage, angle et objectif le transforment en langage. La déformation devient une ressource expressive, pas un défaut.",
+   "apport": "Nous en retenons que la caméra-adulte ne copie pas un œil neutre : elle construit une perception située, faite de hauteur, d'optique et d'intention."
+  },
+  {
+   "auteur": "André Bazin",
+   "titre": "Qu'est-ce que le cinéma ?",
+   "annee": "1958",
+   "idee": "Bazin défend un cinéma qui respecte la continuité de l'espace et de la durée, plutôt que de découper le réel en morceaux. Le plan-sequence et la profondeur de champ rendent le spectateur responsable de son propre regard.",
+   "apport": "Nous gardons la continuité de hauteur et de direction : le regard doit pouvoir se croiser dans un espace public inventé, sans saut non motivé."
+  },
+  {
+   "auteur": "Béla Balázs",
+   "titre": "Theory of the Film: Character and Growth of a New Art",
+   "annee": "1952",
+   "idee": "Balázs voit dans le gros plan et dans le regard de la caméra un pouvoir de révélation intérieure. Le détail d'une main ou d'un visage devient une pensée visible.",
+   "apport": "Nous transformons cette révélation en micro-événements : la main qui entre, la bouche qui reste dans le champ, la tête qui tourne pour une raison."
+  },
+  {
+   "auteur": "David Bordwell, Kristin Thompson",
+   "titre": "Film Art: An Introduction",
+   "annee": "1979",
+   "idee": "L'ouvrage donne une grammaire analytique du film : forme, récit, mise en scène, cadrage, montage. Il apprend à nommer ce que fait un plan avant de juger ce qu'il veut dire.",
+   "apport": "Nous en reprenons la terminologie opératoire pour les fiches V-001 à V-040 : point de départ, arrivée, vitesse, durée, intention."
+  },
+  {
+   "auteur": "David Bordwell",
+   "titre": "The Camera",
+   "annee": "2005",
+   "idee": "Bordwell isole la caméra comme système : lentille, distance, angle, mouvement, point de vue. Il montre que le mouvement significatif naît d'une organisation, pas d'une simple translation mécanique.",
+   "apport": "Nous en tirons la distinction décisive entre pivot motivé et panoramique de relevé, ainsi que la règle d'une hauteur stable."
+  },
+  {
+   "auteur": "Steven D. Katz",
+   "titre": "Film Directing Shot by Shot: Visualizing from Concept to Screen",
+   "annee": "1991",
+   "idee": "Katz propose une méthode pour visualiser une idée en plans : diagrammes, axes, positions de caméra, continuité du regard. Le storyboard devient une pré-expérience du spectateur.",
+   "apport": "Nous adaptons ses diagrammes en coordonnées lisibles : a0, a1, positions et lignes de regard compatibles avec l'IA."
+  },
+  {
+   "auteur": "Blain Brown",
+   "titre": "Cinematography: Theory and Practice",
+   "annee": "1996",
+   "idee": "Brown traite la prise de vue comme un métier : objectifs, exposition, soutiens, opérateur, mouvement. Le choix d'une optique est toujours un choix de rapport au monde.",
+   "apport": "Nous conservons le couple grand angle et téléobjectif, avec les contraintes réelles du matériel léger, du harnais et du stabilisateur compact."
+  },
+  {
+   "auteur": "Steven Ascher, Edward Pincus",
+   "titre": "The Filmmaker's Handbook: A Comprehensive Guide for the Digital Age",
+   "annee": "2013",
+   "idee": "Le handbook couvre la chaîne complète, de la caméra numérique au montage, avec une attention forte à l'ergonomie et au plateau. Il rappelle que le geste de l'opérateur est un dispositif physique.",
+   "apport": "Nous en retenons l'équivalent IA : répondre en termes de point de vue adulte, de rotation motivée et de non-omniscience, jamais en termes de plan abstrait."
+  },
+  {
+   "auteur": "Bruce Block",
+   "titre": "The Visual Story: Creating the Visual Structure of Film, TV and Digital Media",
+   "annee": "2001",
+   "idee": "Block organise l'image en structures visuelles : espace, ligne, forme, ton, mouvement, rythme. Le sens naît de leur répétition et de leurs écarts.",
+   "apport": "Nous utilisons cette partition pour noter l'hésitation entre deux points et le rythme baissé puis relevé du regard."
+  },
+  {
+   "auteur": "Alexander Mackendrick",
+   "titre": "On Film-Making: An Introduction to the Craft of the Director",
+   "annee": "2004",
+   "idee": "Mackendrick répète que la mise en scène commence par une question d'attention : que regarde-t-on, qui regarde, et pourquoi maintenant ? Le déplacement de caméra doit servir cette question.",
+   "apport": "Nous en faisons la colonne vertébrale du livre : chaque fiche porte une intention avant de porter une vitesse."
+  },
+  {
+   "auteur": "Walter Murch",
+   "titre": "In the Blink of an Eye: A Perspective on Film Editing",
+   "annee": "2001",
+   "idee": "Murch lie le montage au clignement et à l'attention psychologique. Le bon point de coupe est moins une règle mécanique qu'un moment où l'esprit se détache.",
+   "apport": "Nous traduisons cela en courbe : le regard hésite, se fixe, se détache, puis repart avec une durée T inégale."
+  },
+  {
+   "auteur": "Jerry Holway, Robert Holloway",
+   "titre": "The Steadicam Operator's Handbook",
+   "annee": "2012",
+   "idee": "Le manuel explique comment un corps devient un support stable : équilibre, inertie, respiration, trajectoires. La fluidité n'efface pas l'opérateur, elle le rend lisible autrement.",
+   "apport": "Nous en gardons la marche à hauteur des yeux, l'escalier monté et le harnais comme équivalents réels du point de vue IA."
+  },
+  {
+   "auteur": "David Stump",
+   "titre": "Digital Cinematography: Fundamentals, Techniques, and Tools for the New Workflow",
+   "annee": "2013",
+   "idee": "Stump détaille la prise de vue numérique : capteurs, objectifs, calibration, couleur, données. L'image reste une chaîne technique cohérente avec l'intention de départ.",
+   "apport": "Nous l'employons pour vérifier que le grand angle et le téléobjectif produisent des comportements de regard différents, y compris en génération IA."
+  },
+  {
+   "auteur": "Gilles Deleuze",
+   "titre": "L'Image-mouvement",
+   "annee": "1983",
+   "idee": "Deleuze analyse comment le cinéma donne à voir l'image-mouvement avant de la raconter. Le déplacement n'est pas un décor : il est une façon de penser le temps.",
+   "apport": "Nous retenons l'idée que le mouvement porté par une intention modifie le spectateur, même quand rien ne se passe d'autre."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "I. Le contrat du regard",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Une caméra n'est pas un œil, c'est un adulte qui regarde",
+     "objectif": "Poser la thèse du livre : le déplacement de caméra est un acte d'adulte fictif, et le spectateur le subit comme on subit le regard de quelqu'un. Cible : 3 500 mots.",
+     "sections": [
+      "1.1 L'observation supposée et l'intention réelle",
+      "1.2 Le porteur toujours adulte, jamais enfant, jamais personnage existant",
+      "1.3 Le spectateur comme témoin d'un regard",
+      "1.4 Trois lieux de travail inventés : berge cartographique, atelier de restauration, hall de veille",
+      "1.5 Ce que nous refusons : l'intrusion intime et le voyeurisme",
+      "1.6 Le carnet d'intentions, outil central du livre"
+     ],
+     "exercices": [
+      "Écrivez en 120 mots un plan de 6 secondes où une caméra-adulte regarde une porte sans entrer.",
+      "Reformulez un plan de surveillance en regard porté : qui regarde, depuis où, et pourquoi ?",
+      "Choisissez l'un des trois personnages et notez trois intentions qu'il peut avoir en entrant dans son lieu de travail."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "La hauteur des yeux comme contrat",
+     "objectif": "Fixer la hauteur adulte comme règle de perception et identifier les seules raisons qui autorisent une variation. Cible : 3 500 mots.",
+     "sections": [
+      "2.1 La ligne des yeux : 1,60 à 1,75 mètre",
+      "2.2 Épaule, sternum, hanche : trois appuis du porteur",
+      "2.3 La hauteur fantôme : erreur la plus commune",
+      "2.4 Le changement de hauteur motivé par le corps, pas par le réalisateur",
+      "2.5 Caméra légère, harnais, stabilisateur compact",
+      "2.6 Équivalent IA : point de vue humain adulte, jamais vue omnisciente",
+      "2.7 Les huit champs de la fiche V : mouvement, départ et arrivée en angles et position, vitesse, durée, sujet adulte fictif, intention, prompt prêt à copier, prompt négatif"
+     ],
+     "exercices": [
+      "Décrivez deux plans où la hauteur change ; expliquez pourquoi l'un est justifié et l'autre non.",
+      "Dessinez une ligne d'yeux et placez-y un cartographe, une restauratrice et un veilleur.",
+      "Écrivez un prompt qui interdit explicitement la vue de drone et la vue surplombante."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "La courbe d'hésitation",
+     "objectif": "Apprendre à écrire le mouvement avec la courbe angle(t) = a0 + (a1 − a0)(3τ² − 2τ³), τ = t/T, puis à la traduire en sensations. Cible : 3 500 mots.",
+     "sections": [
+      "3.1 τ, T et le temps vécu du regard",
+      "3.2 a0 et a1 : partir d'un point, arriver à un autre",
+      "3.3 Pourquoi 3τ² − 2τ³ et pas une rotation linéaire",
+      "3.4 Hésiter, se fixer, se détacher",
+      "3.5 La vitesse comme dérivée de l'attention",
+      "3.6 Durées courtes, durées longues, respirations",
+      "3.7 Les cas où l'on casse volontairement la courbe"
+     ],
+     "exercices": [
+      "Calculez trois angles intermédiaires pour un pivot de 20° à 65° sur 4 secondes.",
+      "Écrivez la même rotation en langage corporel, sans chiffres.",
+      "Comparez une rotation linéaire et une rotation en S : décrivez la différence ressentie par le spectateur."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le pivot n'est pas un panoramique",
+     "objectif": "Distinguer la tête qui tourne pour une raison du balayage mécanique, et protéger la possibilité d'un regard croisé. Cible : 3 500 mots.",
+     "sections": [
+      "4.1 La tête tourne parce que quelque chose l'appelle",
+      "4.2 Le panoramique de relevé : utile mais autre",
+      "4.3 Point de départ et d'arrivée du regard en angles et en position",
+      "4.4 La ligne de regard qui doit rester croisable",
+      "4.5 La main qui entre brièvement dans le cadre",
+      "4.6 La bouche hors champ : correction simple",
+      "4.7 Les autres adultes doivent pouvoir regarder l'objectif"
+     ],
+     "exercices": [
+      "Écrivez deux descriptions : un pivot motivé, un panoramique sans motif.",
+      "Corrigez un plan où la bouche du personnage est coupée par le bord du cadre.",
+      "Placez deux adultes dans un cadre en vérifiant que leurs regards peuvent se croiser l'objectif."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "II. Le corps porteur",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "La marche à hauteur des yeux",
+     "objectif": "Faire de la démarche une ponctuation du regard plutôt qu'un simple déplacement, et ouvrir le premier lot de fiches. Cible : 3 500 mots.",
+     "sections": [
+      "5.1 Le pas comme ponctuation",
+      "5.2 Cadence, ballant, micro-secousses",
+      "5.3 Le cartographe dans la berge instrumentée",
+      "5.4 La restauratrice traversant l'atelier",
+      "5.5 Le veilleur dans le hall administratif",
+      "5.6 Fiches V-001 à V-006 : marche courte, marche longue, marche interrompue"
+     ],
+     "exercices": [
+      "Rédigez la fiche V-003 avec mouvement, angles, vitesse, durée, intention, prompt et prompt négatif.",
+      "Écrivez un prompt IA de marche sans enfant, sans course, sans jouet.",
+      "Film mentalement six pas : à quel pas le regard quitte-t-il le sol ?"
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "L'escalier monté, pas filmé",
+     "objectif": "Traiter la montée d'escalier comme changement corporel du point de vue, avec un lot de fiches dédié. Cible : 3 500 mots.",
+     "sections": [
+      "6.1 Monter, ce n'est pas cadrer vers le haut",
+      "6.2 Le pied précède le regard",
+      "6.3 La main sur la rambarde",
+      "6.4 Respiration coupée et micro-arrêt",
+      "6.5 Hauteur qui monte avec le corps, jamais par saut",
+      "6.6 Fiches V-007 à V-012 : première marche, palier, dernier battant"
+     ],
+     "exercices": [
+      "Décrivez une montée de huit marches en indiquant la hauteur du regard à la marche 1 et à la marche 8.",
+      "Écrivez un prompt négatif qui interdit le saut de point de vue.",
+      "Remplacez un plan de grue par une montée d'escalier portée."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "L'hésitation entre deux points",
+     "objectif": "Faire de l'indécision du regard un événement lisible, mesurable et reproductible en IA. Cible : 3 500 mots.",
+     "sections": [
+      "7.1 Deux cibles, un seul corps",
+      "7.2 Le micro-retour en arrière",
+      "7.3 Le point fixé trop tôt : erreur de certitude",
+      "7.4 Le point quitté sans raison : erreur de saut",
+      "7.5 Le cartographe entre deux repères",
+      "7.6 Fiches V-013 à V-018 : hésitation gauche-droite, haut-bas, près-loin"
+     ],
+     "exercices": [
+      "Écrivez une fiche où a0 = 28°, a1 = 41°, puis un retour à 36° avant 52°.",
+      "Supprimez un saut de regard en introduisant une hésitation de 0,6 seconde.",
+      "Racontez l'hésitation sans employer le mot hésiter."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "La main, la bouche, l'autre adulte",
+     "objectif": "Corriger les erreurs visuelles les plus fréquentes du plan subjectif adulte et ouvrir la question du regard croisé. Cible : 3 500 mots.",
+     "sections": [
+      "8.1 La main entre, reste un instant, sort",
+      "8.2 La main discontinue : doigts, ombre, continuité",
+      "8.3 La bouche hors champ et le sous-titre invisible",
+      "8.4 Le reflet du porteur dans une vitre",
+      "8.5 Le regard de l'autre adulte qui ne croise jamais l'objectif",
+      "8.6 Fiches V-019 à V-024 : geste bref, regard rendu, vitre corrigée"
+     ],
+     "exercices": [
+      "Corrigez un plan de vitre où le porteur apparaît deux fois.",
+      "Écrivez un prompt négatif contre la main fantôme et le reflet.",
+      "Décrivez un échange de regards de 2 secondes où personne ne cligne hors champ."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "III. Cadrer et viser",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "Le regard croisé doit rester possible",
+     "objectif": "Construire un cadrage qui permet à un autre adulte de regarder l'objectif sans transformer la scène en plan omniscient. Cible : 3 500 mots.",
+     "sections": [
+      "9.1 L'axe du regard, l'axe de la caméra",
+      "9.2 Le tiers de l'œil : placer l'interlocuteur",
+      "9.3 Le hors-champ utile",
+      "9.4 Refuser le plan de coupe qui trahit le point de vue",
+      "9.5 Le cartographe face à un collègue inventé",
+      "9.6 La restauratrice et la vitre de l'atelier"
+     ],
+     "exercices": [
+      "Placez trois personnages adultes dans un cadre et tracez les lignes de regard.",
+      "Réécrivez un plan de coupe en plan unique avec pivot motivé.",
+      "Écrivez un prompt qui précise : les adultes regardent la caméra, pas un point vague."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Grand angle : une perception large",
+     "objectif": "Définir ce que le grand angle fait au mouvement intentionnel : il élargit le monde, mais il peut disperser l'intention. Cible : 3 500 mots.",
+     "sections": [
+      "10.1 Ce que le grand angle donne à voir",
+      "10.2 Déformation des bords et main qui devient énorme",
+      "10.3 La marche en grand angle : trop de sol, trop de ciel",
+      "10.4 Garder une cible malgré la largeur",
+      "10.5 Équivalent IA : angularité large sans vue omnisciente",
+      "10.6 Quand choisir le grand angle pour un veilleur"
+     ],
+     "exercices": [
+      "Décrivez le même pivot en 24 mm et en 85 mm.",
+      "Corrigez un plan grand angle où la main occupe un tiers de l'image.",
+      "Écrivez un prompt IA avec grand angle et regard adulte maintenu au centre."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Téléobjectif : une attention resserrée",
+     "objectif": "Comprendre le téléobjectif comme une restriction volontaire du champ, adaptée au pivot motivé et au visage qui se tourne. Cible : 3 500 mots.",
+     "sections": [
+      "11.1 Le téléobjectif comme doigt qui désigne",
+      "11.2 Compression des distances et faux rapprochement",
+      "11.3 La tête tourne : le téléobjectif rend la raison visible",
+      "11.4 Le danger du flou et du micro-tremblement amplifiés",
+      "11.5 Équivalent IA : attention resserrée, pas zoom narratif",
+      "11.6 La restauratrice et le détail du pinceau"
+     ],
+     "exercices": [
+      "Écrivez une fiche où le téléobjectif oblige à ralentir la rotation.",
+      "Comparez deux intentions : repérer et comprendre.",
+      "Rédigez un prompt négatif contre le zoom automatique et le flou artistique."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "La lumière des lieux publics inventés",
+     "objectif": "Éclairer le regard porté sans basculer dans l'intimité, et placer le troisième lot de fiches sous le signe de l'optique. Cible : 3 500 mots.",
+     "sections": [
+      "12.1 Lumière de couloir, lumière d'atelier, lumière de hall",
+      "12.2 Le reflet comme obstacle dramatique",
+      "12.3 La vitre qui renvoie le porteur : trois corrections",
+      "12.4 Contraste et bouche lisible",
+      "12.5 Équivalent IA : lumière cohérente avec l'heure de travail",
+      "12.6 Fiches V-025 à V-030 : grand angle, télé, reflet maîtrisé"
+     ],
+     "exercices": [
+      "Rédigez la fiche V-028 complète, prompt et prompt négatif inclus.",
+      "Décrivez une vitre où le reflet est évité par un changement de position d'un pas.",
+      "Écrivez un prompt de veille nocturne sans vue panoramique totale."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "IV. Composer le déplacement",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Baisser puis relever le regard",
+     "objectif": "Travailler la séquence regard baissé puis regard relevé comme une phrase complète, avec départ, arrêt et reprise. Cible : 3 500 mots.",
+     "sections": [
+      "13.1 Baisser n'est pas regarder le sol par défaut",
+      "13.2 Ce que le bas révèle : main, outil, marche",
+      "13.3 Le temps mort entre le bas et le haut",
+      "13.4 Relever : la raison doit apparaître avant le mouvement",
+      "13.5 Combinaison avec la marche et l'escalier",
+      "13.6 Équivalent IA : rotation verticale motivée"
+     ],
+     "exercices": [
+      "Écrivez une séquence de 5 secondes : bas 2 s, arrêt 0,4 s, haut 2,6 s.",
+      "Supprimez un regard baissé gratuit et remplacez-le par une hésitation.",
+      "Rédigez un prompt négatif contre le regard qui monte tout seul."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Vitesse, durée, respiration",
+     "objectif": "Réconcilier chiffres et sensation : vitesse angulaire, durée T et respiration du porteur adulte. Cible : 3 500 mots.",
+     "sections": [
+      "14.1 Degrés par seconde et intention",
+      "14.2 T court : sursaut ; T long : décision",
+      "14.3 Micro-vitesses dans la courbe en S",
+      "14.4 La respiration comme métronome",
+      "14.5 Le stabilisateur compact n'efface pas le souffle",
+      "14.6 Équivalent IA : durée explicite dans le prompt"
+     ],
+     "exercices": [
+      "Calculez la vitesse moyenne d'un pivot de 38° en 2,4 s.",
+      "Écrivez le même geste avec T = 1 s puis T = 6 s.",
+      "Notez trois façons de dire lentement sans le mot lentement."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Combiner pivot, marche et optique",
+     "objectif": "Montrer comment un seul plan peut porter corps, cadrage et optique sans perdre le point de vue adulte. Cible : 3 500 mots.",
+     "sections": [
+      "15.1 Les trois couches du même geste",
+      "15.2 Marcher en tournant la tête : ordre des priorités",
+      "15.3 Cadrage croisé et grand angle : dilution à éviter",
+      "15.4 Cadrage croisé et téléobjectif : intensité à doser",
+      "15.5 Escalier et téléobjectif : compression du souffle",
+      "15.6 Équivalent IA : une seule intention par phrase de prompt"
+     ],
+     "exercices": [
+      "Décrivez un plan où les trois couches sont lisibles en 40 mots.",
+      "Réécrivez un prompt contenant trois intentions en une seule intention.",
+      "Vérifiez qu'un regard croisé reste possible après le pivot."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Les fiches V-031 à V-036 : le mouvement composé",
+     "objectif": "Livrer six fiches complètes où les axes précédents se combinent, avec champs obligatoires et prompts opposés. Cible : 3 500 mots.",
+     "sections": [
+      "16.1 Rappel du modèle de fiche",
+      "16.2 V-031 : cartographe, marche, hésitation, 24 mm",
+      "16.3 V-032 : restauratrice, pinceau, téléobjectif, bouche visible",
+      "16.4 V-033 : veilleur, escalier, regard baissé puis relevé",
+      "16.5 V-034 : main brève sur rambarde, grand angle corrigé",
+      "16.6 V-035 : pivot de 52° avec regard croisé maintenu",
+      "16.7 V-036 : reflet de vitre neutralisé par un pas latéral"
+     ],
+     "exercices": [
+      "Complétez les six fiches en ajoutant vitesse, durée et intention manquantes.",
+      "Transformez V-035 en prompt IA prêt à copier, puis écrivez son prompt négatif.",
+      "Repérez dans V-033 le moment où la hauteur change pour une raison."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "V. Traduire en IA",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Le prompt comme scénario de regard",
+     "objectif": "Écrire des prompts qui décrivent une intention de regard plutôt qu'une liste d'effets. Cible : 3 500 mots.",
+     "sections": [
+      "17.1 Du mot image au mot intention",
+      "17.2 Sujet adulte fictif : formule obligatoire",
+      "17.3 Point de vue à hauteur humaine adulte",
+      "17.4 Rotation motivée, jamais vue omnisciente",
+      "17.5 Durée et angles dans la phrase",
+      "17.6 Ce que le modèle ne doit pas deviner"
+     ],
+     "exercices": [
+      "Réécrivez un prompt générique en prompt de regard adulte.",
+      "Supprimez toute mention de drone, de grue et de plan subjectif divin.",
+      "Écrivez trois versions du même prompt avec T = 2, 4 et 7 secondes."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Le prompt négatif comme garde-fou",
+     "objectif": "Construire une liste négative courte, stable et réutilisable contre les erreurs visuelles identifiées. Cible : 3 500 mots.",
+     "sections": [
+      "18.1 Ce qu'un prompt négatif peut vraiment empêcher",
+      "18.2 Hauteur qui change sans raison",
+      "18.3 Saut d'un point à un autre sans motivation",
+      "18.4 Reflet du porteur, main discontinue, bouche hors champ",
+      "18.5 Enfant, personnage existant, vue omnisciente",
+      "18.6 Le négatif trop long qui affaiblit le positif"
+     ],
+     "exercices": [
+      "Composez un prompt négatif de 25 mots maximum.",
+      "Testez-le sur une fiche où la main réapparaît deux fois.",
+      "Décidez quels interdits sont permanents et quels interdits sont locaux."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "L'équivalent IA du harnais et du stabilisateur",
+     "objectif": "Traduire les contraintes du matériel réel en paramètres de génération, sans effacer le corps du porteur. Cible : 3 500 mots.",
+     "sections": [
+      "19.1 Le harnais comme idée de poids",
+      "19.2 Le stabilisateur compact comme idée d'inertie",
+      "19.3 Caméra légère tenue à la main : micro-bruit contrôlé",
+      "19.4 Respiration, ballotement, franchissement de seuil",
+      "19.5 Équivalent IA : vocabulaire de support sans matériel visible",
+      "19.6 Ce que l'IA gagne et ce qu'elle perd"
+     ],
+     "exercices": [
+      "Écrivez un prompt où l'on sent le harnais sans le voir.",
+      "Remplacez le mot fluide par trois indications corporelles.",
+      "Comparez un plan stabilisé et un plan porté en 80 mots."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Les fiches V-037 à V-040 : la série finale",
+     "objectif": "Clore la série de quarante fiches par quatre cas limites : nuit, vitre, escalier, regard rendu. Cible : 3 500 mots.",
+     "sections": [
+      "20.1 V-037 : veilleur de nuit, hall vide, pivot de 18°",
+      "20.2 V-038 : vitre d'atelier, reflet évité, téléobjectif court",
+      "20.3 V-039 : escalier, main discontinue corrigée",
+      "20.4 V-040 : regard croisé rendu, bouche dans le champ",
+      "20.5 Tableau de contrôle des quarante fiches",
+      "20.6 Ce que la série prouve et ce qu'elle ne prouve pas"
+     ],
+     "exercices": [
+      "Rédigez intégralement V-040 avec prompt et prompt négatif.",
+      "Vérifiez les 40 fiches : aucune hauteur fantôme, aucun saut non motivé.",
+      "Écrivez une notice d'une page pour la collection Travelling."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "VI. L'atelier du livre",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Les erreurs visuelles comme grille de lecture",
+     "objectif": "Inventorier les fautes récurrentes et les transformer en critères de révision pour le manuscrit et les prompts. Cible : 3 500 mots.",
+     "sections": [
+      "21.1 La faute n'est pas ce qui choque, c'est ce qui dément le porteur",
+      "21.2 Hauteur fantôme et saut de point",
+      "21.3 Reflet et main discontinue",
+      "21.4 Bouche coupée, regard évité",
+      "21.5 L'erreur intentionnelle et sa justification écrite",
+      "21.6 Grille de relecture en douze cases"
+     ],
+     "exercices": [
+      "Relisez trois fiches avec la grille et corrigez-les.",
+      "Écrivez une fiche volontairement fautive, puis sa version corrigée.",
+      "Classez les erreurs par gravité pour le spectateur."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Trois adultes fictifs, trois métiers de regard",
+     "objectif": "Approfondir le cartographe, la restauratrice et le veilleur sans jamais les transformer en personnages existants ni en figures d'intimité. Cible : 3 500 mots.",
+     "sections": [
+      "22.1 Le cartographe : mesurer un monde déjà ouvert",
+      "22.2 La restauratrice : regarder ce qui revient",
+      "22.3 Le veilleur : regarder ce qui ne bouge pas",
+      "22.4 Leurs gestes de caméra respectifs",
+      "22.5 Leurs lieux de travail inventés, toujours publics ou professionnels",
+      "22.6 Éthique du regard : refuser la chambre, accepter l'atelier"
+     ],
+     "exercices": [
+      "Écrivez un monologue de 200 mots dit par la caméra-adulte du veilleur.",
+      "Imaginez un quatrième adulte fictif, sans œuvre de référence.",
+      "Remplacez une scène privée par une scène de travail équivalente."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Écrire 3 500 mots sans répéter la même phrase",
+     "objectif": "Donner la méthode de rédaction du livre lui-même : densité, progression, exercices, variété de ton. Cible : 3 500 mots.",
+     "sections": [
+      "23.1 Le plan de chapitre comme partition",
+      "23.2 Une section égale une découverte, pas un résumé",
+      "23.3 Alterner théorie courte, fiche, exercice",
+      "23.4 Les transitions entre chapitres",
+      "23.5 Citations très courtes et attribuées ; aucun conseil médical, juridique ou fiscal",
+      "23.6 Vérifier la cible de 3 500 mots"
+     ],
+     "exercices": [
+      "Découpez un chapitre en sept blocs de 500 mots.",
+      "Réécrivez un paragraphe théorique en exercice.",
+      "Relevez les répétitions de vocabulaire sur deux pages."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Le livre refermé, la caméra encore debout",
+     "objectif": "Fermer la synthèse en affirmant ce que la collection Travelling apporte : un usage du mouvement situé, intentionnel et transparent pour la vidéo IA. Cible : 3 500 mots.",
+     "sections": [
+      "24.1 Ce que nous avons dépassé des sources",
+      "24.2 La thèse en une phrase",
+      "24.3 La règle d'or : un adulte regarde, un spectateur subit",
+      "24.4 La check-list finale en dix points",
+      "24.5 Le passage au livre suivant de la collection Travelling",
+      "24.6 Dernier exercice : écrire son propre V-041"
+     ],
+     "exercices": [
+      "Rédigez la check-list finale en dix lignes.",
+      "Inventez V-041 en respectant toutes les contraintes du livre.",
+      "Écrivez en 150 mots la promesse du prochain volume de Travelling."
+     ]
+    }
+   ]
+  }
+ ]
+}
