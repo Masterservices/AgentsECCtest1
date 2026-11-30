@@ -1,0 +1,597 @@
+{
+ "titre": "La peau des liaisons qui translatent, ou l'art de vêtir le mouvement",
+ "sous_titre": "Collection « Charnière ». Patronage textile et rembourrage sur mesure des glissières, pivots glissants et liaisons hélicoïdal es : soufflets, gaines télescopiques, écailles et peaux spiralées pour robots et machines fictifs",
+ "bibliographie": [
+  {
+   "auteur": "Helen Joseph-Armstrong",
+   "titre": "Patternmaking for Fashion Design",
+   "annee": "2006 (5e édition)",
+   "idee": "Le patronage est un système de transformations successives d'une pièce de base : pinces, plis, déplacements, rotations.\nOn en retient la discipline du tracé : toute déformation doit être résolue sur le papier avant d'être cousue.",
+   "apport": "La méthode de dérivation contrôlée, appliquée ici aux plis de soufflets plutôt qu'aux pinces de vêtement."
+  },
+  {
+   "auteur": "Winifred Aldrich",
+   "titre": "Metric Pattern Cutting for Women's Wear",
+   "annee": "2008 (5e édition)",
+   "idee": "Mesures, gradations et tolérances de coupe sont un outil de dialogue entre une forme et son patron.\nOn en garde le principe d'un tableau de cotes d'exemple, jamais érigé en norme.",
+   "apport": "La discipline du tableau de cotes : chaque fiche de peau annonce ses dimensions d'exemple et ses hypothèses de mesure."
+  },
+  {
+   "auteur": "Manfredo P. do Carmo",
+   "titre": "Differential Geometry of Curves and Surfaces",
+   "annee": "1976",
+   "idee": "Longueur d'arc, courbure et surfaces développables à courbure gaussienne nulle expliquent ce qui peut être déplié sans étirement.\nOn en retire le critère qui distingue une peau pliée d'une peau réellement étirée.",
+   "apport": "Le vocabulaire de la surface développable sert à décider où placer un pli et où accepter une déformation élastique."
+  },
+  {
+   "auteur": "Barrett O'Neill",
+   "titre": "Elementary Differential Geometry",
+   "annee": "1966 (2e édition 1997)",
+   "idee": "La métrique d'une surface donne les règles de calcul des distances et des angles au voisinage d'un point.\nOn en garde l'idée que l'allongement se mesure le long d'une ligne choisie, non en moyenne globale.",
+   "apport": "La rigueur du calcul local : ε = ΔL/L₀ est toujours rapporté à une génératrice de référence explicite."
+  },
+  {
+   "auteur": "Erik D. Demaine et Joseph O'Rourke",
+   "titre": "Geometric Folding Algorithms: Linkages, Origami, Polyhedra",
+   "annee": "2007",
+   "idee": "Les algorithmes de pliage relient articulations, réseaux de plis et contraintes de non-chevauchement.\nOn y prend la notion de réseau de plis compatible avec un mouvement imposé.",
+   "apport": "Le passage du mouvement au patron : une séquence de plis est un mécanisme, pas seulement un décor."
+  },
+  {
+   "auteur": "Robert J. Lang",
+   "titre": "Origami Design Secrets: Mathematical Methods for an Ancient Art",
+   "annee": "2003 (2e édition 2012)",
+   "idee": "La méthode des cercles et des fleuves répartit la matière disponible entre les parties d'un modèle.\nOn en transpose le principe pour répartir épaisseur, densité et rembourrage entre zones de peau.",
+   "apport": "Une grille de répartition de matière, utile pour dimensionner cloisonnement, fuseaux et densités variables."
+  },
+  {
+   "auteur": "Richard M. Murray, Zexian Li et S. Shankar Sastry",
+   "titre": "A Mathematical Introduction to Robotic Manipulation",
+   "annee": "1994",
+   "idee": "Les jointures et les vis se décrivent par des axes et des mouvements hélicoïdaux dans un même formalisme.\nOn en garde l'unité de traitement : glissement, rotation et vis ne sont que trois cas d'un même axe.",
+   "apport": "Le cadre à trois liaisons du livre hérite de cette unification : glissière, pivot glissant, hélicoïdale."
+  },
+  {
+   "auteur": "John J. Craig",
+   "titre": "Introduction to Robotics: Mechanics and Control",
+   "annee": "2005 (3e édition)",
+   "idee": "La chaîne cinématique se décrit par axes, repères et degrés de liberté indépendants du dessin industriel.\nOn en retient la description du mouvement avant toute considération de matière.",
+   "apport": "La première étape de chaque chapitre : lister degrés de liberté, axes et amplitudes d'exemple."
+  },
+  {
+   "auteur": "John J. Uicker, Gordon H. Pennock et Joseph E. Shigley",
+   "titre": "Theory of Machines and Mechanisms",
+   "annee": "2011 (4e édition)",
+   "idee": "Cames, vis, accouplements et guidages se classent par la forme du contact et le nombre de libertés.\nOn en retire la prudence : une même peau ne suit pas toutes les cinématiques.",
+   "apport": "La typologie des contacts (glissement, roulement, filetage) pour choisir le type de rembourrage."
+  },
+  {
+   "auteur": "Stephen P. Timoshenko et James M. Gere",
+   "titre": "Theory of Plates and Shells",
+   "annee": "1989 (2e édition)",
+   "idee": "Plaques et coques minces se déforment par flexion, membrane et instabilité sous compression.\nOn en garde la mise en garde : un pli trop serré flambe avant de se comprimer franchement.",
+   "apport": "Les notions de flexion locale et de flambage pour expliquer le tassement εc = δ/t₀ et le rayon de pli."
+  },
+  {
+   "auteur": "Richard G. Budynas et Keith Nisbett",
+   "titre": "Roark's Formulas for Stress and Strain",
+   "annee": "2011 (8e édition)",
+   "idee": "Recueil de formules de contrainte et de déformation pour poutres, plaques, coques et ressorts.\nOn en retient l'habitude de relier une flèche à une épaisseur, sans prétendre prédire une durée de vie.",
+   "apport": "Le langage des formules d'exemple et des tableaux de cotes, toujours couplé à un essai."
+  },
+  {
+   "auteur": "A. Richard Horrocks et Subhash C. Anand (direction)",
+   "titre": "Handbook of Technical Textiles",
+   "annee": "2000",
+   "idee": "Les textiles techniques se choisissent par fonction : renfort, enduction, abrasion, comportement en couture.\nOn en garde le refus du matériau universel.",
+   "apport": "Le choix raisonné des matières d'exemple (toiles, feutres, mousses, armures) et de leur assemblage."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Anatomie d'une peau mobile",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Trois liaisons, une seule peau à dessiner",
+     "objectif": "Apprendre à lire une liaison mécanique fictive avant de tracer : degrés de liberté, axes, courses d'exemple ; poser le vocabulaire du livre et la règle des cotes non normatives. Cible : 3 500 mots.",
+     "sections": [
+      "Les trois liaisons du livre : glissière, pivot glissant, hélicoïdale",
+      "Degrés de liberté et axes : ce que la peau doit suivre",
+      "Course utile, course morte, recouvrement : le vocabulaire des cotes",
+      "Amplitudes d'exemple et matériaux d'exemple, jamais des normes",
+      "La peau comme surface balayée : premier croquis et encadré « Figure à tracer »",
+      "Fiche 01 — Fourreau d'axe linéaire à deux plis de démonstration",
+      "Ce que le livre n'est pas : promesse d'étanchéité, de rendement ou de durée de vie"
+     ],
+     "exercices": [
+      "Décrire en six lignes un robot fictif de manutention à bras coulissant : axes, course choisie par exemple 180 mm, zones de peau concernées.",
+      "Pour chacune des trois liaisons, dessiner le symbole simplifié et écrire le nombre de degrés de liberté.",
+      "Inventer deux jeux de cotes pour une même glissière et les étiqueter explicitement « exemples ».",
+      "Rédiger en anglais le prompt d'image de la fiche 01, puis son prompt négatif sans aucun nom de marque ni personnage connu."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "La forme dynamique : surface balayée, étirement, compression, glissement",
+     "objectif": "Calculer ce que la peau parcourt et subit en fonction de la course ou de l'angle ; distinguer les zones qui s'allongent, se tassent et glissent. Cible : 3 500 mots.",
+     "sections": [
+      "Le balayage d'une génératrice le long d'un axe",
+      "Longueur d'arc et paramétrisation d'un parcours de peau",
+      "Allongement local : $\\varepsilon = \\Delta L/L_0$",
+      "Tassement local : $\\varepsilon_c = \\delta/t_0$",
+      "Zones glissantes : quand la peau garde sa longueur mais change de visage",
+      "Fiche 02 — Peau à bandes longitudinales sur tige de vérin",
+      "Tableau de cotes d'exemple : course, rayon, épaisseur initiale"
+     ],
+     "exercices": [
+      "Tracer à la main la génératrice balayée par un point de peau sur 250 mm de course et annonter trois zones de comportement Different.",
+      "Calculer ε pour L₀ = 200 mm et ΔL = 26 mm, puis commenter le résultat en mots.",
+      "Calculer εc pour δ = 6 mm et t₀ = 20 mm ; proposer deux façons de répartir le tassement.",
+      "Dessiner la figure à tracer de la fiche 02 avec repères de course et flèches de glissement."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Le rembourrage sur mesure : épaisseur, densité, cloisonnement",
+     "objectif": "Déduire le rembourrage de la déformation calculée : où mettre de la matière, où en retirer, où cloisonner. Cible : 3 500 mots.",
+     "sections": [
+      "Trois familles de rembourrage : épaisseur variable, densité, cloisonnement",
+      "Plis, soufflets, écailles et fuseaux : à chaque zone sa réponse",
+      "Répartir la matière comme on répartit un budget de déformation",
+      "Le rembourrage de fin de course : encaisser sans rebondir",
+      "Coutures, renforts et points faibles : ce qui doit être dessiné",
+      "Fiche 03 — Butée souple à densité graduée pour vérin",
+      "Matériaux d'exemple et leur comportement en compression"
+     ],
+     "exercices": [
+      "Sur le croquis de la fiche 02, colorier trois zones et attribuer à chacune une famille de rembourrage justifiée en deux phrases.",
+      "Dessiner une coupe de butée souple avec trois densités et indiquer où la densité augmente.",
+      "Écrire en anglais le prompt d'image de la fiche 03 en précisant matière, lumière et cadrage.",
+      "Lister quatre points à vérifier par essai pour la butée, sans annoncer de gain de durée de vie."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le patronage par les équations : développement, arc, déformation",
+     "objectif": "Poser la boîte à outils du patronage : développement des faces, longueur d'arc, allongement, tassement, et mise en tableau des cotes. Cible : 3 500 mots.",
+     "sections": [
+      "Développer une surface : ce qui se déplie et ce qui ne se déplie pas",
+      "Longueur d'arc d'un pli et rayon de courbure",
+      "$\\Delta L \\approx r\\theta$, avec $\\theta$ en radians",
+      "$\\varepsilon=\\Delta L/L_0$ et $\\varepsilon_c=\\delta/t_0$ : deux lectures d'une même coupe",
+      "Du calcul au patron : lignes de pli, marges et les neuf champs de la fiche",
+      "Fiche 04 — Soufflet rectangulaire à un pli, développement des faces",
+      "Fiche 05 — Tableau de cotes d'exemple et encadré « Figure à tracer »"
+     ],
+     "exercices": [
+      "Développer sur papier un pli rectangulaire de 80 mm de large et 24 mm de saillie ; mesurer la longueur obtenue.",
+      "Vérifier l'approximation ΔL ≈ rθ pour r = 15 mm et θ = 1,2 rad, puis comparer à un tracé au compas.",
+      "Remplir les neuf champs de la fiche 04 : liaison, amplitude, forme dynamique, rembourrage, équations, cotes, prompt, prompt négatif, points à vérifier.",
+      "Rédiger le prompt négatif de la fiche 05 en excluant tout nom, logo et personnage d'œuvre connue."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — La glissière : peaux qui s'allongent et se replient",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Le vérin et son fourreau à plis annulaires",
+     "objectif": "Du vérin fictif au fourreau plissé : choisir le nombre de plis, le rayon et l'épaisseur d'exemple ; calculer longueur repliée et course utile. Cible : 3 500 mots.",
+     "sections": [
+      "Le vérin fictif : tige, corps, course et encombrement",
+      "Le pli annulaire comme réserve de longueur",
+      "Course utile et longueur repliée : premier dimensionnement",
+      "Compression d'un pli : rayon, hauteur, épaisseur",
+      "Fiche 06 — Fourreau à trois plis pour vérin de 260 mm de course",
+      "Fiche 07 — Variante à plis alternés pour encombrement réduit",
+      "Figure à tracer : coupe axiale du fourreau en extension"
+     ],
+     "exercices": [
+      "Choisir un nombre de plis pour une course de 260 mm avec saillie de 45 mm ; justifier le choix par un calcul.",
+      "Dessiner la coupe axiale de la fiche 06 et coter rayon, pas de pli et longueur repliée.",
+      "Comparer les fiches 06 et 07 dans un tableau de trois lignes : course, repli, difficulté de couture.",
+      "Écrire les deux prompts, image et négatif, de la fiche 07."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Compression et extension d'un pli de soufflet rond",
+     "objectif": "Suivre un seul pli de soufflet rond du repos à la compression maximale d'exemple ; relier sa géométrie au tassement et à l'effort de repli. Cible : 3 500 mots.",
+     "sections": [
+      "Anatomie d'un pli : sommet, vallée, flanc, arête de couture",
+      "Géométrie du pli en extension : rayon et demi-angle",
+      "Géométrie du pli comprimé : δ et εc = δ/t₀",
+      "Le flanc qui s'allonge : ΔL ≈ rθ en radian",
+      "Fiche 08 — Pli de soufflet rond à flanc renforcé",
+      "Figure à tracer : un pli en trois états superposés",
+      "Points à vérifier par essai : repli, frottement, reprise de forme"
+     ],
+     "exercices": [
+      "Superposer trois états d'un même pli et mesurer graphiquement l'allongement du flanc.",
+      "Calculer εc pour δ = 9 mm et t₀ = 18 mm, puis proposer un cloisonnement adapté.",
+      "Dessiner le renfort de flanc de la fiche 08 et indiquer la ligne de couture.",
+      "Rédiger une fiche « Prompt d'image » en anglais montrant le pli en mouvement sur une machine fictive."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Le soufflet rectangulaire : plis en cadre et coins critiques",
+     "objectif": "Adapter le soufflet à une glissière rectangulaire : traiter les quatre coins, les faces planes et le développement des faces. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi le rectangle n'est pas un cylindre aplati",
+      "Le pli en cadre : quatre côtés, quatre coins à gérer",
+      "Développement des faces : patron en bande et patron en croix",
+      "Le coin souple : gousset, pli d'angle ou superposition",
+      "Fiche 09 — Soufflet rectangulaire à goussets d'angle",
+      "Fiche 10 — Soufflet rectangulaire à pli d'angle continu",
+      "Figure à tracer : développement du patron en croix"
+     ],
+     "exercices": [
+      "Développer une face de 120 mm avec deux plis de 30 mm ; tracer les lignes de pli.",
+      "Dessiner les deux solutions de coin des fiches 09 et 10 et nommer leur point faible.",
+      "Établir un tableau de cotes d'exemple pour trois largeurs de cadre.",
+      "Écrire le prompt négatif commun aux deux fiches en excluant tout fabricant et tout modèle connu."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Nombre de plis, course utile et longueur repliée",
+     "objectif": "Donner une méthode de dimensionnement reproductible pour le nombre de plis d'un soufflet soumis à une course d'exemple. Cible : 3 500 mots.",
+     "sections": [
+      "Trois longueurs à ne pas confondre : repliée, utile, totale",
+      "Budget de course : une équation de dimensionnement simple",
+      "Pas de pli, saillie et taux de compression d'exemple",
+      "Quand ajouter un pli change tout : marges et jeux de montage",
+      "Fiche 11 — Soufflet de course 400 mm à pas variable",
+      "Tableau comparatif de trois nombres de plis",
+      "Figure à tracer : règle graduée des courses sur la peau"
+     ],
+     "exercices": [
+      "Dimensionner un soufflet pour 400 mm de course avec saillie de 50 mm : faire deux propositions et les comparer.",
+      "Calculer la longueur repliée et la longueur en extension de la fiche 11.",
+      "Annoter la figure à tracer avec les trois longueurs et leurs flèches.",
+      "Rédiger les points à vérifier par essai de la fiche 11 en cinq lignes."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Gaines télescopiques à recouvrement",
+     "objectif": "Concevoir la peau d'une gaine télescopique où les manches se recouvrent : gérer glissement, bords et tassement des zones superposées. Cible : 3 500 mots.",
+     "sections": [
+      "Le recouvrement comme réserve de course",
+      "Empilement des manches et zones de frottement",
+      "Longueur de recouvrement et course utile : relation d'exemple",
+      "Bords de manche : ourlets, renforts et lignes de glissement",
+      "Fiche 12 — Gaine télescopique à trois manches pour colonne fictive",
+      "Fiche 13 — Gaine à recouvrement asymétrique pour guidage latéral",
+      "Figure à tracer : coupe longitudinale des recouvrements"
+     ],
+     "exercices": [
+      "Calculer le recouvrement nécessaire pour une course de 300 mm avec deux manches de 220 mm.",
+      "Dessiner la coupe de la fiche 12 et colorier les zones de frottement.",
+      "Comparer les fiches 12 et 13 selon le nombre de lignes de couture.",
+      "Écrire en anglais le prompt d'image de la fiche 13 avec lumière rasante et cadrage serré."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Colonnes télescopiques : peaux à manchettes imbriquées",
+     "objectif": "Traiter le cas de la colonne télescopique verticale, où la peau se recouvre en hauteur et doit rester lisible en mouvement. Cible : 3 500 mots.",
+     "sections": [
+      "La colonne fictive : étages, diamètres et débattement",
+      "Manchettes imbriquées et sens de recouvrement",
+      "Déformation d'une manchette : glissement et léger étirement",
+      "Rembourrage des bords : bourrelet, sanglage, cloison",
+      "Fiche 14 — Colonne à trois étages à manchettes souples",
+      "Figure à tracer : vue éclatée des manchettes",
+      "Points à vérifier par essai sur une colonne d'exemple"
+     ],
+     "exercices": [
+      "Choisir trois diamètres d'exemple pour une colonne à trois étages et justifier les recouvrements.",
+      "Tracer la vue éclatée de la fiche 14 avec repères d'étage.",
+      "Expliquer en trois phrases pourquoi le bourrelet de bord n'est pas une simple finition décorative.",
+      "Composer le prompt négatif de la fiche 14 : aucun nom de modèle, aucun fabricant, aucun personnage connu."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Rembourrage de fin de course de glissière",
+     "objectif": "Concevoir les butées souples qui encaissent la fin de course d'une glissière sans annoncer de performance garantie. Cible : 3 500 mots.",
+     "sections": [
+      "La fin de course comme événement de peau",
+      "Amortir par tassement : εc = δ/t₀",
+      "Amortir par géométrie : plis qui s'effondrent, fuseaux qui se couchent",
+      "Cloisonnement et densité : répartir l'encaissement",
+      "Fiche 15 — Butée à fuseaux compressibles pour vérin horizontal",
+      "Fiche 16 — Butée à plis effondrables pour axe linéaire",
+      "Figure à tracer : coupe de butée en trois phases"
+     ],
+     "exercices": [
+      "Calculer le tassement d'une butée de 25 mm d'épaisseur pour un enfoncement de 8 mm.",
+      "Dessiner la butée de la fiche 15 en trois phases : repos, contact, compression.",
+      "Rédiger les points à vérifier par essai : rebond, bruit, déchirure, déplacement du rembourrage.",
+      "Écrire les prompts image et négatif de la fiche 16."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Le pivot glissant : peaux qui tournent et coulissent",
+   "chapitres": [
+    {
+     "numero": 12,
+     "titre": "Le pivot glissant : deux libertés sur un même axe",
+     "objectif": "Décrire la liaison qui tourne et coulisse, et en déduire une peau qui accumule torsion et translation. Cible : 3 500 mots.",
+     "sections": [
+      "L'axe du pivot glissant et ses deux degrés de liberté",
+      "Amplitudes d'exemple : course et angle simultanés",
+      "Surface balayée par un point de la peau : hélice et cylindre",
+      "Composer translation et rotation dans un même patron",
+      "Fiche 17 — Manchon de robot fictif tournant-coulissant",
+      "Figure à tracer : trajectoire d'un repère de peau sur le cylindre",
+      "Pièges : confondre pivot glissant et liaison hélicoïdale"
+     ],
+     "exercices": [
+      "Dessiner le cylindre déplié avec la trajectoire d'un point pour 90° et 60 mm de course.",
+      "Écrire les deux degrés de liberté et les amplitudes choisies pour la fiche 17.",
+      "Expliquer en trois phrases la différence entre pivot glissant et vis-écrou.",
+      "Rédiger le prompt d'image de la fiche 17 : vue de la peau sur la liaison en mouvement."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Manchon tournant-coulissant à écailles",
+     "objectif": "Répartir la peau en écailles qui glissent les unes sur les autres pendant la rotation et la translation. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi l'écaille plutôt que le pli annulaire",
+      "Recouvrement des écailles et sens de glissement",
+      "Épaisseur variable d'une écaille à l'autre",
+      "Fixation des écailles : lignes de couture et renforts",
+      "Fiche 18 — Manchon à écailles superposées sur axe tournant",
+      "Fiche 19 — Écailles fuseaux pour course courte et rotation rapide",
+      "Figure à tracer : développement d'une rangée d'écailles"
+     ],
+     "exercices": [
+      "Développer une rangée de six écailles avec recouvrement de 12 mm.",
+      "Calculer l'allongement relatif d'une écaille sur un arc de 2 rad pour un rayon de 20 mm.",
+      "Comparer les fiches 18 et 19 dans un tableau de quatre critères.",
+      "Écrire le prompt négatif des deux fiches en excluant tout costume et toute chorégraphie d'œuvre connue."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "La gaine torsadée : allongement par rotation",
+     "objectif": "Exploiter ΔL ≈ rθ pour dessiner une gaine qui s'allonge quand l'axe tourne. Cible : 3 500 mots.",
+     "sections": [
+      "La torsion comme source de longueur",
+      "$\\Delta L \\approx r\\theta$, θ en radians : calcul et mise en garde",
+      "$\\varepsilon=\\Delta L/L_0$ le long d'une génératrice",
+      "Câbles, rubans et coutures en spirale",
+      "Fiche 20 — Gaine torsadée à rubans spiralés",
+      "Figure à tracer : cylindre déplié et droites de couture",
+      "Points à vérifier par essai : retournement, frottement, torsion résiduelle"
+     ],
+     "exercices": [
+      "Calculer ΔL pour r = 22 mm et θ = 2,4 rad, puis en déduire ε pour L₀ = 300 mm.",
+      "Tracer sur un cylindre déplié la couture hélicoïdale correspondant à cette torsion.",
+      "Dessiner la coupe de la gaine de la fiche 20 et indiquer les sens de torsion.",
+      "Rédiger en anglais le prompt d'image de la fiche 20 avec matière, lumière et cadrage."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Joint à lèvres pour axe tournant et coulissant",
+     "objectif": "Dessiner des lèvres souples qui suivent un axe en rotation et en translation, sans promettre d'étanchéité. Cible : 3 500 mots.",
+     "sections": [
+      "La lèvre comme peau locale : contact et glissement",
+      "Lèvres radiales et lèvres axiales",
+      "Densité et cloisonnement de la lèvre",
+      "Usure d'exemple et points de surveillance, sans garantie",
+      "Fiche 21 — Joint à deux lèvres pour axe oscillant",
+      "Fiche 22 — Joint à lèvre spiralée pour pivot glissant",
+      "Figure à tracer : coupe radiale des lèvres"
+     ],
+     "exercices": [
+      "Dessiner la coupe radiale de la fiche 21 et coter la longueur de contact d'exemple.",
+      "Expliquer pourquoi le mot étanchéité est absent des fiches.",
+      "Écrire une liste de cinq points à vérifier par essai pour la fiche 22.",
+      "Composer le prompt négatif : aucun nom de marque ni de modèle de machine existante."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Rembourrage annulaire à cloisonnement hélicoïdal",
+     "objectif": "Répartir la matière d'une bague souple selon une cloison en spirale adaptée à la rotation-coulissement. Cible : 3 500 mots.",
+     "sections": [
+      "La bague souple et ses deux sollicitations",
+      "Cloison en spirale : principe et tracé",
+      "Répartition des densités autour de la bague",
+      "Fuseaux et poches d'air d'exemple",
+      "Fiche 23 — Bague à cloisons spiralées sur axe composite",
+      "Figure à tracer : dépliage de la bague et réseau de cloisons",
+      "Points à vérifier par essai : migration du rembourrage, pli mort"
+     ],
+     "exercices": [
+      "Déplier la bague de la fiche 23 et tracer trois cloisons en spirale.",
+      "Calculer le pas de spirale pour un déplacement axial de 40 mm sur un tour.",
+      "Attribuer deux densités d'exemple à deux secteurs de la bague et justifier le choix.",
+      "Rédiger le prompt d'image de la fiche 23 en anglais."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Patron du manchon à fente et recouvrement tournant",
+     "objectif": "Dessiner le patron d'un manchon fendu dont les bords glissent l'un sur l'autre pendant la rotation. Cible : 3 500 mots.",
+     "sections": [
+      "La fente comme liberté de torsion",
+      "Développement du cylindre fendu : rectangle et rabat",
+      "Ligne de recouvrement et sens de glissement",
+      "Renfort de bord et couture de fente",
+      "Fiche 24 — Manchon fendu à rabat pour articulation fictive",
+      "Figure à tracer : patron plat avec rabat et repères d'angle",
+      "Tableau de cotes d'exemple : rayon, angle, recouvrement"
+     ],
+     "exercices": [
+      "Développer un manchon de rayon 25 mm sur 270° et tracer le rabat de recouvrement.",
+      "Calculer la longueur d'arc correspondant à 270° et la comparer à ΔL ≈ rθ.",
+      "Dessiner la couture de fente de la fiche 24 et indiquer le sens de glissement.",
+      "Écrire le prompt négatif de la fiche 24."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — La liaison hélicoïdale : peaux qui suivent la vis",
+   "chapitres": [
+    {
+     "numero": 18,
+     "titre": "La vis et l'écrou : naissance de la peau spiralée",
+     "objectif": "Décrire la liaison hélicoïdale et construire une peau qui suit le filet plutôt que de le combattre. Cible : 3 500 mots.",
+     "sections": [
+      "Vis fictive, écrou fictif : pas, rayon, course par tour",
+      "Hélice sur cylindre et hélice développée",
+      "Peau spiralée : génératrice qui suit le filet",
+      "Déformation d'une spire : allongement et tassement",
+      "Fiche 25 — Gaine spiralée pour vis de pas 12 mm",
+      "Fiche 26 — Peau à spires doubles pour course lente",
+      "Figure à tracer : vis dépliée avec spires et repères de pas"
+     ],
+     "exercices": [
+      "Déplier un tour de vis de rayon 18 mm et mesurer la longueur de la spire.",
+      "Calculer l'allongement d'une spire pour un demi-tour supplémentaire.",
+      "Comparer les fiches 25 et 26 selon le nombre de spires et l'encombrement.",
+      "Écrire en anglais le prompt d'image de la fiche 26."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Développement de la spirale sur cylindre",
+     "objectif": "Donner les équations du patronage d'une peau spiralée et vérifier leur cohérence par le tracé. Cible : 3 500 mots.",
+     "sections": [
+      "Du cylindre au rectangle : développement sans déchirure",
+      "Longueur d'arc et angle en radians : $\\Delta L \\approx r\\theta$",
+      "Pas, angle d'hélice et largeur de bande",
+      "$\\varepsilon = \\Delta L/L_0$ sur une bande spiralée",
+      "Fiche 27 — Patron de bande spiralée à pas variable",
+      "Tableau de cotes d'exemple : rayon, pas, angle, largeur",
+      "Figure à tracer : rectangle développé avec droites d'hélice"
+     ],
+     "exercices": [
+      "Calculer l'angle d'hélice pour un pas de 12 mm et un rayon de 18 mm.",
+      "Tracer les droites d'hélice sur un rectangle développé de 360 mm de long.",
+      "Vérifier ε pour une bande de 240 mm allongée de 19 mm.",
+      "Rédiger le prompt négatif de la fiche 27 sans aucun nom ni logo."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Soufflet hélicoïdal : des plis qui avancent",
+     "objectif": "Faire cohabiter plis de soufflet et progression hélicoïdale sur une vis en mouvement. Cible : 3 500 mots.",
+     "sections": [
+      "Le pli annulaire face à la rotation de l'écrou",
+      "Pli décalé : un sommet qui tourne avec la vis",
+      "Course axiale et angle cumulé : deux paramètres du patron",
+      "$\\varepsilon_c=\\delta/t_0$ sur un pli en avance",
+      "Fiche 28 — Soufflet hélicoïdal à plis décalés",
+      "Fiche 29 — Soufflet hélicoïdal à plis alternés",
+      "Figure à tracer : vue de face du décalage des sommets"
+     ],
+     "exercices": [
+      "Dessiner trois sommets de plis décalés de 30° et coter le décalage.",
+      "Calculer le tassement d'un pli comprimé de 7 mm sur 16 mm d'épaisseur.",
+      "Comparer les fiches 28 et 29 pour une vis de 200 mm de course.",
+      "Écrire les deux prompts, image et négatif, de la fiche 29."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Rembourrage qui encaisse la fin de course de l'écrou",
+     "objectif": "Concevoir la butée spécifique à une liaison hélicoïdale, où rotation et translation s'arrêtent ensemble. Cible : 3 500 mots.",
+     "sections": [
+      "L'arrêt d'un écrou : deux mouvements à encaisser",
+      "Butée en coin de spirale",
+      "Tassement angulaire et tassement axial",
+      "Cloisonnement radial et densité croissante",
+      "Fiche 30 — Butée spiralée pour écrou fictif",
+      "Figure à tracer : coupe de la butée en spirale",
+      "Points à vérifier par essai sans garantie de durée de vie"
+     ],
+     "exercices": [
+      "Calculer εc axial et angulaire pour un jeu d'exemple de 6 mm et 0,15 rad.",
+      "Dessiner la coupe en spirale de la butée de la fiche 30.",
+      "Rédiger cinq points de vérification par essai, formulés comme des observations.",
+      "Écrire le prompt d'image de la fiche 30 avec machine fictive et lumière rasante."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Vis télescopique et peau spiralée combinée",
+     "objectif": "Synthétiser glissière et hélicoïdale dans un seul objet fictif : la peau doit à la fois se recouvrir et suivre une spire. Cible : 3 500 mots.",
+     "sections": [
+      "Un robot fictif à vis télescopique",
+      "Deux réserves de longueur : recouvrement et spirale",
+      "Patron mixte : bande spiralée plus manchettes",
+      "Zones critiques : là où spirale et recouvrement se croisent",
+      "Fiche 31 — Peau mixte pour vis télescopique",
+      "Fiche 32 — Variante à écailles spiralées",
+      "Figure à tracer : plan de patronage combiné"
+     ],
+     "exercices": [
+      "Tracer le plan combiné de la fiche 31 et identifier les deux réserves de course.",
+      "Calculer la course totale d'exemple en additionnant recouvrement et avance de spire.",
+      "Comparer les fiches 31 et 32 sur la lisibilité du mouvement.",
+      "Rédiger le prompt négatif de la fiche 32."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Du patron au prototype et à l'atlas",
+   "chapitres": [
+    {
+     "numero": 23,
+     "titre": "Protocole d'essai : vérifier sans promettre",
+     "objectif": "Mettre en place une série d'essais simples pour observer la peau en mouvement et corriger le patron, en refusant toute garantie non mesurée. Cible : 3 500 mots.",
+     "sections": [
+      "Principe : des essais d'observation, pas des certificats",
+      "Essai de course répétée et relevé de déformation",
+      "Essai de tassement et de reprise de forme",
+      "Essai de couture et de glissement des bords",
+      "Fiche 33 — Peau de banc d'essai à trois liaisons",
+      "Grille de relevé : cotes mesurées, écarts observés, corrections",
+      "Ce que le livre ne garantit pas : rendement, durée de vie, étanchéité"
+     ],
+     "exercices": [
+      "Construire une grille de relevé avec cinq colonnes pour la fiche 33.",
+      "Mesurer sur une maquette de papier un allongement et le comparer au calcul.",
+      "Rédiger trois corrections de patron à partir d'une observation d'essai fictive.",
+      "Écrire le prompt d'image de la fiche 33 en anglais, sur un banc fictif sans marque."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Atlas des trente-quatre peaux et passeport de patronage",
+     "objectif": "Refermer le livre par un atlas synthétique qui classe les trente-quatre fiches par liaison, par mode de déformation et par type de rembourrage. Cible : 3 500 mots.",
+     "sections": [
+      "Classement par liaison : glissière, pivot glissant, hélicoïdale",
+      "Classement par déformation : allongement, compression, glissement",
+      "Classement par rembourrage : plis, écailles, fuseaux, cloisons",
+      "Fiche 34 — Peau synthèse à trois liaisons sur machine fictive",
+      "Passeport de patronage : les six champs à remplir pour toute nouvelle peau",
+      "Figure à tracer : planche générale des trente-quatre repères",
+      "Ouverture : la collection « Charnière » et le passage au vêtement articulé"
+     ],
+     "exercices": [
+      "Remplir le passeport de patronage pour une liaison fictive de votre invention.",
+      "Retrouver dans l'atlas deux fiches partageant le même mode de déformation et les comparer.",
+      "Dessiner la planche générale des trente-quatre repères à partir des figures à tracer.",
+      "Rédiger le prompt négatif final valable pour tout l'atlas : aucun nom, logo, costume ou personnage d'œuvre connue."
+     ]
+    }
+   ]
+  }
+ ]
+}
