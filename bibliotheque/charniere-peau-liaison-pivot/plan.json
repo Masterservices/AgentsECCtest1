@@ -1,0 +1,565 @@
+{
+ "titre": "La peau du pivot",
+ "sous_titre": "Patronage et rembourrage des liaisons à axe unique : éventails, écailles et soufflets pour robots et machines fictifs",
+ "bibliographie": [
+  {
+   "auteur": "Winifred Aldrich",
+   "titre": "Metric Pattern Cutting",
+   "annee": "1971",
+   "idee": "Établir un patron à partir de mesures et de constructions géométriques reproductibles.\nLe vêtement sert de laboratoire pour les règles de cotes et d'aisance.",
+   "apport": "Nous conservons la discipline du tableau de cotes, mais nous la transposons à des axes, des rayons et des amplitudes de pivot ; jamais à des normes universelles."
+  },
+  {
+   "auteur": "Winifred Aldrich",
+   "titre": "Fabric, Form and Flat Pattern Cutting",
+   "annee": "1996",
+   "idee": "Montrer que le comportement de l'étoffe commande la forme finale, et non l'inverse.\nLa coupe plate est un compromis entre matière et volume visé.",
+   "apport": "Nous renversons le principe au profit de la machine : c'est la forme dynamique balayée par la liaison qui impose le rembourrage, puis le patron."
+  },
+  {
+   "auteur": "Joseph-Armstrong Lowther",
+   "titre": "Dress Pattern Designing: The Basic Principles",
+   "annee": "1959",
+   "idee": "Dériver le patron de principes géométriques élémentaires et de transferts de pince.\nUne même surface peut être réorganisée sans changer sa mesure.",
+   "apport": "Nous réécrivons le transfert de pince comme un transfert de volume de mousse d'un secteur à l'autre autour de l'axe."
+  },
+  {
+   "auteur": "Helen Joseph-Armstrong",
+   "titre": "Patternmaking for Fashion Design",
+   "annee": "1987",
+   "idee": "Systématiser la manipulation plate : ouvrir, fermer, tourner, étaler une pièce.\nLe geste de patronage devient un vocabulaire opératoire.",
+   "apport": "Nous empruntons ce vocabulaire opératoire, puis nous l'appliquons à des éventails fendus, des écailles et des Soufflets toriques."
+  },
+  {
+   "auteur": "Manfredo P. do Carmo",
+   "titre": "Differential Geometry of Curves and Surfaces",
+   "annee": "1976",
+   "idee": "Donner un cadre rigoureux aux courbes, aux surfaces, à la courbure et à la longueur d'arc.\nLa paramétrisation permet de calculer localement une déformation.",
+   "apport": "Nous appuiers le paramétrage S(u,θ) de la peau et le calcul des arcs sur ces définitions, sans reproduire les démonstrations."
+  },
+  {
+   "auteur": "Gerald Farin",
+   "titre": "Curves and Surfaces for Computer Aided Geometric Design: A Practical Guide",
+   "annee": "1985",
+   "idee": "Décrire des formes complexes par des courbes et surfaces paramétriques contrôlées.\nLes points de contrôle rendent la forme mesurable et modifiable.",
+   "apport": "Nous traitons les cotes d'exemple comme des points de contrôle d'une peau balayée, lisibles dans un tableau."
+  },
+  {
+   "auteur": "Michael E. Mortenson",
+   "titre": "Geometric Modeling",
+   "annee": "1985",
+   "idee": "Construire des volumes par balayage, assemblage et raccord de primitives.\nLa géométrie de construction explique la forme finale.",
+   "apport": "Nous utilisons le balayage et le raccord comme langage pour décrire la surface enveloppée par une peau en rotation."
+  },
+  {
+   "auteur": "David Hilbert, Stephan Cohn-Vossen",
+   "titre": "Geometry and the Imagination",
+   "annee": "1952 (traduction anglaise ; original 1932)",
+   "idee": "Rendre visible l'intuition géométrique : courbure, surfaces développables, transformations.\nL'image précède souvent la formule.",
+   "apport": "Nous gardons cette exigence d'visualisation pour expliquer pourquoi une portion de tore résiste au développé plat."
+  },
+  {
+   "auteur": "John J. Craig",
+   "titre": "Introduction to Robotics: Mechanics and Control",
+   "annee": "1986",
+   "idee": "Modéliser des liaisons rigides, des axes de rotation et des repères locaux.\nLa cinématique relie les variables d'articulation à l'espace de travail.",
+   "apport": "Nous reprenons la description du pivot : un axe, un degré de liberté, une amplitude, puis nous l'habillons d'une peau."
+  },
+  {
+   "auteur": "Lung-Wen Tsai",
+   "titre": "Robot Analysis: The Mechanics of Serial and Parallel Manipulators",
+   "annee": "1999",
+   "idee": "Analyser les chaînes articulées et leurs enveloppes de mouvement.\nLes axes en série cumulent leurs effets géométriques.",
+   "apport": "Nous en tirons la méthode pour traiter les pivots en série : amplitudes relatives, amplitude absolue, peau continue entre segments."
+  },
+  {
+   "auteur": "Bruno Siciliano, Lorenzo Sciavicco, Luigi Villani, Giuseppe Oriolo",
+   "titre": "Robotics: Modelling, Planning and Control",
+   "annee": "2009",
+   "idee": "Unifier modélisation cinématique, dynamique et commande des robots manipulateurs.\nLe passage joint-espace à espace-opérationnel est central.",
+   "apport": "Nous l'utilisons pour relier l'angle du pivot à la carte de déformation de l'enveloppe, avec des amplitudes d'exemple."
+  },
+  {
+   "auteur": "Joseph E. Shigley, John J. Uicker",
+   "titre": "Theory of Machines and Mechanisms",
+   "annee": "1980",
+   "idee": "Analyser mécanismes, courses, butées et jeux de liaison.\nLa géométrie du mouvement commande l'encombrement.",
+   "apport": "Nous empruntons la rigueur de description de la course et des butées pour cadrer les angles d'exemple de chaque fiche de peau."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Fondations : lire la liaison avant de couper la peau",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Lire une liaison pivot avant de dessiner une peau",
+     "objectif": "Décrire un pivot fictif par son axe, ses degrés de liberté et ses amplitudes d'exemple avant toute notion de patron ; cible : 3 500 mots.",
+     "sections": [
+      "Le pivot comme contrainte : un axe, deux faces, zéro translation",
+      "Degrés de liberté, axes locaux et repères de liaison",
+      "Amplitudes d'exemple : petit, moyen et grand débattement",
+      "Choisir la peau : rôle mécanique, protection et lecture du mouvement",
+      "Hypothèses de travail : cotes d'exemple, non normes ; machines sans nom ni fabricant",
+      "Fiche de peau 01 — manchon de pivot nu à faible débattement",
+      "Pièges de vocabulaire : rotation, course, débattement, battement"
+     ],
+     "exercices": [
+      "Repérer l'axe et les butées sur trois schémas fictifs de bras.",
+      "Mesurer une amplitude d'exemple et la convertir en radians.",
+      "Rédiger la fiche 01 complète : liaison, amplitude, forme dynamique, rembourrage, équations LaTeX, cotes, prompt d'image en anglais, prompt négatif, points à vérifier par essai."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "La peau comme surface dynamique : balayage, étirement, compression, glissement",
+     "objectif": "Construire la carte de déformation d'une peau en fonction de l'angle ; cible : 3 500 mots.",
+     "sections": [
+      "Surface balayée par une génératrice tournant autour d'un axe",
+      "Paramétrage $S(u,\\theta)$ : lire une peau comme une carte de déformation",
+      "Zones d'allongement, zones de tassement, zones de glissement",
+      "Allongement $\\Delta L \\approx r\\cdot\\theta$ : domaine de validité et erreurs",
+      "Déformation $\\varepsilon = \\Delta L/L_0$ et tassement $\\varepsilon_c=\\delta/t_0$",
+      "Fiche de peau 02 — bande équatoriale d'un pivot à 60°",
+      "Cartographier les contraintes sans logiciel"
+     ],
+     "exercices": [
+      "Tracer la carte $\\varepsilon(u,\\theta)$ d'une bande à 45°.",
+      "Comparer deux rayons : lequel s'étire le plus, et de combien ?",
+      "Compléter la fiche 02 par son prompt d'image, son prompt négatif et son encadré Figure à tracer."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Cylindres, tores et développées : le vocabulaire du patronage",
+     "objectif": "Distinguer ce qui se développe exactement de ce qui ne se développe qu'approximativement ; cible : 3 500 mots.",
+     "sections": [
+      "Le cylindre : développement exact, rectangle et pertes de bord",
+      "Le tore : parallèles, méridiens, et pourquoi il ne se développe pas",
+      "Portion de tore : longueur d'arc $r\\cdot\\theta$ et rayon de courbure",
+      "Patron en éventail : secteur annulaire et ses limites",
+      "Tableau de cotes d'exemple : $R$, $r$, $\\theta$, largeur, épaisseur",
+      "Fiche de peau 03 — secteur annulaire de coude",
+      "Du développé au patron : marges, repères et sens de trame"
+     ],
+     "exercices": [
+      "Développer un cylindre de rayon 32 mm sur 120°.",
+      "Construire un éventail pour un tore de rayon 40 mm et de petit rayon 12 mm.",
+      "Dessiner l'encadré Figure à tracer de la fiche 03 avec cotes et repères."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Matières et épaisseurs : mousses, élastomères, textiles enduits",
+     "objectif": "Relier épaisseur, densité et frottement au tassement et au glissement observés ; cible : 3 500 mots.",
+     "sections": [
+      "Familles de matières et réponse à la courbure",
+      "Épaisseur $t_0$, densité et module apparent : trois cotes à mesurer",
+      "Compressibilité et tassement $\\varepsilon_c=\\delta/t_0$",
+      "Glissement entre couches : friction, films et surfaces de faible frottement",
+      "Choisir une combinaison peau/rembourrage selon l'amplitude",
+      "Fiche de peau 04 — doublure basse friction pour grand débattement",
+      "Tableau de cotes d'exemple et d'essais comparatifs"
+     ],
+     "exercices": [
+      "Mesurer $t_0$ sous charge sur trois échantillons d'exemple.",
+      "Classer des matières par allongement utile observé.",
+      "Rédiger le prompt d'image de la fiche 04 (matières, lumière, cadrage) et son prompt négatif."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "La fiche de peau : format, prompts et vérification",
+     "objectif": "Fixer le gabarit commun des 33 fiches du livre et la discipline de vérification ; cible : 3 500 mots.",
+     "sections": [
+      "Anatomie d'une fiche complète en huit entrées",
+      "Rédiger l'équation en LaTeX ($\\Delta L \\approx r\\cdot\\theta$, $\\varepsilon = \\Delta L/L_0$) et l'expliquer en mots",
+      "Tableau de cotes d'exemple : lire, jamais normer",
+      "Prompt d'image en anglais : vue de la peau en mouvement, matières, lumière, cadrage",
+      "Prompt négatif : exclure noms, logos, costumes, chorégraphies, marques et œuvres existantes",
+      "Encadré Figure à tracer : forme, cotes et repères",
+      "Points à vérifier par essai : rendement, durée de vie et étanchéité jamais garantis"
+     ],
+     "exercices": [
+      "Écrire le prompt d'image de la fiche 01 en anglais.",
+      "Réécrire un prompt négatif conforme aux exclusions demandées.",
+      "Créer une grille de vérification d'essai réutilisable pour toute fiche."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Le pivot simple : axes nus, axes creux et peaux opposées",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Pivot à petit débattement : peau tendue, plis maîtrisés",
+     "objectif": "Deduire un rembourrage mince d'un arc court et d'un allongement quasi linéaire ; cible : 3 500 mots.",
+     "sections": [
+      "Amplitudes de ±8° à ±20° : ce que change un petit angle",
+      "Géométrie dynamique : arc court, allongement quasi linéaire",
+      "Rembourrage en secteurs minces et cloisonnés",
+      "Patron en éventail étroit : équations et cotes d'exemple",
+      "Fiche de peau 05 — capot de pivot à ±12°",
+      "Fiche de peau 06 — bande de bord pour micro-rotation",
+      "Figure à tracer : secteur 12°, rayon 28 mm"
+     ],
+     "exercices": [
+      "Calculer $\\Delta L$ pour $\\theta = 12^\\circ$ et $r = 28$ mm.",
+      "Dessiner le secteur et ses repères d'orientation.",
+      "Pour les fiches 05 et 06, écrire les prompts d'image, les prompts négatifs et tracer les deux figures."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Pivot à grand débattement : quand la peau doit glisser",
+     "objectif": "Traiter les amplitudes où la peau recouvre sa propre trajectoire ; cible : 3 500 mots.",
+     "sections": [
+      "Amplitudes de ±90° à ±140° : la peau traverse son propre espace",
+      "Surface balayée et zones de recouvrement",
+      "Allongement non linéaire : au-delà de $\\Delta L \\approx r\\cdot\\theta$",
+      "Rembourrage à faible friction et à secteurs superposés",
+      "Patron en éventail large : secteur fendu et chevauchement",
+      "Fiche de peau 07 — éventail fendu à 120°",
+      "Figure à tracer : recouvrement de 15 mm"
+     ],
+     "exercices": [
+      "Mesurer l'écart entre approximation linéaire et arc réel à 120°.",
+      "Positionner les fentes de glissement sur le developpé.",
+      "Effectuer un essai de pliage manuel sur maquette et compléter la fiche 07."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Axe creux : peau autour d'un passage de câbles",
+     "objectif": "Dessiner une enveloppe annulaire qui respecte un passage central fictif ; cible : 3 500 mots.",
+     "sections": [
+      "Le pivot à axe creux : diamètre interne, passage et contrainte",
+      "Surface annulaire : deux rayons, deux allongements",
+      "Rembourrage en couronne fractionnée autour du passage",
+      "Patron en éventail à trou central : équations et cotes",
+      "Fiche de peau 08 — roseau annulaire pour axe creux",
+      "Fiche de peau 09 — manchon fendu à enroulement",
+      "Figure à tracer : couronne $R = 45$ mm, $r_{int} = 14$ mm"
+     ],
+     "exercices": [
+      "Calculer $\\Delta L$ sur le rayon interne et sur le rayon externe.",
+      "Dessiner la fente et le sens d'enroulement du manchon.",
+      "Vérifier le passage d'un faisceau fictif et rédiger le prompt négatif des fiches 08 et 09."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Peau extérieure qui s'étire, peau intérieure qui se plisse",
+     "objectif": "Décrire deux lois de déformation opposées dans une même épaisseur ; cible : 3 500 mots.",
+     "sections": [
+      "Le couple extérieur/intérieur : deux lois de déformation",
+      "Rayon neutre et position de la ligne neutre",
+      "Épaisseur variable : plus mince là où l'on plisse",
+      "Rembourrage asymétrique : densité côté compression",
+      "Patron à double développée : deux secteurs emboîtés",
+      "Fiche de peau 10 — doublure plissée côté concave",
+      "Figure à tracer : coupe radiale avec ligne neutre"
+     ],
+     "exercices": [
+      "Repérer la ligne neutre sur une coupe radiale d'exemple.",
+      "Calculer $\\varepsilon$ côté extérieur et $\\varepsilon_c$ côté intérieur.",
+      "Assembler les deux secteurs, contrôler le pli et documenter la fiche 10."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Rembourrage en secteurs : cloisonnement et transfert de volume",
+     "objectif": "Répartir la mousse en secteurs cloisonnés pour éviter la migration sous compression ; cible : 3 500 mots.",
+     "sections": [
+      "Secteurs souples : découper le volume de mousse",
+      "Cloisons radiales et continuité de l'enveloppe",
+      "Transfert de volume d'un secteur à l'autre",
+      "Équations de l'éventail cloisonné",
+      "Fiche de peau 11 — secteurs en quartier de mousse",
+      "Fiche de peau 12 — secteurs à densité graduée",
+      "Figure à tracer : huit secteurs sur 90°"
+     ],
+     "exercices": [
+      "Découper huit secteurs dans une feuille de mousse d'exemple.",
+      "Vérifier le tassement $\\varepsilon_c$ secteur par secteur.",
+      "Comparer avec un rembourrage monobloc et ajouter l'encadré Figure à tracer."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Écailles qui glissent l'une sur l'autre",
+     "objectif": "Concevoir un pas d'écailles compatible avec l'angle de rotation ; cible : 3 500 mots.",
+     "sections": [
+      "Principe de l'écaille : recouvrement et liberté de glissement",
+      "Pas d'écailles et angle de rotation : contrainte de chevauchement",
+      "Forme en queue d'aronde et rayon de bord",
+      "Patron d'écaille : développée et cotes de chevauchement",
+      "Fiche de peau 13 — écailles longitudinales sur pivot à ±60°",
+      "Fiche de peau 14 — écailles imbriquées sur grand débattement",
+      "Figure à tracer : pas 18 mm, recouvrement 6 mm"
+     ],
+     "exercices": [
+      "Calculer le nombre d'écailles pour un arc de 100 mm.",
+      "Dessiner une écaille et flécher son sens de glissement.",
+      "Tester l'absence d'accrocs sur maquette et écrire le prompt d'image de la fiche 14."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Pivots en série et surfaces composées",
+   "chapitres": [
+    {
+     "numero": 12,
+     "titre": "Deux pivots en série : axes parallèles, peau continue",
+     "objectif": "Suivre une peau qui traverse deux articulations sans rupture de cote ; cible : 3 500 mots.",
+     "sections": [
+      "Chaîne à deux pivots : repères locaux et amplitudes cumulées",
+      "Enveloppe balayée par le segment intermédiaire",
+      "Peau continue sur deux articulations : le coude composé",
+      "Rembourrage en relayage de secteurs",
+      "Patron de la peau continue : deux éventails raccordés",
+      "Fiche de peau 15 — peau de coude à double pivot",
+      "Fiche de peau 16 — bande de transition entre deux axes"
+     ],
+     "exercices": [
+      "Calculer l'amplitude relative et l'amplitude absolue du second pivot.",
+      "Tracer l'enveloppe du segment intermédiaire à mi-course.",
+      "Vérifier la transition sur une maquette articulée et compléter les fiches 15 et 16."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Pivots en série : axes perpendiculaires et torsion apparente",
+     "objectif": "Approximer par pans une surface non développable née de deux axes orthogonaux ; cible : 3 500 mots.",
+     "sections": [
+      "Deux axes orthogonaux : la peau subit une torsion",
+      "Surface balayée non développable : approximation par pans",
+      "Répartition de la déformation en diagonale",
+      "Rembourrage en fuseaux diagonaux",
+      "Patron en pans successifs : équations de chaque pan",
+      "Fiche de peau 17 — fuseaux diagonaux entre deux axes",
+      "Figure à tracer : panneau 30°/45°"
+     ],
+     "exercices": [
+      "Décomposer la torsion en quatre pans successifs.",
+      "Calculer la diagonale d'un pan et l'allongement correspondant.",
+      "Observer le comportement sous rotation combinée et tracer la figure de la fiche 17."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Le segment intermédiaire : longueur, rayon et budget d'allongement",
+     "objectif": "Relier longueur de segment et rayon de peau à un budget de déformation lisible ; cible : 3 500 mots.",
+     "sections": [
+      "Longueur de segment et course angulaire : quel budget d'$\\varepsilon$ ?",
+      "Rayon de peau : compromis épaisseur/étirement",
+      "Tableau de cotes pour trois longueurs de segment",
+      "Rembourrage calibré par budget de déformation",
+      "Patron paramétrique : $L_0$, $r$ et $\\theta$ dans une seule équation",
+      "Fiche de peau 18 — segment court à grand angle",
+      "Fiche de peau 19 — segment long à petit angle"
+     ],
+     "exercices": [
+      "Comparer deux segments à budget d'$\\varepsilon$ égal.",
+      "Rédiger l'équation paramétrique en LaTeX et l'expliquer en mots.",
+      "Vérifier par essai que le budget est respecté et rédiger les prompts des fiches 18 et 19."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Soufflet torique : plis circonférentiels autour du pivot",
+     "objectif": "Développer une portion de tore pour obtenir un soufflet annulaire plissable ; cible : 3 500 mots.",
+     "sections": [
+      "Le soufflet torique : géométrie d'un pli annulaire",
+      "Pas de pli, hauteur de pli et rayon de gorge",
+      "Développement d'une portion de tore pour soufflet",
+      "Rembourrage en soufflet : mousse, âme et couture",
+      "Fiche de peau 20 — soufflet torique à trois plis",
+      "Figure à tracer : demi-tore et gorge"
+     ],
+     "exercices": [
+      "Tracer un pli de soufflet et mesurer sa hauteur d'exemple.",
+      "Calculer la longueur développée d'un demi-tore.",
+      "Tester le repli du soufflet à 90° et compléter la fiche 20."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Soufflets en série et peaux à deux étages",
+     "objectif": "Gérer le déphasage des plis et l'encombrement de deux étages de peau ; cible : 3 500 mots.",
+     "sections": [
+      "Empiler deux soufflets : phases de pliage",
+      "Déphasage des plis et interférences entre étages",
+      "Peau externe lisse, peau interne plissée : double paroi",
+      "Rembourrage à étages : densité différente par étage",
+      "Fiche de peau 21 — double soufflet déphasé",
+      "Fiche de peau 22 — peau à deux étages sur pivot creux"
+     ],
+     "exercices": [
+      "Déphaser deux soufflets de la moitié d'un pas.",
+      "Mesurer l'encombrement à 0° et à 90°.",
+      "Contrôler l'absence de contact entre étages et documenter les fiches 21 et 22."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Rembourrage sur mesure et patrons avancés",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Épaisseur variable : densité, cloisonnement et fuseaux",
+     "objectif": "Faire varier matière et épaisseur en fonction de l'angle parcouru ; cible : 3 500 mots.",
+     "sections": [
+      "Cartographie d'épaisseur en fonction de $\\theta$",
+      "Densité graduée : où placer plus de matière",
+      "Cloisonnement : empêcher la migration de la mousse",
+      "Fuseaux de rembourrage : forme et orientation",
+      "Patron à épaisseur variable : équations et cotes d'exemple",
+      "Fiche de peau 23 — mousse à densité graduée sur 100°",
+      "Figure à tracer : carte d'épaisseur à cinq niveaux"
+     ],
+     "exercices": [
+      "Dessiner une carte d'épaisseur à cinq niveaux sur un secteur.",
+      "Calculer $\\delta/t_0$ en deux points opposés du secteur.",
+      "Tailler un fuseau, le positionner et écrire le prompt négatif de la fiche 23."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Patron en éventail avancé : secteurs, fentes et chevauchements",
+     "objectif": "Comparer éventail simple, fendu et à recouvrement progressif ; cible : 3 500 mots.",
+     "sections": [
+      "Éventail simple, éventail fendu, éventail à recouvrement",
+      "Rayon de développée et rayon de pose",
+      "Fentes radiales : largeur et nombre",
+      "Équations du patron fendu et tableau de cotes d'exemple",
+      "Fiche de peau 24 — éventail à douze fentes",
+      "Fiche de peau 25 — éventail à chevauchement progressif"
+     ],
+     "exercices": [
+      "Calculer la largeur de fente pour une amplitude de 120°.",
+      "Dessiner l'éventail fendu à l'échelle d'exemple.",
+      "Vérifier le chevauchement en mouvement et tracer les figures des fiches 24 et 25."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Patron en portions de tore et de cylindre",
+     "objectif": "Assembler un développé exact et un développé approché en une seule peau ; cible : 3 500 mots.",
+     "sections": [
+      "Portion de cylindre : rectangle, bords et raccord",
+      "Portion de tore : méridien et parallèle",
+      "Approximation du développé par bandes successives",
+      "Erreur résiduelle et tolérance d'essai",
+      "Fiche de peau 26 — bande cylindrique raccordée à un quart de tore",
+      "Figure à tracer : les deux développées côte à côte"
+     ],
+     "exercices": [
+      "Développer un quart de tore par quatre bandes.",
+      "Comparer avec le développé exact du cylindre.",
+      "Mesurer l'erreur résiduelle sur maquette et compléter la fiche 26."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Écailles, soufflets et secteurs combinés",
+     "objectif": "Répartir glissement et plissement sur une même enveloppe ; cible : 3 500 mots.",
+     "sections": [
+      "Combiner glissement et plissement sur une même peau",
+      "Zones d'écailles et zones de soufflet : répartition angulaire",
+      "Rembourrage hybride : secteur, écaille et pli",
+      "Patron composite : assembler trois développées",
+      "Fiche de peau 27 — peau hybride sur pivot à ±75°",
+      "Fiche de peau 28 — peau hybride sur axe creux"
+     ],
+     "exercices": [
+      "Décider où placer les écailles et où placer le soufflet.",
+      "Assembler un patron composite à trois développées.",
+      "Essayer le mouvement complet, noter les accrocs et rédiger les prompts des fiches 27 et 28."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Repères, sens et tolérances : rendre le patron lisible",
+     "objectif": "Annoter un patron pour qu'il survive au montage et à la rotation ; cible : 3 500 mots.",
+     "sections": [
+      "Repères d'orientation : axe, sens de rotation et origine angulaire",
+      "Sens de trame, sens de pli et sens de glissement",
+      "Tolérances d'exemple et jeu de montage",
+      "Cotes qui ne sont pas des normes",
+      "Fiche de peau 29 — patron annoté pour montage",
+      "Figure à tracer : planche de repères"
+     ],
+     "exercices": [
+      "Annoter un patron existant avec tous les repères.",
+      "Vérifier la cohérence des repères après une rotation de 90°.",
+      "Rédiger une note de montage pour la fiche 29."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — De la maquette au livre : essais, études de cas et écriture",
+   "chapitres": [
+    {
+     "numero": 22,
+     "titre": "Essais de mouvement : protocoles sans garantie",
+     "objectif": "Mesurer, observer et consigner sans extrapoler vers une performance garantie ; cible : 3 500 mots.",
+     "sections": [
+      "Protocole d'essai à froid : 0°, mi-course et butée",
+      "Mesurer allongement et tassement sur maquette",
+      "Observer le glissement des écailles et le repli des soufflets",
+      "Ce qu'un essai ne prouve pas : rendement, durée de vie et étanchéité",
+      "Fiche de peau 30 — maquette d'essai instrumentée",
+      "Fiche de peau 31 — relevé de déformation après cinquante cycles d'exemple"
+     ],
+     "exercices": [
+      "Réaliser un protocole d'essai en trois positions.",
+      "Remplir un tableau de mesures d'exemple.",
+      "Rédiger un compte rendu sans extrapolation et joindre les figures des fiches 30 et 31."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Machines fictives : trois études de cas complètes",
+     "objectif": "Montrer la méthode complète sur trois objets imaginaires sans marque ni modèle ; cible : 3 500 mots.",
+     "sections": [
+      "Bras articulé fictif à deux segments : étude complète",
+      "Joint de protection fictif à axe creux : étude complète",
+      "Carrousel fictif à grand débattement : étude complète",
+      "Fiche de peau 32 — peau de carrousel à écailles",
+      "Fiche de peau 33 — peau de joint creux à soufflet",
+      "Tableau récapitulatif des 33 fiches du livre"
+     ],
+     "exercices": [
+      "Reconstituer une étude de cas à partir des fiches du livre.",
+      "Adapter une fiche à une amplitude d'exemple différente.",
+      "Comparer trois solutions de rembourrage et vérifier le tableau des 33 fiches."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Écrire et illustrer : du chapitre au livre de 3 500 mots",
+     "objectif": "Assembler la méthode en un manuscrit original, distinct des ouvrages « Charnière » sur le vêtement humain ; cible : 3 500 mots.",
+     "sections": [
+      "Rythme d'un chapitre : liaison, forme, rembourrage, équation, fiche",
+      "Répartir 3 500 mots entre les cinq temps de la méthode",
+      "La fiche « Prompt d'image » : anglais, vue en mouvement, matières, lumière et cadrage",
+      "Le prompt négatif : liste de sécurité contre noms, logos, œuvres et personnages connus",
+      "L'encadré « Figure à tracer » : forme, cotes et repères",
+      "Vérification finale : originalité, 33 fiches, absence de garanties",
+      "Table des fiches et index des équations"
+     ],
+     "exercices": [
+      "Planifier un chapitre de 3 500 mots en cinq temps.",
+      "Réécrire une fiche en respectant tous les champs demandés.",
+      "Contrôler le manuscrit contre la checklist d'originalité, de prompts et d'absence de garanties."
+     ]
+    }
+   ]
+  }
+ ]
+}
