@@ -1,0 +1,611 @@
+{
+ "titre": "Sous le Vent, une Langue",
+ "sous_titre": "Havûsi — grammaire chantable, lexique de caravane et trente chansons d'étoiles (collection Babel ; 24 chapitres × 3 500 mots)",
+ "bibliographie": [
+  {
+   "auteur": "David J. Peterson",
+   "titre": "The Art of Language Invention: From Horse-Lords to Dark Elves to Sand Worms",
+   "annee": "2015",
+   "idee": "Les langues artistiques tiennent par des choix sonores, une morphologie régulière et une histoire imaginaire.\nLe manuel insiste sur la cohérence plutôt que sur l'accumulation de mots isolés.",
+   "apport": "Nous retenons la discipline de l'inventaire API, du lexique dérivé et du contrôle de cohérence, sans reprendre aucun matériau existant."
+  },
+  {
+   "auteur": "Mark Rosenfelder",
+   "titre": "The Language Construction Kit",
+   "annee": "2006",
+   "idee": "L'ouvrage propose une méthode artisanale: phonologie, morphologie, syntaxe et lexique se construisent par décisions successives et tests d'usage.\nIl rappelle qu'une grammaire simple peut rester expressive si les règles sont appliquées sans exception.",
+   "apport": "Nous en gardons le plan de travail chapitre par chapitre et l'idée d'un lexique généré par racines."
+  },
+  {
+   "auteur": "David J. Peterson (direction)",
+   "titre": "The Cambridge Handbook of Constructed Languages",
+   "annee": "2017",
+   "idee": "Le recueil distingue langues auxiliaires, artistiques, rituelles et secrètes, et interroge leurs fonctions sociales.\nIl montre qu'un système inventé devient crédible quand il sert une communauté imaginaire précise.",
+   "apport": "Nous définissons Havûsi par sa communauté de chanteurs caravaniers et par son usage oral."
+  },
+  {
+   "auteur": "International Phonetic Association",
+   "titre": "Handbook of the International Phonetic Association: A Guide to the Use of the International Phonetic Alphabet",
+   "annee": "1999",
+   "idee": "Le manuel fixe la notation internationale des sons et la manière de transcrire voyelles longues, fricatives et accents.\nIl sert de grammaire commune pour décrire une langue sans recourir à l'orthographe d'une langue réelle.",
+   "apport": "Chaque entrée du lexique et chaque refrain sera donné en API, avec une convention unique."
+  },
+  {
+   "auteur": "Peter Ladefoged, Ian Maddieson",
+   "titre": "The Sounds of the World's Languages",
+   "annee": "1996",
+   "idee": "L'enquête compare les sons des langues du monde et documente fricatives, sifflantes, nasales et voyelles qui peuvent coexister.\nElle rappelle que les inventaires sont structurés par des oppositions, non par des listes arbitraires.",
+   "apport": "Nous bâtissons un inventaire Havûsi défini par des oppositions: long et bref, sifflé et soufflé, ouvert et fermé."
+  },
+  {
+   "auteur": "Peter Ladefoged, Keith Johnson",
+   "titre": "A Course in Phonetics",
+   "annee": "2011",
+   "idee": "Manuel d'articulation, il explique comment la langue, les lèvres et le souffle produisent voyelles et consonnes.\nIl relie la description acoustique à la sensation de chant et à la tenue des sons.",
+   "apport": "Nous traduirons chaque consigne d'émission en gestes simples pour chanteurs."
+  },
+  {
+   "auteur": "Pat Pattison",
+   "titre": "Songwriting: Essential Guide to Writing Great Lyrics",
+   "annee": "2005",
+   "idee": "Le livre traite la chanson comme une architecture d'images, de rimes et de points de vue, avec des exercices progressifs.\nIl souligne que la contrainte métrique peut servir le sens au lieu de l'écraser.",
+   "apport": "Nous adaptons ses ateliers à une langue à accent final et à refrains bilingues."
+  },
+  {
+   "auteur": "Sheila Davis",
+   "titre": "The Craft of Lyric Writing",
+   "annee": "1985",
+   "idee": "L'auteur décompose le travail du parolier: intention, personnage, conflit, image et forme couplet-refrain.\nElle recommande de réécrire une chanson autour d'une seule idée force.",
+   "apport": "Chaque fiche de notre recueil isolera une idée-force et un personnage adulte fictif."
+  },
+  {
+   "auteur": "J. R. R. Tolkien",
+   "titre": "The Lord of the Rings",
+   "annee": "1954-1955",
+   "idee": "La trilogie montre comment des langues inventées peuvent soutenir noms, chants et identités collectives sans être expliquées d'un seul coup.\nLes insertions poétiques font entendre la langue avant de la commenter.",
+   "apport": "Nous ferons entendre Havûsi dans deux phrases par chanson, puis expliquerons la règle en français."
+  },
+  {
+   "auteur": "J. R. R. Tolkien",
+   "titre": "The Silmarillion",
+   "annee": "1977",
+   "idee": "L'œuvre organise une mythologie où les noms portent des récits et où la sonorité signifie avant la traduction.\nElle montre l'intérêt d'une étymologie interne cohérente.",
+   "apport": "Nous créerons des familles de mots Havûsi dont la forme raconte l'origine."
+  },
+  {
+   "auteur": "Ursula K. Le Guin",
+   "titre": "A Wizard of Earthsea",
+   "annee": "1968",
+   "idee": "Le roman repose sur le pouvoir des noms vrais et sur un monde de vent, d'îles et de navigation.\nIl associe la connaissance du langage à une éthique de la retenue.",
+   "apport": "Nous retenons le motif du nom juste et le climat marin transformé en grands espaces secs."
+  },
+  {
+   "auteur": "Suzette Haden Elgin",
+   "titre": "Native Tongue",
+   "annee": "1984",
+   "idee": "Le roman imagine une langue construite pour porter une vision du monde et tester ce que la grammaire rend pensable.\nIl pose la question de qui décide des mots et des règles.",
+   "apport": "Nous ferons de l'hospitalité une valeur encodée dans la grammaire Havûsi, pas seulement dans les thèmes."
+  },
+  {
+   "auteur": "Charles M. Doughty",
+   "titre": "Travels in Arabia Deserta",
+   "annee": "1888",
+   "idee": "Récit de voyage, il donne une attention matérielle aux routes, aux campements, à l'eau et à la réception de l'étranger.\nSa prose est une source d'observation sensorielle, non un modèle de style à copier.",
+   "apport": "Nous en retenons une règle d'écriture: décrire le désert par gestes concrets plutôt que par abstractions."
+  },
+  {
+   "auteur": "Homère",
+   "titre": "L'Odyssée",
+   "annee": "vers 750 av. J.-C.",
+   "idee": "L'épopée fait de l'accueil de l'étranger une épreuve morale et du retour une structure de récit.\nLes signes du ciel et la mer y mesurent la distance parcourue.",
+   "apport": "Nous empruntons l'architecture du retour et l'hospitalité comme pilier, en inventant tout le reste."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Fonder la voix",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Le nom du vent : naissance de Havûsi",
+     "objectif": "Produire environ 3 500 mots pour inventer et justifier le nom Havûsi, fixer son API [a.vuːˈsi] et poser le principe d'une langue nouvelle, orale et chantable, sans calque de langue réelle.",
+     "sections": [
+      "Pourquoi un autonyme avant une grammaire",
+      "Havûsi, forme, accent final et transcription API",
+      "Les trois contraintes: voyelles longues, souffle, dernière syllabe",
+      "Le nom dans la fiction: qui le prononce, dans quel campement",
+      "Critère d'originalité: vérifier l'absence d'emprunt et de calque",
+      "Du nom à la première phrase: ha vû si, le souffle se lève",
+      "Journal de décisions: stabiliser le choix pour 24 chapitres"
+     ],
+     "exercices": [
+      "Proposer dix variantes de noms puis n'en garder qu'une qui respecte l'API et l'accent final.",
+      "Écrire en 200 mots la scène où un caravanier prononce Havûsi pour la première fois.",
+      "Dresser une liste des sons interdits et l'afficher comme charte sonore du livre.",
+      "Transformer la phrase test en refrain de quatre mesures, à voix seule."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "L'inventaire des sons : API et sensations",
+     "objectif": "Produire environ 3 500 mots pour dresser l'inventaire Havûsi en API, décrire chaque son par son geste articulatoire et son effet chanté.",
+     "sections": [
+      "Voyelles longues et sombres: [uː], [oː], [ɑː], [ɛː]",
+      "Voyelles brèves d'appui: [a], [i], [e], [o], [u]",
+      "Fricatives et sifflantes: [s], [z], [h], [f], [v]",
+      "Nasales et liquides: [m], [n], [l], [r]",
+      "Ce qui est exclu: occlusives dures, diphtongues, groupes lourds",
+      "Tableau de lecture API: symbole, geste, image, usage chanté",
+      "Équilibre des timbres: alterner sombre et sifflé"
+     ],
+     "exercices": [
+      "Lire à voix haute dix paires minimales opposant [uː] et [u], [s] et [z], [f] et [v].",
+      "Construire un tableau API personnel avec un geste et une image pour chaque phonème.",
+      "Écrire 150 mots sur la sensation du son [h] dans une dune au levé du jour.",
+      "Corriger une liste de mots proposés qui introduisent des sons interdits."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "La syllabe ouverte et le mot qui s'étire",
+     "objectif": "Produire environ 3 500 mots pour fixer les types de syllabes Havûsi et expliquer comment le mot s'étire sans perdre sa clarté.",
+     "sections": [
+      "Types de syllabes admis: V, Vː, CV, CVː",
+      "La coda réduite: nasale finale [m] ou [n] seulement",
+      "Pourquoi la voyelle longue porte le chant",
+      "Allongement expressif et allongement grammatical",
+      "Couper un mot en syllabes sans casser le souffle",
+      "Du monosyllabe long au tétrasyllabe caravanier",
+      "Tests de prononciation: faire tenir une syllabe sur deux temps"
+     ],
+     "exercices": [
+      "Découper vingt mots Havûsi en syllabes et placer la longueur.",
+      "Composer cinq mots nouveaux uniquement en CVː.",
+      "Réécrire une phrase en remplaçant les codas dures par des finales ouvertes.",
+      "Noter sur une portée inventive où le souffle doit se renouveler."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "L'accent sur la dernière syllabe",
+     "objectif": "Produire environ 3 500 mots pour imposer l'accent final comme règle absolue, y compris après dérivation et composition.",
+     "sections": [
+      "Règle d'or: accent final, toujours, même après dérivation",
+      "Écrire l'accent: apostrophe API et signe conventionnel du livre",
+      "Accent et respiration: la finale comme point d'arrivée",
+      "Conséquences sur la rime: rimes féminines, rimes ouvertes",
+      "Déplacements interdits et erreurs fréquentes",
+      "Accent dans les composés: un seul accent, à la fin du composé",
+      "L'accent comme dramaturgie: suspendre puis résoudre"
+     ],
+     "exercices": [
+      "Placer l'accent API sur trente formes, y compris des pluriels et des composés.",
+      "Composer six rimes ouvertes qui respectent l'accent final.",
+      "Réécrire trois phrases en français pour imiter la chute Havûsi.",
+      "Diriger un exercice de chœur imaginaire: tutti sur la dernière syllabe."
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Respiration, mètre et première mélodie",
+     "objectif": "Produire environ 3 500 mots pour relier souffle, mètre et mélodie, et préparer la phrase Havûsi à devenir refrain.",
+     "sections": [
+      "Le souffle comme unité de mesure",
+      "Compter les syllabes longues plutôt que les battements",
+      "Césure après les particules, jamais avant le verbe",
+      "Formes de base: quatrain soufflé, sextine courte, refrain ouvert",
+      "Passage de la phrase parlée à la phrase chantée",
+      "Noter un canevas vocal sans solfège: montée, plateau, chute",
+      "Garder la même voix d'un chapitre à l'autre"
+     ],
+     "exercices": [
+      "Marquer les respirations dans un paragraphe de douze phrases Havûsi.",
+      "Écrire un canevas vocal pour une phrase de huit syllabes.",
+      "Adapter une phrase du chapitre 1 en trois mètres différents.",
+      "Enregistrer mentalement une boucle de quatre souffles et la décrire."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Le lexique en caravane",
+   "chapitres": [
+    {
+     "numero": 6,
+     "titre": "Les racines du désert : quatre-vingts mots",
+     "objectif": "Produire environ 3 500 mots pour poser quatre-vingts racines Havûsi du désert, avec sens, API et premier emploi chanté.",
+     "sections": [
+      "Racine, sens noyau, extension",
+      "Sable, pierre, dune, trace",
+      "Chaleur, ombre, soif, eau rare",
+      "Espace, distance, seuil, largeur",
+      "API et prononciation: noter la longueur sans hésiter",
+      "Premiers composés: nom + nom, nom + qualité",
+      "Comment un mot entre dans le lexique définitif"
+     ],
+     "exercices": [
+      "Remplir un tableau de 80 entrées avec colonnes mot, API, sens, exemple court.",
+      "Créer dix dérivés à partir de cinq racines sable.",
+      "Écrire un couplet de quatre lignes avec six mots du chapitre.",
+      "Vérifier que chaque mot se chante sur une finale accentuée."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Vent, sable et nuit claire : soixante-quinze mots",
+     "objectif": "Produire environ 3 500 mots pour enrichir le lexique de soixante-quinze mots du vent, du sable et de la nuit, tous transcrits en API.",
+     "sections": [
+      "Le vent comme verbe et comme nom",
+      "Siffler, souffler, tourner: famille [s] [z] [h] [f] [v]",
+      "Étoiles, ciel, clarté, poussière lumineuse",
+      "Nuit, veille, silence, inscription",
+      "Mots longs pour les grands espaces",
+      "Oppositions utiles: proche et lointain, sec et humide, plein et vide",
+      "Tableau API complet de la tranche"
+     ],
+     "exercices": [
+      "Classer 75 mots en trois familles sonores et expliquer le classement.",
+      "Écrire douze paires de contraste avec traduction.",
+      "Composer une phrase de huit mots où [s] et [v] alternent.",
+      "Corriger les transcriptions API d'une liste fournie."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Caravane, route et charge : soixante-quinze mots",
+     "objectif": "Produire environ 3 500 mots pour constituer soixante-quinze mots de la caravane, de la route et du partage de la charge.",
+     "sections": [
+      "La bête, la selle, la corde, le pas",
+      "Le convoi, la file, l'étape, le départ",
+      "Charger, décharger, répartir, attendre",
+      "Guide, repère, piste, croisement",
+      "Hiérarchie des mots: du geste au convoi",
+      "Dérivation par suffixe d'agent et d'outil",
+      "Tableau API complet de la tranche"
+     ],
+     "exercices": [
+      "Construire une mini-scène de départ avec quinze mots de la tranche.",
+      "Former dix noms d'agent selon la règle du chapitre.",
+      "Écrire un refrain de quatre lignes sur le pas cadencé.",
+      "Tester la phrase à voix haute sur un tempo lent."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Hospitalité, feu et partage : soixante-dix mots",
+     "objectif": "Produire environ 3 500 mots pour rassembler soixante-dix mots de l'accueil, du feu et du partage, avec formules de politesse Havûsi.",
+     "sections": [
+      "Accueillir, entrer, s'asseoir, rester",
+      "Eau offerte, pain, sel, fruit sec",
+      "Feu, braise, lumière, chaleur donnée",
+      "Hôte, visiteur, compagnon, étranger devenu proche",
+      "Politesse Havûsi: formules courtes et finales ouvertes",
+      "Mots de promesse et de confiance",
+      "Tableau API complet de la tranche"
+     ],
+     "exercices": [
+      "Écrire une scène d'accueil de 180 mots avec dix mots de la tranche.",
+      "Composer trois formules de politesse et les transcrire en API.",
+      "Transformer une formule en couplet de deux lignes.",
+      "Vérifier qu'aucun personnage n'est mineur ni célèbre."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Le lexique général : trois cents mots en tableau",
+     "objectif": "Produire environ 3 500 mots pour réunir les trois cents mots Havûsi en un tableau complet, avec API, sens et index inverse.",
+     "sections": [
+      "Convention du tableau: orthographe, API, sens, famille",
+      "Tranche A: 1-100, désert et espace",
+      "Tranche B: 101-175, vent et nuit",
+      "Tranche C: 176-250, caravane et route",
+      "Tranche D: 251-300, hospitalité et feu",
+      "Index inverse français-Havûsi",
+      "Règle de mise à jour: ajouter sans casser l'ancien"
+     ],
+     "exercices": [
+      "Recopier dix entrées de chaque tranche dans un carnet de chant.",
+      "Tirer au sort vingt mots et les employer en dix phrases.",
+      "Repérer trois familles de dérivation et les relier.",
+      "Signer une charte d'usage: tout mot chanté doit être ici ou dérivé."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Grammaire chantable",
+   "chapitres": [
+    {
+     "numero": 11,
+     "titre": "Ordre des mots : le verbe arrive en dernier",
+     "objectif": "Produire environ 3 500 mots pour fixer l'ordre Sujet-Complément-Verbe et montrer comment la finale verbale porte l'accent et le sens.",
+     "sections": [
+      "Choix du SOV et raisons musicales",
+      "Groupe sujet: nom, qualité, déterminant",
+      "Groupe complément: destination, temps, manière",
+      "Verbe final: accord avec le dernier souffle",
+      "Phrase courte, phrase longue, phrase étirée",
+      "Variantes poétiques autorisées et bornes",
+      "Exemple commenté du chapitre 6 au chapitre 11"
+     ],
+     "exercices": [
+      "Réécrire quinze phrases en SOV et placer l'accent API.",
+      "Composer cinq phrases avec complément de destination.",
+      "Écrire une strophe où le verbe ferme chaque ligne.",
+      "Expliquer pourquoi une variante proposée est interdite."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Temps et aspect : trois particules, zéro irrégularité",
+     "objectif": "Produire environ 3 500 mots pour établir un système de temps et d'aspect entièrement régulier, adapté à la ligne vocale.",
+     "sections": [
+      "Particule de présent: l'action tient dans le souffle",
+      "Particule de passé: la trace reste",
+      "Particule de futur: la route ouverte",
+      "Aspect duratif par allongement du verbe",
+      "Aspect ponctuel par voyelle brève initiale",
+      "Négation du temps sans négation de l'action",
+      "Tableau de conjugaison chantable"
+     ],
+     "exercices": [
+      "Conjuguer six verbes aux trois temps avec API.",
+      "Transformer un récit au passé en scène au présent.",
+      "Écrire un refrain qui alterne futur et présent.",
+      "Vérifier l'absence d'exception dans dix formes."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Pluriel et nombre : l'allongement puis le suffixe",
+     "objectif": "Produire environ 3 500 mots pour codifier le pluriel Havûsi par allongement final et suffixe -mi, sans déplacer l'accent.",
+     "sections": [
+      "Règle unique: allonger la dernière voyelle, ajouter -mi",
+      "Accent final maintenu sur -mi",
+      "Pluriel des noms, des qualités, des verbes d'agent",
+      "Dualité de perception: deux, quelques, beaucoup",
+      "Collectifs sans mot nouveau",
+      "Pluriel dans les refrains: élargir le chœur",
+      "Erreurs à corriger avant l'impression"
+     ],
+     "exercices": [
+      "Former le pluriel de trente mots du lexique.",
+      "Écrire six lignes où le pluriel change l'image.",
+      "Composer un appel de chœur avec -mi en finale.",
+      "Comparer deux versions, une avec collectif, une avec pluriel."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Possession et relation : le proche, le dormant, l'étranger",
+     "objectif": "Produire environ 3 500 mots pour décrire les suffixes de possession et les relations de soin dans la grammaire Havûsi.",
+     "sections": [
+      "Suffixes personnels et leur API",
+      "Possession du nom: mon feu, ton pas, sa route",
+      "Possession du verbe: ce qui m'arrive",
+      "Relation d'appartenance et relation de soin",
+      "Le possessif dans les formules d'hospitalité",
+      "Éviter l'ambiguïté par le complément précis",
+      "Tableau complet des personnes"
+     ],
+     "exercices": [
+      "Écrire les six personnes possessives pour dix noms.",
+      "Traduire en Havûsi trois phrases de possession.",
+      "Composer une offrande en quatre lignes.",
+      "Corriger une phrase où le possessif déplace l'accent."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Négation et questions : dire l'absence, ouvrir l'attente",
+     "objectif": "Produire environ 3 500 mots pour régler la négation et l'interrogation avec la même simplicité que le reste de la grammaire.",
+     "sections": [
+      "Particule de négation zâ et place devant le verbe",
+      "Nier un nom, nier un mouvement, nier un temps",
+      "Double négation interdite, clarté prioritaire",
+      "Question ouverte par fû en tête",
+      "Question fermée par élévation de la dernière voyelle",
+      "Réponses courtes: formules Havûsi dédiées",
+      "Négation et question dans le dialogue de caravane"
+     ],
+     "exercices": [
+      "Transformer douze affirmations en négations.",
+      "Écrire huit questions à un guide nocturne.",
+      "Composer un échange de quatre répliques.",
+      "Vérifier que la question garde l'accent final."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Forger et chanter",
+   "chapitres": [
+    {
+     "numero": 16,
+     "titre": "Former de nouveaux mots sans trahir la langue",
+     "objectif": "Produire environ 3 500 mots pour exposer les règles de dérivation Havûsi et garantir que tout mot nouveau reste chantable et prévisible.",
+     "sections": [
+      "Les quatre procédés: composition, suffixe, allongement, redoublement",
+      "Composés nom + nom: le sens se spécialise",
+      "Suffixes d'agent, d'outil, de lieu",
+      "Redoublement vocalique pour l'intensité",
+      "Emprunt interne: aucun apport externe",
+      "Critères d'acceptation: chantable, court, prévisible",
+      "Registre des mots déjà formés"
+     ],
+     "exercices": [
+      "Créer vingt mots nouveaux à partir de dix racines du lexique.",
+      "Justifier chaque création en une phrase.",
+      "Intégrer cinq créations dans un couplet.",
+      "Refuser trois créations trop longues et proposer des alternatives."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Métrique Havûsi : longues, césures, refrains",
+     "objectif": "Produire environ 3 500 mots pour établir une métrique fondée sur les voyelles longues, la césure et la finalité du refrain.",
+     "sections": [
+      "Compter les voyelles longues comme deux temps",
+      "Mesures type: 4, 6, 8 souffles",
+      "Césure après le complément, jamais dans le verbe",
+      "Rime ouverte et assonance sombre",
+      "Refrain fixe, couplets variables",
+      "Étirement final sur la dernière syllabe",
+      "Tableau des mètres employés dans les trente chansons"
+     ],
+     "exercices": [
+      "Scanner huit phrases Havûsi en longues et brèves.",
+      "Écrire trois refrains de mesure différente.",
+      "Ajuster une strophe pour respecter la césure.",
+      "Chanter la même ligne sur deux tempos."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Timbre et générateur : décrire le son sans recopier",
+     "objectif": "Produire environ 3 500 mots pour apprendre à décrire le son des chansons Havûsi à un générateur de musique, avec un prompt négatif sûr.",
+     "sections": [
+      "Vocabulaire du timbre: voile, cuivre, sable, nuit",
+      "Prompt positif: instruments, espace, respiration",
+      "Prompt négatif: pas de marque, pas de voix d'artiste existant",
+      "Tempi lents et moyens: 62 à 104 pulsations",
+      "Structures utilisables: couplet-refrain, boucle, traversée",
+      "Éviter le pastiche: rester dans l'invention",
+      "Fiche type du recueil Babel"
+     ],
+     "exercices": [
+      "Rédiger cinq prompts positifs pour cinq thèmes.",
+      "Rédiger cinq prompts négatifs conformes à la consigne.",
+      "Décrire un timbre en 80 mots sans adjectif générique.",
+      "Comparer deux descriptions et choisir la plus originale."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "La fiche chanson Babel : trente entrées, une seule règle",
+     "objectif": "Produire environ 3 500 mots pour codifier la fiche de chaque chanson: titre, thème, style, tempo, structure, prompt, prompt négatif, deux phrases Havûsi avec API et traduction, paroles françaises.",
+     "sections": [
+      "Anatomie de la fiche et ordre des champs",
+      "Les deux phrases accrocheuses: fonction et longueur",
+      "API, traduction, prononciation: trois colonnes indissociables",
+      "Le reste des paroles en français: pourquoi ce choix",
+      "Personnages adultes fictifs, aucun mineur ni célébrité",
+      "Numérotation 1 à 30 et répartition des thèmes",
+      "Grille de contrôle finale avant intégration au recueil"
+     ],
+     "exercices": [
+      "Remplir une fiche vide avec les douze champs imposés.",
+      "Écrire dix paires de phrases Havûsi avec traduction et API.",
+      "Vérifier trente fiches pour la présence du prompt négatif.",
+      "Corriger une fiche où un mot n'est pas au lexique."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Trente chansons Havûsi",
+   "chapitres": [
+    {
+     "numero": 20,
+     "titre": "Chansons du désert, 1 à 6",
+     "objectif": "Produire environ 3 500 mots pour six fiches originales sur le désert, chacune avec deux phrases Havûsi API et traduction, et des paroles françaises.",
+     "sections": [
+      "1. Seuil du sable — lever du jour et décision",
+      "2. La dune qui respire — marche lente",
+      "3. Pierre sans ombre — midi et retenue",
+      "4. Le lit du vent — soir et empreinte",
+      "5. Sillage derrière soi — mémoire du pas",
+      "6. Désert sans borne — ouverture du recueil",
+      "Atelier de cohérence: vérifier les six fiches"
+     ],
+     "exercices": [
+      "Écrire les six titres, thèmes, styles et tempi.",
+      "Composer les douze phrases Havûsi avec API et traduction.",
+      "Rédiger les paroles françaises de chaque chanson.",
+      "Contrôler que chaque mot employé est au lexique ou dérivé."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Chansons de caravane, 7 à 12",
+     "objectif": "Produire environ 3 500 mots pour six fiches originales sur la caravane, la route et la charge, fidèles au modèle Babel.",
+     "sections": [
+      "7. La corde et le pas — départ",
+      "8. File dans la poussière — convoi",
+      "9. Le guide qui ne parle pas — repère",
+      "10. Charge légère — partage du fardeau",
+      "11. Étape au creux — halte",
+      "12. La caravane se souvient — arrivée différée",
+      "Atelier de dérivation: noms d'agent et d'outil en chanson"
+     ],
+     "exercices": [
+      "Écrire les six fiches avec structure et description de style.",
+      "Composer les douze phrases accrocheuses en Havûsi.",
+      "Rédiger les paroles françaises en gardant des personnages adultes.",
+      "Vérifier la présence du prompt négatif sur chaque fiche."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Chansons du vent, 13 à 18",
+     "objectif": "Produire environ 3 500 mots pour six fiches originales centrées sur [s], [z], [h], [f] et [v], avec transcription API systématique.",
+     "sections": [
+      "13. Souffle premier — [h] initial",
+      "14. Sifflée [s] — crête de dune",
+      "15. Réponse [z] — vibration du camp",
+      "16. Fente [f] — porte entrouverte",
+      "17. Voile [v] — drap tendu",
+      "18. Vent qui nomme — la langue s'envole",
+      "Atelier phonétique: réécouter les fricatives"
+     ],
+     "exercices": [
+      "Écrire les six fiches en choisissant un tempo adapté au souffle.",
+      "Composer les douze phrases Havûsi avec API et traduction.",
+      "Rédiger les paroles françaises en images concrètes.",
+      "Tester la prononciation des fricatives à voix haute."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Chansons d'étoiles et de nuit, 19 à 24",
+     "objectif": "Produire environ 3 500 mots pour six fiches originales sur la nuit, les étoiles et la veille, en maintenant l'accent final des refrains.",
+     "sections": [
+      "19. Nuit sans bord — premier regard",
+      "20. Étoile basse — direction",
+      "21. La voie pâle — chemin du ciel",
+      "22. Veille du feu — deux adultes parlent",
+      "23. Silence compté — respiration",
+      "24. Aube étoilée — passage au jour",
+      "Atelier d'accent: refrains tenus sur la finale"
+     ],
+     "exercices": [
+      "Écrire les six fiches avec description de style pour générateur.",
+      "Composer les douze phrases Havûsi avec API et traduction.",
+      "Rédiger les paroles françaises en évitant tout cliché nocturne.",
+      "Vérifier que chaque finale chantée porte l'accent."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Chansons d'hospitalité, 25 à 30 et clôture",
+     "objectif": "Produire environ 3 500 mots pour six dernières fiches sur l'accueil et le retour, puis contrôler la cohérence des trente chansons et du lexique.",
+     "sections": [
+      "25. L'étranger assis — seuil franchi",
+      "26. Eau donnée — geste simple",
+      "27. Braise commune — chaleur partagée",
+      "28. Nom demandé — politesse Havûsi",
+      "29. Promesse courte — confiance",
+      "30. Havûsi au retour — chant final",
+      "Index final: lexique, dérivations, trente fiches, cohérence"
+     ],
+     "exercices": [
+      "Rédiger les six dernières fiches avec tous les champs imposés.",
+      "Écrire les douze phrases accrocheuses finales en API.",
+      "Vérifier la cohérence des trente chansons, mot pour mot.",
+      "Composer la note de clôture de 300 mots sur l'usage de Havûsi."
+     ]
+    }
+   ]
+  }
+ ]
+}
