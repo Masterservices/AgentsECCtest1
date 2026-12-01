@@ -61,17 +61,20 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <header>
     <a class="retour" href="https://claude.ai/artifact/FueMjt28gS5n3abhCAwWVd">← Toutes les éditions</a>
     <h1>Le meilleur du catalogue</h1>
-    <p>Les livres relus en entier et notés au moins 16 sur 20, départagés par cinq notes mesurées sur leur texte : cohérence, fiabilité (risque d'hallucination), utilité, innovation et philosophie. La note d'excellence est la moyenne des six. Chaque livre se télécharge en PDF.</p>
+    <p>Les livres relus en entier et notés au moins 16 sur 20, départagés par sept notes mesurées sur leur texte : cohérence, fiabilité (risque d'hallucination), utilité, innovation, imaginaire, réel et logique structurée. La note d'excellence est la moyenne des huit. Chaque livre se télécharge en PDF.</p>
     <div class="chiffres" id="chiffres"></div>
   </header>
-  <div class="outils"><label for="tri">Classer par</label><select id="tri"><option value="exc">Note d'excellence</option><option value="n">Note de relecture</option><option value="coh">Cohérence</option><option value="fia">Fiabilité</option><option value="uti">Utilité</option><option value="inn">Innovation</option><option value="phi">Philosophie</option></select></div>
+  <div class="outils"><label for="tri">Classer par</label><select id="tri"><option value="exc">Note d'excellence</option><option value="n">Note de relecture</option><option value="coh">Cohérence</option><option value="fia">Fiabilité</option><option value="uti">Utilité</option><option value="inn">Innovation</option><option value="ima">Imaginaire</option><option value="ree">Réel</option><option value="log">Logique structurée</option></select></div>
   <details class="methode"><summary>Comment les notes sont calculées</summary>
     <p><b>Relecture</b> : la note sur 20 donnée en relisant le livre entier.</p>
     <p><b>Cohérence</b> : chapitres complets (aucune fin coupée), sections du plan bien traitées, peu de phrases répétées, longueur régulière des chapitres.</p>
     <p><b>Fiabilité</b> : calculs recalculés et justes (ou corrigés), peu de pourcentages attribués à « une étude » ou à « des chercheurs » sans source précise, peu d'erreurs de bibliographie trouvées en relecture (toutes corrigées depuis ; une erreur d'auteur pèse plus qu'une date). Un livre sans calcul reçoit 85 % de cette part, faute de rien à vérifier.</p>
     <p><b>Utilité</b> : densité d'éléments prêts à servir pour 10 000 mots (exercices, listes à cocher, tableaux, étapes numérotées, exemples, prompts, formules), comparée aux livres de cette sélection. Un livre narratif y a mécaniquement moins.</p>
     <p><b>Innovation</b> : part du vocabulaire propre au livre, absent des autres livres du catalogue, et densité des notions nouvelles qu'il nomme lui-même (méthodes, règles, modèles mis en gras).</p>
-    <p><b>Philosophie</b> : mesure l'équilibre, pas la quantité. L'indice combine le vocabulaire de la réflexion (sens, éthique, liberté, limite…), les questions posées et les penseurs cités. La note monte jusqu'au niveau des trois quarts de la sélection, puis baisse : trop de philosophie sans raisonnement trahit un manque de logique. La baisse est deux fois plus rapide quand le livre emploie peu de liens logiques (donc, parce que, par conséquent, si… alors).</p>
+    <p><b>Imaginaire</b> : place de la fiction et de l'image dans le texte : mises en situation (« imaginez… », « comme si… »), personnages, créatures, mondes et langues inventés, dialogues, chants et poèmes.</p>
+    <p><b>Réel</b> : ancrage dans le monde vérifiable : mesures avec leurs unités (y compris dans les formules), dates, montants, et auteurs réels de la bibliographie cités dans le texte.</p>
+    <p><b>Logique structurée</b> : liens de raisonnement (donc, parce que, par conséquent, si… alors), titres de sections, étapes numérotées, tableaux, définitions et récapitulatifs.</p>
+    <p>Imaginaire et réel ne s'opposent pas : un livre peut être fort sur les deux. Comme la note d'excellence fait la moyenne des huit notes, elle favorise les livres qui allient les deux, avec une logique solide.</p>
     <p>Ces notes sont des mesures automatiques sur le texte : elles départagent des livres déjà bons, elles ne remplacent pas la relecture. Un astérisque marque une note estimée en relecture, quand la mesure ne s'applique pas (paroles de chansons en écriture arabe).</p>
   </details>
   <main id="niveaux"></main>
@@ -86,7 +89,7 @@ const fmt = (n) => Number(n).toLocaleString("fr-FR");
 let downloads = null;
 const v = (x) => x == null ? "–" : String(x).replace(".", ",");
 document.getElementById("chiffres").innerHTML = `<span><b>${LIVRES.length}</b>livres</span><span><b>${v(Math.max(...LIVRES.map((l) => l.exc || 0)))}</b>meilleure note d'excellence</span><span><b>${new Set(LIVRES.map((l) => l.e)).size}</b>éditions représentées</span><span><b>${fmt(LIVRES.reduce((a, l) => a + (l.p || 0), 0))}</b>pages</span>`;
-const LIB = { exc: "Note d'excellence", n: "Note de relecture", coh: "Cohérence", fia: "Fiabilité", uti: "Utilité", inn: "Innovation", phi: "Philosophie" };
+const LIB = { exc: "Note d'excellence", n: "Note de relecture", coh: "Cohérence", fia: "Fiabilité", uti: "Utilité", inn: "Innovation", ima: "Imaginaire", ree: "Réel", log: "Logique structurée" };
 const barre = (k, l) => `<span class="n">${k === "n" ? "Relecture" : LIB[k]}<b>${v(l[k])}${(l.est || []).includes(k) ? "*" : ""}</b><i style="--w:${l[k] == null ? 0 : l[k] * 5}%"></i></span>`;
 function render() {
   const k = document.getElementById("tri").value;
@@ -94,7 +97,7 @@ function render() {
   document.getElementById("niveaux").innerHTML = `<section class="niveau"><h2>Classement par ${LIB[k].toLowerCase()}</h2><ol>${ls.map((l, i) => `
       <li class="${i < 3 ? "or" : ""}"><span class="rang">${i + 1}</span><span class="note">${v(l[k])}<small>/20</small></span>
         <div><div class="titre">${esc(l.t)}</div><div class="sous">${esc(l.s)}</div><div class="meta"><b>${esc(l.e)}</b> · ${l.p} pages</div>
-          <div class="notes">${["n", "coh", "fia", "uti", "inn", "phi"].filter((x) => x !== k).concat(k === "exc" ? [] : ["exc"]).map((x) => barre(x, l)).join("")}</div></div>
+          <div class="notes">${["n", "coh", "fia", "uti", "inn", "ima", "ree", "log"].filter((x) => x !== k).concat(k === "exc" ? [] : ["exc"]).map((x) => barre(x, l)).join("")}</div></div>
         <div class="act"><button type="button" data-r="${l.r}" aria-label="Télécharger ${esc(l.t)}">${ICON}PDF</button><div class="st" id="st-${l.r}" role="status">${downloads ? "" : "Ouvrez la page sur claude.ai pour télécharger."}</div></div>
       </li>`).join("")}</ol></section>`;
 }

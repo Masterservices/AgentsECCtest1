@@ -24,7 +24,7 @@ LEVES = {'richesse-definitive'}   # 0,99^365 = 0,0255, arrondi à 0,03 dans le t
 
 HORS_TEXTE = {'choeur-rap-de-tunis-100'}
 # Notes estimées en relecture, faute de mesure applicable (paroles en écriture arabe, usage unique)
-ESTIME = {'choeur-rap-de-tunis-100': dict(uti=15.0, inn=12.0, phi=6.0)}
+ESTIME = {'choeur-rap-de-tunis-100': dict(uti=15.0, inn=12.0, ima=13.0, ree=14.0, log=12.0)}
 AUTRES = {'architecture-de-la-richesse': '/home/user/agentsecctest1/livre-millionnaire'}
 def source(s):
     """Retourne (textes par fichier, plan, dossier des chapitres) pour un livre."""
@@ -91,10 +91,19 @@ def mesure(x):
     vocab = len(PHILO.findall(sans_code)) / (mots / 10000)
     questions = len(re.findall(r"[^?\n]{15,}\?", sans_code)) / (mots / 10000)
     logique = len(LOGIQUE.findall(sans_code)) / (mots / 10000)
-    brut = dict(propre=propre, gras=gras, penseurs=penseurs, vocab=vocab, questions=questions, logique=logique)
+    dk = mots / 10000
+    imag = (len(IMAG.findall(sans_code)) + len(re.findall(r"\bcomme si\b", sans_code, re.I)) + len(re.findall(r"^\s*[—–]\s+[A-ZÀ-Ý]", sans_code, re.M))) / dk
+    auteurs = [a.split()[-1] for b in (plan or {}).get('bibliographie', []) for a in re.split(r",| et ", b.get('auteur', '')) if a.strip()]
+    cites = sum(sans_code.count(a) for a in set(auteurs) if len(a) > 3)
+    reel = (len(MESURE.findall(sans_code)) + len(re.findall(r"\\(?:text|mathrm)\{\s*(?:mm|cm|m|km|g|kg|N|Pa|W|kW|V|A|Hz|s|ms|J|K|°C|rad)\s*\}", sans_code)) + len(re.findall(r"\b(1[5-9]\d\d|20[0-2]\d)\b", sans_code)) + 3 * cites) / dk
+    struct = (len(re.findall(r"^#{2,4} ", tout, re.M)) + len(re.findall(r"^\s*\d+[.)]\s+\S", tout, re.M)) + len(re.findall(r"^\|.*\|\s*$", tout, re.M)) / 3
+              + len(re.findall(r"\b(on appelle|se définit|définition|à retenir|en résumé|récapitul|autrement dit)\b", sans_code, re.I))) / dk
+    brut = dict(propre=propre, gras=gras, penseurs=penseurs, vocab=vocab, questions=questions, logique=logique, imag=imag, reel=reel, struct=struct)
     return dict(coh=coh, fia=fia, dens=d, brut=brut, detail=dict(fins=round(fin_ok, 2), plan=round(plan_ok, 2), repetition=round(rep, 4), cv=round(cv, 2),
                 calculs=cal, stats_non_sourcees=round(stats, 2), corrections_biblio=corr))
 
+IMAG = re.compile(r"\b(imaginez|imaginons|imaginaire|figurez-vous|tel une?|telle une?|métaphore|fiction|fictif|fictive|fictifs|personnage|personnages|persona|créature|créatures|héros|héroïne|royaume|légende|légendaire|mythe|mythique|conte|magie|sortilège|rêve|songe|inventée?s?|langue inventée|monde imaginaire|univers|chant|chants|chanson|chansons|poème|poèmes|poétique|vers|rime|rimes|refrain)\b", re.I)
+MESURE = re.compile(r"\b\d+(?:[.,]\d+)?\s?(mm|cm|m|km|g|kg|t|l|ml|€|\$|%|°|W|kW|V|A|Hz|h|min|s|ms|Mo|Go|bpm|ans|mois|jours|N|Pa|bar)\b")
 LOGIQUE = re.compile(r"\b(donc|parce que|parce qu'|car|ainsi|par conséquent|c'est pourquoi|puisque|d'où|en effet|il s'ensuit|autrement dit)\b|\bsi\b[^.?!\n]{3,90}\balors\b", re.I)
 PENSEURS = re.compile(r"\b(Aristote|Platon|Socrate|Héraclite|Épicure|Sénèque|Épictète|Marc Aurèle|Lucrèce|Montaigne|Pascal|Descartes|Spinoza|Leibniz|Kant|Hegel|Rousseau|Voltaire|Diderot|Hume|Locke|Nietzsche|Schopenhauer|Kierkegaard|Bergson|Husserl|Heidegger|Sartre|Camus|Beauvoir|Arendt|Simone Weil|Merleau-Ponty|Ricœur|Ricoeur|Lévinas|Levinas|Foucault|Deleuze|Simondon|Bachelard|Canguilhem|Wittgenstein|Popper|Kuhn|Jonas|Illich|Ellul|Morin|Serres|Confucius|Lao[- ]?Tseu|Bouddha|Averroès|Avicenne|Ibn Khaldoun|Thoreau|Emerson|Dewey|William James|Taleb|Bateson|Aristotle|Seneca)\b")
 PHILO = re.compile(r"\b(sens|éthique|morale|liberté|vérité|valeur|valeurs|responsabilité|sagesse|conscience|doute|limite|limites|finitude|justice|dignité|vertu|bonheur|existence|humilité|prudence|consentement|attention|temps vécu|pourquoi)\b", re.I)
@@ -117,35 +126,29 @@ for m in ok:
     m['uti'] = 20 * sum(POIDS[k] * min(1, m['dens'][k] / ref[k]) for k in POIDS)
 def plaf(k):   # référence = 80e centile de la sélection
     return sorted(m['brut'][k] for m in ok)[int(.8 * (len(ok) - 1))] or 1
-RB = {k: plaf(k) for k in ['propre', 'gras', 'penseurs', 'vocab', 'questions']}
+RB = {k: plaf(k) for k in ['propre', 'gras', 'penseurs', 'vocab', 'questions', 'logique', 'imag', 'reel', 'struct']}
 q = lambda m, k: min(1, m['brut'][k] / RB[k])
 import statistics
 med = {k: statistics.median(m['brut'][k] for m in ok) or 1 for k in ['vocab', 'questions', 'logique']}
 for m in ok:
     m['inn'] = 20 * (0.6 * q(m, 'propre') + 0.4 * q(m, 'gras'))
-    b = m['brut']   # indice philosophique : 1 = niveau médian de la sélection
-    m['pidx'] = 0.45 * b['vocab'] / med['vocab'] + 0.35 * b['questions'] / med['questions'] + 0.2 * min(1, b['penseurs'])
-OPT = sorted(m['pidx'] for m in ok)[int(.75 * (len(ok) - 1))]
-for m in ok:
-    p = m['pidx']
-    if p <= OPT: m['phi'] = 20 * p / OPT
-    else:   # trop de philosophie : la note baisse, deux fois plus vite si le raisonnement logique est rare
-        lent = m['brut']['logique'] >= med['logique']
-        m['phi'] = 20 * max(0, 1 - (p - OPT) / OPT * (0.75 if lent else 1.5))
+    m['ima'] = 20 * q(m, 'imag')
+    m['ree'] = 20 * q(m, 'reel')
+    m['log'] = 20 * (0.55 * q(m, 'logique') + 0.45 * q(m, 'struct'))
 for x in L:
     m = M[x['slug']]
     if m:
-        x.update(coh=round(m['coh'], 1), fia=round(m['fia'], 1), uti=round(m['uti'], 1), inn=round(m['inn'], 1), phi=round(m['phi'], 1),
+        x.update(coh=round(m['coh'], 1), fia=round(m['fia'], 1), uti=round(m['uti'], 1), inn=round(m['inn'], 1), ima=round(m['ima'], 1), ree=round(m['ree'], 1), log=round(m['log'], 1),
                  detail=dict(m['detail'], **{k: round(v, 3) for k, v in m['brut'].items()}))
         if x['slug'] in HORS_TEXTE:   # recueil de chansons en écriture arabe : utilité, innovation, philosophie non mesurables
             x.update(ESTIME[x['slug']]); x['estime'] = sorted(ESTIME[x['slug']])
-        notes_ok = [x[k] for k in ['note', 'coh', 'fia', 'uti', 'inn', 'phi'] if x[k] is not None]
+        notes_ok = [x[k] for k in ['note', 'coh', 'fia', 'uti', 'inn', 'ima', 'ree', 'log'] if x[k] is not None]
         x['exc'] = round(sum(notes_ok) / len(notes_ok), 1)
     else:
-        x.update(coh=None, fia=None, uti=None, inn=None, phi=None, exc=None)
+        x.update(coh=None, fia=None, uti=None, inn=None, ima=None, ree=None, log=None, exc=None)
 json.dump(L, open(P + '/selection/livres.json', 'w'), ensure_ascii=False, indent=0)
 for x in sorted(L, key=lambda x: -(x['exc'] or 0))[:15]:
     print(x['exc'], x['note'], x['coh'], x['fia'], x['uti'], x['slug'], x.get('detail'))
 v = [x for x in L if x['exc']]
-for k in ['coh', 'fia', 'uti', 'inn', 'phi', 'exc']:
+for k in ['coh', 'fia', 'uti', 'inn', 'ima', 'ree', 'log', 'exc']:
     a = [x[k] for x in v if x[k] is not None]; print(k, 'min', min(a), 'max', max(a), 'moy', round(sum(a) / len(a), 1))
