@@ -56,6 +56,11 @@ details.methode p{margin:8px 0 0;color:var(--muted)}
 details.methode b{color:var(--ink)}
 .lien{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;text-align:right;max-width:16ch}
 .lien:hover{text-decoration:underline}
+.par-ed{display:grid;gap:4px}
+.intro-ped{margin:0 0 10px;color:var(--muted);font-size:15px}
+#parEdition li{grid-template-columns:minmax(0,11em) 64px minmax(0,1fr) auto}
+.ped-e{font-weight:600;font-size:15px}
+@media(max-width:640px){#parEdition li{grid-template-columns:minmax(0,1fr) 56px}#parEdition li>div{grid-column:1/-1}}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:640px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}li{grid-template-columns:34px 58px minmax(0,1fr)}.act{grid-column:3;justify-items:start}.st{text-align:left}.note{font-size:22px}}
 </style>
@@ -66,6 +71,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <p>Tous les livres du catalogue, classés par leur note d'excellence : la moyenne de la note de relecture et de sept notes mesurées sur le texte (cohérence, fiabilité, utilité, innovation, imaginaire, réel, logique structurée). Les livres relus et notés 16 ou plus se téléchargent ici ; les autres s'ouvrent dans leur bibliothèque.</p>
     <div class="chiffres" id="chiffres"></div>
   </header>
+  <section class="par-ed" aria-labelledby="t-ped"><h2 id="t-ped">Le meilleur de chaque édition</h2><p class="intro-ped">Le livre de meilleure note d'excellence dans chacune des seize bibliothèques.</p><ol id="parEdition"></ol></section>
   <div class="outils"><label for="vue">Afficher</label><select id="vue"><option value="tous">Tous les livres</option><option value="sel">Les meilleurs relus, PDF ici</option></select><label for="tri">Classer par</label><select id="tri"><option value="exc">Note d'excellence</option><option value="n">Note de relecture</option><option value="coh">Cohérence</option><option value="fia">Fiabilité</option><option value="uti">Utilité</option><option value="inn">Innovation</option><option value="ima">Imaginaire</option><option value="ree">Réel</option><option value="log">Logique structurée</option></select></div>
   <details class="methode"><summary>Comment les notes sont calculées</summary>
     <p><b>Relecture</b> : la note sur 20 donnée en relisant le livre entier.</p>
@@ -106,10 +112,20 @@ function render() {
 }
 document.getElementById("tri").addEventListener("change", render);
 document.getElementById("vue").addEventListener("change", render);
+function renderParEdition() {
+  const meilleur = {};
+  LIVRES.forEach((l) => { if (l.exc != null && (!meilleur[l.e] || l.exc > meilleur[l.e].exc)) meilleur[l.e] = l; });
+  document.getElementById("parEdition").innerHTML = Object.values(meilleur).sort((a, b) => b.exc - a.exc).map((l) => `
+    <li class="or"><span class="ped-e">${esc(l.e)}</span><span class="note">${v(l.exc)}<small>/20</small></span>
+      <div><div class="titre">${esc(l.t)}</div><div class="meta">${l.n == null ? "non relu" : `relecture ${v(l.n)}/20`} · réel ${v(l.ree)} · logique ${v(l.log)} · imaginaire ${v(l.ima)}</div></div>
+      <div class="act">${l.f ? `<button type="button" data-r="${l.r}" aria-label="Télécharger ${esc(l.t)}">${ICON}PDF</button><div class="st" id="st-${l.r}-e" role="status"></div>` : `<a class="lien" href="${esc(l.lib)}">Ouvrir dans ${esc(l.e === "Bibliothèque historique" ? "la bibliothèque historique" : l.e)} →</a>`}</div>
+    </li>`).join("");
+}
+renderParEdition();
 render();
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-r]"); if (!btn) return;
-  const l = LIVRES.find((x) => x.r === +btn.dataset.r), st = document.getElementById("st-" + l.r);
+  const l = LIVRES.find((x) => x.r === +btn.dataset.r), st = btn.parentNode.querySelector(".st");
   if (!downloads) { st.textContent = "Le téléchargement n'est pas disponible dans cette vue. Ouvrez la page sur claude.ai."; return; }
   btn.disabled = true; st.textContent = "Préparation du fichier…";
   try {
@@ -123,6 +139,6 @@ document.addEventListener("click", async (e) => {
     st.textContent = c === "declined" ? "Enregistrement annulé." : c === "rate_limited" ? "Une autre demande est ouverte, réessayez." : err && err.message === "fetch" ? "Fichier introuvable, rechargez la page." : "Le téléchargement n'a pas abouti.";
   } finally { btn.disabled = false; }
 });
-(async () => { downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; render(); })();
+(async () => { downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; renderParEdition(); render(); })();
 }
 </script>

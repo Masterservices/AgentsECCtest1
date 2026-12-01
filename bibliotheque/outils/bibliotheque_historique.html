@@ -59,6 +59,7 @@ details.toc ol { margin: 8px 0 0; padding-inline-start: 20px; font-size: .82rem;
 footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: .78rem; color: var(--muted); display: grid; gap: 4px; }
 @media (max-width: 420px) { .book { grid-template-columns: 104px minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.badge.meilleur{margin:0 6px 0 0;background:var(--accent);color:var(--accent-ink)}
 .notes8{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin:10px 0 4px;width:100%;max-width:420px;min-width:0}
 .n8{display:grid;gap:2px;font-size:.72rem;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .n8 b{color:var(--ink);font-size:.82rem;font-variant-numeric:tabular-nums}
@@ -98,6 +99,7 @@ document.getElementById("jour").innerHTML = '<option value="">Toutes les dates</
 const CLES = ["exc", "note", "coh", "fia", "uti", "inn", "ima", "ree", "log"];
 const NOMS = { exc: "Excellence", note: "Relecture", coh: "Cohérence", fia: "Fiabilité", uti: "Utilité", inn: "Innovation", ima: "Imaginaire", ree: "Réel", log: "Logique" };
 const vn = (x) => x == null ? "–" : String(x).replace(".", ",");
+const MEILLEUR = BOOKS.reduce((m, b) => (b.exc != null && (!m || b.exc > m.exc) ? b : m), null);
 const notesHTML = (b) => b.exc == null ? "" : `<div class="notes8">${CLES.filter((k) => k !== "note").map((k) => `<span class="n8${k === "exc" ? " exc" : ""}">${NOMS[k]}<b>${vn(b[k])}${(b.est || []).includes(k) ? "*" : ""}</b><i style="--w:${b[k] == null ? 0 : b[k] * 5}%"></i></span>`).join("")}</div>`;
 const TRI = { recent: (a, b) => (b.b.date || "").localeCompare(a.b.date || ""), ancien: (a, b) => (a.b.date || "").localeCompare(b.b.date || ""),
   note: (a, b) => b.b.note - a.b.note || (b.b.date || "").localeCompare(a.b.date || ""),
@@ -115,7 +117,7 @@ function render() {
       <span class="col">${b.edition ? esc(b.edition) : b.phare ? "Édition phare" : isIE(b) ? "Innovation Engine" : "Bibliothèque O. Ghorbel"}</span><span class="t">${esc(b.titre)}</span><span class="a">Oussama Ghorbel</span>
     </div>
     <div class="info">
-      <span class="eyebrow">${esc(b.theme)}${b.phare ? '<span class="badge">LIVRE PHARE</span>' : ""}${isIE(b) ? '<span class="badge">INNOVATION ENGINE</span>' : ""}</span>
+      <span class="eyebrow">${b === MEILLEUR ? '<span class="badge meilleur">MEILLEUR DE LA BIBLIOTHÈQUE</span> ' : ""}${esc(b.theme)}${b.phare ? '<span class="badge">LIVRE PHARE</span>' : ""}${isIE(b) ? '<span class="badge">INNOVATION ENGINE</span>' : ""}</span>
       <h2>${esc(b.titre)}</h2>
       <p class="sub">${esc(b.sous_titre)}</p>
       <div class="meta"><span class="star">${b.note == null ? "★ non relu" : `★ ${String(b.note).replace(".", ",")}/20 <small>${b.note_src === "relu" ? "relu" : "indice"}</small>`}</span><span>${fdate(b.date)}</span><span><b>${b.pages}</b> pages</span><span><b>${fmt(b.mots)}</b> mots</span><span><b>${b.chapitres}</b> chapitres</span></div>
