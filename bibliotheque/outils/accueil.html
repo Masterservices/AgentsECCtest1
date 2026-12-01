@@ -44,6 +44,12 @@ a.ed:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .etat.ok { color: var(--accent); }
 .etat.att { color: var(--wait); }
 .num { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.palmares{display:grid;gap:4px;background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:18px 20px;text-decoration:none}
+.palmares:hover{filter:brightness(1.08)}
+.palmares:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pal-t{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.15}
+.pal-d{font-size:.92rem;opacity:.9}
+.pal-a{font-weight:600;font-size:.9rem;margin-top:4px}
 footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: .78rem; color: var(--muted); }
 </style>
 
@@ -54,6 +60,7 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: .78rem
     <p>Chaque édition a sa propre bibliothèque. Choisissez une édition pour voir ses livres, leur note sur 20 et télécharger les PDF. La bibliothèque historique garde les livres publiés avant les éditions.</p>
     <div class="stats" id="stats"></div>
   </header>
+  <a class="palmares" href="https://claude.ai/artifact/2WoMb2HPe9RDYS4wovgvFc"><span class="pal-t">Le meilleur du catalogue</span><span class="pal-d">Les 382 livres classés par note d'excellence, avec leurs huit notes. Les meilleurs se téléchargent directement.</span><span class="pal-a">Voir le classement →</span></a>
   <section class="groupe"><h2>Les éditions</h2><p>Une série de 100 livres par édition. Une édition sans lien est en cours de production.</p><div class="etagere" id="series"></div></section>
   <section class="groupe"><h2>Collections permanentes</h2><p>Ces collections se trouvent dans la bibliothèque historique.</p><div class="etagere" id="fonds"></div></section>
   <footer>© 2026 Oussama Ghorbel. Tous droits réservés.</footer>

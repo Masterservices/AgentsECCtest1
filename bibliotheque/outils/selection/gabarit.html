@@ -54,6 +54,8 @@ details.methode{border:1px solid var(--line);border-radius:6px;padding:12px 16px
 details.methode summary{cursor:pointer;font-weight:600}
 details.methode p{margin:8px 0 0;color:var(--muted)}
 details.methode b{color:var(--ink)}
+.lien{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;text-align:right;max-width:16ch}
+.lien:hover{text-decoration:underline}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:640px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}li{grid-template-columns:34px 58px minmax(0,1fr)}.act{grid-column:3;justify-items:start}.st{text-align:left}.note{font-size:22px}}
 </style>
@@ -61,10 +63,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <header>
     <a class="retour" href="https://claude.ai/artifact/FueMjt28gS5n3abhCAwWVd">← Toutes les éditions</a>
     <h1>Le meilleur du catalogue</h1>
-    <p>Les livres relus en entier et notés au moins 16 sur 20, départagés par sept notes mesurées sur leur texte : cohérence, fiabilité (risque d'hallucination), utilité, innovation, imaginaire, réel et logique structurée. La note d'excellence est la moyenne des huit. Chaque livre se télécharge en PDF.</p>
+    <p>Tous les livres du catalogue, classés par leur note d'excellence : la moyenne de la note de relecture et de sept notes mesurées sur le texte (cohérence, fiabilité, utilité, innovation, imaginaire, réel, logique structurée). Les livres relus et notés 16 ou plus se téléchargent ici ; les autres s'ouvrent dans leur bibliothèque.</p>
     <div class="chiffres" id="chiffres"></div>
   </header>
-  <div class="outils"><label for="tri">Classer par</label><select id="tri"><option value="exc">Note d'excellence</option><option value="n">Note de relecture</option><option value="coh">Cohérence</option><option value="fia">Fiabilité</option><option value="uti">Utilité</option><option value="inn">Innovation</option><option value="ima">Imaginaire</option><option value="ree">Réel</option><option value="log">Logique structurée</option></select></div>
+  <div class="outils"><label for="vue">Afficher</label><select id="vue"><option value="tous">Tous les livres</option><option value="sel">Les meilleurs relus, PDF ici</option></select><label for="tri">Classer par</label><select id="tri"><option value="exc">Note d'excellence</option><option value="n">Note de relecture</option><option value="coh">Cohérence</option><option value="fia">Fiabilité</option><option value="uti">Utilité</option><option value="inn">Innovation</option><option value="ima">Imaginaire</option><option value="ree">Réel</option><option value="log">Logique structurée</option></select></div>
   <details class="methode"><summary>Comment les notes sont calculées</summary>
     <p><b>Relecture</b> : la note sur 20 donnée en relisant le livre entier.</p>
     <p><b>Cohérence</b> : chapitres complets (aucune fin coupée), sections du plan bien traitées, peu de phrases répétées, longueur régulière des chapitres.</p>
@@ -78,7 +80,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <p>Ces notes sont des mesures automatiques sur le texte : elles départagent des livres déjà bons, elles ne remplacent pas la relecture. Un astérisque marque une note estimée en relecture, quand la mesure ne s'applique pas (paroles de chansons en écriture arabe).</p>
   </details>
   <main id="niveaux"></main>
-  <footer>Les livres de la bibliothèque historique qui n'ont qu'un indice automatique ne sont pas retenus. © 2026 Oussama Ghorbel.</footer>
+  <footer>© 2026 Oussama Ghorbel.</footer>
 </div>
 <script>
 {
@@ -88,20 +90,22 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const fmt = (n) => Number(n).toLocaleString("fr-FR");
 let downloads = null;
 const v = (x) => x == null ? "–" : String(x).replace(".", ",");
-document.getElementById("chiffres").innerHTML = `<span><b>${LIVRES.length}</b>livres</span><span><b>${v(Math.max(...LIVRES.map((l) => l.exc || 0)))}</b>meilleure note d'excellence</span><span><b>${new Set(LIVRES.map((l) => l.e)).size}</b>éditions représentées</span><span><b>${fmt(LIVRES.reduce((a, l) => a + (l.p || 0), 0))}</b>pages</span>`;
+document.getElementById("chiffres").innerHTML = `<span><b>${LIVRES.length}</b>livres classés</span><span><b>${LIVRES.filter((l) => l.f).length}</b>téléchargeables ici</span><span><b>${v(Math.max(...LIVRES.map((l) => l.exc || 0)))}</b>meilleure note d'excellence</span><span><b>${new Set(LIVRES.map((l) => l.e)).size}</b>éditions représentées</span>`;
 const LIB = { exc: "Note d'excellence", n: "Note de relecture", coh: "Cohérence", fia: "Fiabilité", uti: "Utilité", inn: "Innovation", ima: "Imaginaire", ree: "Réel", log: "Logique structurée" };
 const barre = (k, l) => `<span class="n">${k === "n" ? "Relecture" : LIB[k]}<b>${v(l[k])}${(l.est || []).includes(k) ? "*" : ""}</b><i style="--w:${l[k] == null ? 0 : l[k] * 5}%"></i></span>`;
 function render() {
   const k = document.getElementById("tri").value;
-  const ls = [...LIVRES].sort((a, b) => (b[k] ?? -1) - (a[k] ?? -1) || (b.exc ?? -1) - (a.exc ?? -1));
-  document.getElementById("niveaux").innerHTML = `<section class="niveau"><h2>Classement par ${LIB[k].toLowerCase()}</h2><ol>${ls.map((l, i) => `
+  const vue = document.getElementById("vue").value;
+  const ls = LIVRES.filter((l) => vue === "tous" || l.f).sort((a, b) => (b[k] ?? -1) - (a[k] ?? -1) || (b.exc ?? -1) - (a.exc ?? -1));
+  document.getElementById("niveaux").innerHTML = `<section class="niveau"><h2>${vue === "tous" ? `Les ${ls.length} livres` : `Les ${ls.length} meilleurs relus`}, classés par ${LIB[k].toLowerCase()}</h2><ol>${ls.map((l, i) => `
       <li class="${i < 3 ? "or" : ""}"><span class="rang">${i + 1}</span><span class="note">${v(l[k])}<small>/20</small></span>
-        <div><div class="titre">${esc(l.t)}</div><div class="sous">${esc(l.s)}</div><div class="meta"><b>${esc(l.e)}</b> · ${l.p} pages</div>
+        <div><div class="titre">${esc(l.t)}</div><div class="sous">${esc(l.s)}</div><div class="meta"><b>${esc(l.e)}</b>${l.p ? ` · ${l.p} pages` : ""}${l.n == null ? " · non relu" : l.ns === "indice" ? " · note d'indice" : ""}</div>
           <div class="notes">${["n", "coh", "fia", "uti", "inn", "ima", "ree", "log"].filter((x) => x !== k).concat(k === "exc" ? [] : ["exc"]).map((x) => barre(x, l)).join("")}</div></div>
-        <div class="act"><button type="button" data-r="${l.r}" aria-label="Télécharger ${esc(l.t)}">${ICON}PDF</button><div class="st" id="st-${l.r}" role="status">${downloads ? "" : "Ouvrez la page sur claude.ai pour télécharger."}</div></div>
+        <div class="act">${l.f ? `<button type="button" data-r="${l.r}" aria-label="Télécharger ${esc(l.t)}">${ICON}PDF</button><div class="st" id="st-${l.r}" role="status">${downloads ? "" : "Ouvrez la page sur claude.ai pour télécharger."}</div>` : `<a class="lien" href="${esc(l.lib)}">Ouvrir dans ${esc(l.e === "Bibliothèque historique" ? "la bibliothèque historique" : l.e)} →</a>`}</div>
       </li>`).join("")}</ol></section>`;
 }
 document.getElementById("tri").addEventListener("change", render);
+document.getElementById("vue").addEventListener("change", render);
 render();
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-r]"); if (!btn) return;
