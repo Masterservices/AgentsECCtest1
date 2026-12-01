@@ -27,6 +27,13 @@ for slug, theme, c1, c2, coll in livres:
               "date": c.get('date', '2026-11-28T21:00')})
     fichiers[f"pdf/{slug}.pdf"] = f"{D}/{c['pdf']}"
 
+# Notes mesurées (selection/notes.py sur tout le catalogue)
+NOTES = {x['slug']: x for x in json.load(open(f'{S}/selection/livres_catalogue.json'))}
+for b in B:
+    n = NOTES.get(b['slug'], {})
+    for k in ['coh', 'fia', 'uti', 'inn', 'ima', 'ree', 'log', 'exc']:
+        b[k] = n.get(k)
+    b['est'] = n.get('estime', [])
 h = open(GABARIT).read()
 m = re.search(r'const BOOKS = (\[.*?\]);\n', h, re.S)
 h = h[:m.start(1)] + json.dumps(B, ensure_ascii=False) + h[m.end(1):]

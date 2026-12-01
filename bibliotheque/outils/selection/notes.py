@@ -25,7 +25,18 @@ LEVES = {'richesse-definitive'}   # 0,99^365 = 0,0255, arrondi à 0,03 dans le t
 HORS_TEXTE = {'choeur-rap-de-tunis-100'}
 # Notes estimées en relecture, faute de mesure applicable (paroles en écriture arabe, usage unique)
 ESTIME = {'choeur-rap-de-tunis-100': dict(uti=15.0, inn=12.0, ima=13.0, ree=14.0, log=12.0)}
-AUTRES = {'architecture-de-la-richesse': '/home/user/agentsecctest1/livre-millionnaire'}
+# Passerelle : listes des 10 000 mots les plus fréquents avec traduction et exemple ; les mesures sur le texte ne s'appliquent pas
+for _l in ['francais', 'russe']:
+    for _t in range(1, 11):
+        ESTIME[f'{_l}-10000-mots-t{_t}'] = dict(coh=17.0, fia=16.0, uti=18.0, inn=8.0, ima=3.0, ree=16.0, log=15.0)
+HORS_TEXTE = set(ESTIME)
+AUTRES = {'architecture-de-la-richesse': '/home/user/agentsecctest1/livre-millionnaire/chapitres'}
+for _i in range(5):
+    AUTRES[['rtc-t0-traductions-du-calcul', 'rtc-t1-lambda-calcul', 'rtc-t2-machines-de-turing', 'rtc-t3-circuits-sat', 'rtc-t4-reseaux-de-neurones'][_i]] = f'/home/user/agentsecctest1/NCE/09_PUBLICATIONS/T{_i}/chapitres_v2'
+CHANSONS = {'choeur-rap-francais-1000': 'latin', 'choeur-rap-tunisien-1000': 'fr'}   # champ du vers à mesurer
+PDFS = {'chansons-suno': '/home/user/agentsecctest1/chansons/1000-chansons-pour-Suno-Oussama-Ghorbel.pdf',
+        'cours-fr-pour-russes': '/home/user/agentsecctest1/cours/Le-francais-pour-russophones-Oussama-Ghorbel.pdf',
+        'cours-ru-pour-francais': '/home/user/agentsecctest1/cours/Le-russe-pour-francophones-Oussama-Ghorbel.pdf'}
 def source(s):
     """Retourne (textes par fichier, plan, dossier des chapitres) pour un livre."""
     if s == 'choeur-rap-de-tunis-100':     # recueil : une « partie » par lot de dix chansons
@@ -34,8 +45,18 @@ def source(s):
             L = json.load(open(f))
             txt[f'ch{i:02d}.md'] = '\n\n'.join(f"### {c['titre']}\n\n```\n{c['style']} {c.get('bpm','')} BPM\n```\n\n{c['paroles']}." for c in L)
         return txt, None, None
-    d = AUTRES.get(s, f'{R}/{s}')
-    cd = d + ('/chapitres' if s in AUTRES else '/chapitres_v2')
+    if s in CHANSONS:   # un « chapitre » par fichier de chansons, vers traduits ou latins
+        txt = {}
+        for i, f in enumerate(sorted(glob.glob(f'{R}/{s}/chansons/*.json')), 1):
+            txt[f'ch{i:03d}.md'] = '\n\n'.join(f"### {c['titre']}\n\n```\n{c.get('style_suno','')} {c.get('bpm','')} BPM\n```\n\n" + '\n'.join(
+                (l.get(CHANSONS[s]) or l.get('balise_ou_vers', '')) for l in c['lignes']) + '.' for c in json.load(open(f)))
+        return txt, None, None
+    if s in PDFS:       # texte extrait du PDF, découpé en douze parts égales
+        import subprocess
+        brut = subprocess.run(['pdftotext', '-layout', PDFS[s], '-'], capture_output=True, text=True).stdout
+        n = max(1, len(brut) // 12)
+        return {f'ch{i + 1:02d}.md': brut[i * n:(i + 1) * n] for i in range(12)}, None, None
+    cd = AUTRES.get(s, f'{R}/{s}/chapitres_v2'); d = os.path.dirname(cd)
     fs = sorted(glob.glob(cd + '/*.md'))
     if len(fs) < 10 or not os.path.exists(d + '/plan.json'): return None, None, None
     return {os.path.basename(f): open(f).read() for f in fs}, json.load(open(d + '/plan.json')), cd
@@ -116,8 +137,9 @@ for d in glob.glob(R + '/*/chapitres_v2') + ['/home/user/agentsecctest1/livre-mi
     for w in vus: DF[w] = DF.get(w, 0) + 1
     NB += 1
 print('catalogue de référence :', NB, 'livres')
-L = json.load(open(P + '/selection/livres.json'))
-M = {x['slug']: mesure(x) for x in L}
+ENTREE = os.environ.get('LIVRES', P + '/selection/livres.json')
+L = json.load(open(ENTREE))
+M = {x['slug']: (None if x['slug'] in HORS_TEXTE else mesure(x)) for x in L}
 ok = [m for m in M.values() if m]
 # utilité : chaque famille d'éléments plafonnée au 80e centile de la sélection, moyenne pondérée
 POIDS = dict(exercices=.2, listes=.1, tableaux=.15, etapes=.2, exemples=.15, prompts=.1, formules=.1)
@@ -137,18 +159,27 @@ for m in ok:
     m['log'] = 20 * (0.55 * q(m, 'logique') + 0.45 * q(m, 'struct'))
 for x in L:
     m = M[x['slug']]
-    if m:
+    if x['slug'] in HORS_TEXTE:
+        x.update(ESTIME[x['slug']]); x['estime'] = sorted(ESTIME[x['slug']])
+        notes_ok = [x[k] for k in ['note', 'coh', 'fia', 'uti', 'inn', 'ima', 'ree', 'log'] if x.get(k) is not None]
+        x['exc'] = round(sum(notes_ok) / len(notes_ok), 1)
+    elif m:
         x.update(coh=round(m['coh'], 1), fia=round(m['fia'], 1), uti=round(m['uti'], 1), inn=round(m['inn'], 1), ima=round(m['ima'], 1), ree=round(m['ree'], 1), log=round(m['log'], 1),
                  detail=dict(m['detail'], **{k: round(v, 3) for k, v in m['brut'].items()}))
-        if x['slug'] in HORS_TEXTE:   # recueil de chansons en écriture arabe : utilité, innovation, philosophie non mesurables
-            x.update(ESTIME[x['slug']]); x['estime'] = sorted(ESTIME[x['slug']])
-        notes_ok = [x[k] for k in ['note', 'coh', 'fia', 'uti', 'inn', 'ima', 'ree', 'log'] if x[k] is not None]
+        notes_ok = [x[k] for k in ['note', 'coh', 'fia', 'uti', 'inn', 'ima', 'ree', 'log'] if x.get(k) is not None]
         x['exc'] = round(sum(notes_ok) / len(notes_ok), 1)
     else:
         x.update(coh=None, fia=None, uti=None, inn=None, ima=None, ree=None, log=None, exc=None)
-json.dump(L, open(P + '/selection/livres.json', 'w'), ensure_ascii=False, indent=0)
+# Utilité estimée en relecture quand la mise en forme mesurée est perdue (chansons prêtes à l'emploi, cours extraits du PDF)
+PARTIEL = {'choeur-rap-francais-1000': {'uti': 15.0}, 'choeur-rap-tunisien-1000': {'uti': 15.0}, 'chansons-suno': {'uti': 15.0}, 'cours-fr-pour-russes': {'uti': 16.0}, 'cours-ru-pour-francais': {'uti': 16.0}}
+for x in L:
+    if x['slug'] in PARTIEL and x.get('exc') is not None:
+        x.update(PARTIEL[x['slug']]); x['estime'] = sorted(set(x.get('estime', [])) | set(PARTIEL[x['slug']]))
+        notes_ok = [x[k] for k in ['note', 'coh', 'fia', 'uti', 'inn', 'ima', 'ree', 'log'] if x.get(k) is not None]
+        x['exc'] = round(sum(notes_ok) / len(notes_ok), 1)
+json.dump(L, open(ENTREE, 'w'), ensure_ascii=False, indent=0)
 for x in sorted(L, key=lambda x: -(x['exc'] or 0))[:15]:
-    print(x['exc'], x['note'], x['coh'], x['fia'], x['uti'], x['slug'], x.get('detail'))
-v = [x for x in L if x['exc']]
+    print(x['exc'], x['note'], x.get('coh'), x.get('fia'), x.get('uti'), x['slug'], x.get('detail'))
+v = [x for x in L if x.get('exc')]
 for k in ['coh', 'fia', 'uti', 'inn', 'ima', 'ree', 'log', 'exc']:
-    a = [x[k] for x in v if x[k] is not None]; print(k, 'min', min(a), 'max', max(a), 'moy', round(sum(a) / len(a), 1))
+    a = [x.get(k) for x in v if x.get(k) is not None]; print(k, 'min', min(a), 'max', max(a), 'moy', round(sum(a) / len(a), 1))
