@@ -22,12 +22,28 @@ def phrases(t): return [s.strip() for s in re.split(r'(?<=[.!?])\s+', t) if len(
 # écarts examinés à la main : arrondis, pas des erreurs
 LEVES = {'richesse-definitive'}   # 0,99^365 = 0,0255, arrondi à 0,03 dans le texte
 
+HORS_TEXTE = {'choeur-rap-de-tunis-100'}
+# Notes estimées en relecture, faute de mesure applicable (paroles en écriture arabe, usage unique)
+ESTIME = {'choeur-rap-de-tunis-100': dict(uti=15.0, inn=12.0, phi=6.0)}
+AUTRES = {'architecture-de-la-richesse': '/home/user/agentsecctest1/livre-millionnaire'}
+def source(s):
+    """Retourne (textes par fichier, plan, dossier des chapitres) pour un livre."""
+    if s == 'choeur-rap-de-tunis-100':     # recueil : une « partie » par lot de dix chansons
+        txt = {}
+        for i, f in enumerate(sorted(glob.glob(f'{R}/{s}/chansons/lot_*.json')), 1):
+            L = json.load(open(f))
+            txt[f'ch{i:02d}.md'] = '\n\n'.join(f"### {c['titre']}\n\n```\n{c['style']} {c.get('bpm','')} BPM\n```\n\n{c['paroles']}." for c in L)
+        return txt, None, None
+    d = AUTRES.get(s, f'{R}/{s}')
+    cd = d + ('/chapitres' if s in AUTRES else '/chapitres_v2')
+    fs = sorted(glob.glob(cd + '/*.md'))
+    if len(fs) < 10 or not os.path.exists(d + '/plan.json'): return None, None, None
+    return {os.path.basename(f): open(f).read() for f in fs}, json.load(open(d + '/plan.json')), cd
+
 def mesure(x):
-    s = x['slug']; fs = sorted(glob.glob(f'{R}/{s}/chapitres_v2/*.md'))
-    if len(fs) < 10 or not os.path.exists(f'{R}/{s}/plan.json'): return None
-    plan = json.load(open(f'{R}/{s}/plan.json'))
-    chaps = [c for p in plan['parties'] for c in p['chapitres']]
-    txt = {os.path.basename(f): open(f).read() for f in fs}
+    s = x['slug']; txt, plan, cd = source(s)
+    if not txt: return None
+    chaps = [c for p in plan['parties'] for c in p['chapitres']] if plan else [{}] * len(txt)
     tout = '\n'.join(txt.values()); mots = len(tout.split())
     # --- cohérence
     corps = [t for k, t in txt.items() if re.match(r'ch\d+', k)]
@@ -35,7 +51,8 @@ def mesure(x):
     present = min(1, len(corps) / max(1, len(chaps)))
     secs_ok = []
     for c in chaps:
-        f = f"{R}/{s}/chapitres_v2/ch{c['numero']:02d}.md"
+        if not cd: continue
+        f = f"{cd}/ch{c['numero']:02d}.md"
         if not os.path.exists(f) or not c.get('sections'): continue
         h = ' '.join(re.findall(r'^#{2,4}\s+(.*)$', open(f).read(), re.M)).lower()
         for sec in c['sections']:
@@ -63,9 +80,33 @@ def mesure(x):
     corr = dict(auteurs=auteurs, dates=dates)
     # --- utilité (densité pour 10 000 mots)
     d = {k: len(r.findall(tout)) / (mots / 10000) for k, r in UTIL.items()}
-    return dict(coh=coh, fia=fia, dens=d, detail=dict(fins=round(fin_ok, 2), plan=round(plan_ok, 2), repetition=round(rep, 4), cv=round(cv, 2),
+    sans_code = re.sub(r'```.*?```', ' ', tout, flags=re.S)
+    mots_l = re.findall(r"[a-zàâçéèêëîïôûùüœ]{7,}", sans_code.lower())
+    tf = {}
+    for w in mots_l: tf[w] = tf.get(w, 0) + 1
+    top = sorted(tf, key=lambda w: -tf[w] * __import__('math').log(NB / (1 + DF.get(w, 0))))[:300]
+    propre = sum(1 for w in top if DF.get(w, 0) <= 3) / max(1, len(top))
+    gras = len(set(m.lower() for m in re.findall(r"\*\*([^*\n]{6,60})\*\*", sans_code) if 2 <= len(m.split()) <= 6)) / (mots / 10000)
+    penseurs = len(PENSEURS.findall(sans_code)) / (mots / 10000)
+    vocab = len(PHILO.findall(sans_code)) / (mots / 10000)
+    questions = len(re.findall(r"[^?\n]{15,}\?", sans_code)) / (mots / 10000)
+    logique = len(LOGIQUE.findall(sans_code)) / (mots / 10000)
+    brut = dict(propre=propre, gras=gras, penseurs=penseurs, vocab=vocab, questions=questions, logique=logique)
+    return dict(coh=coh, fia=fia, dens=d, brut=brut, detail=dict(fins=round(fin_ok, 2), plan=round(plan_ok, 2), repetition=round(rep, 4), cv=round(cv, 2),
                 calculs=cal, stats_non_sourcees=round(stats, 2), corrections_biblio=corr))
 
+LOGIQUE = re.compile(r"\b(donc|parce que|parce qu'|car|ainsi|par conséquent|c'est pourquoi|puisque|d'où|en effet|il s'ensuit|autrement dit)\b|\bsi\b[^.?!\n]{3,90}\balors\b", re.I)
+PENSEURS = re.compile(r"\b(Aristote|Platon|Socrate|Héraclite|Épicure|Sénèque|Épictète|Marc Aurèle|Lucrèce|Montaigne|Pascal|Descartes|Spinoza|Leibniz|Kant|Hegel|Rousseau|Voltaire|Diderot|Hume|Locke|Nietzsche|Schopenhauer|Kierkegaard|Bergson|Husserl|Heidegger|Sartre|Camus|Beauvoir|Arendt|Simone Weil|Merleau-Ponty|Ricœur|Ricoeur|Lévinas|Levinas|Foucault|Deleuze|Simondon|Bachelard|Canguilhem|Wittgenstein|Popper|Kuhn|Jonas|Illich|Ellul|Morin|Serres|Confucius|Lao[- ]?Tseu|Bouddha|Averroès|Avicenne|Ibn Khaldoun|Thoreau|Emerson|Dewey|William James|Taleb|Bateson|Aristotle|Seneca)\b")
+PHILO = re.compile(r"\b(sens|éthique|morale|liberté|vérité|valeur|valeurs|responsabilité|sagesse|conscience|doute|limite|limites|finitude|justice|dignité|vertu|bonheur|existence|humilité|prudence|consentement|attention|temps vécu|pourquoi)\b", re.I)
+# fréquence documentaire sur tout le catalogue (pour mesurer le vocabulaire propre à chaque livre)
+DF = {}; NB = 0
+for d in glob.glob(R + '/*/chapitres_v2') + ['/home/user/agentsecctest1/livre-millionnaire/chapitres']:
+    vus = set()
+    for f in glob.glob(d + '/*.md'):
+        vus |= set(re.findall(r"[a-zàâçéèêëîïôûùüœ]{7,}", open(f).read().lower()))
+    for w in vus: DF[w] = DF.get(w, 0) + 1
+    NB += 1
+print('catalogue de référence :', NB, 'livres')
 L = json.load(open(P + '/selection/livres.json'))
 M = {x['slug']: mesure(x) for x in L}
 ok = [m for m in M.values() if m]
@@ -74,15 +115,37 @@ POIDS = dict(exercices=.2, listes=.1, tableaux=.15, etapes=.2, exemples=.15, pro
 ref = {k: sorted(m['dens'][k] for m in ok)[int(.8 * (len(ok) - 1))] or 1 for k in POIDS}
 for m in ok:
     m['uti'] = 20 * sum(POIDS[k] * min(1, m['dens'][k] / ref[k]) for k in POIDS)
+def plaf(k):   # référence = 80e centile de la sélection
+    return sorted(m['brut'][k] for m in ok)[int(.8 * (len(ok) - 1))] or 1
+RB = {k: plaf(k) for k in ['propre', 'gras', 'penseurs', 'vocab', 'questions']}
+q = lambda m, k: min(1, m['brut'][k] / RB[k])
+import statistics
+med = {k: statistics.median(m['brut'][k] for m in ok) or 1 for k in ['vocab', 'questions', 'logique']}
+for m in ok:
+    m['inn'] = 20 * (0.6 * q(m, 'propre') + 0.4 * q(m, 'gras'))
+    b = m['brut']   # indice philosophique : 1 = niveau médian de la sélection
+    m['pidx'] = 0.45 * b['vocab'] / med['vocab'] + 0.35 * b['questions'] / med['questions'] + 0.2 * min(1, b['penseurs'])
+OPT = sorted(m['pidx'] for m in ok)[int(.75 * (len(ok) - 1))]
+for m in ok:
+    p = m['pidx']
+    if p <= OPT: m['phi'] = 20 * p / OPT
+    else:   # trop de philosophie : la note baisse, deux fois plus vite si le raisonnement logique est rare
+        lent = m['brut']['logique'] >= med['logique']
+        m['phi'] = 20 * max(0, 1 - (p - OPT) / OPT * (0.75 if lent else 1.5))
 for x in L:
     m = M[x['slug']]
     if m:
-        x.update(coh=round(m['coh'], 1), fia=round(m['fia'], 1), uti=round(m['uti'], 1), detail=m['detail'])
-        x['exc'] = round((x['note'] + x['coh'] + x['fia'] + x['uti']) / 4, 1)
+        x.update(coh=round(m['coh'], 1), fia=round(m['fia'], 1), uti=round(m['uti'], 1), inn=round(m['inn'], 1), phi=round(m['phi'], 1),
+                 detail=dict(m['detail'], **{k: round(v, 3) for k, v in m['brut'].items()}))
+        if x['slug'] in HORS_TEXTE:   # recueil de chansons en écriture arabe : utilité, innovation, philosophie non mesurables
+            x.update(ESTIME[x['slug']]); x['estime'] = sorted(ESTIME[x['slug']])
+        notes_ok = [x[k] for k in ['note', 'coh', 'fia', 'uti', 'inn', 'phi'] if x[k] is not None]
+        x['exc'] = round(sum(notes_ok) / len(notes_ok), 1)
     else:
-        x.update(coh=None, fia=None, uti=None, exc=None)
+        x.update(coh=None, fia=None, uti=None, inn=None, phi=None, exc=None)
 json.dump(L, open(P + '/selection/livres.json', 'w'), ensure_ascii=False, indent=0)
 for x in sorted(L, key=lambda x: -(x['exc'] or 0))[:15]:
     print(x['exc'], x['note'], x['coh'], x['fia'], x['uti'], x['slug'], x.get('detail'))
 v = [x for x in L if x['exc']]
-for k in ['coh', 'fia', 'uti', 'exc']: print(k, 'min', min(x[k] for x in v), 'max', max(x[k] for x in v), 'moy', round(sum(x[k] for x in v) / len(v), 1))
+for k in ['coh', 'fia', 'uti', 'inn', 'phi', 'exc']:
+    a = [x[k] for x in v if x[k] is not None]; print(k, 'min', min(a), 'max', max(a), 'moy', round(sum(a) / len(a), 1))
