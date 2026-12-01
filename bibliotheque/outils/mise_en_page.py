@@ -8,6 +8,7 @@ Format : 6x9 pouces (152,4 x 228,6 mm), police Times (WinAnsi).
 
 import argparse
 import json
+import glob
 import os
 import re
 import sys
@@ -46,6 +47,18 @@ MARGIN_TB = 18 * mm   # marges haut / bas
 
 BODY_DEFAULT = 10.0
 LEADING_DEFAULT = 12.5
+
+# ─── Police du code (blocs ```) : DejaVu Sans Mono si disponible ────────────
+FONT_CODE = "Courier"
+try:
+    from reportlab.pdfbase import pdfmetrics as _pm
+    from reportlab.pdfbase.ttfonts import TTFont as _TTF
+    _pm.registerFont(_TTF("CodeMono", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"))
+    FONT_CODE = "CodeMono"
+except Exception:
+    pass
+CODE_SIZE = 6.0
+CODE_COLS = 92   # caractères par ligne avant coupure (suite marquée par ↳)
 
 # ─── Polices : famille Times intégrée à ReportLab (WinAnsi) ─────────────────
 
@@ -209,6 +222,24 @@ def math_block(tex: str, styles: dict) -> list:
     parts.append(Spacer(1, 3))
     return [KeepTogether(parts)]
 
+def code_block(code_lines: list, styles: dict) -> list:
+    """Bloc de code imprimé tel quel ; une ligne trop longue continue sur la suivante, précédée de ↳."""
+    from reportlab.platypus import Preformatted
+    out = []
+    for l in code_lines:
+        l = l.replace('\t', '  ')
+        if FONT_CODE == "Courier":
+            l = sanitize_winansi(l)
+        while len(l) > CODE_COLS:
+            out.append(l[:CODE_COLS]); l = '↳ ' + l[CODE_COLS:]
+        out.append(l)
+    res = []
+    for k in range(0, len(out), 60):   # morceaux pour permettre les sauts de page
+        res.append(Preformatted('\n'.join(out[k:k + 60]), styles['code']))
+    res.append(Spacer(1, 6))
+    return res
+
+
 def parse_markdown(md_text: str, styles: dict) -> list:
     """Convertit le Markdown en flowables."""
     flowables = []
@@ -229,6 +260,7 @@ def parse_markdown(md_text: str, styles: dict) -> list:
         in_list = False
 
     code_fence = '`' * 3
+    code_lines = []
 
     while i < len(lines):
         line = lines[i]
@@ -236,12 +268,16 @@ def parse_markdown(md_text: str, styles: dict) -> list:
         if line.strip().startswith(code_fence):
             if in_code_block:
                 in_code_block = False
+                if code_lines:
+                    flowables.extend(code_block(code_lines, styles))
+                code_lines = []
             else:
                 in_code_block = True
                 flush_list()
             i += 1
             continue
         if in_code_block:
+            code_lines.append(line.rstrip('\r'))
             i += 1
             continue
 
@@ -417,6 +453,10 @@ def build_table(table_lines: list, styles: dict) -> list:
 
 def make_styles(corps: float, leading: float) -> dict:
     s = {}
+    s['code'] = ParagraphStyle(
+        'Code', fontName=FONT_CODE, fontSize=CODE_SIZE, leading=CODE_SIZE * 1.25,
+        backColor=HexColor('#f2f2f2'), borderPadding=(3, 3, 3, 3), spaceBefore=2, spaceAfter=0,
+    )
     s['body'] = ParagraphStyle(
         'Body', fontName=FONT_SERIF, fontSize=corps, leading=leading,
         alignment=TA_JUSTIFY, spaceAfter=corps * 0.55, spaceBefore=0,
@@ -807,6 +847,21 @@ def build_book(plan_path: str, chapitres_dir: str, output_path: str,
             md = strip_chapter_heading(md, 99)
             flowables = parse_markdown(md, styles)
             story.extend(flowables)
+        story.append(PageBreak())
+
+    # ── Annexes (fichiers 98_annexe*.md, dans l'ordre alphabétique) ──────────
+    for annexe_path in sorted(glob.glob(os.path.join(chapitres_dir, "98_annexe*.md"))):
+        md = read_file_safe(annexe_path)
+        if not md:
+            continue
+        lignes = md.split('\n')
+        titre_annexe = "Annexe"
+        if lignes and lignes[0].startswith('# '):
+            titre_annexe = lignes[0][2:].strip()
+            md = '\n'.join(lignes[1:])
+        story.append(RunningTitle(titre_annexe))
+        story.append(safe_paragraph(escape_xml(sanitize_winansi(titre_annexe)), styles['sect_title']))
+        story.extend(parse_markdown(md, styles))
         story.append(PageBreak())
 
     # ── Bibliographie commentée ────────────────────────────────────────────
