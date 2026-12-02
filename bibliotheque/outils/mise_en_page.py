@@ -158,13 +158,26 @@ MATH_FONT = BODY_DEFAULT  # taille des formules (fixée par build_book d'après 
 MATH_SCALE = 1.0          # réduit dans les tableaux (texte des cellules en 9 pt)
 
 def md_to_xml(text: str) -> str:
+    # Passages `entre accents graves` : petite formule -> écriture mathématique ; sinon police à chasse fixe,
+    # mis de côté avant le nettoyage WinAnsi pour garder les caractères grecs et phonétiques.
+    codes = []
+    def _code(m):
+        s = m.group(1)
+        if hasattr(mathrender, 'span_formule') and mathrender.span_formule(s):
+            return '$' + mathrender.texte_vers_latex(s).strip() + '$'
+        codes.append(s)
+        return f"{mathrender.TOKEN}C{len(codes) - 1}{mathrender.TOKEN}"
+    text = re.sub(r'`([^`\n]{1,200})`', _code, text)
     # Les formules $...$ / $$...$$ sont extraites avant toute mise en forme, puis rendues en images.
     text, maths = mathrender.protect(text)
     text = sanitize_winansi(text)
     text = escape_xml(text)
     text = inline_markup(text)
-    return mathrender.restore(text, maths, MATH_FONT * 0.95 * MATH_SCALE,
+    text = mathrender.restore(text, maths, MATH_FONT * 0.95 * MATH_SCALE,
                               fallback=lambda s: escape_xml(sanitize_winansi(s)))
+    tc = mathrender.TOKEN
+    return re.sub(tc + r'C(\d+)' + tc, lambda m: f'<font name="{FONT_CODE}" size="{MATH_FONT * 0.88 * MATH_SCALE:.1f}">'
+                  + escape_xml(codes[int(m.group(1))] if FONT_CODE != "Courier" else sanitize_winansi(codes[int(m.group(1))])) + '</font>', text)
 
 def strip_think_tags(text: str) -> str:
     return re.sub(r'', '', text, flags=re.DOTALL | re.IGNORECASE)
@@ -225,6 +238,15 @@ def math_block(tex: str, styles: dict) -> list:
 def code_block(code_lines: list, styles: dict) -> list:
     """Bloc de code imprimé tel quel ; une ligne trop longue continue sur la suivante, précédée de ↳."""
     from reportlab.platypus import Preformatted
+    # bloc qui ne contient que des formules écrites en texte brut : rendu en écriture mathématique
+    if hasattr(mathrender, 'bloc_formules') and mathrender.bloc_formules(code_lines):
+        rendu = []
+        for l in code_lines:
+            if not l.strip(): continue
+            rows = mathrender.display_rows(mathrender.texte_vers_latex(l), MATH_FONT)
+            if not rows: rendu = None; break
+            rendu += math_block(mathrender.texte_vers_latex(l), styles)
+        if rendu: return rendu
     out = []
     for l in code_lines:
         l = l.replace('\t', '  ')
