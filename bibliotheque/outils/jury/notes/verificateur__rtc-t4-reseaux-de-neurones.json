@@ -1,0 +1,17 @@
+{
+ "attrait": 14,
+ "ecriture": 16,
+ "fiabilite": 13,
+ "valeur": 16,
+ "originalite": 16,
+ "revision": 12,
+ "verdict": "reviser",
+ "forces": "Le projet est clair, pédagogique et original : la comptabilité des ressources et les coûts de traduction donnent une colonne vertébrale solide à un sujet technique, avec une bibliographie historique bien choisie.",
+ "faiblesses": "Quelques affirmations mathématiques sont fausses ou trop absolues — dérivée de la fonction de seuil « infinie », nécessité des activations continues — et la preuve « PROUVÉ » de simulation d'un automate fini par un réseau récurrent à seuil semble incorrecte dans sa construction à une porte par état.",
+ "revisions": [
+  "Corriger la preuve automate fini → réseau récurrent à seuil : une seule porte par état ne peut pas réaliser une transition arbitraire en encodage one-hot ; introduire les portes intermédiaires nécessaires ou requalifier le résultat.",
+  "Remplacer « gradient infini » par « gradient nul presque partout et non défini au seuil » et nuancer le caractère « nécessaire » des activations continues.",
+  "Auditer les étiquettes « PROUVÉ » et « CONNU » ainsi que les affirmations historiques, notamment sur McCulloch-Pitts et la simulation exacte par ReLU."
+ ],
+ "score": 14.3
+}
