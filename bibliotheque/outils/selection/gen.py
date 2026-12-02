@@ -7,12 +7,18 @@ URL = {'Sésame': '43BC1doBFzra7VAxZjXYuY', 'Innovation Engine · Étincelle': '
        'Cadence': '18y6yGfELCD58sfepcicmd', 'Vitrine': '7pZWTofvHiSb2UhYTRR8NY', 'Lemoon app': 'Mb4TGkEUay7wdFkseZTTbT', 'Bibliothèque historique': 'QcemggvA5hWLGW8SwJ3yNf'}
 SEL = {x['slug']: x for x in json.load(open(P + '/selection/livres.json'))}
 CAT = json.load(open(P + '/selection/livres_catalogue.json'))
+import os
+JR = {}
+for x in CAT:
+    fj = f"/home/user/agentsecctest1/bibliotheque/{x['slug']}/revue_jury.json"
+    if os.path.exists(fj):
+        j = json.load(open(fj)); JR[x['slug']] = dict(jury=j['note_jury'], jv=j['verdicts'], jr=[r['texte'] for r in j['revisions'][:3]])
 D = []
 for i, x in enumerate(CAT, 1):
     s = SEL.get(x['slug'])
     D.append(dict(r=i, t=x['titre'], s=(s or x).get('sous', ''), e=x['edition'], n=x.get('note'), ns=x.get('note_src'),
                   coh=x.get('coh'), fia=x.get('fia'), uti=x.get('uti'), inn=x.get('inn'), ima=x.get('ima'), ree=x.get('ree'), log=x.get('log'),
-                  exc=x.get('exc'), est=x.get('estime', []), p=(s or {}).get('pages'),
+                  exc=x.get('exc'), est=x.get('estime', []), **JR.get(x['slug'], {}), p=(s or {}).get('pages'),
                   f=f"pdf/{x['slug']}.pdf" if s else None, nom=s['nom'] if s else None, lib='https://claude.ai/artifact/' + URL[x['edition']]))
 data = json.dumps(D, ensure_ascii=False).replace('<', '\\u003c')
 open(P + '/selection/meilleur-du-catalogue.html', 'w').write(open(P + '/selection/gabarit.html').read().replace('__DATA__', data))

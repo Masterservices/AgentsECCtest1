@@ -70,6 +70,7 @@ footer{{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddi
 <h1>Verdict du jury : les dix livres à publier</h1>
 <p>Un jury de cinq spécialistes, chacun incarné par un modèle d'intelligence artificielle différent, a lu les dossiers de 41 livres, les a notés, a débattu des 16 meilleurs, puis son président a rendu le verdict. Les dix lauréats méritent d'être révisés puis publiés pour le grand public.</p>
 <p class="muted">{e(V.get("synthese", ""))}</p>
+<p><a class="lien" href="https://claude.ai/artifact/2WoMb2HPe9RDYS4wovgvFc#jury">Voir le classement du jury pour les 382 livres →</a></p>
 </header>
 <section><h2>Le jury</h2><div class="jury">
 <div><b>Éditeur grand public</b>qwen-3.7-max-thinking</div><div><b>Vérificateur des faits</b>deepseek-v4.1-flash</div><div><b>Critique</b>xiaomi-mimo-2.6</div>

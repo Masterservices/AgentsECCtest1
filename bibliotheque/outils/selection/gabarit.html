@@ -61,6 +61,8 @@ details.methode b{color:var(--ink)}
 #parEdition li{grid-template-columns:minmax(0,11em) 64px minmax(0,1fr) auto}
 .ped-e{font-weight:600;font-size:15px}
 @media(max-width:640px){#parEdition li{grid-template-columns:minmax(0,1fr) 56px}#parEdition li>div{grid-column:1/-1}}
+details.avis{margin-top:8px;font-size:14px}details.avis summary{cursor:pointer;font-weight:600;color:var(--accent)}details.avis ol{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+details.avis li,details.methode li{display:list-item;grid-template-columns:none;padding:3px 0;border:0}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:640px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}li{grid-template-columns:34px 58px minmax(0,1fr)}.act{grid-column:3;justify-items:start}.st{text-align:left}.note{font-size:22px}}
 </style>
@@ -68,11 +70,11 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <header>
     <a class="retour" href="https://claude.ai/artifact/FueMjt28gS5n3abhCAwWVd">← Toutes les éditions</a>
     <h1>Le meilleur du catalogue</h1>
-    <p>Tous les livres du catalogue, classés par leur note d'excellence : la moyenne de la note de relecture et de sept notes mesurées sur le texte (cohérence, fiabilité, utilité, innovation, imaginaire, réel, logique structurée). Les livres relus et notés 16 ou plus se téléchargent ici ; les autres s'ouvrent dans leur bibliothèque.</p>
+    <p>Tous les livres du catalogue, classés par leur note d'excellence ou par la note d'un jury de cinq spécialistes (menu « Classer par ») : la moyenne de la note de relecture et de sept notes mesurées sur le texte (cohérence, fiabilité, utilité, innovation, imaginaire, réel, logique structurée). Les livres relus et notés 16 ou plus se téléchargent ici ; les autres s'ouvrent dans leur bibliothèque.</p>
     <div class="chiffres" id="chiffres"></div>
   </header>
   <section class="par-ed" aria-labelledby="t-ped"><h2 id="t-ped">Le meilleur de chaque édition</h2><p class="intro-ped">Le livre de meilleure note d'excellence dans chacune des seize bibliothèques.</p><ol id="parEdition"></ol></section>
-  <div class="outils"><label for="vue">Afficher</label><select id="vue"><option value="tous">Tous les livres</option><option value="sel">Les meilleurs relus, PDF ici</option></select><label for="tri">Classer par</label><select id="tri"><option value="exc">Note d'excellence</option><option value="n">Note de relecture</option><option value="coh">Cohérence</option><option value="fia">Fiabilité</option><option value="uti">Utilité</option><option value="inn">Innovation</option><option value="ima">Imaginaire</option><option value="ree">Réel</option><option value="log">Logique structurée</option></select></div>
+  <div class="outils"><label for="vue">Afficher</label><select id="vue"><option value="tous">Tous les livres</option><option value="sel">Les meilleurs relus, PDF ici</option></select><label for="tri">Classer par</label><select id="tri"><option value="exc">Note d'excellence</option><option value="jury">Note du jury (5 jurés Dialagram)</option><option value="n">Note de relecture</option><option value="coh">Cohérence</option><option value="fia">Fiabilité</option><option value="uti">Utilité</option><option value="inn">Innovation</option><option value="ima">Imaginaire</option><option value="ree">Réel</option><option value="log">Logique structurée</option></select></div>
   <details class="methode"><summary>Comment les notes sont calculées</summary>
     <p><b>Relecture</b> : la note sur 20 donnée en relisant le livre entier.</p>
     <p><b>Cohérence</b> : chapitres complets (aucune fin coupée), sections du plan bien traitées, peu de phrases répétées, longueur régulière des chapitres.</p>
@@ -97,7 +99,7 @@ const fmt = (n) => Number(n).toLocaleString("fr-FR");
 let downloads = null;
 const v = (x) => x == null ? "–" : String(x).replace(".", ",");
 document.getElementById("chiffres").innerHTML = `<span><b>${LIVRES.length}</b>livres classés</span><span><b>${LIVRES.filter((l) => l.f).length}</b>téléchargeables ici</span><span><b>${v(Math.max(...LIVRES.map((l) => l.exc || 0)))}</b>meilleure note d'excellence</span><span><b>${new Set(LIVRES.map((l) => l.e)).size}</b>éditions représentées</span>`;
-const LIB = { exc: "Note d'excellence", n: "Note de relecture", coh: "Cohérence", fia: "Fiabilité", uti: "Utilité", inn: "Innovation", ima: "Imaginaire", ree: "Réel", log: "Logique structurée" };
+const LIB = { jury: "Note du jury", exc: "Note d'excellence", n: "Note de relecture", coh: "Cohérence", fia: "Fiabilité", uti: "Utilité", inn: "Innovation", ima: "Imaginaire", ree: "Réel", log: "Logique structurée" };
 const barre = (k, l) => `<span class="n">${k === "n" ? "Relecture" : LIB[k]}<b>${v(l[k])}${(l.est || []).includes(k) ? "*" : ""}</b><i style="--w:${l[k] == null ? 0 : l[k] * 5}%"></i></span>`;
 function render() {
   const k = document.getElementById("tri").value;
@@ -106,12 +108,15 @@ function render() {
   document.getElementById("niveaux").innerHTML = `<section class="niveau"><h2>${vue === "tous" ? `Les ${ls.length} livres` : `Les ${ls.length} meilleurs relus`}, classés par ${LIB[k].toLowerCase()}</h2><ol>${ls.map((l, i) => `
       <li class="${i < 3 ? "or" : ""}"><span class="rang">${i + 1}</span><span class="note">${v(l[k])}<small>/20</small></span>
         <div><div class="titre">${esc(l.t)}</div><div class="sous">${esc(l.s)}</div><div class="meta"><b>${esc(l.e)}</b>${l.p ? ` · ${l.p} pages` : ""}${l.n == null ? " · non relu" : l.ns === "indice" ? " · note d'indice" : ""}</div>
-          <div class="notes">${["n", "coh", "fia", "uti", "inn", "ima", "ree", "log"].filter((x) => x !== k).concat(k === "exc" ? [] : ["exc"]).map((x) => barre(x, l)).join("")}</div></div>
+          <div class="notes">${["n", "coh", "fia", "uti", "inn", "ima", "ree", "log"].filter((x) => x !== k).concat(k === "exc" ? [] : ["exc"]).concat(k === "jury" || l.jury == null ? [] : ["jury"]).map((x) => barre(x, l)).join("")}</div>
+          ${l.jury == null ? "" : `<details class="avis"><summary>Avis du jury : ${v(l.jury)}/20 · ${l.jv.publier} publier, ${l.jv.reviser} réviser, ${l.jv.ecarter} écarter</summary><ol>${l.jr.map((r) => `<li>${esc(r)}</li>`).join("")}</ol></details>`}</div>
         <div class="act">${l.f ? `<button type="button" data-r="${l.r}" aria-label="Télécharger ${esc(l.t)}">${ICON}PDF</button><div class="st" id="st-${l.r}" role="status">${downloads ? "" : "Ouvrez la page sur claude.ai pour télécharger."}</div>` : `<a class="lien" href="${esc(l.lib)}">Ouvrir dans ${esc(l.e === "Bibliothèque historique" ? "la bibliothèque historique" : l.e)} →</a>`}</div>
       </li>`).join("")}</ol></section>`;
 }
 document.getElementById("tri").addEventListener("change", render);
 document.getElementById("vue").addEventListener("change", render);
+function route() { if (location.hash === "#jury") { document.getElementById("tri").value = "jury"; document.getElementById("vue").value = "tous"; render(); document.getElementById("niveaux").scrollIntoView(); } }
+addEventListener("hashchange", route); route();
 function renderParEdition() {
   const meilleur = {};
   LIVRES.forEach((l) => { if (l.exc != null && (!meilleur[l.e] || l.exc > meilleur[l.e].exc)) meilleur[l.e] = l; });
