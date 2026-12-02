@@ -1,0 +1,144 @@
+{
+ "slug": "token-pixel",
+ "titre": "Du Token au Pixel : Transformer un Grand Modèle de Langage en Générateur d'Images",
+ "edition": "Bibliothèque historique",
+ "note_jury": 13.7,
+ "verdicts": {
+  "publier": 0,
+  "reviser": 5,
+  "ecarter": 0
+ },
+ "criteres": {
+  "attrait": 11.6,
+  "ecriture": 15.0,
+  "fiabilite": 14.0,
+  "valeur": 16.6,
+  "originalite": 14.4,
+  "revision": 12.2
+ },
+ "jures": 5,
+ "avis": {
+  "Vérificateur des faits": {
+   "attrait": 15,
+   "ecriture": 16,
+   "fiabilite": 11,
+   "valeur": 17,
+   "originalite": 14,
+   "revision": 12,
+   "verdict": "reviser",
+   "forces": "Plan très structuré, progression pédagogique claire et sujets techniques bien choisis, avec un bon équilibre entre théorie et protocoles pratiques.",
+   "faiblesses": "Erreur factuelle sur DALL·E 1 (pas de second réseau de diffusion 1024×1024) et affirmations quantitatives ou explicatives insuffisamment sourcées, avec une bibliographie trop générale et incomplète sur les travaux fondateurs de tokenisation visuelle.",
+   "score": 14.1
+  },
+  "Critique": {
+   "attrait": 6,
+   "ecriture": 15,
+   "fiabilite": 15,
+   "valeur": 16,
+   "originalite": 13,
+   "revision": 13,
+   "verdict": "reviser",
+   "forces": "Structure pédagogique claire et explications techniques précises, illustrées d'exemples concrets et d'une métaphore efficace (forêt/arbres/feuilles).",
+   "faiblesses": "Audience très spécialisée qui limite l'attrait pour le grand public, avec des passages tronqués et des affirmations chiffrées insuffisamment sourcées.",
+   "score": 12.4
+  },
+  "Pédagogue": {
+   "attrait": 11,
+   "ecriture": 15,
+   "fiabilite": 14,
+   "valeur": 16,
+   "originalite": 14,
+   "revision": 13,
+   "verdict": "reviser",
+   "forces": "Parcours pédagogique clair et systématique du token à l'image, avec une valeur pratique élevée pour ingénieurs et chercheurs grâce aux protocoles, métriques et cas d'adaptation de LLM.",
+   "faiblesses": "Lectorat très technique qui limite l'attrait pour le grand public, résultats chiffrés et certaines références insuffisamment cités ou normalisés, et relecture à consolider.",
+   "score": 13.55
+  },
+  "Éditeur grand public": {
+   "attrait": 14,
+   "ecriture": 14,
+   "fiabilite": 15,
+   "valeur": 17,
+   "originalite": 16,
+   "revision": 10,
+   "verdict": "reviser",
+   "forces": "Traité systématique et rare du pont LLM→image, avec protocoles pratiques, limites assumées et bibliographie solide.",
+   "faiblesses": "Public très spécialisé, lecture dense, certaines affirmations numériques sans source et quelques formulations à reprendre.",
+   "score": 14.25
+  },
+  "Directeur commercial": {
+   "attrait": 12,
+   "ecriture": 15,
+   "fiabilite": 15,
+   "valeur": 17,
+   "originalite": 15,
+   "revision": 13,
+   "verdict": "reviser",
+   "forces": "Traitement systématique et pratique d'un sujet porteur (LLM → génération d'images) avec protocoles exploitables pour une audience technique engagée",
+   "faiblesses": "Cible très spécialisée et champs en évolution rapide, ce qui limite le grand public et la durée de vie commerciale, avec une relecture encore insuffisante",
+   "score": 14.25
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Corriger la description de DALL·E 1 et distinguer clairement DALL·E 1, DALL·E 2 et les cascades de diffusion."
+  },
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Sourcer ou nuancer les chiffres avancés (gain PSNR du RQ-VAE) et les explications d’artefacts comme la postérisation."
+  },
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Compléter la bibliographie avec VQ-VAE, VQGAN, MaskGIT, MAR, Parti et normaliser les références."
+  },
+  {
+   "juré": "Critique",
+   "texte": "Compléter et relire les sections tronquées (chapitres 13 et 20)"
+  },
+  {
+   "juré": "Critique",
+   "texte": "Sourcer les données chiffrées (ex. gains PSNR, coûts d'attention)"
+  },
+  {
+   "juré": "Critique",
+   "texte": "Assouplir le style pour élargir l'accessibilité au-delà des spécialistes"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Ajouter des citations précises pour les résultats chiffrés (ex. gains PSNR RQ-VAE, coûts en tokens) et fiabiliser la bibliographie (références du type « document technique associé » à normaliser)."
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Relire et corriger l'ensemble du texte (mesure de relecture faible) et harmoniser structure, notation et terminologie."
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Faciliter l'accès au grand public : résumer les points clés par chapitre et expliciter le lectorat visé dès l'introduction."
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Sourcer ou nuancer les chiffres précis (PSNR, tailles de codebooks)."
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Alléger le style et aérer les paragraphes techniques pour le grand public."
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Relire la fin du chapitre 20 et vérifier la complétude des citations clés."
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Relire et fiabiliser les chiffres et références techniques (ex. gains PSNR, entrées bibliographiques vagues)"
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Rééquilibrer pour élargir l'accès : glossaire, résumés de chapitre et ancrage marché plus explicite"
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Mettre à jour et documenter précisément les protocoles pour réduire le risque d'obsolescence rapide"
+  }
+ ]
+}
