@@ -1,0 +1,155 @@
+{
+ "slug": "promethee-capteurs-et-actionneurs",
+ "titre": "Le Corps Électrique",
+ "edition": "Prométhée",
+ "note_academique": 15.17,
+ "rang_note": 34,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "licence",
+ "discipline": "mécatronique",
+ "dewey": "629",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 0,
+  "reserves": 5,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 16.0,
+  "sources": 13.6,
+  "exactitude": 15.8,
+  "profondeur": 14.6,
+  "epistemique": 14.4,
+  "enseignement": 16.6
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 15,
+   "sources": 15,
+   "exactitude": 14,
+   "profondeur": 15,
+   "epistemique": 14,
+   "enseignement": 16,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Chaîne déductive réellement solide dans le chapitre 13 (commande par modèle inverse, sensibilité unitaire en boucle ouverte, e=r-y, S=1/(1+L), T=L/(1+L), erreur statique et rôle de l'intégrale), avec des distinctions rarement bien faites en manuel — feedforward vs retour, erreur mesurée vs grandeur physique, poursuite vs régulation — et adossées à une bibliographie canonique exacte (Åström-Hägglund, Franklin, Doebelin, Thrun, Simon, Merritt).",
+   "faiblesses": "Plusieurs énoncés dépassent leur domaine de validité ou sont faux : « une boucle ouverte ne peut pas devenir instable » (un procédé instable le reste), la réponse « d'abord dans le mauvais sens » attribuée à l'inverse alors qu'elle caractérise le procédé à zéro RHP (l'inverse, lui, a un pôle RHP), l'échauffement d'huile annoncé à 1–2 °C/100 bar alors que ΔT=Δp/(ρc_p)≈6 °C/100 bar, un réservoir dimensionné en « fois le débit » (volume vs débit, unité manquante), le théorème de la valeur finale utilisé sans poser la stabilité préalable, le compromis S+T=1 non explicitement localisé en fréquence, et une introduction qui ignore l'antériorité du retour (régulateur de Watt) sous une métaphore biologique non bornée.",
+   "score": 14.8
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 16,
+   "sources": 15,
+   "exactitude": 16,
+   "profondeur": 15,
+   "epistemique": 14,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Ouvrage synthétique et pédagogique, au plan cohérent, appuyé sur une bibliographie de classiques réels et pertinents.",
+   "faiblesses": "Bibliographie de type lectures complémentaires, sans citations précises dans le texte ni sources récentes ou normatives, avec quelques affirmations trop générales ou non sourcées.",
+   "score": 15.45
+  },
+  "Professeur de la discipline": {
+   "rigueur": 16,
+   "sources": 13,
+   "exactitude": 16,
+   "profondeur": 15,
+   "epistemique": 15,
+   "enseignement": 16,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Vision holistique techniquement exacte reliant capteurs, estimation, boucle fermée et actionneurs, avec une pédagogie claire et des formules maîtrisées.",
+   "faiblesses": "Bibliographie datée (1966–2006) sans littérature récente ni citations internes, et un style parfois métaphorique qui précède la formalisation.",
+   "score": 15.15
+  },
+  "Épistémologue": {
+   "rigueur": 16,
+   "sources": 14,
+   "exactitude": 17,
+   "profondeur": 14,
+   "epistemique": 14,
+   "enseignement": 18,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Structuration pédagogique claire, mathématiques du contrôle correctes (S+T=1, erreur de modèle en boucle ouverte) et exemples concrets qui relient capteurs, estimation et actionneurs.",
+   "faiblesses": "Bibliographie datée et sans sources primaires pour les chiffres techniques (rendements, bandes passantes), et ton métaphorique qui brouille parfois la frontière entre fait, analogie et opinion.",
+   "score": 15.5
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 17,
+   "sources": 11,
+   "exactitude": 16,
+   "profondeur": 14,
+   "epistemique": 15,
+   "enseignement": 17,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Une pédagogie claire et progressive qui relie capteurs, estimation, commande et actionneurs avec des démonstrations exactes, des formules maîtrisées et des exemples concrets immédiatement exploitables en cours.",
+   "faiblesses": "Une bibliographie réduite à douze ouvrages tous antérieurs à 2012, sans citation dans le texte ni recours aux normes et travaux récents, laisse des règles empiriques et des chiffres techniques non sourcés.",
+   "score": 14.95
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Corriger les énoncés fautifs ou sur-généralisés : restreindre l'affirmation de non-instabilité aux procédés stables, distinguer sous-oscillation initiale du procédé à zéro RHP et instabilité de son inverse, rectifier l'échauffement hydraulique par ΔT=Δp/(ρc_p)≈6 °C/100 bar et écrire « 3 à 5 fois le débit minute exprimé en litres »."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Expliciter systématiquement les hypothèses de validité (LTI, boucle stable avant tout usage de la valeur finale, compromis S/T valable fréquence par fréquence, petits signaux pour les bandes passantes de servovalve) et borner l'analogie biologique ainsi que la frise historique (Ktesibios, Watt) dès l'introduction."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ancrer les affirmations : appels de citation paginés dans le texte, éditions récentes des manuels, normes de sûreté (IEC 61508, ISO 13849, ISO 10218) pour la partie VI, sources constructeur ou bancs d'essai pour les chiffres (rendements, filtration, bande passante à amplitude donnée), et ajout d'exercices corrigés avec validation numérique des formules avancées."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Intégrer des citations précises (auteur, page, édition) et actualiser la bibliographie avec des références récentes, des normes de sûreté et des sources industrielles."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Nuancer les affirmations absolues, notamment sur la stabilité en boucle ouverte, et distinguer explicitement règles empiriques, ordres de grandeur et résultats démontrés."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Sourcer et contextualiser les valeurs numériques (rendements, pressions, bandes passantes) par des fiches techniques ou des ouvrages spécialisés, en précisant leur domaine de validité."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Actualiser la bibliographie avec des références post-2015 (robotique moderne, commande par apprentissage, normes de sûreté récentes) et des sources primaires pour les valeurs numériques."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter des citations en note ou en fin de chapitre pour appuyer les affirmations techniques et les ordres de grandeur (bandes passantes, rendements, résolutions)."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Réserver les analogies littéraires à l'introduction et aux transitions, en maintenant un registre formel dans le corps des chapitres techniques."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Ajouter des références récentes (post-2015) et citer une source pour chaque valeur numérique (rendements de pompes, résolution et bande passante des servovalves, pertes de charge)."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Distinguer explicitement les registres énonciatifs : marquer les métaphores (« corps électrique », « procédé vivant ») comme analogies pédagogiques et isoler les affirmations d'auteur des faits établis."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Compléter la partie sûreté/limites par des normes de référence (ISO 13849, IEC 61508, ISO 10218) et par une section explicite des hypothèses de validité des modèles employés (linéarisation, bruit gaussien, modèle de procédé)."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Enrichir la bibliographie : ajouter des références postérieures à 2011, des articles de référence (Kalman, SLAM, vision, contrôle) et les normes applicables (ISO 12100, ISO 13482, IEC 61508)."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Citer en texte les chiffres et règles de conception (rendements de pompes, montée en température, bande passante des servovalves) et distinguer explicitement les mesures établies des heuristiques d'ingénieur."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Bordurer chaque chapitre d'hypothèses et de limites explicites (modèles LTI, hypothèses du filtre de Kalman, approximations non linéaires) et ajouter des exercices corrigés pour l'usage en cours."
+  }
+ ]
+}

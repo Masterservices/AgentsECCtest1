@@ -1,0 +1,155 @@
+{
+ "slug": "lemoon-app-fashion-scan-3d",
+ "titre": "Le Vêtement Vivant : Vision, 3D et Personnalisation au cœur de Lemoon",
+ "edition": "Lemoon app",
+ "note_academique": 14.51,
+ "rang_note": 53,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "licence",
+ "discipline": "informatique",
+ "dewey": "006",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 0,
+  "reserves": 5,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 15.2,
+  "sources": 12.4,
+  "exactitude": 15.4,
+  "profondeur": 13.8,
+  "epistemique": 16.6,
+  "enseignement": 14.2
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 13,
+   "sources": 11,
+   "exactitude": 14,
+   "profondeur": 11,
+   "epistemique": 15,
+   "enseignement": 10,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Structure logique rigoureuse du pixel à la décision, distinctions conceptuelles nettes (garment/product/asset 3D) et honnêteté explicite sur le statut hypothétique des paramètres numériques.",
+   "faiblesses": "La bibliographie, bien que pertinente, n'est jamais mobilisée in-texte pour étayer les choix algorithmiques ; le document reste un cahier des charges produit plutôt qu'une démonstration scientifique, sans comparaison quantitative ni état de l'art critique.",
+   "score": 12.4
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 15,
+   "sources": 11,
+   "exactitude": 15,
+   "profondeur": 14,
+   "epistemique": 16,
+   "enseignement": 14,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "L'ouvrage est structuré, techniquement cohérent et remarquablement prudent sur ses hypothèses, ses budgets, ses limites et la distinction entre visualisation et fabrication.",
+   "faiblesses": "La bibliographie, bien que composée de références réelles et pertinentes, est ancienne, généraliste, peu citée dans le texte et insuffisante pour les standards 3D, les jeux de données mode et les travaux récents de vision par ordinateur.",
+   "score": 14.05
+  },
+  "Professeur de la discipline": {
+   "rigueur": 17,
+   "sources": 13,
+   "exactitude": 16,
+   "profondeur": 14,
+   "epistemique": 17,
+   "enseignement": 16,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Raisonnement structuré en budgets et en hypothèses explicitement assumées (LOD, hystèresis, dégradation contrôlée, distinction garment/product/3D asset), avec une honnêteté épistémique rare pour un ouvrage appliqué.",
+   "faiblesses": "Bibliographie canonique mais générique et jamais citée dans le texte, sans littérature mode/e-commerce 3D, sans standards (glTF/USD) ni architectures de détection récentes.",
+   "score": 15.45
+  },
+  "Épistémologue": {
+   "rigueur": 16,
+   "sources": 13,
+   "exactitude": 16,
+   "profondeur": 15,
+   "epistemique": 18,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "L'ouvrage distingue nettement hypothèses, promesses et faits, annonce ses limites (MVP, fallback image, données illustratives) et construit une discipline de mesure plutôt que des affirmations non prouvées.",
+   "faiblesses": "La bibliographie ne contient que des manuels secondaires, sans articles primaires, sans benchmarks cités et avec un document de cadrage interne utilisé comme autorité, ce qui limite la traçabilité empirique des affirmations chiffrées.",
+   "score": 15.45
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 15,
+   "sources": 14,
+   "exactitude": 16,
+   "profondeur": 15,
+   "epistemique": 17,
+   "enseignement": 15,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Structure méthodique, budgets et hypothèses explicitement marqués comme tels, et bibliographie canonique solide en vision par ordinateur et rendu 3D temps réel.",
+   "faiblesses": "Ancrage très spécifique au produit Lemoon et bibliographie réduite à des ouvrages de synthèse, sans articles primaires ni travaux dédiés à la mode.",
+   "score": 15.2
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Intégrer des citations précises (Szeliski §, Akenine-Möller §, Hartley-Zisserman §) au fil du texte pour ancrer chaque choix technique dans la littérature et transformer la bibliographie en appareil critique."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Remplacer les budgets indicatifs (triangles, textures) par des protocoles de mesure reproductibles avec intervalles de confiance, afin de passer de l'hypothèse de travail à la donnée vérifiable."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter une section d'état de l'art comparatif (méthodes de décimation, architectures de segmentation spécifiques au vêtement, benchmarks 3D mobiles) pour situer les choix de Lemoon par rapport aux solutions existantes."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter des citations inline et une bibliographie spécialisée récente (DeepFashion/Fashionpedia, segmentation et transformers visuels, glTF/USDZ, performances WebGL mobile) ainsi que les normes et documents techniques utilisés."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Remplacer les valeurs cibles illustratives par des résultats reproductibles de bancs d'essai : appareils, protocole, jeux de données, métriques, incertitude et code ou données disponibles."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Préciser le statut de l'ouvrage (retour d'expérience industriel, manuel d'ingénierie ou préprint) et faire valider les affirmations produit par une relecture indépendante."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Introduire des citations en texte et des sources primaires pour étayer chaque choix technique (formats d'échange, LOD, architectures de détection récentes : YOLO, Mask R-CNN, transformers)."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Étendre la bibliographie à la littérature fashion AI, e-commerce 3D et HCI/retail, et référencer des bancs d'essai ou benchmarks publiés."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Corriger les coquilles (« Leviewer », « decodeur », « La Dégradation ») et enrichir chaque partie d'études de cas et d'exercices pour un usage en cours."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Ajouter des références primaires (articles, benchmarks, études) pour étayer les seuils chiffrés (budgets ms, triangles, erreurs en pixels)."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Distinguer plus explicitement dans le texte ce qui relève de standards établis, d'hypothèses de travail et de choix propres à Lemoon, avec appels renvoyés à la littérature."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Documenter la méthodologie des bancs d'essai et des métriques proposées (protocole, appareils, taille d'échantillon) pour rendre les évaluations réutilisables et citables."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Intégrer des références primaires (CVPR, ECCV, SIGGRAPH, TPAMI) et de la littérature fashion-CV pour ancrer les affirmations dans la recherche."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Insérer des citations dans le texte et distinguer plus nettement faits établis, hypothèses de travail et choix de conception propres au projet."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Détacher partiellement le propos de Lemoon en l'illustrant par des cas d'étude ou patterns d'architecture transférables à d'autres contextes produits."
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "slug": "securite-numerique",
+ "titre": "Forteresse Numérique",
+ "edition": "Bibliothèque historique",
+ "note_academique": 14.22,
+ "rang_note": 64,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "vulgarisation",
+ "discipline": "Cybersécurité",
+ "dewey": "005",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 1,
+  "reserves": 4,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 14.4,
+  "sources": 12.6,
+  "exactitude": 16.0,
+  "profondeur": 12.4,
+  "epistemique": 14.6,
+  "enseignement": 15.8
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 13,
+   "sources": 11,
+   "exactitude": 15,
+   "profondeur": 11,
+   "epistemique": 14,
+   "enseignement": 15,
+   "niveau": "vulgarisation",
+   "verdict": "reserves",
+   "forces": "Les définitions techniques (chiffrement symétrique/asymétrique, hachage, TPM, déniabilité plausible) sont exactes et pédagogiquement bien articulées, avec une honnêteté épistémique explicite sur l'absence de risque zéro.",
+   "faiblesses": "L'appareil critique est quasi absent : aucune citation intra-textuelle, aucune référence aux normes (NIST SP 800-63, RFC), aucune discussion des limites de validité temporelle des recommandations pratiques, et la bibliographie se limite à des ouvrages grand public sans littérature académique ou technique de référence.",
+   "score": 13.0
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 16,
+   "sources": 17,
+   "exactitude": 18,
+   "profondeur": 12,
+   "epistemique": 17,
+   "enseignement": 15,
+   "niveau": "vulgarisation",
+   "verdict": "reserves",
+   "forces": "Pédagogie exemplaire et exactitude technique pour un public non-spécialiste.",
+   "faiblesses": "Manque de profondeur académique et d'appareil critique pour un usage en licence ou master.",
+   "score": 16.0
+  },
+  "Professeur de la discipline": {
+   "rigueur": 14,
+   "sources": 11,
+   "exactitude": 15,
+   "profondeur": 12,
+   "epistemique": 13,
+   "enseignement": 16,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Pédagogie claire, architecture de défense cohérente et préconisations techniques (AES hybride, FDE, OAuth, Cryptomateur/VeraCrypt) largement exactes, avec un refus honnête du zéro risque.",
+   "faiblesses": "Bibliographie essentiellement journalistique, sans normes (NIST, ISO 27001, RFC) ni sources académiques, et quelques affirmations absolues (indétectabilité des volumes cachés, impossibilité pour toute agence) qui dépassent le modèle de menace réel.",
+   "score": 13.4
+  },
+  "Épistémologue": {
+   "rigueur": 13,
+   "sources": 10,
+   "exactitude": 14,
+   "profondeur": 12,
+   "epistemique": 12,
+   "enseignement": 14,
+   "niveau": "vulgarisation",
+   "verdict": "reserves",
+   "forces": "Le livre offre une progression pédagogique claire, des fondamentaux cryptographiques largement exacts et une honnêteté partielle sur l'impossibilité de la sécurité absolue et les limites du chiffrement de disque.",
+   "faiblesses": "La bibliographie reste surtout littérature grand public sans citations dans le texte ni sources normatives ou académiques, et certaines affirmations sont présentées en absolu sans preuve ni distinction facteur/opinion.",
+   "score": 12.45
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 16,
+   "sources": 14,
+   "exactitude": 18,
+   "profondeur": 15,
+   "epistemique": 17,
+   "enseignement": 19,
+   "niveau": "licence",
+   "verdict": "citable",
+   "forces": "Excellente pédagogie qui articule correctement les concepts cryptographiques fondamentaux avec des protocoles opérationnels concrets et actuels.",
+   "faiblesses": "La bibliographie repose sur des ouvrages de vulgarisation célèbres mais parfois datés, au détriment de normes techniques récentes (NIST, ANSSI) ou d'articles de recherche.",
+   "score": 16.25
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Intégrer des références normatives précises (NIST, ANSSI, RFC pertinents) avec citations intra-textuelles pour ancrer les recommandations dans un cadre vérifiable."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter une section méthodologique explicite précisant la date de validité des conseils, les limites du modèle de menace retenu et les sources primaires des statistiques avancées."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Nuancer certaines affirmations catégoriques (par ex. « mathématiquement indétectable » pour les volumes VeraCrypt) en précisant les conditions et les attaques par canaux auxiliaires qui peuvent les compromettre."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter des références à des articles académiques récents (IEEE, ACM)."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Intégrer des études de cas chiffrées sur l'efficacité des mesures préconisées."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Préciser les limites juridiques et éthiques du chiffrement selon les pays."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Compléter la bibliographie avec des références normatives et techniques (NIST SP 800-63/800-111, ISO/IEC 27001, RFC) et quelques travaux académiques (audits TrueCrypt, articles sur les canaux auxiliaires)."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Tempérer les affirmations absolues sur le chiffrement de disque et le déni de contenu en précisant le modèle de menace, les limites connues et la coercition légale possible."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Corriger la métaphore de l'entropie présentée comme loi et sourcer les données sur la cybercriminalité afin de distinguer faits, estimations et recommandations."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Ajouter des références normatives et évaluées par les pairs (NIST, ISO/IEC 27001, articles de conférences/revue) et ancrer chaque affirmation factuelle en note ou en citation."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Distinguer systématiquement faits vérifiables, recommandations liées à un modèle de menace et préférences d'auteur, en nuancant les formulations absolues."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Corriger les imprécisions conceptuelles (l'entropie comme simple métaphore, la déniabilité « mathématiquement indétectable ») et remplacer les entrées bibliographiques vagues par des références complètes."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Intégrer les références normatives institutionnelles (NIST SP 800-63B, recommandations ANSSI) pour ancrer les bonnes pratiques dans un cadre académique et professionnel standardisé."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Actualiser la section cryptographie en mentionnant explicitement les algorithmes post-quantiques et les standards récents (AES-GCM, ChaCha20-Poly1305) plutôt que de s'en tenir aux classiques RSA/AES génériques."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Ajouter une section méthodologique distinguant clairement le modèle de menace personnel du modèle entreprise pour éviter les généralisations abusives entre sécurité individuelle et organisationnelle."
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "slug": "lemoon-app-fournisseurs-admin-production",
+ "titre": "Lemoon : La Dernière Maille",
+ "edition": "Lemoon app",
+ "note_academique": 15.49,
+ "rang_note": 22,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "licence",
+ "discipline": "Génie logiciel",
+ "dewey": "005",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 2,
+  "reserves": 3,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 16.0,
+  "sources": 14.4,
+  "exactitude": 16.6,
+  "profondeur": 14.2,
+  "epistemique": 17.0,
+  "enseignement": 14.6
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 14,
+   "sources": 12,
+   "exactitude": 15,
+   "profondeur": 12,
+   "epistemique": 16,
+   "enseignement": 13,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Le raisonnement est méthodiquement structuré : chaque chapitre pose ses critères de décision (ex. les deux questions-guides pour le périmètre d'audit), applique le principe de non-rétroactivité de manière cohérente sur l'ensemble des artefacts, et distingue rigoureusement les types de traces, de données et de responsabilités sans les confondre.",
+   "faiblesses": "La bibliographie, bien que pertinente, n'est pas mobilisée par des citations in-texte systématiques ; les concepts (pyramide de tests, append-only, OWASP, zero trust) sont utilisés correctement mais rarement ancrés dans une référence précise, ce qui limite la traçabilité académique des affirmations.",
+   "score": 13.6
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 15,
+   "sources": 12,
+   "exactitude": 16,
+   "profondeur": 13,
+   "epistemique": 15,
+   "enseignement": 14,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Ouvrage opérationnel structuré et cohérent, avec des distinctions utiles et des spécifications concrètes sur l’audit, la non-rétroactivité et la restauration.",
+   "faiblesses": "Bibliographie solide mais étroite, presque exclusivement composée d’ouvrages professionnels, sans sources primaires, normes ni citations précises à l’appui des affirmations.",
+   "score": 14.2
+  },
+  "Professeur de la discipline": {
+   "rigueur": 16,
+   "sources": 15,
+   "exactitude": 16,
+   "profondeur": 14,
+   "epistemique": 17,
+   "enseignement": 15,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Raisonnement opérationnel net (journal d'audit vs logs vs files, non-rétractabilité, preuve datée vs garantie) adossé à une bibliographie industrielle canonique (Accelerate, SRE, Security Engineering, Kleppmann).",
+   "faiblesses": "Manuel de projet ancré sur Lemoon, sans littérature évaluée par les pairs ni ancrage normatif (OWASP ASVS, ISO 27001/22301, doctrine RGPD) malgré la couverture sécurité, audit et continuité.",
+   "score": 15.5
+  },
+  "Épistémologue": {
+   "rigueur": 16,
+   "sources": 15,
+   "exactitude": 16,
+   "profondeur": 15,
+   "epistemique": 17,
+   "enseignement": 15,
+   "niveau": "licence",
+   "verdict": "citable",
+   "forces": "Honnêteté épistémique nette : le livre distingue faits, hypothèses et ouvertures du cadrage, refuse de combler les vides par devis et traite tests et sauvegardes comme des preuves datées et non des garanties.",
+   "faiblesses": "Bibliographie monolithique en ouvrages métier, sans articles, normes ni standards (OWASP, NIST, RGPD) explicitement cités, et raisonner ancré dans un seul cas produit limite la généralisation.",
+   "score": 15.65
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 19,
+   "sources": 18,
+   "exactitude": 20,
+   "profondeur": 17,
+   "epistemique": 20,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Excellente articulation entre les principes théoriques (SRE, sécurité, audit) et leur implémentation concrète dans un MVP, avec une honnêteté épistémique remarquable sur les limites du système.",
+   "faiblesses": "L'ancrage fort dans un cas spécifique (Lemoon) et le format 'guide pratique' limitent la généralisation théorique immédiate sans médiation pédagogique.",
+   "score": 18.5
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Introduire des citations in-texte (auteur, année, page ou section) reliant chaque concept technique à sa source dans la bibliographie, notamment pour la pyramide de tests (Beck), l'observabilité (Majors et al.) et la matrice de menaces (OWASP)."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Formaliser les critères de décision sous forme de définitions ou de théorèmes pratiques explicites (ex. « Définition 1 : une action est auditable si et seulement si… ») plutôt que de les laisser implicites dans le fil du texte."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter une section « limites et validité » en fin d'ouvrage qui récapitule les hypothèses non vérifiées (durée de conservation, juridictions, seuils financiers) et les conditions sous lesquelles les recommandations cessent d'être applicables."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter des références normatives et primaires (OWASP ASVS/Top 10, NIST, RGPD/CNIL, ISO 27001) avec des citations paginées dans le texte."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Documenter les hypothèses et résultats de validation par des protocoles reproductibles ou des données observées, notamment pour les sauvegardes, les menaces et les coûts."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Faire réviser le manuscrit par un pair et corriger les coquilles terminologiques (par exemple « anti-brute-force », « filetfilet »), en ajoutant un glossaire et des exercices."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Compléter la bibliographie par les référentiels et textes primaires réellement mobilisés : OWASP ASVS/Top 10, NIST ou ISO 27001/22301, et le cadre RGPD, au lieu de s'en tenir à des ouvrages de gestion trade."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter des appels de notes avec pagination pour rattacher chaque recommandation (pyramide de tests, immutabilité ledger, RPO/RTO) à une source identifiable, y compris dans les livrables matriciels."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Distinguer explicitement en fin de chapitre ce qui relève du cas Lemoon (hypothèses de cadrage) de ce qui est transférable comme pratique générique, avec une section limites dédiée."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Citer les sources primaires et normatives (OWASP ASVS, textes RGPD, publications DORA/NIST) en regard des garde-fous de sécurité et de protection des données."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Séparer clairement ce qui est pratique éprouvée (références DORA/SRE) de ce qui est opinion de design propre au cadrage Lemoon."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Compléter la bibliographie d'articles ou rapports empiriques sur l'observabilité, l'audit append-only et la résilience pour ancrer les recommandations dans des résultats vérifiables."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Ajouter des encadrés synthétiques reliant explicitement les choix techniques aux concepts académiques sous-jacents (ex: lien entre append-only ledger et théorème CAP ou event sourcing)."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Intégrer une bibliographie annotée justifiant le choix de chaque référence canonique par rapport aux alternatives contemporaines."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Formaliser davantage la matrice de menaces en adoptant un standard académique ou industriel reconnu (ex: STRIDE, LINDDUN) pour faciliter la comparaison avec la littérature de recherche."
+  }
+ ]
+}

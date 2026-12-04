@@ -1,0 +1,155 @@
+{
+ "slug": "lemoon-app-architecture-modulaire",
+ "titre": "Le vêtement comme système",
+ "edition": "Lemoon app",
+ "note_academique": 15.2,
+ "rang_note": 33,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "master",
+ "discipline": "Génie logiciel",
+ "dewey": "005",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 2,
+  "reserves": 3,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 15.6,
+  "sources": 14.6,
+  "exactitude": 15.6,
+  "profondeur": 14.8,
+  "epistemique": 14.8,
+  "enseignement": 15.6
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 16,
+   "sources": 14,
+   "exactitude": 15,
+   "profondeur": 14,
+   "epistemique": 15,
+   "enseignement": 15,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "La progression logique de la vision à l'architecture exécutable est solidement charpentée : machines à états formelles, règle d'acyclicité démontrée par construction, distinction nette entre appel synchrone et événement, et principe de non-rétroactivité (retroactive: false) rigoureusement justifié.",
+   "faiblesses": "Le livre reste un document de conception propre au projet Lemoon ; les concepts (DDD, architecture hexagonale, event-driven) sont correctement appliqués mais jamais discutés de manière critique ni comparés à des alternatives, ce qui limite la portée académique au-delà du cas d'usage.",
+   "score": 14.9
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 14,
+   "sources": 14,
+   "exactitude": 13,
+   "profondeur": 14,
+   "epistemique": 12,
+   "enseignement": 14,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Le livre expose un parcours d'architecture concret et structuré, avec des frontières de modules, des contrats d'événements, des livrables vérifiables et une bibliographie canonique pertinente.",
+   "faiblesses": "Les références ne sont pas citées dans le texte, plusieurs exemples techniques ou renvois de chapitres sont incohérents, et l'ouvrage manque de validation empirique et de discussion approfondie des compromis.",
+   "score": 13.6
+  },
+  "Professeur de la discipline": {
+   "rigueur": 17,
+   "sources": 18,
+   "exactitude": 18,
+   "profondeur": 17,
+   "epistemique": 18,
+   "enseignement": 17,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "L'application rigoureuse des principes du Domain-Driven Design et de l'architecture événementielle à un cas métier concret offre une excellente étude de cas pour l'enseignement supérieur.",
+   "faiblesses": "L'ancrage fort dans un projet spécifique et le format de guide pratique limitent parfois la portée théorique et la généralisation attendues dans un ouvrage de recherche pure.",
+   "score": 17.5
+  },
+  "Épistémologue": {
+   "rigueur": 16,
+   "sources": 14,
+   "exactitude": 16,
+   "profondeur": 15,
+   "epistemique": 15,
+   "enseignement": 17,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Méthode modulaire explicite, livrables exécutables et distinctions épistémiques soignées (vision/architecture, signalement/décision, badge/qualité) qui rendent le raisonnement traçable et pédagogique.",
+   "faiblesses": "Raisonnement adossé à un seul cas (Lemoon) et à une bibliographie uniquement canonique, sans validation empirique ni engagement avec la littérature de recherche sur l'efficacité réelle de ces architectures.",
+   "score": 15.45
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 15,
+   "sources": 13,
+   "exactitude": 16,
+   "profondeur": 14,
+   "epistemique": 14,
+   "enseignement": 15,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Application cohérente et exécutable du DDD et de l'architecture événementielle à un cas concret, avec règles tracées, machines à états et livrables vérifiables.",
+   "faiblesses": "Ancrage uniquement dans la littérature pratique, sans sources empiriques ni articles évalués par les pairs, et limité à une étude de cas unique.",
+   "score": 14.55
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Introduire une discussion comparative explicite avec d'approches architecturales alternatives (monolithe modulaire, CQRS pur, serverless) pour montrer que les choix retenus ne sont pas les seuls possibles et justifier leur supériorité dans ce contexte."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Formaliser la preuve d'acyclicité du graphe de dépendances en notation de théorie des graphes (DAG, ordre topologique) plutôt que de la laisser implicite dans le script de validation."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter une section de limites et de validité externe précisant dans quelles conditions les décisions d'architecture présentées cesseraient d'être pertinentes (changement d'échelle, évolution réglementaire, pivot fonctionnel)."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter des citations précises dans le texte (auteur, ouvrage, page) et rattacher chaque affirmation théorique à une source."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Corriger et tester tous les extraits de code, fichiers YAML et renvois de chapitres, notamment l'exemple de dependencies.yaml incomplet."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Expliciter systématiquement les limites, les alternatives architecturales et les critères de validation empirique des choix proposés."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Intégrer des retours d'expérience empiriques (métriques de performance, complexité opérationnelle) pour valider les choix architecturaux proposés."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Étoffer la discussion sur les compromis liés à la cohérence à terme et à la résilience du bus d'événements partagé."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter une analyse critique de la dette technique engendrée par la maintenance manuelle du fichier de déclaration des dépendances."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Étayer les « règles d'or » (acyclicité, propriété des données) par des références à des études de cas ou résultats empiriques, et signaler quand il s'agit de conventions de projet plutôt que de faits établis."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Distinguer systématiquement dans le texte ce qui relève de la littérature, des hypothèses de design et des préférences d'équipe, notamment sur les formulations absolues du genre « il n'y a pas de place pour la négociation »."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Étendre la bibliographie au-delà des ouvrages de référence (articles, retours d'expérience, comparaisons d'approches) pour permettre une citation plus solide en contexte académique."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Ajouter des références à la littérature académique évaluée par les pairs (érosion architecturale, dette technique, études empiriques sur les microservices)."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Corriger les imperfections linguistiques (anglicismes non traduits, coquilles) et uniformiser la langue de rédaction."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Expliciter davantage les hypothèses, limites et alternatives non retenues de l'approche proposée."
+  }
+ ]
+}

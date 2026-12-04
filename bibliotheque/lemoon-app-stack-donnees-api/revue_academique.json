@@ -1,0 +1,155 @@
+{
+ "slug": "lemoon-app-stack-donnees-api",
+ "titre": "Lemoon, du flux au schéma",
+ "edition": "Lemoon app",
+ "note_academique": 15.68,
+ "rang_note": 17,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "master",
+ "discipline": "Génie logiciel",
+ "dewey": "005",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 2,
+  "reserves": 3,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 15.8,
+  "sources": 14.6,
+  "exactitude": 16.8,
+  "profondeur": 14.2,
+  "epistemique": 17.6,
+  "enseignement": 15.6
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 14,
+   "sources": 13,
+   "exactitude": 15,
+   "profondeur": 12,
+   "epistemique": 16,
+   "enseignement": 12,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "L'enchaînement logique est méthodique : chaque décision technique (choix de allOf, montants en unités mineures, enum à valeur unique pour le tag manuel) est justifiée par une contrainte explicite du cadrage, et l'honnêteté épistémique est remarquable dans la délimitation de ce qui est hors périmètre (pas de conseil juridique, pas de pays supposé, pas de fonctionnalité différée).",
+   "faiblesses": "Le livre reste un document d'architecture lié à un projet singulier (Lemoon/Fashion Ecosystem) : les références bibliographiques, bien que pertinentes, servent davantage de caution que de point de départ à une discussion critique, et la profondeur théorique (comparaison formelle de patterns, analyse de compromis quantifiés, preuves de propriétés) est absente au profit d'une prescription directe.",
+   "score": 13.7
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 15,
+   "sources": 15,
+   "exactitude": 16,
+   "profondeur": 14,
+   "epistemique": 17,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "L'ouvrage appuie ses décisions techniques sur une bibliographie canonique et exacte (Fowler, Evans, Kleppmann, Richardson, Humble-Farley, Anderson) et démontre une réelle maîtrise des bonnes pratiques (unités monétaires mineures, snapshots de prix, writeOnly, OAuth2+PKCE, scopes, minimisation des données), avec une honnêteté explicite sur les décisions laissées aux humains.",
+   "faiblesses": "Édition auto-publiée sans relecture par les pairs ni citations inline, bibliographie courte et parfois anglicismes/coquilles, profondeur limitée à un périmètre MVP et extraits incomplets empêchant de vérifier l'intégralité des artefacts promis.",
+   "score": 15.35
+  },
+  "Professeur de la discipline": {
+   "rigueur": 18,
+   "sources": 16,
+   "exactitude": 19,
+   "profondeur": 17,
+   "epistemique": 19,
+   "enseignement": 18,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "L'ouvrage excelle dans la traduction rigoureuse de contraintes métier en décisions d'architecture logicielle, en s'appuyant sur un état de l'art canonique du domaine.",
+   "faiblesses": "L'absence de références à la littérature académique en informatique limite sa portée théorique au profit d'une approche exclusivement professionnelle et industrielle.",
+   "score": 17.75
+  },
+  "Épistémologue": {
+   "rigueur": 14,
+   "sources": 12,
+   "exactitude": 15,
+   "profondeur": 12,
+   "epistemique": 16,
+   "enseignement": 14,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Excellente honnêteté épistémique : périmètre MVP strictement borné, décisions réservées aux humains, refus explicite de se prononcer sur le droit, et traçabilité des choix techniques jusqu'au document de cadrage.",
+   "faiblesses": "Bibliographie réduite à des ouvrages de pratique sans sources primaires (RFC, spécifications, OWASP) ni travaux empiriques, et recommandations étroitement adossées au projet Lemoon sans critères de transférabilité explicites.",
+   "score": 13.7
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 18,
+   "sources": 17,
+   "exactitude": 19,
+   "profondeur": 16,
+   "epistemique": 20,
+   "enseignement": 18,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Excellente articulation entre contraintes métier et décisions techniques, avec une honnêteté épistémique remarquable sur les limites juridiques et fonctionnelles du MVP.",
+   "faiblesses": "L'ancrage fort dans un cas spécifique (Lemoon) et l'absence de bibliographie académique récente limitent la portée théorique généralisable hors contexte social-commerce.",
+   "score": 17.9
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Introduire une revue critique des alternatives écartées (GraphQL vs REST, NoSQL vs SQL, monolithe vs microservices) avec des critères quantifiés et des références précises aux chapitres des ouvrages cités, plutôt que de simplement mentionner les sources en bibliographie."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Formaliser les règles de composition des schémas (allOf, writeOnly, snapshot) sous forme de propriétés vérifiables ou de théorèmes de conception, en explicitant les invariants et les cas limites, pour passer de la prescription à la démonstration."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter une section de limites et de validité : dans quels contextes le modèle proposé cesse-t-il d'être applicable, quelles hypothèses implicites (volume, concurrence, juridiction) pourraient invalider les choix, et comment les décisions différées pourraient contraindre rétroactivement le socle."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter des citations inline (chapitre/page) reliant chaque décision architecturale aux ouvrages de la bibliographie et aux sources primaires (RFC 6749/7636, spécification OpenAPI 3.0.3)."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Étoffer la bibliographie sur la sécurité/confidentialité (RGPD, OIDC), les tests et la validation de contrats, avec des références académiques et normatives datées."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Joindre en annexe un dépôt reproductible (openapi.yaml complet, scripts, migrations) et faire relire le manuscrit pour corriger coquilles et anglicismes résiduels."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Intégrer des références à des articles de recherche récents sur les architectures distribuées pour compléter les ouvrages canoniques industriels."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Formaliser davantage les modèles de données avec des diagrammes conceptuels complets en complément des schémas OpenAPI et SQL."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter une évaluation empirique ou des benchmarks justifiant les choix de performance et de scalabilité du socle technique retenu."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Compléter la bibliographie par les sources primaires du domaine (RFC OAuth2, spécification OpenAPI 3.0, OWASP) et, si possible, des travaux empiriques sur le social-commerce."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Justifier la méthodologie des grilles pondérées de choix de stack : critères retenus, provenance des poids et limites de la pondération."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Distinguer dans chaque recommandation ce qui relève de bonnes pratiques génériques de ce qui est un choix propre au cadrage Lemoon, avec des critères de transférabilité."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Intégrer des références académiques récentes en génie logiciel (post-2018) pour contrebalancer les ouvrages canoniques datés."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Ajouter une section de synthèse abstraite extrayant les principes génériques de conception d'API et de modélisation indépendamment du cas Lemoon."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Formaliser explicitement les hypothèses techniques sous-jacentes aux grilles pondérées pour en permettre la critique ou la reproduction."
+  }
+ ]
+}

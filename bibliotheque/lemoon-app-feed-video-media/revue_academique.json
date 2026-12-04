@@ -1,0 +1,155 @@
+{
+ "slug": "lemoon-app-feed-video-media",
+ "titre": "Lemoon : Le Cœur Social et Médiatique",
+ "edition": "Lemoon app",
+ "note_academique": 14.16,
+ "rang_note": 67,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "master",
+ "discipline": "informatique",
+ "dewey": "005",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 0,
+  "reserves": 5,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 14.6,
+  "sources": 12.2,
+  "exactitude": 15.2,
+  "profondeur": 13.4,
+  "epistemique": 16.0,
+  "enseignement": 14.2
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 13,
+   "sources": 12,
+   "exactitude": 15,
+   "profondeur": 12,
+   "epistemique": 16,
+   "enseignement": 13,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "L'honnêteté épistémique est remarquable : les hypothèses sont étiquetées comme non contractuelles, les limites de chaque option sont exposées sans survente, et l'auteur distingue soigneusement les niveaux de mesure (vue servie, démarrée, qualifiée, complétion) avec une rigueur définitionnelle peu courante dans la littérature d'architecture.",
+   "faiblesses": "Le texte reste fondamentalement un document de conception propre à un projet unique (Lemoon), ce qui limite la généralisabilité ; l'introduction adopte un registre promotionnel (« vision radicale », « pont technologique ») qui affaiblit la posture analytique, et les références bibliographiques, bien pertinentes, ne sont pas mobilisées par des citations internes vérifiables.",
+   "score": 13.35
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 15,
+   "sources": 12,
+   "exactitude": 15,
+   "profondeur": 13,
+   "epistemique": 16,
+   "enseignement": 14,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Le raisonnement est structuré, prudent et explicite sur ses hypothèses, avec des références toutes réelles et pertinentes en ingénierie logicielle.",
+   "faiblesses": "La bibliographie reste courte et exclusivement composée d'ouvrages de praticiens, sans sources primaires ni données empiriques, et les chiffres avancés sont purement illustratifs.",
+   "score": 14.1
+  },
+  "Professeur de la discipline": {
+   "rigueur": 16,
+   "sources": 14,
+   "exactitude": 16,
+   "profondeur": 15,
+   "epistemique": 17,
+   "enseignement": 15,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Honnêteté épistémique remarquable : hypothèses explicitement étiquetées non contractuelles, calculs vérifiables, refus de trancher à la place de l'équipe et distinctions soignées entre vue servie, vue démarrée et vue qualifiée.",
+   "faiblesses": "Bibliographie courte et entièrement secondaire pour l'ampleur annoncée, cadre produit Lemoon trop spécifique et section « instruction pour l'agent IA » incompatible avec un statut d'ouvrage académique.",
+   "score": 15.45
+  },
+  "Épistémologue": {
+   "rigueur": 14,
+   "sources": 10,
+   "exactitude": 15,
+   "profondeur": 13,
+   "epistemique": 15,
+   "enseignement": 14,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Distingue clairement hypothèses de modélisation, recommandations et arbitrages encore ouverts, avec des grilles de décision explicites et une honnêteté notable sur les limites du multi-CDN et des métriques d'engagement.",
+   "faiblesses": "Bibliographie courte, surtout industrielle, sans sources académiques ni standards cités, et introduction au ton promotionnel qui présente une vision sans preuve d'usage ni de mesure.",
+   "score": 13.35
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 15,
+   "sources": 13,
+   "exactitude": 15,
+   "profondeur": 14,
+   "epistemique": 16,
+   "enseignement": 15,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Le livre fait preuve d'une honnêteté épistémique rare dans l'ingénierie pratique : hypothèses de coût explicitement étiquetées comme non contractuelles, distinctions soignées entre ce que dit le cadrage et ce qu'il ne dit pas, méfiance justifiée envers les formules rhétoriques non sourcées, et grilles de décision (mono- vs multi-CDN) qui raisonnent sur les classes de pannes plutôt que sur des slogans.",
+   "faiblesses": "La bibliographie, bien choisie (Kleppmann, Grigorik, Nygard…), n'est jamais mobilisée dans le corps du texte : aucun renvoi, aucune discussion de positions antérieures, ce qui empêche de vérifier l'ancrage des affirmations et limite la citabilité académique.",
+   "score": 14.55
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Remplacer le ton promotionnel de l'introduction par une problématisation technique explicite : formuler les contraintes, les arbitrages et les critères de succès avant d'exposer la vision produit."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter des références internes précises (RFC 8216 pour HLS, RFC 2616/9110 pour les en-têtes de cache, articles ACM/IEEE sur les stratégies Multi-CDN) afin d'ancrer les choix techniques dans la littérature plutôt que dans la seule expérience projet."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Généraliser les grilles de décision (CDN, pipeline, analytics) en les détachant du cas Lemoon : ajouter une section « conditions de validité » et une discussion des contre-exemples où les recommandations ne tiennent pas, pour transformer un récit de projet en un outil réutilisable en cours."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Étayer les modèles de coût et de latence par des mesures réelles ou des benchmarks sourcés, avec méthodologie documentée."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Intégrer des sources primaires (spécifications HLS/DASH, RFC, articles académiques) et citer explicitement les références dans le texte."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Corriger les coquilles récurrentes et faire relire/valider le manuscrit par des pairs avant diffusion."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter des sources primaires : spécifications HLS/DASH, RFC pertinentes, publications d'ingénierie (Google, Netflix, Akamai) sur le streaming et le multi-CDN."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Détacher le propos du cas Lemoon ou ajouter une couche d'abstraction générique pour en faire un référentiel de génie logiciel réutilisable en cours."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Supprimer ou reprendre la partie « instruction pour l'agent IA », qui relève d'un artefact opérationnel et non d'une contribution académique."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Compléter la bibliographie par des standards (HLS/DASH, RFC pertinentes) et des sources académiques sur le streaming, les systèmes distribués et la mesure d'engagement."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Adoucir le discours promotionnel de l'introduction et étayer les affirmations sur le comportement utilisateur et la valeur produit par des données, des études ou des références."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Marquer plus explicitement le statut des recommandations d'architecture (heuristiques d'expérience vs résultats validés) afin de ne pas les faire passer pour des faits établis."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Ajouter des renvoi­ments bibliographiques en note ou en fin de chapitre pour ancrer chaque affirmation technique (coûts d'egress, comportement des CDN, métriques de complétion) dans ses sources."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Compléter la bibliographie avec des références primaires sur la qualité perçue vidéo et le streaming (travaux ACM/IEEE sur QoE, dash.js/HLS specs) pour sortir du seul corpus d'ouvrages pratiques."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Isoler plus nettement les parties génériques et réutilisables (pagination, transcodage, CDN, analytics) du récit produit Lemoon, afin de faciliter une extraction en extraits d'enseignement."
+  }
+ ]
+}

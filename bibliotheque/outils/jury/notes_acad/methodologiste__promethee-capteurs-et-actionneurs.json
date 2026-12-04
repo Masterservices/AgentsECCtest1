@@ -1,0 +1,20 @@
+{
+ "rigueur": 15,
+ "sources": 15,
+ "exactitude": 14,
+ "profondeur": 15,
+ "epistemique": 14,
+ "enseignement": 16,
+ "niveau": "licence",
+ "discipline": "Mécatronique et automatique (capteurs, actionneurs, commande de systèmes asservis)",
+ "dewey": "629",
+ "verdict": "reserves",
+ "forces": "Chaîne déductive réellement solide dans le chapitre 13 (commande par modèle inverse, sensibilité unitaire en boucle ouverte, e=r-y, S=1/(1+L), T=L/(1+L), erreur statique et rôle de l'intégrale), avec des distinctions rarement bien faites en manuel — feedforward vs retour, erreur mesurée vs grandeur physique, poursuite vs régulation — et adossées à une bibliographie canonique exacte (Åström-Hägglund, Franklin, Doebelin, Thrun, Simon, Merritt).",
+ "faiblesses": "Plusieurs énoncés dépassent leur domaine de validité ou sont faux : « une boucle ouverte ne peut pas devenir instable » (un procédé instable le reste), la réponse « d'abord dans le mauvais sens » attribuée à l'inverse alors qu'elle caractérise le procédé à zéro RHP (l'inverse, lui, a un pôle RHP), l'échauffement d'huile annoncé à 1–2 °C/100 bar alors que ΔT=Δp/(ρc_p)≈6 °C/100 bar, un réservoir dimensionné en « fois le débit » (volume vs débit, unité manquante), le théorème de la valeur finale utilisé sans poser la stabilité préalable, le compromis S+T=1 non explicitement localisé en fréquence, et une introduction qui ignore l'antériorité du retour (régulateur de Watt) sous une métaphore biologique non bornée.",
+ "revisions": [
+  "Corriger les énoncés fautifs ou sur-généralisés : restreindre l'affirmation de non-instabilité aux procédés stables, distinguer sous-oscillation initiale du procédé à zéro RHP et instabilité de son inverse, rectifier l'échauffement hydraulique par ΔT=Δp/(ρc_p)≈6 °C/100 bar et écrire « 3 à 5 fois le débit minute exprimé en litres ».",
+  "Expliciter systématiquement les hypothèses de validité (LTI, boucle stable avant tout usage de la valeur finale, compromis S/T valable fréquence par fréquence, petits signaux pour les bandes passantes de servovalve) et borner l'analogie biologique ainsi que la frise historique (Ktesibios, Watt) dès l'introduction.",
+  "Ancrer les affirmations : appels de citation paginés dans le texte, éditions récentes des manuels, normes de sûreté (IEC 61508, ISO 13849, ISO 10218) pour la partie VI, sources constructeur ou bancs d'essai pour les chiffres (rendements, filtration, bande passante à amplitude donnée), et ajout d'exercices corrigés avec validation numérique des formules avancées."
+ ],
+ "score": 14.8
+}

@@ -1,0 +1,155 @@
+{
+ "slug": "token-pixel",
+ "titre": "Du Token au Pixel : Transformer un Grand Modèle de Langage en Générateur d'Images",
+ "edition": "Bibliothèque historique",
+ "note_academique": 15.04,
+ "rang_note": 37,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "master",
+ "discipline": "Intelligence artificielle",
+ "dewey": "006",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 1,
+  "reserves": 4,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 15.4,
+  "sources": 12.4,
+  "exactitude": 16.0,
+  "profondeur": 15.8,
+  "epistemique": 15.0,
+  "enseignement": 16.4
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 16,
+   "sources": 14,
+   "exactitude": 17,
+   "profondeur": 16,
+   "epistemique": 15,
+   "enseignement": 17,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Plan en six parties d'une progression logique claire (fondations → tokenisation → modélisation autoregressive → alignement → évaluation → déploiement), démonstrations techniques exactes (comptage de tokens, complexité quadratique de l'attention, quantification résiduelle RQ-VAE) et un chapitre de limites assumées qui cartographie honnêtement les verrous scientifiques.",
+   "faiblesses": "La bibliographie, majoritairement composée d'ouvrages généralistes, omet plusieurs sources primaires pourtant citées dans le texte (VQ-VAE de van den Oord, MaskGIT, MAR, RQ-VAE), et certaines affirmations quantitatives chiffrées (gains de PSNR de 1,5 à 2,5 dB) sont avancées sans référence vérifiable dans les extraits.",
+   "score": 15.8
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 14,
+   "sources": 11,
+   "exactitude": 13,
+   "profondeur": 15,
+   "epistemique": 14,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Plan progressif et pédagogique, couvrant concrètement tokenisation visuelle, modélisation autorégressive, évaluation et déploiement avec un souci réel des compromis et des limites.",
+   "faiblesses": "Bibliographie trop générale et sans citations ponctuelles, erreurs factuelles sur DALL·E 1 et le RQ-VAE, affirmations quantitatives non sourcées et relecture perfectible.",
+   "score": 13.55
+  },
+  "Professeur de la discipline": {
+   "rigueur": 18,
+   "sources": 19,
+   "exactitude": 19,
+   "profondeur": 18,
+   "epistemique": 19,
+   "enseignement": 18,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Synthèse remarquable et à jour sur l'adaptation des architectures de LLM à la génération visuelle, alliant intuitions géométriques et profondeur technique rare.",
+   "faiblesses": "Le style parfois trop conversationnel et l'absence de citations intra-texte précises pour les architectures spécifiques affaiblissent légèrement l'ancrage académique formel.",
+   "score": 18.5
+  },
+  "Épistémologue": {
+   "rigueur": 14,
+   "sources": 10,
+   "exactitude": 15,
+   "profondeur": 16,
+   "epistemique": 14,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Le livre articule théorie, architectures et protocoles pratiques avec une structure claire et consacre un chapitre entier aux limites techniques, scientifiques et éthiques de l'approche.",
+   "faiblesses": "La bibliographie omet la plupart des articles primaires des techniques traitées (VQGAN, RQ-VAE, MaskGIT, MAR, FID, ViT…) et plusieurs affirmations empiriques chiffrées restent sans source identifiable.",
+   "score": 13.9
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 15,
+   "sources": 8,
+   "exactitude": 16,
+   "profondeur": 14,
+   "epistemique": 13,
+   "enseignement": 15,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Structure pédagogique claire et exposition progressive couvrant tout le chaîne token-pixel, avec des explications techniques exactes sur les comptages de tokens, les architectures DALL·E et les artefacts de quantification.",
+   "faiblesses": "La bibliographie ignore presque entièrement la littérature primaire centrale du sujet (VQ-VAE, VQGAN, MaskGIT, MAR, Parti, PixelRNN/PixelCNN) et des affirmations quantitatives clés restent sans source.",
+   "score": 13.45
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter les articles fondateurs effectivement mobilisés (VQ-VAE/VAE de van den Oord, MaskGIT, MAR, RQ-VAE, Parti/ImageGen) à la bibliographie, en distinguant clairement sources primaires et ouvrages de synthèse."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Sourcer ou nuancer les résultats chiffrés empiriques (gains de PSNR, tailles de codebook typiques) par des références expérimentales ou des protocoles de reproduction."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Préciser le statut épistémique de chaque affirmation : séparer résultats établis, pratiques d'ingénierie courantes et hypothèses de recherche ouverts dans la prose."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter des citations inline et les références primaires manquantes (VQ-VAE, VQGAN, ViT, MaskGIT, MAR, RQ-VAE, DALL·E 1/2, Imagen, DiT, FID/IS/LPIPS)."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Corriger les erreurs factuelles : DALL·E 1 n'utilise pas de super-résolution par diffusion et génère une grille de 32×32 tokens pour une image 256×256 ; un RQ-VAE à K niveaux produit K codes par patch, donc une séquence K fois plus longue."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Sourcer ou retirer les chiffres précis (gain PSNR de 1,5–2,5 dB), préciser les protocoles expérimentaux et effectuer une relecture technique et linguistique."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Formaliser davantage les équations de perte (LPIPS, MSE) et d'attention dans le corps du texte pour ancrer mathématiquement les intuitions."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter des références directes intra-texte vers les articles fondateurs (ex: Esser et al. pour VQGAN, Lee et al. pour RQ-VAE) au lieu de renvoyer à la bibliographie globale."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Intégrer des tableaux d'ablation chiffrés et systématiques pour étayer les affirmations sur les gains de PSNR et les coûts computationnels."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Compléter la bibliographie avec les articles fondateurs et les références primaires correspondant à chaque technique et métrique discutée."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Citer ou reformuler explicitement comme hypothèses ou résultats d'auteur les données chiffrées non référencées (ex. gains de PSNR du RQ-VAE)."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Distinguer dans le texte ce qui est établi par la littérature, ce qui relève des pratiques d'ingénierie courantes et ce qui constitue une suggestion propre à l'auteur."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Intégrer les articles fondateurs sur la génération autorégressive d'images et la tokenisation visuelle (VQ-VAE, VQGAN, MaskGIT, MAR, PixelCNN) à la bibliographie et les citer dans le texte"
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Citer des références précises pour les résultats quantitatifs (gains de PSNR du RQ-VAE, performances typiques) et remplacer les formulations vague comme « il est constaté »"
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Renforcer l'appareil critique en ajoutant un tableau comparatif systématique des approches avec leurs références primaires et leurs limites documentées"
+  }
+ ]
+}

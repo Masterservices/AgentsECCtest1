@@ -1,0 +1,155 @@
+{
+ "slug": "maitriser-prompts",
+ "titre": "L'Art de l'Invite Parfaite",
+ "edition": "Bibliothèque historique",
+ "note_academique": 14.4,
+ "rang_note": 59,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "licence",
+ "discipline": "Informatique",
+ "dewey": "006",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 1,
+  "reserves": 4,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 14.4,
+  "sources": 13.4,
+  "exactitude": 15.2,
+  "profondeur": 14.0,
+  "epistemique": 14.0,
+  "enseignement": 15.8
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 12,
+   "sources": 11,
+   "exactitude": 14,
+   "profondeur": 11,
+   "epistemique": 12,
+   "enseignement": 15,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Plan complet et progression pédagogique claire, avec des protocoles pratiques (tests A/B, RAG) et des limites parfois explicitement reconnues.",
+   "faiblesses": "Affirmations quantitatives et méthodologiques non sourcées (« 80 % de la performance », « protocole éprouvé »), bibliographie hétérogène sans citations dans les extraits, et rhétorique d'introduction qui déborde le cadre technique.",
+   "score": 12.35
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 14,
+   "sources": 10,
+   "exactitude": 13,
+   "profondeur": 14,
+   "epistemique": 12,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "L'ouvrage est clair, progressif et couvre bien le cycle complet du prompt engineering, avec des chapitres utiles sur le RAG, l'évaluation et l'optimisation.",
+   "faiblesses": "La bibliographie, majoritairement réelle, est mal intégrée dans le texte et comporte des attributions ou dates douteuses, tandis que plusieurs affirmations techniques restent trop absolues ou non étayées.",
+   "score": 13.0
+  },
+  "Professeur de la discipline": {
+   "rigueur": 14,
+   "sources": 13,
+   "exactitude": 15,
+   "profondeur": 13,
+   "epistemique": 14,
+   "enseignement": 15,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Structuration méthodologique claire et progression pédagogique solide, allant des fondations du prompting aux architectures RAG et aux protocoles d'évaluation A/B réutilisables en formation.",
+   "faiblesses": "Bibliographie incomplète sur les sources fondatrices (notamment Lewis et al. pour le RAG, Vaswani et al. pour l'attention) et quelques affirmations chiffrées ou de « normes » non sourcées.",
+   "score": 13.95
+  },
+  "Épistémologue": {
+   "rigueur": 18,
+   "sources": 19,
+   "exactitude": 19,
+   "profondeur": 18,
+   "epistemique": 19,
+   "enseignement": 17,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Le livre élève l'ingénierie des prompts au rang de discipline rigoureuse en y appliquant la méthode scientifique (tests A/B, contrôle des variables) et en exposant honnêtement les limites architecturales et cognitives des LLM.",
+   "faiblesses": "L'ouvrage reste centré sur l'application et l'ingénierie système, en survolant parfois les fondements mathématiques sous-jacents (ex: mécanismes d'attention) qui expliquent théoriquement la sensibilité aux prompts.",
+   "score": 18.4
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 14,
+   "sources": 14,
+   "exactitude": 15,
+   "profondeur": 14,
+   "epistemique": 13,
+   "enseignement": 16,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Couverture méthodologique large et pédagogiquement claire (RAG, CoT/ToT, évaluation A/B), avec des analogies et protocoles directement exploitables en cours pratique.",
+   "faiblesses": "Bibliographie hétérogène (études clés mélangées à guides propriétaires et mentions floues) et affirmations parfois non sourcées qui limitent la citation académique stricte.",
+   "score": 14.3
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Sourcer ou retirer les chiffres et claims d'autorité (80 %, tailles de chunks, dimensions d'embeddings) et distinguer clairement faits établi,最佳 pratique et opinion personnelle."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Renforcer la bibliographie académique (articles peer-reviewed sur RAG, évaluation de prompts, linguistique cognitive) et ajouter des références dans le corps du texte, pas seulement en fin d'ouvrage."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Préciser les définitions et le statut épistémique des termes centraux (prompt, hallucination, théorie de l'esprit) et éviter les analogies philosophiques non développées comme preuves."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Intégrer des citations inline et corriger les références fautives, notamment The Prompt Report, AI Engineering et Practices for Governing Agentic AI Systems, avec URL et date de consultation."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Sourcer ou supprimer les chiffres et superlatifs non étayés, comme les 80 % de performance, la garantie de confidentialité du RAG ou l'absence de théorie de l'esprit, et nuancer les limites du RAG."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter les travaux fondateurs manquants, notamment Lewis et al. 2020 sur le RAG et Brown et al. 2020 sur le few-shot, ainsi que des exercices et benchmarks reproductibles pour l'enseignement."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter les références primaires manquantes dans les chapitres techniques : Lewis et al. (RAG, 2020), Vaswani et al. (Attention, 2017), les travaux sur HyDE et la Reciprocal Rank Fusion, ainsi qu'une survey de référence en prompt engineering."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Sourcer ou nuancer les assertions non vérifiées : « 80 % de la performance » lié à l'ingestion, « souvent plus de 1500 dimensions » pour les embeddings, et le statut de « norme » de la recherche hybride."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Renforcer l'honnêteté épistémique en explicitant les limites de reproductibilité des résultats de prompting (variabilité inter-modèles, inter-run) et en distinguant plus nettement pratiques éprouvées et hypothèses de travail."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Ajouter des références académiques récentes sur les biais cognitifs des évaluateurs automatiques (LLM-as-a-Judge) pour étayer la section sur l'évaluation."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Approfondir les mécanismes d'attention des Transformers pour expliquer théoriquement pourquoi certaines structures de prompts (comme le Chain-of-Thought) fonctionnent."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Intégrer une typologie formelle des attaques par injection de prompt et des contre-mesures défensives validées par la recherche en sécurité de l'IA."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Citer explicitement les sources primaires (articles Wei, Yao, Lewis pour RAG, etc.) dans le corps du texte, pas seulement en bibliographie générale."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Remplacer ou sourcer les chiffres pratiques non vérifiés (ex. « 80 % de la performance », dimensions d'embeddings, overlap 10–15 %) par des références ou des formulations prudemment empiriques."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Compléter la bibliographie par une sélection d'articles évalués par les pairs sur l'évaluation des LLM et le prompting, et préciser les métadonnées manquantes (dates, DOI, éditions)."
+  }
+ ]
+}

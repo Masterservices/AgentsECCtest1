@@ -1,0 +1,151 @@
+<title>Le meilleur du catalogue</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* VOICE work : la vitrine de la maison d'édition, sobre
+   IDEA un palmarès de librairie : rang, note, titre, et le livre à emporter
+   PICTURE la liste classée elle-même, par niveaux, la note en grand chiffre
+   COLOUR fond de la maison, encre vert sombre, or pour les 17/20
+   TYPE Bodoni Moda (titres et notes) + Figtree (texte), comme le portail
+   LAYOUT titre et chiffres en haut, puis les niveaux ; une ligne par livre, bouton à droite ; téléphone : bouton sous le titre */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f0,#141917);--ink:light-dark(#1c2421,#e6ebe7);--muted:light-dark(#5a6560,#9aa69f);--line:light-dark(#dcdcd3,#2d3632);--accent:light-dark(#2f5d50,#7fb8a6);--on:light-dark(#ffffff,#0f1714);--or:light-dark(#9a6b12,#e0b257)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:40px 64px;display:grid;gap:28px}
+header{display:grid;gap:10px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.retour{color:var(--accent);font-size:14px;text-decoration:none}
+h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0}
+header p{margin:0;color:var(--muted);max-width:66ch}
+.chiffres{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:var(--muted)}
+.chiffres b{color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums;margin-right:5px}
+main{display:grid;gap:34px}
+h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-size:24px;margin:0 0 4px}
+.niveau>p{margin:0 0 12px;color:var(--muted);font-size:15px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:44px 72px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rang{font-family:"Bodoni Moda",Georgia,serif;font-size:22px;color:var(--muted);font-variant-numeric:tabular-nums}
+.note{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:26px;line-height:1;color:var(--accent);white-space:nowrap}
+.note small{font-family:"Figtree",sans-serif;font-weight:500;font-size:13px;color:var(--muted)}
+.or .note{color:var(--or)}
+.titre{font-weight:600;font-size:17px;line-height:1.3}
+.sous{color:var(--muted);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.meta b{color:var(--ink);font-weight:600}
+.act{display:grid;justify-items:end;gap:4px}
+button{font:inherit;font-size:14px;font-weight:600;background:var(--accent);color:var(--on);border:0;border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button svg{width:16px;height:16px}
+.st{font-size:13px;color:var(--muted);text-align:right;max-width:24ch}
+li{grid-template-columns:44px 76px minmax(0,1fr) auto}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin-top:8px;max-width:560px}
+.n{display:grid;gap:2px;font-size:12px;color:var(--muted)}
+.n b{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.n i{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.n i::after{content:"";display:block;height:100%;width:var(--w);background:var(--accent)}
+.or .n i::after{background:var(--or)}
+.outils{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.outils label{font-size:14px;color:var(--muted)}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px}
+details.methode{border:1px solid var(--line);border-radius:6px;padding:12px 16px;font-size:15px}
+details.methode summary{cursor:pointer;font-weight:600}
+details.methode p{margin:8px 0 0;color:var(--muted)}
+details.methode b{color:var(--ink)}
+.lien{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;text-align:right;max-width:16ch}
+.lien:hover{text-decoration:underline}
+.par-ed{display:grid;gap:4px}
+.intro-ped{margin:0 0 10px;color:var(--muted);font-size:15px}
+#parEdition li{grid-template-columns:minmax(0,11em) 64px minmax(0,1fr) auto}
+.ped-e{font-weight:600;font-size:15px}
+@media(max-width:640px){#parEdition li{grid-template-columns:minmax(0,1fr) 56px}#parEdition li>div{grid-column:1/-1}}
+details.avis{margin-top:8px;font-size:14px}details.avis summary{cursor:pointer;font-weight:600;color:var(--accent)}details.avis ol{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+details.avis li,details.methode li{display:list-item;grid-template-columns:none;padding:3px 0;border:0}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:640px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}li{grid-template-columns:34px 58px minmax(0,1fr)}.act{grid-column:3;justify-items:start}.st{text-align:left}.note{font-size:22px}}
+</style>
+<div class="wrap">
+  <header>
+    <a class="retour" href="https://claude.ai/artifact/FueMjt28gS5n3abhCAwWVd">← Toutes les éditions</a>
+    <h1>Le meilleur du catalogue</h1>
+    <p>Tous les livres du catalogue, classés par leur note d'excellence ou par la note d'un jury de cinq spécialistes, ou par la note d'un jury universitaire avec le niveau et la discipline de chaque livre (menu « Classer par ») : la moyenne de la note de relecture et de sept notes mesurées sur le texte (cohérence, fiabilité, utilité, innovation, imaginaire, réel, logique structurée). Les livres relus et notés 16 ou plus se téléchargent ici ; les autres s'ouvrent dans leur bibliothèque.</p>
+    <div class="chiffres" id="chiffres"></div>
+  </header>
+  <section class="par-ed" aria-labelledby="t-ped"><h2 id="t-ped">Le meilleur de chaque édition</h2><p class="intro-ped">Le livre de meilleure note d'excellence dans chacune des seize bibliothèques.</p><ol id="parEdition"></ol></section>
+  <div class="outils"><label for="vue">Afficher</label><select id="vue"><option value="tous">Tous les livres</option><option value="sel">Les meilleurs relus, PDF ici</option></select><label for="tri">Classer par</label><select id="tri"><option value="exc">Note d'excellence</option><option value="jury">Note du jury (5 jurés Dialagram)</option><option value="acad">Note académique (jury universitaire)</option><option value="n">Note de relecture</option><option value="coh">Cohérence</option><option value="fia">Fiabilité</option><option value="uti">Utilité</option><option value="inn">Innovation</option><option value="ima">Imaginaire</option><option value="ree">Réel</option><option value="log">Logique structurée</option></select></div>
+  <details class="methode"><summary>Comment les notes sont calculées</summary>
+    <p><b>Relecture</b> : la note sur 20 donnée en relisant le livre entier.</p>
+    <p><b>Cohérence</b> : chapitres complets (aucune fin coupée), sections du plan bien traitées, peu de phrases répétées, longueur régulière des chapitres.</p>
+    <p><b>Fiabilité</b> : calculs recalculés et justes (ou corrigés), peu de pourcentages attribués à « une étude » ou à « des chercheurs » sans source précise, peu d'erreurs de bibliographie trouvées en relecture (toutes corrigées depuis ; une erreur d'auteur pèse plus qu'une date). Un livre sans calcul reçoit 85 % de cette part, faute de rien à vérifier.</p>
+    <p><b>Utilité</b> : densité d'éléments prêts à servir pour 10 000 mots (exercices, listes à cocher, tableaux, étapes numérotées, exemples, prompts, formules), comparée aux livres de cette sélection. Un livre narratif y a mécaniquement moins.</p>
+    <p><b>Innovation</b> : part du vocabulaire propre au livre, absent des autres livres du catalogue, et densité des notions nouvelles qu'il nomme lui-même (méthodes, règles, modèles mis en gras).</p>
+    <p><b>Imaginaire</b> : place de la fiction et de l'image dans le texte : mises en situation (« imaginez… », « comme si… »), personnages, créatures, mondes et langues inventés, dialogues, chants et poèmes.</p>
+    <p><b>Réel</b> : ancrage dans le monde vérifiable : mesures avec leurs unités (y compris dans les formules), dates, montants, et auteurs réels de la bibliographie cités dans le texte.</p>
+    <p><b>Logique structurée</b> : liens de raisonnement (donc, parce que, par conséquent, si… alors), titres de sections, étapes numérotées, tableaux, définitions et récapitulatifs.</p>
+    <p>Imaginaire et réel ne s'opposent pas : un livre peut être fort sur les deux. Comme la note d'excellence fait la moyenne des huit notes, elle favorise les livres qui allient les deux, avec une logique solide.</p>
+    <p>Ces notes sont des mesures automatiques sur le texte : elles départagent des livres déjà bons, elles ne remplacent pas la relecture. Un astérisque marque une note estimée en relecture, quand la mesure ne s'applique pas (paroles de chansons en écriture arabe).</p>
+  </details>
+  <main id="niveaux"></main>
+  <footer>© 2026 Oussama Ghorbel.</footer>
+</div>
+<script>
+{
+const LIVRES = __DATA__;
+const ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>';
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Number(n).toLocaleString("fr-FR");
+let downloads = null;
+const v = (x) => x == null ? "–" : String(x).replace(".", ",");
+document.getElementById("chiffres").innerHTML = `<span><b>${LIVRES.length}</b>livres classés</span><span><b>${LIVRES.filter((l) => l.f).length}</b>téléchargeables ici</span><span><b>${v(Math.max(...LIVRES.map((l) => l.exc || 0)))}</b>meilleure note d'excellence</span><span><b>${new Set(LIVRES.map((l) => l.e)).size}</b>éditions représentées</span>`;
+const LIB = { acad: "Note académique", jury: "Note du jury", exc: "Note d'excellence", n: "Note de relecture", coh: "Cohérence", fia: "Fiabilité", uti: "Utilité", inn: "Innovation", ima: "Imaginaire", ree: "Réel", log: "Logique structurée" };
+const NIV = { lycee: "lycée", vulgarisation: "vulgarisation", licence: "licence", master: "master", doctorat: "doctorat" };
+const barre = (k, l) => `<span class="n">${k === "n" ? "Relecture" : LIB[k]}<b>${v(l[k])}${(l.est || []).includes(k) ? "*" : ""}</b><i style="--w:${l[k] == null ? 0 : l[k] * 5}%"></i></span>`;
+function render() {
+  const k = document.getElementById("tri").value;
+  const vue = document.getElementById("vue").value;
+  const ls = LIVRES.filter((l) => vue === "tous" || l.f).sort((a, b) => (b[k] ?? -1) - (a[k] ?? -1) || (b.exc ?? -1) - (a.exc ?? -1));
+  document.getElementById("niveaux").innerHTML = `<section class="niveau"><h2>${vue === "tous" ? `Les ${ls.length} livres` : `Les ${ls.length} meilleurs relus`}, classés par ${LIB[k].toLowerCase()}</h2><ol>${ls.map((l, i) => `
+      <li class="${i < 3 ? "or" : ""}"><span class="rang">${i + 1}</span><span class="note">${v(l[k])}<small>/20</small></span>
+        <div><div class="titre">${esc(l.t)}</div><div class="sous">${esc(l.s)}</div><div class="meta"><b>${esc(l.e)}</b>${l.p ? ` · ${l.p} pages` : ""}${l.n == null ? " · non relu" : l.ns === "indice" ? " · note d'indice" : ""}${l.an ? ` · niveau ${esc(NIV[l.an] || l.an)} · ${esc(l.ad)}` : ""}${l.at ? ` · <b class="top">top 10 académique n° ${l.at}</b>` : ""}</div>
+          <div class="notes">${["n", "coh", "fia", "uti", "inn", "ima", "ree", "log"].filter((x) => x !== k).concat(k === "exc" ? [] : ["exc"]).concat(k === "jury" || l.jury == null ? [] : ["jury"]).concat(k === "acad" || l.acad == null ? [] : ["acad"]).map((x) => barre(x, l)).join("")}</div>
+          ${l.jury == null ? "" : `<details class="avis"><summary>Avis du jury : ${v(l.jury)}/20 · ${l.jv.publier} publier, ${l.jv.reviser} réviser, ${l.jv.ecarter} écarter</summary><ol>${l.jr.map((r) => `<li>${esc(r)}</li>`).join("")}</ol></details>`}
+          ${l.acad == null ? "" : `<details class="avis"><summary>Avis académique : ${v(l.acad)}/20 · ${l.av.citable} citable, ${l.av.reserves} avec réserves, ${l.av.non_academique} non académique</summary><ol>${l.ar.map((r) => `<li>${esc(r)}</li>`).join("")}</ol></details>`}</div>
+        <div class="act">${l.f ? `<button type="button" data-r="${l.r}" aria-label="Télécharger ${esc(l.t)}">${ICON}PDF</button><div class="st" id="st-${l.r}" role="status">${downloads ? "" : "Ouvrez la page sur claude.ai pour télécharger."}</div>` : `<a class="lien" href="${esc(l.lib)}">Ouvrir dans ${esc(l.e === "Bibliothèque historique" ? "la bibliothèque historique" : l.e)} →</a>`}</div>
+      </li>`).join("")}</ol></section>`;
+}
+document.getElementById("tri").addEventListener("change", render);
+document.getElementById("vue").addEventListener("change", render);
+function route() { const h = { "#jury": "jury", "#academique": "acad" }[location.hash]; if (h) { document.getElementById("tri").value = h; document.getElementById("vue").value = "tous"; render(); document.getElementById("niveaux").scrollIntoView(); } }
+addEventListener("hashchange", route); route();
+function renderParEdition() {
+  const meilleur = {};
+  LIVRES.forEach((l) => { if (l.exc != null && (!meilleur[l.e] || l.exc > meilleur[l.e].exc)) meilleur[l.e] = l; });
+  document.getElementById("parEdition").innerHTML = Object.values(meilleur).sort((a, b) => b.exc - a.exc).map((l) => `
+    <li class="or"><span class="ped-e">${esc(l.e)}</span><span class="note">${v(l.exc)}<small>/20</small></span>
+      <div><div class="titre">${esc(l.t)}</div><div class="meta">${l.n == null ? "non relu" : `relecture ${v(l.n)}/20`} · réel ${v(l.ree)} · logique ${v(l.log)} · imaginaire ${v(l.ima)}</div></div>
+      <div class="act">${l.f ? `<button type="button" data-r="${l.r}" aria-label="Télécharger ${esc(l.t)}">${ICON}PDF</button><div class="st" id="st-${l.r}-e" role="status"></div>` : `<a class="lien" href="${esc(l.lib)}">Ouvrir dans ${esc(l.e === "Bibliothèque historique" ? "la bibliothèque historique" : l.e)} →</a>`}</div>
+    </li>`).join("");
+}
+renderParEdition();
+render();
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-r]"); if (!btn) return;
+  const l = LIVRES.find((x) => x.r === +btn.dataset.r), st = btn.parentNode.querySelector(".st");
+  if (!downloads) { st.textContent = "Le téléchargement n'est pas disponible dans cette vue. Ouvrez la page sur claude.ai."; return; }
+  btn.disabled = true; st.textContent = "Préparation du fichier…";
+  try {
+    const res = await fetch(l.f); if (!res.ok) throw new Error("fetch");
+    const blob = await res.blob();
+    st.textContent = "Confirmez l'enregistrement.";
+    await downloads.save({ filename: l.nom, data: blob });
+    st.textContent = "PDF enregistré.";
+  } catch (err) {
+    const c = err && err.code;
+    st.textContent = c === "declined" ? "Enregistrement annulé." : c === "rate_limited" ? "Une autre demande est ouverte, réessayez." : err && err.message === "fetch" ? "Fichier introuvable, rechargez la page." : "Le téléchargement n'a pas abouti.";
+  } finally { btn.disabled = false; }
+});
+(async () => { downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; renderParEdition(); render(); })();
+}
+</script>
