@@ -1,0 +1,34 @@
+{
+ "retouches": [
+  {
+   "id": "R16-8",
+   "type": "remplacer",
+   "ancre": "Je classe ces erreurs non pas pour les blâmer, mais parce qu'elles ont chacune une cause identifiable et un correctif précis. Les nommer permet de les voir avant de les corriger.",
+   "texte": "Je classe ces erreurs non pas pour les blâmer, mais parce qu'elles ont chacune des causes possibles — parfois documentées, parfois hypothétiques — et un correctif précis. Les nommer permet de les voir avant de les corriger.",
+   "justification": "Remplace l'affirmation d'une cause unique et identifiable par une distinction entre limites documentées et hypothèses, sans changer le plan de la section."
+  },
+  {
+   "id": "R16-8",
+   "type": "remplacer",
+   "ancre": "Il vient d'une ambiguïté : le modèle a compté une phalange supplémentaire comme un rayon, ou il a interpolé une main vue de trois quarts en ajoutant un contour rassurant.",
+   "texte": "La cause n'est pas unique, et je me méfie des explications trop nettes. Une part du phénomène renvoie à des limites documentées de la génération d'images — comptage exact des doigts, séparation de contours proches, gestion des occlusions — ; l'idée qu'une phalange ait été comptée comme un rayon, ou qu'un contour ait été ajouté pour rendre lisible une vue de trois quarts, reste une hypothèse interprétative. La formulation du prompt, elle, peut aggraver ou réduire ces défauts : une énumération positive et une vue nommée donnent des contraintes plus vérifiables.",
+   "justification": "Nuance l'explication causale du doigt surnuméraire en distinguant limites documentées, hypothèse interprétative et effet du prompt, sans nommer d'outil."
+  },
+  {
+   "id": "R16-8",
+   "type": "remplacer",
+   "ancre": "Le correctif ne consiste pas à écrire « pas de sixième doigt » en fin de prompt — la négation y est trop faible, noyée parmi les autres mots.",
+   "texte": "Le correctif ne consiste pas à écrire « pas de sixième doigt » en fin de prompt : une négation tardive offre souvent une prise moins fiable qu'une énumération positive, même si son effet dépend du modèle et du contexte.",
+   "justification": "Remplace l'affirmation absolue sur la faiblesse de la négation par une formulation prudente qui tient compte du modèle et du contexte de prompt."
+  },
+  {
+   "id": "R16-8",
+   "type": "remplacer",
+   "ancre": "Sans cette indication, le modèle choisit souvent une rotation par défaut, puis invente des doigts compatibles avec elle — d'où des pouces qui apparaissent des deux côtés.",
+   "texte": "Sans cette indication, une rotation par défaut est fréquente, et des doigts peuvent être reconstruits pour s'y accorder ; c'est l'une des explications possibles des pouces qui apparaissent des deux côtés. Le mécanisme exact reste une hypothèse, mais le rôle du prompt est ici vérifiable : nommer la rotation et la face de la main réduit l'ambiguïté et rend le contrôle plus facile.",
+   "justification": "Transforme l'enchaînement causal sur le pouce en hypothèse interprétative et rappelle le rôle vérifiable du prompt."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "deepseek-v4.1-flash"
+}

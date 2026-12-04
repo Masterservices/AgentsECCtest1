@@ -1,0 +1,49 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est ciblée et correcte : elle corrige l'anglicisme « forty-quatre » en « quarante », conserve exactement le même plan, la même voix et la même numérotation (quarante fiches des chapitres 22 et 23, référence M-017 déjà présente), et l'extension `M-001` à `M-040` est cohérente avec l'adresse `M-0XX` du champ 1 et avec le total de quarante fiches. Aucune référence bibliographique nouvelle, aucun nom de marque ni d'outil, aucune contradiction avec le reste du passage, et la consigne est traitée sans bouleverser le chapitre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche se limite à envelopper les codes dans des guillemets inversés (backticks). Cette notation relève du balisage Markdown/technique et rompt avec la voix et la typographie du livre, qui présente les codes en toutes lettres dans une prose continue. La consigne n’exige aucun tel habillage : elle porte sur l’autonomie du champ 7, l’absence de redondance et l’interdiction des noms réels, points que le passage d’origine respecte déjà. Aucune correction mineure ne suffit ici, car retirer les backticks reviendrait à annuler la retouche.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est ciblée et fidèle à la voix du chapitre : elle précise le sujet (« Les fiches »), ce qui colle au vocabulaire de la section, et laisse la numérotation, l’inventaire des deux blocs et l’accord (« présentées » / « présentés ») intacts. Seul défaut correctible : les guillemets droits (`M-001`, etc.) relèvent du formatage informatique et ne figurent nulle part ailleurs dans le texte du livre, où les codes sont en lettres et chiffres nus. Une fois cette seule correction faite, la retouche est acceptable.",
+  "texte_corrige": "La série se divise en deux blocs. Les fiches M-001 à M-020 forment vingt mains adultes, présentées dans le chapitre 22. Les fiches M-021 à M-040 forment vingt autres mains, vingt autres gestes, présentés dans le chapitre 23. Le passage de M-020 à M-021 ne marque pas une difficulté supplémentaire",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "L'ajout de backticks (formatage Markdown) autour des codes rompt la cohérence typographique avec le reste du texte, où ces codes sont écrits en texte courant (M-001, M-037, etc.), et ne correspond pas au registre du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche n'est pas nécessaire et introduit une incohérence typographique : tous les autres codes de la série (M-001, M-020, M-037, M-004, etc.), dans ce même passage et le reste du chapitre, sont en texte courant, sans guillemets droits ; encadrer seulement M-014 de `…` rompt cette convention sans raison (ces codes ne font pas partie du vocabulaire contrôlé des mots-clés, seul endroit où le chapitre emploie des backticks). Par ailleurs, « `M-014` bis » détache arbitrairement du code le suffixe « bis », qui, dans l'original, forme avec lui une seule désignation hypothétique. Aucune amélioration de fond : ni exactitude, ni voix, ni cohérence. Une petite correction ne suffit pas à rendre acceptable une retouche qui ne fait qu'ajouter du formatage incohérent — il faudrait le retirer, ce qui revient au texte d'origine.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche se limite à encadrer M-0XX de guillemets doubles inversés (`), signe propre au texte brut/Markdown et non à la typographie d’un livre. Le reste du chapitre et du livre écrivent les codes sans mise en forme particulière (« reprendre M-017 », « l’adresse M-0XX » dans la même table). Ce changement crée une incohérence typographique sans apport fonctionnel et s’écarte de la voix du texte ; il faut donc conserver la ligne d’origine.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche remplace « l'atelier Anima », élément déjà nommé et rattaché au chapitre 24 dans le passage lui-même, par « le tableau de bord », terme non établi ailleurs : cela introduit une référence non étayée et risque de contredire le chapitre 24 s'il présente bien l'atelier Anima. Ce n'est pas une retouche ciblée cohérente avec le reste du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche remplace 'l'atelier Anima' par 'le tableau de bord du chapitre 24', ce qui modifie un concept structurant du livre (l'atelier comme lieu pédagogique) sans justification dans la consigne. De plus, la phrase devient grammaticalement maladroite : 'le tableau de bord du chapitre 24 mettra en jeu, où une fiche...' - la subordonnée 'où' ne se rapporte plus clairement à un lieu. La consigne porte sur des exercices de réécriture et de variantes de tension, pas sur cette phrase de transition vers le chapitre 24.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

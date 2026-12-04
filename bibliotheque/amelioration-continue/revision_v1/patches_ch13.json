@@ -1,0 +1,39 @@
+{
+ "retouches": [
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "En 1956, Taiichi Ohno, ingénieur chez Toyota, visite des usines américaines. Ce qui le frappe le plus, ce n'est pas la chaîne de montage Ford. C'est le supermarché Piggly Wiggly. Il observe les clients retirer des produits des étagères, puis les employés réapprovisionner uniquement les emplacements vides, en quantité exacte.",
+   "texte": "En 1956, Taiichi Ohno, alors directeur des ateliers d'usinage de Toyota, effectue un voyage d'étude aux États-Unis à la tête d'une petite délégation du constructeur. Ce séjour, souvent cité dans la littérature managériale, est entouré de récits partiellement reconstruits a posteriori : les témoignages directs d'Ohno lui-même, publiés plus tard, mentionnent l'observation de supermarchés américains et le principe du réassort déclenché par le client, sans qu'une enseigne précise – parfois nommée Piggly Wiggly, parfois simplement désignée comme un « supermarché » – soit systématiquement attestée dans ses écrits. Le fait établi est le suivant : Ohno y voit des clients se servir directement en rayon, et les employés ne réapprovisionner que les emplacements vidés, en quantité exactement consommée.",
+   "justification": "R1.1 : nuance la visite de 1956, précise le rôle exact d'Ohno (directeur des ateliers, non simple ingénieur), distingue les faits établis des récits managériaux reconstruits, rectifie l'anecdote Piggly Wiggly sans ajouter de référence non nommée."
+  },
+  {
+   "id": "R1.12",
+   "type": "remplacer",
+   "ancre": "**Nombre de kanbans = (Demande pendant le temps de réapprovisionnement × Facteur de sécurité) / Taille du lot**\n\nTraduisons : si votre équipe consomme en moyenne 20 dossiers par jour, que le temps de réapprovisionnement (traiter un dossier de A à Z) est d'une demi-journée, que vous appliquez un facteur de sécurité de 1,2 et que la taille de lot est de 1 dossier, vous obtenez : (20 × 0,5 × 1,2) / 1 = 12 kanbans.",
+   "texte": "Une formule de dimensionnement couramment utilisée, issue de la littérature industrielle, s'écrit :\n\n$$N = \\frac{D \\times L \\times (1 + \\alpha)}{C}$$\n\noù $N$ est le nombre de kanbans (sans dimension), $D$ la demande moyenne par unité de temps (dossiers par jour), $L$ le temps de réapprovisionnement ou lead time (jours), $\\alpha$ le coefficient de sécurité (sans dimension, typiquement entre 0 et 0,3) et $C$ la capacité du contenant ou taille du lot (dossiers par kanban). Les dimensions se vérifient : $[D \\times L] = \\text{dossiers}$, divisé par $[C] = \\text{dossiers/kanban}$, on obtient bien $[N] = \\text{kanbans}$. Cas limites : si $\\alpha = 0$ et $L$ est parfaitement stable, on retrouve le strict nécessaire ; si $C$ double, $N$ est divisé d'autant ; si $L \\to 0$, $N \\to 0$, ce qui correspond à un flux unitaire sans tampon.\n\nÀ titre d'illustration fictive, sur un service comptable français traitant des factures fournisseurs : si $D = 20$ factures/jour, $L = 0,5$ jour (délai moyen de traitement de A à Z), $\\alpha = 0,2$ (marge pour variabilité interne) et $C = 1$ facture par kanban, alors $N = \\frac{20 \\times 0,5 \\times 1,2}{1} = 12$ kanbans. Ce chiffre n'est pas un résultat documenté : il sert uniquement de point de départ, à affiner empiriquement.",
+   "justification": "R1.12 : formule mise en LaTeX vérifié (dimensions, signes, cas limites), exemple numérique clairement marqué comme fictif, ordre de grandeur cohérent."
+  },
+  {
+   "id": "R1.5",
+   "type": "inserer_apres",
+   "ancre": "Une règle simple, souvent appliquée : le stock tampon ne doit jamais représenter plus d'une demi-journée à une journée de consommation du poste aval. Au-delà, vous recréez un flux poussé déguisé.",
+   "texte": "\n\n**Exemple détaillé en contexte français.** Prenons le service comptabilité fournisseurs d'une ETI industrielle de 180 salariés, que nous appellerons ici MétalDurand (nom fictif). L'équipe, composée de quatre comptables – Claire, Marc, Sofiane et Léa – traite en moyenne 85 factures par jour ouvré, avec un pic mensuel en fin de mois. Le lead time observé sur quatre semaines, de la réception de la facture à son mise en paiement, est de 2,3 jours en moyenne, avec un écart-type de 0,8 jour. Le service amont (achats) envoie les factures par lots de 5, toutes les deux heures environ.\n\nApplication de la formule : $D = 85$ factures/jour, $L = 2,3$ jours, $\\alpha = 0,25$ (variabilité mesurée), $C = 5$ factures par kanban (taille du lot amont). On obtient $N = \\frac{85 \\times 2,3 \\times 1,25}{5} \\approx 49$ kanbans en circulation. Le stock tampon entre achats et comptabilité représente donc $49 \\times 5 = 245$ factures, soit environ $245 / 85 \\approx 2,9$ jours de consommation.\n\nCe chiffre appelle deux remarques. D'abord, il dépasse la règle empirique d'une demi-journée à une journée : c'est le signal que le lead time de 2,3 jours est lui-même trop élevé, et que le vrai levier n'est pas d'augmenter le stock, mais de réduire $L$ (simplification des circuits de validation, signature électronique). Ensuite, les limites d'usage de ce dimensionnement sont explicites : la formule suppose une demande stationnaire, un lead time à peu près stable, et des lots homogènes. Elle devient inopérante en cas de forte saisonnalité (clôture annuelle), de variation brutale du volume (> 40 %), ou lorsque les factures sont trop hétérogènes pour être regroupées en lots de taille fixe. Dans ces situations, le calcul donne un ordre de grandeur, pas une consigne : l'équipe de MétalDurand ajuste ensuite empiriquement, en observant pendant deux semaines si les colonnes saturent ou stagnent.\n\nCet exemple est volontairement fictif : aucun des chiffres n'est issu d'un cas réel documenté. Il vise uniquement à montrer comment la formule se déploie, où elle bute, et pourquoi le dimensionnement reste un réglage vivant.",
+   "justification": "R1.5 : exemple détaillé en contexte français avec personnages fictifs (Claire, Marc, Sofiane, Léa, ETI MétalDurand), indicateurs chiffrés plausibles (85 factures/jour, lead time 2,3 jours, N≈49), limites d'usage explicites (stationnarité, saisonnalité, hétérogénéité), aucun chiffre présenté comme résultat réel documenté."
+  },
+  {
+   "id": "R1.5",
+   "type": "remplacer",
+   "ancre": "Ce chaînage peut réduire de 40 % les délais de traitement entre un service achats et un service comptable dans une ETI industrielle. Non pas parce que les gens travaillent plus vite, mais parce qu'ils arrêtent de produire des commandes internes que personne n'est prêt à traiter.",
+   "texte": "Dans un cas fictif d'ETI industrielle similaire à l'exemple précédent, un chaînage bien calibré peut, à titre d'ordre de grandeur illustratif, diviser par deux les délais de traitement entre un service achats et un service comptable – non pas parce que les gens travaillent plus vite, mais parce qu'ils arrêtent de produire des commandes internes que personne n'est prêt à traiter.",
+   "justification": "R1.5 et cohérence globale : le chiffre de 40 % était présenté comme un résultat documenté sans source ; il est remplacé par un ordre de grandeur illustratif clairement marqué comme fictif, cohérent avec la consigne de ne présenter aucun chiffre comme résultat réel."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.9",
+   "raison": "La consigne R1.9 demande d'ajouter des annexes en fin d'ouvrage (modèles A3, tableaux Kanban, checklists). Cette modification dépasse le cadre d'une retouche ciblée du chapitre 13 : elle concerne la structure globale du livre (ajout de sections après le dernier chapitre) et risquerait de bouleverser le plan des 24 chapitres, ce que les règles absolues interdisent explicitement. Elle doit être traitée au niveau de l'ouvrage entier, pas par une retouche locale dans le chapitre 13."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}
