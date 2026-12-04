@@ -68,12 +68,22 @@ def fichier(d, n):
     return None
 
 
+# Livres rtc : dossier de travail NCE -> dossier de la bibliothèque qui porte les revues du jury
+RTC = {'T0': 'rtc-t0-traductions-du-calcul', 'T1': 'rtc-t1-lambda-calcul', 'T2': 'rtc-t2-machines-de-turing',
+       'T3': 'rtc-t3-circuits-sat', 'T4': 'rtc-t4-reseaux-de-neurones', 'T5': 'rtc-t5-lambda-turing',
+       'T6': 'rtc-t6-turing-circuits-sat', 'T7': 'rtc-t7-circuits-reseaux', 'T8': 'rtc-t8-lambda-reseaux',
+       'T9': 'rtc-t9-turing-reseaux', 'T9b': 'rtc-t9b-lambda-preuves-sat', 'T10': 'rtc-t10-invariants',
+       'Crypto': 'rtc-cryptographie-et-complexite', 'Formulaire': 'rtc-formulaire',
+       'Information': 'rtc-information-et-calcul', 'Ternaire': 'rtc-bits-et-trits'}
+
+
 def remarques(livre):
     rs = []
     for f in ('revue_jury.json', 'revue_academique.json'):
         p = f'{livre}/{f}'
         if not os.path.exists(p):
-            p = f"/home/user/agentsecctest1/bibliotheque/{os.path.basename(livre)}/{f}"
+            b = os.path.basename(livre.rstrip('/'))
+            p = f"/home/user/agentsecctest1/bibliotheque/{RTC.get(b, b)}/{f}"
         if os.path.exists(p):
             jury = 'grand public' if 'jury' in f else 'académique'
             rs += [dict(id=f'R{len(rs) + 1}', jury=jury, jure=r['juré'], texte=r['texte']) for r in json.load(open(p))['revisions']]
