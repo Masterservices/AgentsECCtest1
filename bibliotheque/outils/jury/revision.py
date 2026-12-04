@@ -41,6 +41,22 @@ def jx(t):
     raise ValueError('JSON illisible')
 
 
+def demander(modele, q, essais=2):
+    """Appel + lecture JSON ; on redemande une fois si la réponse est illisible."""
+    for i in range(essais):
+        try:
+            return jx(appel(modele, q + ("" if i == 0 else "\n\nTa réponse précédente n'était pas du JSON valide. Réponds UNIQUEMENT par l'objet JSON demandé.")))
+        except ValueError:
+            if i == essais - 1:
+                raise
+
+
+def rid(x):
+    """Ramène un identifiant inventé (R3-a, R3.1…) à celui de la remarque : R3."""
+    m = re.match(r"\s*(R\d+)", str(x or ''))
+    return m.group(1) if m else x
+
+
 def chapitres(plan):
     return [c for p in plan.get('parties', []) for c in p.get('chapitres', [])] or plan.get('chapitres', [])
 
@@ -83,7 +99,7 @@ Remarques :
 {rem}
 
 Réponds uniquement en JSON : {{"decisions": [{{"id": "R1", "decision": "appliquer"|"reporter"|"doublon", "chapitres": [3], "consigne": "...", "raison": "...", "doublon_de": null}}]}}"""
-    d = jx(appel(PLANIF, q))
+    d = demander(PLANIF, q)
     json.dump(d, open(sortie, 'w'), ensure_ascii=False, indent=1)
     return d
 
@@ -127,8 +143,9 @@ Chapitre {n} :
 {texte}
 >>>
 
+Dans "id", recopie exactement l'identifiant de la consigne traitée (R3, pas R3-a).
 Réponds uniquement en JSON : {{"retouches": [{{"id": "R3", "type": "remplacer"|"inserer_apres", "ancre": "...", "texte": "...", "justification": "..."}}], "non_traitees": [{{"id": "R5", "raison": "..."}}]}}"""
-        d = jx(appel(red, q)); d['modele'] = red
+        d = demander(red, q); d['modele'] = red
         json.dump(d, open(fp, 'w'), ensure_ascii=False, indent=1)
     d = json.load(open(fp))
     pts = [p for p in d.get('retouches', []) if isinstance(p, dict)]
@@ -142,7 +159,7 @@ Réponds uniquement en JSON : {{"retouches": [{{"id": "R3", "type": "remplacer"|
 Vérifie : exactitude (faits, formules, unités, signes), cohérence avec le contexte et le reste du livre, respect de la voix,
 absence de référence inventée, et qu'elle traite bien la consigne sans bouleverser le chapitre.
 
-Consigne : {next((t['consigne'] for t in taches if t['id'] == p.get('id')), '')}
+Consigne : {next((t['consigne'] for t in taches if t['id'] == rid(p.get('id'))), '')}
 Contexte autour de l'ancre :
 <<<
 {ctx}
@@ -153,7 +170,7 @@ Retouche ({p.get('type')}) : <<<{p.get('texte', '')}>>>
 Réponds uniquement en JSON : {{"accepte": true|false, "raison": "...", "texte_corrige": null}}
 (texte_corrige : seulement si une petite correction suffit à rendre la retouche acceptable.)"""
             try:
-                v = jx(appel(ver, q))
+                v = demander(ver, q)
             except Exception as e:
                 v = {'accepte': False, 'raison': f'vérification impossible : {e}'}
             v['modele'] = ver; verifs.append(v)
@@ -216,8 +233,8 @@ def reviser(livre):
     L += [f"**{nb_ok} retouches appliquées** sur {len(rs)} remarques des jurys.", '', '## Retouches appliquées', '']
     for n in sorted(res):
         for p in res[n][0]:
-            r = R.get(p.get('id'), {})
-            L += [f"### Chapitre {n} — {p.get('id')} ({r.get('jury', '?')}, {r.get('jure', '?')})", f"Remarque : {r.get('texte', '')}  ",
+            r = R.get(rid(p.get('id')), {})
+            L += [f"### Chapitre {n} — {rid(p.get('id'))} ({r.get('jury', '?')}, {r.get('jure', '?')})", f"Remarque : {r.get('texte', '')}  ",
                   f"Rédaction : {p['redacteur']} · vérification : {p['verificateur']}" + (" (corrigée par le vérificateur)" if p.get('corrige_par_verificateur') else ''), '',
                   '> Avant : ' + p.get('ancre', '').replace('\n', ' ')[:600], '',
                   ('> Ajout : ' if p.get('type') == 'inserer_apres' else '> Après : ') + p['texte'].replace('\n', ' ')[:900], '']
