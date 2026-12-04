@@ -35,6 +35,10 @@ def code_lean(t):
     return max(m, key=len).strip() if m else t.strip()
 
 
+STATUT = re.compile(r'(PROUV\w*|CONJECTUR\w*|OUVERT\w*|ADMIS\w*|HEURISTIQUE\w*|ÉTABLI\w*|EMPIRIQUE\w*|ESQUISS\w*|PARTIEL\w*)', re.I)
+MARQUE = re.compile(r'\s*[—–-]?\s*[\[(]?\s*\**\s*\(?\s*\*?(statut\s*:?\s*)?\**\s*(PROUV\w*|CONJECTUR\w*|OUVERT\w*|ADMIS\w*|HEURISTIQUE\w*|ÉTABLI\w*|EMPIRIQUE\w*|ESQUISS\w*|PARTIEL\w*)\s*\**\s*\)?\s*\*?[\])]?\.?', re.I)
+
+
 def enonces(livre):
     d = f'{livre}/chapitres_v1' if os.path.isdir(f'{livre}/chapitres_v1') else f'{livre}/chapitres_v2'
     res = []
@@ -44,14 +48,19 @@ def enonces(livre):
             continue
         txt = open(f'{d}/{f}').read()
         for t in TETE.finditer(txt):
-            suite = txt[t.end():t.end() + 6000]
-            corps = (t.group(3) + '\n' + suite).strip()
-            enonce = re.split(r'\n\s*\n|\*\*\(Statut|\n\*Preuve|\nPreuve', corps, 1)[0].strip()
-            statut = re.search(r'\*\*\(Statut\s*:\s*([^)]*)\)\*\*', corps[:len(enonce) + 300])
-            preuve = re.split(rf'\n\*\*({NATURES})\b', corps[len(enonce):], 1, flags=re.I)[0][:3000]
+            tete = t.group(2) + ' ' + t.group(3)
+            paras = [x.strip() for x in re.split(r'\n\s*\n', txt[t.end():t.end() + 8000]) if x.strip()]
+            st = STATUT.search(tete) or STATUT.search(' '.join(paras[:1])[:300])
+            enonce = MARQUE.sub(' ', t.group(3)).strip(' *.')
+            k = 0
+            while len(enonce) < 40 and k < len(paras) and not re.match(r'\**\s*(Preuve|Démonstration|Esquisse)', paras[k], re.I):
+                enonce = (enonce + ' ' + MARQUE.sub(' ', paras[k])).strip(); k += 1
+            preuve = '\n\n'.join(paras[k:])
+            preuve = re.split(rf'\n\*\*({NATURES})\b', '\n' + preuve, 1, flags=re.I)[0][:3000]
+            titre = MARQUE.sub(' ', t.group(2)).strip(' .()—–-')
             res.append(dict(id=f'E{len(res) + 1:03d}', chapitre=int(m.group(1)), nature=t.group(1),
-                            titre=t.group(2).strip(' .()'), enonce=enonce[:2500],
-                            statut_livre=statut.group(1).strip() if statut else '', preuve=preuve))
+                            titre=titre, enonce=enonce[:2500],
+                            statut_livre=st.group(1).upper() if st else '', preuve=preuve))
     return res
 
 
@@ -83,6 +92,26 @@ def signature(code):
     return '\n'.join(lignes)[:4000]
 
 
+def fidelite(e, r, code):
+    q = f"""Un énoncé mathématique a été traduit en Lean 4 puis prouvé par la machine. Ta seule tâche : dire si l'énoncé Lean
+dit bien la même chose que l'énoncé du livre (ni plus faible, ni plus fort, ni sur d'autres objets). Une version trivialisée
+(par exemple une structure ou une hypothèse qui contient déjà la conclusion, ou un cas particulier présenté comme le cas général) n'est PAS fidèle.
+Une modélisation simplifiée mais honnête des objets (définitions locales raisonnables) est acceptable.
+
+Énoncé du livre : {e['enonce']}
+Hypothèses ajoutées déclarées : {r['hypotheses_ajoutees'] or 'aucune'}
+Code Lean (définitions et énoncés, sans les preuves) :
+```lean
+{signature(code)}
+```
+Le théorème `{'enonce_faux' if r['statut_lean'] == 'réfuté' else 'enonce'}` est prouvé.
+Réponds en JSON : {{"fidele": true|false, "ecarts": "ce qui diffère, ou vide"}}"""
+    try:
+        f = jx(appel(FIDELE, q)); return bool(f.get('fidele')), f.get('ecarts', '')
+    except Exception as ex:
+        return False, f'vérification de fidélité impossible : {ex}'
+
+
 def verifier(livre, plan, e, sortie):
     fj = f'{sortie}/{e["id"]}.json'
     if os.path.exists(fj):
@@ -100,6 +129,7 @@ Preuve donnée par le livre (indicative) :
 Règles :
 - Le fichier commence par `{imp.strip() or '-- pas d import'}` ; tu peux définir localement les objets nécessaires (def, structure, inductive) s'ils sont simples.
 - Le théorème principal s'appelle `enonce` (ou `enonce_faux : ¬ (…)` si tu montres que l'énoncé du livre est faux).
+- Modélise les vrais objets du livre. Ne mets JAMAIS la conclusion, ni un fait qui la rend immédiate, dans les hypothèses ou dans les champs d'une structure : une telle preuve sera rejetée.
 - Interdits : sorry, admit, axiom. Une hypothèse ajoutée doit être signalée dans "hypotheses_ajoutees".
 - Si l'énoncé ne peut pas être formalisé sans reconstruire toute une théorie (sémantique complète d'un langage, probabilités sur des machines…) ou s'il est trop flou pour être formalisé, dis-le.
 Réponds en JSON : {{"formalisable": true|false, "raison": "...", "sens": "vrai"|"faux", "hypotheses_ajoutees": "...", "code": "le fichier Lean complet"}}"""
@@ -125,28 +155,15 @@ Réponds en JSON : {{"formalisable": true|false, "raison": "...", "sens": "vrai"
             ok, err = compiler(code)
             if ok:
                 r['statut_lean'] = 'réfuté' if re.search(r'\b(theorem|lemma)\s+enonce_faux\b', code) else 'prouvé'
-                break
+                r['fidele'], r['ecarts'] = fidelite(e, r, code)
+                if r['fidele']:
+                    break
+                err = ("Lean accepte la preuve, mais un relecteur juge la formalisation infidèle au livre : " + r['ecarts']
+                       + "\nRéécris l'énoncé pour qu'il dise exactement ce que dit le livre, sans supposer la conclusion.")
         r['derniere_erreur'] = err
-        q = base + f"\n\nTon essai précédent :\n```lean\n{code}\n```\nLean a répondu :\n{err}\nCorrige et renvoie le fichier complet (même format JSON)."
+        q = base + f"\n\nTon essai précédent :\n```lean\n{code}\n```\nRetour :\n{err}\nCorrige et renvoie le fichier complet (même format JSON)."
     if code:
         open(f'{sortie}/{e["id"]}.lean', 'w').write(code)
-    if r['statut_lean'] in ('prouvé', 'réfuté'):
-        q = f"""Un énoncé mathématique a été traduit en Lean 4 puis prouvé par la machine. Ta seule tâche : dire si l'énoncé Lean
-dit bien la même chose que l'énoncé du livre (ni plus faible, ni plus fort, ni sur d'autres objets). Une version trivialisée
-(par exemple une définition locale qui rend le résultat évident, ou un cas particulier présenté comme le cas général) n'est PAS fidèle.
-
-Énoncé du livre : {e['enonce']}
-Hypothèses ajoutées déclarées : {r['hypotheses_ajoutees'] or 'aucune'}
-Code Lean (définitions et énoncés, sans les preuves) :
-```lean
-{signature(code)}
-```
-Le théorème `{'enonce_faux' if r['statut_lean'] == 'réfuté' else 'enonce'}` est prouvé.
-Réponds en JSON : {{"fidele": true|false, "ecarts": "ce qui diffère, ou vide"}}"""
-        try:
-            f = jx(appel(FIDELE, q)); r['fidele'], r['ecarts'] = bool(f.get('fidele')), f.get('ecarts', '')
-        except Exception as ex:
-            r['fidele'], r['ecarts'] = False, f'vérification de fidélité impossible : {ex}'
     json.dump(r, open(fj, 'w'), ensure_ascii=False, indent=1)
     return r
 
