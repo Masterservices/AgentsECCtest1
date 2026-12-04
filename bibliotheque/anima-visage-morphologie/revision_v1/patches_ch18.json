@@ -1,0 +1,40 @@
+{
+ "retouches": [
+  {
+   "id": "R1.6",
+   "type": "inserer_apres",
+   "ancre": "C'est exactement la différence entre un texte qu'on subit et un document qu'on pilote.",
+   "texte": "> **Encadré de prudence**\n> La structure en blocs et le dosage des mots présentés ici illustrent un principe durable de la génération d'images. Toutefois, les syntaxes spécifiques, les pondérations et les valeurs exactes des paramètres évoluent au fil des versions des modèles. Ce qui fonctionne aujourd'hui comme une convention d'interface pourra devenir du texte parasite demain ; il convient donc de traiter ces repères comme des méthodes de pensée plutôt que comme des formules figées.",
+   "justification": "Application de R1.6 : insertion de l'encadré de prudence en tête du chapitre 18, juste après l'introduction, pour souligner la pérennité du principe face à l'évolution des syntaxes."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "Voici un prompt d'un peu plus de cent mots, construit strictement selon les sept blocs. Il décrit une femme d'âge mûr dont l'identité repose sur trois marqueurs : la paupière tombante, la pointe du nez descendante, les commissures basses.",
+   "texte": "Voici un prompt d'un peu plus de cent mots, construit strictement selon les sept blocs. Il décrit une femme d'âge mûr dont l'identité repose sur trois marqueurs : la paupière tombante, la pointe du nez descendante, les commissures basses. *(Exemple et paramètres datés de décembre 2026. Note : les syntaxes de pondération et les valeurs de guidage dépendent directement de la version de l'outil sous-jacent. Avertissement de péremption : l'ensemble de cette fiche technique est à revalider lorsque l'environnement de génération change.)*",
+   "justification": "Application de R1.9 pour le chapitre 18 : datation explicite de l'exemple, signalement en note de ce qui dépend de la version, et ajout de l'avertissement de péremption sans nommer de marque ni d'outil."
+  },
+  {
+   "id": "R1.14",
+   "type": "inserer_apres",
+   "ancre": "Un test éclairant consiste à ne changer **que** le bloc Lumière : remplacer la fenêtre douce par « lumière dure de studio, source frontale, fond noir ». Les mots de géométrie sont identiques, et pourtant le visage paraît plus âgé, plus dur, plus osseux. Les pommettes plates deviennent saillantes, les ridules se creusent. On mesure ainsi que le bloc Lumière ne décore pas : il interprète.",
+   "texte": "Pour illustrer le resserrement des descripteurs, voici deux paires d'exemples avant/après appliquées à ce même visage. D'un côté, un descripteur vague : « peau de femme mûre ». De l'autre, sa version resserrée et précise : « peau claire à sous-ton neutre, pores visibles sur les joues, ridules verticales autour de la bouche ». L'effet visuel attendu est une texture cutanée ancrée dans la réalité, qui fuit le lissage par défaut pour afficher une maturité lisible sans ajouter d'années artificielles. Seconde paire : « nez de personne âgée » (vague) devient « nez long à arête fine, pointe légèrement descendante » (précis). L'effet visuel attendu est une silhouette de profil qui allonge le visage et renforce le vecteur de gravité, au lieu de générer un nez générique et épaté.",
+   "justification": "Application de R1.14 pour le chapitre 18 : ajout de deux paires d'exemples avant/après avec descripteurs vagues et versions précises, accompagnées d'une phrase sur l'effet visuel attendu, dans le ton du livre."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.6",
+   "raison": "La consigne demande également d'ajouter une phrase en 20.5 pour inviter à revoir périodiquement ses ancres de cohérence. Le chapitre 20 n'étant pas fourni dans le texte source, cette partie de la consigne ne peut être traitée ici."
+  },
+  {
+   "id": "R1.9",
+   "raison": "La consigne demande de dater les exemples et d'ajouter un avertissement en 19.1. Le chapitre 19 n'étant pas fourni dans le texte source, cette partie de la consigne ne peut être traitée ici."
+  },
+  {
+   "id": "R1.14",
+   "raison": "La consigne demande d'ajouter deux paires d'exemples avant/après en 17.3. Le chapitre 17 n'étant pas fourni dans le texte source, cette partie de la consigne ne peut être traitée ici."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}
