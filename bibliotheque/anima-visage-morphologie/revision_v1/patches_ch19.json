@@ -1,0 +1,39 @@
+{
+ "retouches": [
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "Le prompt négatif est un canal d'instruction séparé que la plupart des interfaces de génération (Stable Diffusion, Midjourney via le paramètre `--no`, DALL·E dans une certaine mesure) mettent à disposition.",
+   "texte": "En décembre 2026, le prompt négatif est un canal d'instruction séparé que la plupart des interfaces de génération mettent à disposition, tantôt sous forme de champ dédié, tantôt sous forme de paramètre textuel du type `--no`.",
+   "justification": "Date explicitement l'exemple de paramètre en 19.1 et retire les noms d'outils et de marques."
+  },
+  {
+   "id": "R1.9",
+   "type": "inserer_apres",
+   "ancre": "En pratique, son efficacité dépend de trois facteurs : la pertinence des termes choisis, leur ordre de priorité et la cohérence avec le prompt positif.",
+   "texte": "**Note de version.** Les exemples de prompts et de paramètres cités en 19.1 sont datés de décembre 2026 ; leur syntaxe et leur effet dépendent de la version et de l'interface de l'outil employé. Ils sont à revalider lorsque l'environnement change.",
+   "justification": "Ajoute la note de dépendance à la version et l'avertissement de péremption demandés, sans citer de marque ni de nom d'outil."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "2. *Artefacts de rendu* : texture cireuse, peau trop lissée façon filtre Instagram, yeux vitreux sans reflet, dents transparentes.",
+   "texte": "2. *Artefacts de rendu* : texture cireuse, peau trop lissée façon filtre de retouche, yeux vitreux sans reflet, dents transparentes.",
+   "justification": "Retire une marque citée en 19.1, conformément à la règle absolue d'absence de marque."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "La plupart des interfaces issues de l'écosystème Stable Diffusion acceptent une pondération explicite, du type `(furrowed brows:1.2)` ou `(airbrushed:1.3)`.",
+   "texte": "La plupart des interfaces de génération à base de diffusion acceptent une pondération explicite, du type `(furrowed brows:1.2)` ou `(airbrushed:1.3)`.",
+   "justification": "Retire un nom d'outil cité en annexe 19.D, conformément à la règle absolue."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.9",
+   "raison": "Volet 18.6 non traité : il appartient au chapitre 18, non fourni, et ne peut être daté ni annoté dans le périmètre du chapitre 19. La partie 19.1 a été traitée."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}
