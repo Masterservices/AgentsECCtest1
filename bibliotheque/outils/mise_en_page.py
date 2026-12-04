@@ -832,6 +832,8 @@ def build_book(plan_path: str, chapitres_dir: str, output_path: str,
             chap_num = chap.get("numero", part_idx * 100 + chapitres.index(chap) + 1)
             chap_titre = chap.get("titre", f"Chapitre {chap_num}")
             chap_label = f"Chapitre {chap_num} \u2013 {chap_titre}"
+            if hasattr(mathrender, "texte_sans_dollars"):
+                chap_label = mathrender.texte_sans_dollars(chap_label)
 
             # Fichier du chapitre
             chap_file = os.path.join(chapitres_dir, f"ch{chap_num:02d}.md")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mathrender.py — formules LaTeX -> images PNG pour le PDF (mathtext de matplotlib, police STIX).
+"""mathrender.py — formules LaTeX -> images PNG pour le PDF (MathJax en priorité, mathtext STIX en secours).
 
 Usage depuis mise_en_page.py :
     protect(text)            -> (texte avec jetons, liste des formules)   [avant toute mise en forme]
@@ -158,11 +158,14 @@ def _render_one(tex, fontsize):
 
 
 def render(tex, fontsize):
-    """Rend une formule (une seule ligne) ; None si mathtext ne sait pas l'écrire."""
-    return _render_one(adapt(tex), fontsize)
+    """Rend une formule (une seule ligne) ; None si aucun moteur ne sait l'écrire."""
+    return mathjax(tex, fontsize, True) or _render_one(adapt(tex), fontsize)
 
 
 def display_rows(tex, fontsize):
+    img = mathjax(tex, fontsize, True)
+    if img is not None:
+        return [img]
     rows = []
     for r in split_rows(adapt(tex)):
         img = _render_one(r, fontsize)
@@ -211,12 +214,16 @@ def inline_style(tex):
 def restore(text, maths, fontsize, fallback=lambda s: s):
     def sub(m):
         tex = maths[int(m.group(1))]
+        img = mathjax(tex, fontsize, False)
+        if img is not None:
+            return (f'<img src="{img["path"]}" width="{img["w"]:.2f}" height="{img["h"]:.2f}" '
+                    f'valign="{-img["d"]:.2f}"/>')
         rows = split_rows(inline_style(adapt(tex)))
         parts = []
         for r in rows:
             img = _render_one(r, fontsize)
             if img is None:
-                return "<i>" + fallback(tex) + "</i>"
+                return "<i>" + fallback(lisible(tex)) + "</i>"
             parts.append(
                 f'<img src="{img["path"]}" width="{img["w"]:.2f}" height="{img["h"]:.2f}" '
                 f'valign="{-img["d"]:.2f}"/>'
@@ -293,7 +300,7 @@ def texte_vers_latex(l):
         m2 = re.fullmatch(r'([A-Za-z])(\d+)', w)
         if m2: return m2.group(1) + '_{' + m2.group(2) + '}'
         return w if len(w) == 1 else r'\mathrm{' + w + '}'
-    t = re.sub(r'(?<![\\{])\b[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9_]*\b', ident, t)
+    t = re.sub(r'(?<![\\{])\b[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9]*(?:_[A-Za-zÀ-ÿ0-9]+)?(?![A-Za-zÀ-ÿ0-9{])', ident, t)
     for a, b in _GREC.items(): t = t.replace(a, '\\' + b + ' ')
     for a, b in _SYMB.items(): t = t.replace(a, b)
     t = re.sub(r'\\mathrm\{([^{}]*[À-ÿ][^{}]*)\}', lambda m: r'\mathrm{' + m.group(1) + '}', t)
@@ -321,3 +328,80 @@ def span_formule(s):
     grec = any(c in _GREC for c in s)
     oper = re.search(r'−|\s-\s|->|=>|[=≈×·÷±√²³⁻≤≥→∞∝]|\d\s*[-+*/^]\s*\d|[A-Za-z]\s*[+*/^]\s*[A-Za-z0-9]', s)
     return bool(grec or oper)
+
+
+# ─── Moteur principal : MathJax (LaTeX complet) -> SVG -> PNG ────────────────
+import os as _os, subprocess as _sp, atexit as _atexit
+_MJ = {"p": None, "off": False}
+_MJ_SRV = Path(__file__).with_name("mathjax_srv.js")
+_MJ_DIR = _os.environ.get("MATHJAX_DIR") or str(Path(__file__).with_name("node_modules"))
+
+
+def _mj_call(tex, display):
+    if _MJ["off"]:
+        return None
+    try:
+        if _MJ["p"] is None:
+            if not Path(_MJ_DIR, "mathjax-full").exists():
+                _MJ["off"] = True
+                return None
+            _MJ["p"] = _sp.Popen(["node", str(_MJ_SRV)], stdin=_sp.PIPE, stdout=_sp.PIPE, text=True, bufsize=1,
+                                 env={**_os.environ, "MATHJAX_DIR": _MJ_DIR})
+            _atexit.register(_MJ["p"].kill)
+        _MJ["p"].stdin.write(json.dumps({"tex": tex, "display": display}) + "\n")
+        _MJ["p"].stdin.flush()
+        r = json.loads(_MJ["p"].stdout.readline())
+        return r["svg"] if r.get("ok") else None
+    except Exception:
+        _MJ["off"] = True
+        return None
+
+
+def _num(pat, s, default=0.0):
+    m = re.search(pat, s)
+    return float(m.group(1)) if m else default
+
+
+def mathjax(tex, fontsize, display=False):
+    """Rend une formule LaTeX complète (cases, matrices, \\mathbb{1}, \\big…) ; None en cas d'échec."""
+    key = hashlib.sha1(f"mj|{fontsize:.2f}|{int(display)}|{tex}".encode("utf-8")).hexdigest()[:20]
+    png, meta = CACHE / f"{key}.png", CACHE / f"{key}.json"
+    if png.exists() and meta.exists():
+        return {"path": str(png), **json.loads(meta.read_text())}
+    tex = re.sub(r"\\([*])", r"\1", tex)          # échappement markdown dans une formule : u^\* -> u^*
+    svg = _mj_call(tex.strip(), display)
+    if not svg:
+        return None
+    try:
+        import cairosvg
+        vb = [float(x) for x in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
+        h_ex = _num(r'height="([\d.]+)ex"', svg, 1.0)
+        va_ex = _num(r'vertical-align:\s*(-?[\d.]+)ex', svg)
+        w_pt, h_pt = vb[2] / 1000.0 * fontsize, vb[3] / 1000.0 * fontsize
+        d_pt = -va_ex / h_ex * h_pt if h_ex else 0.0
+        svg = svg.replace("currentColor", "#000000")
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to=str(png), background_color="white",
+                         output_width=max(1, round(w_pt * DPI / 72)), output_height=max(1, round(h_pt * DPI / 72)))
+        d = {"w": w_pt, "h": h_pt, "d": d_pt}
+        meta.write_text(json.dumps(d))
+        return {"path": str(png), **d}
+    except Exception:
+        return None
+
+
+def lisible(tex):
+    """Dernier recours : la formule en symboles lisibles (jamais le code LaTeX brut)."""
+    try:
+        from pylatexenc.latex2text import LatexNodes2Text
+        t = LatexNodes2Text(math_mode="text").latex_to_text(tex)
+        return re.sub(r"\s+", " ", t).strip()
+    except Exception:
+        return re.sub(r"\\([A-Za-z]+)", r"\1", tex).replace("{", "").replace("}", "")
+
+
+def texte_sans_dollars(s):
+    """Pour les titres, la table des matières et les en-têtes : $…$ devient du texte lisible."""
+    s = re.sub(r"(?<![\\$])\$\$(.+?)\$\$", lambda m: lisible(m.group(1)), s, flags=re.S)
+    return re.sub(r"(?<![\\$])\$(?!\s)([^$\n]+?)(?<![\s\\])\$",
+                  lambda m: lisible(m.group(1)) if re.search(r"[\\^_{]", m.group(1)) else m.group(0), s)
