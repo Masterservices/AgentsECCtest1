@@ -362,6 +362,17 @@ def _num(pat, s, default=0.0):
     return float(m.group(1)) if m else default
 
 
+def _gris(png):
+    """Formule noire sur fond blanc : stockée en niveaux de gris (trois fois plus légère dans le PDF)."""
+    from PIL import Image
+    im = Image.open(png)
+    if im.mode == "L":
+        return
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA"); fond = Image.new("RGBA", im.size, "white"); fond.alpha_composite(im); im = fond
+    im.convert("L").save(png, optimize=True)
+
+
 def mathjax(tex, fontsize, display=False):
     """Rend une formule LaTeX complète (cases, matrices, \\mathbb{1}, \\big…) ; None en cas d'échec."""
     key = hashlib.sha1(f"mj|{fontsize:.2f}|{int(display)}|{tex}".encode("utf-8")).hexdigest()[:20]
@@ -383,6 +394,7 @@ def mathjax(tex, fontsize, display=False):
         CACHE.mkdir(parents=True, exist_ok=True)
         cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to=str(png), background_color="white",
                          output_width=max(1, round(w_pt * DPI / 72)), output_height=max(1, round(h_pt * DPI / 72)))
+        _gris(png)
         d = {"w": w_pt, "h": h_pt, "d": d_pt}
         meta.write_text(json.dumps(d))
         return {"path": str(png), **d}

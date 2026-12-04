@@ -896,10 +896,10 @@ def build_book(plan_path: str, chapitres_dir: str, output_path: str,
 
     for entry in bibliographie:
         auteur_ref = escape_xml(sanitize_winansi(entry.get("auteur", "")))
-        titre_ref = escape_xml(sanitize_winansi(entry.get("titre", "")))
+        titre_ref = escape_xml(sanitize_winansi(mathrender.texte_sans_dollars(entry.get("titre", ""))))
         annee_ref = escape_xml(str(entry.get("annee", "")))
-        idee = escape_xml(sanitize_winansi(entry.get("idee", "")))
-        apport = escape_xml(sanitize_winansi(entry.get("apport", "")))
+        idee = escape_xml(sanitize_winansi(mathrender.texte_sans_dollars(entry.get("idee", ""))))
+        apport = escape_xml(sanitize_winansi(mathrender.texte_sans_dollars(entry.get("apport", ""))))
 
         ref_line = f"<b>{auteur_ref}</b>, <i>{titre_ref}</i> ({annee_ref})."
         story.append(safe_paragraph(ref_line, styles['bib_entry']))
