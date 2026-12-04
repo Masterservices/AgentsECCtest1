@@ -1,0 +1,15 @@
+{
+ "id": "E003",
+ "chapitre": 2,
+ "nature": "Théorème",
+ "titre": "Correction et coût de la traduction vers les indices",
+ "enonce": "La traduction $\\mathcal{T}$ est une bijection entre les classes d'alpha-équivalence de $\\Lambda$ et les termes sans noms. Le coût temporel de la traduction est $O(|M|)$ si la recherche dans le contexte $\\Gamma$ est $O(1)$ (par exemple, via une table de hachage ou en supposant un alphabet borné). Le coût de l'opération de décalage $\\uparrow_c^d(T)$ est $O(|T|)$. Par conséquent, une substitution sans noms coûte, dans le pire cas, $O(|T| \\times |S|)$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 1,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "La formalisation fidèle et complète de cet énoncé exige de reconstruire deux théories lourdes : (1) le lambda-calcul avec noms et l'alpha-équivalence (qui requiert une approche nominale ou des permutations pour définir les classes d'équivalence et prouver la bijection avec les indices de de Bruijn), et (2) une sémantique à coût (comptage d'étapes de calcul) pour exprimer et prouver rigoureusement les bornes asymptotiques (Grand O) des opérations de traduction, décalage et substitution. Cela représente des milliers de lignes de code et ne peut être fait dans un unique fichier Lean sans axiomes ni sorry.",
+ "hypotheses_ajoutees": ""
+}
