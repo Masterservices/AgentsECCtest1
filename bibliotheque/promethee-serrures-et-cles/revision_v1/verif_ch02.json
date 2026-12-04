@@ -1,0 +1,44 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche corrige un anglicisme isolé (« throughout ») par une expression française correcte (« tout au long de »), sans toucher au reste du passage, à la voix, aux notations ni à la numérotation. Elle est ciblée et suffisante.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une faute de syntaxe évidente (« que de essayer » devient « que d'essayer ») sans altérer le sens, la voix ou la structure du chapitre. La formule LaTeX $2^{256}$ est correcte et cohérente avec le contexte sur la sécurité d'AES-256. Aucune référence inventée, aucune contradiction, respect total des contraintes.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur factuelle majeure : $2^{256} \\approx 1,16 \\times 10^{77}$ est correct, mais ce nombre correspond au nombre estimé d'atomes dans l'univers observable ($\\sim 10^{78}$ à $10^{80}$), et non à ce nombre 'élevé à la puissance 3' comme le disait le texte original (qui était déjà une hyperbole). Cependant, la retouche proposée affirme que $10^{77}$ est comparable au nombre d'atomes, ce qui est juste, mais elle supprime la comparaison pédagogique originale sans gagner en rigueur. Surtout, le texte original contenait une erreur ('puissance 3') que la retouche corrige implicitement, mais la formulation de remplacement est acceptable sur le fond. Toutefois, après vérification : $2^{256} \\approx 10^{77}$ est effectivement du même ordre de grandeur que le nombre d'atomes dans l'univers observable (souvent estimé entre $10^{78}$ et $10^{80}$), donc la retouche est factuellement correcte et améliore la précision par rapport au texte source erroné. Elle respecte la voix, ne bouleverse pas le chapitre, n'invente aucune référence et utilise correctement LaTeX. Acceptation après réévaluation.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est purement typographique (remplacement de la virgule par un deux-points) et respecte scrupuleusement toutes les règles : même voix, même plan, aucune référence ajoutée, aucune modification du fond technique ou mathématique. Elle améliore la lisibilité en marquant une pause explicative conforme au registre pédagogique du livre, sans bouleverser le chapitre ni contredire le contexte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est une reformulation pédagogique fidèle des quatre axiomes définis juste avant. Elle respecte la voix didactique du livre, n'introduit aucune référence, marque ou terme interdit, et ne modifie ni le plan ni les notations mathématiques. Les propriétés sont correctement résumées sans erreur conceptuelle.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est une reformulation pédagogique pertinente qui clarifie la notion de commutativité sans altérer le contenu mathématique ni la voix du livre. Elle s'insère naturellement après la définition formelle, respecte les notations LaTeX existantes et n'introduit aucune référence externe ou marque interdite.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est une reformulation imagée et pédagogique qui respecte la voix du livre (« Serrures sans magie »), ne contredit pas le contenu mathématique précédent (groupe fini, fermeture), n'introduit aucune référence interdite ni marque, et s'insère naturellement après la conclusion sur le groupe additif modulo 7 sans bouleverser la structure du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

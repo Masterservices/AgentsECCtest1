@@ -1,0 +1,38 @@
+[
+ {
+  "accepte": false,
+  "raison": "La phrase ajoutée est trop jargonnante (\"statut aujourd'hui standardisé... évalué pour les protocoles...\") et rompt avec la voix du livre. De plus, elle n'apporte rien à l'argument sur les limites de l'authentification (risque d'attaque hors ligne si la donnée fuit), diluant ainsi le propos.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche alourdit inutilement le paragraphe en revenant sur les hypothèses cryptographiques sous-jacentes, ce qui rompt la progression vers la conclusion sur les limites institutionnelles et pratiques. De plus, la formulation « le statut de ces constructions est principalement évalué » est maladroite et sémantiquement incorrecte. Le texte original était plus clair, plus direct et mieux intégré à la voix du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit des détails techniques trop spécifiques (standardisation, trusted setup) qui rompent avec le ton pédagogique et généraliste du livre. Le livre explique les concepts de manière accessible sans entrer dans les détails d'implémentation ou de standardisation.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est techniquement exacte et s'inscrit parfaitement dans la voix analytique du livre, qui s'attache à expliciter les hypothèses cryptographiques sous-jacentes et leurs limites. Les termes employés (résistance aux collisions, connaissance d'exposant, setup de confiance) sont pertinents pour qualifier les systèmes de preuves d'exécution vérifiable. Aucune règle n'est violée.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "L'ajout de l'incise '(statut standardisé)' est maladroit, imprécis et rompt le rythme de la phrase. L'idée de préciser l'hypothèse de sécurité (résistance aux collisions) est juste sur le plan technique, mais la formulation doit être fluidifiée pour rester cohérente avec la voix du livre.",
+  "texte_corrige": "C'est un motif très répandu, dont l'hypothèse de sécurité sous-jacente est la résistance aux collisions des fonctions de hachage, mais il hérite d'une dépendance que je signale : la racine est un engagement à un ensemble choisi par quelqu'un.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche alourdit inutilement le paragraphe avec des détails techniques (logarithme discret, statut de recherche) qui rompent le rythme et vont à l'encontre du message du paragraphe, qui est de souligner que les enjeux du vote dépassent largement la cryptographie. La formulation 'statut évalué' est par ailleurs maladroite et peu naturelle dans le registre du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]
