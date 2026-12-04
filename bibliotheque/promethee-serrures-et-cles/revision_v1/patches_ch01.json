@@ -1,0 +1,29 @@
+{
+ "retouches": [
+  {
+   "id": "R1-C-3",
+   "type": "remplacer",
+   "ancre": "La magie s'arrête ici. L'ingénierie commence maintenant.",
+   "texte": "La magie s'arrête ici. L'ingénierie commence maintenant. Fermer à double tour avant de partir, vérifier une étiquette avant de faire confiance : dans la vie courante, nous vérifions déjà les garanties de ce que nous protégeons, et la cryptographie vérifiable ne fait qu'appliquer ce même réflexe à l'information.",
+   "justification": "Phrase unique ajoutée en toute fin de chapitre pour relier la notion de garantie vérifiable à un geste quotidien, sans marque ni outil réel ; l'ouverture du chapitre, déjà ancrée sur l'observation concrète d'une serrure sur une porte, ne demandait aucune retouche."
+  },
+  {
+   "id": "R16-M-3 (chapitre 1)",
+   "type": "inserer_apres",
+   "ancre": "Alice et Bob n'ont pas besoin de se connaître, ni de se faire « confiance » au sens humain ; ils ont besoin que le protocole soit robuste face au modèle de l'adversaire.",
+   "texte": "Les trois niveaux d'adversaire — passif, actif, adaptatif — et la forme générale d'une réduction feront l'objet d'un encadré récapitulatif au chapitre 4, dans la section « Réductions : pourquoi une preuve ne prouve pas tout ».",
+   "justification": "Phrase de renvoi ajoutée en fin de section sur les trois rôles, conformément à R16-M-3 ; elle présuppose l'encadré du chapitre 4 (voir non traitée R16-M-3-chapitre 4). Numérotation, plan et notations inchangés."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-C-3-ouverture",
+   "raison": "Déjà conforme : le chapitre 1 s'ouvre sur une à trois phrases ancrées dans une situation matérielle concrète (une serrure à goupilles sur une porte d'entrée, l'insertion de la clé) avant tout développement conceptuel ; aucune retouche n'était nécessaire et modifier ce passage aurait été une intervention inutile."
+  },
+  {
+   "id": "R16-M-3-chapitre 4",
+   "raison": "Le texte du chapitre 4 et sa section « Réductions : pourquoi une preuve ne prouve pas tout » n'ont pas été fournis : impossible d'ajouter l'encadré d'une dizaine de lignes sans risquer de contredire la définition déjà posée des trois niveaux d'adversaire (passif, actif, adaptatif), de reprendre à tort la forme de la réduction ou de déplacer la numérotation et le plan. La phrase de renvoi au chapitre 1 a été appliquée, en présupposant que cet encadré sera inséré lors du traitement du chapitre 4."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

@@ -1,0 +1,66 @@
+{
+ "retouches": [
+  {
+   "id": "R16-BU-2 (chapitre 24)",
+   "type": "remplacer",
+   "ancre": "**L'inventaire.** Première question, toujours la même : où utilisons-nous RSA, Diffie–Hellman et ECDSA ? La réponse ne tient jamais dans un seul fichier de configuration.",
+   "texte": "**L'inventaire.** Première question, toujours la même : où utilisons-nous RSA, Diffie–Hellman et ECDSA ? La réponse ne tient jamais dans un seul fichier de configuration. Rappelons la raison de fond : face à un ordinateur quantique suffisamment grand, l'algorithme de Shor ramène le logarithme discret à un calcul polynomial, de sorte que les courbes elliptiques classiques, dont ECDSA, ne résistent pas ; c'est ce qui motive la migration décrite ici.",
+   "justification": "Rappel ciblé de la vulnérabilité des courbes elliptiques classiques dans l'inventaire du chapitre 24, sans modifier les formules ni ajouter de référence non nommée."
+  },
+  {
+   "id": "R16-Prof-3",
+   "type": "inserer_apres",
+   "ancre": "L'inventaire produit une carte, pas une liste de tâches. C'est déjà un résultat.",
+   "texte": "Avant de passer à l'agilité, voici les ordres de grandeur des primitives normalisées en 2024. Les plages couvrent les jeux de paramètres ; les tailles sont en octets.\n\n| Primitive | Clé publique (octets) | Clé privée (octets) | Capsule ou signature (octets) | Coût de calcul (ordre de grandeur) | Statut |\n|---|---:|---:|---:|---|---|\n| ML-KEM (FIPS 203) | 800–1 568 | 1 632–3 168 | capsule : 768–1 568 | comparable aux primitives classiques, souvent plus rapide | standardisé (2024) |\n| ML-DSA (FIPS 204) | 1 312–2 592 | 2 560–4 896 | signature : 2 420–4 627 | comparable, signature un peu plus coûteuse | standardisé (2024) |\n| SLH-DSA (FIPS 205) | 32–64 | 64–128 | signature : 7 856–49 856 | nettement plus élevé, surtout à la signature | standardisé (2024) |",
+   "justification": "Tableau comparatif demandé dans la section de migration, avec les tailles issues des trois FIPS nommés et un statut explicite ; aucune référence supplémentaire n'est introduite."
+  },
+  {
+   "id": "R16-PU-3 (chapitre 24)",
+   "type": "inserer_apres",
+   "ancre": "Viennent ensuite les travaux encore ouverts. Falcon, sous le nom **FN-DSA**, a été retenu comme signature complémentaire, plus compacte mais exigeante en implémentation. **HQC** a été sélectionné en 2025 comme mécanisme d'encapsulation complémentaire, avec une normalisation encore en cours au moment où j'écris ces lignes. D'autres efforts visent à diversifier le paysage des signatures.",
+   "texte": "En résumé des étiquettes à la date de ce chapitre : ML-KEM, ML-DSA et SLH-DSA sont **standardisés (2024)** ; FN-DSA et HQC restent **en évaluation**, en 2024 pour le premier et en 2025 pour le second.",
+   "justification": "Chaque primitive du chapitre 24 est désormais explicitement étiquetée « standardisé » ou « en évaluation » avec une année, sans citer de travaux fondateurs non nommés."
+  },
+  {
+   "id": "R16-Ep-3 (chapitre 24)",
+   "type": "inserer_apres",
+   "ancre": "Dans le tiroir **spéculatif**, je mets les reprises d'isogénies, les systèmes propriétaires qui revendiquent une sécurité « quantique-proof » sans publication, les dispositifs de distribution quantique de clés présentés comme un remplacement des protocoles — ils exigent un matériel dédié, ne suffisent pas à authentifier, et ont leurs propres canaux auxiliaires — et, plus généralement, toute primitive dont l'hypothèse n'a pas résisté à une communauté qui essaie de la casser. Je ne dis pas que ces idées sont fausses. Je dis que leur incertitude est d'une autre nature.",
+   "texte": "Le tableau suivant récapitule les étiquettes déjà posées dans l'ouvrage pour les éléments datés ; les schémas en évaluation sont précisés dans le texte ci-dessus.\n\n| Élément | Statut | Année |\n|---|---|---:|\n| ML-KEM | standardisé | 2024 |\n| ML-DSA | standardisé | 2024 |\n| SLH-DSA | standardisé | 2024 |\n| Reprises d'isogénies | spéculatif | 2022 |",
+   "justification": "Ajout d'un tableau daté avec une colonne « Statut » n'utilisant que des étiquettes autorisées ; les lignes « en évaluation » ne sont pas placées dans ce tableau afin de ne pas introduire une cinquième étiquette, et leur statut est traité juste au-dessus."
+  },
+  {
+   "id": "R1-VF-3 (chapitre 24)",
+   "type": "inserer_apres",
+   "ancre": "C'est une affirmation sur l'état de nos connaissances. Ce n'est pas une affirmation sur la nature. La différence est minuscule dans une plaquette commerciale, et énorme dans un rapport de risque.",
+   "texte": "**Note de fin de section — références nommées par le jury :** FIPS 203 (2024, Module-Lattice-Based Key-Encapsulation Mechanism) ; FIPS 204 (2024, Module-Lattice-Based Digital Signature Standard) ; FIPS 205 (2024, Stateless Hash-Based Digital Signature Standard).",
+   "justification": "Note de fin de section ajoutée avec les trois références explicitement nommées par le jury, sans aucune autre référence."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-VF-3 (chapitre 10)",
+   "raison": "Le chapitre 10 n'est pas fourni : je ne peux pas produire une ancre exacte ni insérer FIPS 202 (2015, SHA-3 Standard) sans risquer de contredire le texte existant."
+  },
+  {
+   "id": "R1-VF-3 (chapitre 8)",
+   "raison": "Le chapitre 8 n'est pas fourni : l'évocation d'Argon2 et l'insertion conditionnelle de RFC 9106 (2022, Argon2) ne peuvent pas être localisées précisément."
+  },
+  {
+   "id": "R1-VF-3 (chapitre 16)",
+   "raison": "Le chapitre 16 n'est pas fourni : les années 1976 de Diffie et Hellman et 1978 de Rivest, Shamir et Adleman doivent être ajoutées dans son récit historique, et non dans le chapitre 24."
+  },
+  {
+   "id": "R16-BU-2 (chapitre 17)",
+   "raison": "La section « Ce qui est largement déployé et ce qui reste en évaluation » du chapitre 17 n'est pas fournie ; l'ajout de deux à trois phrases sur Shor et les courbes elliptiques y reste à faire."
+  },
+  {
+   "id": "R16-Ep-3 (chapitre 13)",
+   "raison": "Le tableau « Familles d'empreintes et générations » du chapitre 13 n'est pas fourni : impossible d'ajouter la colonne « Statut » et de dater chaque ligne sans ancre exacte."
+  },
+  {
+   "id": "R16-PU-3 (chapitre 23)",
+   "raison": "La section « Usages étudiés et limites pratiques » du chapitre 23 n'est pas fournie : les hypothèses de sécurité et les statuts évalué/standardisé/spéculatif de chaque usage ne peuvent pas être précisés sans le texte source."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

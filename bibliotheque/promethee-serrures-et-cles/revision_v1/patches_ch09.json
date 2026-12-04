@@ -1,0 +1,60 @@
+{
+ "retouches": [
+  {
+   "id": "R1-VF-2-1",
+   "type": "remplacer",
+   "ancre": "Pour la non-répudiation, il faudra attendre la Partie IV et les signatures asymétriques.",
+   "texte": "Pour la non-répudiation, il faudra attendre la partie consacrée aux signatures asymétriques.",
+   "justification": "Le renvoi à la « Partie IV » n'est pas vérifiable dans le plan fourni et pourrait désigner une partie erronée ; je le rends générique sans inventer de numéro."
+  },
+  {
+   "id": "R1-VF-2-2",
+   "type": "remplacer",
+   "ancre": "Le jour 2, le capteur est saboté, mais avant de tomber en panne, il a eu le temps de chiffrer et envoyer « Alerte critique, intervention requise ».",
+   "texte": "Le jour 2, le capteur est saboté, mais avant de tomber en panne, il a eu le temps de chiffrer et d'envoyer « Alerte critique, intervention requise ».",
+   "justification": "Correction de la coordination des infinitifs : « de chiffrer et d'envoyer »."
+  },
+  {
+   "id": "R1-VF-2-3",
+   "type": "remplacer",
+   "ancre": "Puisque l'émetteur et le récepteur partent la même clé, le récepteur a exactement le même pouvoir cryptographique que l'émetteur.",
+   "texte": "Puisque l'émetteur et le récepteur partagent la même clé, le récepteur a exactement le même pouvoir cryptographique que l'émetteur.",
+   "justification": "Correction du verbe : « partagent la même clé » au lieu de « partent la même clé »."
+  },
+  {
+   "id": "R1-VF-2-4",
+   "type": "remplacer",
+   "ancre": "Le récepteur de la Lanterne doit tenir un **journal local**, une base de données légère (comme SQLite ou un simple fichier JSON signé) qui enregistre l'état des communications avec chaque émetteur.",
+   "texte": "Le récepteur de la Lanterne doit tenir un **journal local**, une base de données légère ou un simple fichier JSON signé, qui enregistre l'état des communications avec chaque émetteur.",
+   "justification": "Suppression d'une marque commerciale, conformément à la règle absolue ; le sens et le registre sont conservés."
+  },
+  {
+   "id": "R1-VF-2-5",
+   "type": "remplacer",
+   "ancre": "Ainsi, la collision est mathématiquement impossible tant que le compteur ne déborde pas (ce qui prendrait des millénaires à raison d'un fichier par nanoseconde).",
+   "texte": "Ainsi, la collision est mathématiquement impossible tant que le compteur ne déborde pas (ce qui prendrait près de six siècles à raison d'un fichier par nanoseconde).",
+   "justification": "Correction d'ordre de grandeur : $2^{64}$ nanosecondes valent environ 585 ans, soit près de six siècles, et non des millénaires."
+  },
+  {
+   "id": "R1-VF-2-6",
+   "type": "remplacer",
+   "ancre": "L'altération est détectée avec une probabilité de 1 - 2^-128.",
+   "texte": "L'altération est détectée avec une probabilité de $1 - 2^{-128}$.",
+   "justification": "Mise en forme LaTeX de la probabilité, sans modification de sa valeur."
+  },
+  {
+   "id": "R1-P-2-1",
+   "type": "inserer_apres",
+   "ancre": "C'est à ce prix que la boîte aux lettres de la Lanterne reste un sanctuaire.",
+   "texte": "**Questions de vérification :** Que se passe-t-il si l'émetteur réutilise le nonce pour deux fichiers distincts, et comment le récepteur pourrait-il repérer cette faute avant tout déchiffrement ? Si l'adversaire déplace un fichier valide de `rapports` vers `commandes_urgentes`, quelle étiquette de contexte manque ou change, et à quel moment le tag est-il recalculé ? Un tiers peut-il rejouer un fichier ancien dont le tag est valide, et qu'est-ce qui, dans l'état local du récepteur, empêche ce rejeu d'aboutir ?",
+   "justification": "Ajout de trois questions de vérification à la fin de la section « Ce que l'atelier démontre et ce qu'il ne démontre pas », sans code exécutable, outil ni marque."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-P-2-second-atelier",
+   "raison": "Le chapitre fourni ne comporte qu'une seule section « Ce que l'atelier démontre et ce qu'il ne démontre pas ». Pour ne pas inventer un second atelier ni bouleverser le plan, les questions ont été ajoutées à cette section unique."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

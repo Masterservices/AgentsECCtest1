@@ -1,0 +1,85 @@
+{
+ "retouches": [
+  {
+   "id": "R1-C-1.1",
+   "type": "remplacer",
+   "ancre": "Ranger les fonctions d'empreinte par génération, ce n'est pas les ranger par date de publication. C'est les ranger par idée structuralle : comment elles avalent le message, comment elles étendent un petit état interne en une sortie, et quelle marge leur architecture autorise. Je me représente cette histoire comme une suite de réponses apportées à une même question — « comment compresser beaucoup en peu sans perdre la trace du tout ? » —, chaque réponse héritant des faiblesses de la précédente.",
+   "texte": "Ranger les fonctions d'empreinte par génération, ce n'est pas les ranger par date de publication. C'est les ranger par idée structurale : comment elles avalent le message, comment elles étendent un petit état interne en une sortie, et quelle marge leur architecture autorise. Je me représente cette histoire comme une suite de réponses apportées à une même question — « comment compresser beaucoup en peu sans perdre la trace du tout ? » —, chaque réponse héritant des faiblesses de la précédente.",
+   "justification": "Correction de la coquille « structuralle » ; le paragraphe contient déjà « une suite », sans la faute « un suite »."
+  },
+  {
+   "id": "R1-C-1.2",
+   "type": "remplacer",
+   "ancre": "C'est déjà une leçon de agilité : on a gardé l'interface, on a remplacé le mécanisme.",
+   "texte": "C'est déjà une leçon d'agilité : on a gardé l'interface, on a remplacé le mécanisme.",
+   "justification": "Correction de « de agilité » en « d'agilité »."
+  },
+  {
+   "id": "R1-C-1.3",
+   "type": "remplacer",
+   "ancre": "Argon2id, sélectionné en 2016 comme fonction recommandée pour ce usage, n'est pas un substitut de SHA-256 pour hacher un fichier : on ne remplace pas une serrure de coffre par un cadenas de randonnée, ni l'inverse.",
+   "texte": "Argon2id, sélectionné en 2016 comme fonction recommandée pour cet usage, n'est pas un substitut de SHA-256 pour hacher un fichier : on ne remplace pas une serrure de coffre par un cadenas de randonnée, ni l'inverse.",
+   "justification": "Accord de « usage » au masculin : « cet usage »."
+  },
+  {
+   "id": "R1-C-1.4",
+   "type": "remplacer",
+   "ancre": "La famille SHA-3 offre une alternative structurellement distincte ; cette diversité a une valeur réelle, car une attaque sur lesCompression de SHA-2 ne toucherait pas automatiquement la permutation Keccak.",
+   "texte": "La famille SHA-3 offre une alternative structurellement distincte ; cette diversité a une valeur réelle, car une attaque sur la compression de SHA-2 ne toucherait pas automatiquement la permutation Keccak.",
+   "justification": "Correction du mot agglutiné « lesCompression » et accord de « la compression »."
+  },
+  {
+   "id": "R1-C-1.5",
+   "type": "remplacer",
+   "ancre": "Les XOF SHAKE sont employés quand la longueur de sortie doit être variable — derivation de clés, masques, extensions — à condition de respecter les règles de longueur que je détaillerai dans la section suivante.",
+   "texte": "Les XOF SHAKE sont employés quand la longueur de sortie doit être variable — dérivation de clés, masques, extensions — à condition de respecter les règles de longueur que je détaillerai dans la section suivante.",
+   "justification": "Accent manquant dans « derivation »."
+  },
+  {
+   "id": "R16-Ep-3.1",
+   "type": "remplacer",
+   "ancre": "| Famille | Structure | Sorties courantes | Lecture actuelle |\n|---|---|---|---|\n| MD2, MD4, MD5 | Compression dédiée, construction de Merkle–Damgård | 128 bits | Famille historique ; MD4 et MD5 ne doivent plus servir de garantie |\n| SHA-0, SHA-1 | Compression de type MD, 160 bits d'état | 160 bits | SHA-0 abandonné ; SHA-1 retiré des usages de signature |\n| SHA-2 | Merkle–Damgård renforcé, ordonnancement de message plus complexe | 224, 256, 384, 512 bits (et variantes tronquées) | Recommandé, largement déployé |\n| SHA-3 (Keccak) | Éponge autour d'une permutation, capacité réglable | 224, 256, 384, 512 bits | Recommandé, standardisé en 2015 (FIPS 202) |\n| SHAKE128, SHAKE256 | Éponge avec sortie de longueur variable (XOF) | longueur choisie | Recommandé à condition de choisir une sortie assez longue |\n| RIPEMD-160 | Deux lignes de compression parallèles | 160 bits | Encore rencontré ; marge plus étroite et moins d'analyse que SHA-2 |\n| Whirlpool | Compression inspirée d'un chiffrement par blocs | 512 bits | Correct mais moins usité |\n| BLAKE2 / BLAKE3 | Arithmétique sur mots, structure en arbre pour BLAKE3 | 256, 512 bits et sortie variable | Très utilisé hors contextes réglementaires stricts |",
+   "texte": "| Famille | Structure | Sorties courantes | Statut | Date | Lecture actuelle |\n|---|---|---|---|---|---|\n| MD2, MD4, MD5 | Compression dédiée, construction de Merkle–Damgård | 128 bits | attesté en pratique | 1989–1992 | Famille historique ; MD4 et MD5 ne doivent plus servir de garantie |\n| SHA-0, SHA-1 | Compression de type MD, 160 bits d'état | 160 bits | attesté en pratique | 1993–1995 | SHA-0 abandonné ; SHA-1 retiré des usages de signature |\n| SHA-2 | Merkle–Damgård renforcé, ordonnancement de message plus complexe | 224, 256, 384, 512 bits (et variantes tronquées) | recommandé | 2001 | Recommandé, largement déployé |\n| SHA-3 (Keccak) | Éponge autour d'une permutation, capacité réglable | 224, 256, 384, 512 bits | standardisé | 2015 | Recommandé, standardisé en 2015 (FIPS 202) |\n| SHAKE128, SHAKE256 | Éponge avec sortie de longueur variable (XOF) | longueur choisie | standardisé | 2015 | Recommandé à condition de choisir une sortie assez longue |\n| RIPEMD-160 | Deux lignes de compression parallèles | 160 bits | attesté en pratique | 1996 | Encore rencontré ; marge plus étroite et moins d'analyse que SHA-2 |\n| Whirlpool | Compression inspirée d'un chiffrement par blocs | 512 bits | attesté en pratique | 2000 | Correct mais moins usité |\n| BLAKE2 / BLAKE3 | Arithmétique sur mots, structure en arbre pour BLAKE3 | 256, 512 bits et sortie variable | attesté en pratique | 2013 ; 2020 | Très utilisé hors contextes réglementaires stricts |",
+   "justification": "Ajout de la colonne « Statut » avec uniquement les étiquettes autorisées et d'une date par ligne ; aucune source nouvelle n'est nommée."
+  },
+  {
+   "id": "R1-C-1.6",
+   "type": "remplacer",
+   "ancre": "Dans ce dernier cas, le defense est dans votre code, pas dans la primitive.",
+   "texte": "Dans ce dernier cas, la défense est dans votre code, pas dans la primitive.",
+   "justification": "Accord et accent : « la défense »."
+  },
+  {
+   "id": "R1-C-1.7",
+   "type": "remplacer",
+   "ancre": "Avant de changer quoi que ce soit, je pose six questions.-premier : *quelle propriété est atteinte* — préimage, seconde préimage, collision, résistance au length extension ?",
+   "texte": "Avant de changer quoi que ce soit, je pose six questions. Première : *quelle propriété est atteinte* — préimage, seconde préimage, collision, résistance au length extension ?",
+   "justification": "Correction de la ponctuation et de l'ordinal « Première »."
+  },
+  {
+   "id": "R1-C-1.8",
+   "type": "remplacer",
+   "ancre": "Or le bruit et la falsité ne sont pas la même chose : une rumeur peut être fausse, mais une vraie réduction de sécurité peut être triviale pour votre menace et une attaque anecdotique peut être fatal pour votre protocole.",
+   "texte": "Or le bruit et la fausseté ne sont pas la même chose : une rumeur peut être fausse, mais une vraie réduction de sécurité peut être triviale pour votre menace et une attaque anecdotique peut être fatale pour votre protocole.",
+   "justification": "Correction de « falsité » en « fausseté » et accord de « fatale » avec « attaque »."
+  },
+  {
+   "id": "R1-C-1.9",
+   "type": "remplacer",
+   "ancre": "Pour l'exercice 2, souvenez-vous que $2^{80}$ est exactement la racine carrée de $2^{160}$ : la marge nominale est donc consommée dès l'origine, avant même lesCorrectifs de contexte.",
+   "texte": "Pour l'exercice 2, souvenez-vous que $2^{80}$ est exactement la racine carrée de $2^{160}$ : la marge nominale est donc consommée dès l'origine, avant même les correctifs de contexte.",
+   "justification": "Correction du mot agglutiné « lesCorrectifs »."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-C-1 — « consistant », « un suite », « Le atelier qui suit suit »",
+   "raison": "Ces formes n'apparaissent pas dans le chapitre 13 fourni ; le chapitre 13 contient déjà « consiste » et « une suite ». Elles semblent relever du chapitre 24, qui n'est pas communiqué ; je ne les invente pas."
+  },
+  {
+   "id": "R16-Ep-3 — chapitre 24",
+   "raison": "Le chapitre 24 et son tableau « Ce qui est standardisé et ce qui reste en évaluation » ne sont pas fournis ; impossible d'y ajouter la colonne « Statut » sans fabriquer les lignes et les dates."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

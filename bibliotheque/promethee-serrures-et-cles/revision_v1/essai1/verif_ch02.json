@@ -1,0 +1,44 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche corrige un anglicisme évident (« throughout ») en français correct (« tout au long de ce livre »), sans changer le sens, la voix, la structure ni les notations. Aucun fait, formule ou référence n'est touché ; le passage reste cohérent avec le reste du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Correction purement grammaticale (« que de essayer » → « que d'essayer ») : la tournure devient correcte en français sans toucher au fond, à la voix, aux personnages ni à la numérotation. La formule $2^{256}$ reste exacte, l'exemple sur AES et la distinction des trois niveaux sont inchangés, aucune référence n'est ajoutée, et rien ne contredit le reste du livre. Retouche ciblée et sans risque : elle peut être acceptée telle quelle.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur factuelle majeure : $2^{256} \\approx 1,16 \\times 10^{77}$ est correct, mais ce nombre correspond à l'estimation usuelle du nombre d'atomes dans l'univers observable ($\\sim 10^{78}$ à $10^{80}$), et non à un simple 'ordre de grandeur comparable' sans précision qui pourrait laisser croire à une équivalence directe. Plus grave, la version originale disait 'nombre d'atomes élevé à la puissance 3', ce qui est déjà une hyperbole pédagogique ; remplacer par $10^{77}$ en disant 'comparable au nombre d'atomes' contredit la réalité physique (le nombre d'atomes est bien inférieur à $2^{256}$). La retouche corrige une exagération par une autre imprécision. De plus, elle modifie le ton pédagogique imagé du livre pour une formulation plus technique sèche, ce qui altère la voix.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Remplacement ciblé de deux virgules (lourdes et créant une apposition un peu bancale) par deux deux-points, qui séparent nettement l'affirmation de sa conséquence conditionnelle. Le contenu, la voix, la structure en deux phrases parallèles, les personnages/plan du chapitre et la numérotation des exercices sont inchangés ; aucune référence, aucun marqueur ni formule ajouté, aucune contradiction avec le reste du livre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche reformule correctement les quatre propriétés du groupe (fermeture, associativité, neutre, inverse) sans erreur mathématique, dans la voix pédagogique du chapitre, sans référence inventée ni perturbation du plan ni de la numérotation.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est une reformulation exacte de la définition juste posée ($a \\cdot b = b \\cdot a$ pour tous $a, b \\in G$) : dans un groupe abélien, l'ordre des éléments n'altère pas le résultat de l'opération. Elle emploie le même registre pédagogique que le chapitre (« Autrement dit », formulation claire et sans jargon), reprend la notation déjà introduite (« groupe abélien »), n'ajoute aucune référence ni marque, et s'insère de façon ciblée après la définition, avant l'exemple modulo 7, sans modifier la numérotation ni le plan du passage.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle respecte la voix pédagogique et imagée du livre, s'insère naturellement après la définition formelle du groupe additif modulo 7 sans bouleverser la structure, et n'introduit aucune référence, marque ou erreur mathématique. L'image du 'cercle' est cohérente avec la notion de groupe cyclique fini abordée implicitement ici et prépare intuitivement la section suivante sur les ordres. Aucune contradiction avec le contexte immédiat ni le reste du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]
