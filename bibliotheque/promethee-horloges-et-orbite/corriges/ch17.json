@@ -1,0 +1,64 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Quatre résidus et un doute",
+   "corrige": "**Contexte et rappels.** On dispose de $n = 7$ satellites pour $4$ inconnues ($x, y, z, b$), soit $n - 4 = 3$ degrés de liberté pour le test global. La statistique $T = \\sum (v_i/\\sigma_i)^2$ suit, sous l’hypothèse nulle, une loi du $\\chi^2$ à $3$ degrés de liberté. Retirer un satellite fait passer à $2$ degrés de liberté. Le résidu *réellement* instructif n’est pas le résidu brut $v_i/\\sigma_i$ mais le résidu studentisé :\n$$\\frac{v_i}{\\sigma_i \\sqrt{1 - h_{ii}}}$$\ncar une mesure à fort levier $h_{ii}$ tire la solution vers elle et masque sa propre faute.\n\n---\n\n**a) Coupable désigné par le résidu brut le plus grand.**\n\nOn lit directement le tableau : le plus grand résidu brut en valeur absolue est $+2{,}6\\,\\sigma$ pour le satellite **S5**. Un réflexe naïf consiste donc à accuser S5.\n\n**Réponse : S5.**\n\n---\n\n**b) Coupable désigné par la disparition de l’alerte.**\n\nOn examine les valeurs de $T$ après retrait (rappel : avec $2$ degrés de liberté, un seuil typique de fausse alerte se situe autour de $5$ à $6$ selon le risque consenti ; ici l’alerte initiale était active, donc $T$ initial $\\gtrsim 6$).\n\n- Retrait de S3 : $T = 7{,}4$ → alerte maintenue.\n- Retrait de S5 : $T = 7{,}6$ → alerte maintenue.\n- Retrait de S6 : $T = 1{,}4$ → **alerte éteinte**.\n- Retrait de S7 : $T = 7{,}9$ → alerte maintenue.\n\nSeul le retrait de S6 fait retomber la statistique bien en dessous du seuil. C’est donc S6 qui portait le désaccord, même si son résidu brut paraissait modeste.\n\n**Réponse : S6.**\n\n---\n\n**c) Pourquoi les deux diagnostics divergent.**\n\nLe satellite S6 possède un levier $h_{ii} = 0{,}86$, proche de $1$ : il a une influence considérable sur la solution, qu’il « tire » vers sa propre mesure. Le calcul des moindres carrés ajuste $\\hat{x}$ et $\\hat{b}$ pour absorber une grande partie de son erreur, si bien que le résidu brut de S6 reste modeste ($+0{,}9\\,\\sigma$) alors que c’est lui le vrai coupable — comme un juré qui aurait déjà convaincu le tribunal avant le vote. À l’inverse, S5 a un levier moyen ($0{,}55$) et ne parvient pas à déformer la solution : il porte donc visiblement la dissonance ($+2{,}6\\,\\sigma$) sans en être la cause. Le résidu studentisé corrige partiellement ce biais : pour S6, $0{,}9 / \\sqrt{1 - 0{,}86} \\approx 2{,}4\\,\\sigma$, ce qui révèle une tension réelle, mais c’est bien le test par retrait qui tranche.\n\n---\n\n**d) Vérifications avant exclusion définitive.**\n\nMême si le test redevient vert après retrait de S6, on ne doit pas exclure à l’aveugle. On vérifiera dans l’ordre :\n\n1. **Le saut de position** : calculer $\\|\\hat{x}_{\\text{avec S6}} - \\hat{x}_{\\text{sans S6}}\\|$. Un déplacement de plusieurs dizaines de mètres signale la fragilité de la solution initiale et doit être consigné.\n2. **Le facteur de dilution (DOP)** avant et après retrait : si la géométrie se dégrade fortement, l’exclusion apaise le test mais affaiblit la précision — ce n’est pas toujours un progrès net.\n3. **La perte de degrés de liberté** : on passe de $3$ à $2$, ce qui amincit la marge de surveillance suivante.\n4. **La cohérence temporelle** : observer les résidus de S6 sur plusieurs époques pour distinguer une faute passagère (multitrajet, masque) d’une dérive (éphéméride, biais commun).\n5. **La traçabilité** : marquer la solution comme « issue d’une exclusion » et élargir mentalement (ou formellement) son incertitude, car la covariance nominale suppose les mesures connues d’avance.\n\nEn résumé : on n’exclut pas un satellite, on écarte une observation dans un contexte, et on garde une mémoire de l’événement.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "7-4",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "7-4-1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "0.9/sqrt(1-0.86)",
+     "valeur": "2.4",
+     "ok": true,
+     "calcule": "2.40535"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Ce que coûte une exclusion",
+   "corrige": "**Critères d'une bonne réponse**\n\nLe paragraphe doit :\n- mentionner la perte d'un degré de liberté ($n-4 \\to n-5$) ;\n- évoquer la variation possible du DOP (amélioration ou dégradation selon la géométrie du satellite retiré, le DOP ne dépendant que de la matrice $H$, pas du bruit) ;\n- signaler l'optimisme de l'incertitude après sélection ;\n- distinguer l'exclusion d'un satellite (jugement sur l'objet) de l'exclusion d'une observation locale (renseignement sur le site) ;\n- se terminer par une phrase sur le bénéfice malgré tout ;\n- compter entre 150 et 200 mots.\n\n---\n\n**Exemple de réponse modèle (177 mots)**\n\nExclure une mesure, ce n'est pas seulement supprimer un chiffre : c'est amputer le calcul d'un degré de liberté. Passer de $n$ à $n-1$ satellites réduit les degrés de liberté de $n-4$ à $n-5$, et avec cinq mesures au départ, on perd entièrement le test. La géométrie change aussi, car la matrice $H$ est modifiée : le facteur de dilution de précision (DOP) peut s'améliorer si l'on retire un satellite bas mal placé, ou se dégrader fortement si l'on écarte un appui porteur — le DOP ne dépend que de la géométrie, pas du bruit. La confiance, elle, subit un coût plus discret : l'incertitude affichée après sélection est optimiste, car elle suppose les mesures choisies d'avance ; il faudrait l'élargir et marquer la solution comme issue d'une exclusion. Il faut aussi distinguer exclure un satellite (jugement sur l'objet céleste) et exclure une observation locale (renseignement sur le site, un masque, une réflexion). Malgré ces pertes, on gagne une position cohérente et, surtout, une information précieuse sur l'environnement de mesure.\n\n---\n\n**Commentaire pédagogique**\n\nLe paragraphe sépare soigneusement trois registres : l'arithmétique (degrés de liberté), la géométrie (DOP, dépendant uniquement de $H$) et l'épistémologie (confiance, optimisme post-sélection). La distinction satellite / observation locale évite de « punir » un objet céleste pour une faute de l'environnement. La phrase finale rappelle que l'exclusion, loin d'être un échec, produit une connaissance nouvelle du site de mesure.",
+   "valide": false,
+   "erreurs": "Substance correcte et conforme aux repères (ddl n−4→n−5, DOP dépendant de H, incertitude optimiste post-sélection, satellite vs observation locale, phrase finale de bénéfice). En revanche le décompte annoncé « 177 mots » est faux : le modèle compte ≈165–169 mots selon le découpage (les tokens de ponctuation et le tiret long inclus, on reste loin de 177). Incohérence de calcul vérifiable dans le corrigé.",
+   "controles": [
+    {
+     "expression": "5-4",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "5-5",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "177-165",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "200-150",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    }
+   ]
+  }
+ ]
+}

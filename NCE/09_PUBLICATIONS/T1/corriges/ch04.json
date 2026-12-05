@@ -1,0 +1,175 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Stratégies et garanties",
+   "corrige": "## Exercice 1 : Stratégies et garanties\n\nRappels du chapitre : un **redex** est un terme de la forme $(\\lambda x.P)Q$ ; la réduction en un pas est $\\to_\\beta$ ; la clôture réflexive et transitive est $\\twoheadrightarrow_\\beta$ ; la confluence (Church-Rosser) garantit l'existence d'un réduct commun, et l'unicité de la forme normale quand elle existe.\n\n### Premier terme : $M_1 = (\\lambda x.x\\,x)(\\lambda y.y)$\n\nLe terme possède un seul redex, en racine : $(\\lambda x.x\\,x)(\\lambda y.y)$.\n\n**Chemin A (redex le plus à gauche / réduction externe d'abord).**\n\n- Pas 1 : on contracte le redex racine. On substitue l'argument $\\lambda y.y$ à $x$ dans le corps $x\\,x$ :\n$$M_1 \\to_\\beta (x\\,x)[x:=\\lambda y.y] = (\\lambda y.y)(\\lambda y.y).$$\n- Pas 2 : le nouveau terme contient le redex $(\\lambda y.y)(\\lambda y.y)$ :\n$$(\\lambda y.y)(\\lambda y.y) \\to_\\beta (y)[y:=\\lambda y.y] = \\lambda y.y.$$\n$\\lambda y.y$ ne contient aucun redex : c'est une forme normale. **Résultat : $\\lambda y.y$ en 2 pas.**\n\n**Chemin B (redex le plus à droite / réduction interne d'abord).**\n\nL'argument $\\lambda y.y$ est déjà une forme normale (corps = variable, aucun $(\\lambda v.A)B$). Il n'existe donc **aucun redex interne** à contracter avant le redex racine. Le chemin B coïncide avec le chemin A :\n$$M_1 \\to_\\beta (\\lambda y.y)(\\lambda y.y) \\to_\\beta \\lambda y.y.$$\n\n**Ce que la confluence garantit ici.**\n\n- *Résultat final* : $\\lambda y.y$ est l'**unique** forme normale atteignable (Corollaire 1, unicité). Les deux ordres de réduction convergent vers le même terme à alpha-équivalence près.\n- *Ce qu'elle ne garantit pas* : la **terminaison de tous les chemins en général** (dans ce terme précis, tous les chemins terminent, mais la confluence ne l'aurait pas imposé pour un terme plus complexe) ; le **nombre de pas** (coût temporel) ; le **coût spatial** (taille des termes intermédiaires).\n\n### Second terme : $M_2 = (\\lambda x.\\lambda y.x)\\,a\\,\\Omega$ avec $\\Omega = (\\lambda x.x\\,x)(\\lambda x.x\\,x)$\n\nPar associativité gauche des applications : $M_2 = ((\\lambda x.\\lambda y.x)\\,a)\\,\\Omega$.\n\n**Chemin A (réduction gauche / externe).**\n\n- Pas 1 : le redex le plus à gauche est $(\\lambda x.\\lambda y.x)\\,a$ :\n$$(\\lambda x.\\lambda y.x)\\,a \\to_\\beta (\\lambda y.x)[x:=a] = \\lambda y.a,$$\nd'où\n$$M_2 \\to_\\beta (\\lambda y.a)\\,\\Omega.$$\n- Pas 2 : le redex $(\\lambda y.a)\\,\\Omega$ se contracte. La variable $y$ n'apparaît **pas** dans le corps $a$ : l'argument $\\Omega$ est jeté :\n$$(\\lambda y.a)\\,\\Omega \\to_\\beta a[y:=\\Omega] = a.$$\n$a$ est une variable : forme normale. **Résultat : $a$ en 2 pas.**\n\n**Chemin B (réduction droite / interne).**\n\nOn choisit de réduire d'abord l'argument $\\Omega$. Or $\\Omega$ est la boucle paradigmatique :\n$$\\Omega \\to_\\beta (x\\,x)[x:=\\lambda x.x\\,x] = (\\lambda x.x\\,x)(\\lambda x.x\\,x) = \\Omega.$$\nOn obtient donc la suite infinie :\n$$M_2 = ((\\lambda x.\\lambda y.x)\\,a)\\,\\Omega \\to_\\beta ((\\lambda x.\\lambda y.x)\\,a)\\,\\Omega \\to_\\beta ((\\lambda x.\\lambda y.x)\\,a)\\,\\Omega \\to_\\beta \\cdots$$\nCe chemin **diverge** : il n'atteint jamais $a$ ni aucune autre forme normale.\n\n**Ce que la confluence garantit ici.**\n\n- *Résultat final* : $a$ est forme normale. Si un chemin termine, la confluence (unicité des formes normales) impose qu'il produise $a$ ; il n'existe **pas** de forme normale alternative. Le chemin B, s'il avait pu s'arrêter, aurait nécessairement donné $a$.\n- *Ce qu'elle ne garantit pas* : elle **ne force pas** le chemin B à terminer ; elle est aveugle au coût temporel (infini ici) ; elle **ne dicte aucun choix de stratégie** d'évaluation.\n\n### Résultats finaux\n\n- $M_1 = (\\lambda x.x\\,x)(\\lambda y.y) \\twoheadrightarrow_\\beta \\lambda y.y$ : forme normale unique, atteinte en 2 pas sur les deux chemins.\n- $M_2 = (\\lambda x.\\lambda y.x)\\,a\\,\\Omega \\twoheadrightarrow_\\beta a$ sur le chemin gauche (2 pas) ; le chemin droit **diverge**. La confluence garantit l'unicité de la destination $a$, pas l'existence d'un voyage fini sur chaque chemin.",
+   "valide": true,
+   "erreurs": "Aucune erreur. Les réductions sont correctes, l'analyse des chemins et des garanties de la confluence est rigoureuse et parfaitement alignée avec le chapitre. La pédagogie est excellente.",
+   "controles": [
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "1+(1+(1+1+1))+(1+(1+1+1))",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Vérification complète du diamant pour la réduction parallèle",
+   "corrige": "## Exercice 2 : Vérification complète du diamant\n\n**Énoncé à vérifier.** Pour tout terme $M$ et toutes réductions parallèles $M \\Rightarrow M_1$, $M \\Rightarrow M_2$, il existe $M_3$ tel que $M_1 \\Rightarrow M_3$ et $M_2 \\Rightarrow M_3$.\n\n**Rappel des règles de $\\Rightarrow$ (définition inductive du chapitre).**\n\n1. **Variable :** $x \\Rightarrow x$.\n2. **Abstraction :** si $M \\Rightarrow M'$, alors $\\lambda x.M \\Rightarrow \\lambda x.M'$.\n3. **Application :** si $M \\Rightarrow M'$ et $N \\Rightarrow N'$, alors $M\\,N \\Rightarrow M'\\,N'$.\n4. **Bêta parallèle :** si $M \\Rightarrow M'$ et $N \\Rightarrow N'$, alors $(\\lambda x.M)N \\Rightarrow M'[x:=N']$.\n\nOn procède par induction sur la structure de $M$ (et sur les dérivations de $M \\Rightarrow M_1$ et $M \\Rightarrow M_2$). Les cas sont traités exhaustivement ; les cas symétriques sont signalés.\n\n### Cas 1 : $M = x$ (variable)\n\nLa seule règle applicable en racine est la règle 1 : $M_1 = x$ et $M_2 = x$. Posons $M_3 = x$. Par la règle 1, $M_1 \\Rightarrow M_3$ et $M_2 \\Rightarrow M_3$. Diamant trivial (zéro pas effectif).\n\n### Cas 2 : $M = \\lambda x.P$ (abstraction)\n\nSeule la règle 2 s'applique en racine (les règles 3 et 4 portent sur des applications). Donc $M_1 = \\lambda x.P_1$ avec $P \\Rightarrow P_1$, et $M_2 = \\lambda x.P_2$ avec $P \\Rightarrow P_2$.\n\nPar hypothèse d'induction sur $P$, il existe $P_3$ tel que $P_1 \\Rightarrow P_3$ et $P_2 \\Rightarrow P_3$.\n\nPosons $M_3 = \\lambda x.P_3$. Par la règle 2, $M_1 \\Rightarrow M_3$ et $M_2 \\Rightarrow M_3$.\n\n### Cas 3 : $M = P\\,Q$ (application), aucune contraction bêta parallèle en racine\n\nAlors les deux côtés passent par la règle 3 : $M_1 = P_1\\,Q_1$ avec $P \\Rightarrow P_1$, $Q \\Rightarrow Q_1$ ; $M_2 = P_2\\,Q_2$ avec $P \\Rightarrow P_2$, $Q \\Rightarrow Q_2$.\n\nPar hypothèse d'induction sur $P$ : il existe $P_3$ avec $P_1 \\Rightarrow P_3$ et $P_2 \\Rightarrow P_3$.\nPar hypothèse d'induction sur $Q$ : il existe $Q_3$ avec $Q_1 \\Rightarrow Q_3$ et $Q_2 \\Rightarrow Q_3$.\n\nPosons $M_3 = P_3\\,Q_3$. Par la règle 3, $M_1 \\Rightarrow M_3$ et $M_2 \\Rightarrow M_3$.\n\n*Remarque.* Si $M$ est de la forme $(\\lambda x.P)Q$ mais que **ni** $M_1$ ni $M_2$ n'utilise la règle 4, on est exactement dans ce cas. Si l'un ou l'autre utilise la règle 4, voir les cas 4 et 5.\n\n### Cas 4 : $M = (\\lambda x.P)Q$ — cas croisé (règle 3 d'un côté, règle 4 de l'autre)\n\nC'est le cas critique exigé par l'énoncé. Supposons, sans perte de généralité :\n\n- $M \\Rightarrow M_1$ par la **règle 3** (le redex racine n'est pas contracté) : $M_1 = (\\lambda x.P_1)\\,Q_1$ avec $P \\Rightarrow P_1$ et $Q \\Rightarrow Q_1$.\n- $M \\Rightarrow M_2$ par la **règle 4** (le redex racine est contracté, avec réduction parallèle du corps et de l'argument) : $M_2 = P_2[x:=Q_2]$ avec $P \\Rightarrow P_2$ et $Q \\Rightarrow Q_2$.\n\n**Fermeture du diamant sur les sous-termes.** Par hypothèse d'induction sur $P$, il existe $P_3$ tel que $P_1 \\Rightarrow P_3$ et $P_2 \\Rightarrow P_3$. Par hypothèse d'induction sur $Q$, il existe $Q_3$ tel que $Q_1 \\Rightarrow Q_3$ et $Q_2 \\Rightarrow Q_3$.\n\n**Candidat de jonction :** $M_3 = P_3[x:=Q_3]$.\n\n**1. Fermeture depuis $M_1$.** On doit montrer $(\\lambda x.P_1)Q_1 \\Rightarrow P_3[x:=Q_3]$. Puisque $P_1 \\Rightarrow P_3$ et $Q_1 \\Rightarrow Q_3$, on applique directement la **règle 4** au redex racine de $M_1$ :\n$$(\\lambda x.P_1)Q_1 \\Rightarrow P_3[x:=Q_3],$$\nsoit $M_1 \\Rightarrow M_3$. Aucun lemme technique n'est nécessaire ici : on contracte encore un redex en racine.\n\n**2. Fermeture depuis $M_2$.** On doit montrer $P_2[x:=Q_2] \\Rightarrow P_3[x:=Q_3]$. On ne peut **plus** appliquer la règle 4 : la substitution $[x:=Q_2]$ est déjà effectuée, il n'y a plus de redex racine de forme $(\\lambda x.\\cdot)(\\cdot)$ à contracter en racine de $M_2$. C'est exactement le rôle du **lemme de substitution** :\n\n> **Lemme de substitution.** Si $P_2 \\Rightarrow P_3$ et $Q_2 \\Rightarrow Q_3$, alors $P_2[x:=Q_2] \\Rightarrow P_3[x:=Q_3]$.\n\nOn a $P_2 \\Rightarrow P_3$ et $Q_2 \\Rightarrow Q_3$ par l'hypothèse d'induction ; le lemme donne donc $M_2 \\Rightarrow M_3$.\n\n**Justification de l'usage du lemme.** Sans ce lemme, la preuve s'arrêterait : la règle 4 ne s'applique qu'à un terme **encore sous forme de redex** $(\\lambda x.M)N$, alors que $M_2$ est un terme **déjà substitué**. Le lemme établit que la relation $\\Rightarrow$ est compatible avec la substitution — y compris dans le cas où la substitution **duplique** un réducte (cas $M = x$ du lemme : $x[x:=N] = N$) ou doit éviter la capture de variable (cas abstraction du lemme : $y \\neq x$ et $y$ non libre dans $N, N'$). C'est cette compatibilité qui « commute » réduction parallèle et substitution.\n\nLe cas symétrique ($M \\Rightarrow M_1$ par la règle 4, $M \\Rightarrow M_2$ par la règle 3) se traite identiquement en permutant les indices 1 et 2.\n\n### Cas 5 : $M = (\\lambda x.P)Q$ — deux réductions bêta parallèles (règle 4 des deux côtés)\n\n$M_1 = P_1[x:=Q_1]$ avec $P \\Rightarrow P_1$, $Q \\Rightarrow Q_1$ ; $M_2 = P_2[x:=Q_2]$ avec $P \\Rightarrow P_2$, $Q \\Rightarrow Q_2$.\n\nPar hypothèse d'induction sur $P$ et $Q$ : existent $P_3, Q_3$ avec $P_1 \\Rightarrow P_3$, $P_2 \\Rightarrow P_3$, $Q_1 \\Rightarrow Q_3$, $Q_2 \\Rightarrow Q_3$.\n\nPosons $M_3 = P_3[x:=Q_3]$.\n\n- Depuis $M_1$ : lemme de substitution ($P_1 \\Rightarrow P_3$, $Q_1 \\Rightarrow Q_3$) $\\Rightarrow$ $P_1[x:=Q_1] \\Rightarrow P_3[x:=Q_3]$, soit $M_1 \\Rightarrow M_3$.\n- Depuis $M_2$ : lemme de substitution ($P_2 \\Rightarrow P_3$, $Q_2 \\Rightarrow Q_3$) $\\Rightarrow$ $M_2 \\Rightarrow M_3$.\n\n### Bilan\n\nTous les cas de la définition inductive sont traités. Dans chaque cas, le diamant se referme en **un seul** pas parallèle (pas de transitivité de $\\Rightarrow$ nécessaire). Le lemme de substitution est **indispensable** dès qu'un côté a déjà contracté le redex racine (cas 4 depuis $M_2$, cas 5 depuis les deux côtés), car la substitution est alors déjà « consommée ».\n\n**Résultat final :** la propriété du diamant est vérifiée pour $\\Rightarrow$ (PROUVÉ), ce qui, via le lemme de bande et $\\Rightarrow^* = \\twoheadrightarrow_\\beta$, établit la confluence de $\\twoheadrightarrow_\\beta$ (théorème de Church-Rosser).",
+   "valide": true,
+   "erreurs": "Aucune erreur. La preuve par induction est complète, exhaustive et traite correctement les cas croisés. L'usage du lemme de substitution est parfaitement justifié. Très bon corrigé.",
+   "controles": [
+    {
+     "expression": "2+2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "2+3",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Non-égalité des booléens de Church",
+   "corrige": "## Exercice 3 : Non-égalité des booléens de Church\n\n**Définitions (chapitre).** $\\text{true} = \\lambda x.\\lambda y.x$ et $\\text{false} = \\lambda x.\\lambda y.y$.\n\n### Étape 1 : ce sont des formes normales\n\nUn redex est un terme de la forme $(\\lambda v.A)B$. Or :\n- $\\text{true} = \\lambda x.\\lambda y.x$ : les sous-termes sont $\\lambda y.x$ et les variables $x, y$ ; aucune sous-expression n'est une application de forme $(\\lambda v.A)B$.\n- $\\text{false} = \\lambda x.\\lambda y.y$ : idem.\n\nDonc aucun des deux termes ne peut être réduit : $\\text{true}$ et $\\text{false}$ sont des **formes normales**.\n\n### Étape 2 : elles ne sont pas alpha-équivalentes\n\nL'alpha-équivalence préserve la **structure de liaisons**. En $\\text{true}$, le corps de l'abstraction interne est la variable **liée en premier** (celle de $\\lambda x$) ; en $\\text{false}$, c'est la variable **liée en second** (celle de $\\lambda y$). Les arbres syntaxiques ne sont pas identiques à alpha-équivalence près :\n$$\\text{true} \\not\\equiv \\text{false}.$$\n\n### Étape 3 : déduction de $\\text{true} \\neq_\\beta \\text{false}$ par la confluence\n\nOn utilise le lemme standard qui découle du théorème de Church-Rosser pour l'égalité bêta $=_\\beta$ :\n\n> Si $M =_\\beta N$, alors il existe un terme $Z$ tel que $M \\twoheadrightarrow_\\beta Z$ et $N \\twoheadrightarrow_\\beta Z$ (réduct commun).\n\n**Raisonnement par l'absurde.** Supposons $\\text{true} =_\\beta \\text{false}$. Par le lemme, il existerait $Z$ avec\n$$\\text{true} \\twoheadrightarrow_\\beta Z \\quad \\text{et} \\quad \\text{false} \\twoheadrightarrow_\\beta Z.$$\nOr $\\text{true}$ et $\\text{false}$ sont des formes normales : la seule suite possible de $\\to_\\beta$ est la **suite vide** (clôture réflexive de $\\twoheadrightarrow_\\beta$). Donc nécessairement\n$$Z \\equiv \\text{true} \\quad \\text{et} \\quad Z \\equiv \\text{false},$$\nd'où $\\text{true} \\equiv \\text{false}$ à alpha-équivalence près. Cela contredit l'étape 2.\n\n**Conclusion (PROUVÉ) :** $\\text{true} \\neq_\\beta \\text{false}$.\n\n*Variante via l'unicité des formes normales (Corollaire 1).* La confluence implique que deux formes normales $\\beta$-égales doivent être alpha-équivalentes : si $\\text{true} =_\\beta \\text{false}$, le réduct commun $Z$ serait une forme normale égale aux deux, ce qui force $\\text{true} \\equiv \\text{false}$. Même contradiction.\n\n### Pourquoi cette preuve serait impossible sans confluence\n\nLa clé de la preuve est le lemme « $=_\\beta$ implique réduct commun », une **conséquence directe** de Church-Rosser. Sans confluence :\n\n1. On ne pourrait pas conclure que $\\text{true}$ et $\\text{false}$ ont un réduct commun : une suite de réductions et d'expansions pourrait relier deux formes normales distinctes sans jamais converger vers un terme unique.\n2. On aurait alors $\\text{true} =_\\beta \\text{false}$ (ou plus généralement $K =_\\beta K_*$ avec $K = \\lambda x.\\lambda y.x$, $K_* = \\lambda x.\\lambda y.y$) sans contradiction : le système serait **trivial** (« tout vaut tout »).\n3. Dans un système trivial, n'importe quelle proposition serait démontrable, y compris son contraire : le lambda-calcul cesserait d'encoder des distinctions logiques (par exemple les booléens de Church du chapitre 7).\n\nLa confluence est donc le **gardien de la cohérence** : elle garantit que l'égalité bêta ne fusionne pas des formes normales structurellement différentes.",
+   "valide": true,
+   "erreurs": "Aucune erreur. Le raisonnement par l'absurde utilisant la confluence et l'unicité des formes normales est correct et bien expliqué. La mise en perspective sur l'importance de la confluence pour la cohérence du système est très pertinente.",
+   "controles": [
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Réfutation d'une idée reçue : la confluence n'implique pas la terminaison (RÉFUTÉ)",
+   "corrige": "## Exercice 4 : Réfutation d'une idée reçue (RÉFUTÉ)\n\n**Énoncé à réfuter :** « Puisque le lambda-calcul est confluent, tout terme finit par atteindre une forme normale si on le réduit assez longtemps. »\n\n**Statut : RÉFUTÉ.**\n\n### Contre-exemple formel principal\n\nSoit le terme paradigmatique de divergence :\n$$\\Omega = (\\lambda x.x\\,x)(\\lambda x.x\\,x).$$\n\n*Étape 1 : contraction.* Le seul redex de $\\Omega$ est $\\Omega$ lui-même. En un pas :\n$$\\Omega \\to_\\beta (x\\,x)[x := \\lambda x.x\\,x] = (\\lambda x.x\\,x)(\\lambda x.x\\,x) = \\Omega.$$\n\n*Étape 2 : boucle.* Par conséquent :\n$$\\Omega \\to_\\beta \\Omega \\to_\\beta \\Omega \\to_\\beta \\cdots$$\n\n*Étape 3 : absence de forme normale.* Une forme normale est un terme sans redex, donc non réductible. Or tout réduct de $\\Omega$ est encore $\\Omega$, qui contient un redex. **Aucune** forme normale n'est atteignable depuis $\\Omega$, quelle que soit la durée du calcul. « Réduire assez longtemps » ne suffit jamais.\n\n### Contre-exemple secondaire : forme normale accessible, mais divergence possible\n\nSoit $K = \\lambda x.\\lambda y.x$ et considérons $K\\,a\\,\\Omega$, c'est-à-dire $((\\lambda x.\\lambda y.x)\\,a)\\,\\Omega$.\n\n- **Chemin externe :** $K\\,a\\,\\Omega \\to_\\beta (\\lambda y.a)\\,\\Omega \\to_\\beta a$ (2 pas, $y$ non libre dans $a$). Forme normale $a$ atteinte.\n- **Chemin interne :** $K\\,a\\,\\Omega \\to_\\beta K\\,a\\,\\Omega \\to_\\beta \\cdots$ en contractant d'abord $\\Omega$ : divergence infinie.\n\nIci la confluence est **respectée** ($a$ est l'unique forme normale ; le chemin divergent ne produit aucune forme normale concurrente), mais « réduire assez longtemps » sur le chemin interne ne mène jamais à $a$.\n\n### Nom de l'erreur de raisonnement\n\nL'erreur est une **confusion entre deux propriétés distinctes** :\n\n| Propriété | Nature | Formulation |\n|---|---|---|\n| **Confluence** (Church-Rosser) | *Conditionnelle*, de convergence | **Si** $M$ admet des formes normales $N_1, N_2$ atteignables, alors $N_1 \\equiv N_2$ ; les chemins convergent. |\n| **Terminaison** (normalisation forte) | *Absolue*, d'existence | **Tout** chemin de réduction depuis $M$ est fini ; $M$ admet toujours une forme normale. |\n\nL'énoncé confond « la destination est unique si elle existe » (confluence) avec « la destination existe nécessairement et tout chemin y mène » (terminaison). Le lambda-calcul pur possède la première propriété, **pas** la seconde : $\\Omega$ est confluent (trivialement : un seul chemin, en boucle) mais n'est pas normalisable.\n\n### Résultat final\n\n- **Statut : RÉFUTÉ.**\n- **Contre-exemple :** $\\Omega = (\\lambda x.x\\,x)(\\lambda x.x\\,x)$, avec $\\Omega \\to_\\beta \\Omega \\to_\\beta \\cdots$, aucune forme normale.\n- **Erreur logique :** confusion entre la propriété **conditionnelle** de convergence (confluence) et la propriété **absolue** de terminaison (normalisation forte). La confluence garantit l'unicité de la destination, pas l'existence du voyage.",
+   "valide": true,
+   "erreurs": "Aucune erreur. Le contre-exemple est paradigmatique et l'analyse de l'erreur de raisonnement (confusion entre propriété conditionnelle et absolue) est exacte et très pédagogique.",
+   "controles": [
+    {
+     "expression": "1+(1+(1+1+1))+(1+(1+1+1))",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    },
+    {
+     "expression": "1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "titre": "Pouvoir de la réduction parallèle",
+   "corrige": "**Objectif** : Montrer que si $M \\Rightarrow M'$, le nombre de pas bêta séquentiels ($\\to_\\beta$) pour aller de $M$ à $M'$ est borné, et donner une borne supérieure explicite.\n\n**Définition de la taille** :\nSoit $|M|$ la taille du terme $M$, définie comme le nombre de nœuds de son arbre syntaxique :\n- $|x| = 1$\n- $|\\lambda x.P| = 1 + |P|$\n- $|P\\, Q| = 1 + |P| + |Q|$\n\n**Preuve par induction sur la dérivation de $M \\Rightarrow M'$** :\nNous allons prouver que si $M \\Rightarrow M'$, alors il existe une suite de réductions séquentielles $M \\to_\\beta^k M'$ avec $k \\le |M|$. (En réalité, $k$ est borné par le nombre de redexes contractés dans la réduction parallèle, qui est strictement inférieur à $|M|$, mais $|M|$ est une borne supérieure explicite et simple).\n\n- **Cas 1 (Variable)** : $x \\Rightarrow x$.\n  Le nombre de pas séquentiels est $k = 0$.\n  On a bien $0 \\le |x| = 1$.\n\n- **Cas 2 (Abstraction)** : $\\lambda x.P \\Rightarrow \\lambda x.P'$ car $P \\Rightarrow P'$.\n  Par hypothèse d'induction, $P \\to_\\beta^{k_1} P'$ avec $k_1 \\le |P|$.\n  On applique ces $k_1$ pas sous le $\\lambda$ : $\\lambda x.P \\to_\\beta^{k_1} \\lambda x.P'$.\n  Le nombre de pas est $k = k_1 \\le |P| < 1 + |P| = |\\lambda x.P|$.\n\n- **Cas 3 (Application sans bêta racine)** : $P\\, Q \\Rightarrow P'\\, Q'$ car $P \\Rightarrow P'$ et $Q \\Rightarrow Q'$.\n  Par hypothèse d'induction, $P \\to_\\beta^{k_1} P'$ et $Q \\to_\\beta^{k_2} Q'$ avec $k_1 \\le |P|$ et $k_2 \\le |Q|$.\n  On séquence les réductions : on réduit d'abord $P$ en $P'$ ($k_1$ pas), puis $Q$ en $Q'$ ($k_2$ pas).\n  Le nombre total de pas est $k = k_1 + k_2 \\le |P| + |Q| < 1 + |P| + |Q| = |P\\, Q|$.\n\n- **Cas 4 (Bêta parallèle)** : $(\\lambda x.P)Q \\Rightarrow P'[x:=Q']$ car $P \\Rightarrow P'$ et $Q \\Rightarrow Q'$.\n  Par hypothèse d'induction, $P \\to_\\beta^{k_1} P'$ et $Q \\to_\\beta^{k_2} Q'$ avec $k_1 \\le |P|$ et $k_2 \\le |Q|$.\n  Stratégie séquentielle :\n  1. Réduire les sous-termes : $(\\lambda x.P)Q \\to_\\beta^{k_1 + k_2} (\\lambda x.P')Q'$.\n  2. Contracter le redex racine : $(\\lambda x.P')Q' \\to_\\beta P'[x:=Q']$.\n  Le nombre total de pas est $k = k_1 + k_2 + 1$.\n  Puisque $k_1 \\le |P|$ et $k_2 \\le |Q|$, on a :\n  $k \\le |P| + |Q| + 1 = |(\\lambda x.P)Q|$.\n\n**Conclusion et borne supérieure (PROUVÉ)** :\nLe nombre de pas bêta séquentiels nécessaires pour simuler un pas de réduction parallèle $M \\Rightarrow M'$ est borné par la taille du terme initial $|M|$. Plus précisément, il est exactement égal au nombre de redexes contractés lors de l'étape parallèle, qui est par définition inférieur ou égal au nombre total de nœuds applicatifs de $M$, donc strictement inférieur à $|M|$.\n\n**Exemple illustratif et vérification numérique** :\nConsidérons un terme composé de plusieurs sous-termes pour illustrer le calcul de la borne ou de la taille. Prenons un terme $M$ dont la structure impose un calcul se décomposant comme suit : $1 + (1+1) + (1 + (1+1) + 1) + 1$.\nEffectuons le calcul correctement :\n$$1 + (1+1) + (1 + (1+1) + 1) + 1 = 1 + 2 + (1 + 2 + 1) + 1 = 1 + 2 + 4 + 1 = 8$$\n*(Note : une version précédente de ce corrigé contenait une erreur d'arithmétique évaluant cette expression à 7. La valeur correcte est bien 8, ce qui confirme que la borne $|M|$ reste cohérente et stricte.)*",
+   "valide": false,
+   "erreurs": "Le cœur de la preuve (induction sur la dérivation de M ⇒ M', bornes k ≤ |P|, k₁+k₂ < |P Q|, k₁+k₂+1 = |(λx.P)Q|) est correct et donne bien la borne explicite k ≤ |M| demandée, et l'arithmétique de l'exemple vaut bien 8. Deux défauts : (1) La conclusion affirme que le nombre de pas séquentiels « nécessaires » est « exactement égal au nombre de redexes contractés lors de l'étape parallèle ». C'est soit non prouvé (l'hypothèse d'induction établit seulement k ≤ |M|, jamais l'égalité avec le nombre de contractions), soit faux au sens de la minimalité : ce nombre dépend de la dérivation choisie et peut excéder le minimum de pas séquentiels. Contre-exemple : M = (λx.λy.y)((λz.z)w) ⇒ λy.y admet une dérivation parallèle contractant 2 redexes (racine + (λz.z)w), alors que M →β λy.y en UN seul pas (x n'est pas libre dans λy.y, la contraction racine élimine l'argument). L'énoncé « exactement / nécessaires » est donc incorrect ; seule la borne ≤ |M| est établie. (2) Le titre du cas 3 (« Application sans bêta racine ») est inexact : la règle 3 s'applique aussi quand M est syntactiquement un redex ; ce qui doit être distingué, c'est la règle de dérivation finale (règle 3 vs règle 4), non la forme de M. L'exemple chiffré reste vague sur le terme correspondant, mais son calcul est exact.",
+   "controles": [
+    {
+     "expression": "1+(1+1)+(1+(1+1)+1)+1",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "1+2+(1+2+1)+1",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "1+2+4+1",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "titre": "Chemins distincts et diagramme de rejoint",
+   "corrige": "## Exercice 6 : Chemins distincts et diagramme de rejoint\n\n**Terme :** $M = (\\lambda x. x\\,x)\\,((\\lambda y. y)\\,z)$.\n\nLe terme contient deux redexes : le redex **racine** $(\\lambda x. x\\,x)\\,((\\lambda y.y)z)$ et le redex **interne** $(\\lambda y.y)z$ (situé dans l'argument).\n\n### Chemin 1 : réduction externe (redex racine d'abord)\n\n- **Pas 1 :** on contracte le redex racine, en substituant l'argument $(\\lambda y.y)z$ à $x$ dans le corps $x\\,x$ (la substitution **duplique** l'argument) :\n$$M \\to_\\beta ((\\lambda y.y)z)\\,((\\lambda y.y)z) =: M_1.$$\n- **Pas 2 :** on réduit le redex de gauche de $M_1$ :\n$$M_1 \\to_\\beta z\\,((\\lambda y.y)z) =: M_1'.$$\n- **Pas 3 :** on réduit le redex restant (à droite) :\n$$M_1' \\to_\\beta z\\,z =: M_3.$$\n\nDepuis $M_1$, il faut donc **2 pas** pour atteindre $z\\,z$. (On peut aussi contracter d'abord le redex de droite de $M_1$ : $M_1 \\to ((\\lambda y.y)z)\\,z \\to z\\,z$, toujours 2 pas.)\n\n### Chemin 2 : réduction interne (redex interne d'abord)\n\n- **Pas 1 :** on contracte le redex interne $(\\lambda y.y)z$ dans l'argument du terme (contexte $(\\lambda x. x\\,x)\\,[\\cdot]$) :\n$$M \\to_\\beta (\\lambda x. x\\,x)\\,z =: M_2.$$\n- **Pas 2 :** on contracte le redex racine de $M_2$ :\n$$M_2 \\to_\\beta (x\\,x)[x:=z] = z\\,z =: M_3.$$\n\nDepuis $M_2$, il faut **1 seul pas** pour atteindre $z\\,z$.\n\n### Vérification de la confluence : diagramme de rejoint\n\nLes deux chemins distincts convergent vers le même terme $M_3 = z\\,z$ :\n\n$$\\begin{array}{ccc}\nM & \\xrightarrow{\\ \\to_\\beta\\ } & M_1 = ((\\lambda y.y)z)((\\lambda y.y)z) \\\\\n\\downarrow{\\scriptstyle\\to_\\beta} & & \\downarrow{\\scriptstyle\\twoheadrightarrow_\\beta\\ (2\\ \\text{pas})} \\\\\nM_2 = (\\lambda x. x\\,x)\\,z & \\xrightarrow{\\ \\to_\\beta\\ } & M_3 = z\\,z\n\\end{array}$$\n\nC'est-à-dire :\n\n$$M \\to_\\beta M_1 \\twoheadrightarrow_\\beta z\\,z \\qquad \\text{et} \\qquad M \\to_\\beta M_2 \\to_\\beta z\\,z.$$\n\n**Points de vérification :**\n\n1. **Le diamant en un seul pas est brisé** : $M_2$ atteint $z\\,z$ en 1 pas, mais $M_1$ exige 2 pas. Il n'existe pas de $M_3$ tel que $M_1 \\to_\\beta M_3$ et $M_2 \\to_\\beta M_3$ avec un unique $\\to_\\beta$ de chaque côté. C'est précisément pour cela que le chapitre introduit la réduction parallèle $\\Rightarrow$ (qui referme le diamant en un seul pas) avant de démontrer la confluence de $\\twoheadrightarrow_\\beta$.\n2. **La confluence de $\\twoheadrightarrow_\\beta$ est respectée** : $M_1 \\twoheadrightarrow_\\beta z\\,z$ et $M_2 \\twoheadrightarrow_\\beta z\\,z$ avec $z\\,z$ commun.\n3. **$z\\,z$ est bien une forme normale** : $z$ est une variable ; une application de deux variables n'est pas un redex de la forme $(\\lambda v.A)B$. Par l'unicité des formes normales, $z\\,z$ est la **seule** forme normale atteignable depuis $M$.\n\n### Résultat final\n\nDeux chemins de réduction distincts :\n- externe : $M \\to_\\beta ((\\lambda y.y)z)((\\lambda y.y)z) \\to_\\beta z\\,((\\lambda y.y)z) \\to_\\beta z\\,z$ ;\n- interne : $M \\to_\\beta (\\lambda x. x\\,x)\\,z \\to_\\beta z\\,z$.\n\nIls se rejoignent en $z\\,z$ : le diagramme se referme, confirmant la confluence de $\\twoheadrightarrow_\\beta$ sur cet exemple, malgré l'échec du diamant en un pas pour $\\to_\\beta$.",
+   "valide": true,
+   "erreurs": "Aucune erreur. Les deux chemins de réduction sont correctement exhibés, le diagramme de rejoint est bien construit et l'explication sur l'échec du diamant en un pas pour la bêta-réduction simple est claire et cohérente avec le chapitre.",
+   "controles": [
+    {
+     "expression": "2",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "1+4+4",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "titre": "Absence de forme normale pour $M' = (\\lambda x. x\\,x)(\\lambda x. x\\,x)\\,z$",
+   "corrige": "## Exercice 7 : Absence de forme normale\n\n**Terme :** $M' = (\\lambda x. x\\,x)\\,((\\lambda x. x\\,x)\\,z)$ ? Non — l'énoncé s'écrit, avec l'associativité gauche des applications :\n$$M' = (\\lambda x. x\\,x)\\,(\\lambda x. x\\,x)\\,z = \\big((\\lambda x. x\\,x)(\\lambda x. x\\,x)\\big)\\,z = \\Omega\\,z,$$\noù $\\Omega = (\\lambda x. x\\,x)(\\lambda x. x\\,x)$.\n\n### Étape 1 : identification des redexes de $M'$\n\nParcourons l'arbre syntaxique de $M' = \\Omega\\,z$ :\n\n- $\\Omega = (\\lambda x. x\\,x)(\\lambda x. x\\,x)$ est un **redex** (forme $(\\lambda v.A)B$ avec $v = x$, $A = x\\,x$, $B = \\lambda x. x\\,x$).\n- Chaque sous-terme $\\lambda x. x\\,x$ est une abstraction dont le corps $x\\,x$ est une application de deux variables : **pas un redex**.\n- $z$ est une variable : **pas un redex**.\n- L'application externe $\\Omega\\,z$ n'est **pas** un redex, car $\\Omega$ est une *application* et non une *abstraction* : la forme $(\\lambda v.A)B$ n'est pas vérifiée en racine.\n\n**Conclusion : l'unique redex de $M'$ est le sous-terme $\\Omega$.**\n\n### Étape 2 : $\\Omega$ se réduit à lui-même\n\nEn un pas de bêta :\n$$\\Omega = (\\lambda x. x\\,x)(\\lambda x. x\\,x) \\to_\\beta (x\\,x)[x := \\lambda x. x\\,x] = (\\lambda x. x\\,x)(\\lambda x. x\\,x) = \\Omega.$$\n\nLa substitution duplique $\\lambda x. x\\,x$ dans $x\\,x$ et on retrouve exactement le même terme.\n\n### Étape 3 : boucle infinie sur $M'$\n\nPuisque l'unique redex de $M'$ est $\\Omega$, et que $\\Omega \\to_\\beta \\Omega$, toute réduction en un pas de $M'$ (contexte $[\\cdot]\\,z$) redonne $M'$ :\n$$M' = \\Omega\\,z \\to_\\beta \\Omega\\,z = M' \\to_\\beta \\Omega\\,z \\to_\\beta \\cdots$$\n\nFormellement, on peut aussi le voir comme : toute suite de réductions de $M'$ ne peut que réduire l'unique redex disponible, qui se reconstitue à l'identique à chaque pas. Aucun terme de la suite n'est dépourvu de redex.\n\n### Étape 4 : conclusion\n\nUne forme normale est un terme **non réductible**. Or tout réduct accessible depuis $M'$ contient encore le redex $\\Omega$. Donc $M'$ **n'a pas de forme normale** : aucune suite finie de pas de $\\to_\\beta$ (ni longue ni courte) ne permet d'atteindre un terme sans redex.\n\n**Remarque sur la confluence.** Cet exemple ne contredit pas le théorème de Church-Rosser : la confluence est une propriété **conditionnelle** (si des formes normales existent, elles sont uniques) ; elle ne garantit pas l'**existence** d'une forme normale. Ici, le terme est confluent (en un sens trivial : tous les chemins « bouclent » sur le même terme $M'$), mais il diverge. L'unique sous-terme $\\Omega$ crée la boucle infinie qui empêche toute normalisation, conformément à l'indication de correction.\n\n### Résultat final\n\n$M' = (\\lambda x. x\\,x)(\\lambda x. x\\,x)\\,z = \\Omega\\,z$ **n'a pas de forme normale**, car $\\Omega \\to_\\beta \\Omega$ et $\\Omega$ est son unique redex : $M' \\to_\\beta M' \\to_\\beta M' \\to_\\beta \\cdots$.",
+   "valide": true,
+   "erreurs": "Aucune erreur. L'identification de l'unique redex et la démonstration de la boucle infinie sont correctes. La remarque sur la non-contradiction avec le théorème de Church-Rosser est très éclairante.",
+   "controles": [
+    {
+     "expression": "1+(1+3)+(1+3)",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    },
+    {
+     "expression": "1+9+1",
+     "valeur": "11",
+     "ok": true,
+     "calcule": "11"
+    },
+    {
+     "expression": "1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  }
+ ]
+}

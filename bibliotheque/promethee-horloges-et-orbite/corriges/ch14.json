@@ -1,0 +1,45 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Deux colonnes de responsabilités",
+   "corrige": "**Objectif :** Distinguer les erreurs liées au matériel (récepteur) de celles liées à l'environnement (milieu), et identifier les cas limites.\n\n### Tableau de classification\n\n| Dépend du récepteur | Dépend du milieu |\n|---|---|\n| Dérive du TCXO | Ionosphère |\n| Retard du câble d'antenne * | Troposphère |\n| Tension d'alimentation instable | Scintillation |\n| Masque d'élévation réglé à 15° | Réflexion sur un mur voisin * |\n| Délai d'horodatage logiciel | |\n| Biais inter-fréquence | |\n| Variation du centre de phase * | |\n| Bruit thermique du corrélateur * | |\n\n*Note : Les éléments marqués d'un astérisque (*) appartiennent aux deux colonnes. L'éphéméride périmée n'y figure pas car elle nécessite une troisième colonne « Défaut du message / Satellite ».*\n\n### Justifications (une phrase par élément)\n\n- **Dérive du TCXO** : C'est une instabilité de l'oscillateur interne du récepteur, indépendante de l'environnement extérieur.\n- **Retard du câble d'antenne** : Le délai de propagation est une propriété du câble (récepteur), mais sa variation dépend de la température extérieure (milieu).\n- **Variation du centre de phase** : C'est une propriété de l'antenne (récepteur), mais elle se manifeste en fonction de l'angle d'arrivée du signal (géométrie/milieu).\n- **Bruit thermique du corrélateur** : Il est généré par l'électronique du récepteur, mais son impact dépend du rapport $C/N_0$ qui est dégradé par le milieu.\n- **Tension d'alimentation instable** : C'est un défaut purement interne lié à la gestion de l'énergie du récepteur.\n- **Masque d'élévation réglé à 15°** : C'est un choix de configuration logicielle fait par l'utilisateur ou le fabricant du récepteur.\n- **Délai d'horodatage logiciel** : C'est une latence de traitement interne propre à l'architecture du récepteur.\n- **Ionosphère** : C'est une couche de l'atmosphère qui ralentit le signal, totalement extérieure au récepteur.\n- **Troposphère** : C'est la basse atmosphère qui induit un délai non dispersif, indépendant du matériel.\n- **Scintillation** : Ce sont des fluctuations rapides du signal dues aux irrégularités de l'ionosphère (milieu).\n- **Réflexion sur un mur voisin** : Le multipath est créé par l'environnement (milieu), mais la capacité à le rejeter dépend de la largeur du corrélateur et de l'antenne (récepteur).\n- **Biais inter-fréquence du récepteur** : C'est un décalage électronique interne entre les différents filtres et convertisseurs du récepteur.\n- **Éphéméride périmée** : C'est une erreur de modélisation de l'orbite du satellite ; elle ne dépend ni du milieu de propagation, ni du récepteur, mais du segment de contrôle qui génère le message de navigation.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Simuler une perte de cycle et expliquer le saut",
+   "corrige": "**Objectif :** Comprendre l'impact d'un glissement de cycle (*cycle slip*) sur la mesure de phase et sur la solution de positionnement.\n\n### 1. Glissement d'un cycle entier\n\nÀ l'époque $k$, la mesure de phase est :\n$$\\phi_k = \\frac{\\rho_k}{\\lambda} + N + \\varepsilon_k$$\n\nÀ l'époque $k+1$, avec un déplacement $\\Delta\\rho = 0,40$ m et un glissement d'un cycle ($N \\to N+1$), la mesure observée est :\n$$\\phi_{k+1}^{obs} = \\frac{\\rho_k + \\Delta\\rho}{\\lambda} + (N + 1) + \\varepsilon_{k+1}$$\n\nLa différence de phase observée est :\n$$\\phi_{k+1}^{obs} - \\phi_k = \\frac{\\Delta\\rho}{\\lambda} + 1 + (\\varepsilon_{k+1} - \\varepsilon_k)$$\n\nLa prédiction géométrique (sans glissement ni bruit) est $\\frac{\\Delta\\rho}{\\lambda}$. L'écart par rapport à cette prédiction est donc de **1 cycle**.\nEn mètres, cet écart vaut :\n$$1 \\times \\lambda = 1 \\times 0,19 \\text{ m} = 0,19 \\text{ m}$$\nSoit un saut de **19 cm**.\n\n### 2. Glissement d'un demi-cycle\n\nSi le glissement est d'un demi-cycle ($N \\to N + 0,5$), l'écart par rapport à la prédiction géométrique est de **0,5 cycle**.\nEn mètres, cet écart vaut :\n$$0,5 \\times \\lambda = 0,5 \\times 0,19 \\text{ m} = 0,095 \\text{ m}$$\nSoit un saut de **9,5 cm**.\n\n### 3. Double différence entre deux époques et deux satellites\n\nSoit le satellite $i$ (affecté par le glissement) et le satellite $j$ (satellite de référence, sans glissement).\nLa différence simple entre les époques $k$ et $k+1$ pour chaque satellite est :\n- Pour $i$ : $\\Delta\\phi_i = \\frac{\\Delta\\rho_i}{\\lambda} + 1$\n- Pour $j$ : $\\Delta\\phi_j = \\frac{\\Delta\\rho_j}{\\lambda}$\n\nLa double différence (différence entre les deux satellites) est :\n$$\\Delta\\nabla\\phi = \\Delta\\phi_i - \\Delta\\phi_j = \\frac{\\Delta\\rho_i - \\Delta\\rho_j}{\\lambda} + 1$$\n\n**Conclusion sur le résidu :** Le résidu (l'écart entre la double différence observée et la double différence géométrique attendue) contient l'intégralité du glissement, soit **1 cycle (0,19 m)**. Le saut n'est pas éliminé par la double différence car il n'est pas commun aux deux satellites ; il reste intégralement dans la combinaison concernée.\n\n### 4. Pourquoi la solution calculée saute\n\nLe filtre de positionnement conserve l'ancienne valeur de l'ambiguïté entière $N$ et interprète le cycle supplémentaire comme une augmentation soudaine de la distance géométrique. Ce décalage de 19 cm n'étant pas du bruit mais un biais discret, il se répercute directement sur la position calculée, provoquant un saut artificiel. Le satellite n'a pourtant pas changé de trajectoire ; c'est uniquement le récepteur qui a perdu le fil de son comptage, transformant une erreur de carnet en un faux mouvement.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1*0.19",
+     "valeur": "0.19",
+     "ok": true,
+     "calcule": "0.19"
+    },
+    {
+     "expression": "0.5*0.19",
+     "valeur": "0.095",
+     "ok": true,
+     "calcule": "0.095"
+    },
+    {
+     "expression": "100*0.19",
+     "valeur": "19",
+     "ok": true,
+     "calcule": "19"
+    },
+    {
+     "expression": "0.40/0.19+1-0.40/0.19",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  }
+ ]
+}

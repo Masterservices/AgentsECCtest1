@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Établir un bilan simplifié",
+   "corrige": "## Exercice 1 : Établir un bilan simplifié\n\n### Partie 1 : Meuble fermé\n\n**Données :**\n- Charge utile : $\\dot{Q}_{\\text{utile}} = 500 \\text{ W}$\n- Pertes parois et joints : $\\dot{Q}_{\\text{parois}} = 300 \\text{ W}$\n- Renouvellement d'air : $\\dot{Q}_{\\text{air}} = 800 \\text{ W}$\n- Dégivrage (moyenne 24 h) : $\\dot{Q}_{\\text{dégivrage}} = 200 \\text{ W}$\n- COP moyen : $\\text{COP} = 2{,}5$\n\n**Étape 1 : Charge thermique totale**\n\nLa charge thermique totale $\\dot{Q}_{\\text{total}}$ que l'évaporateur doit extraire est la somme de toutes les charges :\n\n$$\\dot{Q}_{\\text{total}} = \\dot{Q}_{\\text{utile}} + \\dot{Q}_{\\text{parois}} + \\dot{Q}_{\\text{air}} + \\dot{Q}_{\\text{dégivrage}}$$\n\n$$\\dot{Q}_{\\text{total}} = 500 + 300 + 800 + 200 = 1800 \\text{ W}$$\n\n**Étape 2 : Puissance électrique consommée**\n\nLe COP (Coefficient de Performance) est défini comme le rapport entre la chaleur extraite et l'énergie électrique consommée :\n\n$$\\text{COP} = \\frac{\\dot{Q}_{\\text{total}}}{\\dot{W}_{\\text{élec}}}$$\n\nD'où la puissance électrique moyenne :\n\n$$\\dot{W}_{\\text{élec}} = \\frac{\\dot{Q}_{\\text{total}}}{\\text{COP}} = \\frac{1800}{2{,}5} = 720 \\text{ W}$$\n\n**Résultat meuble fermé :** $\\dot{Q}_{\\text{total}} = 1800 \\text{ W}$ et $\\dot{W}_{\\text{élec}} = 720 \\text{ W}$.\n\n---\n\n### Partie 2 : Meuble ouvert équivalent\n\n**Nouvelle donnée :**\n\nPour un meuble ouvert, la charge liée au renouvellement d'air est multipliée par 3 (cf. chapitre : « un meuble ouvert peut consommer deux à trois fois plus qu'un meuble fermé »).\n\n$$\\dot{Q}_{\\text{air, ouvert}} = 3 \\times 800 = 2400 \\text{ W}$$\n\n**Étape 1 : Nouvelle charge totale**\n\nLes autres charges restent identiques :\n\n$$\\dot{Q}_{\\text{total, ouvert}} = 500 + 300 + 2400 + 200 = 3400 \\text{ W}$$\n\n**Étape 2 : Nouvelle puissance électrique**\n\nEn supposant le même COP moyen (hypothèse simplificatrice, voir discussion ci-dessous) :\n\n$$\\dot{W}_{\\text{élec, ouvert}} = \\frac{3400}{2{,}5} = 1360 \\text{ W}$$\n\n**Résultat meuble ouvert :** $\\dot{Q}_{\\text{total, ouvert}} = 3400 \\text{ W}$ et $\\dot{W}_{\\text{élec, ouvert}} = 1360 \\text{ W}$.\n\n---\n\n### Partie 3 : Surcoût annuel\n\n**Étape 1 : Différence de puissance électrique**\n\n$$\\Delta \\dot{W} = \\dot{W}_{\\text{élec, ouvert}} - \\dot{W}_{\\text{élec, fermé}} = 1360 - 720 = 640 \\text{ W} = 0{,}64 \\text{ kW}$$\n\n**Étape 2 : Énergie supplémentaire consommée par an**\n\nFonctionnement continu : 24 h/jour, 365 jours/an.\n\n$$E_{\\text{suppl}} = \\Delta \\dot{W} \\times 24 \\times 365 = 0{,}64 \\times 8760 = 5606{,}4 \\text{ kWh/an}$$\n\n**Étape 3 : Surcoût financier**\n\nPrix de l'électricité : $0{,}15 \\text{ €/kWh}$.\n\n$$\\text{Surcoût} = 5606{,}4 \\times 0{,}15 = 840{,}96 \\text{ €/an}$$\n\nSoit environ **841 € par an** pour un seul meuble.\n\n---\n\n### Discussion et vérifications\n\n**Hypothèse COP constant :**\n\nNous avons supposé que le COP restait inchangé à 2,5. En réalité, un meuble ouvert impose à l'évaporateur de travailler à plus basse température pour compenser l'afflux continu d'air chaud, ce qui dégrade le COP réel (cf. exercice 2 sur Carnot). Le surcoût réel serait donc **supérieur** à 841 €/an.\n\n**Ordre de grandeur :**\n\nUn supermarché moyen compte des dizaines de meubles réfrigérés. Si plusieurs sont ouverts, le surcoût annuel peut atteindre plusieurs milliers d'euros, ce qui justifie l'installation de portes ou de rideaux de nuit.\n\n**Cas limite :**\n\nSi le magasin fermait 8 h par nuit avec des rideaux baissés sur les meubles ouverts, la charge de renouvellement d'air chuterait pendant ces heures. L'économie dépendrait de la durée effective de fermeture et de l'efficacité du rideau, mais ne peut être chiffrée sans données supplémentaires.\n\n**Homogénéité des unités :**\n\nToutes les puissances sont en watts (W), l'énergie en kilowattheures (kWh), le coût en euros (€). Les conversions W → kW ont été effectuées avant le calcul énergétique.\n\n**Réponse finale :**\n- Meuble fermé : $1800 \\text{ W}$ à extraire, $720 \\text{ W}$ électriques.\n- Meuble ouvert : $3400 \\text{ W}$ à extraire, $1360 \\text{ W}$ électriques.\n- Surcoût annuel : **841 €** (sous hypothèse COP constant).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "500+300+800+200",
+     "valeur": "1800",
+     "ok": true,
+     "calcule": "1800"
+    },
+    {
+     "expression": "1800/2.5",
+     "valeur": "720",
+     "ok": true,
+     "calcule": "720"
+    },
+    {
+     "expression": "(500+300+2400+200)/2.5",
+     "valeur": "1360",
+     "ok": true,
+     "calcule": "1360"
+    },
+    {
+     "expression": "(1360-720)/1000*24*365*0.15",
+     "valeur": "840.96",
+     "ok": true,
+     "calcule": "840.96"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Expliquer pourquoi fermer une porte change le COP observé",
+   "corrige": "## Données du problème\n\n- Consigne intérieure du meuble : $T_{\\text{consigne}} = +4\\ °\\text{C}$\n- Température ambiance magasin : $T_{\\text{mag}} = +22\\ °\\text{C}$\n- Température de rejet (extérieur) : $T_{\\text{ext}} = +30\\ °\\text{C}$\n- Température d'évaporation, meuble ouvert : $T_{\\text{evap, ouv}} = -5\\ °\\text{C}$\n- Température d'évaporation, meuble fermé : $T_{\\text{evap, fer}} = +1\\ °\\text{C}$\n\nFormule de Carnot (machine frigorifique) :\n\n$$\\text{COP}_{\\text{Carnot}} = \\frac{T_{\\text{froide}}}{T_{\\text{chaude}} - T_{\\text{froide}}}$$\n\navec toutes les températures en **kelvins**.\n\n---\n\n## 1. Conversion des températures\n\nOn ajoute $273{,}15$ à chaque température Celsius :\n\n| Grandeur | Valeur (°C) | Valeur (K) |\n|---|---|---|\n| $T_{\\text{chaude}}$ (rejet) | $+30$ | $303{,}15$ |\n| $T_{\\text{evap, ouv}}$ | $-5$ | $268{,}15$ |\n| $T_{\\text{evap, fer}}$ | $+1$ | $274{,}15$ |\n\n---\n\n## 2. COP idéal — meuble ouvert\n\n$$\\text{COP}_{\\text{ouv}} = \\frac{268{,}15}{303{,}15 - 268{,}15} = \\frac{268{,}15}{35} \\approx 7{,}66$$\n\n---\n\n## 3. COP idéal — meuble fermé\n\n$$\\text{COP}_{\\text{fer}} = \\frac{274{,}15}{303{,}15 - 274{,}15} = \\frac{274{,}15}{29} \\approx 9{,}45$$\n\n---\n\n## 4. Comparaison et gain relatif\n\n$$\\frac{\\text{COP}_{\\text{fer}}}{\\text{COP}_{\\text{ouv}}} = \\frac{9{,}45}{7{,}66} \\approx 1{,}23$$\n\nLe COP idéal est amélioré d'environ **23 %** simplement en relevant la température d'évaporation de 6 K (de -5 °C à +1 °C), grâce à la fermeture du meuble.\n\nÀ charge thermique égale, la puissance électrique requise serait donc divisée par 1,23, soit une économie d'environ 19 %.\n\n---\n\n## 5. Interprétation physique\n\n- **Meuble ouvert** : l'air chaud du magasin entre en continu. Pour absorber cette charge, l'évaporateur doit présenter un fort écart de température avec l'air ambiant → on descend $T_{\\text{evap}}$ à $-5\\ °\\text{C}$. Or, plus $T_{\\text{froide}}$ est basse, plus l'écart $T_{\\text{chaude}} - T_{\\text{froide}}$ est grand, et plus le travail de compression est coûteux (Carnot).\n- **Meuble fermé** : les pertes sont limitées aux parois et aux brèves ouvertures. L'évaporateur peut se contenter de $+1\\ °\\text{C}$ tout en maintenant la consigne de $+4\\ °\\text{C}$ (écart de 3 K raisonnable pour l'échange).\n\n**Conclusion :** fermer la porte agit sur **deux leviers cumulés** :\n\n1. **Réduction de la charge thermique** (moins d'air chaud à refroidir) ;\n2. **Amélioration du COP** (température d'évaporation plus haute).\n\nC'est la combinaison de ces deux effets qui explique pourquoi un meuble fermé consomme typiquement deux à trois fois moins qu'un meuble ouvert équivalent, bien au-delà de ce que la seule réduction de charge laisserait prévoir.\n\n---\n\n## 6. Vérifications\n\n- Unités : températures en K dans Carnot ✓\n- Signe : $T_{\\text{chaude}} > T_{\\text{froide}}$, dénominateur positif ✓\n- Ordre de grandeur : un COP de Carnot de 7 à 10 pour du froid positif est typique ; le COP réel (exerc. 1 : 2,5) est nettement plus bas à cause des irréversibilités (compression réelle, détendeur, ventilateurs, pertes électriques).\n- Cas limite : si $T_{\\text{evap}} \\to T_{\\text{chaude}}$, le COP tend vers l'infini, mais il n'y a alors plus d'échange thermique possible. La consigne $+4\\ °\\text{C}$ impose $T_{\\text{evap}} < 4\\ °\\text{C}$.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "268.15/(303.15-268.15)",
+     "valeur": "7.66",
+     "ok": true,
+     "calcule": "7.66143"
+    },
+    {
+     "expression": "274.15/(303.15-274.15)",
+     "valeur": "9.45",
+     "ok": true,
+     "calcule": "9.45345"
+    },
+    {
+     "expression": "9.45/7.66",
+     "valeur": "1.23",
+     "ok": true,
+     "calcule": "1.23368"
+    },
+    {
+     "expression": "1-7.66/9.45",
+     "valeur": "0.19",
+     "ok": true,
+     "calcule": "0.189418"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Dessiner une chaîne à cinq maillons",
+   "corrige": "## 1. Schéma de la chaîne du froid (produit surgelé)\n\n```\n[1] Usine de production  ──►  [2] Camion frigorifique  ──►  [3] Plateforme logistique\n                                       │\n                                       ▼\n            [5] Meuble de vente  ◄──  [4] Réserve magasin\n```\n\nPour un produit surgelé, la consigne typique est de l'ordre de $-18\\ °\\text{C}$ (froid négatif) sur l'ensemble de la chaîne.\n\n---\n\n## 2. Caractérisation des cinq maillons\n\n| # | Maillon | Type de machine frigorifique | Principale source de charge thermique | Point de rupture possible |\n|---|---|---|---|---|\n| 1 | Usine de production | Groupe central à compresseurs (souvent en salle des machines), évaporateurs dans tunnels de surgélation et chambres froides | Charge utile (surgélation rapide du produit chaud ou tiède) + pertes parois | Panne compresseur principal, fuite de fluide frigorigène, sonde de régulation défaillante |\n| 2 | Camion frigorifique | Groupe autonome (moteur diesel ou électrique auxiliaire), parfois alimenté par le moteur du véhicule | Renouvellement d'air (ouvertures de portes lors des livraisons) + pertes parois + ensoleillement de la caisse | Panne du groupe en route, joint de porte défaillant, oubli de branchement à quai, carburant épuisé |\n| 3 | Plateforme logistique | Groupe central industriel, évaporateurs à grande portée, quais à sas | Renouvellement d'air (trafic chariots, ouvertures de quais) + dégivrage | Porte de quai laissée ouverte, panne ventilateur évaporateur, dégivrage mal synchronisé |\n| 4 | Réserve du magasin | Groupe central du magasin ou condensing unit dédiée, chambre froide négative | Pertes parois + ouvertures de porte (réassort vers la surface de vente) | Porte de chambre froide mal refermée, sonde HS, surcharge empêchant la circulation d'air |\n| 5 | Meuble de vente | Groupe autonome intégré (petit compresseur en partie basse) ou raccordé au groupe central | Renouvellement d'air (clients), rayonnement ambiant, dégivrage, éclairage | Porte laissée ouverte, surcharge bloquant les grilles de soufflage, givre excessif, thermostat déréglé |\n\n---\n\n## 3. Réflexion : une panne de deux heures entraîne-t-elle la perte du produit ?\n\nLa réponse n'est **pas automatique** : elle dépend de plusieurs facteurs que l'étudiant doit identifier.\n\n### Critère de décision\nLe produit est perdu si, à l'issue des deux heures, sa **température à cœur** est sortie de la plage acceptable (par exemple $T_{\\text{cœur}} > -12\\ °\\text{C}$ pour un surgelé, selon la réglementation et le produit). Or, la température à cœur évolue selon un **transitoire thermique** gouverné par l'inertie.\n\n### Facteurs déterminants\n\n1. **Inertie thermique du produit**\n   $$\\tau \\sim \\frac{m \\cdot c_p}{h \\cdot S}$$\n   Plus la masse $m$ et la chaleur massique $c_p$ sont grandes, plus le produit met du temps à se réchauffer. Un carton de plusieurs kilogrammes de surgelés se réchauffe beaucoup plus lentement qu'un yaourt individuel.\n\n2. **Température ambiante autour du produit**\n   Un produit dans une chambre froide à $+5\\ °\\text{C}$ (panne du groupe négatif) se réchauffe bien plus lentement que le même produit sorti à l'air libre à $+25\\ °\\text{C}$.\n\n3. **Isolation du contenant**\n   Une palette filmée, dans une caisse isotherme de camion, ou dans une chambre froide aux parois isolées (panneaux sandwich, $e \\sim 10$–$15\\ \\text{cm}$ de polyuréthane) bénéficie d'une **barrière thermique** qui prolonge l'autonomie froide.\n\n4. **État initial du produit**\n   Un produit à $-22\\ °\\text{C}$ dispose d'une « marge » de plusieurs degrés avant d'atteindre $-18\\ °\\text{C}$, puis d'une **marge de chaleur latente** considérable lors de la fusion de la glace contenue dans l'aliment.\n\n5. **Redondance et rapidité de réaction**\n   - Présence d'une alarme (télésurveillance, GTC) permettant d'intervenir vite.\n   - Existence d'un groupe de secours, ou possibilité de transférer les produits vers un autre maillon.\n\n### Conclusion\n\nPour un produit surgelé conditionné en cartons sur palette, dans une chambre froide ou un camion **fermé et isolé**, deux heures de panne n'entraînent **généralement pas** la perte du produit : l'inertie thermique (masse + chaleur latente de fusion de la glace) et l'isolation des parois suffisent à maintenir la température à cœur dans la plage acceptable. En revanche, dans un **meuble de vente ouvert** (maillon 5), sans porte ni inertie, la température de surface des produits exposés peut sortir de la plage en moins d'une heure si le froid est coupé.\n\n---\n\n## 4. Critères d'une bonne réponse (exercice ouvert)\n\nUne réponse complète doit :\n\n- **Identifier les cinq maillons** dans l'ordre logique (production → transport → logistique → réserve → vente).\n- **Attribuer à chaque maillon** une technologie frigorifique plausible (groupe central vs autonome) cohérente avec son échelle.\n- **Distinguer charge utile et charges parasites** (parois, renouvellement d'air, dégivrage).\n- **Citer au moins un point de rupture réaliste** par maillon, en lien avec son fonctionnement (ex. : « porte de quai ouverte » pour la plateforme, et non « panne de centrale nucléaire »).\n- **Mobiliser la notion d'inertie thermique** pour répondre à la question de la panne : masse, isolation, température initiale, chaleur latente.\n- **Éviter les réponses binaires** (« oui/non le produit est perdu ») et raisonner en termes de *conditions* et de *plages acceptables*, en écho au chapitre qui insiste sur le fait qu'on ne vise pas une température parfaite mais une plage tolérable.\n- **Ne pas inventer de valeurs chiffrées** non fournies : rester sur des ordres de grandeur et des raisonnements qualitatifs justifiés.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

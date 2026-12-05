@@ -1,0 +1,45 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Classification des risques de fin de vie",
+   "corrige": "**Objectif** : Évaluer l'impact de différentes fins de vie sur la pérennité de la constellation et de l'environnement orbital en MEO.\n\n**Rappels du cours** :\n- **Orbite utile** : zone opérationnelle (MEO, ~20 000 km) où la constellation doit rester intacte pour garantir le service.\n- **Orbite de rebut** : zone d'exil pour les satellites en fin de vie.\n- **Orbite de passage** : trajectoire de transfert temporaire utilisée lors des lancements.\n- **Passivation** : mise à mort sécurisée (ventilation des réservoirs, décharge des batteries) pour éviter les explosions et la fragmentation.\n- **Traînée atmosphérique** : négligeable en MEO, ce qui signifie qu'un débris y orbite pendant des millénaires.\n- **Résonance orbitale** : interaction gravitationnelle (ex: avec la Lune) qui peut modifier l'excentricité de l'orbite sur le temps long.\n\n**Analyse détaillée des scénarios** :\n\n*Scénario A* : Le satellite est passivé (ce qui évite le risque de fragmentation), mais il est abandonné sur l'**orbite utile**. En MEO, l'absence de traînée atmosphérique signifie qu'il y restera indéfiniment. Il devient un obstacle mortel et immédiat pour les satellites actifs, qui devront consommer leur propre carburant de maintien à poste pour l'éviter. Cela dégrade la géométrie du service, réduit la durée de vie des autres satellites et augmente le risque de collision à court terme.\n\n*Scénario B* : Le satellite est placé sur une orbite de rebut (+500 km), libérant l'orbite utile à court terme. Cependant, la **résonance orbitale** avec l'attraction lunaire va augmenter son excentricité. Sur une échelle de 200 ans, son périgée finira par recouper l'orbite opérationnelle. Ce débris deviendra un piège à long terme pour les générations futures. Le risque est différé mais systémique et catastrophique.\n\n*Scénario C* : Le satellite est sur une orbite de rebut stable (+800 km) et correctement passivé. Il ne menace pas l'orbite utile. Le seul point de friction est le croisement avec l'**orbite de passage**. Ce risque est limité aux brèves fenêtres de lancement des nouveaux satellites et peut être géré par une planification temporelle stricte des lancements.\n\n**Classement final (du plus risqué au moins risqué)** :\n1. **Scénario A** : Risque immédiat et critique (encombrement de l'orbite utile, menace directe sur la constellation active).\n2. **Scénario B** : Risque différé mais gravissime (piège à long terme dû à la résonance, menaçant la pérennité future de l'orbite).\n3. **Scénario C** : Risque mineur et gérable (vigilance ponctuelle lors des lancements sur l'orbite de passage).",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Estimation du rythme de renouvellement",
+   "corrige": "**Objectif** : Estimer la fréquence de lancement nécessaire pour maintenir une constellation GNSS en équilibre démographique.\n\n**Données extraites de l'énoncé** :\n- Nombre de satellites opérationnels requis : $N = 30$.\n- Durée de vie moyenne d'un satellite : $T = 10 \\text{ ans}$.\n\n**Démarche de résolution** :\n\n*Étape 1 : Calcul du taux de remplacement annuel*\nPour que la constellation reste à son niveau nominal de $N$ satellites, il faut remplacer l'intégralité du parc sur la durée de vie moyenne $T$. Le nombre de satellites à remplacer par an, noté $\\lambda$, est donc :\n$$ \\lambda = \\frac{N}{T} = \\frac{30}{10} = 3 \\text{ satellites par an} $$\n\n*Étape 2 : Calcul de l'intervalle de temps entre deux renouvellements*\nLe temps $\\Delta t$ séparant le remplacement de deux satellites individuels est l'inverse du taux annuel. En exprimant une année en mois (12 mois) :\n$$ \\Delta t = \\frac{1 \\text{ an}}{\\lambda} = \\frac{12 \\text{ mois}}{3} = 4 \\text{ mois} $$\n\n**Résultat final** :\nÀ l'ordre de grandeur près, le système doit lancer un nouveau satellite environ tous les **4 mois** pour compenser la mortalité naturelle de la constellation et garantir que le ciel ne perde jamais ses horloges.\n\n**Note pédagogique et cas limite** :\nDans la pratique spatiale, les agences ne lancent pas un seul satellite tous les 4 mois pour des raisons d'optimisation des coûts de lancement. Elles regroupent les remplacements en lançant des « grappes » de satellites (par exemple, 2 ou 3 satellites à la fois sur un même lanceur) tous les 8 à 12 mois. Cependant, ramené à l'unité, le rythme moyen de renouvellement imposé par la physique et l'usure du système reste bien de l'ordre de quelques mois (4 mois) par satellite. Si les lancements prenaient plus de retard que ce rythme moyen, la constellation perdrait en intégrité et la géométrie de trilatération se dégraderait pour les utilisateurs au sol.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "30/10",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "12/3",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "10/30*12",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "3*10",
+     "valeur": "30",
+     "ok": true,
+     "calcule": "30"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Construire un budget d’erreurs fictif",
+   "corrige": "**Objectif** : Comprendre comment combiner des incertitudes indépendantes pour former un budget d'erreurs global, et saisir l'impact d'une erreur commune sur la décision finale.\n\n**Étape 1 : Identifier les incertitudes individuelles**\nLe problème fournit les écarts-types ($\\sigma_k$) pour cinq sources d'erreurs sur la pseudo-distance :\n- Horloge satellite : $\\sigma_1 = 0,4\\ \\mathrm{m}$\n- Éphéméride : $\\sigma_2 = 0,7\\ \\mathrm{m}$\n- Ionosphère résiduelle : $\\sigma_3 = 1,8\\ \\mathrm{m}$\n- Troposphère : $\\sigma_4 = 0,5\\ \\mathrm{m}$\n- Récepteur et multipath : $\\sigma_5 = 0,9\\ \\mathrm{m}$\n\n**Étape 2 : Calculer la variance totale**\nPuisque ces erreurs sont supposées indépendantes, on applique la règle de combinaison des variances donnée dans le chapitre :\n$$\\sigma_{\\text{tot}}^2 = \\sum_{k=1}^5 \\sigma_k^2$$\nCalculons chaque variance ($\\sigma_k^2$) :\n- $\\sigma_1^2 = 0,4^2 = 0,16\\ \\mathrm{m}^2$\n- $\\sigma_2^2 = 0,7^2 = 0,49\\ \\mathrm{m}^2$\n- $\\sigma_3^2 = 1,8^2 = 3,24\\ \\mathrm{m}^2$\n- $\\sigma_4^2 = 0,5^2 = 0,25\\ \\mathrm{m}^2$\n- $\\sigma_5^2 = 0,9^2 = 0,81\\ \\mathrm{m}^2$\n\nLa somme des variances est :\n$$\\sigma_{\\text{tot}}^2 = 0,16 + 0,49 + 3,24 + 0,25 + 0,81 = 4,95\\ \\mathrm{m}^2$$\n\n**Étape 3 : Déduire l'incertitude totale (écart-type)**\nL'incertitude globale à $1\\sigma$ est la racine carrée de la variance totale :\n$$\\sigma_{\\text{tot}} = \\sqrt{4,95} \\simeq 2,22\\ \\mathrm{m}$$\nOn retiendra l'ordre de grandeur de **$2,2\\ \\mathrm{m}$ à $1\\sigma$**.\nSi l'on fait l'hypothèse d'une distribution gaussienne des erreurs, l'intervalle de confiance à $2\\sigma$ (environ 95 %) est le double :\n$$2\\sigma_{\\text{tot}} \\simeq 4,4\\ \\mathrm{m}$$\n\n**Étape 4 : Analyser le cas d'une erreur commune**\nLe chapitre insiste sur le fait qu'une erreur commune ne se divise pas par racine carrée. Supposons qu'un biais commun de $0,6\\ \\mathrm{m}$ affecte deux satellites.\n- **En position absolue** : ce biais s'ajoute linéairement à l'incertitude statistique. L'incertitude totale devient $\\sigma_{\\text{abs}} \\approx 2,2 + 0,6 = 2,8\\ \\mathrm{m}$. L'erreur commune s'impose pleinement.\n- **En position relative (différence entre satellites)** : le biais commun est présent de part et d'autre avec le même signe et s'annule par soustraction. L'incertitude reste proche de $2,2\\ \\mathrm{m}$ (voire moins, car les erreurs atmosphériques partagées s'annulent aussi partiellement).\n\n*Conclusion pédagogique* : Le budget d'erreurs n'est pas une propriété absolue du système, mais dépend de la question posée (absolue ou relative). Même budget, deux réponses différentes : la question commande l'addition.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.4^2+0.7^2+1.8^2+0.5^2+0.9^2",
+     "valeur": "4.95",
+     "ok": true,
+     "calcule": "4.95"
+    },
+    {
+     "expression": "sqrt(4.95)",
+     "valeur": "2.22",
+     "ok": true,
+     "calcule": "2.22486"
+    },
+    {
+     "expression": "2*sqrt(4.95)",
+     "valeur": "4.4",
+     "ok": true,
+     "calcule": "4.44972"
+    },
+    {
+     "expression": "2.2+0.6",
+     "valeur": "2.8",
+     "ok": true,
+     "calcule": "2.8"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Comparer deux pondérations face à une mesure aberrante",
+   "corrige": "**Objectif** : Évaluer l'efficacité de la pondération *a priori* (par qualité estimée) face à l'ajustement robuste *a posteriori* lorsqu'une mesure est aberrante.\n\n**Étape 1 : Calculer l'influence de la mesure aberrante dans le Schéma A**\nLe Schéma A ne pondère que par la géométrie (élévation). Le satellite 3 a un poids $w_3 = 4$ et un résidu aberrant $r_3 = 18\\ \\mathrm{m}$.\nDans un ajustement aux moindres carrés classiques, la contribution de ce satellite à la fonction objectif $\\sum w_i r_i^2$ est :\n$$C_A = w_3 \\times r_3^2 = 4 \\times 18^2 = 4 \\times 324 = 1296$$\nCette valeur énorme va « tirer » la solution vers l'erreur, dégradant fortement la position finale.\n\n**Étape 2 : Calculer l'influence dans le Schéma B**\nLe Schéma B intègre la qualité estimée. Le satellite 3 ayant un faible $C/N_0$, son incertitude est gonflée à $\\sigma_3 = 3,0\\ \\mathrm{m}$, ce qui lui donne un poids très faible $w_3 = 1 / 3,0^2 \\simeq 0,11$.\nSa contribution à la fonction objectif devient :\n$$C_B = w_3 \\times r_3^2 \\simeq 0,11 \\times 324 \\simeq 36$$\n**Comparaison** : La dégradation est $1296 / 36 = 36$ fois moins influente. Le Schéma B protège donc beaucoup mieux la solution.\n*Limite* : Cette protection n'a fonctionné que parce que la dégradation (faible $C/N_0$) était **visible avant l'ajustement**.\n\n**Étape 3 : Le cas du satellite aberrant avec un $C/N_0$ élevé**\nSi le satellite 3 subit une réflexion franche (multipath) mais conserve un signal fort ($C/N_0$ élevé), le Schéma B lui attribuera la même incertitude que le Schéma A ($\\sigma_3 = 0,5\\ \\mathrm{m}$, donc $w_3 = 4$).\nLa pondération *a priori* devient aveugle : les deux schémas donneront une contribution de $1296$. La pondération ne sait plus rien faire car elle ne protège que contre ce qu'on peut annoncer à l'avance.\n\n**Étape 4 : L'apport de l'ajustement robuste (Huber)**\nC'est ici que l'ajustement robuste intervient. Il ne se base pas sur le poids initial, mais sur le résidu constaté.\nAvec un seuil de Huber $k = 1,345$ et une incertitude locale $\\sigma = 0,5\\ \\mathrm{m}$, le seuil de basculement est :\n$$k\\sigma = 1,345 \\times 0,5 = 0,6725 \\simeq 0,67\\ \\mathrm{m}$$\nPuisque le résidu $|r_3| = 18\\ \\mathrm{m}$ dépasse largement ce seuil, la fonction d'influence plafonne. La contribution n'est plus quadratique mais linéaire. En utilisant la formule du coût de Huber pour les grandes erreurs, la contribution pondérée plafonnée vaut environ :\n$$C_{\\text{robuste}} \\simeq w_3 \\times k\\sigma \\times \\left(|r_3| - \\frac{k\\sigma}{2}\\right) \\simeq 4 \\times 0,67 \\times (18 - 0,34) \\simeq 48$$\nAu lieu de $1296$, l'influence est ramenée à $48$. Le satellite aberrant continue de voter, mais son vote est muselé.\n\n**Conclusion et critères d'une bonne réponse**\n- **Ce qu'il faut retenir** : La pondération (Schéma B) protège contre les défauts *annoncés* par les indicateurs de qualité ($C/N_0$, élévation). L'ajustement robuste protège contre les défauts *découverts* en comparant la mesure au modèle (résidus).\n- **Critère d'excellence** : Une bonne réponse doit souligner qu'aucune de ces deux méthodes ne dispense de l'étape finale et indispensable : **relire et analyser les résidus** pour y chercher une structure (ex. signature de multipath) et prendre une décision explicite (exclure, dégrader, s'abstenir). Un estimateur robuste qui ne débouche sur aucune de ces phrases n'est qu'un joli minimiseur.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "4*18^2",
+     "valeur": "1296",
+     "ok": true,
+     "calcule": "1296"
+    },
+    {
+     "expression": "0.11*324",
+     "valeur": "36",
+     "ok": true,
+     "calcule": "35.64"
+    },
+    {
+     "expression": "1.345*0.5",
+     "valeur": "0.67",
+     "ok": true,
+     "calcule": "0.6725"
+    },
+    {
+     "expression": "4*0.6725*(18-0.6725/2)",
+     "valeur": "48",
+     "ok": true,
+     "calcule": "47.5155"
+    }
+   ]
+  }
+ ]
+}

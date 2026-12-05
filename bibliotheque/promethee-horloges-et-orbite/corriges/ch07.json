@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Compter les voix nécessaires",
+   "corrige": "**Objectif pédagogique.** Comprendre pourquoi le nombre minimal de satellites visibles n'est pas un simple comptage, mais une question d'inconnues indépendantes et de géométrie.\n\n**Données du problème.**\n- Inconnues spatiales : $x, y, z$ (trois coordonnées du récepteur).\n- Inconnue d'horloge : $b$ (biais d'horloge du récepteur, commun à toutes les mesures).\n- Chaque mesure sur un satellite fournit une pseudo-distance : $\\rho_i = d_i + c \\cdot b$, où $d_i$ est la distance géométrique au satellite $i$ et $c$ la célérité de la lumière.\n\n---\n\n**Question 1 — Nombre de mesures simultanées pour un système fermé.**\n\nUn système est fermé lorsque le nombre d'équations indépendantes égale le nombre d'inconnues. Ici, les inconnues sont :\n$$\\{x,\\, y,\\, z,\\, b\\} \\quad \\Rightarrow \\quad 4 \\text{ inconnues.}$$\nChaque satellite distinct fournit une équation de mesure indépendante. Il faut donc :\n$$\\boxed{4 \\text{ mesures simultanées sur 4 satellites distincts.}}$$\n\n---\n\n**Question 2 — Cas d'une horloge parfaite.**\n\nSi l'horloge du récepteur était parfaitement synchronisée avec les horloges atomiques des satellites, le biais $b$ serait connu (nul ou constant connu). Il ne resterait que les trois inconnues spatiales $x, y, z$. Le système se fermerait alors avec :\n$$\\boxed{3 \\text{ mesures simultanées.}}$$\n\n*Remarque pratique.* Cette situation est purement théorique pour un récepteur civil courant : les quartz grand public dérivent, et une erreur de $1\\,\\mu\\text{s}$ sur $b$ engendre environ $300\\,\\text{m}$ d'erreur de position ($d = c \\cdot \\Delta t \\approx 3\\times 10^8 \\times 10^{-6} = 300\\,\\text{m}$). La quatrième mesure est donc indispensable en pratique.\n\n---\n\n**Question 3 — Utilité d'une cinquième mesure.**\n\nAvec exactement 4 mesures et 4 inconnues, le système admet une solution unique mais *aucun degré de liberté* : il ne peut pas révéler une incohérence interne. Si l'une des mesures est fausse (multi-trajet, éphéméride erronée, satellite défaillant), l'erreur se propage silencieusement dans la position calculée.\n\nAvec une 5ᵉ mesure, on obtient une équation surnuméraire. On peut alors :\n- comparer la position obtenue avec 4 mesures à celle obtenue avec 4 autres mesures choisies parmi les 5 ;\n- calculer un *résidu* de cohérence ;\n- déclencher une alerte si ce résidu dépasse un seuil (principe du RAIM — *Receiver Autonomous Integrity Monitoring*).\n\n$$\\boxed{\\text{La 5ᵉ mesure donne le droit de douter : elle permet de détecter une mesure fautive.}}$$\n\n---\n\n**Question 4 — Pourquoi deux mesures du même satellite ne comptent pas double.**\n\nDeux mesures successives ou redondantes sur *le même* satellite partagent :\n- la même position du satellite (même vecteur directeur vers le récepteur) ;\n- le même biais d'horloge $b$ au même instant ;\n- la même géométrie de visée.\n\nLes deux équations obtenues sont donc *linéairement dépendantes* (ou quasi identiques aux bruits de mesure près). Elles n'apportent pas une nouvelle direction de regard, donc pas une nouvelle contrainte indépendante sur $(x, y, z, b)$. Le système ne gagne pas un degré de liberté effectif.\n\n$$\\boxed{\\text{Deux mesures d'un même satellite ne constituent pas deux voix indépendantes.}}$$\n\n**À retenir.** Ce qui compte n'est pas le nombre brut de mesures, mais le nombre de *regards géométriquement distincts* sur le ciel. Le maillage se juge à la diversité des directions, pas à l'épaisseur du tableau.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3*10^8*10^-6",
+     "valeur": "300",
+     "ok": true,
+     "calcule": "300"
+    },
+    {
+     "expression": "4",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "3",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "5",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Repérer le trou dans la grille",
+   "corrige": "**Objectif pédagogique.** Apprendre à juger une constellation non sur son total de présences, mais sur sa maille la plus faible, et comprendre le rôle des phases orbitales dans la continuité de service.\n\n**Rappel du critère de service.**\nUne zone est correctement servie à un instant donné si et seulement si :\n$$N_{\\text{sat}}(\\text{zone},\\, t) \\geq 4.$$\n\n---\n\n**Question 1 — Quelle grille laisse un trou de couverture ?**\n\nOn parcourt chaque case des deux tableaux en cherchant une valeur strictement inférieure à 4.\n\n- **Grille A** : toutes les cases valent 4 ou 5. Aucun défaut.\n- **Grille B** : à l'instant $t_0$, la zone $Z_4$ ne voit que **3** satellites.\n\n$$\\boxed{\\text{La grille B laisse un trou de couverture.}}$$\n\n---\n\n**Question 2 — Localisation précise du trou.**\n\nEn relisant la ligne $t_0$ de la grille B :\n$$Z_1=8,\\quad Z_2=4,\\quad Z_3=4,\\quad Z_4=\\mathbf{3},\\quad Z_5=4,\\quad Z_6=4.$$\nLe seuil $\\geq 4$ n'est violé qu'en un seul endroit :\n$$\\boxed{\\text{Trou à l'instant } t_0 \\text{, dans la zone } Z_4 \\text{ (3 satellites visibles au lieu de 4).}}$$\n\n---\n\n**Question 3 — Pourquoi l'excédent de Z1 à t0 ne compense-t-il pas Z4 ?**\n\nLa visibilité d'un satellite est une propriété *locale* : elle dépend de la ligne de vue entre le satellite et le point au sol considéré. Un satellite visible depuis $Z_1$ n'est pas automatiquement visible depuis $Z_4$, surtout si ces zones sont séparées de plusieurs centaines de kilomètres ou si l'élévation au-dessus de l'horizon devient trop faible.\n\nAutrement dit, la couverture n'est pas une *réserve transportable* d'une zone à l'autre. On ne peut pas « déplacer » les 4 satellites excédentaires de $Z_1$ vers $Z_4$ sans modifier la géométrie orbitale elle-même.\n\n$$\\boxed{\\text{Un surplus local ne compense jamais un déficit ailleurs : la visibilité n'est pas fongible.}}$$\n\nC'est précisément la leçon du chapitre : *une foule dense peut laisser un passage vide, un maillage bien construit ne cède pas.*\n\n---\n\n**Question 4 — Modification de phase à apporter.**\n\nLe trou à $(Z_4, t_0)$ signifie qu'à cet instant, aucun satellite d'aucun plan ne survole $Z_4$ avec une élévation suffisante. Pour résorber ce trou sans ajouter de satellite, on peut agir sur le **facteur de phase** $F$ de la notation $i:T/P/F$ :\n\n- décaler angulairement un satellite d'un plan adjacent de façon qu'il arrive au-dessus de $Z_4$ à l'instant $t_0$ ;\n- choisir un décalage qui place le satellite à une *élévation élevée* (pas à l'horizon), afin qu'il apporte une géométrie de bonne qualité et non une visibilité fragile ;\n- vérifier que ce décalage ne crée pas un nouveau trou ailleurs, ni à un autre instant (contrainte de continuité).\n\n$$\\boxed{\\text{Ajuster la phase d'un plan voisin pour amener un satellite haut au-dessus de } Z_4 \\text{ à } t_0.}$$\n\n**À retenir.** On ne juge pas une constellation à son inventaire total (ici 108 présences dans les deux grilles), mais à la robustesse de sa maille la plus faible. La phase orbitale est l'outil qui permet de répartir intelligemment la présence plutôt que de l'accumuler.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "5+4+5+4+5+4+4+5+4+5+4+5+5+4+5+4+5+4+4+5+4+5+4+5",
+     "valeur": "108",
+     "ok": true,
+     "calcule": "108"
+    },
+    {
+     "expression": "8+4+4+3+4+4+5+5+5+4+4+4+4+4+5+5+5+4+4+4+4+5+5+5",
+     "valeur": "108",
+     "ok": true,
+     "calcule": "108"
+    },
+    {
+     "expression": "3",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "4",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    }
+   ]
+  }
+ ]
+}

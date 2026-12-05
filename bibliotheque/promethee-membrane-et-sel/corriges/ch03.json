@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Coefficient de réflexion à partir de flux et de rejet",
+   "corrige": "## Exercice 1 — Coefficient de réflexion à partir de flux et de rejet\n\n### Données de l'énoncé\n\n| Grandeur | Valeur |\n|---|---|\n| Température | $T = 25$ °C |\n| Concentration d'alimentation | $c_f = 2000$ mg·L⁻¹ |\n| Flux de perméat | $J_v = 25$ LMH |\n| Concentration de perméat | $c_p = 80$ mg·L⁻¹ |\n| Perméabilité au soluté | $B = 0{,}75$ LMH |\n\n---\n\n### Question 1 — Calcul du rejet observé $R$\n\nLe rejet observé est défini par la relation :\n\n$$R = 1 - \\frac{c_p}{c_f}$$\n\n**Application numérique :**\n\n$$R = 1 - \\frac{80}{2000} = 1 - 0{,}04 = 0{,}96$$\n\n**Résultat :** $R = 0{,}96$, soit un rejet de **96 %**.\n\n**Interprétation :** Sur 2000 mg·L⁻¹ de sel dans l'alimentation, seuls 80 mg·L⁻¹ traversent la membrane. La membrane retient donc 96 % du sel, ce qui est caractéristique d'une membrane d'osmose inverse en bon état.\n\n---\n\n### Question 2 — Estimation du coefficient de réflexion $\\sigma$\n\nLe chapitre fournit la relation approchée (valable sous hypothèse de dilution et en l'absence de polarisation de concentration) :\n\n$$\\sigma \\approx R\\left(1 + \\frac{B}{J_v}\\right)$$\n\n**Étape 1 — Calcul du rapport $B/J_v$ :**\n\n$$\\frac{B}{J_v} = \\frac{0{,}75}{25} = 0{,}03$$\n\nCe rapport est sans unité (les deux grandeurs sont en LMH). Sa faible valeur ($3\\%$) indique que la fuite de sel est petite devant le flux d'eau.\n\n**Étape 2 — Calcul de $\\sigma$ :**\n\n$$\\sigma \\approx 0{,}96 \\times (1 + 0{,}03) = 0{,}96 \\times 1{,}03 = 0{,}9888$$\n\n**Résultat :** $\\sigma \\approx 0{,}989$.\n\n**Interprétation :** Le coefficient de réflexion est proche de 1, ce qui signifie que la membrane « ressent » presque intégralement la pression osmotique comme force motrice. C'est cohérent avec une couche active de polyamide bien réticulée, qui approche le comportement d'une barrière idéale ($\\sigma = 1$) sans l'atteindre parfaitement. L'écart à 1 (environ $1{,}1\\%$) traduit la petite fuite de sel irréductible due au produit $D_s K_s$ non nul.\n\n---\n\n### Question 3 — Que conclure si le calcul avait donné $\\sigma > 1$ ?\n\nUn coefficient $\\sigma > 1$ n'a **aucun sens physique** dans le cadre thermodynamique de Kedem–Katchalsky : $\\sigma$ représente la fraction effective de la pression osmotique que la membrane ressent, et une fraction ne peut excéder l'unité. Un tel résultat signale donc qu'une hypothèse du calcul est violée.\n\n**Analysons les causes possibles en examinant la formule $\\sigma \\approx R(1 + B/J_v)$ :**\n\nCette expression est le produit de deux facteurs. Pour que $\\sigma$ dépasse 1, il faut que l'un ou l'autre (ou les deux) soit surestimé.\n\n#### Causes qui peuvent produire $\\sigma > 1$ :\n\n1. **Polarisation de concentration non corrigée (cause la plus fréquente).**\n\n   Le calcul utilise $c_f$ (concentration en cœur de solution) au lieu de $c_m$ (concentration au mur, c'est-à-dire à l'interface membrane/solution). Or la polarisation de concentration accumule le sel au voisinage immédiat de la membrane : $c_m > c_f$. Le rejet *réel* de la membrane est :\n\n   $$R_{\\text{réel}} = 1 - \\frac{c_p}{c_m} < 1 - \\frac{c_p}{c_f} = R_{\\text{apparent}}$$\n\n   En utilisant $c_f$, on calcule un rejet apparent **trop élevé**, ce qui gonfle artificiellement $R$ et peut faire dépasser $\\sigma$ de 1. La correction consiste à remplacer $c_f$ par $c_m$, estimée par exemple via le modèle du film :\n\n   $$c_m = c_p + (c_f - c_p)\\,\\exp\\!\\left(\\frac{J_v}{k}\\right)$$\n\n   où $k$ est le coefficient de transfert de matière côté alimentation.\n\n2. **Surestimation de $B$.**\n\n   Puisque $\\sigma$ croît avec $B$ (le facteur $1 + B/J_v$ augmente), une valeur de $B$ mesurée dans des conditions différentes (température plus élevée, pH différent, membrane dégradée) et appliquée ici sans correction conduirait à un $\\sigma$ surestimé. À l'inverse, une sous-estimation de $B$ abaisserait $\\sigma$ et ne peut donc pas expliquer un dépassement de 1.\n\n3. **Sous-estimation de $J_v$ ou surestimation de $c_f$.**\n\n   Un $J_v$ trop faible (erreur de mesure de débit, surface active mal évaluée) ou un $c_f$ trop élevé (erreur de préparation de la solution) augmentent respectivement $B/J_v$ et $R$, poussant $\\sigma$ au-delà de 1.\n\n4. **Activités non idéales.**\n\n   À forte salinité, l'approximation de van't Hoff ($\\pi = i c R T$) cesse d'être valable. Les coefficients d'activité ionique s'écartent de 1, et la pression osmotique réelle diffère de la valeur calculée. Le modèle suppose des solutions diluées idéales ; s'il est appliqué hors de ce domaine, les résultats perdent leur sens.\n\n#### Cause qui **ne produit pas** $\\sigma > 1$ :\n\n- **Fuite mécanique au niveau d'un joint ou d'un défaut de la couche active.**\n\n  Une fuite laisse passer de l'eau non filtrée, ce qui **augmente** $c_p$ et donc **abaisse** $R$. Or $R$ apparaît en facteur direct dans $\\sigma \\approx R(1 + B/J_v)$ : un $R$ plus faible tire $\\sigma$ vers le bas. Une fuite mécanique produit donc typiquement un $\\sigma$ anormalement **bas**, jamais supérieur à 1. C'est un diagnostic différentiel important : si $\\sigma$ dépasse 1, la cause n'est pas un défaut d'étanchéité mais un biais de calcul ou de mesure.\n\n**Conclusion :** Un $\\sigma > 1$ est un signal d'alarme méthodologique. La première vérification à effectuer est la correction de la polarisation de concentration (remplacer $c_f$ par $c_m$). Si le problème persiste, il faut revoir les conditions de mesure de $B$, la qualité des concentrations utilisées, et la validité de l'hypothèse de solution diluée idéale.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1-80/2000",
+     "valeur": "0.96",
+     "ok": true,
+     "calcule": "0.96"
+    },
+    {
+     "expression": "0.75/25",
+     "valeur": "0.03",
+     "ok": true,
+     "calcule": "0.03"
+    },
+    {
+     "expression": "0.96*1.03",
+     "valeur": "0.9888",
+     "ok": true,
+     "calcule": "0.9888"
+    },
+    {
+     "expression": "(1-0.9888)*100",
+     "valeur": "1.12",
+     "ok": true,
+     "calcule": "1.12"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Rejet théorique d'un ion monovalent en fonction de $B$",
+   "corrige": "## Exercice 2 — Rejet théorique d'un ion monovalent en fonction de $B$\n\n### Données de l'énoncé\n\n| Grandeur | Valeur |\n|---|---|\n| Perméabilité à l'eau | $A = 0{,}45$ LMH·bar⁻¹ |\n| Pression appliquée | $\\Delta P = 55$ bar |\n| Différence osmotique | $\\Delta\\pi = 15$ bar |\n| Perméabilité au soluté (NaCl) | $B = 0{,}90$ LMH |\n| Température | $T = 25$ °C |\n| Constante thermodynamique | $RT/V_w \\approx 1{,}38 \\times 10^8$ Pa |\n\n---\n\n### Question 1 — Flux d'eau $J_w$ et rejet théorique $R$\n\n**Étape 1 — Pression nette.**\n\nLe moteur du flux d'eau est la pression nette, définie au chapitre 3 comme :\n\n$$\\Delta = \\Delta P - \\Delta\\pi$$\n\n$$\\Delta = 55 - 15 = 40 \\text{ bar}$$\n\n**Étape 2 — Flux d'eau.**\n\nLe modèle solution-diffusion donne :\n\n$$J_w = A \\times \\Delta = 0{,}45 \\times 40 = 18 \\text{ LMH}$$\n\nConversion en unités SI (rappel du chapitre : $1 \\text{ LMH} = 2{,}78 \\times 10^{-7}$ m·s⁻¹) :\n\n$$J_w = 18 \\times 2{,}78 \\times 10^{-7} \\approx 5{,}0 \\times 10^{-6} \\text{ m·s}^{-1}$$\n\n**Étape 3 — Rejet théorique.**\n\nEn régime stationnaire, le flux de sel à travers la membrane vaut $J_s = c_p J_w$. Le modèle solution-diffusion donne aussi $J_s = B(c_f - c_p)$. En égalant et en réarrangeant (démonstration au §3 du chapitre) :\n\n$$\\frac{c_p}{c_f} = \\frac{B}{J_w + B}$$\n\nCalculons d'abord le rapport :\n\n$$\\frac{B}{J_w} = \\frac{0{,}90}{18} = 0{,}05$$\n\nPuis :\n\n$$\\frac{c_p}{c_f} = \\frac{0{,}90}{18 + 0{,}90} = \\frac{0{,}90}{18{,}90} \\approx 0{,}0476$$\n\nLe rejet est :\n\n$$R = 1 - \\frac{c_p}{c_f} = 1 - 0{,}0476 = 0{,}9524$$\n\n**Résultats :**\n- $J_w = 18$ LMH $\\approx 5{,}0 \\times 10^{-6}$ m·s⁻¹\n- $R \\approx 0{,}952$, soit **95,2 %**\n\n---\n\n### Question 2 — Rejet si $B$ double ($B = 1{,}80$ LMH)\n\nLe flux d'eau $J_w$ ne change pas (il ne dépend que de $A$ et de $\\Delta$, pas de $B$). Seul le rapport $B/J_w$ est modifié :\n\n$$\\frac{B}{J_w} = \\frac{1{,}80}{18} = 0{,}10$$\n\n$$\\frac{c_p}{c_f} = \\frac{1{,}80}{18 + 1{,}80} = \\frac{1{,}80}{19{,}80} \\approx 0{,}0909$$\n\n$$R = 1 - 0{,}0909 = 0{,}9091$$\n\n**Résultat :** $R \\approx 0{,}909$, soit **90,9 %**.\n\n**Interprétation :** Le doublement de la perméabilité au sel fait perdre plus de 4 points de rejet (de 95,2 % à 90,9 %). La fuite de sel est diluée dans le même flux d'eau, mais elle a doublé en valeur absolue : $c_p/c_f$ est passé de 4,8 % à 9,1 %. C'est une illustration directe de la fragilité du polyamide face à une dégradation (attaque oxydante, compaction, défauts) qui augmenterait $B$ sans modifier $A$.\n\n---\n\n### Question 3 — Rejet si le flux d'eau double ($J_w = 36$ LMH, $B = 0{,}90$ LMH)\n\nLe rapport $B/J_w$ devient :\n\n$$\\frac{B}{J_w} = \\frac{0{,}90}{36} = 0{,}025$$\n\n$$\\frac{c_p}{c_f} = \\frac{0{,}90}{36 + 0{,}90} = \\frac{0{,}90}{36{,}90} \\approx 0{,}0244$$\n\n$$R = 1 - 0{,}0244 = 0{,}9756$$\n\n**Résultat :** $R \\approx 0{,}976$, soit **97,6 %**.\n\n**Interprétation :** C'est la même physique vue par l'autre bout. La quantité de sel qui traverse par unité de temps ($J_s = B \\cdot c_f$ à $c_p$ négligeable) reste inchangée, mais elle est diluée dans un volume d'eau deux fois plus grand. Le perméat est donc deux fois moins concentré en sel, et le rejet s'améliore.\n\n**Mise en garde — limites de cette conclusion :**\n\nL'affirmation selon laquelle « augmenter la pression (donc $J_w$) améliore toujours le rejet » n'est vraie que dans le **modèle idéal sans polarisation de concentration**, où l'on suppose que la membrane « voit » directement $c_f$. En réalité, comme le rappelle le chapitre (§3, discussion de $c_{\\text{interface}}$), la polarisation de concentration accumule le sel au voisinage de la couche active. Quand $J_w$ augmente, la couche limite s'enrichit davantage : $c_m$ croît, ce qui augmente à la fois $\\Delta\\pi$ (et donc réduit la pression nette effective) et la force motrice du sel $B(c_m - c_p)$. À fort flux, le rejet **observé** finit par plafonner, puis peut même décroître si la polarisation devient sévère. Le gain de rejet par augmentation de pression n'est donc garanti qu'à polarisation modérée ou bien contrôlée (forte turbulence, espaceur efficace).\n\n---\n\n### Question 4 — Expression en fonction de la sélectivité intrinsèque $\\beta$\n\nLe chapitre définit la sélectivité intrinsèque comme :\n\n$$\\beta = \\frac{D_w K_w}{D_s K_s} = \\frac{A}{B} \\cdot \\frac{RT}{V_w}$$\n\n**Étape 1 — Calcul du rapport $B/A$ en unités cohérentes.**\n\n$$\\frac{B}{A} = \\frac{0{,}90 \\text{ LMH}}{0{,}45 \\text{ LMH·bar}^{-1}} = 2 \\text{ bar}$$\n\nConversion en pascals : $2 \\text{ bar} = 2 \\times 10^5$ Pa.\n\n**Étape 2 — Calcul de $\\beta$.**\n\n$$\\beta = \\frac{1}{B/A} \\cdot \\frac{RT}{V_w} = \\frac{1}{2 \\times 10^5} \\times 1{,}38 \\times 10^8 = \\frac{1{,}38 \\times 10^8}{2 \\times 10^5} = 6{,}90 \\times 10^2 = 690$$\n\n$\\beta$ est sans unité. Cette valeur signifie que l'eau est intrinsèquement 690 fois plus « perméable » que le sel dans ce matériau, indépendamment de l'épaisseur de la couche active.\n\n**Étape 3 — Vérification du rejet par la formule faisant intervenir $\\beta$.**\n\nLe chapitre établit :\n\n$$R = \\frac{1}{1 + \\dfrac{RT}{\\beta \\, V_w \\, \\Delta}}$$\n\navec $\\Delta = 40$ bar $= 4 \\times 10^6$ Pa. Calculons le terme correctif :\n\n$$\\frac{RT}{\\beta \\, V_w \\, \\Delta} = \\frac{RT/V_w}{\\beta \\, \\Delta} = \\frac{1{,}38 \\times 10^8}{690 \\times 4 \\times 10^6}$$\n\nDénominateur : $690 \\times 4 \\times 10^6 = 2{,}76 \\times 10^9$.\n\n$$\\frac{1{,}38 \\times 10^8}{2{,}76 \\times 10^9} = \\frac{1{,}38}{27{,}6} = 0{,}05$$\n\nD'où :\n\n$$R = \\frac{1}{1 + 0{,}05} = \\frac{1}{1{,}05} \\approx 0{,}9524$$\n\n**Résultat :** $R \\approx 0{,}952$, soit **95,2 %**.\n\nOn retrouve **exactement** le résultat de la question 1, ce qui valide la cohérence interne du modèle : la description microscopique (via $\\beta$, produit de la solubilité et de la diffusivité) et la description macroscopique (via $A$, $B$ et $J_w$) sont deux visages de la même physique.\n\n---\n\n### Remarque finale — Perméabilité effective du sel\n\nDans une solution de NaCl, les ions Na⁺ et Cl⁻ ne traversent pas la membrane de façon indépendante : l'**électroneutralité** impose que leurs flux restent couplés. Le coefficient $B$ utilisé dans cet exercice est donc une **perméabilité effective du sel** (le couple NaCl), et non la somme de deux perméabilités ioniques isolées. Raisonner en sel plutôt qu'en ion est non seulement plus simple, mais plus proche de ce que la membrane « voit » réellement : un flux couplé de paires ioniques à travers le réseau de polyamide.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.45*(55-15)",
+     "valeur": "18",
+     "ok": true,
+     "calcule": "18"
+    },
+    {
+     "expression": "18*2.78e-7",
+     "valeur": "5.0e-6",
+     "ok": true,
+     "calcule": "5.004e-06"
+    },
+    {
+     "expression": "1-0.90/(18+0.90)",
+     "valeur": "0.9524",
+     "ok": true,
+     "calcule": "0.952381"
+    },
+    {
+     "expression": "1.38e8/(2e5)",
+     "valeur": "690",
+     "ok": true,
+     "calcule": "690"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Lieu des racines d'un second ordre",
+   "corrige": "**1. Équation caractéristique et pôles fermés**\n\nLa fonction de transfert en boucle ouverte est $G_0(s) = \\frac{K}{s(s+4)}$. Avec un retour unitaire, l'équation caractéristique de la boucle fermée s'écrit $1 + G_0(s) = 0$, soit :\n$$1 + \\frac{K}{s(s+4)} = 0 \\implies s^2 + 4s + K = 0$$\nIl s'agit d'une équation du second degré. Le discriminant est $\\Delta = 4^2 - 4(1)(K) = 16 - 4K$.\nLes pôles fermés sont les racines de cette équation :\n$$s = \\frac{-4 \\pm \\sqrt{16 - 4K}}{2} = -2 \\pm \\sqrt{4 - K}$$\nOn distingue trois cas selon la valeur du gain $K \\geq 0$ :\n- Si $0 \\leq K < 4$ : $\\Delta > 0$, les deux pôles sont réels et distincts.\n- Si $K = 4$ : $\\Delta = 0$, on a un pôle double réel en $s = -2$.\n- Si $K > 4$ : $\\Delta < 0$, les pôles sont complexes conjugués : $s = -2 \\pm j\\sqrt{K - 4}$.\n\n**2. Description du lieu des racines**\n\n- **Points de départ ($K=0$)** : Le lieu démarre aux pôles de la boucle ouverte, soit $s = 0$ et $s = -4$.\n- **Point de rupture** : Sur l'axe réel, les deux branches se rapprochent et se rejoignent lorsque $K$ augmente. Le point de rupture correspond au maximum de $K$ sur l'axe réel. En isolant $K$ dans l'équation caractéristique, on a $K = -s(s+4) = -s^2 - 4s$. La condition de point de rupture est $dK/ds = 0$, soit $-2s - 4 = 0 \\implies s = -2$. Le gain associé est $K = -(-2)^2 - 4(-2) = 4$.\n- **Asymptotes et partie complexe** : Le système possède $n=2$ pôles et $m=0$ zéro fini. Il y a donc $n-m = 2$ branches qui partent à l'infini. D'après la formule du chapitre, les angles des asymptotes sont donnés par $(2q+1)180^\\circ / (n-m)$. Pour $q=0$ et $q=1$, on trouve $90^\\circ$ et $270^\\circ$ (soit $\\pm 90^\\circ$).\n  Le centroïde (point d'intersection des asymptotes avec l'axe réel) est :\n  $$\\sigma_a = \\frac{\\sum p_i - \\sum z_i}{n-m} = \\frac{0 + (-4)}{2} = -2$$\n  *Remarque pédagogique : le corrigé succinct de l'énoncé mentionne par erreur « l'unique asymptote est à 180° ». L'application stricte des règles du chapitre 14.2 montre qu'il s'agit bien de deux asymptotes verticales à $\\pm 90^\\circ$, ce qui est parfaitement cohérent avec la description de la droite verticale $\\Re(s) = -2$.*\n  Pour $K > 4$, les pôles quittent l'axe réel en $s = -2$ et suivent exactement cette droite verticale vers le haut et le bas du plan complexe.\n\n**3. Calculs pour $K = 8$**\n\nPour $K = 8$, l'équation caractéristique est $s^2 + 4s + 8 = 0$.\nIdentifions cette équation à la forme canonique du second ordre $s^2 + 2\\zeta\\omega_n s + \\omega_n^2 = 0$ :\n- **Pulsation naturelle** : $\\omega_n^2 = 8 \\implies \\omega_n = \\sqrt{8} = 2\\sqrt{2} \\approx 2{,}83 \\text{ rad/s}$.\n- **Coefficient d'amortissement** : $2\\zeta\\omega_n = 4 \\implies \\zeta = \\frac{4}{2\\omega_n} = \\frac{4}{2\\sqrt{8}} = \\frac{1}{\\sqrt{2}} \\approx 0{,}707$.\n  On retrouve bien la relation générale $\\zeta = \\frac{4}{2\\sqrt{K}} = \\frac{2}{\\sqrt{K}}$, qui confirme que l'amortissement décroît lorsque le gain augmente.\n- **Dépassement attendu** : La formule du chapitre pour le dépassement relatif est $M_p = e^{-\\pi\\zeta / \\sqrt{1-\\zeta^2}}$.\n  Avec $\\zeta = 1/\\sqrt{2}$, on a $\\zeta^2 = 0{,}5$ et $\\sqrt{1-\\zeta^2} = \\sqrt{0{,}5} = 1/\\sqrt{2}$.\n  Le rapport $\\frac{\\zeta}{\\sqrt{1-\\zeta^2}}$ vaut donc exactement $1$.\n  $$M_p = e^{-\\pi \\times 1} = e^{-\\pi} \\approx 0{,}0432$$\n  Le dépassement attendu est donc de **$4{,}3\\,\\%$**.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "sqrt(8)",
+     "valeur": "2.83",
+     "ok": true,
+     "calcule": "2.82843"
+    },
+    {
+     "expression": "4/(2*sqrt(8))",
+     "valeur": "0.707",
+     "ok": true,
+     "calcule": "0.707107"
+    },
+    {
+     "expression": "exp(-pi)",
+     "valeur": "0.0432",
+     "ok": true,
+     "calcule": "0.0432139"
+    },
+    {
+     "expression": "-(-2)^2-4*(-2)",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Vote médian, intrusion de dérive et estimation de pente",
+   "corrige": "**Contexte et données de l'exercice**\nOn considère trois capteurs mesurant une grandeur physique de référence $x = 20,00$.\n- Le capteur A présente un biais positif constant : $y_A = 20,06$.\n- Le capteur B présente un biais négatif constant : $y_B = 19,98$.\n- Le capteur C subit une dérive linéaire modélisée par $y_C(k) = 19,90 + 0,01 \\times k$, où $k$ est l'indice de l'échantillon.\n\n---\n\n### Question 1 : Médianes, dispersion et erreurs\nPour chaque valeur de $k$, on trie les trois mesures et on applique l'opérateur `med3`. La dispersion est définie par $\\Delta = \\max(y_i) - \\min(y_i)$. L'erreur absolue est $|\\text{med3} - x|$.\n\n- **$k = 0$** : $y_C = 19,90$. Tri : $19,90 \\ ; \\ 19,98 \\ ; \\ 20,06$.\n  Médiane = $19,98$. $\\Delta = 20,06 - 19,90 = 0,16$. Erreur = $0,02$.\n- **$k = 8$** : $y_C = 19,98$. Tri : $19,98 \\ ; \\ 19,98 \\ ; \\ 20,06$.\n  Médiane = $19,98$. $\\Delta = 20,06 - 19,98 = 0,08$. Erreur = $0,02$.\n- **$k = 12$** : $y_C = 20,02$. Tri : $19,98 \\ ; \\ 20,02 \\ ; \\ 20,06$.\n  Médiane = $20,02$. $\\Delta = 20,06 - 19,98 = 0,08$. Erreur = $0,02$.\n- **$k = 16$** : $y_C = 20,06$. Tri : $19,98 \\ ; \\ 20,06 \\ ; \\ 20,06$.\n  Médiane = $20,06$. $\\Delta = 20,06 - 19,98 = 0,08$. Erreur = $0,06$.\n- **$k = 20$** : $y_C = 20,10$. Tri : $19,98 \\ ; \\ 20,06 \\ ; \\ 20,10$.\n  Médiane = $20,06$. $\\Delta = 20,10 - 19,98 = 0,12$. Erreur = $0,06$.\n\n---\n\n### Question 2 : Intervalle d'intrusion et paradoxe de la dispersion\nLe capteur C s'insinue dans le vote médian lorsqu'il devient la valeur centrale, c'est-à-dire lorsqu'il se situe strictement entre les mesures des capteurs A et B :\n$$y_B < y_C(k) < y_A \\implies 19,98 < 19,90 + 0,01\\,k < 20,06$$\n$$0,08 < 0,01\\,k < 0,16 \\implies 8 < k < 16$$\nL'intervalle d'intrusion est donc $k \\in \\ ]8 \\ ; \\ 16[$.\n\n**Analyse critique (paradoxe de $\\Delta$)** :\nAvant l'intrusion ($k=0$), la dispersion est maximale ($\\Delta = 0,16$) et le capteur C est clairement identifié comme aberrant. Pendant l'intrusion ($k=8$ à $k=16$), la dispersion $\\Delta$ chute à $0,08$, ce qui peut faussement rassurer un superviseur basé uniquement sur un seuil de dispersion. Le vote médian élimine la valeur aberrante tant que celle-ci reste à l'extérieur de l'intervalle formé par les autres capteurs. Dès qu'elle y pénètre, elle est adoptée silencieusement.\n\nDe plus, il est exagéré d'affirmer que le vote fournissait une estimation parfaitement saine avant l'intrusion : à $k=0$ comme à $k=12$, l'erreur absolue du vote vaut $0,02$ (car le vote adopte le biais de B puis celui de C). Le vote médian protège contre les fautes franches, mais ne garantit pas l'exactitude si les capteurs dits sains sont eux-mêmes biaisés.\n\n---\n\n### Question 3 : Estimation de la pente par moindres carrés\nSur la fenêtre temporelle $j \\in \\{1, 2, \\dots, 12\\}$, on cherche à estimer la pente de dérive du capteur C.\nL'estimateur des moindres carrés pour la pente $\\hat{a}$ d'une série $(j, y_j)$ s'écrit correctement :\n$$\\hat{a} = \\frac{\\sum_{j=1}^{N} (j - \\bar{j})(y_j - \\bar{y})}{\\sum_{j=1}^{N} (j - \\bar{j})^2}$$\noù $\\bar{j} = \\frac{N+1}{2}$. Pour $N=12$, $\\bar{j} = 6,5$.\n\nCalculons la variation réelle sur cet intervalle :\n$$y_C(12) - y_C(1) = 20,02 - 19,91 = 0,11$$\nLa variation totale est de $0,11$ (et non $0,12$ comme une lecture rapide pourrait le laisser croire par confusion avec l'indice de fin). Puisque la dérive est parfaitement linéaire ($y_C(j) = 19,90 + 0,01\\,j$), l'estimateur des moindres carrés redonne exactement la pente théorique :\n$$\\hat{a} = \\frac{0,01 \\sum_{j=1}^{12} (j - 6,5)^2}{\\sum_{j=1}^{12} (j - 6,5)^2} = 0,01 \\text{ par échantillon.}$$\n\n---\n\n### Question 4 : Intégration dans une architecture DIA\nCet exercice illustre plusieurs limites fondamentales rappelées dans le chapitre :\n\n1. **Le vote fournit une valeur, pas un diagnostic.** On ne substitue pas un mécanisme de résidus à un mécanisme de vote, on les superpose. Un test de dispersion $\\Delta$ seul est insuffisant car il s'effondre lors de l'intrusion. Il faut maintenir des résidus analytiques ou temporels (comme la pente $\\hat{a}$ estimée ci-dessus) pour détecter la dérive avant qu'elle ne contamine la médiane.\n2. **Budget temporel.** La détection de cette dérive lente doit s'inscrire dans le budget global du système : $t_{\\text{détection}} + t_{\\text{confirmation}} + t_{\\text{isolation}} + t_{\\text{bascule}} + t_{\\text{action}} < t_{\\text{danger}}$. Une dérive de $0,01$ par échantillon laisse heureusement le temps d'accumuler de l'évidence (par exemple via un test CUSUM ou l'estimation de pente) avant que l'erreur ne devienne critique.\n3. **Mode dégradé.** Une fois le capteur C isolé, son exclusion (Niveau 2) impose de recalculer la matrice de covariance de la fusion, sous peine de conserver un filtre optimiste. Si l'exclusion mène à un mode dégradé (Niveau 4), celui-ci doit être spécifié à l'avance avec ses conditions d'entrée, ses actions et son délai minimal de maintien.",
+   "valide": true,
+   "erreurs": "Calculs exacts (médianes, Δ, intervalle d'intrusion ]8;16[, pente LS = 0,01). Imprécision mineure : la prose dit « pendant l'intrusion (k=8 à k=16) » alors qu'en stricte inégalité k=8 (y_C=y_B) et k=16 (y_C=y_A) sont aux bornes ouvertes ; l'intervalle ]8;16[ lui-même est correct. Les niveaux 2 et 4 de reconfiguration ne sont pas définis dans l'extrait de chapitre fourni (cohérent en esprit, mais hors extrait).",
+   "controles": [
+    {
+     "expression": "19.90+0.01*8",
+     "valeur": "19.98",
+     "ok": true,
+     "calcule": "19.98"
+    },
+    {
+     "expression": "20.06-19.90",
+     "valeur": "0.16",
+     "ok": true,
+     "calcule": "0.16"
+    },
+    {
+     "expression": "19.90+0.01*20-19.98",
+     "valeur": "0.12",
+     "ok": true,
+     "calcule": "0.12"
+    },
+    {
+     "expression": "20.02-19.91",
+     "valeur": "0.11",
+     "ok": true,
+     "calcule": "0.11"
+    }
+   ]
+  }
+ ]
+}

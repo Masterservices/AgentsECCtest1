@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calculer la force ionique d'une eau de mer type et d'une eau saumâtre continentale",
+   "corrige": "**Corrigé détaillé — Eau A (eau de mer type)**\n\nOn calcule d'abord la contribution de chaque ion, égale à $m_i z_i^2$ :\n\n| Ion | $m_i$ (mol/kg) | $z_i$ | $m_i z_i^2$ |\n|---|---|---|---|\n| Na⁺ | 0,468 | +1 | 0,4680 |\n| Cl⁻ | 0,546 | −1 | 0,5460 |\n| Mg²⁺ | 0,0531 | +2 | 0,2124 |\n| SO₄²⁻ | 0,0282 | −2 | 0,1128 |\n| Ca²⁺ | 0,0103 | +2 | 0,0412 |\n| K⁺ | 0,0102 | +1 | 0,0102 |\n| HCO₃⁻ | 0,00238 | −1 | 0,0024 |\n| Br⁻ | 0,00084 | −1 | 0,0008 |\n| Sr²⁺ | 0,000091 | +2 | 0,0004 |\n| F⁻ | 0,000068 | −1 | 0,0001 |\n\nLa somme vaut $1,3943 \\text{ mol/kg}$, d'où :\n$$I = \\frac{1,3943}{2} \\approx 0,70 \\text{ mol/kg}$$\nOn retrouve la valeur caractéristique de l'eau de mer. On notera que le magnésium et le sulfate, bien que vingt fois moins concentrés que le chlorure, fournissent ensemble près d'un quart de la force ionique : les ions divalents pèsent quatre fois plus lourd dans le calcul.\n\n**Corrigé détaillé — Eau B (eau saumâtre continentale)**\n\nOn convertit chaque concentration en mmol/L en divisant par la masse molaire :\n- Na⁺ : $320 / 22,99 = 13,92 \\text{ mmol/L}$\n- Cl⁻ : $410 / 35,45 = 11,57 \\text{ mmol/L}$\n- SO₄²⁻ : $480 / 96,06 = 5,00 \\text{ mmol/L}$\n- Ca²⁺ : $210 / 40,08 = 5,24 \\text{ mmol/L}$\n- Mg²⁺ : $95 / 24,31 = 3,91 \\text{ mmol/L}$\n- HCO₃⁻ : $520 / 61,02 = 8,52 \\text{ mmol/L}$\n- K⁺ : $12 / 39,10 = 0,31 \\text{ mmol/L}$\n- NO₃⁻ : $35 / 62,00 = 0,56 \\text{ mmol/L}$\n\nLa silice (SiO₂), non ionisée, est exclue du calcul.\n\nContributions $m_i z_i^2$, en mmol/L :\n- Na⁺ : $13,92$\n- Cl⁻ : $11,57$\n- SO₄²⁻ : $4 \\times 5,00 = 20,00$\n- Ca²⁺ : $4 \\times 5,24 = 20,96$\n- Mg²⁺ : $4 \\times 3,91 = 15,64$\n- HCO₃⁻ : $8,52$\n- K⁺ : $0,31$\n- NO₃⁻ : $0,56$\n\nTotal = $91,48 \\text{ mmol/L}$, soit :\n$$I \\approx 45,7 \\text{ mmol/L} = 0,0457 \\text{ mol/L}$$\n\n**Vérification de l'équilibre électrique**\n\nCations en meq/L :\n$$\\Sigma \\text{ cations} = 13,92 + (2 \\times 5,24) + (2 \\times 3,91) + 0,31 = 13,92 + 10,48 + 7,82 + 0,31 = 32,53 \\text{ meq/L}$$\n\nAnions en meq/L :\n$$\\Sigma \\text{ anions} = 11,57 + (2 \\times 5,00) + 8,52 + 0,56 = 11,57 + 10,00 + 8,52 + 0,56 = 30,65 \\text{ meq/L}$$\n\nL'écart relatif vaut :\n$$\\text{Erreur} = \\frac{32,53 - 30,65}{32,53 + 30,65} \\times 100 = \\frac{1,88}{63,18} \\times 100 \\approx 3,0 \\%$$\nL'analyse est acceptable (l'écart est inférieur à 5 %). L'excédent de cations suggère un anion non dosé, par exemple un peu d'hydroxide, de carbonate ou de matière organique chargée négativement.\n\n**Conclusion**\nL'eau A a une force ionique environ quinze fois supérieure à celle de l'eau B. On s'attendra donc, pour l'eau A, à des coefficients d'activité nettement éloignés de 1, à une longueur de Debye très courte et au recours à un modèle de Pitzer ; pour l'eau B, l'équation de Davies reste applicable et les approximations idéalisantes sont encore raisonnables.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.4680+0.5460+0.2124+0.1128+0.0412+0.0102+0.0024+0.0008+0.0004+0.0001",
+     "valeur": "1.3943",
+     "ok": true,
+     "calcule": "1.3943"
+    },
+    {
+     "expression": "1.3943/2",
+     "valeur": "0.70",
+     "ok": true,
+     "calcule": "0.69715"
+    },
+    {
+     "expression": "13.92+11.57+20.00+20.96+15.64+8.52+0.31+0.56",
+     "valeur": "91.48",
+     "ok": true,
+     "calcule": "91.48"
+    },
+    {
+     "expression": "(32.53-30.65)/(32.53+30.65)*100",
+     "valeur": "3.0",
+     "ok": true,
+     "calcule": "2.97563"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Estimer le TDS à partir de la conductivité électrique",
+   "corrige": "## Corrigé détaillé\n\n### 1. Principe et choix du facteur $f$\n\nLa relation à appliquer est donnée au paragraphe 1 :\n\n$$\\text{TDS (mg/L)} \\approx EC_{25}\\;(\\mu\\text{S/cm}) \\times f$$\n\nLe facteur $f$ n'est pas une constante universelle : il dépend de la nature de l'eau, c'est-à-dire de la mobilité moyenne des ions qui la composent. Le tableau du paragraphe 1 fournit les plages usuelles :\n\n- **Eau de mer** (EC de 42 à 43 mS/cm) : $f = 0{,}80$ – $0{,}83$. On retient $f = 0{,}83$ (valeur haute, cohérente avec une matrice dominée par NaCl, très conducteur).\n- **Eau saumâtre continentale** (EC de 1 à 10 mS/cm) : $f = 0{,}65$ – $0{,}75$. On retient $f = 0{,}68$, valeur médiane typique d'une eau mixte chlorures–sulfates–bicarbonates.\n- **Eau douce faiblement minéralisée** (EC < 1 000 µS/cm) : $f = 0{,}55$ – $0{,}65$, souvent $0{,}64$.\n\n### 2. Calculs\n\n**Échantillon A — eau de mer**\n\n$$\\text{TDS}_A = 42\\,900 \\times 0{,}83 = 35\\,607\\;\\text{mg/L} \\approx 35{,}6\\;\\text{g/L}$$\n\nPour comparer ce résultat (exprimé par unité de *volume*) à la salinité pratique de 35 (exprimée par unité de *masse*), on utilise la densité de l'eau de mer de salinité 35 à 25 °C, soit $\\rho \\approx 1\\,023\\;\\text{kg/m}^3 = 1{,}023\\;\\text{kg/L}$ (donnée du paragraphe 1) :\n\n$$\\text{TDS}_A\\;(\\text{g/kg}) = \\frac{35{,}6}{1{,}023} \\approx 34{,}8\\;\\text{g/kg}$$\n\nL'écart relatif à la valeur de référence (≈ 35 g/kg) est inférieur à 1 % : l'estimation par conductivité est donc cohérente avec une salinité pratique voisine de 35.\n\n**Échantillon B — eau saumâtre continentale**\n\n$$\\text{TDS}_B = 3\\,100 \\times 0{,}68 = 2\\,108\\;\\text{mg/L} \\approx 2{,}11\\;\\text{g/L}$$\n\nVérification croisée avec la somme des ions dosés à l'exercice 1 :\n\n$$\\Sigma_{\\text{ions}} = 320 + 410 + 480 + 210 + 95 + 520 + 12 + 35 = 2\\,082\\;\\text{mg/L}$$\n\nEn ajoutant la silice dissous (espèce non ionique, 20 mg/L) :\n\n$$\\text{TDS}_{\\text{calculé}} \\approx 2\\,082 + 20 = 2\\,102\\;\\text{mg/L}$$\n\nL'écart relatif vaut :\n\n$$\\frac{2\\,108 - 2\\,102}{2\\,102} \\times 100 \\approx 0{,}3\\;\\%$$\n\nL'accord est excellent : conductivité et analyse ionique racontent bien la même histoire, ce qui valide à la fois le choix de $f$ et la cohérence interne du bilan.\n\n**Échantillon C — eau douce**\n\n$$\\text{TDS}_C = 620 \\times 0{,}64 = 397\\;\\text{mg/L} \\approx 0{,}40\\;\\text{g/L}$$\n\nOrdre de grandeur de la pression osmotique correspondante (règle empirique du paragraphe 3 : environ 0,8 bar par g/L de sels dissous) :\n\n$$\\pi \\approx 0{,}8 \\times 0{,}40 \\approx 0{,}3\\;\\text{bar}$$\n\n### 3. Discussion des principales sources d'erreur\n\nCinq causes expliquent les écarts entre le TDS estimé par conductivité et le TDS « réel » d'un échantillon.\n\n1. **La température de mesure.** La conductivité d'une solution augmente d'environ 2 % par degré Celsius. Une lecture à 30 °C non ramenée à 25 °C surestimerait le TDS d'environ 10 %. D'où l'importance de la compensation automatique ou de la mesure en bain thermostaté, et de bien vérifier que la valeur lue est notée $EC_{25}$.\n\n2. **La composition ionique.** À masse égale, une eau riche en $\\text{NaHCO}_3$ ne conduit pas comme une eau riche en $\\text{NaCl}$, et une eau dominée par les sulfates de magnésium conduit moins bien qu'une saumure de chlorure de sodium : appliquer $f = 0{,}64$ à cette dernière matrice sous-estimerait le TDS. Le facteur $f$ doit donc être augmenté lorsque les ions peu mobiles (sulfates, bicarbonates) dominent.\n\n3. **La non-linéarité à forte salinité.** Au-delà de quelques dizaines de mS/cm, la conductivité n'est plus proportionnelle à la concentration : les interactions ioniques (paires d'ions, écrantage) réduisent la mobilité effective. Un facteur $f$ unique perd alors sa validité, et l'étalonnage devient délicat. Pour les saumures très concentrées (EC > 60 mS/cm), le tableau du paragraphe 1 recommande de privilégier le dosage ionique complet.\n\n4. **La dérive instrumentale.** Une électrode encrassée, un étalonnage ancien, une constante de cellule mal connue ou une sonde polarisée par des dépôts biaisent toutes les mesures. Une vérification périodique avec une solution étalon (par exemple KCl à 1 413 µS/cm) est indispensable.\n\n5. **La définition même du TDS gravimétrique.** Le chapitre rappelle que les deux méthodes (gravimétrique et calculée) ne coïncident pas parfaitement. À 105 °C, **une partie de l'eau de cristallisation reste piégée dans les sels** et alourdit le résidu pesé : le TDS gravimétrique tend alors à *surestimer* la minéralisation. À 180 °C, l'eau de cristallisation est chassée, mais certains sels se décomposent — le bicarbonate notamment, dont deux $\\text{HCO}_3^-$ donnent un $\\text{CO}_3^{2-}$, du $\\text{CO}_2$ gazeux et de l'eau : le résidu perd alors une partie de la masse initiale, et le TDS gravimétrique *sous-estime* la minéralisation d'une eau bicarbonatée. Le TDS calculé, de son côté, dépend de la complétude de l'analyse ionique (tout ion non dosé manque à la somme). Préciser la méthode employée est donc un préalable à toute comparaison.\n\n### 4. Conclusion\n\nLa conductivité est un excellent outil de suivi rapide et de détection de tendance, mais ce n'est **pas un substitut de l'analyse complète**. Dans un dossier de dimensionnement, c'est l'analyse ionique avec vérification de l'équilibre électrique qui fait foi ; en surveillance quotidienne de terrain, c'est la conductivité qui alerte d'une dérive (intrusion saline, variation saisonnière, dysfonctionnement d'un prétraitement).",
+   "valide": true,
+   "erreurs": "Calculs tous exacts, cohérence avec le chapitre au large, pédagogie bonne. Réserve : la justification du choix f = 0,83 (« NaCl, très conducteur → valeur haute ») est mal orientée — à masse égale, une meilleure conduction implique un f plus faible (règle du chapitre et point 2 du corrigé disent l'inverse pour les sulfates) ; le choix lui-même reste dans la plage 0,80–0,83 du tableau et donne le bon résultat. « Cette dernière matrice » est ambigu (NaCl ou MgSO₄ ?), le sens MgSO₄ n'étant précisé qu'à la phrase suivante. Le renvoi au « paragraphe 3 » pour la règle 0,8 bar/g/L n'est pas vérifiable dans l'extrait fourni (mais la règle figure dans la correction de référence).",
+   "controles": [
+    {
+     "expression": "42900*0.83",
+     "valeur": "35607",
+     "ok": true,
+     "calcule": "35607"
+    },
+    {
+     "expression": "3100*0.68",
+     "valeur": "2108",
+     "ok": true,
+     "calcule": "2108"
+    },
+    {
+     "expression": "620*0.64",
+     "valeur": "397",
+     "ok": true,
+     "calcule": "396.8"
+    },
+    {
+     "expression": "320+410+480+210+95+520+12+35",
+     "valeur": "2082",
+     "ok": true,
+     "calcule": "2082"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Mini glossaire des trois temps",
+   "corrige": "## Corrigé — Exercice 1 : Mini glossaire des trois temps\n\n### 1. Glossaire proposé\n\n**TAI — temps atomique international.**\nTAI compte les secondes continues issues de la comparaison et de la combinaison d'un ensemble d'horloges atomiques (aucune horloge ne fait autorité seule), en échelle continue sans aucune couture ; lors d'une seconde intercalaire, TAI ne reçoit pas de seconde supplémentaire et continue d'avancer, car il ne suit pas la rotation de la Terre.\n\n**UT1 — temps lié à la rotation de la Terre.**\nUT1 compte l'orientation de la Terre dans sa rotation, c'est-à-dire la position du méridien qui fait face au Soleil, avec une incertitude mesurée et publiée ; lors d'une seconde intercalaire, UT1 ne saute pas puisqu'on l'observe au lieu de le décréter, et c'est UTC qui est recalé pour rester voisin de lui grâce à la valeur $\\mathrm{UT1}-\\mathrm{UTC}$ (DUT1).\n\n**UTC — temps universel coordonné.**\nUTC compte des secondes civiles qui suivent la continuité de TAI tout en restant proches de la rotation terrestre grâce à des sauts ; lors d'une seconde intercalaire, UTC insère la seconde $23^{\\mathrm{h}}\\,59^{\\mathrm{min}}\\,60^{\\mathrm{s}}$ et ce jour compte 86 401 secondes au lieu de 86 400, sans que TAI soit modifié.\n\n**Temps GPS — temps du système de navigation GPS.**\nLe temps GPS compte des semaines et des secondes continues depuis une époque de référence, sans jamais recevoir de seconde intercalaire ; lors d'une seconde intercalaire UTC, le temps GPS ne saute pas, de sorte que son décalage entier vers UTC — valeur que le message doit diffuser explicitement, ici $+18\\,\\mathrm{s}$ — augmente d'une seconde, et c'est ce décalage qu'il faut appliquer pour convertir le temps GPS en UTC avant d'afficher une heure civile.\n\n### 2. Vérification avec les contraintes de l'exercice\n\n| Contrainte | Vérification |\n|---|---|\n| Aucun mot « vrai » | Aucune des quatre phrases n'emploie « vrai » ni ses dérivés. |\n| Prévoir le comportement à une seconde intercalaire | TAI : pas de saut, suite continue. UT1 : pas de saut, grandeur observée en continu. UTC : $23^{\\mathrm{h}}\\,59^{\\mathrm{min}}\\,60^{\\mathrm{s}}$, jour de 86 401 s. Temps GPS : pas de saut, décalage entier vers UTC qui augmente d'une seconde. |\n| Conversion vers UTC explicite (temps de navigation) | La phrase GPS dit explicitement « convertir le temps GPS en UTC » et rappelle que le décalage $+18\\,\\mathrm{s}$ est diffusé dans le message. |\n| Pas de raccourci par « l'heure » | Chaque phrase est indexée sur le nom de l'échelle : remplacer « TAI », « UT1 » ou « temps GPS » par « l'heure » supprime l'information de comportement face au saut et rend la phrase fausse ou vide. |\n\n**Résultat final :** le glossaire ci-dessus — quatre phrases courtes, chacune indiquant ce que l'échelle compte, ce qu'elle ne fait pas, et ce qui se produit à une seconde intercalaire.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "24*60*60",
+     "valeur": "86400",
+     "ok": true,
+     "calcule": "86400"
+    },
+    {
+     "expression": "86400+1",
+     "valeur": "86401",
+     "ok": true,
+     "calcule": "86401"
+    },
+    {
+     "expression": "86401-86400",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Analyser un message fictif",
+   "corrige": "## Corrigé — Exercice 2 : Analyser un message fictif\n\n### Données du message et convention de signe\n\n- Temps du système lu sur le satellite : $t_{\\mathrm{sv}} = 04^{\\mathrm{h}}\\,12^{\\mathrm{min}}\\,18{,}000\\,000^{\\mathrm{s}}$\n- Biais d'horloge : $b = -7{,}4\\,\\mu\\mathrm{s} = -7400\\,\\mathrm{ns}$\n- Dérive : $\\dot{t} = +1{,}8\\times 10^{-10}\\,\\mathrm{s/s}$\n- Temps écoulé depuis l'époque du modèle : $\\Delta t = 7200\\,\\mathrm{s}$\n- Délai de groupe diffusé : $\\tau_{\\mathrm{g}} = +2{,}4\\,\\mathrm{ns}$\n- Correction relativitaire : $\\delta t_{\\mathrm{rel}} = +21\\,\\mathrm{ns}$\n- Décalage système–UTC : $\\Delta_{\\mathrm{syst-UTC}} = +18\\,\\mathrm{s}$\n- Indice de données : âgé de 110 min\n\nConvention cohérente avec le chapitre : le biais est l'écart du temps du satellite par rapport au temps du système, $\\delta t_{\\mathrm{sv}} = t_{\\mathrm{sv}} - t_{\\mathrm{syst}}$. On en déduit $t_{\\mathrm{syst}} = t_{\\mathrm{sv}} - \\delta t_{\\mathrm{sv}}$, avec\n\n$$\\delta t_{\\mathrm{sv}} = b + \\dot{t}\\,\\Delta t + \\delta t_{\\mathrm{rel}}.$$\n\n### 1. Erreurs corrigées et ordre d'application\n\n**Ce que le message permet de corriger :**\n1. le biais d'horloge (terme constant du modèle) ;\n2. la dérive (terme linéaire en $\\Delta t$) ;\n3. la correction relativitaire (liée à l'excentricité de l'orbite) ;\n4. le délai de groupe diffusé, pour la voie de modulation concernée ;\n5. le décalage d'échelle système → UTC.\n\n**Ordre approximatif :**\n1. Construire la correction d'horloge $b + \\dot{t}\\,\\Delta t + \\delta t_{\\mathrm{rel}}$ pour passer de $t_{\\mathrm{sv}}$ à $t_{\\mathrm{syst}}$ (le terme relativitaire dépend de la position sur l'orbite : il suppose une éphéméride correcte).\n2. Appliquer le délai de groupe à la bonne voie (monofréquence ou bifréquence), généralement en même temps que la formation de la pseudodistance.\n3. Convertir l'échelle vers UTC avec $+18\\,\\mathrm{s}$ pour l'affichage civil, seulement après avoir le temps du système.\n\n**Ordres de grandeur si l'on omet chaque terme :**\n- biais : $7{,}4\\,\\mu\\mathrm{s} \\times c \\approx 2{,}2\\,\\mathrm{km}$ (« plus de deux kilomètres » dans le chapitre) ;\n- dérive sur 2 h : $1{,}8\\times10^{-10} \\times 7200 = 1{,}296\\,\\mu\\mathrm{s}$, soit $\\approx 390\\,\\mathrm{m}$ (ordre de grandeur du chapitre) ;\n- relativité : $21\\,\\mathrm{ns} \\approx 6{,}3\\,\\mathrm{m}$ ;\n- délai de groupe : $2{,}4\\,\\mathrm{ns} \\approx 0{,}7\\,\\mathrm{m}$ ;\n- décalage d'échelle : $18\\,\\mathrm{s}$ pour l'affichage — une erreur d'échelle ne se rattrape pas en améliorant la trilatération.\n\n### 2. Erreurs non corrigées par le message\n\nMême si tous les chiffres sont exacts, le message ne corrige ni :\n- le retard ionosphérique ;\n- le retard troposphérique ;\n- les réflexions multiples (multipath) ;\n- l'horloge du récepteur ;\n- la qualité de l'éphéméride (qui, en cascade, dégrade la correction relativitaire elle-même) ;\n- un éventuel mélange mal annoncé entre deux constellations ;\n- une mauvaise compréhension de l'échelle civile lors de l'affichage.\n\nIl reste en outre un résidu du modèle d'horloge : quelques nanosecondes, quelques dizaines de centimètres au plus, auxquelles s'ajoutent les autres erreurs du budget.\n\n### 3. Signification de « indice de données âgé de 110 min »\n\nLes paramètres sont estimés au sol à partir d'observations passées, puis extrapolés jusqu'à leur prochaine actualisation. Un paramètre âgé de 110 min n'est pas faux : il est moins bien garanti. L'incertitude croît avec l'âge parce que l'horloge du satellite vieillit, dérive et réagit aux variations thermiques entre deux remontées de données. Il faut donc examiner les indices de données, les fenêtres d'ajustement et les horodatages d'émission ; au besoin, préférer des produits de précision ou des corrections transmises en temps quasi réel plutôt que les seuls paramètres diffusés.\n\n### 4. Heure UTC à afficher (avant les corrections de propagation)\n\n**Étape 1 — correction d'horloge :**\n\n$$\\delta t_{\\mathrm{sv}} = -7{,}4\\,\\mu\\mathrm{s} + (1{,}8\\times10^{-10})(7200\\,\\mathrm{s}) + 21\\,\\mathrm{ns}$$\n\n$$\\delta t_{\\mathrm{sv}} = -7400\\,\\mathrm{ns} + 1296\\,\\mathrm{ns} + 21\\,\\mathrm{ns} = -6083\\,\\mathrm{ns} = -6{,}083\\,\\mu\\mathrm{s}.$$\n\n**Étape 2 — temps du système (attention au signe : $t_{\\mathrm{syst}} = t_{\\mathrm{sv}} - \\delta t_{\\mathrm{sv}}$) :**\n\n$$t_{\\mathrm{syst}} = 18{,}000\\,000\\,\\mathrm{s} - (-0{,}000\\,006\\,083\\,\\mathrm{s}) = 18{,}000\\,006\\,083\\,\\mathrm{s}.$$\n\n**Étape 3 — conversion système → UTC ($t_{\\mathrm{UTC}} = t_{\\mathrm{syst}} - 18\\,\\mathrm{s}$) :**\n\n$$t_{\\mathrm{UTC}} = 18{,}000\\,006\\,083\\,\\mathrm{s} - 18\\,\\mathrm{s} = 0{,}000\\,006\\,083\\,\\mathrm{s}.$$\n\n**Résultat final :**\n\n$$\\boxed{t_{\\mathrm{UTC}} = 04^{\\mathrm{h}}\\,12^{\\mathrm{min}}\\,00{,}000\\,006\\,083^{\\mathrm{s}}}$$\n\nsoit $6{,}083\\,\\mathrm{ns}$ après $04^{\\mathrm{h}}\\,12^{\\mathrm{min}}\\,00^{\\mathrm{s}}$ ; les autres corrections de propagation ne sont pas encore appliquées.\n\n### 5. Deuxième récepteur : écart de 3 ns\n\n**Non**, il ne faut pas en conclure qu'un des deux récepteurs est en panne.\n\n- $3\\,\\mathrm{ns} \\times c \\approx 0{,}9\\,\\mathrm{m}$ de trajet lumineux : c'est un écart de l'ordre de grandeur des résidus de modèle, pas une anomalie.\n- Chaque constellation maintient son propre temps de système : certains systèmes appliquent les secondes intercalaires, d'autres introduisent des décalages propres, d'autres encore fournissent des paramètres de conversion entre échelles. Des décalages inter-systèmes de l'ordre de la nanoseconde sont donc attendus et documentés.\n- Le récepteur doit lire quelle échelle il utilise et quelle traduction appliquer : l'écart apparent peut venir de la conversion d'échelle, pas de l'horloge.\n- On ne soupçonne un dysfonctionnement que si l'écart est inexplicable, dépasse les écarts inter-systèmes publiés et leurs tolérances, ou croît de façon systématique.\n\n### Conclusion prudente\n\nUn correctif bien appliqué réduit une incertitude documentée ; il ne transforme pas un message en vérité. Le correctif est une promesse datée : il dit « ceci était conforme à tel modèle, pour tel signal, jusqu'à telle limite ». Une institution sérieuse ne promet pas l'absence d'erreur, elle documente l'erreur qu'elle sait mesurer.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1.8e-10*7200*1e9",
+     "valeur": "1296",
+     "ok": true,
+     "calcule": "1296"
+    },
+    {
+     "expression": "-7400+1296+21",
+     "valeur": "-6083",
+     "ok": true,
+     "calcule": "-6083"
+    },
+    {
+     "expression": "18.000006083-18",
+     "valeur": "0.000006083",
+     "ok": true,
+     "calcule": "6.083e-06"
+    },
+    {
+     "expression": "3e-9*3e8",
+     "valeur": "0.9",
+     "ok": true,
+     "calcule": "0.9"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Compilation logique à précision bornée",
+   "corrige": "**Exercice 1 : Compilation logique à précision bornée**\n\n**Objectif :** Trouver les poids et le seuil pour NAND, NOR et l'Implication, avec $|w_i| \\le 2$.\n\n**1. Porte NAND (NON-ET)**\nLa fonction NAND vaut 0 seulement si $x_1 = 1$ et $x_2 = 1$, et 1 sinon.\n- Poids : $w_1 = -1$, $w_2 = -1$.\n- Seuil : $\\theta = -1$.\n*Vérification :*\n- $(0,0) \\to 0 \\ge -1$ (Vrai, sortie 1)\n- $(0,1) \\to -1 \\ge -1$ (Vrai, sortie 1)\n- $(1,0) \\to -1 \\ge -1$ (Vrai, sortie 1)\n- $(1,1) \\to -2 \\ge -1$ (Faux, sortie 0)\nLes poids sont bien des entiers de valeur absolue $\\le 2$.\n\n**2. Porte NOR (NON-OU)**\nLa fonction NOR vaut 1 seulement si $x_1 = 0$ et $x_2 = 0$.\n- Poids : $w_1 = -1$, $w_2 = -1$.\n- Seuil : $\\theta = 0$.\n*Vérification :*\n- $(0,0) \\to 0 \\ge 0$ (Vrai, sortie 1)\n- $(0,1) \\to -1 \\ge 0$ (Faux, sortie 0)\n- $(1,0) \\to -1 \\ge 0$ (Faux, sortie 0)\n- $(1,1) \\to -2 \\ge 0$ (Faux, sortie 0)\nCondition de précision respectée.\n\n**3. Implication logique ($x_1 \\implies x_2 \\equiv \\neg x_1 \\lor x_2$)**\nTable de vérité : $(0,0)\\to 1$, $(0,1)\\to 1$, $(1,0)\\to 0$, $(1,1)\\to 1$.\nIl faut que la somme soit $\\ge \\theta$ pour les trois premiers cas, et $< \\theta$ pour $(1,0)$.\n- Poids : $w_1 = -1$, $w_2 = 1$.\n- Seuil : $\\theta = 0$.\n*Vérification :*\n- $(0,0) \\to 0 \\ge 0$ (Vrai, sortie 1)\n- $(0,1) \\to 1 \\ge 0$ (Vrai, sortie 1)\n- $(1,0) \\to -1 \\ge 0$ (Faux, sortie 0)\n- $(1,1) \\to 0 \\ge 0$ (Vrai, sortie 1)\nLa contrainte $|w_i| \\le 2$ est parfaitement respectée.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "-1*1 + -1*1",
+     "valeur": "-2",
+     "ok": true,
+     "calcule": "-2"
+    },
+    {
+     "expression": "-1*0 + -1*1",
+     "valeur": "-1",
+     "ok": true,
+     "calcule": "-1"
+    },
+    {
+     "expression": "-1*1 + 1*1",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "-1*1 + 1*0",
+     "valeur": "-1",
+     "ok": true,
+     "calcule": "-1"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Monotonie et nécessité de l'inhibition",
+   "corrige": "**Exercice 2 : Monotonie et nécessité de l'inhibition**\n\n**1. Preuve que la fonction NON n'est pas monotone**\nRappel : une fonction $f$ est monotone si $x \\le y \\implies f(x) \\le f(y)$.\nPour la fonction NON, $f(x) = 1 - x$. \nPrenons $x = 0$ et $y = 1$. On a bien $x \\le y$ (car $0 \\le 1$).\nCependant, $f(0) = 1$ et $f(1) = 0$. \nOn constate que $f(0) \\not\\le f(1)$ (car $1 \\not\\le 0$). \nLa condition de monotonie est violée. La fonction NON n'est donc pas monotone.\n\n**2. Nécessité de l'inhibition pour la négation**\nD'après le théorème du chapitre, tout neurone à seuil dont tous les poids sont positifs ou nuls ($w_i \\ge 0$) calcule une fonction monotone. \nPar contraposition, pour calculer une fonction non monotone comme le NON, il est strictement impossible d'utiliser uniquement des poids positifs sur les entrées variables. \nIl faut donc briser la monotonie en introduisant : \n- Soit au moins un poids négatif sur une entrée variable ($w_i < 0$).\n- Soit une entrée constante (biais) $x_0 = 1$ avec un poids négatif $w_0 < 0$, ce qui équivaut à un biais négatif.\nC'est la ressource d'inhibition indispensable.\n\n**3. Réduction aux fonctions monotones et exemple**\nSi l'on interdit les poids négatifs et les biais (ou si le biais est positif), alors tous les coefficients effectifs de la somme pondérée sont positifs ou nuls. Le théorème du chapitre s'applique directement : l'ensemble des fonctions calculables se réduit strictement aux fonctions booléennes monotones.\n*Exemple de fonction non monotone incalculable :* La fonction OU-exclusif (XOR). \nPour le XOR, $f(0,1) = 1$ et $f(1,1) = 0$. Or, le vecteur $(0,1) \\le (1,1)$ composante par composante, mais $f(0,1) \\not\\le f(1,1)$. Le XOR n'est pas monotone et ne peut donc pas être calculé par un neurone sans inhibition.",
+   "valide": true,
+   "erreurs": "Raisonnement exact. Nuance à apporter : la conclusion est une inclusion (calculable ⊆ monotones), pas une égalité — pour n ≥ 4, certaines fonctions monotones ne sont pas des fonctions à seuil, donc l'ensemble des fonctions calculables est strictement inclus dans l'ensemble des fonctions monotones.",
+   "controles": [
+    {
+     "expression": "1-0",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "1-1",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "(1-0) - (1-1)",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Argument de comptage et limites de la taille (OUVERT)",
+   "corrige": "# Corrigé de l'Exercice 3 : Argument de comptage et limites de la taille\n\n## Partie 1 : Dénombrement des fonctions booléennes\n\nUne fonction booléenne de $n$ variables est une application $f : \\{0,1\\}^n \\to \\{0,1\\}$.\n\n**Étape 1 : Dénombrer l'ensemble de départ.**\nL'ensemble $\\{0,1\\}^n$ contient tous les vecteurs binaires de longueur $n$. Chacune des $n$ composantes pouvant valoir 0 ou 1, le cardinal de cet ensemble est :\n$$|\\{0,1\\}^n| = 2^n$$\n\n**Étape 2 : Appliquer le principe multiplicatif.**\nPour définir complètement une fonction $f$, il faut spécifier son image $f(x) \\in \\{0,1\\}$ pour chacun des $2^n$ vecteurs d'entrée. Pour chaque vecteur, il y a exactement 2 choix (0 ou 1), et ces choix sont indépendants.\n\nPar le principe multiplicatif, le nombre total de fonctions booléennes distinctes est :\n$$\\underbrace{2 \\times 2 \\times \\cdots \\times 2}_{2^n \\text{ fois}} = 2^{2^n}$$\n\n$$\\boxed{\\text{Il existe } 2^{2^n} \\text{ fonctions booléennes distinctes de } n \\text{ variables.}}$$\n\n**Vérification sur de petites valeurs (sanity check) :**\n- $n = 1$ : $2^{2^1} = 2^2 = 4$ fonctions. Ce sont : la constante 0, la constante 1, l'identité $f(x)=x$, et la négation $f(x)=1-x$. ✓\n- $n = 2$ : $2^{2^2} = 2^4 = 16$ fonctions. On retrouve les 16 portes logiques à 2 entrées (ET, OU, XOR, NAND, NOR, etc.). ✓\n\n---\n\n## Partie 2 : Majoration du nombre de réseaux de taille $s$\n\nNous devons majorer (compter par excès) le nombre de réseaux de neurones à seuil distincts de taille $s$, avec fan-in $\\le n$ et poids/seuils dans $\\{-W, \\dots, W\\}$.\n\n**Étape 1 : Décrire ce qui définit un réseau.**\nUn réseau de taille $s$ est un graphe acyclique de $s$ neurones, numérotés de $1$ à $s$ dans un ordre topologique (chaque neurone ne reçoit des connexions que des entrées du réseau ou de neurones de numéro inférieur). Pour chaque neurone, il faut spécifier trois choses :\n\n**Étape 2 : Compter les choix par neurone.**\n\n*(a) Les entrées (le câblage) :* Le neurone a un fan-in $\\le n$. Chaque entrée peut provenir :\n- de l'une des $n$ variables d'entrée $x_1, \\dots, x_n$,\n- de la sortie de l'un des $s$ neurones du réseau (on compte par excès, sans contrainte topologique),\n- d'une éventuelle constante (1 choix).\n\nSoit au plus $n + s + 1$ sources possibles par entrée. Pour $n$ entrées :\n$$\\text{Choix de câblage} \\le (n + s + 1)^n$$\n\n*(b) Les poids :* Il y a $n$ poids, chacun dans $\\{-W, -W+1, \\dots, W\\}$, soit $2W+1$ valeurs possibles :\n$$\\text{Choix des poids} = (2W + 1)^n$$\n\n*(c) Le seuil :* Un entier dans $\\{-W, \\dots, W\\}$, soit $2W+1$ choix :\n$$\\text{Choix du seuil} = 2W + 1$$\n\n**Étape 3 : Combiner pour un neurone, puis pour $s$ neurones.**\n\nPar neurone : $(n + s + 1)^n \\cdot (2W + 1)^{n+1}$\n\nPour $s$ neurones (choix indépendants, comptage par excès) :\n$$N(s, n, W) \\le \\left[ (n + s + 1)^n \\cdot (2W + 1)^{n+1} \\right]^s$$\n\n**Étape 4 : Simplifier pour obtenir la forme demandée.**\n\n- Si $s \\ge n$ (cas intéressant, sinon le réseau ne peut même pas lire toutes les entrées), alors $n + s + 1 \\le 2s + 1 \\le 3s$. Donc $(n+s+1)^n \\le (3s)^n$.\n- Pour $W \\ge 1$, on a $2W+1 \\le 3W$. Comme $n+1 \\le 2n$ pour $n \\ge 1$, $(3W)^{n+1} \\le (3W)^{2n} = (9W^2)^n$.\n\nEn combinant :\n$$N(s, n, W) \\le \\left[ (3s)^n \\cdot (9W^2)^n \\right]^s = \\left( 27 \\cdot s \\cdot W^2 \\right)^{s \\cdot n}$$\n\nPour obtenir la forme exacte $(c \\cdot s \\cdot W)^{s \\cdot n}$, on peut soit absorber un facteur $W$ dans la constante $c$ (valable si $W$ est borné), soit considérer le seuil comme un $(n+1)$-ième poids et affiner le comptage. Dans tous les cas, la structure est :\n\n$$\\boxed{N(s, n, W) \\le (c \\cdot s \\cdot W)^{s \\cdot n}}$$\n\npour une constante $c$ (par exemple $c = 27$ si l'on accepte une forme en $W^2$, ou une constante plus grande pour linéariser en $W$).\n\n**Remarque pédagogique :** L'essentiel n'est pas la valeur exacte de $c$, mais la *structure* de la borne : elle est de la forme $\\text{polynôme}(s, W)^{s \\cdot n}$, exponentielle en $s \\cdot n$ mais pas en $2^n$.\n\n---\n\n## Partie 3 : Argument de comptage et borne inférieure (CORRIGÉ)\n\n### Raisonnement principal\n\nPour que **toutes** les fonctions booléennes de $n$ variables soient calculables par un réseau de taille $s$ (avec $W$ fixé), il faut que le nombre de réseaux distincts soit au moins égal au nombre de fonctions. Sinon, par le **principe des tiroirs** (argument de diagonalisation), au moins une fonction ne serait calculée par aucun réseau de taille $s$.\n\nLa condition nécessaire est donc :\n$$(c \\cdot s \\cdot W)^{s \\cdot n} \\ge 2^{2^n}$$\n\n### Passage au logarithme\n\nEn prenant le logarithme en base 2 (fonction croissante, l'inégalité est préservée) :\n$$s \\cdot n \\cdot \\log_2(c \\cdot s \\cdot W) \\ge 2^n$$\n\n### Analyse asymptotique pour $W$ fixé\n\nSupposons $W$ fixé (par exemple $W = 1$). Alors $\\log_2(c \\cdot s \\cdot W) = \\log_2(cs) + \\log_2(W)$. Pour $W=1$, cela se réduit à $\\log_2(cs)$.\n\nNous cherchons une **borne inférieure** sur $s$. Procédons par l'absurde en supposant $s$ \"petit\".\n\n**Hypothèse :** Supposons $s \\le \\dfrac{2^n}{n^2}$.\n\nAlors :\n$$\\log_2(cs) \\le \\log_2\\left(c \\cdot \\frac{2^n}{n^2}\\right) = n + \\log_2(c) - 2\\log_2(n)$$\n\nPour $n$ suffisamment grand, $\\log_2(c) - 2\\log_2(n) < 0$, donc :\n$$\\log_2(cs) < n$$\n\nEn réinjectant dans l'inégalité de comptage :\n$$s \\cdot n \\cdot \\log_2(cs) < \\frac{2^n}{n^2} \\cdot n \\cdot n = 2^n$$\n\nOr la condition nécessaire exige $s \\cdot n \\cdot \\log_2(cs) \\ge 2^n$. **Contradiction.**\n\n### Conclusion rigoureuse\n\nPour satisfaire $s \\cdot n \\cdot \\log_2(cs) \\ge 2^n$, il faut nécessairement :\n$$s \\ge \\frac{2^n}{n \\cdot \\log_2(cs)}$$\n\nComme $\\log_2(cs) = O(n)$ pour tout $s$ raisonnable (disons $s \\le 2^n$), on obtient la borne inférieure :\n\n$$\\boxed{s = \\Omega\\left(\\frac{2^n}{n^2}\\right)}$$\n\n### Interprétation\n\nPour $W$ fixé, la **majorité** des fonctions booléennes de $n$ variables exigent une taille $s$ au moins $\\Omega(2^n / n^2)$, c'est-à-dire **exponentielle en $n$** (à facteurs polynomiaux près).\n\n### ⚠️ Note sur l'erreur fréquente (correction du relecteur)\n\nUne première version de ce corrigé concluait à tort $s = O(2^n / n)$. Cette formulation contenait **deux erreurs** :\n\n1. **Mauvais symbole asymptotique :** Il s'agit d'une **borne inférieure**, donc $\\Omega$ (et non $O$, qui désigne une borne supérieure). Écrire $O(2^n/n)$ reviendrait à dire que la taille est *au plus* de cet ordre, ce qui est le contraire de ce qu'on veut prouver.\n\n2. **Dénominateur incorrect :** Le facteur $\\log_2(cs)$ contribue un facteur $n$ supplémentaire au dénominateur. Le calcul correct donne $n \\cdot n = n^2$ au dénominateur, et non $n$ seul.\n\nLa conclusion qualitative (« $s$ au moins exponentielle en $n$ ») restait correcte, mais la formulation asymptotique précise est bien $\\Omega(2^n / n^2)$.\n\n---\n\n## Partie 4 : Ce que l'argument de comptage NE prouve PAS (Question ouverte)\n\n### Ce que l'argument prouve\n\n- Il **existe** des fonctions booléennes qui exigent des réseaux de taille $\\Omega(2^n / n^2)$.\n- En fait, la **majorité** (au sens du dénombrement) des fonctions booléennes sont dans ce cas : les fonctions « faciles » (taille polynomiale) sont statistiquement négligeables.\n\n### Ce que l'argument NE prouve PAS\n\n**1. Il ne donne aucune fonction explicite.**\nL'argument est purement **existentiel** (non constructif). Il montre que les fonctions « dures » sont nombreuses, mais ne permet pas de pointer du doigt une fonction *spécifique* et *naturelle* qui serait difficile. C'est analogue à savoir qu'il existe des nombres transcendants (par cardinalité) sans pouvoir en exhiber un facilement — il a fallu attendre Liouville (1844) pour des exemples constructifs.\n\n**2. Il ne sépare pas les classes de complexité pour des fonctions naturelles.**\nPour des fonctions explicitement définies et computationnellement pertinentes — comme :\n- la fonction de parité : $\\text{PARITY}(x) = \\sum x_i \\bmod 2$,\n- l'addition de deux entiers de $n$ bits,\n- la multiplication,\n- le problème du chemin hamiltonien encodé en booléen,\n\n— l'argument de comptage ne nous dit **rien**. Ces fonctions pourraient toutes être calculables par des réseaux de taille polynomiale, même si la « plupart » des fonctions ne le sont pas.\n\n**3. Il ne donne pas de bornes inférieures explicites.**\nEn complexité des circuits (booléens ou à seuil), prouver des bornes inférieures **explicites** super-polynomiales pour une fonction dans $\\mathsf{NP}$ ou même $\\mathsf{E}$ (temps exponentiel déterministe) reste l'un des **grands problèmes ouverts** de l'informatique théorique. C'est ce qu'on appelle le « mur des bornes inférieures », formalisé par la barrière des *natural proofs* (Razborov–Rudich, 1997).\n\n**4. Il ne dit rien sur la profondeur.**\nL'argument porte sur la taille totale $s$. Il ne permet pas de conclure sur la **profondeur minimale** nécessaire, ni sur les compromis profondeur–largeur (*trade-offs*) qui sont au cœur de l'étude des réseaux profonds (voir chapitre 11 du livre).\n\n### Exemple de réponse modèle\n\n> « L'argument de comptage est non constructif : il prouve que la plupart des fonctions booléennes sont dures à calculer (taille $\\Omega(2^n/n^2)$), mais ne permet pas d'exhiber une seule fonction *naturelle* et *explicite* (comme la parité, l'addition ou la multiplication) pour laquelle on puisse prouver rigoureusement une borne inférieure super-polynomiale sur la taille des circuits à seuil. Trouver de telles bornes explicites reste un problème ouvert majeur en théorie de la complexité, et se heurte notamment à la barrière des *natural proofs*. »\n\n### Critères d'une bonne réponse\n\n| Critère | Indispensable | Bonus |\n|---|---|---|\n| Mentionner le caractère **non constructif** (existentiel vs. explicite) | ✓ | |\n| Citer au moins un exemple de **fonction naturelle** (parité, addition, etc.) | ✓ | |\n| Évoquer le fait que les **bornes inférieures explicites** sont un problème ouvert | ✓ | |\n| Mentionner la barrière des *natural proofs* ou le lien avec $\\mathsf{P}$ vs $\\mathsf{NP}$ | | ✓ |\n| Distinguer profondeur et taille | | ✓ |",
+   "valide": true,
+   "erreurs": "Aucune erreur de calcul ni de raisonnement dans les parties essentielles : dénombrement 2^{2^n} correct, borne de comptage (27·s·W²)^{s·n} correctement majorée et réductible à (c·s·W)^{s·n} pour W fixé, passage au log et contradiction pour s ≤ 2^n/n² valides, conclusion Ω(2^n/n²) justifiée (correcte pour fan-in n ; la note sur l'« erreur fréquente » est elle-même juste), et question ouverte conforme à l'énoncé et au chapitre. Trois réserves mineures de formulation : (1) l'affirmation « si s < n le réseau ne peut pas lire toutes les entrées » est fausse (un seul neurone à fan-in n lit les n entrées) ; l'hypothèse s ≥ n n'est qu'un artifice de simplification, inutile car le cas intéressant a s exponentiel ; (2) l'absorption du W² dans la constante c est maladroite (« c = 27 si l'on accepte une forme en W² » est incohérent : (27·s·W²)^{s·n} ≠ (27·s·W)^{s·n}) — sans conséquence puisque W est fixé en partie 3 ; (3) la « Note sur l'erreur fréquente » (méta-commentaire sur une version antérieure) est étrangère au corrigé proprement dit. Pédagogie globalement suffisante.",
+   "controles": [
+    {
+     "expression": "2^(2^1)",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "2^(2^2)",
+     "valeur": "16",
+     "ok": true,
+     "calcule": "16"
+    },
+    {
+     "expression": "256/64*8*8",
+     "valeur": "256",
+     "ok": true,
+     "calcule": "256"
+    },
+    {
+     "expression": "3^3",
+     "valeur": "27",
+     "ok": true,
+     "calcule": "27"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Absorption du seuil et coût en précision",
+   "corrige": "**Exercice 4 : Absorption du seuil et coût en précision**\n\n**1. Traduction exacte vers la forme avec biais**\nLa forme avec seuil est : $\\sum_{i=1}^n w_i x_i \\ge \\theta$.\nOn introduit une entrée artificielle constante $x_0 = 1$. \nL'inéquation devient : $\\sum_{i=1}^n w_i x_i + w_0 x_0 \\ge 0$.\nPour que les deux conditions soient strictement équivalentes, il faut que $w_0 x_0 = -\\theta$. \nPuisque $x_0 = 1$, on pose **$w_0 = -\\theta$**. \nLe nouveau vecteur de poids est $(w_0, w_1, \\dots, w_n)$ et le nouveau seuil est $0$.\n\n**2. Chiffrage du coût sur les trois compteurs**\n- **Nouveau fan-in :** Le fan-in passe de $n$ à $n+1$. L'ajout de l'entrée constante $x_0$ coûte un fil de câblage supplémentaire (ressource spatiale).\n- **Magnitude maximale des poids :** La nouvelle magnitude est $\\max(\\max_i |w_i|, |w_0|) = \\max(\\max_i |w_i|, |\\theta|)$. \n*Exemple numérique :* Si initialement $w_i \\in \\{-1, 1\\}$ (magnitude 1) et $\\theta = 2^n$, la magnitude des poids explose de $1$ à $2^n$. Le compteur de précision passe de $O(1)$ bit à $n$ bits.\n\n**3. Conclusion sur l'équivalence des formalismes**\nD'un point de vue purement mathématique (fonction calculée), les deux formalismes sont strictement équivalents. \nCependant, du point de vue de la **comptabilité des ressources matérielles** (la machine), ils **ne sont pas équivalents**. \nAbsorber le seuil dans le biais n'est pas une opération gratuite : elle déplace le coût du compteur « seuil » (qui peut être géré par un comparateur analogique simple) vers le compteur « magnitude des poids » (qui exige de la mémoire statique de haute précision). C'est une traduction qui échange une ressource d'activation contre une ressource de précision et d'espace (fan-in).",
+   "valide": true,
+   "erreurs": "Presque exact. Imprécision mineure : |w0| = 2^n nécessite n+1 bits (floor(log2(2^n))+1), pas n bits — l'ordre de grandeur O(n) est juste.",
+   "controles": [
+    {
+     "expression": "2^4",
+     "valeur": "16",
+     "ok": true,
+     "calcule": "16"
+    },
+    {
+     "expression": "4+1",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "2^10",
+     "valeur": "1024",
+     "ok": true,
+     "calcule": "1024"
+    },
+    {
+     "expression": "log2(16)+1",
+     "valeur": "5",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

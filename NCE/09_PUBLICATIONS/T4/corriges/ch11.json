@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dents de scie et vérification manuelle",
+   "corrige": "**1. Étape d'hérédité de la récurrence**\n\nSupposons la propriété vraie au rang $k$ : la fonction $t^{\\circ k}$ possède $2^k$ morceaux affines sur $[0,1]$, et chaque morceau est une bijection affine de son sous-intervalle de définition $I_j$ vers $[0,1]$.\nConsidérons l'un de ces morceaux sur $I_j$. La fonction $t^{\\circ k}$ y est de la forme $y = \\alpha x + \\beta$, avec $\\alpha = \\pm 2^k$. Puisqu'elle est bijective vers $[0,1]$, elle prend toutes les valeurs de $0$ à $1$.\nLa fonction $t(y)$ possède un unique point de cassure en $y = \\frac{1}{2}$, qui divise $[0,1]$ en deux morceaux affines :\n- Pour $y \\in [0, \\frac{1}{2}]$, $t(y) = 2y$.\n- Pour $y \\in [\\frac{1}{2}, 1]$, $t(y) = 2 - 2y$.\n\nL'antécédent de $y = \\frac{1}{2}$ par $t^{\\circ k}$ sur $I_j$ est un point unique $x^* \\in I_j$ (car $t^{\\circ k}$ est bijective sur $I_j$). Ce point $x^*$ divise $I_j$ en deux sous-intervalles.\n- Sur le premier sous-intervalle, $t^{\\circ k}(x) \\in [0, \\frac{1}{2}]$, donc $t(t^{\\circ k}(x)) = 2 t^{\\circ k}(x)$. La pente devient $2 \\times (\\pm 2^k) = \\pm 2^{k+1}$.\n- Sur le second sous-intervalle, $t^{\\circ k}(x) \\in [\\frac{1}{2}, 1]$, donc $t(t^{\\circ k}(x)) = 2 - 2 t^{\\circ k}(x)$. La pente devient $-2 \\times (\\pm 2^k) = \\mp 2^{k+1}$.\n\nAinsi, chaque morceau affine de $t^{\\circ k}$ engendre exactement deux morceaux affines pour $t^{\\circ (k+1)}$. Le nombre total de morceaux est donc multiplié par deux, passant de $2^k$ à $2 \\times 2^k = 2^{k+1}$.\n\n**2. Vérification pour $k=3$**\n\nD'après le lemme, les points de cassure de $t^{\\circ k}$ sont les rationnels de la forme $\\frac{j}{2^k}$ pour $j \\in \\{0, 1, \\dots, 2^k\\}$.\nPour $k=3$, les points de cassure sur $[0,1]$ sont les $\\frac{j}{8}$ pour $j \\in \\{0, 1, 2, 3, 4, 5, 6, 7, 8\\}$.\nLes points de cassure *internes* à $[0,1]$ sont donc au nombre de $7$ :\n$$ \\frac{1}{8}, \\frac{2}{8}, \\frac{3}{8}, \\frac{4}{8}, \\frac{5}{8}, \\frac{6}{8}, \\frac{7}{8} $$\nCes $7$ points divisent l'intervalle $[0,1]$ en exactement $8$ sous-intervalles ouverts. Sur chacun de ces sous-intervalles, la fonction est affine. Il y a donc bien $2^3 = 8$ morceaux affines.\n\nSur chaque morceau, la fonction est une bijection vers $[0,1]$ (elle monte de $0$ à $1$ ou descend de $1$ à $0$). Par le théorème des valeurs intermédiaires (et par stricte monotonie sur chaque morceau), elle traverse le niveau $y = \\frac{1}{2}$ exactement une fois.\nLes abscisses de ces traversées sont les milieux des sous-intervalles :\n$$ \\frac{1}{16}, \\frac{3}{16}, \\frac{5}{16}, \\frac{7}{16}, \\frac{9}{16}, \\frac{11}{16}, \\frac{13}{16}, \\frac{15}{16} $$\nOn compte bien $8$ traversées du niveau $\\frac{1}{2}$, ce qui confirme le lemme pour $k=3$.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2^3",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "2^3-1",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "(0+1/8)/2",
+     "valeur": "0.0625",
+     "ok": true,
+     "calcule": "0.0625"
+    },
+    {
+     "expression": "(15/16-1/16)/(2/16)+1",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    }
+   ]
+  }
+ ]
+}

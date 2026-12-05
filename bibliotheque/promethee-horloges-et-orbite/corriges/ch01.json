@@ -1,0 +1,64 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Estimer la distance parcourue par la lumière",
+   "corrige": "**Corrigé détaillé**\n\n**1. Rappel de la formule et des constantes**\nLa relation fondamentale liant la distance $d$, la vitesse de la lumière $c$ et l'intervalle de temps $\\Delta t$ est :\n$$d = c\\,\\Delta t$$\nOn utilise la valeur approchée fournie : $c \\approx 3\\times10^8\\ \\mathrm{m\\,s^{-1}}$.\n\n**2. Calculs étape par étape**\nAvant de multiplier, il faut convertir chaque durée en secondes (l'unité du système international qui correspond à $c$).\n\n*   **Pour $1\\ \\mathrm{ns}$ (nanoseconde) :**\n    Le préfixe « nano » signifie $10^{-9}$. Donc $\\Delta t = 10^{-9}\\ \\mathrm{s}$.\n    $$d = 3\\times10^8 \\times 10^{-9} = 3\\times10^{-1}\\ \\mathrm{m} = 0{,}3\\ \\mathrm{m}$$\n    *La lumière parcourt 30 centimètres.*\n\n*   **Pour $1\\ \\mu\\mathrm{s}$ (microseconde) :**\n    Le préfixe « micro » signifie $10^{-6}$. Donc $\\Delta t = 10^{-6}\\ \\mathrm{s}$.\n    $$d = 3\\times10^8 \\times 10^{-6} = 3\\times10^{2}\\ \\mathrm{m} = 300\\ \\mathrm{m}$$\n    *La lumière parcourt 300 mètres.*\n\n*   **Pour $1\\ \\mathrm{ms}$ (milliseconde) :**\n    Le préfixe « milli » signifie $10^{-3}$. Donc $\\Delta t = 10^{-3}\\ \\mathrm{s}$.\n    $$d = 3\\times10^8 \\times 10^{-3} = 3\\times10^{5}\\ \\mathrm{m} = 300\\,000\\ \\mathrm{m} = 300\\ \\mathrm{km}$$\n    *La lumière parcourt 300 kilomètres.*\n\n**3. Commentaire sur les ordres de grandeur et la proportionnalité**\n*   **Association des échelles :**\n    *   $0{,}3\\ \\mathrm{m}$ (1 ns) correspond à l'échelle de la *précision visée* pour des applications exigeantes (agriculture, topographie). C'est la longueur d'une règle d'écolier.\n    *   $300\\ \\mathrm{m}$ (1 $\\mu$s) correspond à l'échelle des *retards atmosphériques mal corrigés* (ionosphère, troposphère). C'est la longueur de trois terrains de football.\n    *   $300\\ \\mathrm{km}$ (1 ms) correspond à une *négligence grossière* sur le temps de vol. C'est la distance entre deux grandes villes régionales.\n\n*   **Régularité et linéarité :**\n    On constate que multiplier la durée par $1000$ (passer de ns à $\\mu$s, puis de $\\mu$s à ms) multiplie exactement la distance par $1000$. Cette régularité vient du fait que la relation $d = c\\,\\Delta t$ est strictement linéaire (proportionnelle).\n\n*   **Utilité et danger :**\n    Cette linéarité rend la traduction entre temps et espace extrêmement *utile* : elle offre un pont direct et facile à calculer entre ce que le récepteur mesure (un décalage temporel) et ce que l'utilisateur cherche (une distance spatiale). \n    Cependant, elle est *dangereuse* car elle ne pardonne aucune approximation : une toute petite erreur de datation, qui semblerait insignifiante à l'échelle humaine (comme 10 ns, soit un centième de microseconde), se retrouve multipliée par $c$ et se transforme immédiatement en une erreur spatiale de 3 mètres. La dette de temps se rembourse toujours au prix fort.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3e8*1e-9",
+     "valeur": "0.3",
+     "ok": true,
+     "calcule": "0.3"
+    },
+    {
+     "expression": "3e8*1e-6",
+     "valeur": "300",
+     "ok": true,
+     "calcule": "300"
+    },
+    {
+     "expression": "3e8*1e-3",
+     "valeur": "300000",
+     "ok": true,
+     "calcule": "300000"
+    },
+    {
+     "expression": "3e8*10e-9",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Dessiner la chaîne et repérer l'incertitude",
+   "corrige": "**Démarche attendue et description du schéma**\n\nCet exercice est une modélisation conceptuelle. Il ne s'agit pas d'inventer des mesures, mais de structurer la chaîne de traitement du signal et d'y localiser les vulnérabilités (les dettes de temps).\n\n**1. Tracé de la chaîne et identification des incertitudes**\nLe schéma doit faire apparaître quatre blocs successifs, avec les sources d'erreurs suivantes :\n\n*   **Émission :** Le satellite date le message et le diffuse.\n    *   *Incertitudes :* L'horloge atomique embarquée peut subir une légère dérive ou un saut de phase. L'électronique de bord (modulateur, antenne) introduit un délai instrumental (quelques nanosecondes) qui doit être calibré.\n*   **Propagation :** L'onde traverse l'espace et l'atmosphère.\n    *   *Incertitudes :* Le signal est ralenti par les électrons de l'ionosphère et la vapeur d'eau de la troposphère. Des réflexions sur le sol ou les bâtiments créent des multitrajets qui brouillent l'instant de réception.\n*   **Réception :** L'antenne et le récepteur captent l'onde.\n    *   *Incertitudes :* Le bruit thermique de l'électronique, le délai dans le câble d'antenne, et la dérive de l'oscillateur local (quartz) face aux variations de température.\n*   **Calcul :** Le récepteur résout le système d'équations.\n    *   *Incertitudes :* La mauvaise géométrie des satellites visibles (DOP élevé) amplifie les erreurs de mesure. Les éphémérides reçues peuvent être légèrement imprécises.\n\n**2. Placement des trois horloges**\nL'étudiant doit faire intervenir les trois rôles du temps définis dans le chapitre :\n*   **L'horloge rapportée :** Elle se situe au niveau de l'*Émission*. C'est l'heure déclarée par le satellite dans son message, accompagnée de ses paramètres de correction.\n*   **L'horloge locale :** Elle se situe au niveau de la *Réception*. C'est le quartz du récepteur qui constate l'arrivée du signal et fournit le tempo de la mesure.\n*   **L'horloge commune :** Elle n'est pas un bloc physique de la chaîne, mais l'arrière-plan (le temps du système). Elle relie l'émission et la réception : c'est l'échelle de référence sur laquelle l'horloge rapportée est corrigée et sur laquelle l'horloge locale cherche à se synchroniser lors du *Calcul*.\n\n**3. Exemple de réponse modèle pour le maillon fragile et la phrase de non-promesse**\n*   *Maillon fragile entouré :* La **Propagation** (plus précisément le retard ionosphérique, très dépendant de l'activité solaire et de l'élévation du satellite).\n*   *Phrase de non-promesse (respectant les régimes de confiance du chapitre) :* « Avec une mesure dual-fréquence permettant de s'affranchir de l'effet ionosphérique, l'écart résiduel sur le retard reste de l'ordre de quelques nanosecondes, soit environ un mètre ; sans cette condition, en simple fréquence lors d'une perturbation solaire, je ne sais pas le dire avec certitude, l'erreur pouvant dépasser la dizaine de mètres. »\n\n**Critères d'une bonne réponse**\n1.  **Exhaustivité et ordre :** Les 4 blocs sont présents et correctement ordonnés.\n2.  **Pertinence des incertitudes :** Les erreurs citées sont physiques et cohérentes avec le chapitre (on parle de retards, de dérives, de délais, et non de pannes totales).\n3.  **Compréhension des horloges :** L'étudiant a bien saisi que l'horloge commune n'est pas un objet local, mais une convention partagée, et que l'horloge rapportée est une donnée qui voyage.\n4.  **Humilité épistémique :** La phrase finale refuse la certitude absolue (pas de promesse) et conditionne la précision à une hypothèse technique claire, illustrant parfaitement la notion de « régime de confiance ».",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3e8*1e-9",
+     "valeur": "0.3",
+     "ok": true,
+     "calcule": "0.3"
+    },
+    {
+     "expression": "3e8*3e-9",
+     "valeur": "0.9",
+     "ok": true,
+     "calcule": "0.9"
+    },
+    {
+     "expression": "3e8*3.3e-8",
+     "valeur": "9.9",
+     "ok": true,
+     "calcule": "9.9"
+    }
+   ]
+  }
+ ]
+}

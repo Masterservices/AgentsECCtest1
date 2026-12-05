@@ -1,0 +1,97 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dérive de position en 60 s",
+   "corrige": "**Exercice 1 — Dérive de position en 60 s**\n\n---\n\n### Question 1 — Erreur d'attitude après 60 s\n\nOn convertit d'abord le biais gyroscope en unités SI. Un biais de $20\\ ^\\circ/\\mathrm{h}$ vaut :\n\n$$b_g = 20 \\times \\frac{\\pi/180}{3600} = 20 \\times 4{,}848\\times10^{-6} \\approx 9{,}70\\times10^{-5}\\ \\mathrm{rad/s}.$$\n\nComme le biais est supposé constant, l'erreur d'angle s'obtient par intégration simple :\n\n$$\\delta\\theta(t) = b_g \\, t.$$\n\nÀ $t = 60\\ \\mathrm{s}$ :\n\n$$\\delta\\theta(60) = 9{,}70\\times10^{-5} \\times 60 = 5{,}82\\times10^{-3}\\ \\mathrm{rad} \\approx 0{,}333^\\circ.$$\n\n**Vérification rapide** : $20\\ ^\\circ/\\mathrm{h} \\times (1/60)\\ \\mathrm{h} = 0{,}333^\\circ$. Le résultat est cohérent.\n\n---\n\n### Question 2 — Erreur de position horizontale (formule imposée)\n\nL'énoncé demande d'appliquer la formule approchée :\n\n$$e_p \\approx \\frac{1}{6}\\,g\\,b_g\\,t^3.$$\n\nApplication numérique :\n\n$$e_p \\approx \\frac{1}{6} \\times 9{,}81 \\times 9{,}70\\times10^{-5} \\times 60^3.$$\n\nOr $60^3 = 216\\,000$, donc :\n\n$$e_p \\approx \\frac{1}{6} \\times 9{,}81 \\times 9{,}70\\times10^{-5} \\times 2{,}16\\times10^5 \\approx 34{,}2\\ \\mathrm{m}.$$\n\n> **⚠️ Mise en garde physique importante**\n> \n> L'énoncé impose cette formule, mais il faut comprendre **pourquoi elle est ici mécaniquement inapplicable au pied de la lettre**. La formule $e_p = \\tfrac{1}{6}\\,g\\,b_g\\,t^3$ décrit l'erreur horizontale produite par un biais sur un axe de **tangage ou de roulis** : une rotation erronée autour d'un axe horizontal fait « fuiter » la gravité dans le plan horizontal sous la forme d'une fausse accélération $g\\,\\delta\\theta(t) = g\\,b_g\\,t$, que l'on intègre deux fois pour obtenir le terme cubique.\n> \n> Or l'énoncé place le biais sur l'axe de **lacet** (rotation autour de $z$, vertical). Une telle rotation **ne modifie pas la projection du vecteur gravité** : $\\mathbf g$ reste aligné avec l'axe $z$ du véhicule, et aucune fausse accélération horizontale n'apparaît. Pour un engin **immobile et à niveau**, un biais de lacet pur ne crée donc **aucune erreur de position horizontale** — il ne crée qu'une erreur d'orientation du cap (l'engin « croit » tourner alors qu'il est immobile).\n> \n> La formule n'aurait de sens que si :\n> - le biais portait sur un axe horizontal (tangage ou roulis), ou\n> - le véhicule était en mouvement (le biais de lacet fait alors tourner le vecteur vitesse estimée, ce qui crée une erreur de position différente, proportionnelle à la vitesse et non à $g$).\n> \n> Le calcul demandé est donc **un exercice d'application numérique** de la formule, mais l'interprétation physique correcte, pour un drone immobile avec un biais de lacet seul, est : $e_p = 0$.\n\n---\n\n### Question 3 — Centrale de navigation à $0{,}05\\ ^\\circ/\\mathrm{h}$\n\nLe rapport des biais est :\n\n$$\\frac{b_g^{\\text{drone}}}{b_g^{\\text{nav}}} = \\frac{20}{0{,}05} = 400.$$\n\nComme $e_p$ est proportionnel à $b_g$ dans la formule, l'erreur est divisée par 400 :\n\n$$e_p^{\\text{nav}} = \\frac{34{,}2}{400} \\approx 0{,}0855\\ \\mathrm{m} \\approx 8{,}6\\ \\mathrm{cm}.$$\n\n**Commentaire.** Le gain de près de **deux ordres de grandeur** sur l'erreur traduit directement le saut de classe de performance : passer d'une IMU « grand public / drone » à une IMU de classe navigation transforme une dérive de plusieurs dizaines de mètres en une dérive de quelques centimètres sur une minute. C'est exactement ce qui distingue une centrale qui a besoin d'un GNSS permanent d'une centrale capable de navigation autonome pendant plusieurs minutes. \n\nLa même mise en garde physique s'applique : pour un biais de lacet pur et un engin immobile, l'erreur de position réelle est nulle dans les deux cas ; c'est sur les axes de tangage/roulis (ou en mouvement) que l'écart de grade révèle toute son importance.\n\n---\n\n### Résumé des résultats\n\n| Grandeur | Drone ($20\\ ^\\circ/\\mathrm{h}$) | Navigation ($0{,}05\\ ^\\circ/\\mathrm{h}$) |\n|---|---|---|\n| Biais $b_g$ (rad/s) | $9{,}70\\times10^{-5}$ | $2{,}42\\times10^{-7}$ |\n| Erreur d'attitude à 60 s | $0{,}333^\\circ$ | $8{,}3\\times10^{-4\\circ}$ |\n| $e_p$ par la formule imposée | $34{,}2\\ \\mathrm{m}$ | $8{,}6\\ \\mathrm{cm}$ |\n| $e_p$ réel (lacet pur, immobile) | $0$ | $0$ |",
+   "valide": true,
+   "erreurs": "Calculs exacts et raisonnement physique correct (le commentaire sur le biais de lacet pur, qui ne fuit pas la gravité, est juste et bien pédagogique). Deux détails mineurs : 400× correspond à 2,6 ordres de grandeur (« près de deux ordres » sous-estime légèrement), et (1/6)*9.81*9,70e-5*216000 donne 34,26 (arrondi à 34,3 ; le 34,2 annoncé suppose un biais plus précis 9,696e-5, incohérence au dernier chiffre seulement).",
+   "controles": [
+    {
+     "expression": "20*3.14159265/180/3600",
+     "valeur": "9.70e-5",
+     "ok": true,
+     "calcule": "9.69627e-05"
+    },
+    {
+     "expression": "20/60",
+     "valeur": "0.333",
+     "ok": true,
+     "calcule": "0.333333"
+    },
+    {
+     "expression": "9.81*9.70e-5*216000/6",
+     "valeur": "34.2",
+     "ok": true,
+     "calcule": "34.2565"
+    },
+    {
+     "expression": "34.2/400",
+     "valeur": "0.0855",
+     "ok": true,
+     "calcule": "0.0855"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Intégration d'un accéléromètre bruité",
+   "corrige": "## Exercice 2 — Intégration d'un accéléromètre bruité\n\n**Données :** $f_s = 100\\,\\mathrm{Hz}$, densité spectrale de bruit $N = 100\\,\\mu g/\\sqrt{\\mathrm{Hz}}$, accéléromètre initialement au repos. Le bruit discret par échantillon a pour écart-type $\\sigma = N\\sqrt{f_s}$.\n\n---\n\n### 1. Script d'intégration sur 60 s\n\nOn convertit d'abord $N$ en $\\mathrm{m/s^2}/\\sqrt{\\mathrm{Hz}}$ :\n\n$$N = 100 \\times 10^{-6} \\times 9{,}81 = 9{,}81 \\times 10^{-4}\\,\\mathrm{m/s^2}/\\sqrt{\\mathrm{Hz}}.$$\n\nL'écart-type par échantillon est :\n\n$$\\sigma = N\\sqrt{f_s} = 9{,}81 \\times 10^{-4} \\times \\sqrt{100} = 9{,}81 \\times 10^{-3}\\,\\mathrm{m/s^2} \\approx 1\\,\\mathrm{mg}.$$\n\n**Script Python minimal (intégration par sommes cumulées, méthode des rectangles) :**\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nfs = 100.0               # Hz\nT  = 60.0                # s\nn  = int(fs * T)\nt  = np.arange(n) / fs\n\nN_density = 100e-6 * 9.81             # m/s^2 / sqrt(Hz)\nsigma     = N_density * np.sqrt(fs)   # écart-type par échantillon\n\n# Accélération : bruit blanc uniquement (capteur au repos, a_true = 0)\na = rng.normal(0.0, sigma, n)\n\n# Intégration : v = somme(a)/fs, p = somme(v)/fs\nv = np.cumsum(a) / fs\np = np.cumsum(v) / fs\n\nplt.figure(figsize=(8, 3.5))\nplt.plot(t, p, lw=0.8)\nplt.xlabel(\"Temps (s)\"); plt.ylabel(\"Position (m)\")\nplt.title(\"Une réalisation : dérive de position par double intégration du bruit\")\nplt.grid(True); plt.tight_layout()\nplt.show()\n```\n\nChaque exécution donne une trajectoire différente, mais toutes présentent une dérive qui s'amplifie avec le temps.\n\n---\n\n### 2. Croissance en $t^{3/2}$ de l'écart-type de $p$\n\n**Analyse théorique.** La vitesse est la somme de $k = f_s t$ variables aléatoires indépendantes centrées, divisée par $f_s$ :\n\n$$v(t) = \\frac{1}{f_s}\\sum_{i=1}^{f_s t} a_i \\quad\\Longrightarrow\\quad \\mathrm{Var}[v(t)] = \\frac{f_s t\\,\\sigma^2}{f_s^2} = \\frac{\\sigma^2 t}{f_s} = N^2 t.$$\n\nDonc $\\sigma_v(t) = N\\sqrt{t}$ : la vitesse dérive comme une marche aléatoire, en $\\sqrt{t}$ (c'est la VRW, *Velocity Random Walk*).\n\nLa position est l'intégrale de la vitesse, qui est elle-même un processus à accroissements corrélés (somme cumulative). Le calcul exact de la variance d'une somme cumulative de marche aléatoire donne, en approximation continue (mouvement brownien $W$) :\n\n$$p(t) = \\int_0^t v(\\tau)\\,d\\tau = N\\int_0^t W(\\tau)\\,d\\tau.$$\n\nLa variance de cette intégrale est connue :\n\n$$\\mathrm{Var}[p(t)] = N^2 \\int_0^t \\int_0^t \\min(u,v)\\,du\\,dv = \\frac{N^2\\,t^3}{3}.$$\n\nD'où :\n\n$$\\boxed{\\sigma_p(t) = \\frac{N}{\\sqrt{3}}\\,t^{3/2}.}$$\n\nLa croissance est bien en **$t^{3/2}$**, et non en $t^2$ (qui serait le cas d'un biais constant). C'est la signature d'un bruit blanc intégré deux fois.\n\n**Vérification numérique sur plusieurs réalisations :**\n\n```python\nM = 500                      # nombre de réalisations\nP = np.zeros((M, n))\nfor k in range(M):\n    a = rng.normal(0.0, sigma, n)\n    v = np.cumsum(a) / fs\n    P[k] = np.cumsum(v) / fs\n\nstd_p = P.std(axis=0)\n\n# Tracé : simulation vs théorie N/sqrt(3) * t^(3/2)\ntheory = (N_density / np.sqrt(3)) * t**1.5\n\nplt.loglog(t[1:], std_p[1:], label=\"Simulation (500 runs)\")\nplt.loglog(t[1:], theory[1:], \"--\", label=r\"$N t^{3/2}/\\sqrt{3}$\")\nplt.xlabel(\"Temps (s)\"); plt.ylabel(r\"$\\sigma_p$ (m)\")\nplt.legend(); plt.grid(True, which=\"both\", ls=\":\")\nplt.title(\"Écart-type de la position : pente 3/2 en log-log\")\nplt.tight_layout(); plt.show()\n```\n\nEn échelle log-log, la pente de la courbe vaut bien $3/2 = 1{,}5$. À $t = 60\\,\\mathrm{s}$, la valeur théorique est :\n\n$$\\sigma_p(60) = \\frac{9{,}81\\times10^{-4}}{\\sqrt{3}} \\times 60^{3/2} \\approx 2{,}6 \\times 10^{-1}\\,\\mathrm{m} \\approx 26\\,\\mathrm{cm}.$$\n\n**Conclusion :** en l'absence de biais, le bruit blanc ne diverge « que » comme $t^{3/2}$. C'est gênant mais pas catastrophique sur une minute.\n\n---\n\n### 3. Ajout d'un biais constant de $1\\,\\mathrm{mg}$\n\nOn ajoute à l'accélération un biais $b_a = 1\\,\\mathrm{mg} = 9{,}81 \\times 10^{-3}\\,\\mathrm{m/s^2}$ :\n\n```python\nb_a = 1e-3 * 9.81            # 1 mg en m/s^2\na   = rng.normal(0.0, sigma, n) + b_a\nv   = np.cumsum(a) / fs\np   = np.cumsum(v) / fs\n```\n\n**Théorie.** La composante déterministe due au biais s'intègre deux fois :\n\n$$v_{\\text{biais}}(t) = b_a\\,t, \\qquad p_{\\text{biais}}(t) = \\frac{1}{2}\\,b_a\\,t^2.$$\n\nÀ $t = 60\\,\\mathrm{s}$ :\n\n$$p_{\\text{biais}}(60) = \\frac{1}{2} \\times 9{,}81\\times10^{-3} \\times 60^2 \\approx 17{,}7\\,\\mathrm{m}.$$\n\n**Comparaison des deux contributions à $t = 60\\,\\mathrm{s}$ :**\n\n| Source | Formule | Valeur |\n|---|---|---|\n| Bruit blanc (écart-type) | $\\dfrac{N}{\\sqrt{3}} t^{3/2}$ | $\\approx 0{,}26\\,\\mathrm{m}$ |\n| Biais de $1\\,\\mathrm{mg}$ | $\\dfrac{1}{2} b_a t^2$ | $\\approx 17{,}7\\,\\mathrm{m}$ |\n\nLe biais domine très largement — d'un facteur $\\approx 70$ — dès la première minute. Sur un log-log de $\\sigma_p(t)$, la pente passe de $3/2$ à $2$ aux temps longs, ce qui est la signature expérimentale classique d'un biais non compensé.\n\n**Leçon pratique.** Sur une centrale grand public, un biais accélérométrique de quelques mg est typique : il interdit toute navigation inertielle pure au-delà de quelques secondes, même si le bruit est excellent. La calibration (mesure au repos prolongée, multi-positions, compensation thermique) est indispensable avant toute intégration longue.",
+   "valide": true,
+   "erreurs": "Rien de faux sur le fond : conversions (9,81e-4 et 9,81e-3 m/s² = 1 mg), démonstration Var[p]=N²t³/3, σ_p(60 s)=0,263 m et p_biais(60 s)=17,66 m sont exacts. Détails mineurs : le rapport 17,66/0,263 ≈ 67 (le corrigé annonce ≈70, tolérable à une figure) ; la vitesse est une marche aléatoire dont les accroissements sont indépendants (valeurs corrélées), l'expression « accroissements corrélés » est maladroite.",
+   "controles": [
+    {
+     "expression": "100e-6*9.81",
+     "valeur": "9.81e-4",
+     "ok": true,
+     "calcule": "0.000981"
+    },
+    {
+     "expression": "100e-6*9.81*sqrt(100)",
+     "valeur": "9.81e-3",
+     "ok": true,
+     "calcule": "0.00981"
+    },
+    {
+     "expression": "9.81e-4/sqrt(3)*60**1.5",
+     "valeur": "0.26",
+     "ok": true,
+     "calcule": "0.26323"
+    },
+    {
+     "expression": "0.5*1e-3*9.81*60**2",
+     "valeur": "17.7",
+     "ok": true,
+     "calcule": "17.658"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Lire une fiche technique",
+   "corrige": "## Exercice 3 — Lire une fiche technique\n\n**Extrait fourni :**\n\n> Gyroscope : stabilité de biais $0{,}5\\,^\\circ/\\mathrm{h}$ ($1\\sigma$, moyennage sur $100\\,\\mathrm{s}$, $25\\,^\\circ\\mathrm{C}$) — ARW $0{,}08\\,^\\circ/\\sqrt{h}$ — gamme $\\pm 300\\,^\\circ/\\mathrm{s}$. Accéléromètres : biais $2\\,\\mathrm{mg}$, bruit $60\\,\\mu g/\\sqrt{\\mathrm{Hz}}$, gamme $\\pm 8\\,g$. Température : $-40$ à $85\\,^\\circ\\mathrm{C}$.\n\n---\n\n### 1. Classement de l'IMU\n\nOn compare chaque paramètre aux plages du tableau du §4.6 :\n\n| Paramètre | Valeur | Plage « Intermédiaire / tactique d'entrée » | Plage « Tactique » |\n|---|---|---|---|\n| Biais gyro | $0{,}5\\,^\\circ/\\mathrm{h}$ | 1 – 10 | **0,1 – 1** ✓ |\n| ARW gyro | $0{,}08\\,^\\circ/\\sqrt{h}$ | 0,1 – 0,5 | **0,03 – 0,1** ✓ |\n| Biais accéléro | $2\\,\\mathrm{mg}$ | **1 – 10** ✓ | 0,1 – 1 |\n| Bruit accéléro | $60\\,\\mu g/\\sqrt{\\mathrm{Hz}}$ | **30 – 100** ✓ | 10 – 30 |\n\n**Analyse.** Les gyroscopes se situent clairement dans la classe **tactique** (biais $0{,}5\\,^\\circ/\\mathrm{h}$ et ARW $0{,}08\\,^\\circ/\\sqrt{h}$ tous deux dans la plage 0,1–1 et 0,03–0,1). Les accéléromètres, en revanche, sont dans la classe **intermédiaire / tactique d'entrée** (biais $2\\,\\mathrm{mg}$ et bruit $60\\,\\mu g/\\sqrt{\\mathrm{Hz}}$).\n\n**Conclusion.** Il s'agit d'une IMU **hybride**, globalement classable comme **tactique d'entrée de gamme** (ou intermédiaire haut de gamme). C'est une architecture courante : on soigne les gyroscopes, qui dominent la dérive de position à moyen terme via le terme cubique $\\frac{1}{6}g\\,b_g\\,t^3$, et on accepte des accéléromètres un peu moins bons, dont la contribution quadratique $\\frac{1}{2}b_a t^2$ reste modeste sur les durées visées (typiquement la minute). Usage typique : robot mobile, AHRS d'UAV, véhicule agricole, guidage court sans GNSS.\n\n*Piège à éviter :* ne pas se fier à l'étiquette unique souvent mise en avant par le fabricant. Lire tous les paramètres, et les conditions de mesure.\n\n---\n\n### 2. Importance de la mention « à $25\\,^\\circ\\mathrm{C}$ »\n\nLa stabilité de biais $0{,}5\\,^\\circ/\\mathrm{h}$ est donnée **à température ambiante fixe**, après stabilisation thermique. Cela signifie :\n\n- La valeur correspond au minimum de la courbe de variance d'Allan, mesurée en environnement contrôlé.\n- Elle **ne reflète pas** le comportement du capteur sur la plage annoncée ($-40$ à $85\\,^\\circ\\mathrm{C}$), qui couvre $125\\,^\\circ\\mathrm{C}$ d'amplitude.\n- En pratique, le biais d'un gyroscope MEMS dépend fortement de la température (module d'Young du silicium, contraintes du boîtier, électronique). Une dérive de $0{,}01\\,^\\circ/\\mathrm{s}/^\\circ\\mathrm{C}$, tout à fait plausible, correspond à $36\\,^\\circ/\\mathrm{h}$ par degré — soit **72 fois** la valeur affichée pour un simple degré d'écart.\n\n**Conséquence opérationnelle :** la valeur à $25\\,^\\circ\\mathrm{C}$ est celle que l'on peut espérer en laboratoire ou en environnement thermorégulé. Dès que la température varie (démarrage à froid, extérieur, dissipation électronique interne), le biais réel peut être très supérieur.\n\n---\n\n### 3. Information manquante pour estimer la dérive sur toute la plage\n\nPour prédire le comportement sur $[-40\\,^\\circ\\mathrm{C};\\,+85\\,^\\circ\\mathrm{C}]$, il manque au minimum :\n\n1. **Le coefficient thermique du biais gyroscope**, noté $\\partial b_g / \\partial T$ en $^\\circ/\\mathrm{h}/^\\circ\\mathrm{C}$ (ou en $^\\circ/\\mathrm{s}/^\\circ\\mathrm{C}$). Idem pour le biais accéléromètre ($\\mathrm{mg}/^\\circ\\mathrm{C}$).\n2. **Le coefficient thermique du facteur d'échelle** (en $\\mathrm{ppm}/^\\circ\\mathrm{C}$), qui dégrade la précision dès que le signal mesuré est non nul.\n3. Idéalement, la **courbe de biais en fonction de la température** (ou les coefficients du polynôme de compensation fourni), car la dépendance n'est pas toujours linéaire — surtout près des extrêmes et lors des transitoires thermiques.\n4. La **valeur maximale** (et non seulement typique) du biais sur toute la plage, qui est la seule utilisable pour un dimensionnement robuste.\n5. L'**hystérésis thermique** (le biais au retour à $25\\,^\\circ\\mathrm{C}$ après un cycle chaud/froid), souvent aussi importante que la dérive elle-même.\n\n**En pratique :** sans ces informations, on ne peut pas dimensionner un filtre de Kalman (qui a besoin d'un modèle stochastique réaliste du biais en fonction de $T$), ni garantir une performance en environnement non contrôlé. Une bonne fiche technique ajoute une section « *over temperature* » avec biais max, dérive max et facteur d'échelle max sur la plage complète — c'est cette section, et non la valeur à $25\\,^\\circ\\mathrm{C}$, qui pilote le choix pour un système embarqué.",
+   "valide": true,
+   "erreurs": "Aucune erreur arithmétique (125 °C, 36 °/h par °C, 72×) et raisonnement correct. Réserve de vérification : les plages attribuées au tableau du §4.6 ne figurent pas dans l'extrait fourni — le classement est cohérent en interne et conforme aux classes usuelles, mais non contrôlable ici ; la valeur 0,01 °/s/°C est explicitement présentée comme hypothèse illustrative, pas comme mesure de fiche, ce qui est acceptable.",
+   "controles": [
+    {
+     "expression": "85-(-40)",
+     "valeur": "125",
+     "ok": true,
+     "calcule": "125"
+    },
+    {
+     "expression": "0.01*3600",
+     "valeur": "36",
+     "ok": true,
+     "calcule": "36"
+    },
+    {
+     "expression": "36/0.5",
+     "valeur": "72",
+     "ok": true,
+     "calcule": "72"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Convertir et justifier",
+   "corrige": "**Étape 1 — Conversion en kelvin**\n\nL'échelle Celsius est une échelle affine ; on passe à l'échelle absolue par le décalage d'origine, sans changer la longueur des pas :\n\n$$T(\\mathrm{K}) = t(\\mathrm{°C}) + 273{,}15$$\n\nPour $t = 20\\ \\mathrm{°C}$ :\n\n$$T = 20 + 273{,}15 = 293{,}15\\ \\mathrm{K}$$\n\nUn kelvin vaut exactement un degré Celsius : l'intervalle est inchangé.\n\n**Étape 2 — Pourquoi le COP de Carnot ne se calcule pas en °C**\n\nLe COP idéal en chauffage s'écrit :\n\n$$COP_{\\text{idéal}} = \\frac{T_{\\text{chaud}}}{T_{\\text{chaud}} - T_{\\text{froid}}}$$\n\n- Le **numérateur** est un **niveau absolu** : il multiplie des températures entre elles via un rapport, il doit donc être exprimé en kelvin (règle du chapitre : *chaque fois qu'on multiplie ou qu'on divise une température, on passe en kelvin*).\n- Le **dénominateur** est un **écart** : une différence de température est identique en °C et en K, on peut donc rester en Celsius dans le dénominateur — mais pour clarté, on convertit tout en kelvin.\n\n**Étape 3 — Application : prélèvement à $-5\\ \\mathrm{°C}$, restitution à $35\\ \\mathrm{°C}$**\n\nNiveaux absolus :\n\n$$T_{\\text{chaud}} = 35 + 273{,}15 = 308{,}15\\ \\mathrm{K}$$\n$$T_{\\text{froid}} = -5 + 273{,}15 = 268{,}15\\ \\mathrm{K}$$\n\nÉcart (identique sur les deux échelles) :\n\n$$\\Delta T = T_{\\text{chaud}} - T_{\\text{froid}} = 308{,}15 - 268{,}15 = 40\\ \\mathrm{K} = 40\\ \\mathrm{°C}$$\n\nCOP idéal en chauffage :\n\n$$COP_{\\text{idéal}} = \\frac{308{,}15}{40} \\approx 7{,}7$$\n\nC'est un plafond théorique : aucune machine réelle ne l'atteint.\n\n**Étape 4 — L'absurdité du calcul en Celsius**\n\nSi l'on écrit naïvement en gardant les chiffres Celsius :\n\n$$COP = \\frac{35}{35 - (-5)} = \\frac{35}{40} = 0{,}875 < 1$$\n\nOn obtiendrait une pompe à chaleur qui chaufferait *moins* qu'une simple résistance électrique — absurde. Le dénominateur est correct (un écart est le même en °C et en K), mais le numérateur est faux : on a divisé un niveau mesuré à partir d'un zéro arbitraire par un intervalle.\n\n**Règle à retenir :** dès qu'on multiplie ou divise une température, on convertit en kelvin ; dès qu'on soustrait deux températures, on peut rester en Celsius. Un rapport de températures n'a de sens que sur une échelle absolue.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "20+273.15",
+     "valeur": "293.15",
+     "ok": true,
+     "calcule": "293.15"
+    },
+    {
+     "expression": "35+273.15",
+     "valeur": "308.15",
+     "ok": true,
+     "calcule": "308.15"
+    },
+    {
+     "expression": "308.15/40",
+     "valeur": "7.7",
+     "ok": true,
+     "calcule": "7.70375"
+    },
+    {
+     "expression": "35/40",
+     "valeur": "0.875",
+     "ok": true,
+     "calcule": "0.875"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Estimer une montée en température",
+   "corrige": "**Étape 1 — Masse d'eau**\n\nUn litre d'eau pèse à peu près un kilogramme :\n\n$$m \\approx 200\\ \\mathrm{kg}$$\n\n**Étape 2 — Écart de température**\n\n$$\\Delta T = 50 - 15 = 35\\ \\mathrm{K}$$\n\nInutile de convertir ici : il s'agit d'une différence, identique en °C et en K.\n\n**Étape 3 — Capacité thermique massique**\n\nD'après le chapitre, pour l'eau aux températures domestiques :\n\n$$c \\approx 4{,}18\\ \\mathrm{kJ/(kg \\cdot K)}$$\n\n**Étape 4 — Chaleur à fournir**\n\n$$Q = m \\cdot c \\cdot \\Delta T = 200 \\times 4{,}18 \\times 35$$\n\n$$Q \\approx 29\\ 260\\ \\mathrm{kJ} \\approx 29\\ \\mathrm{MJ}$$\n\n**Étape 5 — Conversion en kWh**\n\n$1\\ \\mathrm{kWh} = 3600\\ \\mathrm{kJ}$, donc :\n\n$$Q \\approx \\frac{29\\ 260}{3600} \\approx 8{,}1\\ \\mathrm{kWh}$$\n\n**Résultat final :** il faut environ **29 MJ**, soit environ **8,1 kWh**.\n\n**Précision essentielle : s'agit-il d'électricité ?**\n\n**Non.** Ces 8,1 kWh sont de la **chaleur reçue par l'eau**, pas de l'électricité consommée. La consommation électrique dépend :\n- du rendement de la machine (pompe à chaleur, résistance, etc.) ;\n- des pertes vers l'extérieur pendant la montée en température ;\n- de la durée de chauffe (si l'on chauffe progressivement sur plusieurs heures, une partie de l'énergie s'échappe en route).\n\nLe calcul ci-dessus ne détermine donc pas la facture d'électricité. Un ballon réel demande un peu plus d'énergie que ce bilan idéal sans pertes.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "200*4.18*35",
+     "valeur": "29260",
+     "ok": true,
+     "calcule": "29260"
+    },
+    {
+     "expression": "29260/3600",
+     "valeur": "8.1",
+     "ok": true,
+     "calcule": "8.12778"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Classer les modes de transfert",
+   "corrige": "**Rappel des trois grammaires (chapitre) :**\n\n- **Conduction** : transfert par contact, sans déplacement macroscopique de matière (conductivité $\\lambda$).\n- **Convection** : transfert par un fluide en mouvement — naturel (différences de densité) ou forcé (ventilateur, pompe) ; coefficient $h$.\n- **Rayonnement** : transfert par ondes électromagnétiques, sans contact, traverse le vide ; loi $\\Phi = \\varepsilon \\sigma A (T_1^4 - T_2^4)$.\n\n**(1) Main sur une vitre froide**\n\n**Dominante : conduction.** Le contact direct entre la peau et la surface froide établit un flux d'énergie à travers les tissus par conduction. En complément, la main cède aussi un flux de **rayonnement** vers le verre froid, mais le contact est le mécanisme qui domine la sensation d'« entrée » du froid dans la paume.\n\n**(2) Air tiède montant le long d'un radiateur**\n\n**Dominante : convection naturelle.** L'air chauffé au contact du radiateur devient moins dense et monte ; le mouvement naît des seules différences de densité, sans ventilateur ni pompe — définition même de la convection naturelle.\n\n**(3) Chaleur d'un mur ensoleillé sans le toucher**\n\n**Dominante : rayonnement.** Aucun contact et aucun fluide porteur ne sont nécessaires : l'énergie voyage sous forme d'ondes (essentiellement infrarouges) émises par le mur chaud vers la personne. C'est exactement pourquoi la chaleur du Soleil nous atteint à travers le vide.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

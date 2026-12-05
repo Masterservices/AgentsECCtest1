@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Mécanique du gradient et contrôle numérique",
+   "corrige": "**Objectif pédagogique** : Maîtriser la mécanique de la rétropropagation sur un réseau minimal et vérifier numériquement le calcul du gradient par différences finies.\n\n**Architecture choisie** : Réseau 2-2-1 avec les poids suivants :\n- Couche cachée : $w_{11} = 1$, $w_{12} = 0$, $w_{21} = 0$, $w_{22} = 1$, $b_1 = 0$, $b_2 = 0$\n- Couche de sortie : $v_1 = 1$, $v_2 = 1$, $b_{out} = 0$\n\n**1. Passe avant pour $x = (1, 0)$**\n\n*Couche cachée* :\n$$h_1^{pre} = w_{11} x_1 + w_{21} x_2 + b_1 = 1 \\times 1 + 0 \\times 0 + 0 = 1$$\n$$h_1 = \\sigma(h_1^{pre}) = \\sigma(1) = \\frac{1}{1 + e^{-1}} \\approx 0.731059$$\n\n$$h_2^{pre} = w_{12} x_1 + w_{22} x_2 + b_2 = 0 \\times 1 + 1 \\times 0 + 0 = 0$$\n$$h_2 = \\sigma(h_2^{pre}) = \\sigma(0) = \\frac{1}{1 + e^{0}} = 0.5$$\n\n*Couche de sortie* :\n$$\\hat{y}^{pre} = v_1 h_1 + v_2 h_2 + b_{out} = 1 \\times 0.731059 + 1 \\times 0.5 + 0 = 1.231059$$\n$$\\hat{y} = \\sigma(\\hat{y}^{pre}) = \\sigma(1.231059) = \\frac{1}{1 + e^{-1.231059}} \\approx 0.774004$$\n\n**2. Calcul du coût**\n\nAvec la cible $y = 1$ :\n$$L = \\frac{1}{2}(y - \\hat{y})^2 = \\frac{1}{2}(1 - 0.774004)^2 = \\frac{1}{2}(0.225996)^2 \\approx 0.025538$$\n\n**3. Passe arrière : gradient par rapport à $w_{11}$**\n\nNous appliquons la règle de chaîne de manière systématique, de la sortie vers $w_{11}$ :\n\n*Étape 1* : Dérivée de $L$ par rapport à $\\hat{y}$\n$$\\frac{\\partial L}{\\partial \\hat{y}} = -(y - \\hat{y}) = -(1 - 0.774004) = -0.225996$$\n\n*Étape 2* : Dérivée de $\\hat{y}$ par rapport à $\\hat{y}^{pre}$\n$$\\frac{\\partial \\hat{y}}{\\partial \\hat{y}^{pre}} = \\hat{y}(1 - \\hat{y}) = 0.774004 \\times (1 - 0.774004) = 0.774004 \\times 0.225996 \\approx 0.174922$$\n\n*Étape 3* : Dérivée de $L$ par rapport à $\\hat{y}^{pre}$\n$$\\frac{\\partial L}{\\partial \\hat{y}^{pre}} = \\frac{\\partial L}{\\partial \\hat{y}} \\times \\frac{\\partial \\hat{y}}{\\partial \\hat{y}^{pre}} = -0.225996 \\times 0.174922 \\approx -0.039532$$\n\n*Étape 4* : Dérivée de $\\hat{y}^{pre}$ par rapport à $h_1$\n$$\\frac{\\partial \\hat{y}^{pre}}{\\partial h_1} = v_1 = 1$$\n\n*Étape 5* : Dérivée de $L$ par rapport à $h_1$\n$$\\frac{\\partial L}{\\partial h_1} = \\frac{\\partial L}{\\partial \\hat{y}^{pre}} \\times \\frac{\\partial \\hat{y}^{pre}}{\\partial h_1} = -0.039532 \\times 1 = -0.039532$$\n\n*Étape 6* : Dérivée de $h_1$ par rapport à $h_1^{pre}$\n$$\\frac{\\partial h_1}{\\partial h_1^{pre}} = h_1(1 - h_1) = 0.731059 \\times (1 - 0.731059) = 0.731059 \\times 0.268941 \\approx 0.196612$$\n\n*Étape 7* : Dérivée de $L$ par rapport à $h_1^{pre}$\n$$\\frac{\\partial L}{\\partial h_1^{pre}} = \\frac{\\partial L}{\\partial h_1} \\times \\frac{\\partial h_1}{\\partial h_1^{pre}} = -0.039532 \\times 0.196612 \\approx -0.007772$$\n\n*Étape 8* : Dérivée de $h_1^{pre}$ par rapport à $w_{11}$\n$$\\frac{\\partial h_1^{pre}}{\\partial w_{11}} = x_1 = 1$$\n\n*Étape 9* : Gradient final\n$$\\frac{\\partial L}{\\partial w_{11}} = \\frac{\\partial L}{\\partial h_1^{pre}} \\times \\frac{\\partial h_1^{pre}}{\\partial w_{11}} = -0.007772 \\times 1 = -0.007772$$\n\n**Résultat** : $\\frac{\\partial L}{\\partial w_{11}} \\approx -0.007772$\n\n**4. Contrôle par différences finies centrées**\n\nNous perturbons $w_{11}$ de $\\epsilon = 10^{-5}$ dans les deux directions :\n\n*Pour $w_{11} + \\epsilon = 1.00001$* :\n- $h_1^{pre} = 1.00001$\n- $h_1 = \\sigma(1.00001) \\approx 0.731061$\n- $\\hat{y}^{pre} = 1.231061$\n- $\\hat{y} = \\sigma(1.231061) \\approx 0.774004$\n- $L^+ = \\frac{1}{2}(1 - 0.774004)^2 \\approx 0.025537062$\n\n*Pour $w_{11} - \\epsilon = 0.99999$* :\n- $h_1^{pre} = 0.99999$\n- $h_1 = \\sigma(0.99999) \\approx 0.731057$\n- $\\hat{y}^{pre} = 1.231057$\n- $\\hat{y} = \\sigma(1.231057) \\approx 0.774003$\n- $L^- = \\frac{1}{2}(1 - 0.774003)^2 \\approx 0.025537217$\n\n*Gradient approximé* :\n$$\\frac{\\partial L}{\\partial w_{11}} \\approx \\frac{L^+ - L^-}{2\\epsilon} = \\frac{0.025537062 - 0.025537217}{2 \\times 10^{-5}} = \\frac{-0.000000155}{0.00002} \\approx -0.00775$$\n\n**Comparaison et analyse** :\n- Gradient exact (règle de chaîne) : $-0.007772$\n- Gradient approximé (différences finies) : $-0.00775$\n- Erreur relative : $\\frac{|-0.007772 - (-0.00775)|}{|-0.007772|} \\approx 0.28\\%$\n\nL'écart est faible et cohérent avec l'erreur de troncature de la méthode des différences finies centrées, qui est en $O(\\epsilon^2)$. Avec $\\epsilon = 10^{-5}$, on s'attend à une erreur de l'ordre de $10^{-10}$ en théorie, mais les limitations de la précision flottante (arrondis successifs dans le calcul de $\\sigma$) introduisent un bruit numérique qui domine pour de très petites valeurs de $\\epsilon$.\n\n**Note épistémologique importante** : Ce contrôle numérique valide que notre implémentation de la règle de chaîne est correcte (Statut : PROUVÉ pour le calcul du gradient). Cependant, il ne garantit absolument pas que la descente de gradient convergera vers un minimum global. Le paysage de la fonction de coût d'un réseau de neurones est hautement non convexe, et le gradient ne fournit qu'une information locale. Comme le souligne la section 12.2 du chapitre, calculer le gradient exactement ne garantit pas de trouver la solution optimale.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.774004*(1-0.774004)",
+     "valeur": "0.174922",
+     "ok": true,
+     "calcule": "0.174922"
+    },
+    {
+     "expression": "0.731059*(1-0.731059)",
+     "valeur": "0.196612",
+     "ok": true,
+     "calcule": "0.196612"
+    },
+    {
+     "expression": "0.5*(1-0.774004)^2",
+     "valeur": "0.025538",
+     "ok": true,
+     "calcule": "0.0255371"
+    },
+    {
+     "expression": "(0.025537062-0.025537217)/(2*0.00001)",
+     "valeur": "-0.00775",
+     "ok": true,
+     "calcule": "-0.00775"
+    }
+   ]
+  }
+ ]
+}

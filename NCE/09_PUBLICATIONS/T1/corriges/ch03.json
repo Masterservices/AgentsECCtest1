@@ -1,0 +1,86 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Le piège de la capture",
+   "corrige": "**1. Substitution rigoureuse sans capture**\nNous devons calculer $(\\lambda y.x)[x := y]$.\n- Le terme est une abstraction $M = \\lambda y.P$ avec $P = x$.\n- La variable à substituer est $x$, et le terme de remplacement est $N = y$.\n- Vérifions les conditions : le lieur est $y$. On a $y \\neq x$. De plus, $FV(N) = FV(y) = \\{y\\}$, donc $y \\in FV(N)$.\n- Nous sommes dans le **cas 6** (risque de capture). Il faut choisir une variable fraîche $z \\notin FV(P) \\cup FV(N) \\cup \\{x\\}$.\n- Ici, $FV(P) = \\{x\\}$ et $FV(N) = \\{y\\}$, donc $z \\notin \\{x, y\\}$. Choisissons $z$.\n- La règle donne : $(\\lambda y.x)[x := y] \\equiv \\lambda z.(x[y := z][x := y])$.\n- Calculons la substitution interne : $x[y := z] = x$ (car $x \\neq y$).\n- Calculons la substitution externe : $x[x := y] = y$.\n- **Résultat final correct :** $\\lambda z.y$.\n\n**2. Substitution textuelle naïve et capture**\n- **Résultat faux :** En remplaçant textuellement $x$ par $y$, on obtient $\\lambda y.y$.\n- **Variable capturée :** La variable $y$, qui était libre dans le terme de remplacement $N = y$, se retrouve liée par le $\\lambda y$ préexistant dans $M$.\n- **Différence sémantique :** \n  - Le terme original $\\lambda y.x$ (et son résultat correct $\\lambda z.y$) est une fonction constante qui dépend d'une variable libre externe ($x$ ou $y$). Son ensemble de variables libres est $\\{x\\}$ (ou $\\{y\\}$ après substitution).\n  - Le terme naïf $\\lambda y.y$ est la fonction identité. Il ne dépend d'aucune variable externe ($FV(\\lambda y.y) = \\emptyset$). La capture a détruit la dépendance externe du programme.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Maîtrise du lemme de substitution",
+   "corrige": "**1. Hypothèse de fraîcheur requise pour $z$**\nPour que le cas $M = \\lambda z.P$ du lemme de substitution se déroule sans $\\alpha$-conversion supplémentaire (cas 6 de la substitution), le lieur $z$ doit être choisi tel qu'il n'entre en conflit avec aucune variable libre ou cible. Selon la convention de Barendregt, $z$ doit être fraîche, c'est-à-dire :\n$$ z \\neq x, \\quad z \\neq y, \\quad z \\notin FV(N), \\quad z \\notin FV(L) $$\n\n**2. Rédaction du cas $M = \\lambda z.P$**\nSoit $M = \\lambda z.P$ avec $z$ fraîche selon les critères ci-dessus.\n- **Membre de gauche :**\n$$(\\lambda z.P)[x := N][y := L]$$\nPuisque $z \\neq x$ et $z \\notin FV(N)$, la première substitution descend dans le corps (cas 5) :\n$$= \\lambda z.(P[x := N])[y := L]$$\nPuisque $z \\neq y$ et $z \\notin FV(L)$, la seconde substitution descend également :\n$$= \\lambda z.(P[x := N][y := L])$$\n\n- **Membre de droite :**\n$$(\\lambda z.P)[y := L][x := N[y := L]]$$\nPuisque $z \\neq y$ et $z \\notin FV(L)$, la première substitution descend :\n$$= \\lambda z.(P[y := L])[x := N[y := L]]$$\nPour la seconde substitution, le terme à insérer est $N' = N[y := L]$. Puisque $z \\notin FV(N)$ et $z \\notin FV(L)$, on a $z \\notin FV(N')$. De plus $z \\neq x$. La substitution descend donc sans conflit :\n$$= \\lambda z.(P[y := L][x := N[y := L]])$$\n\n- **Conclusion par hypothèse d'induction :**\nPar l'hypothèse d'induction appliquée au sous-terme $P$, on a $P[x := N][y := L] \\equiv_\\alpha P[y := L][x := N[y := L]]$. L'abstraction $\\lambda z$ préserve cette $\\alpha$-équivalence.\n\n**3. Rôle de la convention de Barendregt**\nLa convention de variables de Barendregt postule que les variables liées sont toujours choisies distinctes des variables libres du contexte. En supposant $z$ fraîche dès le départ, elle permet d'absorber les $\\alpha$-conversions silencieuses : on évite systématiquement le cas 6 (renommage préventif) dans les étapes intermédiaires. Les égalités deviennent strictes (ou trivialement $\\alpha$-équivalentes) sans avoir à expliciter de renommages de lieurs à chaque pas de la preuve.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 3,
+   "titre": "Anatomie de l'explosion",
+   "corrige": "**1. Démonstration de la borne exacte pour $M = P \\ Q$**\nSoit $k$ le nombre d'occurrences libres de $x$ dans $M = P \\ Q$. On a $k = k_P + k_Q$, où $k_P$ et $k_Q$ sont les occurrences dans $P$ et $Q$.\nPar définition de la taille et de la substitution sur une application :\n$$ |(P \\ Q)[x := N]| = 1 + |P[x := N]| + |Q[x := N]| $$\nEn appliquant l'hypothèse d'induction sur $P$ et $Q$ :\n$$ = 1 + \\big(|P| + k_P(|N| - 1)\\big) + \\big(|Q| + k_Q(|N| - 1)\\big) $$\nEn réorganisant les termes :\n$$ = (1 + |P| + |Q|) + (k_P + k_Q)(|N| - 1) $$\nPuisque $|M| = 1 + |P| + |Q|$ et $k = k_P + k_Q$, on obtient bien l'égalité exacte :\n$$ |M[x := N]| = |M| + k(|N| - 1) $$\n\n**2. Famille de termes $M_k$**\nL'égalité démontrée ci-dessus est **exacte** pour tout terme du lambda-calcul, et non une simple borne supérieure. Toute famille de termes où $x$ apparaît $k$ fois atteint cette égalité. \n*Exemple :* La famille $M_k$ définie par l'auto-application successive $M_1 = x$, $M_2 = x \\ x$, $M_3 = x \\ x \\ x$, etc. Pour $M_k$, on a $k$ occurrences de $x$ et $|M_k| = 2k - 1$. L'égalité $|M_k[x := N]| = (2k - 1) + k(|N| - 1)$ est toujours vérifiée.\n\n**3. Construction d'un terme clos avec explosion de taille**\nCherchons un terme $(\\lambda x. P) \\ Q$ tel que le facteur de croissance soit $> 1,5$.\n- Choisissons $P = x \\ x$. On a $k = 2$ et $|P| = 3$.\n- La taille avant réduction est $T_{avant} = 1 + |\\lambda x.P| + |Q| = 1 + (1 + 3) + |Q| = 5 + |Q|$.\n- La taille après réduction est $T_{apres} = |P[x := Q]| = |P| + k(|Q| - 1) = 3 + 2(|Q| - 1) = 2|Q| + 1$.\n- On veut $\\frac{2|Q| + 1}{5 + |Q|} > 1,5 \\implies 2|Q| + 1 > 7,5 + 1,5|Q| \\implies 0,5|Q| > 6,5 \\implies |Q| > 13$.\n- Choisissons $Q = \\lambda y. y \\ y \\ y \\ y \\ y \\ y \\ y$ (7 occurrences de $y$). Sa taille est $|Q| = 1 + (2 \\times 7 - 1) = 14$.\n- **Terme clos proposé :** $(\\lambda x. x \\ x) \\ (\\lambda y. y \\ y \\ y \\ y \\ y \\ y \\ y)$\n- **Calcul de taille :**\n  - Avant : $5 + 14 = 19$ nœuds.\n  - Après : $2(14) + 1 = 29$ nœuds.\n  - Facteur : $29 / 19 \\approx 1,526 > 1,5$. L'explosion est démontrée.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1+(2*7-1)",
+     "valeur": "14",
+     "ok": true,
+     "calcule": "14"
+    },
+    {
+     "expression": "5+14",
+     "valeur": "19",
+     "ok": true,
+     "calcule": "19"
+    },
+    {
+     "expression": "2*14+1",
+     "valeur": "29",
+     "ok": true,
+     "calcule": "29"
+    },
+    {
+     "expression": "29/19",
+     "valeur": "1.526",
+     "ok": true,
+     "calcule": "1.52632"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Protocole de mesure (EXPÉRIMENTAL)",
+   "corrige": "Voici le corrigé détaillé de l'exercice expérimental. \n\n**Note préliminaire importante :** Une erreur fréquente (et un piège classique de l'intuition) consiste à croire que toute boucle infinie en lambda-calcul entraîne mécaniquement une explosion mémoire (`OutOfMemory`) dans le modèle Arbre ou une explosion de pile (`StackOverflow`) dans le modèle Machine. L'analyse rigoureuse de ce terme spécifique montre qu'il n'en est rien : nous avons affaire à une divergence *stationnaire*. \n\nSoit le terme initial $M_0 = (\\lambda x. x \\ x \\ x \\ x) \\ (\\lambda y. y \\ y)$. Notons $Q = \\lambda y. y \\ y$. Ce terme n'admet pas de forme normale et son évaluation diverge.\n\n### 1. Modèle Arbre (Substitution immédiate)\n\n**Démarche et calculs de taille :**\nRappelons la définition de la taille : $|x| = 1$, $|P \\ Q| = 1 + |P| + |Q|$, $|\\lambda x.P| = 1 + |P|$.\n*   Taille de $Q$ : $|y \\ y| = 3$, donc $|Q| = 1 + 3 = 4$.\n*   Taille du corps de la fonction : $|x \\ x \\ x \\ x| = 7$, donc $|\\lambda x. x \\ x \\ x \\ x| = 8$.\n*   **Taille initiale** : $|M_0| = 1 + 8 + 4 = 13$ nœuds.\n\n**Pas 1 :**\nLa réduction du redex principal donne $M_1 = Q \\ Q \\ Q \\ Q$.\n*   $|Q \\ Q| = 1 + 4 + 4 = 9$.\n*   $|Q \\ Q \\ Q| = 1 + 9 + 4 = 14$.\n*   **Taille après le 1er pas** : $|M_1| = 1 + 14 + 4 = 19$ nœuds.\n\n**Pas suivants :**\nL'évaluation (par exemple de gauche à droite) sélectionne le redex le plus à gauche : $Q \\ Q$, c'est-à-dire $(\\lambda y. y \\ y) \\ Q$.\nLa substitution de $Q$ dans $y \\ y$ (où $y$ apparaît $k=2$ fois) donne : $|y \\ y| + 2(|Q| - 1) = 3 + 2(3) = 9$. \nLe résultat de ce pas est donc $Q \\ Q$, ce qui signifie que le terme global $M_2$ est **strictement identique** à $M_1$. \n\n**Observation :**\n*   **Taille max de l'AST :** 19 nœuds (atteinte dès le pas 1 et invariante par la suite).\n*   **Coût réel :** Il n'y a **aucune croissance spatiale** (pas d'`OutOfMemory`). On observe uniquement un **churn d'allocation** (barattage) : à chaque pas, le moteur d'évaluation détruit le sous-arbre du redex (9 nœuds) pour en recréer un isomorphe (9 nœuds). Le coût est purement temporel (CPU et cycles de ramasse-miettes).\n\n---\n\n### 2. Modèle Machine (Environnement / KAM)\n\n**Démarche (Machine Abstraite de Krivine - Call-by-Name) :**\nL'état est un triplet `(Code, Pile, Environnement)`.\n1.  **Initialisation :** L'évaluation de l'application pousse l'argument $Q$ sur la pile. La pile atteint sa profondeur maximale de **1**.\n2.  **Entrée dans la lambda :** Le code $x \\ x \\ x \\ x$ est évalué. Chaque application successive pousse une fermeture de $x$ sur la pile. La pile atteint sa profondeur maximale de **4** éléments.\n3.  **Résolution et boucle :** La machine dépile le premier argument pour évaluer $Q \\ Q$. La résolution de $y$ dans $Q$ force la machine à traverser les environnements. À chaque réduction de $y \\ y$, la pile gagne temporairement 1 élément (pour l'argument $y$) puis le perd immédiatement lors du `Grab` de la lambda $\\lambda y$. \n4.  **Stationnarité :** Les 4 arguments initiaux sont consommés séquentiellement. Une fois épuisés, la machine boucle indéfiniment sur l'évaluation de $y \\ y$ avec une **pile vide** (oscillant entre 0 et 1 élément lors des résolutions intermédiaires).\n\n**Observation :**\n*   **Profondeur de pile max :** 4 (au tout début), puis **0 ou 1** en régime de croisière.\n*   **Coût réel :** Il n'y a **aucun `StackOverflow`**. Les environnements forment une chaîne de pointeurs $y \\mapsto y \\mapsto \\dots$ qui nécessite un ramasse-miettes pour éviter la fuite mémoire, mais la ressource « pile d'exécution » n'est absolument pas saturée.\n\n---\n\n### 3. Table de mesures et Conclusion\n\n| Modèle | Taille AST / Mémoire max | Profondeur pile max | Comportement observé |\n| :--- | :--- | :--- | :--- |\n| **Arbre** (Substitution) | 19 nœuds (constante) | N/A | Divergence stationnaire, churn d'allocation (création/destruction de 9 nœuds par pas). |\n| **Machine** (KAM / SECD) | Fermetures partagées | 4 (puis 0 ou 1) | Divergence stationnaire, chaîne d'environnements, pile bornée. |\n\n**Conclusion critique sur la nature de la ressource consommée :**\nContrairement à ce que l'intuition pourrait suggérer, **ce terme précis ne permet pas de mettre en évidence l'explosion combinatoire** (le conflit « tas vs pile ») théorisée dans le chapitre. Il illustre seulement une boucle infinie à ressources structurelles bornées. \n\nPour observer empiriquement la translation du coût et l'explosion spatiale du modèle Arbre, le protocole aurait dû utiliser un terme à **duplication récursive**, c'est-à-dire un terme où le résultat de la réduction est strictement plus grand et sert de base à la réduction suivante. \n*Exemple de terme correct pour l'explosion :* $(\\lambda x. x \\ x) \\ ((\\lambda y. y \\ y) \\ N)$ avec $|N| \\gg 1$. Sur un tel terme, le modèle Arbre subirait une croissance exponentielle de la taille de l'AST (menant à l'`OutOfMemory`), tandis que le modèle Machine maintiendrait une taille de fermeture constante au prix d'une profondeur de pile croissante (menant au `StackOverflow`), validant ainsi la thèse du chapitre sur le déplacement du coût vers d'autres ressources.",
+   "valide": false,
+   "erreurs": "Modèle Arbre : tous les calculs de taille sont exacts (|Q|=4, |x x x x|=7, |M₀|=13, |M₁|=19, réduction Q Q → 9 nœuds, divergence stationnaire à taille constante 19, churn d'allocation 9/9). Modèle Machine (KAM) : plusieurs erreurs matérielles. (1) Profondeur de pile max annoncée 4 : le calcul correct donne 3 — après le Grab initial de Q (pile à 0), l'évaluation de ((x x) x) x effectue exactement 3 poussées d'arguments, d'où un maximum de 3, jamais 4. (2) Pile en croisière annoncée « 0 ou 1 » : elle oscille en réalité entre 2 et 3 — deux arguments x restent non consommés au fond de la pile car la divergence est atteinte dès le premier Q Q. (3) Faux de soutenir que « les 4 arguments initiaux sont consommés séquentiellement » : il n'y a que 3 arguments poussés pour x x x x (Q étant grabé immédiatement), et seulement 1 est consommé avant la divergence. (4) La chaîne d'environnements y↦y↦… croît sans borne à chaque pas et reste entièrement accessible : la mémoire machine augmente donc aussi linéairement ; un ramasse-miettes ne peut pas la collecter, contrairement à ce que laisse entendre la phrase sur le GC. Le tableau « Fermetures partagées » minimise ce coût d'allocation d'environnements. (5) Le terme proposé comme correctif d'explosion, (λx. x x)((λy. y y) N), est inadéquat : si N est une forme normale (ex. λz.z), l'évaluation se termene (N N)(N N) → (λz.z)(N N) → … → forme normale) sans explosion ni divergence ; il ne valide pas la thèse qu'il est censé illustrer. Pedagogie : bonne sur le point subtil de la divergence stationnaire en modèle Arbre, mais l'analyse KAM contient des chiffres faux sur la ressource pile, qui est pourtant un objet central de l'exercice.",
+   "controles": [
+    {
+     "expression": "1+(1+1+1)",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "1+(1+(1+1+1)+1)+1",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "1+8+4",
+     "valeur": "13",
+     "ok": true,
+     "calcule": "13"
+    },
+    {
+     "expression": "7+4*(4-1)",
+     "valeur": "19",
+     "ok": true,
+     "calcule": "19"
+    }
+   ]
+  }
+ ]
+}

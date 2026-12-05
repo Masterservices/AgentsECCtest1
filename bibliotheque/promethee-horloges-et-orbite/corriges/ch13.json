@@ -1,0 +1,45 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Un trajet réfléchi allongé d’une trentaine de mètres",
+   "corrige": "**Question 1 : Retard de l'écho par rapport au trajet direct**\n\n- **Données :** L'allongement du chemin est $\\Delta d = 30\\ \\text{m}$. La vitesse de la lumière est $c \\approx 3 \\times 10^8\\ \\text{m·s}^{-1}$.\n- **Démarche :** Le retard temporel $\\Delta t$ correspond au temps supplémentaire mis par le signal pour parcourir la distance additionnelle $\\Delta d$.\n- **Formule :** $\\Delta t = \\frac{\\Delta d}{c}$.\n- **Calcul :** $\\Delta t = \\frac{30}{3 \\times 10^8} = 1 \\times 10^{-7}\\ \\text{s}$.\n- **Conversion :** Sachant que $1\\ \\text{ns} = 10^{-9}\\ \\text{s}$, on a $1 \\times 10^{-7}\\ \\text{s} = 100\\ \\text{ns}$.\n- **Résultat final :** Le retard de l'écho est de $1 \\times 10^{-7}\\ \\text{s}$, soit $100\\ \\text{ns}$.\n\n**Question 2 : Erreur de pseudo-distance**\n\n- **Démarche :** La pseudo-distance est la distance déduite du temps de parcours. Si le récepteur interprète l'écho comme le signal direct, il mesure un temps allongé de $\\Delta t$.\n- **Calcul théorique :** L'erreur géométrique maximale est $\\Delta P = c \\cdot \\Delta t = 30\\ \\text{m}$.\n- **Analyse fine (cohérente avec le chapitre) :** Sur un code GPS C/A, la longueur d'une puce (*chip*) est d'environ $293\\ \\text{m}$. L'écho arrive à $30 / 293 \\approx 0,10$ puce du signal direct. Le corrélateur du récepteur ne voit donc pas deux pics séparés, mais une déformation du pic principal.\n- **Résultat final :** L'allongement géométrique est de $30\\ \\text{m}$, mais l'erreur effective sur la mesure de code dépend de la déformation du pic de corrélation (de quelques décimètres à plusieurs mètres selon la stratégie du récepteur), car l'écho se superpose au signal direct.\n\n**Question 3 : Différence avec l'erreur finale sur la position**\n\n- **Justification :** La position n'est pas le résultat d'une seule mesure, mais l'intersection de plusieurs sphères issues d'au moins quatre satellites. L'erreur de $30\\ \\text{m}$ sur une seule pseudo-distance est absorbée et répartie par le filtre du récepteur (moindres carrés, filtre de Kalman). La géométrie de la constellation, la pondération des mesures et le nombre de satellites visibles permettent d'atténuer l'impact d'une mesure aberrante. De plus, si le trajet direct existe, l'erreur oscille souvent autour de zéro et peut être lissée.\n- **Résultat final :** L'erreur sur la position est généralement inférieure à l'erreur de pseudo-distance grâce à la redondance des mesures et à la géométrie du réseau de satellites.\n\n**Question 4 : Impact du blocage du trajet direct**\n\n- **Justification :** Si le trajet direct est bloqué, le récepteur ne reçoit que le signal réfléchi. On passe d'une situation de multipath classique (superposition d'ondes, oscillation autour de la vérité) à une situation NLOS (*non-line-of-sight* ou hors ligne de vue). Il n'y a plus d'interférence : le biais sur la pseudo-distance devient systématiquement positif, stable, et proche de l'allongement géométrique ($30\\ \\text{m}$). Le chapitre qualifie cela d'« illusion stable ».\n- **Résultat final :** Le blocage du direct transforme le multipath (bruit moyennable) en un biais NLOS tenace qui déplace la position de manière constante s'il n'est pas détecté et exclu.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "30/(3*10^8)",
+     "valeur": "1e-7",
+     "ok": true,
+     "calcule": "1e-07"
+    },
+    {
+     "expression": "1e-7/1e-9",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    },
+    {
+     "expression": "3*10^8*1e-7",
+     "valeur": "30",
+     "ok": true,
+     "calcule": "30"
+    },
+    {
+     "expression": "30/293",
+     "valeur": "0.10",
+     "ok": true,
+     "calcule": "0.102389"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Classer trois environnements fictifs",
+   "corrige": "**Objectif de l'exercice :** Distinguer les effets de la troposphère (retard hydrostatique et humide) de ceux de l'environnement local (multipath et détours du signal), en évaluant les risques pour trois sites.\n\n**Analyse détaillée des sites :**\n\n- **Site A (Falaise, air sec, vent fort, masque à l'ouest) :**\n  - *Retard hydrostatique ($ZHD$) :* La pression stable rend ce retard très prévisible.\n  - *Retard humide ($ZWD$) :* L'air sec et le vent fort impliquent une vapeur d'eau faible. Le retard humide est minimal.\n  - *Multipath :* Le risque est faible à modéré. La roche calcaire est plutôt rugueuse (diffusion), mais la paroi à l'ouest crée un masque et peut générer des échos pour les satellites bas.\n  - *Bilan :* Risque global faible, dominé par la géométrie (masque) plutôt que par des détours de signal.\n\n- **Site B (Cour, verre, sol mouillé, métal, masque à $5^\\circ$) :**\n  - *Retards troposphériques :* Ils existent mais ne sont pas le danger principal.\n  - *Multipath :* Risque maximal. Le chapitre souligne que le verre (réflexion spéculaire), le sol mouillé (miroir horizontal) et le métal proche (container à $4\\ \\text{m}$) sont des réflecteurs redoutables. Le masque d'élévation très bas ($5^\\circ$) laisse entrer les signaux rasants, qui subissent le plus de détours locaux et dont le facteur de projection $m(\\theta)$ est très grand.\n  - *Bilan :* Environnement de « miroirs » générant des échos puissants et changeants.\n\n- **Site C (Champ, plan de sol, matin humide, horizon dégagé) :**\n  - *Retard hydrostatique :* Normal.\n  - *Retard humide ($ZWD$) :* Le matin humide augmente la pression partielle de vapeur d'eau. Le retard humide est élevé et constitue le principal défi météorologique.\n  - *Multipath :* Risque minimal. Le plan de sol rejette les ondes rasantes, l'horizon est dégagé, et les surfaces réfléchissantes sont éloignées ($300\\ \\text{m}$).\n  - *Bilan :* Installation idéale contre les détours locaux, mais sensible au ralentissement de l'air humide.\n\n**Classement et synthèse (Réponse modèle) :**\n\n1. **Risque de détour (Multipath) maximal : Site B.** L'abondance de surfaces spéculaires à proximité et l'acceptation des élévations basses en font un environnement où le voisinage « allonge le chemin » de manière imprévisible.\n2. **Risque intermédiaire : Site A.** Le retard troposphérique y est bien maîtrisé. Le risque de multipath est limité par la nature diffuse de la roche, bien que le masque à l'ouest puisse dégrader la géométrie.\n3. **Risque de multipath minimal, mais retard humide notable : Site C.** L'installation s'affranchit des détours locaux. En revanche, l'humidité rappelle que « l'air neutre ralentit l'heure » : le $ZWD$ devra être estimé, mais il ne s'agit pas d'une erreur de trajet local.\n\n**Critères d'une bonne réponse (pour l'étudiant) :**\n- Avoir séparé les phénomènes : retard de milieu (troposphère, $ZHD$ et $ZWD$) vs allongement géométrique (multipath, NLOS).\n- Avoir identifié les mots-clés du texte : « sol mouillé », « verre », « métal » comme amplificateurs de multipath ; « air sec » comme facilitateur de modélisation.\n- Avoir noté l'importance du masque d'élévation : $5^\\circ$ laisse entrer les signaux bas vulnérables, tandis qu'un plan de sol protège l'antenne.\n- Avoir conclu que l'humidité (Site C) ralentit le signal de manière estimable, alors que les reflets (Site B) le trompent.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

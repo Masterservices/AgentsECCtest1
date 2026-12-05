@@ -1,0 +1,45 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Distinguer hauteur ellipsoïdale et hauteur physique à l’aide d’un schéma commenté",
+   "corrige": "**1. Schéma commenté**\n\n```text\n                           P ●\n                             │ \\\n                             │  \\  ligne de plomb (direction de la pesanteur)\n               h             │   \\\n                             │    \\\n  ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈  │     ↗ N (ondulation du géoïde)\n           géoïde            │    /\n                             │   /\n               H             │  /\n                             │ /\n  ───────────────────────────┴─── ellipsoïde (surface lisse)\n                       normale à l'ellipsoïde\n```\n\n**2. Commentaire en trois phrases**\n- La hauteur ellipsoïdale $h$ est une distance géométrique mesurée le long de la normale à l'ellipsoïde, depuis cette surface mathématique lisse jusqu'au point P.\n- La hauteur orthométrique $H$ (ou altitude) est une distance physique mesurée le long de la ligne de plomb, depuis le géoïde (surface équipotentielle proche du niveau moyen des mers) jusqu'au point P.\n- L'écart $N$ représente l'ondulation du géoïde, c'est-à-dire la distance verticale entre le géoïde et l'ellipsoïde, comptée positivement quand le géoïde est au-dessus de l'ellipsoïde.\n\n**3. Vérification avec la relation $h = H + N$**\n- **Cas où le géoïde est au-dessus de l'ellipsoïde ($N > 0$)** : L'ondulation s'ajoute à l'altitude. La hauteur ellipsoïdale est alors strictement supérieure à l'altitude ($h > H$).\n- **Cas où le géoïde est en dessous de l'ellipsoïde ($N < 0$)** : L'ondulation est négative et se retranche de l'altitude. La hauteur ellipsoïdale est alors inférieure à l'altitude ($h < H$).\nAucune des deux mesures n'est « la bonne » dans l'absolu : $h$ répond à une question géométrique (utile pour le calcul GNSS), tandis que $H$ répond à une question physique (écoulement de l'eau).\n\n**4. Direction de la pesanteur et non-interchangeabilité**\nLa flèche de la pesanteur (ligne de plomb) est perpendiculaire au géoïde, tandis que la normale est perpendiculaire à l'ellipsoïde. En raison des irrégularités de masse de la Terre, ces deux directions ne sont pas parfaitement parallèles (c'est la déviation de la verticale). Ainsi, $h$ et $H$ ne sont pas mesurées le long du même axe, ce qui rend ces deux hauteurs fondamentalement distinctes et non interchangeables par une simple translation.",
+   "valide": true,
+   "erreurs": "Aucune erreur de fond : définitions de h, H et N conformes au chapitre ; relation h = H + N correctement utilisée (N>0 ⇒ h>H, N<0 ⇒ h<H) ; déviation de la verticale bien expliquée. Schéma ASCII un peu ambigu sur les étendues de h et H (marqueurs faibles), mais le texte commenté est exact et pédagogique.",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Expliquer pourquoi une coordonnée doit toujours porter une date ou une époque",
+   "corrige": "**Exemple de réponse modèle structurée en quatre temps :**\n\n**(1) Description d'un phénomène naturel**\nLa croûte terrestre n'est pas immobile : les plaques tectoniques se déplacent en permanence. D'autres phénomènes comme le rebond post-glaciaire, l'affaissement des bassins sédimentaires ou les marées solides déforment également la surface terrestre.\n\n**(2) Ordre de grandeur sur dix ans et comparaison**\nUne plaque tectonique se déplace typiquement de quelques centimètres par an (par exemple, 2 à 5 cm/an). Sur une période de dix ans, ce déplacement cumulé atteint donc 20 à 50 centimètres. Cette dérive dépasse ou égale la précision métrique ou décimétrique de nombreux récepteurs GNSS grand public, et est bien supérieure à la précision centimétrique des appareils géodésiques.\n\n**(3) Conséquence d'une comparaison naïve**\nSi l'on compare une coordonnée mesurée aujourd'hui avec une coordonnée relevée il y a cinquante ans sans préciser l'époque ni le cadre de référence, on observera un écart de plus d'un mètre (50 ans × 3 cm/an = 1,5 m). On pourrait conclure à tort à un déplacement local anormal (glissement de terrain, erreur de bornage) ou à une faute de mesure, alors que cet écart traduit simplement la dérive tectonique ou l'utilisation de réalisations différentes d'un même cadre de référence.\n\n**(4) Phrase complète de transmission**\n« La position de la borne B12 est définie dans la réalisation courante du cadre international (ITRF), à l'époque 2026.0, avec une hauteur ellipsoïdale et une incertitude de cinq centimètres. »\n\n---\n\n**Critères d'une bonne réponse :**\n- **Phénomène géophysique** : Citer au moins un mouvement réel de la croûte (tectonique, rebond, marée solide).\n- **Cohérence des ordres de grandeur** : Évaluer correctement la dérive sur 10 ans (plusieurs dizaines de centimètres) et la comparer de façon réaliste à la précision des instruments (du mètre au centimètre selon le matériel).\n- **Identification du risque** : Comprendre qu'une coordonnée sans date mélange l'histoire du point et l'histoire du repère, créant des erreurs d'interprétation silencieuses.\n- **Exhaustivité de la phrase finale** : La formulation doit impérativement contenir les cinq éléments indissociables d'une position rigoureuse : l'identifiant du point, le système de référence (le cadre), l'époque (la date), la nature de la composante verticale (ellipsoïdale ou orthométrique) et l'incertitude associée.",
+   "valide": true,
+   "erreurs": "Ordres de grandeur et calculs cohérents avec le chapitre (quelques cm/an). Léger décalage : avec la borne basse 2 cm/an, 50 ans donnent exactement 1 m, donc « plus d'un mètre » n'est pas garanti pour toute la plage 2–5 cm/an (le corrigé se fonde sur 3 cm/an = 1,5 m, ce qu'il annonce explicitement). Aucune mesure inventée ; phrase de transmission conforme aux cinq éléments exigés.",
+   "controles": [
+    {
+     "expression": "2*10",
+     "valeur": "20",
+     "ok": true,
+     "calcule": "20"
+    },
+    {
+     "expression": "5*10",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "50*3/100",
+     "valeur": "1.5",
+     "ok": true,
+     "calcule": "1.5"
+    },
+    {
+     "expression": "50*3",
+     "valeur": "150",
+     "ok": true,
+     "calcule": "150"
+    }
+   ]
+  }
+ ]
+}

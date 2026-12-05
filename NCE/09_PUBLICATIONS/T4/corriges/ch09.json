@@ -1,0 +1,111 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Boîte à outils ReLU",
+   "corrige": "**1. La fonction $\\max(a, b)$**\n\n- **Formule :** $\\max(a, b) = a + \\mathrm{ReLU}(b - a)$\n- **Justification :** Si $b \\ge a$, alors $b - a \\ge 0$, donc $\\mathrm{ReLU}(b - a) = b - a$. La sortie est $a + (b - a) = b$. Si $b < a$, alors $b - a < 0$, donc $\\mathrm{ReLU}(b - a) = 0$. La sortie est $a + 0 = a$.\n- **Ressources :** $1$ neurone ReLU. Profondeur : $1$ couche (la différence $b-a$ et l'addition finale sont des opérations linéaires intégrées aux connexions synaptiques).\n\n**2. La valeur absolue $|x|$**\n\n- **Formule :** $|x| = \\mathrm{ReLU}(x) + \\mathrm{ReLU}(-x)$\n- **Justification :** Si $x \\ge 0$, $\\mathrm{ReLU}(x) = x$ et $\\mathrm{ReLU}(-x) = 0$, la somme vaut $x$. Si $x < 0$, $\\mathrm{ReLU}(x) = 0$ et $\\mathrm{ReLU}(-x) = -x$, la somme vaut $-x$, ce qui est bien la valeur absolue.\n- **Ressources :** $2$ neurones ReLU. Profondeur : $1$ couche.\n\n**3. La fonction logique ET ($a \\land b$)**\n\n- **Formule :** $\\mathrm{ReLU}(a + b - 1)$\n- **Justification :** Pour $a, b \\in \\{0, 1\\}$, la somme $s = a + b$ vaut $0, 1$ ou $2$. Si $s=0$ ou $s=1$, la pré-activation est $\\le 0$, donc la ReLU renvoie $0$. Si $s=2$, la pré-activation vaut $1$, et la ReLU renvoie $1$.\n- **Ressources :** $1$ neurone ReLU. Profondeur : $1$ couche.\n\n**4. La fonction logique OU ($a \\lor b$)**\n\n- **Formule :** $\\mathrm{ReLU}(a + b) - \\mathrm{ReLU}(a + b - 1)$\n- **Justification :** C'est l'application directe du gadget de seuil $[s \\ge 1] = \\mathrm{ReLU}(s) - \\mathrm{ReLU}(s-1)$ avec $s = a+b$. Si $s=0$, $0 - 0 = 0$. Si $s=1$, $1 - 0 = 1$. Si $s=2$, $2 - 1 = 1$.\n- **Ressources :** $2$ neurones ReLU. Profondeur : $1$ couche.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3+max(0,7-3)",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "max(0,-5)+max(0,5)",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "max(0,1+1-1)",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "max(0,1+1)-max(0,1+1-1)",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Stabilité des rationnels et croissance des bits dans les réseaux ReLU",
+   "corrige": "**Partie 1 : Clôture de $\\mathbb{Q}$ (Stabilité)**\n\nSoit un réseau de profondeur $d$. Nous procédons par récurrence sur la profondeur des couches.\n*Initialisation :* Les entrées du réseau sont des nombres rationnels par hypothèse.\n*Hérédité :* Supposons que les activations de la couche $l$ soient toutes rationnelles. Un neurone de la couche $l+1$ calcule une pré-activation $s = \\sum_{i=1}^k w_i x_i + b$, où $w_i, b \\in \\mathbb{Q}$ et $x_i \\in \\mathbb{Q}$. L'ensemble des nombres rationnels $\\mathbb{Q}$ est un corps, il est donc clos par addition et multiplication. Ainsi, $s \\in \\mathbb{Q}$.\nLa fonction d'activation est $\\mathrm{ReLU}(s) = \\max(0, s)$. Puisque $0 \\in \\mathbb{Q}$ et $s \\in \\mathbb{Q}$, le maximum de deux rationnels est un rationnel. Donc $\\mathrm{ReLU}(s) \\in \\mathbb{Q}$.\n*Conclusion :* Par récurrence, la sortie finale du réseau est nécessairement un nombre rationnel. (Statut : PROUVÉ).\n\n**Partie 2 : Croissance du nombre de bits (Correction d'une idée reçue)**\n\nL'énoncé initial suggère que la croissance des bits est linéaire avec la profondeur $d$. **Attention, c'est une erreur classique.** Analysons rigoureusement la taille des numérateurs et dénominateurs.\nSoit $B_l$ le nombre maximal de bits nécessaires pour écrire les numérateurs et les dénominateurs des activations à la couche $l$.\nÀ la couche $l+1$, un neurone effectue la somme de $k$ produits $w_i x_i$ plus un biais $b$, soit $k+1$ fractions rationnelles.\n1. *Multiplication :* Le produit $w_i x_i$ d'un poids de $p$ bits et d'une activation de $B_l$ bits donne une fraction dont le numérateur et le dénominateur ont au plus $B_l + p$ bits.\n2. *Addition (mise au dénominateur commun) :* Pour additionner $k+1$ fractions, le dénominateur commun est, au pire (sans simplification), le produit des $k+1$ dénominateurs. Le produit de $k+1$ entiers de $B_l + p$ bits nécessite $(k+1)(B_l + p)$ bits.\nLa récurrence exacte est donc :\n$$ B_{l+1} \\le (k+1)(B_l + p) $$\nEn déroulant cette récurrence sur $d$ couches, on obtient :\n$$ B_d \\le (k+1)^d B_0 + p \\frac{(k+1)^d - 1}{k} $$\n**Conclusion corrigée :** Le nombre de bits nécessaires pour représenter *exactement* la sortie sous forme de fraction rationnelle croît de manière **exponentielle** avec la profondeur $d$ (en $O((k+1)^d)$), et non linéairement. L'idée d'une croissance linéaire ($\\lceil \\log_2 k \\rceil$ bits par addition) n'est vraie que si les dénominateurs sont des puissances de 2 (arithmétique à virgule fixe), ce qui n'est pas le cas pour des rationnels généraux. C'est précisément pour éviter cette explosion exponentielle de la mémoire (colonne **mémoire** de notre registre) que l'on utilise en pratique l'arithmétique flottante, au prix d'erreurs d'arrondi.",
+   "valide": false,
+   "erreurs": "Partie 1 (clôture de Q) correcte. Partie 2 : incohérence arithmétique entre la récurrence B_{l+1} ≤ (k+1)(B_l+p) et son déroulement : la résolution donne (k+1)^d·B_0 + p(k+1)((k+1)^d−1)/k, or le corrigé annonce p((k+1)^d−1)/k (facteur (k+1) omis ; déjà à d=1 la récurrence donne (k+1)(B_0+p) alors que la formule donne (k+1)B_0+p). Ensuite, une majoration O((k+1)^d) ne prouve pas une croissance exponentielle et ne réfute pas « au plus linéairement » : il manque un exemple de cas pire (dénominateurs premiers entre eux) pour établir une minoration. L'affirmation « linéaire seulement si puissances de 2 » est trop absolue (vrai aussi si les dénominateurs sont communs à une couche). Le constat global reste plausible mais n'est pas démontré.",
+   "controles": [
+    {
+     "expression": "(1+1)**1*0 + 1*((1+1)**1-1)/1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "(2+1)**2*0 + 1*((2+1)**2-1)/2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "3*(0+1)",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "3*(3+1)",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Arrondi des poids et préservation de la table booléenne",
+   "corrige": "**Étape 1 : Modélisation de l'erreur d'arrondi sur la pré-activation**\n\nSoit $s = \\sum_{i=1}^n w_i x_i + b$ la pré-activation exacte et $\\tilde{s} = \\sum_{i=1}^n \\tilde{w}_i x_i + \\tilde{b}$ la pré-activation avec les paramètres arrondis à $p$ bits après la virgule.\nL'erreur d'arrondi sur chaque paramètre est bornée par : $|w_i - \\tilde{w}_i| \\le 2^{-p}$ et $|b - \\tilde{b}| \\le 2^{-p}$.\nL'erreur totale sur la pré-activation s'écrit :\n$$ |s - \\tilde{s}| = \\left| \\sum_{i=1}^n (w_i - \\tilde{w}_i) x_i + (b - \\tilde{b}) \\right| \\le \\sum_{i=1}^n |w_i - \\tilde{w}_i| |x_i| + |b - \\tilde{b}| $$\nPuisque les entrées sont booléennes ($x_i \\in \\{0, 1\\}$), on a $|x_i| \\le 1$. L'erreur est donc bornée par le nombre de termes :\n$$ |s - \\tilde{s}| \\le \\sum_{i=1}^n 2^{-p} \\cdot 1 + 2^{-p} = (n+1) 2^{-p} $$\n\n**Étape 2 : Analyse critique de la condition de l'énoncé (Le piège de $W$)**\n\nL'énoncé propose la condition $2^{-p} < \\frac{m}{W}$ où $W$ est une borne sur $\\sum |w_i|$.\n*Erreur fréquente à éviter :* Il ne faut **pas** écrire $|s - \\tilde{s}| \\le \\sum |w_i| 2^{-p}$. C'est une faute algébrique qui confond la perturbation des poids ($\\Delta w \\cdot x$) avec la perturbation des entrées ($w \\cdot \\Delta x$). Si les poids étaient de petits réels (ex: $0,1$), $\\sum |w_i|$ serait très inférieur à $n+1$, et la condition de l'énoncé serait insuffisante pour garantir $|s - \\tilde{s}| < m$.\n*Comment la condition de l'énoncé devient-elle correcte ?* L'exercice précise que le réseau est **compilé à partir d'un circuit booléen** (lemme L-03). D'après le chapitre, cette compilation exige que les poids initiaux soient des **entiers exacts**.\nPar conséquent, pour tout poids non nul, on a $|w_i| \\ge 1$.\nSoit $k$ le nombre de poids non nuls. Alors $k \\le \\sum_{i=1}^n |w_i|$.\nL'erreur réelle est bornée par $(k+1) 2^{-p}$. Si l'on définit $W = \\sum_{i=1}^n |w_i| + 1$ (ou si l'on admet que pour des entiers, la somme des valeurs absolues majore le nombre de termes actifs), on obtient bien :\n$$ |s - \\tilde{s}| \\le W 2^{-p} $$\n\n**Étape 3 : Préservation de la table de vérité**\n\nSi l'on choisit $p$ tel que $2^{-p} < \\frac{m}{W}$, alors l'erreur d'arrondi vérifie :\n$$ |s - \\tilde{s}| \\le W 2^{-p} < m $$\nPar hypothèse, la pré-activation exacte $s$ est à une distance d'au moins $m$ du seuil $\\theta$ (c'est-à-dire $|s - \\theta| \\ge m$).\nPuisque l'erreur $|s - \\tilde{s}|$ est strictement inférieure à cette marge $m$, la pré-activation arrondie $\\tilde{s}$ ne peut pas franchir le seuil $\\theta$. Elle reste du même côté que $s$.\nLe gadget ReLU (ou la fonction de seuil simulée) produira donc exactement la même sortie booléenne ($0$ ou $1$).\n**Conclusion :** La table de vérité est strictement préservée. Cet exercice démontre que la colonne **précision** (le nombre de bits $p$) doit être dimensionnée en fonction de la **marge** $m$ du circuit et de la **largeur** (ou de la somme des poids entiers), illustrant le coût de la traduction du discret vers le continu. (Statut : PROUVÉ).",
+   "valide": false,
+   "erreurs": "Bonne structure (borne (n+1)2^{-p}, usage de l'intégralité issue du lemme L-03), mais preuve incomplète et une affirmation incorrecte. (1) L'étape 1 suppose des entrées booléennes exactes : valable seulement pour la première couche ; dans un réseau profond, les entrées de la couche suivante sont les sorties arrondies — or ReLU(s̃)−ReLU(s̃−1) vaut ε si la pré-activation exacte vaut 0 et s̃=ε>0, donc n'est pas booléenne ; il faut une récurrence sur les couches avec un terme Σ|w_i||Δx_i| que le corrigé ignore : la condition 2^{-p}<m/W seule ne garantit pas la conservation en profondeur. (2) « Le gadget ReLU produira exactement la même sortie booléenne (0 ou 1) » est faux pour s̃ non entier (ex. 0,999) ; ce qui est préservé, c'est le côté du seuil θ, pas la sortie brute. (3) Qualifier Σ|w_i|2^{-p} de « faute algébrique » est excessif : pour des poids entiers c'est une borne correcte sur la partie poids (il manque seulement le +1 du biais) ; l'objection ne vaut que pour des poids réels quelconques, hors hypothèse L-03. (4) W doit être choisi ≥ Σ|w_i|+1 (le corrigé le fait, mais l'énoncé lie W à la seule somme des poids).",
+   "controles": [
+    {
+     "expression": "(4+1)*2**(-3)",
+     "valeur": "0.625",
+     "ok": true,
+     "calcule": "0.625"
+    },
+    {
+     "expression": "10*2**(-5)",
+     "valeur": "0.3125",
+     "ok": true,
+     "calcule": "0.3125"
+    },
+    {
+     "expression": "0.5/10",
+     "valeur": "0.05",
+     "ok": true,
+     "calcule": "0.05"
+    },
+    {
+     "expression": "10*0.1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Classification des énoncés sur la sigmoïde",
+   "corrige": "- **Énoncé A : PROUVÉ.** C'est exactement le second énoncé démontré dans la section sur la sigmoïde du chapitre. La limite ponctuelle de $\\sigma(\\lambda x)$ lorsque $\\lambda \\to \\infty$ est bien la fonction de Heaviside $[x > 0]$ pour tout $x \\neq 0$ (avec la valeur particulière de $1/2$ en zéro).\n\n- **Énoncé B : RÉFUTÉ.** Le chapitre prouve rigoureusement que pour tout $x \\in \\mathbb{R}$, $0 < \\sigma(x) < 1$. Un réseau purement sigmoïde sans arrondi externe ne peut donc jamais produire une sortie booléenne stricte ($0$ ou $1$ exacts), et ne peut donc pas calculer *exactement* la fonction Parité au sens booléen du terme.\n\n- **Énoncé C : RÉFUTÉ.** Il est CONNU (et mentionné dans le chapitre) que les réseaux profonds à base de sigmoïdes souffrent sévèrement du problème des gradients évanescents. La dérivée de la sigmoïde étant bornée par $1/4$, le produit de ces dérivées sur de nombreuses couches (plus de 10) via le théorème de la chaîne tend exponentiellement vers zéro, paralysant l'apprentissage des premières couches. L'entraînement n'est donc pas « toujours efficace ».",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

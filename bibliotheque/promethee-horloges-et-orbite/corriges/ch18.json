@@ -1,0 +1,36 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Lire une ligne de métadonnées fictive",
+   "corrige": "**Exercice 1 — Lire une ligne de métadonnées fictive**\n\n*Objectif pédagogique* : Apprendre à décortiquer une ligne de métadonnées pour en extraire les informations essentielles à un calcul géodésique rigoureux, en comprenant pourquoi chaque champ est indispensable.\n\n*Analyse détaillée de la ligne* :\nLa ligne fournie est structurée par des séparateurs `|` et des paires `clé=valeur`. Décortiquons chaque bloc pour répondre aux questions.\n\n- **a) L'horodatage**\n  Le premier bloc est `2026-11-30T04:17:30Z`.\n  *Justification* : Il s'agit de la date et de l'heure de la mesure ou de la validité du produit. Le suffixe `Z` indique que le temps est exprimé en temps universel coordonné (UTC). En géodésie, dater précisément l'observation est crucial car la Terre tourne et les satellites se déplacent continuellement.\n\n- **b) La référence de coordonnées**\n  Le bloc correspondant est `FRAME=ITRF2020 epoch=2026.91`.\n  *Justification* : Le repère est l'ITRF2020 (cadre international de référence terrestre). Le chapitre insiste sur le fait qu'une coordonnée sans repère et sans époque n'a pas de sens, car les plaques tectoniques dérivent de quelques centimètres par an. L'époque `2026.91` (soit environ fin novembre 2026) permet de calculer la position exacte de la station à cet instant précis en tenant compte de sa vitesse de déplacement. Les coordonnées elles-mêmes sont données dans le bloc `POS=(4821337.61, 71142.88, 4382960.04) m`.\n\n- **c) L'incertitude annoncée pour l'horloge**\n  Le bloc est `CLK=UTC(PTB) offset=-12.4 ns sigma=2.1 ns`.\n  *Justification* : L'écart (offset) par rapport à l'échelle de temps de référence est de $-12.4 \\text{ ns}$. L'incertitude associée (sigma) est de $2.1 \\text{ ns}$. Rappelons qu'une nanoseconde correspond à environ $30 \\text{ cm}$ de trajet lumineux ; une incertitude de $2.1 \\text{ ns}$ représente donc une incertitude spatiale d'environ $63 \\text{ cm}$ sur la pseudo-distance si elle n'était pas corrigée.\n\n- **d) L'incertitude annoncée pour la troposphère**\n  Le bloc est `MET=ZTD 2.3184 m sigma=0.0072 m`.\n  *Justification* : Le délai zénithal total (ZTD) est de $2.3184 \\text{ m}$. L'incertitude (sigma) est de $0.0072 \\text{ m}$, soit $7.2 \\text{ mm}$. Cette valeur quantifie la confiance que l'on peut accorder au modèle ou à la mesure du retard induit par la troposphère au zénith.\n\n- **e) Le drapeau de qualité**\n  Le bloc est `FLAG=OK/ionosphere_moderate`.\n  *Justification* : Ce drapeau indique que la ligne est globalement utilisable (`OK`), mais émet une alerte sur l'état de l'ionosphère (`ionosphere_moderate`). Cela signifie que les gradients ou l'activité ionosphérique (ici avec un TEC de $8.7 \\text{ TECU}$ et une incertitude de $0.6 \\text{ TECU}$) méritent une attention particulière, par exemple en pondérant les mesures à basse élévation ou en vérifiant les cartes IONEX.\n\n*Note complémentaire* : Le champ `PROD=IGS-FINAL rev=3` indique qu'il s'agit d'un produit final (le plus précis, mais à latence longue) dans sa troisième révision. Comme le souligne le chapitre, la révision fait partie intégrante de la traçabilité de la donnée.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2.1*30",
+     "valeur": "63 cm",
+     "ok": null
+    },
+    {
+     "expression": "0.0072*1000",
+     "valeur": "7.2 mm",
+     "ok": null
+    },
+    {
+     "expression": "3e8*1e-9*100",
+     "valeur": "30 cm",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Expliquer en trois phrases l'apport d'une station éloignée",
+   "corrige": "**Exercice 2 — Expliquer en trois phrases l'apport d'une station éloignée**\n\n*Objectif pédagogique* : Synthétiser le concept de séparation des erreurs globales et locales grâce aux réseaux de stations, en respectant une contrainte stricte de rédaction (trois phrases exactement).\n\n*Critères d'une bonne réponse* :\n1. Respecter strictement la contrainte de longueur (trois phrases, ni plus, ni moins).\n2. Mentionner que la station éloignée permet d'estimer des erreurs communes (orbites, horloges des satellites).\n3. Expliquer que le réseau permet de dissocier les erreurs globales (satellite) des erreurs locales (site).\n4. Préciser que le récepteur utilisateur applique ces corrections globales sans copier la position de la station.\n\n*Exemple de réponse modèle* :\nUne station éloignée observe les mêmes satellites que le récepteur utilisateur et permet au réseau d'estimer avec précision les erreurs globales, telles que les écarts d'horloge des satellites et leurs orbites réelles. En croisant les données de multiples stations réparties sur le globe, le réseau parvient à séparer ces erreurs communes de celles qui sont purement locales à chaque site, puis publie des corrections applicables partout. Ainsi, le récepteur distant ne copie pas la position de la station, mais utilise ces produits ouverts pour nettoyer ses propres mesures et réduire son incertitude.\n\n*Analyse de la réponse modèle* :\n- **Phrase 1** : Pose le principe de l'observation commune et identifie les erreurs globales (horloges, orbites).\n- **Phrase 2** : Explique le mécanisme de séparation des erreurs par le réseau (global vs local) et la publication des corrections.\n- **Phrase 3** : Conclut sur l'usage par le récepteur utilisateur (nettoyage des mesures et non copie de position).\nCette réponse est strictement cohérente avec le chapitre, qui rappelle que « le sol observe le ciel pour que le ciel puisse servir le sol » et que la distinction entre erreur locale et globale est le fondement du positionnement différentiel et de ses descendants.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

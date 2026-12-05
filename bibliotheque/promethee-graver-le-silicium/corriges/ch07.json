@@ -1,0 +1,60 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Compter les faces de commande",
+   "corrige": "**Démarche attendue pour les schémas**\nL'étudiant doit produire trois coupes transversales schématiques :\n- *Planaire* : un substrat, une couche d'oxyde, une grille au-dessus. Le canal est l'interface horizontale.\n- *Ailette (FinFET)* : une lame verticale de silicium. La grille l'enserre sur les deux flancs et le sommet.\n- *Feuillets empilés (Nanosheet)* : trois lames horizontales suspendues, séparées par du vide (ou de l'isolant sacrifié), la grille remplissant tout l'espace autour de chaque lame.\n\n**1. Nombre de contacts grille-canal**\n- *Planaire* : **1 face** (l'interface supérieure).\n- *Ailette* : **3 faces** (les deux parois latérales et le sommet). La base reste hors du contrôle de la grille.\n- *Feuillets* : **4 faces par feuillet** (haut, bas, et les deux côtés). Pour $N=3$ feuillets, on compte donc $3 \\times 4 = 12$ interfaces de commande.\n\n**2. Chemin du champ du drain**\n- *Planaire* : Le champ du drain remonte sous la couche d'inversion, en passant par le volume de silicium non surveillé (sous le canal). C'est la cause du DIBL.\n- *Enveloppé (feuillets)* : Le champ du drain est bloqué de tous les côtés par la grille. Les lignes de champ se terminent sur le métal de grille plutôt que de remonter vers la source. La longueur naturelle $\\lambda$ s'en trouve réduite.\n\n**3. Largeur effective ($W_{eff}$)**\n- *Planaire* : $W_{eff} = W$\n- *Ailette* : $W_{eff} \\approx 2H + t$\n- *Empilement de feuillets* : $W_{eff} \\approx N \\cdot 2(W + t)$\n\n**4. Vérification de l'intuition**\nÀ empreinte au sol égale (la surface occupée sur le substrat ne change pas), l'ajout de feuillets ($N$) multiplie linéairement la largeur effective $W_{eff}$. On augmente ainsi le courant disponible sans agrandir la surface du circuit, ce qui est le principal avantage géométrique de cette architecture.",
+   "valide": true,
+   "erreurs": "Aucune erreur de fond : comptes de faces (1/3/4, soit 12 pour N=3), chemins de champ et formules W_eff (W ; 2H+t ; N·2(W+t)) sont exacts et conformes au chapitre. Une imprécision mineure de formulation : « le champ du drain est bloqué de tous les côtés » est un peu absolu (l'enveloppe réduit λ, elle ne supprime pas toute remontée), mais reste pédagogiquement acceptable.",
+   "controles": [
+    {
+     "expression": "3*4",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Contrôle et capacité",
+   "corrige": "**Exemple de réponse modèle (rédaction attendue)**\n\nEnvelopper le canal améliore le contrôle électrostatique car la grille capte les lignes de champ du drain sur tout son pourtour. La longueur naturelle $\\lambda \\approx \\sqrt{(\\varepsilon_{Si}/\\varepsilon_{ox}) \\cdot t_{ox} \\cdot t_{Si}}$ dépend de l'épaisseur du canal ; en multipliant les faces, la dimension effective qui subit le champ du drain est mieux maîtrisée, ce qui réduit le DIBL. Cependant, cette opération augmente mécaniquement la capacité de grille, donnée par $C_{gg} \\approx C_{ox} \\cdot W_{eff} \\cdot L$, car la surface d'oxyde face au canal explose sans que l'empreinte au sol ne change.\n\nNumériquement, pour un planaire de largeur $W = 40$ nm, $W_{eff} = 40$ nm. Pour une ailette ($H=40$ nm, $t=8$ nm), $W_{eff} \\approx 2(40) + 8 = 88$ nm. Pour trois feuillets ($W=40$ nm, $t=5$ nm), $W_{eff} \\approx 3 \\times 2(40 + 5) = 270$ nm. La capacité par empreinte est donc multipliée par $2,2$ (ailette) à $6,75$ (feuillets) par rapport au planaire.\n\nL'énergie dynamique de commutation est $P_{dyn} = \\alpha \\cdot C \\cdot V^2 \\cdot f$. Une capacité plus élevée n'est acceptable que si le courant $I$ croît au moins aussi vite, de sorte que le retard de commutation, proportionnel au rapport $CV/I$, ne se dégrade pas. Si le courant n'augmente pas autant que la capacité (à cause de résistances de contact ou de mobilité dégradée), le gain de vitesse est annulé et la consommation énergétique par opération augmente.\n\n**Critères d'une bonne réponse :**\n- Mentionner explicitement les formules de $\\lambda$, $C_{gg}$ et $P_{dyn}$.\n- Fournir les trois calculs de $W_{eff}$ avec les unités (nm).\n- Expliquer le compromis $CV/I$ : la capacité n'est un penalty que si le courant ne suit pas.\n- Respecter la contrainte de longueur (environ 15 lignes).",
+   "valide": true,
+   "erreurs": "Calculs exacts (88 nm, 270 nm, ratios 2,2 et 6,75), formules λ, C_gg et P_dyn = α·C·V²·f conformes (la coquille « Ví » de l'énoncé est bien corrigée en V²), raisononnement CV/I correct et à jour avec le chapitre. Une nuance : parler de « surface d'oxyde face au canal » qui explose est un raccourci (le périmètre d'oxyde double, pas la surface d'oxyde au sens plan), mais l'ordre de grandeur annoncé reste juste.",
+   "controles": [
+    {
+     "expression": "2*40+8",
+     "valeur": "88",
+     "ok": true,
+     "calcule": "88"
+    },
+    {
+     "expression": "3*2*(40+5)",
+     "valeur": "270",
+     "ok": true,
+     "calcule": "270"
+    },
+    {
+     "expression": "88/40",
+     "valeur": "2.2",
+     "ok": true,
+     "calcule": "2.2"
+    },
+    {
+     "expression": "270/40",
+     "valeur": "6.75",
+     "ok": true,
+     "calcule": "6.75"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Ranger trois affirmations",
+   "corrige": "**Affirmation 1 :** « Des transistors à grille enveloppante à feuillets ont été annoncés en production dans les années 2020. »\n- **Classement : Établi.**\n- **Justification :** Le chapitre classe explicitement cette affirmation dans le tiroir « Établi » en précisant que « les structures à grille enveloppante à feuillets ont été annoncées en production par plusieurs fondeurs dans les années 2020 ».\n\n**Affirmation 2 :** « Le passage à la grille enveloppante garantit un bon rendement dès les premiers wafers. »\n- **Classement : À rejeter (Faux).**\n- **Justification :** Le chapitre énonce comme un principe général qu'« aucun procédé ne garantit un rendement » et rappelle que le rendement reste une statistique de procédé qui doit être réévaluée à chaque changement d'architecture et de surface active.\n\n**Affirmation 3 :** « Les canaux à base de matériaux bidimensionnels remplaceront le silicium dans la majorité des processeurs dans les dix ans. »\n- **Classement : Spéculatif.**\n- **Justification :** Si les matériaux bidimensionnels sont bien rangés dans le tiroir « En développement » en tant que sujets de recherche active et de prototypage, l'affirmation de leur remplacement majoritaire du silicium dans un délai de dix ans est une extrapolation non démontrée à l'échelle industrielle, ce qui la fait basculer dans le tiroir « Spéculatif ».",
+   "valide": false,
+   "erreurs": "Les trois justifications s'appuient sur des citations attribuées au chapitre qui n'apparaissent pas dans l'extrait fourni (« annoncées en production par plusieurs fondeurs dans les années 2020 », « aucun procédé ne garantit un rendement », classement des matériaux 2D dans le tiroir « En développement »). La clé fonde plutôt : aff. 1 sur des annonces/produits de la décennie 2020 ; aff. 2 sur le fait que le rendement reste une statistique de procédé (chapitre 17) ; aff. 3 sur une recherche active sans démonstration d'intégration en volume. De plus, « À rejeter (Faux) » n'est pas l'un des trois tiroirs exigés par l'énoncé (la formulation vient de la clé). Les classements finaux restent conformes à la clé, mais les justifications doivent être réécrites sans fausse citation.",
+   "controles": []
+  }
+ ]
+}

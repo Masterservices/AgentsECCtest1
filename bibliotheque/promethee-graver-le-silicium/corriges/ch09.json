@@ -1,0 +1,35 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Annoter une coupe simplifiée",
+   "corrige": "**Objectif** : Apprendre à lire une coupe de procédé comme une phrase, en identifiant les matériaux et les verbes qui les ont produits.\n\n**1. Annotation de bas en haut (les matériaux et leurs verbes)**\n- **Substrat (Silicium)** : C'est le point de départ, le « nom » de la phrase. Il n'est pas déposé, il est le terrain initial.\n- **Oxyde de grille (Isolant)** : Verbe **croître** (oxydation thermique). C'est une transformation intime du substrat ($\\text{Si} + \\text{O}_2 \\rightarrow \\text{SiO}_2$).\n- **Grille (Électrode)** : Verbe **déposer** (apport de poly-silicium ou de métal), suivi d'une **gravure** sèche pour lui donner sa forme finale.\n- **Isolant inter-couche** : Verbe **déposer** (généralement par CVD ou PECVD) pour recouvrir la grille.\n- **Contact (Ouverture)** : Verbe **graver** (pour ouvrir le trou à travers l'isolant), suivi d'un **dépôt** (pour le remplir) et souvent d'un **polissage** (CMP) pour aplanir.\n- **Métal d'interconnexion** : Verbe **déposer** (PVD ou électrolyse), puis **polir** (CMP dans le cas d'un procédé damasquiné) ou **graver** pour dessiner la ligne.\n\n**2. L'interface critique : Oxyde / Substrat vs Isolant / Métal**\n- **Interface Oxyde/Substrat ($\\text{SiO}_2$ / $\\text{Si}$)** : Cette frontière mérite une attention maximale car elle détermine les propriétés électriques du transistor. L'oxyde thermique prolonge le réseau cristallin du silicium, créant une transition chimiquement progressive avec très peu d'états électroniques piégés. C'est la condition de grammaire qui permet au canal de fonctionner.\n- **Interface Isolant/Métal** : C'est une simple frontière mécanique et électrique. Il n'y a pas de continuité de réseau ni d'enjeu de canal de conduction. Les défauts ici relèvent de l'adhérence ou de la résistance de contact, mais ne dictent pas la physique fondamentale de l'interrupteur.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Choisir entre oxydation et dépôt",
+   "corrige": "**Objectif** : Comprendre l'arbitrage entre « transformer » (oxydation) et « ajouter » (dépôt) en fonction du budget thermique, de l'épaisseur et de la nature du matériau.\n\n**Cas 1 : Diélectrique de quelques nanomètres sous une grille, sur substrat nu.**\n- **Choix** : **Oxydation thermique** (sèche).\n- **Justification** : L'épaisseur est très faible et le rôle est critique (diélectrique de grille). Le substrat est nu, donc le budget thermique est disponible. L'oxydation sèche fournit un film dense et une interface $\\text{Si}/\\text{SiO}_2$ de très haute qualité, indispensable pour limiter les états piégés et assurer le contrôle du canal.\n\n**Cas 2 : Couche d'environ 400 nm recouvrant un wafer portant déjà de l'aluminium.**\n- **Choix** : **Dépôt** (PECVD).\n- **Justification** : L'aluminium ne supporte pas les températures d'un four d'oxydation (800 à 1 100 °C) ; il fondrait ou se dégraderait bien avant. Le dépôt PECVD, activé par plasma, permet d'obtenir une couche épaisse (400 nm) à basse température, respectant ainsi le budget thermique de la couche métallique sous-jacente.\n\n**Cas 3 : Couche très mince d'oxyde de hafnium ($\\text{HfO}_2$).**\n- **Choix** : **Dépôt** (ALD - Dépôt atomique).\n- **Justification** : Le silicium ne sait « faire pousser » que son propre oxyde ($\\text{SiO}_2$). Pour obtenir un matériau à forte constante diélectrique comme l'oxyde de hafnium, il faut l'apporter de l'extérieur. L'ALD est privilégié ici car il permet un contrôle de l'épaisseur à l'échelle de la couche atomique et une excellente conformité, tout en maintenant une interface de qualité après une éventuelle couche tampon.\n\n**Cas 4 : Oxyde sacrificiel d'environ 1 µm, destiné à être retiré.**\n- **Choix** : **Oxydation thermique** (humide) **ou Dépôt** (CVD/PECVD), selon le contexte.\n- **Justification** : \n  - *Oxydation humide* : Si le budget thermique le permet, c'est le choix historique. La vapeur d'eau accélère la croissance (régime parabolique de Deal et Grove), permettant d'atteindre 1 µm rapidement. Attention cependant à la consommation de substrat : faire croître 1 µm d'oxyde consomme environ $0,44 \\text{ µm}$ de silicium ($1 \\times 0,44$).\n  - *Dépôt* : Si le silicium a déjà été structuré et que la consommation de 0,44 µm de relief est inacceptable, ou si le budget thermique est épuisé, on choisira un dépôt d'oxyde.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1*0.44",
+     "valeur": "0.44",
+     "ok": true,
+     "calcule": "0.44"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Six verbes pour une grille isolée",
+   "corrige": "**Objectif** : Synthétiser la séquence minimale de fabrication en utilisant le vocabulaire de la « grammaire » des procédés, et distinguer les actions principales de la « ponctuation ».\n\n**La séquence en six verbes :**\n1. **Oxyder** (ou *Croître*) : Faire pousser l'oxyde de grille par oxydation thermique sur le substrat nu.\n2. **Déposer** : Apporter le matériau qui constituera l'électrode (par exemple, du silicium polycristallin par LPCVD).\n3. **Enduire** : Déposer une couche de résine photosensible par centrifugation.\n4. **Exposer** : Insoler la résine à travers le réticule (masque) pour définir le complément de lieu (« ici, et pas ailleurs »).\n5. **Développer** : Dissoudre les parties exposées (résine positive) pour révéler le motif.\n6. **Graver** : Retirer le matériau de grille non protégé par la résine (gravure sèche anisotrope).\n\n**Vérification de l'état final :**\nLe sixième verbe (*graver*) est une gravure directionnelle. Il retire l'électrode partout où la résine a été développée, ne laissant « plus rien d'électrode ailleurs ». L'isolant situé *sous* l'électrode est protégé par l'électrode elle-même (qui agit comme un masque auto-aligné pour l'oxyde, ou on s'arrête sur l'oxyde). L'isolant sous la grille est donc bien préservé.\n\n**La ponctuation (étapes hors séquence des 6 verbes) :**\n- *Nettoyage initial* : Retrait de l'oxyde natif (la « phrase non écrite ») juste avant l'oxydation.\n- *Recuit post-oxydation* : Pour densifier l'oxyde et relaxer les contraintes.\n- *Recuit post-exposition* : Pour les résines chimiquement amplifiées, afin de catalyser la réaction de l'acide.\n- *Décapage* : Retrait de la résine après la gravure, car « l'encre ne fait pas partie du livre ».\n- *Nettoyage post-gravure* : Élimination des polymères de flanc et des résidus de plasma.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

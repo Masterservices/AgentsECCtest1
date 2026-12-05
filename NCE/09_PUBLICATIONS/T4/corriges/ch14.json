@@ -1,0 +1,86 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Compter les états et déduire une impossibilité",
+   "corrige": "**Objectif pédagogique.** Appliquer le lemme d'effondrement à précision finie (PROUVÉ, chapitre 14) à un cas numérique concret, et utiliser le principe des tiroirs de Dirichlet pour exhiber une limite explicite de reconnaissance.\n\n---\n\n### 1. Nombre maximal d'états internes distincts\n\nLe réseau possède $m = 10$ neurones récurrents, chacun stockant son activation sur $p = 8$ bits.\n\n- Chaque neurone peut prendre $2^p = 2^8 = 256$ valeurs distinctes.\n- L'état global du réseau est le vecteur $h_t = (h_{t,1}, \\dots, h_{t,m})$, produit cartésien des états de chaque neurone.\n- Le nombre maximal d'états globaux est donc :\n$$S = (2^p)^m = 2^{mp} = 2^{10 \\times 8} = 2^{80}$$\n\n**Résultat.** Le réseau peut occuper au plus $S = 2^{80} \\approx 1{,}21 \\times 10^{24}$ états internes distincts.\n\n---\n\n### 2. Impossibilité de reconnaître $L = \\{a^n b^n \\mid n \\ge 0\\}$\n\n**Rappel du mécanisme.** Pour accepter une séquence $a^n b^n$, le réseau doit, après avoir lu les $n$ lettres $a$, conserver dans son état interne une information qui distingue $n$ de toute autre valeur, afin de vérifier que le nombre de $b$ qui suivent est exactement $n$.\n\n**Application du principe des tiroirs.** Considérons la phase de lecture des $a$. En partant de l'état initial $h_0$, après la lecture de $n$ lettres $a$, le réseau a visité la séquence d'états :\n$$h_0,\\; h_1,\\; h_2,\\; \\dots,\\; h_n$$\nsoit **$n+1$ états** (l'état initial compte).\n\nL'espace des états ne contient que $S = 2^{80}$ valeurs distinctes. D'après le principe des tiroirs, dès que le nombre d'états visités dépasse $S$, au moins deux d'entre eux coïncident :\n$$n + 1 > 2^{80} \\quad \\Longleftrightarrow \\quad n \\ge 2^{80}$$\n\nIl existe alors deux indices $i < j \\le n$ tels que $h_i = h_j$. À partir de l'instant $j$, la dynamique future du réseau (qui est déterministe : $h_{t+1} = f(h_t, x_t)$) est **identique** à celle qu'elle aurait été à partir de l'instant $i$. Le réseau ne peut donc plus distinguer la séquence $a^n b^n$ de la séquence $a^{n+(j-i)} b^n$ : il accepte l'une s'il accepte l'autre, et échoue à reconnaître $L$.\n\n**Valeur minimale garantissant l'échec.** La valeur seuil est :\n$$\\boxed{n_{\\min} = 2^{80}}$$\nPour tout $n \\ge 2^{80}$, le réseau passe nécessairement deux fois par le même état interne pendant la lecture des $a$, et ne peut plus refuser correctement $a^{n+k}b^n$ pour un certain $k \\ge 1$.\n\n**Remarque d'ordre de grandeur.** $2^{80} \\approx 1{,}2 \\times 10^{24}$ est un nombre gigantesque, bien au-delà de toute séquence traitable en pratique. Mais le lemme d'effondrement est une borne **structurelle** : quelle que soit la taille de la séquence, la machine reste un automate fini. Pour une machine physique réelle (GPU 16 ou 32 bits), la largeur effective des activations récurrentes est encore plus contrainte, et l'effondrement survient pour des $n$ bien plus petits.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2^8",
+     "valeur": "256",
+     "ok": true,
+     "calcule": "256"
+    },
+    {
+     "expression": "10*8",
+     "valeur": "80",
+     "ok": true,
+     "calcule": "80"
+    },
+    {
+     "expression": "2^80",
+     "valeur": "1.21e24",
+     "ok": true,
+     "calcule": "1.20893e+24"
+    },
+    {
+     "expression": "(2^8)^10",
+     "valeur": "1.21e24",
+     "ok": true,
+     "calcule": "1.20893e+24"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Calculer le coût en bits de la mise à l'échelle",
+   "corrige": "**Question 1 : Application du lemme de mise à l'échelle**\n\n1. **Identification des dénominateurs :** \n   Les poids sont $w_1 = 1/2$, $w_2 = 1/3$, $w_3 = 1/5$ et le seuil est $\\theta = 1/7$. \n   Les dénominateurs sont $b_1 = 2$, $b_2 = 3$, $b_3 = 5$ et $d = 7$. Les numérateurs sont tous égaux à 1 ($a_1 = a_2 = a_3 = 1$ et $c = 1$).\n\n2. **Calcul du Plus Petit Commun Multiple (PPCM) :** \n   Puisque 2, 3, 5 et 7 sont tous des nombres premiers, ils sont premiers entre eux deux à deux. Leur PPCM est donc simplement leur produit :\n   $$L = \\text{ppcm}(2, 3, 5, 7) = 2 \\times 3 \\times 5 \\times 7 = 210$$\n\n3. **Calcul des poids entiers $W_i$ et du seuil entier $\\Theta$ :** \n   On multiplie chaque poids et le seuil par $L = 210$ :\n   $$W_1 = 210 \\times \\frac{1}{2} = 105$$\n   $$W_2 = 210 \\times \\frac{1}{3} = 70$$\n   $$W_3 = 210 \\times \\frac{1}{5} = 42$$\n   $$\\Theta = 210 \\times \\frac{1}{7} = 30$$\n\n*Vérification :* L'inégalité initiale $\\frac{1}{2}x_1 + \\frac{1}{3}x_2 + \\frac{1}{5}x_3 \\ge \\frac{1}{7}$ est strictement équivalente à $105x_1 + 70x_2 + 42x_3 \\ge 30$ pour des entrées booléennes $x_i \\in \\{0, 1\\}$.\n\n---\n\n**Question 2 : Coût en bits et lien avec le registre RTC**\n\n1. **Bits pour le plus grand entier :** \n   Le plus grand entier obtenu est $W_1 = 105$. \n   En binaire, $105 = 64 + 32 + 8 + 1 = 1101001_2$. \n   Il faut donc **7 bits** pour le représenter (puisque $2^6 \\le 105 < 2^7$, soit $\\lceil \\log_2(106) \\rceil = 7$).\n\n2. **Somme des bits des dénominateurs initiaux :** \n   - $b_1 = 2 \\to 2$ bits ($10_2$)\n   - $b_2 = 3 \\to 2$ bits ($11_2$)\n   - $b_3 = 5 \\to 3$ bits ($101_2$)\n   - $d = 7 \\to 3$ bits ($111_2$)\n   La somme est $2 + 2 + 3 + 3 = \\mathbf{10 \\text{ bits}}$.\n\n3. **Comparaison avec la borne théorique du chapitre :** \n   Le texte établit la borne : $\\text{bits}(W_i) \\le \\text{bits}(a_i) + \\text{bits}(d) + \\sum_{j=1}^n \\text{bits}(b_j)$.\n   Ici, $\\text{bits}(a_1) = 1$ (pour le numérateur 1), $\\text{bits}(d) = 3$, et la somme des bits des $b_j$ est $2+2+3=7$. \n   La borne théorique est donc $1 + 3 + 7 = 11$ bits. On vérifie bien que notre valeur réelle ($7$ bits) est inférieure ou égale à la borne ($11$ bits).\n\n4. **Lien avec le compteur « précision » du registre RTC :** \n   Il est crucial de distinguer la *valeur numérique* des poids de leur *taille en bits* (qui correspond à la colonne « précision » du registre).\n   - La **valeur** du PPCM est le produit des dénominateurs. Si l'on ajoutait de nouvelles entrées avec des dénominateurs premiers entre eux, cette valeur croîtrait de façon **exponentielle** avec la largeur de la couche $n$.\n   - Cependant, le compteur « précision » mesure le **nombre de bits**. Puisque le logarithme transforme les produits en sommes ($\\log_2(\\prod b_j) = \\sum \\log_2(b_j)$), le nombre de bits requis croît **linéairement** avec la largeur de la couche $n$ (comme le montre notre somme de 10 bits).\n   \n   **Conclusion sur les ressources :** La mise à l'échelle des rationnels ne donne aucun pouvoir de calcul supplémentaire « gratuit » aux réseaux *feed-forward* par rapport aux entiers. Elle ne fait que déplacer le coût sur le compteur de précision. Bien que la croissance en bits soit linéaire (et non exponentielle), elle n'est pas bornée. Sur un matériel physique réel (Régime 1, par exemple des registres de 32 bits), l'accumulation linéaire des bits finira inévitablement par provoquer un débordement (*overflow*) lorsque la largeur $n$ sera suffisamment grande. Le réseau sera alors forcé d'arrondir, brisant l'équivalence exacte et le faisant basculer dans le régime des automates finis avec perte d'information.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2*3*5*7",
+     "valeur": "210",
+     "ok": true,
+     "calcule": "210"
+    },
+    {
+     "expression": "64+32+8+1",
+     "valeur": "105",
+     "ok": true,
+     "calcule": "105"
+    },
+    {
+     "expression": "2+2+3+3",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "1+3+2+2+3",
+     "valeur": "11",
+     "ok": true,
+     "calcule": "11"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Réécrire et qualifier les énoncés de puissance",
+   "corrige": "**Objectif pédagogique.** Apprendre à détecter les abus de langage dans les annonces de « puissance » des réseaux de neurones, et à les reformuler avec les hypothèses mathématiques explicites — compétence centrale du programme RTC.\n\n---\n\n### Énoncé original (vulgarisation)\n\n> *« Les réseaux de neurones récurrents sont des machines super-Turing capables de résoudre des problèmes que les ordinateurs classiques ne peuvent pas traiter. »*\n\n### Version corrigée (mathématiquement correcte)\n\n> *« Un réseau de neurones récurrent dont les poids et les activations sont des **réels arbitraires** (et non des nombres calculables), opéré dans un **régime non uniforme** où un poids fixe peut encoder, sous forme de développement binaire infini, l'information spécifique du langage à décider (par exemple la solution du problème de l'arrêt), possède une puissance de calcul strictement supérieure à celle des machines de Turing. Cette puissance ne provient pas du calcul effectué par le réseau, mais de l'**information non calculable injectée a priori dans ses constantes** ; elle n'est donc pas exploitable par une machine physique réelle, qui ne peut stocker qu'une précision finie. »*\n\nHypothèses rendues explicites :\n1. **Nature des poids** : réels arbitraires (et non entiers, fixe, flottants, ni même rationnels calculables).\n2. **Régime d'uniformité** : non uniforme — un jeu de poids distinct peut être requis pour chaque langage / taille d'entrée.\n3. **Encodage de l'information** : l'information « super-Turing » est stockée dans le développement infini d'un ou plusieurs poids, pas produite par le calcul.\n4. **Fonction d'activation** : linéaire par morceaux (sigmoïde saturée), nécessaire pour les opérations de décalage $x \\mapsto 2x \\pmod 1$ qui « lisent » le ruban encodé.\n\n---\n\n### Attribution des statuts\n\n| Version | Statut | Justification |\n|---|---|---|\n| **Originale** (vulgarisation) | **RÉFUTÉ** (dans toute interprétation physiquement réalisable) | Sur tout matériel réel (GPU, TPU, silicium), les poids et activations sont en précision finie ($p = 16, 32$ ou $64$ bits). D'après le **lemme d'effondrement à précision finie** (PROUVÉ, chapitre 14), un tel RNN est équivalent à un automate fini déterministe à $2^{mp}$ états et ne reconnaît que des **langages réguliers** — très loin de la Turing-complétude, et encore plus loin du super-Turing. L'énoncé original commet une erreur de catégorie en attribuant au *réseau physique* une propriété qui n'appartient qu'au *modèle mathématique à précision infinie*. |\n| **Corrigée** (avec hypothèses) | **CONNU** | C'est exactement l'énoncé du théorème de **Siegelmann et Sontag (1995)**, partie « poids réels arbitraires », dont le statut CONNU est établi dans le chapitre 14. Le résultat est mathématiquement correct, mais son régime non uniforme et son recours à des réels non calculables en font une curiosité théorique, non une propriété exploitable. |\n\n---\n\n### Critères d'une bonne réponse (pour un étudiant)\n\nUne réponse complète doit :\n- Identifier explicitement les **trois hypothèses manquantes** (nature des poids, uniformité, encodage).\n- Mobiliser le **tableau des trois régimes de précision** du chapitre pour situer l'énoncé original dans le Régime 1 (précision bornée → automate fini) et l'énoncé corrigé dans le Régime 3 (réels arbitraires → super-Turing non uniforme).\n- Distinguer **calculer** l'incalculable (impossible) et **contenir** l'incalculable comme constante (artifice du modèle non uniforme).\n- Attribuer le statut RÉFUTÉ à la version originale (et non CONJECTURE ou OUVERT, qui laisseraient planer un doute) et CONNU à la version corrigée.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 4,
+   "titre": "Résoudre une contradiction apparente",
+   "corrige": "**Objectif pédagogique.** Apprendre à désamorcer une contradiction apparente entre deux théorèmes en identifiant l'hypothèse qui diffère — compétence essentielle de la méthode RTC.\n\n---\n\n### Réponse modèle\n\nIl n'y a **aucune contradiction logique** entre le lemme d'effondrement à précision finie et le théorème de Siegelmann et Sontag (1995), car ces deux résultats ne s'appliquent **pas au même régime de précision**. Ils occupent deux lignes différentes du tableau synthétique du chapitre 14 :\n\n| Résultat | Régime de précision | Nature des poids | Modèle équivalent |\n|---|---|---|---|\n| Lemme d'effondrement | **Régime 1 — Précision bornée** | Entiers bornés ou virgule fixe sur $p$ bits constant | Automate fini (DFA) |\n| Siegelmann & Sontag | **Régime 2 — Précision calculable** | Rationnels (précision finie mais **non bornée**, croît avec le temps de calcul) | Machine de Turing |\n\n**L'hypothèse qui diffère est donc la suivante :**\n- Dans le **lemme d'effondrement**, le nombre de bits $p$ utilisé pour représenter chaque activation est une **constante fixée une fois pour toutes** (par exemple 8, 16 ou 32 bits). L'espace des états globaux du RNN est alors fini, de taille $2^{mp}$, et le réseau ne peut compter au-delà.\n- Dans le **théorème de Siegelmann et Sontag**, les poids et activations sont des **rationnels exacts**, dont la représentation exige un nombre de bits qui **croît au fil du calcul** : au fur et à mesure que le ruban simulé s'allonge, les dénominateurs des fractions qui l'encodent deviennent arbitrairement grands. La précision n'est plus bornée — elle est une **ressource consommée par le calcul**, au même titre que le temps ou la mémoire d'une machine de Turing.\n\n### Pourquoi il n'y a pas de contradiction\n\nDeux théorèmes ne peuvent se contredire que s'ils portent sur **les mêmes hypothèses**. Ici :\n- Le lemme d'effondrement affirme : *« **Si** la précision est bornée, **alors** le RNN est un automate fini. »*\n- Siegelmann et Sontag affirment : *« **Si** la précision est rationnelle non bornée, **alors** le RNN est Turing-complet. »*\n\nCes deux implications ont des **antécédents différents** ; elles sont donc parfaitement compatibles. C'est exactement comme affirmer d'une part qu'« un ordinateur à mémoire finie ne peut pas trier des listes de taille arbitraire » et d'autre part qu'« une machine de Turing à ruban infini peut trier des listes de taille arbitraire » : les deux énoncés sont vrais simultanément, car ils parlent de machines différentes.\n\n### Leçon RTC à retenir\n\nLa précision n'est pas une constante technique neutre : c'est une **ressource de calcul** à part entière, au même titre que la profondeur, la largeur ou le temps. Changer son régime (borné $\\to$ non borné $\\to$ réel arbitraire) change la **nature même** de la machine. Toute annonce de « puissance » d'un réseau de neurones doit donc être lue en commençant par la question : *« Dans quel régime de précision se place-t-on ? »* C'est la leçon centrale du chapitre 14.\n\n---\n\n### Critères d'une bonne réponse\n\nUne réponse satisfaisante doit :\n1. **Identifier précisément** l'hypothèse qui diffère (précision bornée vs précision non bornée).\n2. **Mobiliser le tableau des trois régimes** pour situer chaque théorème.\n3. **Expliquer pourquoi** deux énoncés à antécédents différents ne peuvent pas se contredire logiquement.\n4. Éviter deux écueils symétriques : (a) prétendre que Siegelmann–Sontag « réfute » le lemme d'effondrement, (b) croire que le lemme d'effondrement « invalide » la Turing-complétude théorique des RNN.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

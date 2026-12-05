@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Filtre de Kalman 1D pour un capteur de position bruité",
+   "corrige": "### Exercice 10.1 — Filtre de Kalman 1D pour un capteur de position bruité\n\n**1. Équations récursives et gain de Kalman**\n\nDans ce modèle unidimensionnel, les matrices se réduisent à des scalaires : $F=1$, $H=1$, $B=0$. Les cinq équations du filtre de Kalman s'écrivent :\n\n- **Prédiction :**\n  $$\\hat{x}_{k|k-1} = \\hat{x}_{k-1|k-1}$$\n  $$P_{k|k-1} = P_{k-1|k-1} + q$$\n\n- **Innovation et sa covariance :**\n  $$y_k = z_k - \\hat{x}_{k|k-1}$$\n  $$S_k = P_{k|k-1} + r$$\n\n- **Gain de Kalman :**\n  $$K_k = P_{k|k-1} S_k^{-1} = \\frac{P_{k|k-1}}{P_{k|k-1} + r}$$\n\n- **Correction (mise à jour) :**\n  $$\\hat{x}_{k|k} = \\hat{x}_{k|k-1} + K_k y_k$$\n  $$P_{k|k} = (1 - K_k) P_{k|k-1}$$\n\n**2. Covariance stationnaire et convergence**\n\nEn régime permanent, la covariance postérieure converge vers une valeur constante $P$ telle que $P_{k|k} = P_{k-1|k-1} = P$. \nLa covariance prédite est alors $P^- = P + q$.\nEn injectant dans l'équation de mise à jour :\n$$P = (1 - K) P^- = \\left(1 - \\frac{P^-}{P^- + r}\\right) P^- = \\frac{r}{P^- + r} P^- = \\frac{r(P+q)}{P+q+r}$$\nEn multipliant les deux côtés par $(P+q+r)$, on obtient :\n$$P(P+q+r) = r(P+q) \\implies P^2 + qP + rP = rP + rq \\implies P^2 + qP - qr = 0$$\nLe discriminant de cette équation quadratique est $\\Delta = q^2 + 4qr$. La seule solution physiquement acceptable (positive) est :\n$$P = \\frac{-q + \\sqrt{q^2 + 4qr}}{2}$$\nAvec $q=0,01$ et $r=1$ :\n$$P = \\frac{-0,01 + \\sqrt{0,0001 + 0,04}}{2} = \\frac{-0,01 + \\sqrt{0,0401}}{2} \\approx \\frac{-0,01 + 0,20025}{2} \\approx 0,0951$$\nLe gain stationnaire associé est :\n$$K = \\frac{P+q}{P+q+r} = \\frac{0,0951 + 0,01}{0,0951 + 0,01 + 1} \\approx 0,0951$$\n*(Note : on observe que $K = P/r$ dans ce cas précis, ce qui est cohérent avec $P = rK$.)*\n\n**Vérification de la convergence depuis $P_0 = 5$ :**\n- $k=1$ : $P^- = 5,01$, $K_1 = 5,01/6,01 \\approx 0,834$, $P_1 = (1-0,834) \\times 5,01 \\approx 0,834$.\n- $k=2$ : $P^- = 0,844$, $K_2 \\approx 0,458$, $P_2 \\approx 0,458$.\n- $k=3$ : $P^- = 0,468$, $K_3 \\approx 0,319$, $P_3 \\approx 0,319$.\nLa suite décroît rapidement et se stabilise autour de $0,0951$ en une dizaine d'itérations.\n\n**3. Implémentation et tracés attendus**\n\n*Démarche attendue :*\n1. Générer la vérité terrain $x_k$ sur 200 pas : $x_0=0$, $x_k = x_{k-1} + w_k$ avec $w_k \\sim \\mathcal{N}(0, 0,01)$.\n2. Générer les mesures $z_k = x_k + v_k$ avec $v_k \\sim \\mathcal{N}(0, 1)$.\n3. Initialiser le filtre (par exemple $\\hat{x}_0 = z_0$ et $P_0 = 5$) et itérer les équations.\n\n*Observations sur le graphique :*\n- **$x_k$ (vérité)** évolue lentement (marche aléatoire de faible variance).\n- **$z_k$ (mesures)** apparaît comme un nuage de points très dispersé autour de $x_k$ (bruit fort, $\\sigma=1$).\n- **$\\hat{x}_k$ (estimation)** est une courbe lisse qui suit fidèlement la tendance de $x_k$ en filtrant le bruit haute fréquence.\n- **Bande de confiance $\\hat{x}_k \\pm \\sqrt{P_{k|k}}$** : elle part de $\\pm \\sqrt{5} \\approx \\pm 2,24$ et se resserre rapidement pour converger vers $\\pm \\sqrt{0,0951} \\approx \\pm 0,308$. Cette bande englobe la vérité terrain la plupart du temps, confirmant la cohérence statistique de l'estimateur.\n\n**4. Cas d'un capteur presque parfait ($r=10^{-6}$)**\n\n*Conditionnement de $S$ :*\n$S_k = P_{k|k-1} + 10^{-6}$. Lorsque $P^-$ devient petit, $S_k \\approx 10^{-6}$. La division par $S_k$ expose le filtre aux erreurs d'arrondi en virgule flottante (précision machine $\\sim 10^{-16}$).\n\n*Perte de positivité (équivalent de la symétrie en 1D) :*\nAvec la formule naive $P^+ = (1-K)P^-$, le gain $K = P^-/(P^-+r)$ est extrêmement proche de $1$. En arithmétique flottante, $1-K$ peut être évalué à une valeur légèrement négative (par exemple $-10^{-17}$), ce qui rend $P^+$ négatif. Une variance négative est une aberration qui fera diverger ou planter le filtre aux itérations suivantes.\n\n*Forme de Joseph :*\n$$P^+ = (1-K)^2 P^- + K^2 r$$\nMême si l'erreur d'arrondi fait que le $K$ calculé n'est pas exactement le gain optimal, cette forme est une somme de termes positifs. Elle garantit $P^+ \\ge 0$ par construction. Si $K \\approx 1$, on obtient $P^+ \\approx 0 \\cdot P^- + 1 \\cdot r = r = 10^{-6} > 0$. La stabilité numérique est ainsi préservée.\n\n**5. Rejet de mesure aberrante (porte de Mahalanobis)**\n\n*La statistique :*\nLa distance de Mahalanobis en 1D est $d_k^2 = \\frac{y_k^2}{S_k}$.\nSous l'hypothèse que le modèle est correct et les bruits gaussiens, l'innovation normalisée $y_k / \\sqrt{S_k}$ suit une loi normale centrée réduite $\\mathcal{N}(0,1)$. Par conséquent, $d_k^2$ suit une loi du khi-deux à 1 degré de liberté : $\\chi^2(1)$.\n\n*Choix de $\\gamma$ :*\n- Pour un seuil de confiance à 95 % (risque de 5 % de rejeter une mesure valide), $\\gamma \\approx 3,84$.\n- Pour un seuil à 99 %, $\\gamma \\approx 6,63$.\n- Pour un seuil à 99,9 %, $\\gamma \\approx 10,83$.\n\n*Discussion :*\nEn pratique, on choisit souvent $\\gamma$ entre $6$ et $10$ pour éviter les faux rejets trop fréquents qui dégraderaient l'estimation en ignorant des mesures valides mais situées dans les queues de la distribution gaussienne.\nSi $d_k^2 > \\gamma$, la mesure est considérée comme aberrante (*outlier*) : on saute l'étape de correction ($\\hat{x}_{k|k} = \\hat{x}_{k|k-1}$ et $P_{k|k} = P_{k|k-1}$).\nCela protège le filtre d'un biais soudain ou d'une variance explosive due à un capteur défaillant. Cependant, si le système subit une vraie manœuvre brutale non modélisée par $Q$, l'innovation sera grande et la mesure sera rejetée à tort. Le filtre restera alors aveugle à la nouvelle réalité. C'est pourquoi l'ajout d'une logique d'adaptation de $Q$ ou d'un compteur de rejets consécutifs (pour forcer la réinitialisation du filtre ou augmenter $Q$ dynamiquement) est souvent nécessaire en complément de cette porte de validation.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "sqrt(0.0001+0.04)",
+     "valeur": "0.20025",
+     "ok": true,
+     "calcule": "0.20025"
+    },
+    {
+     "expression": "(-0.01+0.20025)/2",
+     "valeur": "0.0951",
+     "ok": true,
+     "calcule": "0.095125"
+    },
+    {
+     "expression": "5.01/6.01",
+     "valeur": "0.834",
+     "ok": true,
+     "calcule": "0.833611"
+    },
+    {
+     "expression": "(0.0951+0.01)/(0.0951+0.01+1)",
+     "valeur": "0.0951",
+     "ok": true,
+     "calcule": "0.0951045"
+    }
+   ]
+  }
+ ]
+}

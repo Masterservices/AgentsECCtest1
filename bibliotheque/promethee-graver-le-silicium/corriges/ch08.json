@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "La puissance d'une capacité",
+   "corrige": "**Données et conversion des unités :**\n- Capacité : $C = 200 \\text{ fF} = 200 \\times 10^{-15} \\text{ F} = 2 \\times 10^{-13} \\text{ F}$.\n- Facteur d'activité : $\\alpha = 0,25$.\n- Fréquence : $f = 2 \\text{ GHz} = 2 \\times 10^9 \\text{ Hz}$.\n\nLa formule de la puissance dynamique donnée dans le chapitre est :\n$$P_{dyn} = \\alpha C V^2 f$$\n\n**a. Puissance dynamique sous $V = 0,9 \\text{ V}$**\nApplication numérique :\n$$P_{dyn} = 0,25 \\times (2 \\times 10^{-13}) \\times (0,9)^2 \\times (2 \\times 10^9)$$\n$$P_{dyn} = 0,25 \\times 2 \\times 10^{-13} \\times 0,81 \\times 2 \\times 10^9$$\n$$P_{dyn} = 0,81 \\times 10^{-4} \\text{ W} = 8,1 \\times 10^{-5} \\text{ W}$$\nSoit **$81 \\text{ \\mu W}$**.\n\n**b. Puissance dynamique sous $V = 0,6 \\text{ V}$**\nApplication numérique :\n$$P_{dyn} = 0,25 \\times (2 \\times 10^{-13}) \\times (0,6)^2 \\times (2 \\times 10^9)$$\n$$P_{dyn} = 0,25 \\times 2 \\times 10^{-13} \\times 0,36 \\times 2 \\times 10^9$$\n$$P_{dyn} = 0,36 \\times 10^{-4} \\text{ W} = 3,6 \\times 10^{-5} \\text{ W}$$\nSoit **$36 \\text{ \\mu W}$**.\n\n**c. Énergie moyenne par cycle et commentaire**\nL'énergie dissipée par cycle s'obtient en divisant la puissance par la fréquence (ou en multipliant par la période $T = 1/f$) :\n$$E_{cycle} = \\frac{P_{dyn}}{f} = \\alpha C V^2$$\n- À $0,9 \\text{ V}$ : $E_{cycle} = \\frac{8,1 \\times 10^{-5}}{2 \\times 10^9} = 4,05 \\times 10^{-14} \\text{ J}$, soit **$40,5 \\text{ fJ}$**.\n- À $0,6 \\text{ V}$ : $E_{cycle} = \\frac{3,6 \\times 10^{-5}}{2 \\times 10^9} = 1,8 \\times 10^{-14} \\text{ J}$, soit **$18 \\text{ fJ}$**.\n\n**Commentaire sur le rapport :**\nLe rapport des énergies (ou des puissances) est exactement le rapport des carrés des tensions :\n$$\\frac{E_{0,6}}{E_{0,9}} = \\left(\\frac{0,6}{0,9}\\right)^2 = \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9} \\approx 0,44$$\nUne baisse de tension d'un tiers (de $0,9 \\text{ V}$ à $0,6 \\text{ V}$) réduit la puissance dynamique de plus de la moitié ($55,5 \\%$ d'économie). C'est la conséquence directe de la dépendance au carré de $V$ dans la formule. \n\nDe plus, on observe que l'énergie par cycle ($\\alpha C V^2$) est indépendante de la fréquence $f$. Si l'on modifiait uniquement la fréquence sans toucher à la tension, la puissance instantanée changerait, mais l'énergie dépensée pour accomplir le même nombre de cycles resterait identique. Enfin, rappelons que sur un cycle complet (charge puis décharge), la source fournit $CV^2$ et le circuit dissipe cette même énergie, moitié dans le transistor de charge, moitié dans le transistor de décharge.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.25*2e-13*0.81*2e9",
+     "valeur": "8.1e-5",
+     "ok": true,
+     "calcule": "8.1e-05"
+    },
+    {
+     "expression": "0.25*2e-13*0.36*2e9",
+     "valeur": "3.6e-5",
+     "ok": true,
+     "calcule": "3.6e-05"
+    },
+    {
+     "expression": "8.1e-5/2e9",
+     "valeur": "4.05e-14",
+     "ok": true,
+     "calcule": "4.05e-14"
+    },
+    {
+     "expression": "3.6e-5/2e9",
+     "valeur": "1.8e-14",
+     "ok": true,
+     "calcule": "1.8e-14"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Le scénario du catalogueur imaginaire",
+   "corrige": "**Données du problème :**\n- Phase active : durée $t_a = 200 \\text{ ms} = 0,2 \\text{ s}$, puissance totale $P_{tot,a} = 60 \\text{ W}$, puissance de fuite $P_{fuite,a} = 12 \\text{ W}$.\n- Phase de veille : durée $t_v = 1,8 \\text{ s}$, puissance de fuite $P_{fuite,v} = 0,4 \\text{ W}$ (horloge arrêtée, donc puissance dynamique nulle).\n\n**a. Séparation des énergies dynamique et statique sur les 2 s**\nLa puissance dynamique pendant la phase active est la différence entre la puissance totale et la puissance de fuite :\n$$P_{dyn,a} = P_{tot,a} - P_{fuite,a} = 60 - 12 = 48 \\text{ W}$$\n\nL'énergie dynamique (la « note de déplacement ») n'est consommée que pendant la phase active :\n$$E_{dyn} = P_{dyn,a} \\times t_a = 48 \\times 0,2 = \\mathbf{9,6 \\text{ J}}$$\n\nL'énergie statique (le « loyer ») est consommée pendant les deux phases :\n$$E_{stat} = (P_{fuite,a} \\times t_a) + (P_{fuite,v} \\times t_v)$$\n$$E_{stat} = (12 \\times 0,2) + (0,4 \\times 1,8) = 2,4 + 0,72 = \\mathbf{3,12 \\text{ J}}$$\n\n**b. Proportion de la fuite dans le budget total**\nL'énergie totale dépensée sur les 2 secondes est :\n$$E_{tot} = E_{dyn} + E_{stat} = 9,6 + 3,12 = 12,72 \\text{ J}$$\nLa proportion représentée par la fuite est :\n$$\\frac{E_{stat}}{E_{tot}} = \\frac{3,12}{12,72} \\approx 0,245$$\nLa fuite représente donc **environ $24,5 \\%$** (soit un quart) de l'énergie totale.\n\n**c. Ajout du *power gating* en veille**\nLe *power gating* réduit la fuite en veille à $P'_{fuite,v} = 0,01 \\text{ W}$. La fuite pendant la phase active reste inchangée.\nNouvelle énergie statique :\n$$E'_{stat} = 2,4 + (0,01 \\times 1,8) = 2,4 + 0,018 = 2,418 \\text{ J}$$\nNouveau total :\n$$E'_{tot} = E_{dyn} + E'_{stat} = 9,6 + 2,418 = \\mathbf{12,018 \\text{ J}}$$\n\n**Commentaire pédagogique :**\nL'économie absolue réalisée grâce au *power gating* est de $0,702 \\text{ J}$, ce qui peut paraître modeste rapporté aux $12 \\text{ J}$ de la phase active. C'est parce que dans ce scénario, l'accélérateur travaille longtemps ($10 \\%$ du temps total). Cependant, si le circuit ne travaillait que $2 \\text{ ms}$ toutes les $2 \\text{ s}$, la phase de veille dominerait écrasantement le budget, et le *power gating* deviendrait l'outil décisif. Cela illustre le concept de *race to idle* : l'efficacité dépend de la durée relative des régimes et de la capacité à couper le « loyer » dès que le calcul est terminé.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "60*0.2",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "48*0.2+12*0.2+0.4*1.8",
+     "valeur": "12.72",
+     "ok": true,
+     "calcule": "12.72"
+    },
+    {
+     "expression": "3.12/12.72",
+     "valeur": "0.245",
+     "ok": true,
+     "calcule": "0.245283"
+    },
+    {
+     "expression": "9.6+2.4+0.01*1.8",
+     "valeur": "12.018",
+     "ok": true,
+     "calcule": "12.018"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Beaucoup de watts, peu de bascules",
+   "corrige": "**Nature de l'exercice :** Exercice ouvert et de rédaction. L'objectif est de mobiliser les concepts du chapitre (loyer, déplacement, fuite, dispersion) pour expliquer un paradoxe apparent : une activité logique quasi nulle mais une puissance dissipée très élevée.\n\n### Exemple de réponse modèle\n\n**1. Les causes possibles de cette consommation (le budget caché) :**\n- **Le courant de fuite (le loyer) :** Avec des milliards de transistors sous tension, les courants sous le seuil et à travers les jonctions s'additionnent pour former une puissance statique de plusieurs watts, totalement indépendante de l'activité de l'unité de calcul.\n- **L'arbre d'horloge :** Si le *clock gating* n'est pas assez fin, le signal d'horloge continue de commuter à chaque cycle sur l'ensemble de la puce (buffers, fils), générant une puissance dynamique $CV^2f$ massive sans aucun calcul utile.\n- **Les bancs de cache en rétention :** Les mémoires SRAM (6 transistors par bit) doivent rester alimentées pour conserver leur état. Leurs jonctions et leurs canaux fuient en permanence, même sans aucun accès en lecture ou écriture.\n- **La dispersion de seuil et les marges :** Les variations statistiques de $V_T$ (dispersion *within-die*) imposent de maintenir une tension d'alimentation $V$ bien au-dessus du minimum théorique pour garantir le fonctionnement des transistors les plus lents. Cette marge se paie au carré ($V^2$) sur la dynamique et exponentiellement sur la fuite.\n- **Les *glitches* et courts-circuits :** Les différences de délais dans les chemins logiques créent des transitions parasites (*glitches*) et des courants de court-circuit directs entre l'alimentation et la masse, dissipant de l'énergie sans produire de résultat.\n- **L'emballement thermique :** La fuite double environ tous les $10 \\text{ °C}$. Un processeur chaud voit sa fuite augmenter, ce qui augmente sa température, créant une boucle de rétroaction qui alourdit le budget statique.\n- **Les blocs périphériques :** Les PLL, les convertisseurs de tension (qui ont un rendement $< 1$), les liaisons d'E/S et les contrôleurs mémoire ont leur propre budget qui n'est pas reflété par le facteur d'activité des unités arithmétiques.\n\n**2. Mesures pour distinguer ces contributions :**\n- **Arrêter l'horloge (*clock stop*) :** En figeant l'horloge, on annule la puissance dynamique ($P_{dyn} = 0$). La puissance résiduelle mesurée correspond uniquement au loyer statique (la fuite pure).\n- **Activer le *clock gating* sélectivement :** En coupant l'horloge bloc par bloc tout en laissant le reste tourner, on peut isoler et quantifier la part exacte consommée par l'arbre de distribution d'horloge.\n- **Faire varier la tension et la température :** Baisser la tension permet de séparer le dynamique (qui chute en $V^2$) du statique (qui chute moins vite ou de façon exponentielle selon le régime de fuite). Refroidir la puce (ex: avec un banc de test thermique) permet de mesurer la part de la fuite liée à la température.\n- **Instrumenter les accès mémoire :** Utiliser des compteurs de performance pour corréler la puissance avec le trafic sur le bus mémoire et les E/S, confirmant que le transport (et son attente) domine le calcul.\n\n### Critères d'une bonne réponse\n- **Vocabulaire :** Utilisation correcte des métaphores et termes du chapitre (« loyer », « note de déplacement », « fuite », « dispersion », « clock gating »).\n- **Exhaustivité :** Identification d'au moins 5 causes distinctes couvrant à la fois le statique, le dynamique parasite et les marges de conception.\n- **Méthodologie :** Proposition de protocoles de mesure réalistes (comme l'arrêt de l'horloge) permettant d'isoler les variables, et non de simples suppositions.\n- **Compréhension systémique :** L'étudiant doit montrer qu'un processeur n'est pas seulement ses unités de calcul, mais un système où le transport, la rétention et l'incertitude statistique dictent le budget réel.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}
