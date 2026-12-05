@@ -1,0 +1,53 @@
+{
+ "retouches": [
+  {
+   "id": "R1.15",
+   "type": "remplacer",
+   "ancre": "| A | Δ0 | 1-2 | 8 |\n| B | Δ2 | 3-4 | 8 |\n| C | Δ4 | 5-6 | 8 |\n| D | Δ6 | 7-8 | 8 |",
+   "texte": "| A | 1 | 1-2 | 8 |\n| B | 3 | 3-4 | 8 |\n| C | 5 | 5-6 | 8 |\n| D | 7 | 7-8 | 8 |",
+   "justification": "Cohérence interne de la grille : Δ4 et Δ6 dépassent la limite posée dans le chapitre (« au-delà de quatre … je ne suis plus dans le canon ») et le registre Δ0–Δ3 employé part ailleurs pour quatre danseurs. Les entrées en comptes 1, 3, 5, 7 illustrent exactement la distribution par verbes (1-2, 3-4, 5-6, 7-8) sans notation canon hors règle."
+  },
+  {
+   "id": "R1.15",
+   "type": "remplacer",
+   "ancre": "Au compte 1, le premier doigt change de face ; le deuxième entre au 2, le troisième au 3, le quatrième au 4.",
+   "texte": "Au compte 1, le premier choisit le point ; le deuxième entre au 2, le troisième au 3, le quatrième au 4.",
+   "justification": "Cohérence interne du prompt D-037 avec les comptes solo (le changement de face est au compte 5, pas au 1) et avec la suite du même prompt (« Au compte 5 propre à chacun, la ligne entière change de face »). Le compte 1 est bien l’entrée dans la phrase, non le basculement de face."
+  },
+  {
+   "id": "R1.15",
+   "type": "remplacer",
+   "ancre": "Synchro | Compte témoin au 1 du chef pour A ; B entre au compte 3 du chef",
+   "texte": "Synchro | Compte témoin au 1 du chef pour tout le groupe ; B entre au compte 3 du chef (Δ2)",
+   "justification": "Cohérence avec la définition du compte témoin (« le compte où le groupe se reconnaît », partagé) et avec la colonne Canon du même tableau (Δ2). L’entrée de B au 3 est bien le décalage, non un témoin propre à A."
+  },
+  {
+   "id": "R1.15",
+   "type": "remplacer",
+   "ancre": "Chef 4 : A répond de l'épaule droite ; B désigne de son côté gauche et les deux corps se rapprochent d'un millimètre.",
+   "texte": "Chef 4 : A répond de l'épaule droite et se rapproche d'un millimètre ; B désigne de son côté gauche.",
+   "justification": "Cohérence avec le déplacement du tableau D-038 (« au compte 4 propre à chacun ») et avec Δ2 : au chef 4, A est bien à son compte 4, B seulement à son compte 2. Le rapprochement des deux corps à ce chef contredisait « propre à chacun »."
+  },
+  {
+   "id": "R1.15",
+   "type": "remplacer",
+   "ancre": "Chef 6 : A cède le souffle ; B répond à son tour, épaule gauche vers l'arrière. C'est ici que le miroir devient canon : B répond à un regard qui s'en va déjà.",
+   "texte": "Chef 6 : A cède le souffle ; B répond à son tour, épaule gauche vers l'arrière, et se rapproche d'un millimètre à son compte 4. C'est ici que le miroir devient canon : B répond à un regard qui s'en va déjà.",
+   "justification": "Complète le rapprochement de B à son propre compte 4 (chef 6 sous Δ2), pour que la phase soit alignée sur la grille D-038 et sur le prompt (« Rapprochement d'un millimètre au 4 propre à chacun »)."
+  },
+  {
+   "id": "R1.15",
+   "type": "remplacer",
+   "ancre": "5. La formation est-elle nommable en un mot ? Ligne, V, cercle, blocs. Si je doit faire une phrase pour la décrire, ce n'est pas encore une formation.",
+   "texte": "5. La formation est-elle nommable en un mot ? Ligne, V, cercle, blocs, diagonale. Si je dois faire une phrase pour la décrire, ce n'est pas encore une formation.",
+   "justification": "Cohérence de la liste des formations avec le tableau « Cinq décisions » (« ligne, V, cercle, blocs, diagonale »), sans changer ni le nombre de décisions ni le reste de la liste de contrôle."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.15",
+   "raison": "Le contrôle des renvois « voir chapitre X » vers d’autres numéros ne peut être mené qu’avec le reste du livre : le seul renvoi explicite du chapitre 23 est « les canons très décalés du chapitre 21 », dont la cible exacte (numéro et section) n’est pas fournie ici. Aucune référence n’est inventée ni réécrite à l’aveugle ; à l’intérieur du chapitre, aucun « voir chapitre » erroné n’a été relevé (la mention « comme dans le chapitre » de l’exercice 2 désigne bien le tableau de phases de D-038, sur dix comptes du chef)."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

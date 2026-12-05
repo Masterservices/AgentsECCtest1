@@ -1,0 +1,53 @@
+{
+ "retouches": [
+  {
+   "id": "R16.4",
+   "type": "remplacer",
+   "ancre": "**Définition.** Soit un neurone à seuil $f(x) = [\\sum_i w_i x_i \\ge \\theta]$. La marge de ce neurone sur une entrée $x$ est la quantité $|\\sum_i w_i x_i - \\theta|$. La marge minimale du neurone est le minimum de cette quantité sur toutes les entrées $x \\in \\{0,1\\}^n$.",
+   "texte": "**Définition.** Soit un neurone à seuil $f(x) = [\\sum_i w_i x_i \\ge \\theta]$. La marge absolue de ce neurone sur une entrée $x$ est la quantité $|\\sum_i w_i x_i - \\theta|$ ; la marge relative est cette quantité divisée par l'échelle des coefficients, par exemple $|\\sum_i w_i x_i - \\theta| \\big/ (\\sum_i |w_i| + |\\theta|)$. La marge minimale du neurone est le minimum de la marge absolue sur toutes les entrées $x \\in \\{0,1\\}^n$. Hypothèse de précision pour toute la section : chaque coefficient est un nombre en virgule flottante à mantisse de $p$ bits, exposant borné, arrondi au plus proche.",
+   "justification": "R16.4 (Chapitre 6) : distingue marge absolue et marge relative, et pose l'hypothèse de précision (p bits, exposant, arrondi au plus proche) avant les inégalités numériques de la section."
+  },
+  {
+   "id": "R16.4",
+   "type": "remplacer",
+   "ancre": "Calculons sa table de vérité :",
+   "texte": "Toutes les valeurs qui suivent — $0$, $0.5$, $1$, $1.5$, $2$, $2.5$ — sont des dyadiques simples, représentables sans erreur avec une mantisse de $p = 3$ bits ; les inégalités ci-dessous se lisent donc en arithmétique exacte. Calculons sa table de vérité :",
+   "justification": "R16.4 et R1.5 : hypothèse de précision avant les inégalités de la première table ; les décimales affichées sont vérifiées cohérentes avec une représentation binaire à p bits."
+  },
+  {
+   "id": "R1.5",
+   "type": "remplacer",
+   "ancre": "Maintenant, arrondissons les poids à 0 bits après la virgule (c'est-à-dire à l'entier le plus proche). Le poids $0.5$ devient $0$ ou $1$ selon la convention d'arrondi. Supposons qu'il devienne $0$.",
+   "texte": "Arrondissons maintenant les poids à l'entier le plus proche, le seuil $\\theta = 1.5$ n'étant pas un poids et restant inchangé. Cet arrondi au plus proche présente un cas limite : $0.5$ est à égale distance de $0$ et de $1$ ; retenons la convention qui le fait passer à $0$.",
+   "justification": "R1.5 : supprime la confusion entre bits après la virgule et mantisse, précise le cas limite d'arrondi au plus proche et le traitement du seuil, en restant sur des dyadiques simples."
+  },
+  {
+   "id": "R16.4",
+   "type": "remplacer",
+   "ancre": "Recalculons la table de vérité :",
+   "texte": "Sous l'hypothèse de précision posée — poids arrondis au plus proche à l'entier, seuil $\\theta = 1.5$ toujours exact —, recalculons la table de vérité :",
+   "justification": "R16.4 : rappelle l'hypothèse de précision (arrondi au plus proche) avant les inégalités de la seconde table."
+  },
+  {
+   "id": "R1.5",
+   "type": "remplacer",
+   "ancre": "- $(0,0,1) : 0 + 0 + 1 = 1 < 1.5 \\Rightarrow 0$ (inchangé)\n- $(0,1,0) : 0 + 1 + 0 = 1 < 1.5 \\Rightarrow 0$ (inchangé)",
+   "texte": "- $(0,0,1) : 0 + 0 + 1 = 1 < 1.5 \\Rightarrow 0$ (inchangé)\n- $(0,1,0) : 0 + 1 + 0 = 1 < 1.5 \\Rightarrow 0$ (inchangé)\n- $(0,1,1) : 0 + 1 + 1 = 2 \\ge 1.5 \\Rightarrow 1$ (inchangé)\n- $(1,0,1) : 1 + 0 + 1 = 2 \\ge 1.5 \\Rightarrow 1$ (inchangé)",
+   "justification": "R1.5 : complète la vérification des entrées qui basculaient dans le cas précédent, de sorte que « la fonction reste la même » soit cohérente avec les chiffres affichés."
+  },
+  {
+   "id": "R16.7",
+   "type": "inserer_apres",
+   "ancre": "C'est pourquoi des techniques de régularisation visent à augmenter les marges pendant l'entraînement.",
+   "texte": "**Note de mise en garde.** L'arithmétique flottante à précision finie interagit avec la marge dès que celle-ci devient petite devant l'ulp — l'unité de la dernière position — à l'échelle des poids. Un nombre y est stocké sous la forme $m \\times 2^e$ : la mantisse $m$ comporte $p$ bits, l'exposant $e$ est borné, et l'arrondi se fait au plus proche ; dans l'intervalle $[1,2)$, l'ulp vaut $2^{-(p-1)}$. Si la marge absolue d'une entrée est inférieure à cette ulp, l'arrondi peut faire basculer la somme pondérée de l'autre côté du seuil et inverser la décision. Contre-exemple sur $p = 4$ bits de mantisse : le poids exact $w = 1.00011_2 = 1.09375$ et le seuil exact $\\theta = 1.000111_2 = 1.109375$ demandent plus de quatre bits de significand ; sur l'entrée $x = 1$, leur marge absolue n'est que de $0.015625 = 2^{-6}$, inférieure à l'ulp $2^{-3} = 0.125$ de $[1,2)$. Arrondis au plus proche sur 4 bits, $w$ et $\\theta$ deviennent tous deux $1.001_2 = 1.125$ : le neurone stocké renvoie alors $1$ au lieu de $0$. La marge protège la décision seulement tant qu'elle domine l'ulp ; cette note éclaire l'implémentation sans modifier les preuves à poids entiers qui précèdent.",
+   "justification": "R16.7 : note de mise en garde qualitative sur l'interaction marge/ulp en virgule flottante à précision finie, avec un contre-exemple chiffré sur 4 bits de mantisse, sans toucher aux preuves existantes en poids entiers."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.4",
+   "raison": "Les volets (a) et (b) qui portent sur le Chapitre 9 (mention de « dérivée distributionnelle », preuve ReLU et remplacement de « sommes entières ») ne peuvent pas être appliqués : seul le Chapitre 6 est fourni dans la demande. Seul le volet Chapitre 6 de R16.4 a été traité."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

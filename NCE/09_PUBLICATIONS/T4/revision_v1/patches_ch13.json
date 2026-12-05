@@ -1,0 +1,67 @@
+{
+ "retouches": [
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "**Énoncé (Statut : PROUVÉ).** Tout automate fini à $q$ états sur un alphabet de taille fixe se réalise par un réseau récurrent à seuil de taille $O(q)$, consommant un pas de temps par symbole lu.",
+   "texte": "**Énoncé (Statut : PROUVÉ).** Tout automate fini à $q$ états sur un alphabet de taille fixe se réalise par un réseau récurrent à seuil de taille $O(q|\\Sigma|)=O(q)$, consommant un pas d'horloge par symbole lu ; chaque pas d'horloge a une profondeur combinatoire de deux couches de portes à seuil (ET puis OU).",
+   "justification": "Met à jour la taille annoncée et explicite la profondeur de deux couches par pas, conséquence de la couche ET puis de la couche OU."
+  },
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "Pour chaque état $j \\in \\{1, \\dots, q\\}$, nous devons construire la fonction de transition qui détermine $S_j(t+1)$. Le neurone $S_j$ doit s'activer à l'instant $t+1$ si et seulement si, à l'instant $t$, l'automate se trouvait dans un état $i$ et lisait un symbole $\\sigma$ tels que $\\delta(i, \\sigma) = j$.",
+   "texte": "Pour chaque état cible $j \\in \\{1, \\dots, q\\}$, nous construisons la fonction de transition qui détermine $S_j(t+1)$. Une seule porte à seuil par état ne suffit pas à réaliser une transition arbitraire $\\delta$ : il faut d'abord sélectionner chaque couple (état courant, symbole lu), puis agréger les transitions qui arrivent sur $j$. Le neurone $S_j$ doit s'activer à l'instant $t+1$ si et seulement si, à l'instant $t$, l'automate se trouvait dans un état $i$ et lisait un symbole $\\sigma$ tels que $\\delta(i, \\sigma) = j$.",
+   "justification": "Rend explicite l'insuffisance d'une seule porte par état et annonce les deux couches de sélection puis d'agrégation."
+  },
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "Pour chaque paire $(i, \\sigma) \\in T_j$, on crée un neurone caché $H_{i,\\sigma}$ qui calcule $S_i(t) \\land E_\\sigma(t)$. Les poids de $H_{i,\\sigma}$ sont : $+1$ depuis $S_i$, $+1$ depuis $E_\\sigma$, et un seuil $\\theta = 2$. (Puisque les autres $S_{i'}$ et $E_{\\sigma'}$ sont à $0$, la somme ne peut atteindre $2$ que si les deux bonnes entrées sont actives).",
+   "texte": "Pour chaque paire $(i, \\sigma) \\in Q \\times \\Sigma$, on crée une porte ET $H_{i,\\sigma}$ de fan-in 2 qui calcule $S_i(t) \\land E_\\sigma(t)$ ; elle sélectionne la transition issue de $i$ et déclenchée par $\\sigma$. Ses poids sont $+1$ depuis $S_i$, $+1$ depuis $E_\\sigma$, et son seuil vaut $\\theta = 2$ : les autres $S_{i'}$ et $E_{\\sigma'}$ étant à $0$, la somme n'atteint $2$ que si les deux entrées sont actives. Les $q|\\Sigma|$ portes ET forment la couche intermédiaire de sélection.",
+   "justification": "Remplace les neurones cachés définis seulement par cible par une couche ET explicite couvrant tous les couples état-symbole."
+  },
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "Ensuite, le neurone d'état $S_j(t+1)$ fait la somme de tous les $H_{i,\\sigma}$ pour $(i,\\sigma) \\in T_j$, avec un poids de $+1$ depuis chaque neurone caché, et un seuil $\\theta_j = 1$.",
+   "texte": "Ensuite, chaque neurone d'état $S_j(t+1)$ joue le rôle de porte OU de sa cible : il somme les $H_{i,\\sigma}$ pour $(i,\\sigma) \\in T_j$, avec un poids $+1$ depuis chaque porte ET entrante et un seuil $\\theta_j = 1$.",
+   "justification": "Identifie explicitement les neurones d'état à la couche OU qui agrège les transitions entrantes."
+  },
+  {
+   "id": "R1.1",
+   "type": "inserer_apres",
+   "ancre": "- Puisque l'automate est déterministe, exactement un état $j$ sera activé à l'instant $t+1$, préservant ainsi l'invariant un-parmi-$q$.",
+   "texte": "\n\n**Exemple à trois états, alphabet binaire.** Soit $Q=\\{1,2,3\\}$, $\\Sigma=\\{0,1\\}$ et $\\delta(1,0)=2$, $\\delta(1,1)=1$, $\\delta(2,0)=2$, $\\delta(2,1)=3$, $\\delta(3,0)=2$, $\\delta(3,1)=1$. Avec $E_0+E_1=1$, les trois portes OU donnent la table de vérité suivante :\n\n| état $t$ | $E_0$ | $E_1$ | $S_1(t+1)$ | $S_2(t+1)$ | $S_3(t+1)$ |\n|---|---|---|---|---|---|\n| 1 | 1 | 0 | 0 | 1 | 0 |\n| 1 | 0 | 1 | 1 | 0 | 0 |\n| 2 | 1 | 0 | 0 | 1 | 0 |\n| 2 | 0 | 1 | 0 | 0 | 1 |\n| 3 | 1 | 0 | 0 | 1 | 0 |\n| 3 | 0 | 1 | 1 | 0 | 0 |\n\nChaque ligne active une seule sortie ; les six portes ET correspondent aux six couples $(i,\\sigma)$.",
+   "justification": "Vérifie la table de vérité sur l'automate à trois états et alphabet binaire demandé."
+  },
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "Taille du réseau : $q$ neurones d'état, $|\\Sigma|$ neurones d'entrée, et au plus $q \\times |\\Sigma|$ neurones cachés. Pour un alphabet fixe, la taille est $O(q)$. Les poids sont entiers, de valeur absolue au plus $2$.",
+   "texte": "Taille du réseau : les $q$ neurones d'état servent de portes OU ; la couche ET ajoute au plus $q|\\Sigma|$ neurones de calcul. Le coût par pas est donc $q+q|\\Sigma|=q(|\\Sigma|+1)$ neurones de calcul, hors neurones d'entrée. Pour un alphabet fixe, la taille reste $O(q|\\Sigma|)=O(q)$ ; la profondeur par pas est de $2$ couches (ET puis OU). Pour l'exemple ci-dessus, $q=3$ et $|\\Sigma|=2$ donnent $6$ ET et $3$ OU, soit $9$ neurones de calcul. Les poids sont entiers, de valeur absolue au plus $2$.",
+   "justification": "Décompte les neurones de calcul ajoutés et corrige la constante et la profondeur par pas."
+  },
+  {
+   "id": "R16.3",
+   "type": "inserer_apres",
+   "ancre": "4. « La capacité de stockage d'une mémoire associative de Hopfield est infinie si l'on utilise des poids réels de précision arbitraire. »",
+   "texte": "\n\n**Exercice 5 : L'automate « se terminant par 01 »**\nReprendre l'automate à trois états de la preuve : $Q=\\{1,2,3\\}$, $\\Sigma=\\{0,1\\}$, $\\delta(1,0)=2$, $\\delta(1,1)=1$, $\\delta(2,0)=2$, $\\delta(2,1)=3$, $\\delta(3,0)=2$, $\\delta(3,1)=1$, état initial $1$, état acceptant $3$. Le réaliser en réseau récurrent à seuil en exhibant les poids.\n- Donner la table des six portes ET $H_{i,\\sigma}$ (poids $+1$ depuis $S_i$, $+1$ depuis $E_\\sigma$, seuil $2$) et des trois portes OU $S_j$.\n- Vérifier sur le mot $0101$ que $S_3$ est actif après le quatrième symbole.\n\n**Exercice 6 : Déroulement de l'automate « 01 »**\nDérouler le réseau de l'Exercice 5 sur $T=4$ pas, pour une entrée de quatre symboles.\n- Compter les neurones d'état, les portes ET, les portes OU et les entrées, puis la taille totale et la profondeur du réseau sans boucle.\n- Donner le nombre de poids indépendants avec partage et sans partage des poids (hors seuils).",
+   "justification": "Ajoute les deux exercices demandés en fin de chapitre 13, dans la numérotation existante."
+  },
+  {
+   "id": "R16.3",
+   "type": "inserer_apres",
+   "ancre": "Notre registre s'en tient aux machines dont la comptabilité est vérifiable.",
+   "texte": "\n\n**Correction de l'Exercice 5 : L'automate « 01 »**\nLes six portes ET et leurs cibles :\n\n| porte | entrées à $+1$ | seuil | cible |\n|---|---|---|---|\n| $H_{1,0}$ | $S_1,E_0$ | 2 | $S_2$ |\n| $H_{1,1}$ | $S_1,E_1$ | 2 | $S_1$ |\n| $H_{2,0}$ | $S_2,E_0$ | 2 | $S_2$ |\n| $H_{2,1}$ | $S_2,E_1$ | 2 | $S_3$ |\n| $H_{3,0}$ | $S_3,E_0$ | 2 | $S_2$ |\n| $H_{3,1}$ | $S_3,E_1$ | 2 | $S_1$ |\n\nLes portes OU : $S_1=H_{1,1}\\lor H_{3,1}$ (seuil 1), $S_2=H_{1,0}\\lor H_{2,0}\\lor H_{3,0}$ (seuil 1), $S_3=H_{2,1}$ (seuil 1). Sur $0101$ depuis $S_1$ : $0\\to S_2$, $1\\to S_3$, $0\\to S_2$, $1\\to S_3$ ; $S_3$ est actif.\n\n**Correction de l'Exercice 6 : Déroulement de l'automate « 01 »**\n\n| tranche temporelle | entrées | ET | OU/état | total |\n|---|---|---|---|---|\n| 1 | 2 | 6 | 3 | 11 |\n| 4 tranches | 8 | 24 | 12 | 44 |\n\nLe réseau déroulé a $44$ neurones, une largeur maximale de $11$ et une profondeur de $2\\times 4=8$ couches. Poids indépendants (hors seuils) : $18$ avec partage ; $18\\times 4=72$ sans partage.",
+   "justification": "Donne les réponses sous forme de tables, sans démonstration rédigée, pour les deux exercices ajoutés."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.3",
+   "raison": "Le volet demandant trois exercices en fin de chapitre 3 n'a pas été appliqué : le chapitre 3 n'est pas fourni, donc aucune ancre exacte et unique ne peut être citée sans inventer le texte. Le volet concernant le chapitre 13 est traité par les retouches R16.3 ci-dessus."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

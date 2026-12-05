@@ -1,0 +1,14 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche respecte la consigne d'insertion après la phrase cible et fixe les notations (G, S, D, B) de manière cohérente avec le schéma ASCII précédent et le reste du chapitre. Le ton est conforme à la voix didactique du livre, aucune référence n'est inventée, et le schéma est physiquement correct pour un MOSFET à canal n sur substrat p. Les conditions aux limites (E ≠ 0, J_G ≈ 0) sont exactes. Aucune correction nécessaire.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est ciblée, s'insère après le dernier repère sans toucher à la numérotation, et son contenu est exact : courant de grille négligeable en statique idéal pour une grille isolée, coût énergétique de la commutation de la capacité de grille, seuil défini par convention de mesure, limite thermique de la pente sous le seuil (~60 mV/décade à température ambiante) et surestimation par la loi quadratique en canal court — cohérent avec le repère du cas (a). Aucune référence inventée, aucune marque ni outil. Seule réserve : la voix du chapitre est à la deuxième personne (« tu »), alors que la retouche passe au « vous » ; une retouche mineure sur le pronom suffit.",
+  "texte_corrige": "**Ce que tu peux désormais dire ou vérifier.** Tu peux expliquer pourquoi une grille isolée commande le canal par champ sans courant de grille notable en régime statique idéal, tout en rappelant que la charge de sa capacité coûte de l’énergie à chaque commutation. Tu peux aussi vérifier qu’un « seuil » n’est pas un interrupteur parfait : sa valeur dépend de la convention de mesure, et la pente sous le seuil ne descend pas sous environ 60 mV/décade à température ambiante dans un MOS conventionnel. Enfin, tu peux situer la loi quadratique : elle vaut pour un canal long en saturation, et elle surestime la croissance du courant quand le canal devient court.",
+  "modele": "qwen-3.7-max"
+ }
+]

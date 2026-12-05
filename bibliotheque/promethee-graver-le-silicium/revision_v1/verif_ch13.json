@@ -1,0 +1,44 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est une légende de schéma purement descriptive, insérée entre crochets après « Elle se compose de six transistors. », qui ne modifie aucune phrase du chapitre ni sa numérotation. Le contenu est techniquement exact : cellule SRAM 6T = deux inverseurs croisés (quatre transisteurs : deux pull-up P1/P2, deux pull-down N1/N2) plus deux transistors d'accès A1/A2, la ligne de mot WL pilotant les grilles de ces transistors d'accès ; les nœuds internes Q et Q̄ et les deux lignes de bit correspondent exactement à ce que pose le paragraphe (« Q et Q barre », « les deux lignes de bit », « la ligne de mot »). Aucune référence bibliographique, aucune marque, aucun outil, aucun personnage réel ; aucune formule LaTeX ajoutée ; la voix et le plan du chapitre (régénération interne, rétroaction, lecture par différence sur les lignes de bit) sont préservés, la légende se contentant d'illustrer le propos sans le contredire.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est une légende de schéma technique précise et cohérente avec la description textuelle existante (transistor d'accès + condensateur). Elle respecte la voix didactique du livre, n'introduit aucune référence inventée ni marque, et ne bouleverse pas la structure du chapitre. La terminologie (WL, BL, Cₛ) est standard et correcte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche proposée brise la voix littéraire et le registre du livre en insérant une parenthèse technique de style note de bas de page ou cahier des charges (« hypothèse : … ; incertitude : … ») au milieu d’un paragraphe narratif. Elle alourdit inutilement la phrase alors que le texte original donnait déjà l’ordre de grandeur correct avec la fluidité requise. De plus, la formulation « facteur 2 à 5 selon la technologie » introduit une précision métrologique hors contexte qui ne correspond pas au ton phénoménologique du chapitre. Si une précision numérique est jugée indispensable, elle doit être intégrée dans le flux syntaxique existant sans rompre le rythme ni ajouter de notation parenthétique aride.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une incohérence numérique majeure : pour C ≈ 1 fF et T = 300 K, le bruit thermique √(kT/C) vaut environ 64 mV, et non 2 mV. La valeur de 2 mV correspondrait à une capacité d'environ 1 pF, ce qui contredit l'hypothèse posée. De plus, l'insertion d'une parenthèse technique avec hypothèses chiffrées brise la voix littéraire et pédagogique du chapitre, qui privilégie les ordres de grandeur qualitatifs ('quelques femtofarads', 'millivolt') aux calculs explicites. Le texte original est physiquement cohérent dans son registre ; cette précision mal calibrée le fragilise au lieu de le renforcer.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une analogie de la balançoire qui contredit le fonctionnement physique décrit dans le chapitre. Le texte original explique correctement que la lecture perturbe la cellule car les transistors d'accès connectent les nœuds internes aux lignes de bit préchargées, ce qui peut affaiblir la rétroaction des inverseurs (problème de stabilité statique). L'analogie proposée suggère à tort que les transistors d'accès agissent comme un poids ajouté ou une force externe déséquilibrante, alors qu'ils constituent en réalité un chemin de fuite vers une tension fixe. De plus, le ton pédagogique avec adresse directe au lecteur ('Imaginez') et la métaphore enfantine rompent brutalement avec le registre technique et littéraire soutenu du reste du livre, qui privilégie des images précises liées au domaine (papillon, négociation, seuil). Enfin, l'insertion alourdit inutilement un paragraphe déjà dense sur les variations de procédé sans apporter de précision factuelle nouvelle.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est purement typographique : elle remplace les tirets cadratins par des parenthèses pour encadrer le terme technique anglais. Cette modification respecte la voix du livre, ne change ni le sens ni la structure de la phrase, et n'introduit aucune référence, marque ou formule. Elle est cohérente avec le reste du chapitre et ne bouleverse pas le texte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une terminologie française ('marteau de ligne') qui n'est pas d'usage dans la littérature technique francophone sur les semi-conducteurs, où le terme anglais 'row hammer' est conservé comme nom propre du phénomène physique. De plus, cette modification contrevient à la règle de ne pas bouleverser le texte pour une simple préférence stylistique discutable, risquant de créer une incohérence terminologique avec le reste de l'ouvrage ou les références implicites du domaine.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

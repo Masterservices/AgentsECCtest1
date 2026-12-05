@@ -1,0 +1,32 @@
+{
+ "retouches": [
+  {
+   "id": "R16-9",
+   "type": "remplacer",
+   "ancre": "où l'on a utilisé le fait que \\(c_w^{\\text{eau}} V_w \\approx 1\\). Le flux \\(J_w\\) est ici un flux volumique, en m·s⁻¹.",
+   "texte": "où l'on a utilisé le fait que \\(c_w^{\\text{eau}} V_w \\approx 1\\). En clair, avec les notations en place, l'équation déjà sous-jacente s'écrit $J_w = A\\,(\\Delta P - \\Delta \\pi)$, où $A$ s'exprime en L·m⁻²·h⁻¹·bar⁻¹ dès que $J_w$ est lui-même pris en L·m⁻²·h⁻¹. Le cas limite se lit d'un coup d'œil : si $\\Delta P = \\Delta \\pi$, alors $J_w = 0$ — la pression appliquée ne fait que compenser la pression osmotique. Le flux $J_w$ est ici un flux volumique, en m·s⁻¹.",
+   "justification": "R16-9, chapitre 3 §2 : écriture explicite de $J_w = A(\\Delta P - \\Delta\\pi)$ avec les unités exigées (A en L·m⁻²·h⁻¹·bar⁻¹, $J_w$ en L·m⁻²·h⁻¹) et du cas limite $\\Delta P = \\Delta\\pi \\Rightarrow J_w = 0$, en conservant la notation $\\Delta \\pi$ déjà posée et l'économie du paragraphe."
+  },
+  {
+   "id": "R16-9",
+   "type": "remplacer",
+   "ancre": "avec \\(B\\) en m·s⁻¹. Ici encore, deux facteurs se multiplient.",
+   "texte": "avec \\(B\\) en m·s⁻¹. Écrite avec la concentration que la membrane voit réellement à son interface — notée $c_m$ —, l'équation devient $J_s = B\\,(c_m - c_p)$, avec $B$ en m/s, les concentrations en kg·m⁻³ et $J_s$ en kg·m⁻²·s⁻¹ ; elle se réduit à $B\\,(c_f - c_p)$ quand la polarisation de concentration est négligeable. Cas limite : si $B \\to 0$, alors $J_s \\to 0$. Ici encore, deux facteurs se multiplient.",
+   "justification": "R16-9, chapitre 3 §2 : écriture explicite de $J_s = B(c_m - c_p)$ avec les unités exigées (B en m/s, C en kg·m⁻³, $J_s$ en kg·m⁻²·s⁻¹) et du cas limite $B \\to 0 \\Rightarrow J_s \\to 0$ ; $c_m$ est la notation déjà employée dans les corrigés du chapitre et $c_f$ reste valable sans polarisation, donc aucune contradiction interne."
+  },
+  {
+   "id": "R16-9",
+   "type": "inserer_apres",
+   "ancre": "Ce sont des ordres de grandeur, pas des garanties : la valeur dépend de la température, du compactage, du pH et de la salinité.",
+   "texte": "Deux équations résument dès lors tout ce qui précède. La première, $J_w = A\\,(\\Delta P - \\Delta \\pi)$, avec $A$ en L·m⁻²·h⁻¹·bar⁻¹ et $J_w$ en L·m⁻²·h⁻¹ — d'où le LMH —, ne dépend que de la pression nette : si $\\Delta P = \\Delta \\pi$, alors $J_w = 0$, et un $A$ très élevé ne produit alors rien. La seconde, $J_s = B\\,(c_m - c_p)$, avec $B$ en m/s, les concentrations en kg·m⁻³ et $J_s$ en kg·m⁻²·s⁻¹, donne le cas limite symétrique : si $B \\to 0$, alors $J_s \\to 0$, quel que soit l'écart de concentration. Dans le tableau ci-dessus, $c_f$ tient lieu de $c_m$ — les deux se confondent quand la polarisation de concentration est négligeable.",
+   "justification": "R16-9, chapitre 3 §3 : rappel synthétique des deux équations avec leurs unités et leurs cas limites, placé dans la section consacrée aux définitions et aux unités, ce qui complète le tableau sans le modifier ni déplacer le plan du chapitre."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16-9",
+   "raison": "La seconde partie de la consigne, explicitement rattachée au chapitre 5 section 1 (rappel de $R = 1 - C_p/C_f$, sans dimension avec $0 \\le R \\le 1$, approximation $C_p \\approx J_s/J_w$ et sa divergence en $J_w \\to 0$ au profit du bilan de matière), n'a pas été appliquée : seul le texte du chapitre 3 m'a été fourni. L'insérer ici déplacerait un contenu que la consigne localise ailleurs et risquerait de le dupliquer ou de le contredire ; aucune citation n'a été ajoutée."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

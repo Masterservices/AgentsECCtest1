@@ -1,0 +1,20 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est cohérente avec le contexte et la voix du livre. Elle ajoute une précision terminologique utile sans bouleverser la structure ni inventer de référence. Le ton reste pédagogique et conforme au registre de l'ouvrage. Aucune erreur factuelle, aucune marque ou outil nommé, et la numérotation 'Exemple 2.1' s'intègre logiquement dans le chapitre 2.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche respecte toutes les règles : elle s'insère logiquement après l'exemple unifié pour en détailler la mécanique sans bouleverser le plan ni la voix didactique du chapitre. Elle ne contient aucune référence inventée, aucune marque, aucun outil d'IA nommé, et reste cohérente avec les sept briques présentées juste avant. Le format liste est conforme au registre du livre et n'introduit aucune contradiction.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche viole la règle absolue interdisant les noms de marques ou d'outils réels : elle cite explicitement « Notion » dans le paragraphe suivant le bloc de code inséré (« que ce soit dans un simple document Notion… »). De plus, l'insertion crée une redondance structurelle avec le template déjà présent dans la section 2.6 et introduit une nouvelle brique <exemple> non alignée avec la liste des sept briques définies plus haut dans le chapitre (Rôle, Contexte, Tâche, Contraintes, Exemples, Format, Ton), risquant d'invalider la cohérence de l'Exercice 1 qui s'y réfère. Aucune correction mineure ne suffit à résoudre simultanément ces deux problèmes sans bouleverser le chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

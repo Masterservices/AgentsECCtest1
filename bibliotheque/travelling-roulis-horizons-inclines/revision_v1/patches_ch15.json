@@ -1,0 +1,34 @@
+{
+ "retouches": [
+  {
+   "id": "R1-CR-biblio-prompt",
+   "type": "remplacer",
+   "ancre": "L'IA a une compréhension approximative des valeurs numériques absolues. Si vous écrivez `14.5 degrees`, le modèle l'ignorera. Il faut traduire le degré en intention sémantique couplée à une valeur approximative.",
+   "texte": "L'IA a une compréhension approximative des valeurs numériques absolues : si vous écrivez `14.5 degrees`, le modèle ne fera pas de ce chiffre une consigne de rendu. Il faut donc traduire le degré en intention sémantique couplée à une valeur indicative, sans attendre du modèle qu'il atteigne exactement l'angle demandé.",
+   "justification": "Les valeurs d'angle sont requalifiées en cibles indicatives, sans promesse de contrôle exact. Le volet chapitre 14 de la consigne n'est pas traité ici, son texte n'étant pas fourni."
+  },
+  {
+   "id": "R1-CR-biblio-prompt",
+   "type": "remplacer",
+   "ancre": "Le champ de la durée est crucial pour la courbe en S dont nous parlions au chapitre 6. Si le modèle génère 4 secondes de vidéo, le prompt doit dicter : `starts level, slowly rolls to 20 degrees over 3 seconds, holds the tension for 1 second`. Vous scandez le temps de la machine.",
+   "texte": "Le champ de la durée est crucial pour la courbe en S dont nous parlions au chapitre 6. Si le modèle génère 4 secondes de vidéo, le prompt peut viser : `starts level, slowly rolls to 20 degrees over 3 seconds, holds the tension for 1 second`. Ces valeurs — angle, vitesse, durée — sont des cibles indicatives : elles orientent le rendu sans le garantir. Vous scandez le temps de la machine, mais vous acceptez que la génération l'interprète.",
+   "justification": "La durée et la vitesse ne sont plus présentées comme des ordres garantis, mais comme des cibles de rendu."
+  },
+  {
+   "id": "R1-CR-biblio-prompt",
+   "type": "remplacer",
+   "ancre": "Voici le gabarit final, prêt à être copié, collé et adapté dans votre moteur de génération favori :",
+   "texte": "Voici le gabarit final, prêt à être copié, collé et adapté dans votre moteur de génération favori. Les valeurs numériques qui y figurent — angle, vitesse, durée — sont des cibles indicatives, à ajuster selon le rendu obtenu.",
+   "justification": "Le gabarit final rappelle explicitement que ses valeurs numériques sont indicatives."
+  },
+  {
+   "id": "R1-PE-IA-usages",
+   "type": "inserer_apres",
+   "ancre": "En respectant cet ordre, vous indiquez au modèle que le roulis n'est pas un accident, mais la conclusion logique de la scène.",
+   "texte": "Si vous n'êtes pas opérateur, faites de cette grille un usage plus modeste : recopiez le bloc technique dans votre carnet de notes, reportez-en les valeurs comme repères dans votre logiciel de montage, ou gardez-le sous les yeux pendant un visionnage de référence, en ajustant les cibles à votre flux de travail.",
+   "justification": "Ajout d'une phrase dans la présentation des huit champs pour relier le bloc technique aux usages d'un lecteur non opérateur. Le volet chapitre 14 de la consigne n'est pas traité ici, son texte n'étant pas fourni."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "deepseek-v4.1-flash"
+}

@@ -1,0 +1,85 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est ciblée et respecte la règle d'exactitude : elle supprime une statistique précise (80 %) qui n'était étayée par aucune source dans le livre, sans en inventer une autre. Le sens du passage est préservé (étape critique, poids fort de la préparation documentaire), la voix, le registre et la structure du paragraphe restent inchangés, aucune référence, marque ni outil n'est ajouté, et la cohérence avec la suite du chapitre (chunking, embeddings) n'est pas altérée.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée sur une seule phrase, sans bouleverser le plan, la numérotation ni la voix du chapitre. Elle remplace un ordre de grandeur discutable (« souvent plus de 1500 dimensions » : de nombreux modèles d'embedding ont 768 ou 1024 dimensions, d'autres 1536 ou plus) par une formulation exacte : la dimension dépend bien du modèle d'encodage et se lit dans sa documentation. Aucune référence, marque, outil ni citation nouvelle ; aucune contradiction avec le contexte ni avec les notations posées ailleurs ; le registre pratique en « vous » est conservé.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée sur une seule phrase : elle nuance correctement le chiffre de 10 à 15 % (point de départ à ajuster plutôt que valeur universelle), ce qui reste cohérent avec le ton pédagogique du chapitre, ne change ni le plan, ni la numérotation, ni les notations déjà posées, n'introduit aucune référence, aucun nom de marque ni outil, et ne contredit aucun autre passage fourni. « Ces tailles » renvoie légitimement aux paramètres de découpage évoqués juste auparavant (p. ex. 500 tokens) ainsi qu'au chevauchement. Aucune formule ni unité à corriger.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est ciblée : elle nuance seulement l'absolu « la norme » en « une pratique courante, à valider sur son corpus », ce qui est plus prudent et cohérent avec le ton pédagogique du livre. Elle ne touche ni la structure du chapitre 13, ni la numérotation, ni les mécanismes décrits (BM25, RRF, cross-encoder, HyDE), n'ajoute aucune référence, aucun nom de marque ou d'outil, et ne contredit aucun autre passage : la suite sur le « meilleur des deux mondes » reste valide. La formulation est grammaticalement correcte et dans la voix du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée : même voix, même plan, même numérotation, aucun outil ni marque cité, aucune source bibliographique nouvelle, aucune formule concernée. Elle corrige à juste titre l'excès de la phrase d'origine (le RAG ne 'garantit' pas la confidentialité) et reste cohérente avec le contexte immédiat : seuls des passages sont extraits et injectés dans le prompt, ils quittent l'environnement local, et la confidentialité repose en dernier ressort sur l'hébergement et les journaux. Seul défaut : le renvoi '(voir sections 6.1 et 4.4)' ne peut pas être vérifié à partir du contexte fourni et risque d'être une référence inventée, ce que la consigne interdit absolument ; retirer cette parenthèse suffit à rendre la retouche acceptable.",
+  "texte_corrige": "Le RAG permet de contourner le problème de l'obsolescence des données et limite la quantité de texte transmis ; toutefois, les passages retrouvés quittent le périmètre local et la confidentialité dépend in fine de l'hébergement et des journaux.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Insertion ciblée et bien placée après la phrase sur l'amélioration continue et avant les exercices, avec un « néanmoins » qui assume correctement la contrepartie. La voix, le registre et la ponctuation correspondent au reste du chapitre ; les limites évoquées (récupération manquée, passages contradictoires, contexte noyé sous le bruit) reprennent sans contradiction les points déjà traités (fidélité, retrieval, précision du contexte) et n'ajoutent ni référence, ni marque, ni outil. La retouche n'altère ni le plan, ni la numérotation, ni la cohérence du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche invente deux éléments non vérifiables : « l'exemple de synthèse de reporting » (absent du contexte fourni) et une cross-référence « règle des interdits en section 6.3 » qui n'est pas étayée — or il est interdit d'inventer des références. Elle affaiblit aussi la mise en garde d'origine (perte de la mention « conseil financier personnalisé ») sans nécessité. La note initiale était déjà cohérente et dans la voix du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte (un embedding est bien une représentation vectorielle qui regroupe par proximité sémantique), dans la voix du livre, sans référence inventée, sans rupture de plan ni de numérotation. Insérée telle quelle après la phrase d'amorce, elle répète toutefois ce que le reste du paragraphe formule déjà (« suite de nombres », recherche par sens plutôt que par mot exact), d'où une redondance. Une intégration légère suffit à la rendre acceptable sans toucher au reste du chapitre.",
+  "texte_corrige": "La deuxième étape est la création des **embeddings** (plongements lexicaux). Une fois le texte découpé, il doit être transformé en une représentation mathématique : chaque chunk devient un vecteur qui place les passages proches par le sens dans un même voisinage, ce qui permet de chercher par ressemblance de sens et non par mot exact. Un modèle d'embedding analyse chaque chunk et le convertit en une longue suite de nombres (souvent plus de 1500 dimensions). Dans cet espace multidimensionnel, la distance entre deux vecteurs reflète leur similarité sémantique. Le concept de « chien » sera mathématiquement proche de « chiot », mais éloigné de « cryptomonnaie ».",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et factuellement exacte : le cross-encoder encode bien conjointement la requête et chaque passage pour les scorer plus finement, au prix d'un calcul plus lourd que le bi-encoder évoqué juste avant. Elle reste cohérente avec la phrase précédente sur les 50 ou 100 chunks retournés, conserve la voix didactique du livre (« on », tournure explicative), ne contredit aucun autre passage, n'ajoute aucune référence, aucun marque ni nom d'outil, et ne bouleverse ni le plan ni la numérotation du chapitre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche ajoute une référence bibliographique (Lewis et al., 2020) que le jury n'a pas nommée explicitement (auteur + année). La règle interdit d'ajouter une source nouvelle en l'absence d'une telle désignation, même si l'attribution factuelle serait plausible. La formulation d'origine est déjà exacte, cohérente avec la voix du chapitre et sans contradiction avec le reste du livre ; la seule correction possible consisterait à supprimer la citation, ce qui ramène au texte inchangé.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche insère une section « Bibliographie » avec la référence Lewis et al. (2020), alors que la consigne du jury ne nomme explicitement aucun auteur ni année : or la règle interdit d'ajouter toute référence non citée par le jury. Le seul ajout proposé est donc une source non autorisée, qui bouleverse en plus la structure du chapitre (une bibliographie à entrée unique, placée juste après l'ouverture sur les agents alors que l'article cité porte sur le RAG, thème que le passage annonce précisément dépasser). Aucune correction mineure ne suffit : retirer la référence laisserait une section vide sans rapport avec la consigne. Aucune autre valeur ajoutée à la retouche.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche supprime les noms de bases de données vectorielles réelles (Pinecone, Milvus, Qdrant, Chroma), ce qui est strictement nécessaire pour respecter la règle absolue interdisant les marques et les noms d'outils d'intelligence artificielle. La phrase conservée reste fluide, cohérente avec le contexte technique du chapitre et préserve la voix du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée sur une seule phrase : elle remplace les noms d'outils et de modèle (bases vectorielles et embedding) par des termes génériques, ce qui respecte l'interdiction de marque et de nom d'outil sans rien inventer ni ajouter de référence. Le registre, la voix pédagogique et la structure de l'exercice 1 (notebook Python, similarité cosinus, analyse des chunks) sont préservés ; la numérotation, le plan et le reste du chapitre (RAGAS/TruLens en évaluation, balises XML de la section 13.4) ne sont pas altérés et aucune contradiction n'est créée.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est ciblée et respecte la voix du livre : elle supprime les noms propres de frameworks (outils/logiciels d'évaluation), ce qui est conforme à l'interdiction des noms d'outils, sans modifier la structure, la numérotation, le plan ni le raisonnement du paragraphe. La phrase reste grammaticalement correcte et cohérente avec la suite (« LLM-as-a-judge », noté de 0 à 1), et aucune référence nouvelle n'est inventée ni ajoutée.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

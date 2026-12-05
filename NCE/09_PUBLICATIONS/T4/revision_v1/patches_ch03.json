@@ -1,0 +1,18 @@
+{
+ "retouches": [
+  {
+   "id": "R16.3",
+   "type": "inserer_apres",
+   "ancre": "C'est l'objet du chapitre suivant, où nous confronterons le perceptron à ses propres limites, et où nous verrons comment la règle de l'apprentissage transforme radicalement la comptabilité de nos sept colonnes.",
+   "texte": "### Exercices supplémentaires\n\nAvant d'aborder le chapitre suivant, ces trois exercices gradués permettent de vérifier la comptabilité de L-03.\n\n**Exercice 6 (a).** Compiler le circuit à quatre portes $f(a,b,c)=((a\\wedge b)\\vee\\neg c)\\oplus a$ avec les gadgets de L-03. Vérifier la table de vérité et donner les poids et seuils de chaque neurone.\n\n**Exercice 7 (b).** Compiler un additionneur 2 bits (entrées $a_1,a_0,b_1,b_0$, sorties $s_1,s_0,c_2$) en réutilisant le bloc additionneur 1 bit du chapitre. Donner le nombre de neurones, la profondeur et la magnitude maximale des poids.\n\n**Exercice 8 (c).** Déplier en arbre le graphe partagé $g_1=a\\oplus b$, $g_2=g_1\\wedge c$, $g_3=g_1\\vee d$, $g_4=g_2\\oplus g_3$. Comparer la taille du graphe partagé et celle de l'arbre déplié.\n\n**Réponses.**\n\n(a) $N_1=[a+b\\ge2]$, $N_2=[-c\\ge0]$, $N_3=[N_1+N_2\\ge1]$, $N_4=[N_3+a\\ge2]$, $N_5=[N_3+a-2N_4\\ge1]$. Poids : $N_1(a,b)=(1,1)$, $N_2(c)=(-1)$, $N_3(N_1,N_2)=(1,1)$, $N_4(N_3,a)=(1,1)$, $N_5(N_3,a,N_4)=(1,1,-2)$ ; seuils : $2,0,1,2,1$.\n\n| $a$ | $b$ | $c$ | $N_1$ | $N_2$ | $N_3$ | $N_4=h$ | $N_5=f$ |\n|:---:|:---:|:---:|:-----:|:-----:|:-----:|:--------:|:--------:|\n| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |\n| 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |\n| 0 | 1 | 0 | 0 | 1 | 1 | 0 | 1 |\n| 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |\n| 1 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |\n| 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |\n| 1 | 1 | 0 | 1 | 1 | 1 | 1 | 0 |\n| 1 | 1 | 1 | 1 | 0 | 1 | 1 | 0 |\n\n(b) Schéma de base : $(a_0,b_0,0)\\to$ bloc 1 bit $\\to(s_0,c_1)$ ; $(a_1,b_1,c_1)\\to$ bloc 1 bit $\\to(s_1,c_2)$. Version optimisée : le premier bloc se réduit à $h_0=[a_0+b_0\\ge2]$ (retenue $c_1$) et $s_0=[a_0+b_0-2h_0\\ge1]$.\n\n| Bloc | Neurones | Profondeur | Poids max. (val. abs.) | Seuils |\n|:---|:---:|:---:|:---:|:---:|\n| Additionneur 1 bit (bloc du chapitre) | 5 | 4 | 2 | $\\{1,2\\}$ |\n| Additionneur 2 bits, 2 blocs en série | 10 | 8 | 2 | $\\{1,2\\}$ |\n| Additionneur 2 bits optimisé (demi-additionneur en poids faible) | 7 | 4 | 2 | $\\{1,2\\}$ |\n\n(c) Arbre : $g_1^{(1)}=a\\oplus b$, $g_1^{(2)}=a\\oplus b$, $g_2=g_1^{(1)}\\wedge c$, $g_3=g_1^{(2)}\\vee d$, $g_4=g_2\\oplus g_3$.\n\n| Graphe | Portes | Neurones | Profondeur | Fan-out max |\n|:---|:---:|:---:|:---:|:---:|\n| Partagé | 4 | 6 | 5 | 2 |\n| Arbre déplié | 5 | 8 | 5 | 1 |\n\nLa taille passe de 6 à 8 neurones ; la profondeur reste 5 ; le fan-out maximal passe de 2 à 1.",
+   "justification": "Ajout en toute fin de chapitre, après la conclusion, pour respecter la localisation demandée sans modifier les exercices 1 à 5, leurs pistes de correction ni la numérotation existante. Les réponses sont données directement en tables, sans démonstration rédigée. L'ajout reste localisé et sous la limite de 15 %."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.3",
+   "raison": "Le volet Chapitre 13 n'est pas traité : le texte du chapitre 13 n'est pas fourni, donc aucune ancre exacte et unique ne peut être copiée pour y insérer les deux exercices (automate à 3 états acceptant les mots finissant par 01 ; déroulement T=4). Les inventer ou les ancrer dans le chapitre 3 bouleverserait le plan et contredirait la règle d'ancrage exact."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

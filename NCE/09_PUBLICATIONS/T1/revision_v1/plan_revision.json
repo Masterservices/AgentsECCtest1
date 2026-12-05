@@ -1,0 +1,282 @@
+{
+ "decisions": [
+  {
+   "id": "R1.1",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "La demande exige de redéfinir le public cible et d'adapter l'ensemble du contenu en conséquence, ce qui revient à réécrire le livre et à modifier son plan. Le tome est structuré autour de preuves formelles complètes et d'un registre de statuts qui supposent un lectorat déjà initié à la logique et à l'induction.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.2",
+   "decision": "appliquer",
+   "chapitres": [
+    1
+   ],
+   "consigne": "Dans la section « ce que le tome reconstruit et ce qu'il admet », ajouter une phrase explicite indiquant que le programme RTC est un cadre d'analyse propre à l'auteur, structurant la lecture des sept ressources sur les termes, et non un programme de recherche institutionnel reconnu. Formulation sobre, sans justification polémique.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.3",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Reporter les preuves formelles en annexes modifierait l'architecture interne de chaque chapitre, dont la trame (intuition, définition, énoncé, preuve, exemple, exercice) est construite autour de la démonstration in situ. Cela changerait la promesse du tome, qui est de démontrer plutôt que d'admettre, et nécessiterait une réécriture complète des chapitres 2 à 14.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.4",
+   "decision": "appliquer",
+   "chapitres": [
+    6,
+    10
+   ],
+   "consigne": "Remplacer les métaphores ornementales (« anatomie de l'argument », « abîmes », « ressource infinie » employée comme image) par des désignations techniques directes (« structure de la preuve », « cas non bornés », « absence de borne de terminaison »), sans modifier le contenu démonstratif, la numérotation des sections ni le plan.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.5",
+   "decision": "appliquer",
+   "chapitres": [
+    2,
+    9
+   ],
+   "consigne": "Vérifier que toute notation introduite au chapitre 2 ($|M|$, $FV(M)$, $\\equiv_\\alpha$, portée) est réutilisée à l'identique au chapitre 9 dans les jugements de typage ; compléter les étapes de preuve marquées PROUVÉ qui resteraient elliptiques dans la rédaction actuelle, sans ajouter de résultat nouveau ni modifier l'énoncé.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.6",
+   "decision": "appliquer",
+   "chapitres": [
+    1,
+    15
+   ],
+   "consigne": "Au chapitre 1 (section « conventions de notation et plan du volume »), ajouter un paragraphe situant l'approche par traductions et coût (grille RTC) par rapport aux manuels qui présentent le lambda-calcul comme un formalisme unique, sans citer de titre non vérifié. Au chapitre 15, renforcer l'introduction de la fiche méthodologique en explicitant ce que la grille ressources × traductions rend visible qu'une présentation classique ne montre pas.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.7",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Le registre des statuts (PROUVÉ, CONNU, EXPÉRIMENTAL, CONJECTURE, RÉFUTÉ, OUVERT) est défini au chapitre 1 comme un outil de lecture central et constitue la trame annoncée du tome ; le supprimer contredirait la structure déclarée du livre. Adapter le ton au grand public modifierait en outre le public cible et imposerait une réécriture générale.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.8",
+   "decision": "appliquer",
+   "chapitres": [
+    5,
+    13
+   ],
+   "consigne": "Dans chaque chapitre, ajouter un exemple chiffré sur un terme clos de taille ≤ 10 montrant l'écart observable (nombre de pas, taille maximale atteinte ou mémoire) entre deux stratégies d'évaluation (ch. 5) ou entre un pas bêta et le travail effectif de substitution (ch. 13). Conserver le statut EXPÉRIMENTAL pour les mesures numériques. Pas de référence à un outil ou langage réel.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.9",
+   "decision": "appliquer",
+   "chapitres": [
+    1,
+    4
+   ],
+   "consigne": "Relire les mentions historiques (Church 1936, Church et Rosser 1936, Turing 1937) et uniformiser le format : « Auteur (année) » dans le corps, référence complète uniquement en fin de volume. Harmoniser les transitions entre paragraphes pour éviter les ruptures de registre entre l'intuition et l'énoncé formel.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.10",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande que R1.7 : suppression des marqueurs CONNU/PROUVÉ et uniformisation. La partie « uniformiser notations et transitions » est déjà couverte par R1.5 et R1.9.",
+   "doublon_de": "R1.7"
+  },
+  {
+   "id": "R1.11",
+   "decision": "appliquer",
+   "chapitres": [
+    1,
+    2
+   ],
+   "consigne": "Remplacer tout anglicisme résiduel (par ex. « well behaved » → « bien comporté(e) » ou reformulation idiomatique) ; alléger les rappels de définitions déjà posées au chapitre précédent en un renvoi interne (« par la définition de la section 2.3 ») plutôt qu'une redite complète, sans supprimer le rappel lorsqu'il est nécessaire à l'autonomie de la section.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.12",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Remplacer les preuves formelles par des récits historiques et des analogies concrètes revient à changer la nature du livre (de démonstratif à divulgatif) et à réécrire l'intégralité des chapitres 2 à 14. La condition « si visée grand public » suppose un changement de public déjà refusé (voir R1.1).",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.13",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de suppression des marqueurs CONNU/PROUVÉ que R1.7. La « relecture de mise en page » ne relève pas du contenu rédactionnel.",
+   "doublon_de": "R1.7"
+  },
+  {
+   "id": "R1.14",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande d'allègement des preuves pour élargir le lectorat que R1.3.",
+   "doublon_de": "R1.3"
+  },
+  {
+   "id": "R1.15",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de clarification du positionnement face aux manuels existants que R1.6.",
+   "doublon_de": "R1.6"
+  },
+  {
+   "id": "R16.1",
+   "decision": "appliquer",
+   "chapitres": [
+    2,
+    6
+   ],
+   "consigne": "Au chapitre 6, pour la famille $t_n$, préciser explicitement si le nombre de pas indiqué correspond à la réduction de tête, à l'ordre normal (gauche-extérieur) ou à l'ordre applicatif ; donner les valeurs pour les trois stratégies lorsqu'elles diffèrent. Au chapitre 2, vérifier que le comptage des nœuds de l'arbre syntaxique distingue feuilles (variables) et nœuds internes (abstractions, applications) de manière cohérente avec la définition inductive $M ::= x \\mid \\lambda x.M \\mid M\\,N$ et la taille $|M|$.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.2",
+   "decision": "appliquer",
+   "chapitres": [
+    9
+   ],
+   "consigne": "Dans les preuves d'affaiblissement et d'échange, détailler explicitement le cas sous abstraction en distinguant les sous-cas ($y$ frais, $y$ lié, interaction avec la variable ajoutée ou permutée) et en invoquant le lemme de substitution typée lorsque nécessaire, pour que l'analyse de cas soit exhaustive et close.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.3",
+   "decision": "appliquer",
+   "chapitres": [
+    1
+   ],
+   "consigne": "Préciser que le résultat de Church (1936) établit l'indécidabilité de l'Entscheidungsproblem pour la logique du premier ordre et que la lambda-définissabilité est le moyen technique employé pour cette démonstration. Ne pas ajouter de référence à Lévy, Gonthier ou Asperti : le jury ne fournit ni année ni titre exact, ce qui interdit l'ajout selon les règles du tome.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.4",
+   "decision": "appliquer",
+   "chapitres": [
+    4,
+    9
+   ],
+   "consigne": "Ajouter en fin de chapitre 4 deux exercices : (a) exhiber deux chemins de réduction distincts d'un terme donné et vérifier la confluence en construisant le diagramme de rejoint ; (b) montrer qu'un terme donné n'a pas de forme normale. En fin de chapitre 9, deux exercices : (a) typer un terme combinant abstraction et application en explicitant chaque règle ; (b) prouver qu'un terme donné n'est pas typable par contrainte. Chaque exercice est suivi d'une indication de correction en deux ou trois lignes.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.5",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Intégrer des extraits de preuves assistées par ordinateur introduit un type de contenu absent du plan, nécessite le choix d'un environnement logiciel spécifique (risque de citer une marque) et modifierait la voix du livre. Cela dépasse la retouche ciblée et demanderait une refonte éditoriale.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.6",
+   "decision": "appliquer",
+   "chapitres": [
+    6,
+    13
+   ],
+   "consigne": "Au chapitre 6, lors de la première occurrence de $O(n)$ et $2^{\\Theta(n)}$, rappeler en une phrase la définition formelle (il existe $c > 0$ et $n_0$ tels que pour tout $n \\ge n_0$...). Au chapitre 13, faire de même pour « simulation polynomiale ». Ne pas ajouter de référence externe en théorie de la complexité : le jury ne fournit ni auteur ni année.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.7",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de remplacement des marqueurs CONNU/PROUVÉ que R1.7, sous une variante typographique. Le registre des statuts reste un choix structurel du chapitre 1.",
+   "doublon_de": "R1.7"
+  },
+  {
+   "id": "R16.8",
+   "decision": "appliquer",
+   "chapitres": [
+    5,
+    11
+   ],
+   "consigne": "Ajouter en bibliographie et citer au chapitre 5 : Plotkin (1977), « Call-by-Name, Call-by-Value and the Lambda-Calculus » ; Wadsworth (1971), Semantics and Applications of Lambda Calculus, thèse, Oxford ; Launchbury (1993), « A Natural Semantics for Lazy Evaluation ». Citer au chapitre 11 : Girard, Lafont et Taylor, Proofs and Types, Cambridge University Press, 1989. Ne pas ajouter Kleene : le jury ne fournit ni année ni titre. Insérer les renvois dans le corps du texte à l'endroit où la notion est introduite.",
+   "raison": "",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.9",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de réduction des images rhétoriques (« abîmes », « anatomie ») que R1.4.",
+   "doublon_de": "R1.4"
+  },
+  {
+   "id": "R16.10",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Le jury mentionne Kleene, Girard, Statman et des « travaux récents sur le coût optimal » sans fournir d'année ni de titre exact. Les règles du tome interdisent d'ajouter une référence non vérifiée (auteur + année + titre certain). La demande exige en outre des recherches bibliographiques nouvelles.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.11",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de clarification du statut du programme RTC (cadre original de l'auteur ou initiative reconnue) que R1.2.",
+   "doublon_de": "R1.2"
+  },
+  {
+   "id": "R16.12",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Ajouter une section dédiée créerait une unité structurelle absente du plan des seize chapitres. Le chapitre 16 comporte déjà un bilan des limites (« Ce que le tome ne fait pas ») et le chapitre 13 discute « Ce que l'invariance ne dit pas » ; une nouvelle section modifierait le découpage et la numérotation.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.13",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Un index des notations et symboles est un ajout structurel absent du plan ; sa réalisation exige un parcours transversal de l'ouvrage entier et un travail éditorial (pagination croisée, entrées multiples) qui dépasse la retouche ciblée et modifierait la structure du volume.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.14",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande d'exercices reliant métathéorie et complexité que R16.4, avec un angle spécifique déjà couvert par la consigne de cette dernière.",
+   "doublon_de": "R16.4"
+  },
+  {
+   "id": "R16.15",
+   "decision": "appliquer",
+   "chapitres": [
+    1
+   ],
+   "consigne": "Dans la section « conventions de notation et plan du volume », ajouter un paragraphe intitulé « Prérequis » listant : familiarité avec la démonstration par récurrence et l'induction structurelle, notions élémentaires de logique propositionnelle (implication, conjonction, négation), et aisance avec les définitions inductives. Préciser que le tome reconstruit tout le reste à partir de ces bases.",
+   "raison": "",
+   "doublon_de": null
+  }
+ ]
+}

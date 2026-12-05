@@ -1,0 +1,14 @@
+[
+ {
+  "accepte": true,
+  "raison": "La précision est techniquement exacte et rigoureuse : l'interprétation de la marge de gain comme un facteur de multiplication du gain avant oscillation n'est valable que pour un système stable en boucle ouverte (pour un système instable, il faudrait au contraire réduire le gain). Cette clarification est cohérente avec le paragraphe précédent, qui rappelle justement que le critère de Nyquist est nécessaire lorsque la plante ouverte est instable, cas où les marges de Bode seules peuvent induire en erreur. La formulation reste fluide et respecte la voix du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Insération ciblée : elle prolonge naturellement la remarque sur les zéros, sans toucher au plan, à la numérotation ni au reste du chapitre, n'ajoute aucune référence et reste dans la voix du livre. Le fond est juste (réponse inverse liée à un zéro dans le demi-plan droit ; inverse du procédé instable, ce qui bloque l'inversion du modèle), mais deux ajustements minims sont nécessaires : « singularité transitoire » est un contresens terminologique — la réponse inverse est un phénomène transitoire, non une singularité mathématique — et « interdit toute commande par inversion de modèle » est trop absolu : un zéro dans le demi-plan droit interdit l'inversion exacte et stable du modèle, pas toute approche approchée par inversion.",
+  "texte_corrige": "Il convient par ailleurs de distinguer la sous-oscillation initiale (réponse inverse) due à un zéro dans le demi-plan droit, qui n'est qu'un phénomène transitoire, de l'instabilité de l'inverse d'un tel procédé, qui interdit l'inversion exacte du modèle.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "id": "E013",
+ "chapitre": 2,
+ "nature": "Proposition",
+ "titre": "2.11 (diviser par 2 n'est pas gratuit",
+ "enonce": "L'application $A \\mapsto \\mathrm{arr}(A/2)$ dépend de la parité de $A$, donc de **tous** les trits (par la congruence modulo 2 ci-dessus) ; avec des portes de fan-in $3$, sa profondeur vérifie",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:69:13: error: unsolved goals\ncase succ.succ\nt : Trit\ni : ℕ\nih : ∀ j < i, (tritAt i t)[j]! = Trit.zero\nj : ℕ\nh : j + 1 < i + 1\n⊢ (tritAt i t)[j]?.getD default = Trit.zero\nFichier.lean:70:12: warning: This simp argument is unused:\n  ih j (by omega)\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:75:14: error: unsolved goals\ncase succ\nt : Trit\ni : ℕ\nih : (tritAt i t)[i]! = t\n⊢ (tritAt i t)[i]?.getD default = t\nFichier.lean:77:10: warning: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:118:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  1 * 3 ^ i % 2\nin the target expression\n  3 ^ i % 2 ≠ 0 % 2\n\ncase refine_5\ni : ℕ\nhx : balancedTernaryValue (tritAt i Trit.pos) = 1 * 3 ^ i\nhy : balancedTernaryValue (tritAt i Trit.zero) = 0 * 3 ^ i\nh1 : 1 * 3 ^ i % 2 = 1\nh0 : 0 * 3 ^ i % 2 = 0\n⊢ 3 ^ i % 2 ≠ 0 % 2\nFichier.lean:128:4: error(lean.unknownIdentifier): Unknown identifier `pow_le_pow_right`\nFichier.lean:132:4: error: No goals to be solved\nFichier.lean:134:45: error: Type mismatch\n  pow_succ 3 d\nhas type\n  3 ^ (d + 1) = 3 ^ d * 3\nbut is expected to have type\n  3 ^ (d + 1) = 3 * 3 ^ d\nenonce :\n  (∀ (ts : List Trit), balancedTernaryValue ts % 2 = (List.map Trit.toInt ts).sum % 2) ∧\n    (∀ (i : ℕ),\n        ∃ xs ys,\n          xs.length = ys.length ∧\n            xs.length > i ∧\n              (∀ j < xs.length, j ≠ i → xs[j]! = ys[j]!) ∧\n                xs[i]! ≠ ys[i]! ∧ balancedTernaryValue xs % 2 ≠ balancedTernaryValue ys % 2) ∧\n      (∀ (n d : ℕ), 0 < n → n ≤ 3 ^ d → Nat.log 3 n ≤ d) ∧ binDiv2_depth = 0\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée, modélisation fidèle des objets du livre."
+}

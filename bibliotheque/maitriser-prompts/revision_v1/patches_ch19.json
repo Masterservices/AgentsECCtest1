@@ -1,0 +1,25 @@
+{
+ "retouches": [
+  {
+   "id": "R16-9",
+   "type": "inserer_apres",
+   "ancre": "suffit à limiter l'effet « surapprentissage » du prompteur sur ses propres tests.",
+   "texte": "\n\n**Assurer la reproductibilité des exécutions.** Les résultats varient d'un modèle à l'autre et d'une exécution à l'autre ; il convient donc de fixer les paramètres de génération quand c'est possible, de répéter les passes sur le golden set, et de rapporter une tendance et une dispersion plutôt qu'un score unique.",
+   "justification": "Application de la consigne R16-9 pour la section 19.2 : ajout d'un paragraphe sur la reproductibilité des générations et la variance des scores."
+  },
+  {
+   "id": "R16-9",
+   "type": "inserer_apres",
+   "ancre": "L'humain garde la main sur les arbitrages de fond ; la machine porte la charge de répétition.",
+   "texte": "\n\n**Surveiller la reproductibilité du juge.** Le juge automatique est lui-même sujet à des biais ; il faut contrôler ses évaluations en relisant quelques cas à la main pour s'assurer que ses notations ne dérivent pas.",
+   "justification": "Application de la consigne R16-9 pour la section 19.3 : ajout d'un paragraphe sur les biais du juge automatique et la nécessité d'un contrôle manuel."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16-9",
+   "raison": "La partie de la consigne R16-9 concernant la section 20.1 n'a pas pu être appliquée car cette section n'appartient pas au chapitre 19 fourni dans le texte source."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

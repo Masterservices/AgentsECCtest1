@@ -1,0 +1,20 @@
+{
+ "retouches": [
+  {
+   "id": "R1.8",
+   "type": "inserer_apres",
+   "ancre": "En deux pas bêta, nous obtenons un terme où $x$ apparaît 4 fois.",
+   "texte": "Pour isoler ce phénomène sur un terme clos de taille $\\le 10$, considérons $\\Omega = (\\lambda x. x x) (\\lambda x. x x)$, qui compte 9 nœuds. En un unique pas bêta, la substitution doit répliquer le sous-terme $\\lambda x. x x$ (taille 4) vers les deux occurrences de la variable, ce qui représente un travail effectif de 8 nœuds écrits pour un seul pas compté. (Statut : EXPÉRIMENTAL).",
+   "justification": "Ajout d'un exemple chiffré sur un terme clos de taille <= 10 montrant l'écart entre pas bêta et travail de substitution."
+  },
+  {
+   "id": "R16.6",
+   "type": "inserer_apres",
+   "ancre": "Un modèle de coût pour le lambda-calcul est dit **raisonnable** s'il satisfait une condition de simulation polynomiale dans les deux sens avec le modèle de la machine de Turing (CONNU).",
+   "texte": "Rappelons la définition formelle : une simulation est polynomiale s'il existe $c > 0$, $k \\in \\mathbb{N}$ et $n_0$ tels que pour tout $n \\ge n_0$, le coût de simulation $C_{sim}$ vérifie $C_{sim} \\leq c \\cdot (C_{ref})^k$.",
+   "justification": "Rappel de la définition formelle de la simulation polynomiale."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

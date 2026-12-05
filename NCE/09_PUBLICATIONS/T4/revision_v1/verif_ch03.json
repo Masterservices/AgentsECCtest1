@@ -1,0 +1,20 @@
+[
+ {
+  "accepte": false,
+  "raison": "La retouche modifie le nombre d'exercices annoncés (de cinq à huit) alors que le contexte fourni ne liste explicitement que quatre exercices (numérotés 1 à 4). Cette modification crée une incohérence interne immédiate avec le contenu du chapitre et viole la règle absolue de ne pas bouleverser le plan ni la numérotation existante sans apport de contenu correspondant.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit trois nouveaux exercices numérotés 6, 7 et 8 avec des sous-titres '(volet a)', '(volet b)', '(volet c)' qui ne correspondent pas à la numérotation séquentielle simple du chapitre (Exercices 1 à 5) et brisent la cohérence structurelle. De plus, l'Exercice 7 fait référence à un 'exemple 3+3 bits' qui n'est pas attesté dans le contexte fourni ni dans les mémoires du livre, risquant ainsi de créer une incohérence ou une référence fantôme. Enfin, l'insertion est placée après la phrase de conclusion de l'Exercice 5 mais avant la section 'Pistes de réflexion', ce qui est structurellement correct, mais le contenu ajouté bouleverse le plan des exercices existants en ajoutant une charge cognitive et thématique (additionneur, dépliage complexe) non annoncée par la consigne de retouche ciblée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit des erreurs factuelles et mathématiques inacceptables. 1) Exercice 6 : la table de vérité est incohérente avec le réseau décrit (ex: pour a=1,b=0,c=0, le calcul donne f=1 mais la table indique 0 ; la fonction implémentée ne correspond à aucune spécification logique standard claire). 2) Exercice 7 : la profondeur totale de 8 pour un additionneur 2 bits en cascade est incorrecte ; avec une profondeur de 4 par étage et une dépendance séquentielle de la retenue, la profondeur critique est de 7 (4+3), pas 8. 3) Exercice 8 : le nombre de neurones L-03 pour l'arbre déplié (7) est incompatible avec le nombre de portes (6) si l'on respecte la règle de traduction locale stricte évoquée dans le chapitre (généralement 1 porte → 1 ou 2 neurones selon le type, mais ici la cohérence n'est pas justifiée et contredit potentiellement le lemme L-03 tel que défini précédemment). Ces erreurs violent la règle d'exactitude absolue des formules et des faits.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

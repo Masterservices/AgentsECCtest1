@@ -1,0 +1,30 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et cohérente : elle remplace « de Minor » par l’adjectif « mineurs », lecture plus naturelle en français qui n’ajoute aucune référence, et supprime la puce sur le « Hitchcock zoom », ce qui ne contredit pas le reste du passage (l’alias était déjà présenté avec prudence et réservé aux expérimentations). La liste reste fluide, la voix, le plan et la numérotation sont préservés, aucune marque, aucun artiste ni outil d’IA n’est introduit, et aucun autre chapitre n’est mis en cause.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche renomme trois en-têtes de section habituels (« Réglages à explorer », « Points de vigilance », « Variante »), ce qui rompt le parallélisme du plan avec la fiche Z-018 du même chapitre (toujours « Réglages à explorer ») et avec la structure du livre ; « Variante de tournage » déplace aussi le registre (il s’agit d’un changement de décor dans le prompt, pas d’un tournage). Le fond sur le dolly zoom reste exact et sans référence inventée, mais cette réorganisation dépasse une retouche ciblée sans bouleverser le chapitre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Le contenu de la retouche est globalement sain : aucune référence inventée, aucun nom de marque, d'artiste ou d'outil d'IA, rien qui contredise les fiches voisines (Z-017, Z-019), et la voix du livre est préservée. Le défaut est structurel : elle renomme les trois sections de la fiche (« Réglages à explorer », « Points de vigilance », « Variante ») en « Prompt et génération », « Montage et post-production » et « Variante de tournage », alors que ces intitulés font partie du plan commun des fiches du chapitre 15 — la fiche Z-019, juste après, les conserve encore. Elle retire aussi le lien explicite avec la position assise, qui donnait son sens à la courbe ease-in/ease-out. Une correction minimale (rétablir les trois intitulers et la mention de la position assise) suffit à rendre la retouche acceptable.",
+  "texte_corrige": "**Réglages à explorer.** Appliquez une courbe ease-in/ease-out, particulièrement indiquée pour la position assise, afin d'éviter de transformer ce moment intérieur en secousse. Si vous utilisez une image de fin, générez-la avec la même hauteur de tête et la même largeur de chaise, mais une fenêtre nettement plus large. Précisez dans le prompt que le dossier de la chaise doit rester solidaire du sujet et ne pas s'élargir avec l'arrière-plan.\n\n**Points de vigilance.** Surveillez le plateau de table : c'est un excellent repère de premier plan, à condition qu'il ne grandisse pas. Vérifiez la distance entre les mains et le bord de la table, car le modèle a tendance à « corriger » la perspective en déplaçant les doigts ou les poignets. Rejetez les prises où le dossier de la chaise se déforme.\n\n**Variante.** Placez le personnage assis sur un banc, face à une grande baie vitrée. La baie devient le témoin de la transformation, tandis que le banc reste un bloc stable.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche modifie la structure des sous-titres (« Prompt et génération », « Montage et post-production », « Variante de tournage ») alors que le reste du livre et la fiche suivante (Z-020) utilisent systématiquement « Réglages à explorer », « Points de vigilance » et « Variante ». Ce changement brise la cohérence interne des fiches. De plus, l'expression « Variante de tournage » contredit la nature générative (par modèle) du processus décrit dans le chapitre, qui ne relève pas d'un tournage classique. Il faut conserver la structure et le vocabulaire d'origine.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche reste ciblée et dans la voix du livre, sans référence inventée ni outil de marque. Deux corrections mineures s’imposent : rétablir les intitulés de sections déjà posés (« Réglages à explorer », « Points de vigilance », « Variante »), que renommer modifierait le plan des fiches, et atténuer l’absolu « ne se corrige pas » en « se corrige rarement », comme dans la version d’origine. Les améliorations de formulation (jonction par deux-points, « verrouillez la géométrie », « exactement au même endroit », insistance sur le rejet de la prise) sont conservables.",
+  "texte_corrige": "**Réglages à explorer.** Privilégiez une durée courte et une courbe plutôt douce : plus le mouvement est lent, moins le modèle est tenté d’animer le visage pour « remplir » le temps. Si les résultats restent instables, verrouillez la géométrie en fournissant une image de départ et une image de fin dont les profils sont strictement identiques.\n\n**Points de vigilance.** Le profil qui devient un trois-quarts est l’échec le plus courant ; il se corrige rarement en post-production. Vérifiez image par image que l’oreille reste exactement au même endroit. Surveillez les lunettes, les cheveux et tout accessoire qui dépasse : ce sont eux qui révèlent le plus tôt une rotation parasite et imposent de rejeter la prise.\n\n**Variante.** Utilisez un profil devant une grande fenêtre qui donne sur une ville. La ville qui s’agrandit derrière une silhouette immobile produit une sensation de monde qui s’éveille, très différente de la simple révélation de contexte.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est conforme : elle précise la référence à la figure sans bouleverser le texte, respecte la voix et la numérotation du chapitre 13, n'introduit aucune source externe ni marque, et maintient la cohérence avec le contexte technique environnant.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une référence à la « figure 13.1a » qui n'est pas explicitement nommée par le jury dans la consigne et dont l'existence n'est pas attestée dans le contexte fourni. Cela contrevient à la règle absolue interdisant d'inventer ou d'ajouter des références (y compris des figures) non spécifiées. De plus, cette insertion brise le rythme descriptif autonome de la fiche technique, qui se suffit à elle-même sans renvoi iconographique dans le passage source.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est une simple précision de renvoi interne (figure 13.1b) cohérente avec le chapitre 13 et la numérotation du livre. Elle ne modifie ni la voix, ni le contenu technique, ni les formules. Aucune référence externe n'est ajoutée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une numérotation de figure (« 13.1 ») absente du contexte fourni et potentiellement contradictoire avec le système de notation du livre (qui utilise des « fiches » numérotées 18 et 19 dans ce même chapitre). De plus, la consigne interdit d'ajouter des éléments structurels non présents dans l'extrait ou non explicitement demandés. Le texte original « La figure finale » est cohérent avec le paragraphe précédent (« La figure finale ne cherche pas... ») et ne nécessite pas de précision numérique qui risquerait de créer une incohérence avec le reste de l'ouvrage.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit des notations non définies dans le contexte fourni (marge m, recouvrement axial c_z) et définit une « fenêtre de sécurité » par une formule géométrique (c_θ - m) qui contredit la définition fonctionnelle établie dans le texte source (« combien de millimètres de sécurité restent dans le coin critique »). De plus, l'insertion d'une légende de figure structurée avec sous-parties (a) et (b) et liste de cotes exhaustive bouleverse le format narratif et didactique du chapitre, qui décrit le tracé à la première personne sans recourir à ce type de légende technique formelle. Enfin, la mention explicite « Figure 13.1 » risque de créer une incohérence de numérotation si le livre ne suit pas cette convention ou si cette figure n'est pas la première du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

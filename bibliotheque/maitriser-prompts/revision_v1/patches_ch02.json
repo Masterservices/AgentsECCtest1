@@ -1,0 +1,40 @@
+{
+ "retouches": [
+  {
+   "id": "R1-2",
+   "type": "remplacer",
+   "ancre": "Prenons un exemple unifié. Au lieu d'écrire : *« Écris un mail pour annoncer un retard de projet »*, une invite structurée avec nos sept briques ressemblerait à ceci :",
+   "texte": "Prenons un exemple unifié. Au lieu d'écrire : *« Écris un mail pour annoncer un retard de projet »*, une invite structurée avec nos sept briques ressemblerait à ceci. Rappel de convention : dans ce livre, « invite » et « prompt » désignent le même objet, et nous employons « invite » sauf dans les extraits, balises et dérivés techniques.\n\n**Exemple 2.1 – Invite complète à sept briques**",
+   "justification": "Rappelle en une phrase la convention invite = prompt et l'applique à la légende de l'exemple de la section 2.1, sans renommer la section ni introduire de troisième terme."
+  },
+  {
+   "id": "R1-12",
+   "type": "inserer_apres",
+   "ancre": "**[Format]** Email structuré avec un objet clair, une introduction, un corps et une signature. **[Ton]** Professionnel, transparent, orienté solution et rassurant. »*",
+   "texte": "Brique par brique, voici ce que chacune apporte et ce qui casse si on la retire :\n- **Rôle** — Apport : il installe la posture de chef de projet senior et oriente le vocabulaire vers la gestion de crise.\n  Risque si retiré : l'invite produit un mail générique, sans autorité ni réflexe de réassurance.\n- **Contexte** — Apport : il donne les faits (trois semaines de retard, bug de paiement) et le destinataire (directeur marketing sensible aux revenus).\n  Risque si retiré : le modèle invente les causes du retard ou écrit à un public abstrait.\n- **Tâche** — Apport : elle fixe l'opération attendue, rédiger un email d'information et de réassurance.\n  Risque si retiré : le modèle peut commenter le retard au lieu de le communiquer.\n- **Contraintes** — Apport : elles bornent les excuses, imposent deux solutions de contournement et 150 mots.\n  Risque si retiré : le texte s'étire, se répand en excuses ou oublie les solutions.\n- **Exemples** — Apport : l'échantillon de mail de crise donne le niveau de langue et la logique attendue.\n  Risque si retiré : le style reste à la discrétion du modèle.\n- **Format** — Apport : il impose objet, introduction, corps et signature.\n  Risque si retiré : la structure varie et l'email devient difficile à intégrer dans un flux professionnel.\n- **Ton** — Apport : il règle la texture (professionnel, transparent, orienté solution, rassurant).\n  Risque si retiré : le registre peut basculer dans la froideur administrative ou la dramatisation.",
+   "justification": "Commente brique par brique l'invite française complète déjà présente en 2.1, avec pour chaque brique ce qu'elle apporte et ce qui casse si on la retire."
+  },
+  {
+   "id": "R1-12",
+   "type": "inserer_apres",
+   "ancre": "<input_data>\n\"\"\"\n[TRANSCRIPTION_BRUTE]\n\"\"\"\n</input_data>\n```",
+   "texte": "La même invite de l'exemple 2.1 se décline en module réutilisable : les briques restent fixes, seules les valeurs entre crochets changent.\n\n```text\n<role>\nTu es un [ROLE_SPECIFIQUE] spécialisé dans la communication de crise.\n</role>\n\n<contexte>\nNotre application mobile aura [NOMBRE_SEMAINES] semaines de retard à cause d'un bug critique sur le module de [MODULE]. Le client est [FONCTION_CLIENT] d'une [TYPE_ENTREPRISE], très sensible aux pertes de revenus.\n</contexte>\n\n<tache>\nRédige un email d'information et de réassurance.\n</tache>\n\n<contraintes>\n- Ne t'excuse pas de manière excessive.\n- Propose [NOMBRE_SOLUTIONS] solutions de contournement.\n- Limite le texte à [NOMBRE_MOTS] mots.\n</contraintes>\n\n<exemple>\n[EXEMPLE_DE_MAIL_DE_CRISE]\n</exemple>\n\n<format>\nEmail structuré avec un objet clair, une introduction, un corps et une signature.\n</format>\n\n<ton>\nProfessionnel, transparent, orienté solution et rassurant.\n</ton>\n```",
+   "justification": "Décline en 2.6 la même invite que celle commentée en 2.1 sous forme de module réutilisable, sans créer de section ni introduire de marque ou de chiffre de performance."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-1",
+   "raison": "Le chapitre 2 fourni ne contient aucune bibliographie ni renvoi bibliographique aux chapitres 2 et 14. Corriger des entrées existantes ou des renvois hors chapitre exigerait d'inventer des ancres et des références ; aucune référence n'a donc été ajoutée ou modifiée."
+  },
+  {
+   "id": "R1-2",
+   "raison": "La partie 2.1 est traitée par une retouche (rappel de convention et légende d'exemple). L'encart demandé en 1.6 est hors du chapitre 2 ; l'ajouter ici aurait créé une section nouvelle et bouleversé le plan."
+  },
+  {
+   "id": "R1-12",
+   "raison": "Les parties 2.1 et 2.6 sont traitées. Les commentaires demandés en 5.2 et 5.5 portent sur des sections absentes du chapitre 2, avec des adultes fictifs et des notations qui n'y figurent pas ; les traiter ici aurait exigé d'inventer des éléments hors périmètre."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

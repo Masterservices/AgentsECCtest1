@@ -1,0 +1,47 @@
+{
+ "retouches": [
+  {
+   "id": "R1.4",
+   "type": "remplacer",
+   "ancre": "Enfin, nous situerons la puissance de représentation du calcul et la nature de la divergence comme ressource.",
+   "texte": "Enfin, nous situerons la puissance de représentation du calcul et la nature de la divergence comme absence de borne de terminaison.",
+   "justification": "Remplacement de la métaphore ornementale « ressource » par la désignation technique directe demandée."
+  },
+  {
+   "id": "R1.4",
+   "type": "remplacer",
+   "ancre": "### Ressource temps infinie : que mesure-t-on d'une divergence ?",
+   "texte": "### Absence de borne de terminaison : que mesure-t-on d'une divergence ?",
+   "justification": "Remplacement de la métaphore « Ressource temps infinie » par la désignation technique directe demandée."
+  },
+  {
+   "id": "R1.4",
+   "type": "remplacer",
+   "ancre": "Nous nous limiterons ici à l'observation de tête comme seule ressource extraite d'un calcul infini.",
+   "texte": "Nous nous limiterons ici à l'observation de tête comme seule information extraite de cas non bornés.",
+   "justification": "Remplacement des métaphores « ressource » et « calcul infini » par les désignations techniques demandées."
+  },
+  {
+   "id": "R16.1",
+   "type": "remplacer",
+   "ancre": "**Énoncé (PROUVÉ).** Pour tout $n \\ge 1$, le terme $t_n$ a une taille $|t_n| = O(n)$, et se réduit en exactement $n$ pas gauche-extérieur vers une forme normale de taille $2^{\\Theta(n)}$.",
+   "texte": "**Énoncé (PROUVÉ).** Pour tout $n \\ge 1$, le terme $t_n$ a une taille $|t_n| = O(n)$, et se réduit en exactement $n$ pas vers une forme normale de taille $2^{\\Theta(n)}$. Ce nombre de pas est identique pour la réduction de tête, l'ordre normal (gauche-extérieur) et l'ordre applicatif, car les arguments successifs ne contiennent aucun redex. Rappelons formellement que $f(n) = O(g(n))$ signifie qu'il existe $c > 0$ et $n_0$ tels que pour tout $n \\ge n_0$, $f(n) \\le c \\cdot g(n)$, tandis que $h(n) = 2^{\\Theta(n)}$ indique qu'il existe $c_1, c_2 > 0$ et $n_0$ tels que pour tout $n \\ge n_0$, $2^{c_1 n} \\le h(n) \\le 2^{c_2 n}$.",
+   "justification": "Précision des stratégies de réduction (R16.1) et ajout des définitions formelles des notations asymptotiques (R16.6) en une seule retouche cohérente."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.4",
+   "raison": "Les métaphores « anatomie de l'argument » et « abîmes » ne figurent pas dans le texte fourni du chapitre 6."
+  },
+  {
+   "id": "R16.1",
+   "raison": "La consigne concernant le chapitre 2 (comptage des nœuds) ne peut être appliquée car seul le texte du chapitre 6 est fourni dans le prompt."
+  },
+  {
+   "id": "R16.6",
+   "raison": "La consigne concernant le chapitre 13 (« simulation polynomiale ») ne peut être appliquée car seul le texte du chapitre 6 est fourni dans le prompt."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

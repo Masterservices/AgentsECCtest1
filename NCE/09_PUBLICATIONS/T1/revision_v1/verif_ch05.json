@@ -1,0 +1,26 @@
+[
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une mention 'EXPÉRIMENTAL' qui est un marqueur de statut inapproprié pour le corps d'un chapitre théorique et rompt la voix du livre. De plus, l'affirmation selon laquelle la taille maximale reste 9 en ordre applicatif est discutable sans définition précise de la métrique (comptage des nœuds avec ou sans variables liées, abstraction comme nœud unique ou binaire), ce qui risque d'introduire une imprécision technique dans un passage censé 'fixer les ordres de grandeur'. Enfin, l'insertion d'un exemple chiffré juste après une conclusion rhétorique forte ('question de survie du calcul') affaiblit la transition vers la section suivante sur les contrats d'évaluation.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle ajoute une référence bibliographique exacte et canonique (Plotkin, 1977) pertinente pour le contexte des stratégies d'évaluation, sans inventer de source ni bouleverser la structure du chapitre. Le titre de l'article est correct et l'attribution à Plotkin est juste. La formulation s'intègre naturellement dans le registre du livre et respecte la contrainte de ne citer que des références nommées explicitement ou certaines.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche viole la règle absolue interdisant d'inventer ou d'ajouter des références bibliographiques non explicitement nommées par le jury. De plus, la référence à Wadsworth (1971) est factuellement erronée : le titre exact de sa thèse est « The Implementation of Functional Programming Languages » (et non « Semantics and Applications of Lambda Calculus », qui semble confondu avec un autre ouvrage). Enfin, l'insertion de ces citations académiques brise la voix pédagogique et fluide du chapitre, qui privilégie les explications conceptuelles aux listes bibliographiques dans le corps du texte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "Les trois références sont authentiques, correctement datées et titrées (Plotkin 1977, « Call-by-Name, Call-by-Value and the Lambda-Calculus » ; Wadsworth 1971, thèse d'Oxford Semantics and Applications of Lambda Calculus ; Launchbury 1993, « A Natural Semantics for Lazy Evaluation »), toutes explicitement nommées avec auteur et année, et pertinentes pour la phrase finale sur les stratégies d'évaluation : aucune source inventée. Le défaut est ailleurs : « Références ajoutées à la bibliographie : … » n'est pas une phrase du livre, c'est une note d'éditeur ; insérée après la phrase de clôture, elle romprait la voix et l'équilibre du chapitre, et elle ne réalise d'ailleurs pas l'ajout demandé, qui revient à porter ces notices dans la bibliographie (éventuellement accompagnées d'une citation dans le texte, à la manière de (Turing 1937)). Ce n'est pas réparable par une petite correction de formulation à l'intérieur de ce passage : l'opération doit être déplacée hors du corps du chapitre. Refus en l'état.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]
