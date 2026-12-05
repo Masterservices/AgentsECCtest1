@@ -3,7 +3,7 @@
 La version 0 reste intacte (`chapitres_v0/` et le PDF d'origine). La v1 (`chapitres_v1/`, PDF suffixé `-v1`) applique
 des retouches ciblées proposées par un rédacteur et acceptées par un vérificateur d'un autre modèle.
 
-**14 retouches appliquées** sur 30 remarques des jurys.
+**17 retouches appliquées** sur 30 remarques des jurys.
 
 ## Retouches appliquées
 
@@ -19,41 +19,57 @@ Rédaction : qwen-3.7-max-thinking · vérification : xiaomi-mimo-2.6 (corrigée
 Remarque : Préciser explicitement les prérequis mathématiques (complexité, logique booléenne) dès l'introduction pour calibrer les attentes des étudiants.  
 Rédaction : qwen-3.7-max-thinking · vérification : xiaomi-mimo-2.6
 
-> Avant : **Définition.** Soit un neurone à seuil $f(x) = [\sum_i w_i x_i \ge \theta]$. La marge de ce neurone sur une entrée $x$ est la quantité $|\sum_i w_i x_i - \theta|$. La marge minimale du neurone est le minimum de cette quantité sur toutes les entrées $x \in \{0,1\}^n$.
+> Avant : Calculons sa table de vérité :
 
-> Après : **Définition.** Soit un neurone à seuil $f(x) = [\sum_i w_i x_i \ge \theta]$. La marge absolue de ce neurone sur une entrée $x$ est la quantité $\left|\sum_i w_i x_i - \theta\right|$ ; la marge relative la rapporte à l'échelle du calcul, par exemple $\dfrac{\left|\sum_i w_i x_i - \theta\right|}{|\theta| + \sum_i |w_i|}$. La marge minimale du neurone est le minimum de la marge absolue sur toutes les entrées $x \in \{0,1\}^n$. Dès que l'on arrondit les poids, nous supposerons une représentation en virgule flottante à mantisse de $p$ bits, exposant borné, et arrondi au plus proche ; c'est cette hypothèse qui fonde chacune des inégalités de comparaison de la section.
+> Après : Toutes les valeurs qui suivent — $0$, $0.5$, $1$, $1.5$, $2$, $2.5$ — sont des dyadiques simples, représentables sans erreur avec une mantisse de $p = 3$ bits ; les inégalités ci-dessous se lisent donc en arithmétique exacte. Calculons sa table de vérité :
 
-### Chapitre 6 — R16 (académique, Pédagogue universitaire)
-Remarque : Préciser explicitement les prérequis mathématiques (complexité, logique booléenne) dès l'introduction pour calibrer les attentes des étudiants.  
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Repositionner le livre sur le marché ML grand public sans trahir la rigueur  
 Rédaction : qwen-3.7-max-thinking · vérification : xiaomi-mimo-2.6
 
-> Avant : Ce contre-exemple montre que l'arrondi peut changer la fonction calculée, surtout lorsque la marge est petite. Ici, la marge minimale est $0$ (sur les entrées $(0,1,1)$ et $(1,0,1)$, la somme pondérée vaut exactement $1.5$, le seuil). $\square$
+> Avant : Maintenant, arrondissons les poids à 0 bits après la virgule (c'est-à-dire à l'entier le plus proche). Le poids $0.5$ devient $0$ ou $1$ selon la convention d'arrondi. Supposons qu'il devienne $0$.
 
-> Ajout : **Mise en garde — précision finie et ulp.** L'arithmétique flottante à précision finie — mantisse de $p$ bits, exposant borné — interagit avec la marge de la façon suivante. À l'échelle $2^e$, l'écart minimal entre deux nombres représentables consécutifs, l'ulp, vaut $2^{e-p+1}$. Si la marge absolue du neurone est inférieure à cet ulp, deux entrées dont les sommes pondérées diffèrent pourtant du seuil peuvent être arrondies sur le même nombre, et l'arrondi peut inverser la décision.  Prenons un contre-exemple sur une mantisse de 4 bits (significand $1.b_1b_2b_3$, arrondi au plus proche, au bit pair). À l'échelle $2^0 = 1$, l'ulp vaut $2^{-3} = 0.125$. Considérons $g(x_1, x_2) = [x_1 + 1.0625\, x_2 \ge 1.0625]$. Le nombre $1.0625 = 1.0001_2$ exige cinq bits de significand : il n'est pas représentable sur 4 bits. À égale distance de $1.000_2 = 1$ et de $1.001_2 = 1.125$, il est arrondi à $
-
-### Chapitre 9 — R1 (grand public, Directeur commercial)
-Remarque : Repositionner le livre sur le marché ML grand public sans trahir la rigueur  
-Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
-
-> Avant : Sa dérivée est nulle presque partout, et indéfinie en zéro. Si l'on utilise la fonction de seuil, le gradient est soit nul (ce qui bloque l'apprentissage, car les poids ne peuvent plus être mis à jour), soit infini (ce qui fait diverger l'algorithme).
-
-> Après : La dérivée usuelle de $x \mapsto [x \ge 0]$ est nulle presque partout et n'existe pas en $0$ : le gradient est nul presque partout et non défini au point de seuil. Si l'on utilise la fonction de seuil, aucun gradient utilisable ne permet alors de mettre à jour les poids autour du seuil.
-
-### Chapitre 9 — R1 (grand public, Directeur commercial)
-Remarque : Repositionner le livre sur le marché ML grand public sans trahir la rigueur  
-Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
-
-> Avant : CONNU (Goodfellow, Bengio et Courville 2016) : pour permettre l'optimisation par descente de gradient, il est nécessaire de remplacer la fonction de seuil par une fonction d'activation continue et différentiable (ou du moins sous-différentiable). En faisant ce choix, nous modifions radicalement la nature de notre machine.
-
-> Après : CONNU (Goodfellow, Bengio et Courville 2016) : les activations continues, comme la sigmoïde et la ReLU, sont suffisantes pour fournir la différentiabilité (ou la sous-différentiabilité) requise par la rétropropagation. Elles ne sont pas strictement nécessaires au calcul booléen exact (cf. Chapitre 2), mais elles le deviennent dès que l'on exige un gradient utilisable en tout point d'un domaine continu. En faisant ce choix, nous modifions radicalement la nature de notre machine.
+> Après : Arrondissons maintenant les poids à l'entier le plus proche, le seuil $\theta = 1.5$ n'étant pas un poids et restant inchangé. Cet arrondi au plus proche présente un cas limite : $0.5$ est à égale distance de $0$ et de $1$ ; retenons la convention qui le fait passer à $0$.
 
 ### Chapitre 9 — R16 (académique, Pédagogue universitaire)
 Remarque : Préciser explicitement les prérequis mathématiques (complexité, logique booléenne) dès l'introduction pour calibrer les attentes des étudiants.  
 Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
 
-> Avant : Cependant, la preuve repose entièrement sur l'**intégralité** de $s$.
+> Avant : Sa dérivée est nulle presque partout, et indéfinie en zéro.
 
-> Après : Cependant, la preuve repose entièrement sur la condition « $s$ entier ».
+> Après : La dérivée usuelle de $x \mapsto [x \ge 0]$ est nulle presque partout et n'existe pas en $0$.
+
+### Chapitre 9 — R1 (grand public, Directeur commercial)
+Remarque : Repositionner le livre sur le marché ML grand public sans trahir la rigueur  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Si l'on utilise la fonction de seuil, le gradient est soit nul (ce qui bloque l'apprentissage, car les poids ne peuvent plus être mis à jour), soit infini (ce qui fait diverger l'algorithme).
+
+> Après : Autrement dit, avec la fonction de seuil, le gradient est nul presque partout et non défini au point de seuil : l'apprentissage par descente de gradient ne dispose alors d'aucune direction utilisable pour mettre à jour les poids.
+
+### Chapitre 9 — R1 (grand public, Directeur commercial)
+Remarque : Repositionner le livre sur le marché ML grand public sans trahir la rigueur  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : CONNU (Goodfellow, Bengio et Courville 2016) : pour permettre l'optimisation par descente de gradient, il est nécessaire de remplacer la fonction de seuil par une fonction d'activation continue et différentiable (ou du moins sous-différentiable).
+
+> Après : CONNU (Goodfellow, Bengio et Courville 2016) : pour permettre l'optimisation par descente de gradient, on remplace la fonction de seuil par une fonction d'activation continue et différentiable (ou du moins sous-différentiable). Les activations continues, sigmoïde comme ReLU, sont suffisantes pour la différentiabilité requise par la rétropropagation ; elles ne sont pas strictement nécessaires au calcul booléen exact (cf. Chapitre 2), mais elles deviennent nécessaires dès qu'on exige un gradient utilisable en tout point d'un domaine continu.
+
+### Chapitre 9 — R1 (grand public, Directeur commercial)
+Remarque : Repositionner le livre sur le marché ML grand public sans trahir la rigueur  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Ce compromis est le pivot de toute l'histoire moderne de l'apprentissage profond.
+
+> Après : Ce compromis — sacrifier l'exactitude booléenne immédiate pour disposer d'un gradient utilisable en tout point d'un domaine continu — est le pivot de toute l'histoire moderne de l'apprentissage profond.
+
+### Chapitre 9 — R16 (académique, Pédagogue universitaire)
+Remarque : Préciser explicitement les prérequis mathématiques (complexité, logique booléenne) dès l'introduction pour calibrer les attentes des étudiants.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Nous procédons par disjonction de cas, en nous appuyant sur l'hypothèse que $s$ est un entier relatif.
+
+> Après : Nous procédons par disjonction de cas, en nous appuyant sur l'hypothèse que $s$ est un entier relatif. La condition est bien « $s$ entier », et les deux cas $s \le 0$ et $s \ge 1$ sont séparés par une marge exactement égale à $1$.
 
 ### Chapitre 10 — R16 (académique, Pédagogue universitaire)
 Remarque : Préciser explicitement les prérequis mathématiques (complexité, logique booléenne) dès l'introduction pour calibrer les attentes des étudiants.  
@@ -70,6 +86,14 @@ Rédaction : qwen-3.7-max-thinking · vérification : xiaomi-mimo-2.6
 > Avant : **Énoncé (Hornik, Stinchcombe et White 1989) — CONNU.** Les réseaux de neurones multicouches à propagation avant (feedforward) avec une fonction d'activation bornée, mesurable et non constante sont des approximateurs universels.
 
 > Après : **Énoncé (Hornik, Stinchcombe et White 1989) — CONNU.** Soit $K$ un compact de $\mathbb{R}^n$ et $\mu$ une mesure de probabilité régulière sur $K$. Pour toute fonction d'activation $\sigma$ bornée, mesurable et non constante (dite de type \textit{squashing}), les réseaux à une couche cachée de la forme $G(x) = \sum_{i=1}^N c_i \sigma(a_i \cdot x + b_i)$ sont denses dans $L^p(K, \mu)$. Si $\sigma$ est continue, cette densité s'étend à $C(K)$ pour la topologie uniforme, établissant que l'universalité est une propriété de l'architecture et non de la fonction d'activation.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Repositionner le livre sur le marché ML grand public sans trahir la rigueur  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : **Énoncé (Statut : PROUVÉ).** Tout automate fini à $q$ états sur un alphabet de taille fixe se réalise par un réseau récurrent à seuil de taille $O(q)$, consommant un pas de temps par symbole lu.
+
+> Après : **Énoncé (Statut : PROUVÉ).** Tout automate fini à $q$ états sur un alphabet de taille fixe se réalise par un réseau récurrent à seuil de taille $O(q|\Sigma|)=O(q)$, consommant un pas d'horloge par symbole lu ; chaque pas d'horloge a une profondeur combinatoire de deux couches de portes à seuil (ET puis OU).
 
 ### Chapitre 13 — R1 (grand public, Directeur commercial)
 Remarque : Repositionner le livre sur le marché ML grand public sans trahir la rigueur  
@@ -144,15 +168,14 @@ Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
 - R16.14 () :  — **reportée** : Le Chapitre 16 contient déjà « Le registre des traductions » qui récapitule, pour chaque paire de modèles, les ressources conservées, perdues et déplacées sur les sept colonnes. Ajouter un chapitre supplémentaire de synthèse visuelle modifierait le plan en seize chapitres et le budget de 220 pages déclaré au Chapitre 1.
 - R16.3 (chapitre 3) : rejetée par le vérificateur : La retouche modifie le nombre d'exercices annoncés (de cinq à huit) alors que le contexte fourni ne liste explicitement que quatre exercices (numérotés 1 à 4). Cette modification crée une incohérence interne immédiate avec le contenu du chapitre et viole la règle absolu
 - R16.3 (chapitre 3) : non traitée par le rédacteur : Le volet Chapitre 13 n'est pas traité : le texte du chapitre 13 n'est pas fourni, donc aucune ancre exacte et unique ne peut être copiée pour y insérer les deux exercices (automate à 3 états acceptant les mots finissant par 01 ; déroulement T=4). Les inventer ou les an
-- R1.5 (chapitre 6) : rejetée par le vérificateur : La retouche pose une hypothèse de type flottant (« mantisse de $p$ bits, exposant borné, arrondi au plus proche (au bit pair…) ») mais en conclut que $0.5$ devient $0$ : or, sous cette hypothèse, $0.5 = 1.0 \times 2^{-1}$ est exactement représentable (tout $p \ge 0$) et
-- R16.4 (chapitre 6) : non traitée par le rédacteur : Les points (a) et (b) de R16.4 visent le Chapitre 9 (dérivée usuelle du seuil, preuve ReLU) ; seul le texte du Chapitre 6 est fourni, ils ne peuvent donc pas être appliqués ici. La partie Chapitre 6 de R16.4 a été traitée ci-dessus.
-- R16.4 (chapitre 9) : rejetée par le vérificateur : La retouche introduit une imprécision mathématique et stylistique. Dire que « les deux cas $s \le 0$ et $s \ge 1$ sont séparés par une marge exactement égale à $1$ » est incorrect : ces deux ensembles sont adjacents (leur frontière commune est entre 0 et 1), mais la dis
-- R16.4 (chapitre 9) : non traitée par le rédacteur : Le volet Chapitre 6 de R16.4 (section « Marge et arrondi ») n'a pas été appliqué : le texte du Chapitre 6 n'est pas fourni, donc aucune ancre exacte ni réécriture vérifiable n'est possible sans inventer. Les volets (a) et (b) concernant le Chapitre 9 sont traités.
+- R16.4 (chapitre 6) : rejetée par le vérificateur : La retouche pose une hypothèse de type flottant (« mantisse de $p$ bits, exposant borné, arrondi au plus proche (au bit pair…) ») mais en conclut que $0.5$ devient $0$ : or, sous cette hypothèse, $0.5 = 1.0 \times 2^{-1}$ est exactement représentable (tout $p \ge 0$) et
+- R16.4 (chapitre 6) : non traitée par le rédacteur : Les volets (a) et (b) qui portent sur le Chapitre 9 (mention de « dérivée distributionnelle », preuve ReLU et remplacement de « sommes entières ») ne peuvent pas être appliqués : seul le Chapitre 6 est fourni dans la demande. Seul le volet Chapitre 6 de R16.4 a été tra
+- R16.4 (chapitre 9) : rejetée par le vérificateur : La retouche proposée est mathématiquement incorrecte et contradictoire avec le contexte immédiat. Le texte original explique que l'identité booléenne via ReLU repose sur l'intégrité exacte des pré-activations (s doit être entier). Exiger une 'marge d'au moins 1 entre va
+- R16.4 (chapitre 9) : non traitée par le rédacteur : Le volet Chapitre 6 de R16.4 n'est pas traité : le texte du Chapitre 6 (section « Marge et arrondi ») n'est pas fourni dans l'extrait. Sans les inégalités exactes et les notations déjà posées, je ne peux pas insérer l'hypothèse de précision (p bits, arrondi au plus pro
 - R16.1 (chapitre 10) : ancre absente ou ambiguë
-- R1.1 (chapitre 13) : rejetée par le vérificateur : La retouche introduit une erreur mathématique et une incohérence avec la preuve qui suit. Écrire $O(q|\Sigma|)=O(q)$ est faux sauf si $|\Sigma|$ est considéré comme une constante absolue (ce que le texte original précise par 'alphabet de taille fixe', mais l'égalité exp
-- R1.1 (chapitre 13) : rejetée par le vérificateur : La retouche introduit une incohérence majeure avec le contexte du livre en remplaçant l'ensemble d'indexation $T_j$ (transitions valides depuis l'état courant dans un automate déterministe) par le produit cartésien complet $Q \times \Sigma$. Cela contredit la constructi
-- R1.1 (chapitre 13) : rejetée par le vérificateur : La retouche introduit une incohérence technique majeure avec le corps du chapitre. Le texte principal construit explicitement l'automate à l'aide de portes ET cachées ($H_{i,\sigma}$) suivies d'une somme (OU de ET), mais l'exemple ajouté affirme que « les trois portes O
-- R16.3 (chapitre 13) : rejetée par le vérificateur : La retouche introduit une incohérence majeure avec le contexte immédiat et le reste du chapitre. L'insertion est placée après la phrase « Notre registre s'en tient aux machines dont la comptabilité est vérifiable », qui conclut la section théorique sur la précision et l
+- R1.1 (chapitre 13) : rejetée par le vérificateur : La retouche n'est pas une simple retouche ciblée : elle remplace l'itération sur $T_j$ par $Q \times \Sigma$ et fait porter l'affirmation de cardinalité $q|\Sigma|$ portes, ce qui change le contenu mathématique (transitions réelles vs produit cartésien états × symboles)
+- R1.1 (chapitre 13) : rejetée par le vérificateur : La retouche introduit une incohérence technique majeure avec le corps du chapitre. Le texte principal construit explicitement les neurones cachés comme des portes ET (seuil θ=2) et le neurone de sortie comme une somme de ces portes ET (réalisant un OU de ET). Or, l'exem
+- R16.3 (chapitre 13) : rejetée par le vérificateur : La retouche introduit une incohérence majeure avec le contexte immédiat et le reste du chapitre. Elle est insérée après la phrase « Notre registre s'en tient aux machines dont la comptabilité est vérifiable », qui conclut la section 4 de la synthèse en sept colonnes. Or
 - R16.3 (chapitre 13) : non traitée par le rédacteur : Le volet demandant trois exercices en fin de chapitre 3 n'a pas été appliqué : le chapitre 3 n'est pas fourni, donc aucune ancre exacte et unique ne peut être citée sans inventer le texte. Le volet concernant le chapitre 13 est traité par les retouches R16.3 ci-dessus.
 - R16.2 (chapitre 14) : non traitée par le rédacteur : La seconde partie de la consigne porte sur le Chapitre 15 (section « Le contraste des deux régimes »), dont le texte n'a pas été fourni ; elle ne peut être appliquée ici sans risque de bouleverser le livre ou de contredire des passages inconnus.
 - R16.2 (chapitre 15) : non traitée par le rédacteur : Le volet Chapitre 14 de R16.2 n'a pas été appliqué : le chapitre 14 n'est pas fourni dans l'extrait, donc je ne peux pas copier une ancre exacte après le lemme d'effondrement sans inventer le texte ni risquer une rupture de numérotation. Le volet Chapitre 15 est traité

@@ -1,0 +1,118 @@
+{
+ "retouches": [
+  {
+   "id": "R1-04",
+   "type": "remplacer",
+   "ancre": "On se souvient de la première fois où l'on découpe un soufflet rond pour l'ouvrir à plat sur une table de patronage. Le pli, qui semblait si simple en volume — une vague annulaire, un gonflement régulier — devenait soudain un puzzle de courbes, de zones de tension et de lignes de couture qu'il fallait nommer une à une avant de pouvoir les redessiner. C'est ce travail de nomination que je vous propose ici : avant de calculer, il faut regarder.",
+   "texte": "On se souvient de la première fois où l'on découpe un soufflet rond pour l'ouvrir à plat sur une table de patronage. Le pli, qui semblait simple en volume, révèle alors plusieurs courbes, zones de tension et lignes de couture qu'il faut nommer une à une avant de pouvoir les redessiner. C'est ce travail de nomination que je vous propose ici : avant de calculer, il faut regarder.",
+   "justification": "Retire les images de la « vague annulaire » et du « puzzle » qui n'ajoutent pas d'information géométrique, sans changer le propos."
+  },
+  {
+   "id": "R1-04",
+   "type": "remplacer",
+   "ancre": "### Géométrie du pli comprimé : δ et εc = δ/t₀",
+   "texte": "### Géométrie du pli comprimé : écrasement et tassement",
+   "justification": "Titre fonctionnel et distinct, sans formule redondante avec le corps de la section."
+  },
+  {
+   "id": "R1-04",
+   "type": "remplacer",
+   "ancre": "### Le flanc qui s'allonge : ΔL ≈ rθ en radian",
+   "texte": "### Allongement local du flanc : rayon de courbure et variation angulaire",
+   "justification": "Remplace un intitulé-formule par un intitulé fonctionnel qui annonce les grandeurs utilisées."
+  },
+  {
+   "id": "R1-04",
+   "type": "remplacer",
+   "ancre": "### Figure à tracer : un pli en trois états superposés",
+   "texte": "### Superposition des trois états",
+   "justification": "Évite le doublon entre le titre de section et l'appel de figure, qui reste encadré plus bas."
+  },
+  {
+   "id": "R1-04",
+   "type": "remplacer",
+   "ancre": "Cette formule, d'une simplicité presque déconcertante, est le cœur du patronage : elle dit que l'allongement d'un flanc est proportionnel au produit du rayon de courbure par la variation angulaire.",
+   "texte": "Cette formule est centrale en patronage : elle dit que l'allongement d'un flanc est proportionnel au produit du rayon de courbure par la variation angulaire.",
+   "justification": "Supprime une image métaphorique sans contenu géométrique."
+  },
+  {
+   "id": "R1-04",
+   "type": "remplacer",
+   "ancre": "Le produit $r \\cdot \\Delta\\theta$ donne $12 \\times 0{,}4 = 4{,}8$ mm : l'accord est satisfaisant.",
+   "texte": "L'accord avec l'estimation de la section « Allongement local du flanc » est satisfaisant.",
+   "justification": "Supprime la reprise chiffrée déjà faite dans la section de définition de l'allongement local ; la Fiche 08 ne contient qu'une valeur de réserve, non une reformulation de cette définition."
+  },
+  {
+   "id": "R1-04",
+   "type": "remplacer",
+   "ancre": "Le taux reste sous la limite de 0,60 : la course est acceptable, mais elle se situe dans la zone de surveillance où les flancs commencent à se parler.",
+   "texte": "Le taux reste sous la limite de 0,60 : la course est acceptable, mais elle se situe dans la zone de surveillance où le jeu entre flancs devient critique.",
+   "justification": "Remplace une image métaphorique par une formulation géométrique."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "où $\\delta$ est le déplacement axial imposé.",
+   "texte": "où $\\delta$ est l'écrasement axial imposé.",
+   "justification": "Aligne le vocabulaire sur la notation δ réservée à l'écrasement."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "La relation géométrique fondamentale s'écrit :",
+   "texte": "Pour un flanc supposé rectiligne en coupe méridienne et un pli symétrique, la relation géométrique fondamentale s'écrit :",
+   "justification": "Rappelle l'hypothèse géométrique au moment de l'emploi de la formule."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "Définissons $t_0$ comme la hauteur du pli au repos, c'est-à-dire la distance axiale entre deux vallées consécutives lorsque le soufflet n'est ni étiré ni comprimé. Le taux de compression s'écrit :\n\n$$\\varepsilon_c = \\frac{\\delta}{t_0}$$\n\nCe taux est sans dimension. Il exprime la fraction de la hauteur nominale qui a été « mangée » par la compression.",
+   "texte": "Définissons $t_0$ comme l'épaisseur initiale du pli, c'est-à-dire la distance axiale entre deux vallées consécutives lorsque le soufflet n'est ni étiré ni comprimé. En supposant une compression axiale uniforme et $t_0$ constant, le taux de tassement s'écrit :\n\n$$\\varepsilon_c = \\frac{\\delta}{t_0}$$\n\nCe tassement relatif est sans dimension. Il exprime la fraction de l'épaisseur initiale absorbée par la compression.",
+   "justification": "Uniformise t₀ comme épaisseur initiale et εc comme tassement, et rappelle l'hypothèse de compression uniforme."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "Au repos, le flanc est un arc de cercle de rayon $\\rho_f$ (rayon de courbure du flanc) sous-tendant un angle $\\theta_0$.",
+   "texte": "Au repos, le flanc est un arc de cercle de rayon $\\rho_f$ (rayon de courbure du flanc) sous-tendant un angle $\\theta_0$ exprimé en radians.",
+   "justification": "Précise l'unité de θ, conformément à la notation uniformisée."
+  },
+  {
+   "id": "R1-05",
+   "type": "inserer_apres",
+   "ancre": "Si le tissu est rigide et les coutures bloquées, ces 4,8 mm se transforment en contrainte de compression dans le flanc, et le pli « marque » un pli parasite.",
+   "texte": "Rappel de notation : l'allongement relatif local se note $\\varepsilon = \\Delta L/L_0$, où $\\Delta L$ est l'allongement absolu et $L_0$ la longueur développée au repos.",
+   "justification": "Introduit ε pour l'allongement sans modifier la formule absolue ΔL déjà posée."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "Je vous propose de tracer, sur une même coupe méridienne, trois silhouettes du pli :",
+   "texte": "> **Figure à tracer — un pli en trois états superposés.** Tracer, sur une même coupe méridienne, trois silhouettes du pli :",
+   "justification": "Place l'appel de figure dans un encadré, selon la convention demandée."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "Sur une feuille A3 en orientation paysage, tracez à l'échelle 2:1 les trois états du pli décrits dans la section « Figure à tracer ».",
+   "texte": "Sur une feuille A3 en orientation paysage, tracez à l'échelle 2:1 les trois états du pli décrits dans la section « Superposition des trois états ».",
+   "justification": "Met à jour le renvoi après le changement d'intitulé de section."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "Je profite de ce corrigé pour rectifier une valeur lancée trop vite dans la fiche 08.",
+   "texte": "Je profite de ce corrigé pour rectifier une valeur lancée trop vite dans la Fiche 08.",
+   "justification": "Uniformise le renvoi à la fiche avec la forme « Fiche XX »."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "La fiche 08 doit donc être lue avec $\\alpha_0 \\approx 68°$ ;",
+   "texte": "La Fiche 08 doit donc être lue avec $\\alpha_0 \\approx 68°$ ;",
+   "justification": "Même uniformisation du renvoi."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "deepseek-v4.1-flash"
+}

@@ -3,7 +3,7 @@
 La version 0 reste intacte (`chapitres_v0/` et le PDF d'origine). La v1 (`chapitres_v1/`, PDF suffixé `-v1`) applique
 des retouches ciblées proposées par un rédacteur et acceptées par un vérificateur d'un autre modèle.
 
-**37 retouches appliquées** sur 30 remarques des jurys.
+**57 retouches appliquées** sur 30 remarques des jurys.
 
 ## Retouches appliquées
 
@@ -110,6 +110,166 @@ Rédaction : qwen-3.7-max-thinking · vérification : xiaomi-mimo-2.6
 > Avant : Le retard et l'intégrité sont deux questions voisines, mais distinctes ; je reviendrai sur la seconde au chapitre 10.
 
 > Ajout : Quant aux résidus après combinaison à deux fréquences, les effets d'ordre supérieur restent de l'ordre du centimètre au décimètre ; le scintillement, lui, peut dépasser le mètre pendant les perturbations, y compris lorsque la correction principale est excellente.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Elle est concentrating dans les premiers kilomètres, variable d’une heure à l’autre, sans frontière nette, souvent mal représentée par les seules mesures prises au sol.
+
+> Après : Elle se concentre dans les premiers kilomètres, variable d’une heure à l’autre, sans frontière nette, souvent mal représentée par les seules mesures prises au sol.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Un capteur de humidité posé à côté de l’antenne peut annoncer un air sec alors qu’une couche humide à cinq cents ou mille mètres d’altitude continue de ralentir le signal.
+
+> Après : Un capteur d’humidité posé à côté de l’antenne peut annoncer un air sec alors qu’une couche humide à cinq cents ou mille mètres d’altitude continue de ralentir le signal.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Le retard neutre subsiste dans la pseudo-distance, quel que soit le nombre de fréquences observées.
+
+> Après : Le retard neutre subsiste dans la pseudo-distance — la distance déduite du temps de parcours — quel que soit le nombre de fréquences observées.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : La fonction $m(\theta)$ est la *fonction de projection*, ou fonction de cartographie. Elle transforme le retard zénithal en retard le long de la direction réelle de visée.
+
+> Après : La fonction $m(\theta)$ est la *fonction de projection*, ou fonction de cartographie. Elle transforme le retard zénithal en retard le long de la direction réelle de visée : plus le satellite est bas, plus le signal traverse d’air, et plus ce facteur est grand. C’est le coefficient qui corrige le retard zénithal pour tenir compte du trajet oblique.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Troisièmement, à basse élévation, le trajet rasent l’horizon et traverse précisément la zone où les détours locaux sont les plus fréquents.
+
+> Après : Troisièmement, à basse élévation, le trajet rase l’horizon et traverse précisément la zone où les détours locaux sont les plus fréquents.
+
+### Chapitre 13 — R16 (académique, Pédagogue universitaire)
+Remarque : Corriger les maladresses de langue qui entament la précision (« est concentrating », « la petite printemps d'une carte ») et prévoir pour l'usage en cours des tableaux de valeurs, des exercices et des cas d'étude numériques sur les ordres de grandeur traités.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : En résumé, le modèle $\Delta T \approx ZTD \cdot m(\theta)$ est un bon squelette. Il donne l’ordre de grandeur, la dépendance angulaire, la logique de correction. Mais il ne remplace ni la météorologie, ni l’estimation, ni l’observation du site. C’est une carte routière, pas le terrain.
+
+> Ajout : En ordre de grandeur, après un bon modèle et une estimation du $ZTD$, le résidu du retard neutre se situe au niveau de la partie humide mal décrite : quelques centimètres à quelques décimètres au zénith, davantage aux basses élévations. Pour le multipath, l’erreur résiduelle va du décimètre à quelques mètres sur le code, et du centimètre à quelques centimètres sur la phase, selon la distance et la nature des surfaces.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Le corrélateur du récepteur ne voit pas deux pics bien séparés ; il voit une déformation du pic principal.
+
+> Après : Le corrélateur du récepteur — le comparateur interne qui aligne le signal reçu sur une copie de référence — ne voit pas deux pics bien séparés ; il voit une déformation du pic principal.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Les antennas conçues pour le GNSS favorisent la polarisation droite et rejettent donc une partie des échos.
+
+> Après : Les antennes conçues pour le GNSS favorisent la polarisation droite et rejettent donc une partie des échos.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Une chaussée mouillé devient plus spéculaire qu’une chaussée sèche.
+
+> Après : Une chaussée mouillée devient plus spéculaire qu’une chaussée sèche.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : L’ombre urbaine n’est pas seulement l’absence de ciel. C’est une géométrie de Fenêtres et de miroirs.
+
+> Après : L’ombre urbaine n’est pas seulement l’absence de ciel. C’est une géométrie de fenêtres et de miroirs.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Une chaussée mouillé agit comme un miroir horizontal, gênant surtout les satellites bas.
+
+> Après : Une chaussée mouillée agit comme un miroir horizontal, gênant surtout les satellites bas.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : On ajoute à cela les véhicules, les lampadaires, les enseignes métalliques, les chantiers, les mobilier urbain.
+
+> Après : On ajoute à cela les véhicules, les lampadaires, les enseignes métalliques, les chantiers, le mobilier urbain.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Le récepteur n’est pas innocent, certes : son horloge, son bruit, son traitement, son antenna, son logiciel interviennent.
+
+> Après : Le récepteur n’est pas innocent, certes : son horloge, son bruit, son traitement, son antenne, son logiciel interviennent.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : En navigation, on se contente souvent d’un modèle plus simple, complété par des masques d’élévation et des pondérations.
+
+> Après : En navigation, on se contente souvent d’un modèle plus simple, complété par des masques d’élévation — l’angle sous lequel on ignore les satellites trop bas — et des pondérations.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : On y ajoute des rayons, des réflexions probables, des probabilités d’écho according to l’azimut et à l’élévation.
+
+> Après : On y ajoute des rayons, des réflexions probables, des probabilités d’écho selon l’azimut et l’élévation.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Elle peut confondre une erreur d’horloge, un défaut d’éphéméride et un écho.
+
+> Après : Elle peut confondre une erreur d’horloge, un défaut d’éphéméride — la trajectoire annoncée du satellite — et un écho.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Il faut surtout démonstration d’un gain réel d’intégrité, pas seulement une démonstration de principe.
+
+> Après : Il faut surtout démontrer un gain réel d’intégrité, pas seulement une démonstration de principe.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Il faut éviter qu’un écho Artificiel ne soit pris pour un satellite.
+
+> Après : Il faut éviter qu’un écho artificiel ne soit pris pour un satellite.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Le risque de détour est maximal pour **B** : verre, sol mouillé, métal proche et basses élévation forment un environnement de réflexions multiples et changeantes.
+
+> Après : Le risque de détour est maximal pour **B** : verre, sol mouillé, métal proche et basses élévations forment un environnement de réflexions multiples et changeantes.
+
+### Chapitre 13 — R1 (grand public, Directeur commercial)
+Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Le site **A** est intermédiaire : l’air sec et la pression stable rendent le retard troposphérique relatively prévisible ; la falaise à l’ouest introduit un risque d’écho et de masque, surtout pour les satellites bas.
+
+> Après : Le site **A** est intermédiaire : l’air sec et la pression stable rendent le retard troposphérique relativement prévisible ; la falaise à l’ouest introduit un risque d’écho et de masque, surtout pour les satellites bas.
 
 ### Chapitre 15 — R1 (grand public, Directeur commercial)
 Remarque : Clarifier le statut du système « Prométhée » (fictif, prospectif ?) pour éviter toute confusion éditoriale et transformer ce fil narratif en véritable argument de vente.  
@@ -330,6 +490,12 @@ Rédaction : qwen-3.7-max-thinking · vérification : xiaomi-mimo-2.6
 - R1f (chapitre 12) : rejetée par le vérificateur : La retouche n'apporte aucun gain factuel et dégrade pourtant la précision du passage : elle retire le terme standard « modèles d'assimilation », remplace « occultations radio » par une périphrase vague, alourdit « ionosondes » en « sondages ionosphériques par radio » et
 - R16l (chapitre 12) : rejetée par le vérificateur : La retouche est trop fragile sur le fond : « jusqu'à revenir à l'échelle du mètre » fixe un plancher qui n'est pas exact (en réseau rare, données anciennes ou temps perturbé, l'erreur résiduelle SBAS/GBAS peut dépasser le mètre, ce que le chapitre admet déjà lui-même po
 - R1h (chapitre 12) : non traitée par le rédacteur : Les valeurs et citations visées par la consigne — 2,3 m et 8 ns de retard, Smith-Weintraub, Saastamoinen — n'apparaissent nulle part dans le chapitre 12, qui traite de l'ionosphère et non de la troposphère. Aucune recontextualisation ni correction n'est possible ici sa
+- R16c (chapitre 13) : rejetée par le vérificateur : La retouche introduit une redondance numérique et une incohérence de ton. Le contexte immédiat avant le point d'insertion énonce déjà explicitement les valeurs de m(θ) pour 30° (2) et 10° (5,8) ainsi que l'exemple du ZTD de 2,3 m devenant 'une vingtaine de mètres'. Répé
+- R1a (chapitre 13) : non traitée par le rédacteur : Les chapitres 14 à 16 ne sont pas fournis ; la locution signalée « la petite printemps d'une carte » n'apparaît pas dans le chapitre 13. Les coquilles et anglicismes présents dans le chapitre 13 ont été corrigés.
+- R1b (chapitre 13) : non traitée par le rédacteur : La minimisation pondérée ne figure pas dans le chapitre 13 ; seule la fonction de projection troposphérique y est traitée et a été contextualisée.
+- R16c (chapitre 13) : non traitée par le rédacteur : L'exemple de trilatération à quatre inconnues relève du chapitre 16, non fourni ; l'exemple numérique de retard troposphérique a été ajouté au chapitre 13.
+- R16l (chapitre 13) : non traitée par le rédacteur : Le chapitre 12 n'est pas fourni ; les ordres de grandeur résiduels du chapitre 13, pour le retard neutre et le multipath, ont été chiffrés.
+- R1h (chapitre 13) : non traitée par le rédacteur : Vérification sans divergence : 2,3 m correspondent bien à environ 8 ns, et Smith-Weintraub 1953, Saastamoinen 1972, Niell 1996 sont cohérents avec les sources déjà citées ; aucune référence nouvelle n'a été ajoutée.
 - R16c (chapitre 16) : rejetée par le vérificateur : La retouche introduit une erreur de signe dans la définition des vecteurs unitaires $u_i$. Le texte original et le contexte définissent implicitement ou explicitement $u_i$ comme le vecteur directeur du récepteur vers le satellite (ou l'inverse avec un signe cohérent), 
 - R1a (chapitre 16) : non traitée par le rédacteur : Les deux anglicismes explicitement signalés (« est concentrating », « la petite printemps d'une carte ») n'apparaissent pas dans le chapitre 16 fourni ; ils relèvent des chapitres 13 à 15, non fournis. Les coquilles et tournures perfectibles présentes dans le chapitre 
 - R16c (chapitre 16) : non traitée par le rédacteur : Le volet concernant le chapitre 13 n'a pas été traité, son texte n'étant pas fourni ; l'exemple de trilatération à quatre inconnues a été ajouté au chapitre 16.

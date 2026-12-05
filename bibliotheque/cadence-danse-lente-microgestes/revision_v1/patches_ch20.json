@@ -1,0 +1,46 @@
+{
+ "retouches": [
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "Si deux danseurs sont à quarante centimètres l’un de l’autre et qu’à la fin du compte 4 ils sont à trente-huit, le rapprochement a eu lieu, même si personne n’a « foncé ». Un millimètre par compte suffit à écrire huit comptes de rapprochement : quarante, trente-neuf, trente-huit, trente-sept… Le geste reste minuscule, mais la relation, elle, change sensiblement.",
+   "texte": "Si deux danseurs sont à quarante centimètres l’un de l’autre et qu’à la fin du compte 4 ils sont à trente-neuf virgule six, le rapprochement a eu lieu, même si personne n’a « foncé ». Un millimètre par compte suffit à écrire huit comptes de rapprochement : la distance passe de quarante à trente-neuf virgule deux centimètres. Le geste reste minuscule, mais la relation, elle, change sensiblement.",
+   "justification": "L’énoncé annonçait un millimètre par compte mais listait des paliers d’un centimètre ; l’arithmétique est rétablie (40 − 4 × 0,1 = 39,6 ; 40 − 8 × 0,1 = 39,2), en restant à l’échelle du millimètre sur une base en centimètres."
+  },
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "| 8 | 42 cm | rapprocher d’un millimètre |",
+   "texte": "| 8 | 42,9 cm | rapprocher d’un millimètre |",
+   "justification": "Le compte 7 est à 43 cm ; un rapprochement d’un millimètre au compte 8 donne 42,9 cm, et non 42 cm (qui serait un centimètre)."
+  },
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "L’écart initial est de quarante centimètres. L’écart final est de trente-neuf. Tout le reste se joue entre les deux.",
+   "texte": "L’écart initial est de quarante centimètres. L’écart final est de trente-neuf virgule six. Tout le reste se joue entre les deux.",
+   "justification": "L’écart final annoncé doit s’accorder avec la partition : le calcul des huit comptes aboutit à 39,6 cm, non à 39 cm."
+  },
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "| 5 | Y+ 1 mm ; Z médian | Y− 2 mm ; Z médian | 39,6 |\n| 6 | tenir ; regard X+ | tenir ; regard X− | 39,6 |\n| 7 | X+ 3 mm ; frôler | X− 3 mm ; frôler | 39,6 |\n| 8 | Y+ 1 mm ; poser | Y+ 1 mm ; poser | 39,5 |",
+   "texte": "| 5 | Y+ 1 mm ; Z médian | Y− 2 mm ; Z médian | 39,8 |\n| 6 | tenir ; regard X+ | tenir ; regard X− | 39,8 |\n| 7 | X+ 3 mm ; frôler | X− 3 mm ; frôler | 39,8 |\n| 8 | Y+ 1 mm ; poser | Y+ 1 mm ; poser | 39,6 |",
+   "justification": "Avec la convention de la fiche (+ rapprochement, − éloignement) : au compte 5, A rapproche de 1 mm et B éloigne de 2 mm, soit un solde de +1 mm sur l’écart (39,7 → 39,8) ; comptes 6 et 7 immobiles en profondeur ; au compte 8, les deux rapprochent de 1 mm, soit −2 mm (39,8 → 39,6). Les valeurs 39,6 puis 39,5 étaient incohérentes avec les mouvements notés."
+  },
+  {
+   "id": "R1.1",
+   "type": "remplacer",
+   "ancre": "Écart final : trente-neuf centimètres.",
+   "texte": "Écart final : trente-neuf virgule six centimètres.",
+   "justification": "Alignement du prompt sur l’arithmétique corrigée de la partition (écart final 39,6 cm)."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.1",
+   "raison": "Le volet d’harmonisation des unités vise le chapitre 14 (seuil de perception) et les fiches concernées : aucun de ces textes n’a été fourni avec le présent extrait du chapitre 20. Les appliquer supposerait d’éditer des parties non communiquées, ce qui risquerait de bouleverser le livre ; ce sous-point est donc laissé de côté."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

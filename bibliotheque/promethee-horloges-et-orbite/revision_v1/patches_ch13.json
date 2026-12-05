@@ -1,0 +1,174 @@
+{
+ "retouches": [
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Elle est concentrating dans les premiers kilomètres, variable d’une heure à l’autre, sans frontière nette, souvent mal représentée par les seules mesures prises au sol.",
+   "texte": "Elle se concentre dans les premiers kilomètres, variable d’une heure à l’autre, sans frontière nette, souvent mal représentée par les seules mesures prises au sol.",
+   "justification": "Correction de l’anglicisme sémantique « est concentrating » signalé."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Un capteur de humidité posé à côté de l’antenne peut annoncer un air sec alors qu’une couche humide à cinq cents ou mille mètres d’altitude continue de ralentir le signal.",
+   "texte": "Un capteur d’humidité posé à côté de l’antenne peut annoncer un air sec alors qu’une couche humide à cinq cents ou mille mètres d’altitude continue de ralentir le signal.",
+   "justification": "Correction de la coquille « de humidité »."
+  },
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "Le retard neutre subsiste dans la pseudo-distance, quel que soit le nombre de fréquences observées.",
+   "texte": "Le retard neutre subsiste dans la pseudo-distance — la distance déduite du temps de parcours — quel que soit le nombre de fréquences observées.",
+   "justification": "Vulgarisation à la première occurrence de « pseudo-distance », en conservant le terme et la notation."
+  },
+  {
+   "id": "R1b",
+   "type": "remplacer",
+   "ancre": "La fonction $m(\\theta)$ est la *fonction de projection*, ou fonction de cartographie. Elle transforme le retard zénithal en retard le long de la direction réelle de visée.",
+   "texte": "La fonction $m(\\theta)$ est la *fonction de projection*, ou fonction de cartographie. Elle transforme le retard zénithal en retard le long de la direction réelle de visée : plus le satellite est bas, plus le signal traverse d’air, et plus ce facteur est grand. C’est le coefficient qui corrige le retard zénithal pour tenir compte du trajet oblique.",
+   "justification": "Contextualisation accessible de la fonction de projection, sans déplacer la formule ni changer la voix."
+  },
+  {
+   "id": "R16c",
+   "type": "inserer_apres",
+   "ancre": "C’est considérable. C’est aussi pourquoi les récepteurs refusent souvent les satellites trop bas, ou les pénalisent fortement.",
+   "texte": "**Exemple numérique.** Avec un $ZTD$ de $2{,}3\\ \\text{m}$ et un satellite à $30^\\circ$ d’élévation, la formule grossière donne $m(30^\\circ)=1/\\sin 30^\\circ=2$, donc $\\Delta T \\approx 2{,}3 \\times 2 = 4{,}6\\ \\text{m}$, soit environ $15\\ \\text{ns}$. À $10^\\circ$, $m \\approx 5{,}8$ et $\\Delta T \\approx 2{,}3 \\times 5{,}8 \\approx 13{,}3\\ \\text{m}$, soit environ $44\\ \\text{ns}$. Le même ciel oblique pèse ainsi près de trois fois plus à $10^\\circ$ qu’à $30^\\circ$.",
+   "justification": "Exemple numérique bref de retard troposphérique, entièrement dérivé du $ZTD$ de 2,3 m et des valeurs de $m(\\theta)$ déjà posées."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Troisièmement, à basse élévation, le trajet rasent l’horizon et traverse précisément la zone où les détours locaux sont les plus fréquents.",
+   "texte": "Troisièmement, à basse élévation, le trajet rase l’horizon et traverse précisément la zone où les détours locaux sont les plus fréquents.",
+   "justification": "Correction de la faute d’accord « le trajet rasent »."
+  },
+  {
+   "id": "R16l",
+   "type": "inserer_apres",
+   "ancre": "En résumé, le modèle $\\Delta T \\approx ZTD \\cdot m(\\theta)$ est un bon squelette. Il donne l’ordre de grandeur, la dépendance angulaire, la logique de correction. Mais il ne remplace ni la météorologie, ni l’estimation, ni l’observation du site. C’est une carte routière, pas le terrain.",
+   "texte": "En ordre de grandeur, après un bon modèle et une estimation du $ZTD$, le résidu du retard neutre se situe au niveau de la partie humide mal décrite : quelques centimètres à quelques décimètres au zénith, davantage aux basses élévations. Pour le multipath, l’erreur résiduelle va du décimètre à quelques mètres sur le code, et du centimètre à quelques centimètres sur la phase, selon la distance et la nature des surfaces.",
+   "justification": "Chiffrage des erreurs résiduelles après modélisation pour les deux sources traitées, dans les ordres de grandeur déjà présents."
+  },
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "Le corrélateur du récepteur ne voit pas deux pics bien séparés ; il voit une déformation du pic principal.",
+   "texte": "Le corrélateur du récepteur — le comparateur interne qui aligne le signal reçu sur une copie de référence — ne voit pas deux pics bien séparés ; il voit une déformation du pic principal.",
+   "justification": "Vulgarisation à la première occurrence du terme technique « corrélateur »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Les antennas conçues pour le GNSS favorisent la polarisation droite et rejettent donc une partie des échos.",
+   "texte": "Les antennes conçues pour le GNSS favorisent la polarisation droite et rejettent donc une partie des échos.",
+   "justification": "Correction de la coquille « antennas »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Une chaussée mouillé devient plus spéculaire qu’une chaussée sèche.",
+   "texte": "Une chaussée mouillée devient plus spéculaire qu’une chaussée sèche.",
+   "justification": "Correction de l’accord « chaussée mouillé »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "L’ombre urbaine n’est pas seulement l’absence de ciel. C’est une géométrie de Fenêtres et de miroirs.",
+   "texte": "L’ombre urbaine n’est pas seulement l’absence de ciel. C’est une géométrie de fenêtres et de miroirs.",
+   "justification": "Correction de la majuscule fautive à « Fenêtres »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Une chaussée mouillé agit comme un miroir horizontal, gênant surtout les satellites bas.",
+   "texte": "Une chaussée mouillée agit comme un miroir horizontal, gênant surtout les satellites bas.",
+   "justification": "Correction de la seconde occurrence de « chaussée mouillé »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "On ajoute à cela les véhicules, les lampadaires, les enseignes métalliques, les chantiers, les mobilier urbain.",
+   "texte": "On ajoute à cela les véhicules, les lampadaires, les enseignes métalliques, les chantiers, le mobilier urbain.",
+   "justification": "Correction de l’accord « les mobilier urbain »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Le récepteur n’est pas innocent, certes : son horloge, son bruit, son traitement, son antenna, son logiciel interviennent.",
+   "texte": "Le récepteur n’est pas innocent, certes : son horloge, son bruit, son traitement, son antenne, son logiciel interviennent.",
+   "justification": "Correction de la coquille « son antenna »."
+  },
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "En navigation, on se contente souvent d’un modèle plus simple, complété par des masques d’élévation et des pondérations.",
+   "texte": "En navigation, on se contente souvent d’un modèle plus simple, complété par des masques d’élévation — l’angle sous lequel on ignore les satellites trop bas — et des pondérations.",
+   "justification": "Vulgarisation à la première occurrence de « masque d’élévation »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "On y ajoute des rayons, des réflexions probables, des probabilités d’écho according to l’azimut et à l’élévation.",
+   "texte": "On y ajoute des rayons, des réflexions probables, des probabilités d’écho selon l’azimut et l’élévation.",
+   "justification": "Correction de l’anglicisme « according to »."
+  },
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "Elle peut confondre une erreur d’horloge, un défaut d’éphéméride et un écho.",
+   "texte": "Elle peut confondre une erreur d’horloge, un défaut d’éphéméride — la trajectoire annoncée du satellite — et un écho.",
+   "justification": "Vulgarisation à la première occurrence d’« éphéméride »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Il faut surtout démonstration d’un gain réel d’intégrité, pas seulement une démonstration de principe.",
+   "texte": "Il faut surtout démontrer un gain réel d’intégrité, pas seulement une démonstration de principe.",
+   "justification": "Correction d’un passage mal tourné, apparemment tronqué."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Il faut éviter qu’un écho Artificiel ne soit pris pour un satellite.",
+   "texte": "Il faut éviter qu’un écho artificiel ne soit pris pour un satellite.",
+   "justification": "Correction de la majuscule fautive à « Artificiel »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Le risque de détour est maximal pour **B** : verre, sol mouillé, métal proche et basses élévation forment un environnement de réflexions multiples et changeantes.",
+   "texte": "Le risque de détour est maximal pour **B** : verre, sol mouillé, métal proche et basses élévations forment un environnement de réflexions multiples et changeantes.",
+   "justification": "Correction de l’accord « basses élévation »."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Le site **A** est intermédiaire : l’air sec et la pression stable rendent le retard troposphérique relatively prévisible ; la falaise à l’ouest introduit un risque d’écho et de masque, surtout pour les satellites bas.",
+   "texte": "Le site **A** est intermédiaire : l’air sec et la pression stable rendent le retard troposphérique relativement prévisible ; la falaise à l’ouest introduit un risque d’écho et de masque, surtout pour les satellites bas.",
+   "justification": "Correction de l’anglicisme « relatively »."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1a",
+   "raison": "Les chapitres 14 à 16 ne sont pas fournis ; la locution signalée « la petite printemps d'une carte » n'apparaît pas dans le chapitre 13. Les coquilles et anglicismes présents dans le chapitre 13 ont été corrigés."
+  },
+  {
+   "id": "R1b",
+   "raison": "La minimisation pondérée ne figure pas dans le chapitre 13 ; seule la fonction de projection troposphérique y est traitée et a été contextualisée."
+  },
+  {
+   "id": "R16c",
+   "raison": "L'exemple de trilatération à quatre inconnues relève du chapitre 16, non fourni ; l'exemple numérique de retard troposphérique a été ajouté au chapitre 13."
+  },
+  {
+   "id": "R16l",
+   "raison": "Le chapitre 12 n'est pas fourni ; les ordres de grandeur résiduels du chapitre 13, pour le retard neutre et le multipath, ont été chiffrés."
+  },
+  {
+   "id": "R1h",
+   "raison": "Vérification sans divergence : 2,3 m correspondent bien à environ 8 ns, et Smith-Weintraub 1953, Saastamoinen 1972, Niell 1996 sont cohérents avec les sources déjà citées ; aucune référence nouvelle n'a été ajoutée."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}
