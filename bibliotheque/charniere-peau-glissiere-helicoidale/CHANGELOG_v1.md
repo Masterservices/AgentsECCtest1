@@ -3,7 +3,7 @@
 La version 0 reste intacte (`chapitres_v0/` et le PDF d'origine). La v1 (`chapitres_v1/`, PDF suffixé `-v1`) applique
 des retouches ciblées proposées par un rédacteur et acceptées par un vérificateur d'un autre modèle.
 
-**29 retouches appliquées** sur 30 remarques des jurys.
+**39 retouches appliquées** sur 30 remarques des jurys.
 
 ## Retouches appliquées
 
@@ -70,6 +70,86 @@ Rédaction : qwen-3.7-max-thinking · vérification : xiaomi-mimo-2.6 (corrigée
 > Avant : J’écris :  $$ \varepsilon=\frac{\Delta L}{L_0} $$  où $L_0$ est la longueur initiale de la fibre de référence sur le développement, et $\Delta L$ sa variation. Si $\varepsilon=0,28$, la fibre a gagné 28 % de longueur. Si $\varepsilon=-0,12$, elle a perdu 12 %.
 
 > Après : J’écris :  $$ \varepsilon=\frac{\Delta L}{L_0} $$ où $L_0$ est la longueur initiale de la fibre de référence sur le développement, et $\Delta L$ sa variation. Quand $\varepsilon\to 0$, on a $\Delta L\to 0$. Si $L_0=100$ mm et $\Delta L=15$ mm, alors $\varepsilon=0,15$. Si $\varepsilon=0,28$, la fibre a gagné 28 % de longueur. Si $\varepsilon=-0,12$, elle a perdu 12 %.
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : On se souvient de la première fois où l'on découpe un soufflet rond pour l'ouvrir à plat sur une table de patronage. Le pli, qui semblait si simple en volume — une vague annulaire, un gonflement régulier — devenait soudain un puzzle de courbes, de zones de tension et de lignes de couture qu'il fallait nommer une à une avant de pouvoir les redessiner. C'est ce travail de nomination que je vous propose ici : avant de calculer, il faut regarder.
+
+> Après : On se souvient de la première fois où l'on découpe un soufflet rond pour l'ouvrir à plat sur une table de patronage. Le pli, qui semblait simple en volume, révèle alors plusieurs courbes, zones de tension et lignes de couture qu'il faut nommer une à une avant de pouvoir les redessiner. C'est ce travail de nomination que je vous propose ici : avant de calculer, il faut regarder.
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : ### Géométrie du pli comprimé : δ et εc = δ/t₀
+
+> Après : ### Géométrie du pli comprimé : écrasement et tassement
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : ### Le flanc qui s'allonge : ΔL ≈ rθ en radian
+
+> Après : ### Allongement local du flanc : rayon de courbure et variation angulaire
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Cette formule, d'une simplicité presque déconcertante, est le cœur du patronage : elle dit que l'allongement d'un flanc est proportionnel au produit du rayon de courbure par la variation angulaire.
+
+> Après : Cette formule est centrale en patronage : elle dit que l'allongement d'un flanc est proportionnel au produit du rayon de courbure par la variation angulaire.
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : où $\delta$ est le déplacement axial imposé.
+
+> Après : où $\delta$ est l'écrasement axial imposé.
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : La relation géométrique fondamentale s'écrit :
+
+> Après : Pour un flanc supposé rectiligne en coupe méridienne et un pli symétrique, la relation géométrique fondamentale s'écrit :
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Au repos, le flanc est un arc de cercle de rayon $\rho_f$ (rayon de courbure du flanc) sous-tendant un angle $\theta_0$.
+
+> Après : Au repos, le flanc est un arc de cercle de rayon $\rho_f$ (rayon de courbure du flanc) sous-tendant un angle $\theta_0$ exprimé en radians.
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Si le tissu est rigide et les coutures bloquées, ces 4,8 mm se transforment en contrainte de compression dans le flanc, et le pli « marque » un pli parasite.
+
+> Ajout : Rappel de notation : l'allongement relatif local se note $\varepsilon = \Delta L/L_0$, où $\Delta L$ est l'allongement absolu et $L_0$ la longueur développée au repos.
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Je vous propose de tracer, sur une même coupe méridienne, trois silhouettes du pli :
+
+> Après : > **Figure à tracer — un pli en trois états superposés.** Tracer, sur une même coupe méridienne, trois silhouettes du pli :
+
+### Chapitre 6 — R1 (grand public, Directeur commercial)
+Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Je profite de ce corrigé pour rectifier une valeur lancée trop vite dans la fiche 08.
+
+> Après : Je profite de ce corrigé pour rectifier une valeur lancée trop vite dans la Fiche 08.
 
 ### Chapitre 12 — R1 (grand public, Directeur commercial)
 Remarque : Harmoniser la bibliographie (années/éditions) et uniformiser la notation mathématique entre chapitres  
@@ -274,6 +354,12 @@ Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
 - R1-05 (chapitre 4) : rejetée par le vérificateur : La précision « (avec $\theta$ en radians) » est mathématiquement exacte (la longueur d'arc $r\theta$ suppose $\theta$ en radians), l'hypothèse d'addition linéaire des marges est cohérent avec les cotes du chapitre, et la correction de la coquille $L_{\text{p patron}}$ e
 - R1-08 (chapitre 4) : rejetée par le vérificateur : L'idée d'autosuffisance de la figure est recevable, mais la phrase ajoutée impose à tort les symboles $r$ et $	heta$ sur le tracé des quatre trapèzes : ils n'entrent ni dans le tableau de cotes de ce patron ni dans la figure (bases, hauteur 30 mm, obliques $g_1\approx38
 - R1-12 (chapitre 4) : rejetée par le vérificateur : La retouche ajoute des renvois précis (« Fiche 04 » et « Fiche 05 ») qui ne sont pas attestés dans le passage fourni ni vérifiables ailleurs : or la règle interdit d'inventer toute référence, y compris les renvois internes. Le libellé « voir Fiche 04 et voir Fiche 05 » 
+- R1-04 (chapitre 6) : rejetée par le vérificateur : La retouche proposée (« Superposition des trois états ») est trop vague et ne constitue pas un titre de section équivalent en précision et en fonction à l'original (« Figure à tracer : un pli en trois états superposés »). Le titre original indique explicitement une acti
+- R1-04 (chapitre 6) : rejetée par le vérificateur : La retouche supprime la vérification numérique explicite ($12 \times 0{,}4 = 4{,}8$ mm) qui constitue le cœur pédagogique de l'exercice. Le chapitre vise à apprendre au lecteur comment valider un tracé par le calcul ; remplacer cette démonstration concrète par une référ
+- R1-04 (chapitre 6) : rejetée par le vérificateur : La retouche contredit la suite immédiate du texte qui précise qu'à ε_c = 0,50 le jeu entre flancs est encore d'environ 1,5 mm et que la zone critique n'est atteinte que si l'on ajoute 3 mm de course. Qualifier ce stade de 'critique' est donc inexact et créerait une inco
+- R1-05 (chapitre 6) : rejetée par le vérificateur : La retouche est ciblée, garde la formule ε_c = δ/t₀ (sans dimension ; cas limite δ = 0 → ε_c = 0), n'ajoute aucune référence et laisse numérotation et plan intacts ; l'hypothèse de compression uniforme ajoutée est acceptable. En revanche, elle renomme t₀ « épaisseur ini
+- R1-05 (chapitre 6) : rejetée par le vérificateur : La section de référence citée dans la retouche (« Superposition des trois états ») n'apparaît pas dans le contexte fourni, qui mentionne explicitement « Figure à tracer ». Sans confirmation que cette section existe ailleurs dans le chapitre 6 (hors extrait), cette modif
+- R1-05 (chapitre 6) : rejetée par le vérificateur : La retouche propose une capitalisation (« Fiche 08 ») qui contrevient à la convention typographique établie dans le contexte fourni et le reste du livre, où ce terme s'écrit systématiquement en bas-de-casse (« fiche 08 »). Le registre du livre privilégie la minuscule po
 - R1-09 (chapitre 12) : non traitée par le rédacteur : La partie de la consigne demandant d'ajouter un encadré « Repères pour commencer » au chapitre 1 ne peut pas être traitée car le texte du chapitre 1 n'est pas fourni dans le prompt. Il est impossible de l'y insérer sans inventer le contenu du chapitre 1 ou de boulevers
 - R1-14 (chapitre 13) : rejetée par le vérificateur : La retouche introduit une référence à la « figure 13.1a » qui n'est pas explicitement nommée par le jury dans la consigne et dont l'existence n'est pas attestée dans le contexte fourni. Cela contrevient à la règle absolue interdisant d'inventer ou d'ajouter des référenc
 - R1-14 (chapitre 13) : rejetée par le vérificateur : La retouche introduit une numérotation de figure (« 13.1 ») absente du contexte fourni et potentiellement contradictoire avec le système de notation du livre (qui utilise des « fiches » numérotées 18 et 19 dans ce même chapitre). De plus, la consigne interdit d'ajouter 

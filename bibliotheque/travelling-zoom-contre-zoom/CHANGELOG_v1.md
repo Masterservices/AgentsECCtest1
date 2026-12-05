@@ -3,7 +3,7 @@
 La version 0 reste intacte (`chapitres_v0/` et le PDF d'origine). La v1 (`chapitres_v1/`, PDF suffixé `-v1`) applique
 des retouches ciblées proposées par un rédacteur et acceptées par un vérificateur d'un autre modèle.
 
-**34 retouches appliquées** sur 30 remarques des jurys.
+**39 retouches appliquées** sur 30 remarques des jurys.
 
 ## Retouches appliquées
 
@@ -102,6 +102,46 @@ Rédaction : qwen-3.7-max-thinking · vérification : xiaomi-mimo-2.6 (corrigée
 > Avant : Ce ne sont pas des recettes : ce sont des points de départ pour l'oreille et pour l'œil.
 
 > Après : Ce ne sont pas des recettes : ce sont des points de départ pour l'oreille et pour l'œil — hypothèses perceptives servant de repères, non des faits mesurables universels.
+
+### Chapitre 5 — R1 (grand public, Directeur commercial)
+Remarque : Ajouter des cas d'usage concrets pour créateurs vidéo et prompts IA  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : la plus fiable quando on veut qu’un objectif parle sans crier.
+
+> Après : la plus fiable quand on veut qu’un objectif parle sans crier.
+
+### Chapitre 5 — R1 (grand public, Directeur commercial)
+Remarque : Ajouter des cas d'usage concrets pour créateurs vidéo et prompts IA  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : passer de 24 à 48 mm ne produces pas la même impression que passer de 96 à 120 mm
+
+> Après : passer de 24 à 48 mm ne produit pas la même impression que passer de 96 à 120 mm
+
+### Chapitre 5 — R1 (grand public, Directeur commercial)
+Remarque : Ajouter des cas d'usage concrets pour créateurs vidéo et prompts IA  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : Le plan gagne alors une articulations interne : il ne se contente pas de durer, il se structure.
+
+> Après : Le plan gagne alors une articulation interne : il ne se contente pas de durer, il se structure.
+
+### Chapitre 5 — R1 (grand public, Directeur commercial)
+Remarque : Ajouter des cas d'usage concrets pour créateurs vidéo et prompts IA  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : La meilleure courbe n’est pas celle qui « faitjoli », mais celle qui correspond à l’intention du plan.
+
+> Après : La meilleure courbe n’est pas celle qui « fait joli », mais celle qui correspond à l’intention du plan.
+
+### Chapitre 5 — R16 (académique, Pédagogue universitaire)
+Remarque : Inclure des études de cas filmiques référencées avec minutage précis pour ancrer les principes abstraits dans une pratique citable.  
+Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
+
+> Avant : La règle la plus utile est donc la suivante : plus l’amplitude perceptive est grande, plus il faut laisser de temps au milieu de la courbe. Ce n’est pas le début ni la fin qui coûtent le plus en confort ; c’est le passage central, celui où la perspective se réorganise le plus vite.
+
+> Ajout : Ces repères de durée se complètent par quelques heuristiques de précision, forgées par la pratique et valables dans les conditions courantes du zoom compensé. Première heuristique : lorsque le travelling et le zoom sont couplés, leurs courbes doivent partager la même durée et la même forme ; un écart supérieur à un dixième de seconde entre les deux suffit à faire percevoir la compensation comme un retard ou une anticipation, et le sujet semble flotter plutôt que respirer. Deuxième heuristique : en deçà d’environ deux secondes, la courbe cubique se distingue à peine d’un easing linéaire à l’œil nu — la retenue et la stabilisation n’ont pas le temps de se lire ; au-delà d’environ dix secondes, le point d’inflexion central devient lui aussi imperceptible, et la courbe donne surtout une impression de lenteur générale. Ces seuils ne sont pas des lois : ils dépendent de la taille du sujet, de 
 
 ### Chapitre 13 — R1 (grand public, Directeur commercial)
 Remarque : Ajouter des cas d'usage concrets pour créateurs vidéo et prompts IA  
@@ -310,6 +350,7 @@ Rédaction : deepseek-v4.1-flash · vérification : qwen-3.7-max
 - R16b (chapitre 4) : rejetée par le vérificateur : La retouche insère un disclaimer épistémologique (« hypothèse perceptive de lecture, à ne pas confondre avec un fait mesurable ») qui est redondant avec le contexte — la phrase d'ouverture parle déjà d'une « sensation » — et qui brise la voix littéraire-essayiste du liv
 - R16b (chapitre 4) : rejetée par le vérificateur : La retouche n'apporte rien de neuf et alourdit la phrase : la prudence demandée est déjà portée par la phrase qui suit immédiatement (« Là encore, les réactions individuelles varient ; je ne prétends pas mesurer cette fatigue, seulement la repérer sur un plateau »). L'i
 - R16b (chapitre 4) : non traitée par le rédacteur : Les passages du chapitre 17 décrivant les effets perceptifs et émotionnels du zoom n'ont pas été fournis : impossible de les retoucher sans en connaître le texte exact, afin de ne pas bouleverser le livre ni d'inventer d'ancres.
+- R1a (chapitre 5) : non traitée par le rédacteur : Le titre 'L’équation focale(t) = f0 + (f1 − f0)(3τ² − 2τ³)' est mathématiquement exact : l’équation vérifie bien S(0)=0, S(1)=1, S'(0)=S'(1)=0, et la légende correspond. Les dérivées f'(t) et f''(t) ainsi que les valeurs du tableau sont également justes. Aucun 'while' 
 - R1k (chapitre 13) : non traitée par le rédacteur : La partie de la consigne concernant le renforcement de l'accroche du chapitre 1 ne peut être appliquée ici, car le texte fourni est uniquement le chapitre 13.
 - R1b (chapitre 14) : non traitée par le rédacteur : Le terme « techno-crane » n'apparaît pas dans le chapitre 14 fourni, et le chapitre 15 n'est pas fourni. Je ne peux donc ni remplacer cette désignation ni revérifier la liste des synonymes du dolly zoom sans risquer d'inventer ou de contredire le reste du livre.
 - R1i (chapitre 15) : rejetée par le vérificateur : La retouche renomme trois en-têtes de section habituels (« Réglages à explorer », « Points de vigilance », « Variante »), ce qui rompt le parallélisme du plan avec la fiche Z-018 du même chapitre (toujours « Réglages à explorer ») et avec la structure du livre ; « Varia

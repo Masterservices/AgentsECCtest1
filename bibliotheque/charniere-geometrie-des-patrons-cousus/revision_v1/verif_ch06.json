@@ -1,0 +1,38 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et fidèle à la voix du livre : encadré vocabulaire sans référence inventée ni marque, qui n'altère ni le plan du chapitre ni les notations déjà posées (κ̄, κ1, κ2, R, θ). Contenu exact — K = 0 (courbure de Gauss) caractérise bien une surface développable, ce qui équivaut à « l'une des deux courbures principales est nulle » énoncé juste après, sans contradiction ; la mention des découpes pour le cas non développable est cohérente avec l'exigence d'étirement rappelée plus bas. Formule en LaTeX correcte et posée avec sa signification.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La définition par la courbure de Gauss est exacte ($K=\\kappa_1\\kappa_2$, nulle pour un cylindre et un cône) et cohérent avec le reste du chapitre. Une seule phrase est à retirer : elle attribue à tort la courbure aux coutures par « déficit angulaire », alors que sur un cylindre ou un cône la courbure principale est répartie sur toute la surface, pas concentrée au droit de la couture — et elle risque de contredire la phrase déjà posée plus haut (« Une surface non développable exige… d'étirer »). Correction grammaticale mineure : article « le » devant « produit des deux courbures principales ».",
+  "texte_corrige": "Une surface est développable si sa courbure de Gauss, le produit des deux courbures principales, est nulle ($K=0$). Un tissu posé à plat a intrinsèquement $K=0$. Lorsqu'on le roule en cylindre ou en cône, une courbure principale devient non nulle, mais l'autre reste nulle : le produit demeure $K=0$. Si l'on coupe le long d'une génératrice, la surface s'ouvre et se pose à plat sans étirer ni comprimer le matériau.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et fidèle : elle précise la distinction (développables / non développables à double courbure) sans modifier le plan, la voix ni la numérotation. La définition reste juste — une surface non développable a une courbure gaussienne non nulle, donc deux courbures principales non nulles au moins en un point — et les exemples (cylindre, cône) reprennent exactement ceux du paragraphe précédent. L'ajout « ou de découper » complète sans contredire l'énoncé initial (raideur, longueur de couture, fronces ou biais) et ne contredit aucun autre passage fourni. Aucune référence, marque, outil ou nom propre ajouté ; aucune formule altérée.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est ciblée et conserve la voix, le plan et la numérotation du chapitre ; la sphère de rayon R a bien $K=1/R^2$ et un plan a bien $K=0$, sans référence inventée. En revanche, « deux courbures principales non nulles » ne donne une courbure de Gauss strictement positive que si elles sont de même signe : une surface en selle (très courante en couture) a $K<0$. Une petite correction suffit : remplacer « strictement positive » par « non nulle », le produit $K=\\kappa_1\\kappa_2$ étant bien non nul dès que les deux courbures le sont.",
+  "texte_corrige": "Les surfaces à double courbure sont celles où les deux courbures principales sont non nulles, ce qui donne une courbure de Gauss non nulle. La sphère en est l'exemple type, avec $K=1/R^2$ pour un modèle sphérique de rayon $R$. Or un tissu à plat a $K=0$. Il a été tissé à plat, il est resté à plat, et sa métrique de référence est celle du plan : il ne possède pas cette courbure intrinsèque.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "L'ajout est ciblé et géométriquement juste : sur une surface non développable, une forte courbure impose davantage de fuseaux, donc davantage de coutures, ce qui précède sans contradiction la règle empirique sur les fuseaux étroits. Aucune référence inventée, aucun marqueur ni outil, numérotation et plan inchangés, formules du chapitre non touchées. Deux défauts corrigés dans la version proposée : « Il suit géométriquement que » est fautif (forme correcte : « Il s'ensuit ») ; « Je constate en atelier que » rompt la voix impersonnelle du chapitre (« on », « la règle empirique est la suivante », « Formulons-le ») et introduit un lieu non établi. Il suffit de rétablir l'encadrement d'origine.",
+  "texte_corrige": "Il s'ensuit géométriquement que la répartition d'une forte courbure sur une surface non développable exige de multiplier les coutures. La règle empirique est la suivante : plus la courbure à obtenir est forte, plus les fuseaux doivent être étroits. Un fuseau large ne peut pas suivre une forte courbure transversale sans fronces ou étirement. Un fuseau étroit, lui, se plie facilement : la courbure se concentre sur une petite largeur, et le tissu l'accepte.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige à juste titre l'erreur du texte d'origine (qui identifiait à tort hauteur et génératrice) : la génératrice vaut bien $R - r$ (largeur radiale du secteur), et la hauteur suit correctement le théorème de Pythagore, $h = \\sqrt{(R-r)^2 - R_{\\text{base}}^2}$, avec $R_{\\text{base}}$ déjà défini plus haut. Dimensions, signes et cas limites sont cohérents ; la voix, le plan et les notations du chapitre sont préservés ; aucune référence nouvelle ni élément hors consigne.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

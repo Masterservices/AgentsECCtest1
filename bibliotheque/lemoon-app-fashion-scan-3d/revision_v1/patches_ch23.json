@@ -1,0 +1,34 @@
+{
+ "retouches": [
+  {
+   "id": "R1.8",
+   "type": "remplacer",
+   "ancre": "Je ne termine pas ce livre par un verdict technique. Je le termine par une mise en ordre. Les chapitres précédents ont comparé des familles de modèles, des formats, des architectures, des prototypes et des bancs d’essai. Ils ont montré qu’aucun choix n’est neutre : une famille de détection favorise la latence ou la précision, un format 3D favorise l’interopérabilité ou le poids, une règle de personnalisation favorise la liberté créative ou la faisabilité industrielle. Dans un projet comme Lemoon, où le contenu, le vêtement, le commerce et la production se rejoignent, un choix technique devient vite une décision produit, juridique ou économique.",
+   "texte": "Je ne termine pas ce livre par un verdict technique absolu, mais par une mise en ordre. Les chapitres précédents ont comparé des familles de modèles, des formats, des architectures, des prototypes et des bancs d’essai. Ils ont montré qu’aucun choix n’est neutre : une famille de détection favorise la latence ou la précision, un format 3D favorise l’interopérabilité ou le poids, une règle de personnalisation favorise la liberté créative ou la faisabilité industrielle. Dans un projet comme Lemoon, où le contenu, le vêtement, le commerce et la production se rejoignent, un choix technique devient vite une décision produit, juridique ou économique. Toutefois, il est important de rappeler que les méthodes et les arbitrages illustrés ici sur le cas Lemoon ne lui sont pas exclusifs : ils constituent une boîte à outils réutilisable et adaptable à bien d'autres contextes du secteur de la mode et du commerce de détail.",
+   "justification": "Assouplissement de la formule introductive et ajout du rappel sur la réutilisabilité des méthodes dans d'autres contextes mode/retail, conformément à la consigne R1.8."
+  },
+  {
+   "id": "R1.8",
+   "type": "inserer_apres",
+   "ancre": "La segmentation sémantique seule ne suffit pas à distinguer deux hauts portés l’un sur l’autre. Le suivi d’instance, léger, est recommandé pour stabiliser la sélection entre images consécutives sans attendre une reconnaissance complète à chaque frame.",
+   "texte": "> **Encadré de contexte : Boîte englobante, masque et segmentation**\n> Pour les lecteurs non initiés à la vision par ordinateur, il est utile de distinguer trois niveaux de précision. La *boîte englobante* est un simple rectangle qui cadre l'objet. Le *masque par instance* épouse les contours exacts d'un vêtement précis, pixel par pixel. La *segmentation sémantique*, quant à elle, colore les pixels par catégorie, sans distinguer deux vêtements superposés. Dans le commerce de détail, le masque par instance est indispensable pour isoler un article spécifique en vue d'une extraction ou d'un essayage virtuel.",
+   "justification": "Ajout d'un encadré de contexte pour les lecteurs non initiés, expliquant les termes techniques de segmentation."
+  },
+  {
+   "id": "R1.8",
+   "type": "inserer_apres",
+   "ancre": "**Pour la 3D**, le format pivot recommandé est GLB, c’est-à-dire glTF 2.0 sous forme binaire. Il offre un bon compromis entre interopérabilité, métadonnées, textures, animations légères et coût de transport. Les formats OBJ et FBX restent utiles comme formats d’authoring ou d’import, mais je ne les retiens pas comme format de diffusion pivot. USDZ est recommandé comme sortie iOS ciblée lorsque l’expérience Quick Look ou native apporte une valeur mesurée. Les fichiers propriétaires ne sont acceptés que s’ils disposent d’un chemin de conversion versionné et d’une licence claire.",
+   "texte": "> **Encadré de contexte : Qu'est-ce qu'un format 3D pivot ?**\n> Un format « pivot » sert de langue commune entre différents logiciels et plateformes. Plutôt que de convertir chaque modèle 3D dans tous les formats existants, on les convertit une seule fois vers ce format pivot, qui sera ensuite lu par le visualiseur final. Cela réduit les erreurs de conversion, simplifie la maintenance et garantit une expérience homogène pour l'utilisateur, quel que soit son appareil.",
+   "justification": "Ajout d'un second encadré de contexte pour clarifier la notion de format pivot pour les lecteurs non initiés."
+  },
+  {
+   "id": "R1.8",
+   "type": "remplacer",
+   "ancre": "Je souligne un point transversal : les phases ne sont pas étanches. Un apprentissage de la phase 2 peut modifier un choix de la phase 5. Un incident de la phase 3 peut imposer une contrainte nouvelle à la phase 4. Le registre de décisions et les conditions de révision sont précisément conçus pour absorber ces interactions sans perdre la cohérence.",
+   "texte": "Je souligne un point transversal : les phases ne sont pas étanches. Un apprentissage de la phase 2 peut modifier un choix de la phase 5. Un incident de la phase 3 peut imposer une contrainte nouvelle à la phase 4. Le registre de décisions et les conditions de révision sont précisément conçus pour absorber ces interactions sans perdre la cohérence. En définitive, si ce chapitre s'ancre dans la réalité de Lemoon, la démarche qu'il porte — documenter, recommander, puis laisser la décision humaine trancher — est universelle. Les méthodes illustrées tout au long de cet ouvrage sont pensées pour être réutilisables et réinterprétées dans d'autres contextes mode et retail, au-delà des frontières de notre cas d'étude.",
+   "justification": "Assouplissement de la conclusion et rappel explicite que les méthodes illustrées sur Lemoon sont réutilisables dans d'autres contextes, tel que demandé par R1.8."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

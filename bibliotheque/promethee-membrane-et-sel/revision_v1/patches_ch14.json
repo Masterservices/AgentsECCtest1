@@ -1,0 +1,36 @@
+{
+ "retouches": [
+  {
+   "id": "R1-12",
+   "type": "remplacer",
+   "ancre": "La pression nette, ou *net driving pressure*, s'écrit :\n\n`P_net = (P_alim + P_conc)/2 − P_perm − (π_alim_moy − π_perm)`\n\noù π désigne la pression osmotique estimée à partir de la salinité. La moyenne arithmétique entre alimentation et concentrat est une simplification commode ; certains logiciels utilisent une moyenne logarithmique ou pondérée par la récupération, plus fidèle quand la concentration varie beaucoup le long du train. Le terme de pression osmotique du perméat est souvent petit, mais il ne faut pas le supprimer par principe : sur une eau saumâtre à forte salinité, il peut représenter une part non négligeable du bilan.\n\nUne fois la pression nette connue, on normalise le flux :\n\n`J_norm = J_mes / TCF × (P_net,réf / P_net,mes)`\n\navec, par exemple, une forme de TCF `exp[K(1/T_réf − 1/T)]`, T en kelvin et K un coefficient fourni par le fabricant (de l'ordre de 2 700 pour beaucoup de membranes, mais variable). À 29 °C, un tel facteur vaut environ 1,13 : le débit mesuré est 13 % supérieur à ce qu'il serait à 25 °C. Le diviser par 1,13 ne punit pas la membrane, il la replace sur un terrain commun.",
+   "texte": "Le calcul de la pression nette motrice et du facteur de correction thermique est détaillé dans l'encadré en fin de section. À 29 °C, un tel facteur vaut environ 1,13 : le débit mesuré est 13 % supérieur à ce qu'il serait à 25 °C. Le diviser par 1,13 ne punit pas la membrane, il la replace sur un terrain commun.",
+   "justification": "Déplacement des définitions et de l'emploi du facteur de correction thermique et de la pression nette motrice dans un encadré en fin de section, en conservant la phrase de résultat déjà écrite (exemple numérique à 29 °C et son interprétation)."
+  },
+  {
+   "id": "R1-12",
+   "type": "inserer_apres",
+   "ancre": "Un jumeau numérique nourri de données non validées ne fera que rendre l'erreur plus élégante.",
+   "texte": "**Encadré — Définitions et emploi du facteur de correction thermique et de la pression nette motrice**\n\nLa pression nette, ou *net driving pressure*, s'écrit :\n\n$$P_{\\text{net}} = \\frac{P_{\\text{alim}} + P_{\\text{conc}}}{2} - P_{\\text{perm}} - (\\pi_{\\text{alim,moy}} - \\pi_{\\text{perm}})$$\n\noù $\\pi$ désigne la pression osmotique estimée à partir de la salinité. La moyenne arithmétique entre alimentation et concentrat est une simplification commode ; certains logiciels utilisent une moyenne logarithmique ou pondérée par la récupération, plus fidèle quand la concentration varie beaucoup le long du train. Le terme de pression osmotique du perméat est souvent petit, mais il ne faut pas le supprimer par principe : sur une eau saumâtre à forte salinité, il peut représenter une part non négligeable du bilan.\n\nUne fois la pression nette connue, on normalise le flux :\n\n$$J_{\\text{norm}} = \\frac{J_{\\text{mes}}}{\\text{TCF}} \\times \\frac{P_{\\text{net,réf}}}{P_{\\text{net,mes}}}$$\n\navec, par exemple, une forme de TCF $\\exp[K(1/T_{\\text{réf}} - 1/T)]$, $T$ en kelvin et $K$ un coefficient fourni par le fabricant (de l'ordre de 2 700 pour beaucoup de membranes, mais variable).",
+   "justification": "Encadré regroupant les détails opératoires déplacés du corps du texte (formules de la pression nette et du flux normalisé, définition du TCF), conformément à la consigne R1-12."
+  },
+  {
+   "id": "R16-6",
+   "type": "inserer_apres",
+   "ancre": "Le diviser par 1,13 ne punit pas la membrane, il la replace sur un terrain commun.",
+   "texte": "Cette normalisation repose sur plusieurs hypothèses : une température de référence fixée à 25 °C, un état de propreté initial de la membrane, une pression nette motrice et une salinité de référence constantes. Son domaine de validité se limite aux écarts modérés autour de ces références ; au-delà, les non-linéarités (polarisation de concentration, compression du gâteau, variation de la perméabilité avec la pression) rendent la correction approximative. Par construction, le facteur de correction thermique vaut exactement 1 à 25 °C, et le flux $J_w = A\\,(\\Delta P - \\Delta \\Pi)$ s'annule quand $\\Delta P \\to \\Delta \\Pi$, puis change de signe si $\\Delta P < \\Delta \\Pi$, ce qui correspondrait à un régime d'osmose directe que la normalisation ne décrit plus. Notons enfin que le sigle TCF désigne ici le facteur de correction thermique (*Temperature Correction Factor*) et ne doit pas être confondu avec TFC (*Thin-Film Composite*), qui qualifie une famille de membranes composites introduite au chapitre 3.",
+   "justification": "Ajout de quatre phrases explicitant les hypothèses de la normalisation (température de référence, état initial, pression et salinité fixées), son domaine de validité, les cas limites (TCF = 1 à 25 °C, inversion du flux quand ΔP < ΔΠ), et la distinction entre TCF et TFC pour éviter toute confusion avec la notation du chapitre 3."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-12",
+   "raison": "La consigne R1-12 s'applique également au chapitre 13, sections 2 à 4, mais ce chapitre n'a pas été fourni ; seuls les déplacements concernant le chapitre 14, section 2 ont été traités."
+  },
+  {
+   "id": "R16-6",
+   "raison": "La consigne R16-6 demande également un encadré sur le coût nivelé (LCOW) au chapitre 21, section 3, mais ce chapitre n'a pas été fourni ; seule la partie concernant le chapitre 14, section 2 a été traitée."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

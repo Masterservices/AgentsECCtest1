@@ -1,0 +1,41 @@
+{
+ "retouches": [
+  {
+   "id": "R16.11",
+   "type": "remplacer",
+   "ancre": "Pour **Fashion Scan**, je retiens le mAP — *mean Average Precision* — et l'IoU — *Intersection over Union*. Le mAP mesure la qualité des détections sur les classes de vêtements : haut, pantalon, veste, chaussures, accessoires.",
+   "texte": "Pour **Fashion Scan**, je retiens le mAP — *mean Average Precision* — et l'IoU — *Intersection over Union*, deux standards établis de l'évaluation des détecteurs et de la segmentation. Le mAP mesure la qualité des détections sur les classes de vêtements : haut, pantalon, veste, chaussures, accessoires.",
+   "justification": "Marque explicitement le statut de standard établi pour le mAP et l'IoU, sans ajouter de référence."
+  },
+  {
+   "id": "R16.11",
+   "type": "remplacer",
+   "ancre": "Pour le **viewer 3D**, je retiens le FPS — *frames per second* —, le temps de chargement et le MOS — *Mean Opinion Score*.",
+   "texte": "Pour le **viewer 3D**, je retiens le FPS — *frames per second* —, le temps de chargement et le MOS — *Mean Opinion Score*. Le FPS et le MOS sont des standards établis ; la décomposition du temps de chargement en TTFF et en interaction complète est, elle, un choix propre à Lemoon.",
+   "justification": "Distingue les standards établis (FPS, MOS) du choix propre à Lemoon (décomposition TTFF/interaction) dans un passage technique."
+  },
+  {
+   "id": "R16.11",
+   "type": "remplacer",
+   "ancre": "Pour la **personnalisation**, j'introduis le **taux de contrainte**. Il peut être lu de deux façons, et je demande de toujours préciser laquelle est utilisée.",
+   "texte": "Pour la **personnalisation**, j'introduis le **taux de contrainte**, qui n'est pas un standard établi mais une hypothèse de travail propre à Lemoon. Il peut être lu de deux façons, et je demande de toujours préciser laquelle est utilisée.",
+   "justification": "Qualifie le taux de contrainte d'hypothèse de travail propre à Lemoon, sans référence nouvelle."
+  },
+  {
+   "id": "R16.11",
+   "type": "inserer_apres",
+   "ancre": "Lorsque je discute du coût par test, du coût IA ou du ROI de campagne, ces repères ne se substituent pas à un avis financier.",
+   "texte": "Je fixe enfin le statut de ce que ces tableaux affichent. La latence, le taux d'erreur, la disponibilité, le mAP, l'IoU, le FPS et le MOS sont des standards établis : je les emploie dans leur acception courante et je ne les redéfinis pas. Le score de qualité, la taxonomie en six familles d'erreurs, la décomposition TTFF/interaction et le taux de contrainte sont, eux, des choix propres à Lemoon ; je les tiens pour des hypothèses de travail tant que les pilotes ne les ont pas éprouvés. Les trois niveaux de seuil — bloquant, qualité, exploratoire — relèvent de la même catégorie : une décision de Lemoon, versionnée et révisable, jamais une constante découverte. Cette distinction permet au comité de phase de savoir ce qu'il examine : une convention admise, une piste à tester ou un engagement interne.",
+   "justification": "Marque explicitement, après les tableaux de décision, le statut de chaque famille d'affirmations : standard établi, hypothèse de travail ou choix propre à Lemoon."
+  },
+  {
+   "id": "R16.12",
+   "type": "inserer_apres",
+   "ancre": "Une mesure de FPS sans ces informations n'est pas interprétable.",
+   "texte": "Le protocole d'exécution complète ces profils. Pour chaque scénario, je déclare le nombre de répétitions, l'ordre des exécutions, la durée de préchauffage et la règle d'agrégation ; une mesure isolée ne sert qu'à diagnostiquer, jamais à décider. Le matériel visé est décrit par ses capacités effectives, pas par un nom commercial : je consigne le profil tel qu'il est mesuré au démarrage, et je refuse de comparer deux profils dont les caractéristiques ne se recouvrent pas. La taille d'échantillon est déclarée par condition et par classe ; elle est justifiée dans le rapport et validée par la même décision humaine que les seuils. Les conditions de mesure — cache vide ou chaud, état thermique, profil réseau, résolution d'affichage, luminosité pour la capture — sont fixées avant l'exécution et ne changent pas en cours de série. Le panel humain suit le même principe : nombre de participants, modalités de notation, ordre de présentation et critères d'exclusion sont écrits avant la session. Ces éléments rendent l'évaluation réutilisable ; ils ne préjugent ni d'un résultat ni d'un intervalle de confiance.",
+   "justification": "Développe la méthodologie — protocole, matériel visé, taille d'échantillon, conditions de mesure, panel — sans inventer de résultat ni d'intervalle de confiance."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "deepseek-v4.1-flash"
+}

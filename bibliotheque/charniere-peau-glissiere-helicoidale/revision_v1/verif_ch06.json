@@ -1,0 +1,96 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle allège la phrase introductive sans altérer le sens, la voix narrative ou la structure du chapitre. Elle conserve l'ancrage mémoriel ('On se souvient'), la terminologie technique et la transition vers la nomination des éléments géométriques. Aucune référence inventée, aucune contradiction avec le contexte, et le registre reste cohérent avec le reste du livre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée : seul le titre de section est modifié, le corps (définitions de δ, εc = δ/t₀, développements et formules) reste intact et les notations déjà posées sont conservées. « Écrasement » traduit fidèlement la perte de hauteur axiale décrite, et « tassement » reprend le vocabulaire du corps (« le tissu se « tasse » vers l'intérieur »), sans contredire le reste du chapitre ni bouleverser la voix, le plan ou la numérotation. Aucune référence, marque ou outil inventé.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche du titre est acceptée. Elle respecte la voix technique et précise du livre, évite le symbole mathématique dans l'intertitre (ce qui améliore la lisibilité typographique) et décrit avec exactitude le contenu de la section sans bouleverser la structure ni introduire de contradiction. Le terme 'Allongement local' est cohérent avec la formule différentielle ΔL ≈ r·Δθ présentée ensuite.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche proposée (« Superposition des trois états ») est trop vague et ne constitue pas un titre de section équivalent en précision et en fonction à l'original (« Figure à tracer : un pli en trois états superposés »). Le titre original indique explicitement une action (« à tracer ») et le contenu attendu (un pli, trois états, superposés), servant d'instruction directe pour la figure. La proposition perd cette dimension prescriptive et descriptive, ce qui risque d'affaiblir la cohérence didactique du chapitre et la voix technique du livre. Aucune correction mineure ne suffit à restaurer l'équivalence fonctionnelle sans revenir substantiellement au titre original.",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle simplifie la formulation (« centrale en patronage » au lieu de « d'une simplicité presque déconcertante, est le cœur du patronage ») sans altérer le sens technique ni la voix didactique du livre. Elle respecte la cohérence stylistique et ne modifie aucune formule, unité ou référence. Le ton reste conforme au registre de l'ouvrage.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche supprime la vérification numérique explicite ($12 \\times 0{,}4 = 4{,}8$ mm) qui constitue le cœur pédagogique de l'exercice. Le chapitre vise à apprendre au lecteur comment valider un tracé par le calcul ; remplacer cette démonstration concrète par une référence vague à une autre section ('Allongement local du flanc') affaiblit la preuve et contrevient à la voix didactique du livre, qui privilégie toujours la vérification immédiate des chiffres. De plus, si la section citée n'existe pas sous ce titre exact dans le reste de l'ouvrage, cela crée une incohérence structurelle.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche contredit la suite immédiate du texte qui précise qu'à ε_c = 0,50 le jeu entre flancs est encore d'environ 1,5 mm et que la zone critique n'est atteinte que si l'on ajoute 3 mm de course. Qualifier ce stade de 'critique' est donc inexact et créerait une incohérence interne au paragraphe ; le terme original 'commencent à se parler' rend correctement compte de cette zone de surveillance avant le seuil critique.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La substitution de « déplacement axial imposé » par « écrasement axial imposé » est acceptable et cohérente avec le contexte. Le terme « écrasement » précise sémantiquement la nature du mouvement (compression) introduite par la phrase précédente (« Passons maintenant à la compression »), tout en conservant la rigueur technique et le registre du livre. La notation δ et la structure syntaxique restent inchangées, respectant les règles de stabilité du texte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est ciblée et justifiée : la formule $\tan(\\alpha) = (R_s - R_v)/(h/2)$ suppose effectivement un flanc rectiligne (pour qu'un demi-angle unique $\\alpha$ le caractérise en coupe méridienne) et un pli symétrique (pour que la course axiale vallée-sommet soit exactement $h/2$, $h$ étant la distance entre deux vallées consécutives). L'ajout explicite ces hypothèses sans modifier ni les notations ($R_s$, $R_v$, $h$, $\\alpha$), ni la numérotation, ni la suite du raisonnement — la tendance $\\alpha \\to 0$ quand $h$ augmente reste valide et cohérente avec le contexte. Le registre et la voix du chapitre sont préservés, aucun nom d'artiste, de marque, d'outil ni de référence bibliographique n'est introduit.",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche est ciblée, garde la formule ε_c = δ/t₀ (sans dimension ; cas limite δ = 0 → ε_c = 0), n'ajoute aucune référence et laisse numérotation et plan intacts ; l'hypothèse de compression uniforme ajoutée est acceptable. En revanche, elle renomme t₀ « épaisseur initiale du pli » alors que le contexte immédiat emploie « hauteur du pli » (peu avant : la hauteur du pli passe de h à h − δ) et que la phrase conservée juste après dit « un ε_c = 0,5 signifie que le pli a perdu la moitié de sa hauteur nominale ». Dans un chapitre de patronage textile, « épaisseur » désigne d'abord l'épaisseur de la matière : le terme crée une rupture lexicale inutile pour la même quantité t₀. Petite correction suffisante : rétablir « hauteur nominale » en conservant l'hypothèse ajoutée et le vocabulaire de tassement, en écho à « le tissu se « tasse » » plus loin.",
+  "texte_corrige": "Définissons $t_0$ comme la hauteur nominale du pli, c'est-à-dire la distance axiale entre deux vallées consécutives lorsque le soufflet n'est ni étiré ni comprimé. En supposant une compression axiale uniforme et $t_0$ constant, le taux de tassement s'écrit :\n\n$$\\varepsilon_c = \\frac{\\delta}{t_0}$$\n\nCe tassement relatif est sans dimension. Il exprime la fraction de la hauteur nominale absorbée par la compression.",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est pertinente et cohérente avec le contexte. Elle précise explicitement l'unité de θ₀ en radians, ce qui est nécessaire pour la validité dimensionnelle des formules suivantes (notamment L₀ = ρ_f · θ₀ et ΔL ≈ r · Δθ). Cette précision renforce la rigueur technique sans altérer la voix du livre ni bouleverser la structure du chapitre. Aucune référence n'est ajoutée, aucune contradiction n'apparaît.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est pertinente, respecte la voix technique du livre et insère une définition notationnelle ($\\varepsilon = \\Delta L/L_0$) mathématiquement exacte et cohérente avec les variables déjà introduites ($L_0$, $\\Delta L$). Elle ne contredit pas le contexte, n'introduit aucune référence interdite et s'insère naturellement après l'évocation de la contrainte de compression pour préparer la suite du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est purement formelle et respecte toutes les contraintes : elle conserve la voix didactique ('Je vous propose' devient un infinitif de consigne cohérent avec le style technique du livre), ne modifie ni le plan ni les personnages, n'introduit aucune référence inventée, et préserve l'intégrité des données géométriques et matérielles environnantes. La formulation 'Figure à tracer — un pli en trois états superposés.' fonctionne comme une sous-section claire sans bouleverser la structure existante.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La section de référence citée dans la retouche (« Superposition des trois états ») n'apparaît pas dans le contexte fourni, qui mentionne explicitement « Figure à tracer ». Sans confirmation que cette section existe ailleurs dans le chapitre 6 (hors extrait), cette modification risque de créer une référence interne cassée ou incohérente avec le reste du livre. La prudence impose de rejeter la retouche tant que l'existence exacte de cette section n'est pas vérifiée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est une simple correction typographique (majuscule à 'Fiche') qui respecte la voix, le plan et les règles absolues. Elle n'introduit aucune référence inventée, ne modifie ni les formules ni les personnages, et améliore la cohérence formelle du texte sans bouleverser le chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche propose une capitalisation (« Fiche 08 ») qui contrevient à la convention typographique établie dans le contexte fourni et le reste du livre, où ce terme s'écrit systématiquement en bas-de-casse (« fiche 08 »). Le registre du livre privilégie la minuscule pour les noms communs désignant des éléments internes non titrés ; cette modification introduit donc une incohérence graphique sans apport sémantique.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

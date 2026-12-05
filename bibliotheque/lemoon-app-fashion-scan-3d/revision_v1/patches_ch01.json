@@ -1,0 +1,95 @@
+{
+ "retouches": [
+  {
+   "id": "R16.6",
+   "type": "remplacer",
+   "ancre": "Au moment de structurer la vision technique de Lemoon, une question revient sans cesse : « Que voit réellement une machine quand elle regarde un vêtement ? » La réponse n'est pas triviale. Un vêtement n'est pas un objet rigide posé sur une table. Il se plie, il ondule, il se superpose à d'autres couches, il change d'aspect selon la lumière, l'angle, le corps qui le porte. Avant de construire Fashion Scan, avant d'imaginer un viewer 3D ou un moteur de personnalisation, il faut cartographier ce que la vision par ordinateur sait faire — et ne sait pas encore faire — face à cette matière vivante.",
+   "texte": "Ce livre se veut un retour d'expérience d'ingénierie adossé à un cas concret, et non un traité scientifique ni un préprint de recherche ; il n'invoque d'autre validation que celle éprouvée sur le terrain. Il s'adresse aux professionnels du secteur — chefs de produit, ingénieurs, directeurs artistiques — qui cherchent à comprendre comment la vision par ordinateur transforme la mode et le commerce de détail. Au moment de structurer cette vision technique, une question revient sans cesse : que voit réellement une machine quand elle regarde un vêtement ? La réponse n'est pas triviale. Un vêtement n'est pas un objet rigide posé sur une table. Il se plie, il ondule, il se superpose à d'autres couches, il change d'aspect selon la lumière, l'angle, le corps qui le porte. Avant de construire un module d'analyse vidéo, avant d'imaginer un visualiseur en trois dimensions ou un moteur de personnalisation, il faut cartographier ce que la vision par ordinateur sait faire — et ne sait pas encore faire — face à cette matière vivante. Imaginons par exemple une cliente qui regarde une vidéo de danse et souhaite acheter la veste portée par la créatrice : comment le système peut-il isoler ce vêtement, le reconnaître et proposer la bonne fiche produit ?",
+   "justification": "Précise le statut de l'ouvrage (R16.6), explicite le public visé et ajoute un scénario accessible sans marque (R1.5)."
+  },
+  {
+   "id": "R1.5",
+   "type": "remplacer",
+   "ancre": "Ce premier chapitre pose les fondations. Il ne s'agit pas encore de code ni d'architecture logicielle, mais d'un état des lieux honnête des familles de problèmes que nous allons rencontrer tout au long de ce livre. Mon objectif est double : donner à l'équipe produit un vocabulaire commun, et relier chaque tâche de vision à un besoin concret du document de cadrage Lemoon.",
+   "texte": "Ce premier chapitre pose les fondations. Il ne s'agit pas encore de code ni d'architecture logicielle, mais d'un état des lieux honnête des familles de problèmes que nous allons rencontrer. Mon objectif est de donner aux équipes un vocabulaire commun et de relier chaque tâche de vision à un besoin concret. Nous définirons ainsi le produit minimum viable (ou MVP, la première version utilisable du service), les indicateurs clés de performance (KPI) pour le mesurer, et l'espace de travail dédié aux partenaires (Supplier Hub). Les méthodes illustrées ici sont d'ailleurs réutilisables dans bien d'autres contextes que celui qui nous sert de fil rouge.",
+   "justification": "Écrit en clair les sigles MVP, KPI, Supplier Hub, allège le jargon interne (R1.5) et assouplit la formule en rappelant la réutilisabilité (R1.8)."
+  },
+  {
+   "id": "R1.3",
+   "type": "remplacer",
+   "ancre": "Dans un feed vidéo où plusieurs créateurs peuvent apparaître.",
+   "texte": "Dans un fil vidéo où plusieurs créateurs peuvent apparaître.",
+   "justification": "Correction de l'anglicisme 'feed'."
+  },
+  {
+   "id": "R1.3",
+   "type": "remplacer",
+   "ancre": "Dans un pipeline réel, elles se combinent",
+   "texte": "Dans une chaîne de traitement réelle, elles se combinent",
+   "justification": "Correction de l'anglicisme 'pipeline'."
+  },
+  {
+   "id": "R1.3",
+   "type": "remplacer",
+   "ancre": "**Hors-ligne (batch).**",
+   "texte": "**Hors-ligne (traitement par lots).**",
+   "justification": "Correction de l'anglicisme 'batch'."
+  },
+  {
+   "id": "R1.3",
+   "type": "remplacer",
+   "ancre": "Un « golden set » de quelques centaines de séquences",
+   "texte": "Un jeu de référence de quelques centaines de séquences",
+   "justification": "Correction de l'anglicisme 'golden set'."
+  },
+  {
+   "id": "R1.3",
+   "type": "remplacer",
+   "ancre": "4. **Évaluer en studio, déployer en UGC.** Un banc d'essai composé d'images catalogue surestime systématiquement la performance sur le feed réel, bruité, compressé, mal éclairé.",
+   "texte": "4. **Évaluer en studio, déployer sur du contenu généré par les utilisateurs.** Un banc d'essai composé d'images catalogue surestime systématiquement la performance sur le fil réel, bruité, compressé, mal éclairé.",
+   "justification": "Correction des anglicismes 'UGC' et 'feed'."
+  },
+  {
+   "id": "R1.3",
+   "type": "remplacer",
+   "ancre": "le viewer 3D et la personnalisation.",
+   "texte": "le visualiseur en trois dimensions et la personnalisation.",
+   "justification": "Correction de l'anglicisme 'viewer'."
+  },
+  {
+   "id": "R1.3",
+   "type": "remplacer",
+   "ancre": "Termes suggérés : boîte englobante, masque de segmentation, score de confiance, plongement visuel, champ de réception, occlusion, drapé, LOD, nomenclature, gamme de montage, etc.",
+   "texte": "Termes suggérés : boîte englobante, masque de segmentation, score de confiance, plongement visuel, champ de réception, occlusion, drapé, niveaux de détail, nomenclature, gamme de montage, etc.",
+   "justification": "Correction du sigle anglais 'LOD'."
+  },
+  {
+   "id": "R1.3",
+   "type": "remplacer",
+   "ancre": "L'intérieur du vêtement est facile, les bords sont décisifs pour l'overlay",
+   "texte": "L'intérieur du vêtement est facile, les bords sont décisifs pour la superposition",
+   "justification": "Correction de l'anglicisme 'overlay'."
+  },
+  {
+   "id": "R1.8",
+   "type": "inserer_apres",
+   "ancre": "L'ordre et la profondeur de chaque étape dépendent du contexte d'usage et des ressources disponibles.",
+   "texte": "> **Encadré — Pour les lecteurs non initiés : comment une machine « voit » ?**\n> La vision par ordinateur ne fonctionne pas comme l'œil humain. Là où nous percevons d'un coup une silhouette, une matière et un style, la machine analyse d'abord une grille de nombres (les pixels). Elle doit ensuite reconstruire le sens par étapes : repérer les contours (détection), séparer le tissu du fond (segmentation), puis identifier des caractéristiques comme la couleur ou la forme (attributs). C'est ce cheminement progressif, du pixel brut à la compréhension sémantique, que nous détaillons dans ce chapitre.",
+   "justification": "Ajout d'un encadré de contexte pour les lecteurs non initiés."
+  },
+  {
+   "id": "R1.8",
+   "type": "remplacer",
+   "ancre": "Nous disposons maintenant d'une carte : sept familles de tâches, quatre difficultés propres au vêtement, deux régimes de traitement, trois grandes familles d'architectures, une grille de métriques et une taxonomie de départ. Le fil conducteur reste celui du cadrage : valider d'abord le parcours vidéo → vêtement → fiche produit → achat avec un tagging manuel fiable, puis introduire l'inférence par étapes mesurées, avec avertissement et validation humaine.\n\nLe chapitre suivant descend d'un niveau : il ouvre la boîte des architectures de détection et explique, critères à l'appui, comment choisir un détecteur adapté à un vêtement déformable, partiellement occulté, filmé en mouvement.",
+   "texte": "Nous disposons maintenant d'une carte : sept familles de tâches, quatre difficultés propres au vêtement, deux régimes de traitement, trois grandes familles d'architectures, une grille de métriques et une taxonomie de départ. Le fil conducteur reste celui de notre cas d'étude : valider d'abord le parcours vidéo vers la fiche produit avec une identification manuelle fiable, puis introduire l'inférence par étapes mesurées, avec avertissement et validation humaine. Bien que ces choix soient illustrés par un projet spécifique, les méthodes, les métriques et les arbitrages présentés ici sont largement réutilisables dans tout autre contexte de la mode ou du commerce de détail confronté à la matière vivante du vêtement.\n\nLe chapitre suivant descend d'un niveau : il ouvre la boîte des architectures de détection et explique, critères à l'appui, comment choisir un détecteur adapté à un vêtement déformable, partiellement occulté, filmé en mouvement.",
+   "justification": "Assouplissement des formules en conclusion et rappel de la réutilisabilité des méthodes dans d'autres contextes mode/retail."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.1",
+   "raison": "Le chapitre 1 ne contient aucune bibliographie ni liste de références. Il est impossible de vérifier, corriger ou rattacher des références sans en inventer, ce que les règles absolues interdisent formellement."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

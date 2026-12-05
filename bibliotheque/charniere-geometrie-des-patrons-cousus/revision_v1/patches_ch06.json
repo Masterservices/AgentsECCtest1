@@ -1,0 +1,48 @@
+{
+ "retouches": [
+  {
+   "id": "R1.5",
+   "type": "inserer_apres",
+   "ancre": "Certaines surfaces ont une propriété remarquable : on peut les aplatir sur une table sans les déformer. Ce sont les surfaces développables. Le cylindre et le cône en font partie, et c'est la raison pour laquelle on peut les fabriquer à partir d'une simple bande plate ou d'un secteur de couronne.",
+   "texte": "> **À retenir — Vocabulaire des surfaces**\n> *Développable* : qui peut se déplier à plat sans étirer le tissu (courbure de Gauss $K=0$).\n> *Non développable* : qui exige un étirement ou des découpes pour être mis à plat (double courbure).",
+   "justification": "R1.5 - Ajout d'un court encadré pédagogique en tête de section dense pour rendre le vocabulaire mathématique accessible."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Une surface est développable si, en tout point, l'une des deux courbures principales est nulle. Autrement dit : dans une direction, la surface est plate (courbure nulle), dans la perpendiculaire, elle peut être courbe. Un cylindre est plat le long de sa génératrice et courbe en travers. Un cône est aussi plat le long de ses génératrices. Si l'on coupe le long d'une génératrice, la surface s'ouvre et se pose à plat sans étirer ni comprimer le matériau.",
+   "texte": "Une surface est développable si sa courbure de Gauss, produit des deux courbures principales, est nulle ($K=0$). Un tissu posé à plat a intrinsèquement $K=0$. Lorsqu'on le roule en cylindre ou en cône, une courbure principale devient non nulle, mais l'autre reste nulle : le produit demeure $K=0$. La forme cousue concentre la courbure le long des coutures par déficit angulaire, sans créer de courbure intrinsèque dans le tissu lui-même. Si l'on coupe le cône le long d'une génératrice, la surface s'ouvre et se pose à plat sans étirer ni comprimer le matériau.",
+   "justification": "R1.7 - Précision sur K=0 pour le tissu à plat et la concentration de courbure par déficit angulaire le long des coutures."
+  },
+  {
+   "id": "R16.9",
+   "type": "remplacer",
+   "ancre": "La distinction est essentielle. Plier, c'est passer d'une courbure nulle à une courbure finie sans changer la métrique de la surface : les distances dans le tissu restent les mêmes. Étirer, c'est changer la métrique : les fibres s'allongent, la trame se déforme, le tissu se tend. Une surface développable se fabrique en pliant. Une surface non développable exige, au moins en partie, d'étirer.",
+   "texte": "La distinction entre surfaces développables et surfaces à double courbure non développables est essentielle. Plier, c'est passer d'une courbure nulle à une courbure finie sans changer la métrique de la surface : les distances dans le tissu restent les mêmes. Étirer, c'est changer la métrique : les fibres s'allongent, la trame se déforme, le tissu se tend. Une surface développable (cylindre, cône) se fabrique en pliant. Une surface non développable exige, au moins en partie, d'étirer ou de découper.",
+   "justification": "R16.9 - Explicitation de la distinction avec le vocabulaire déjà posé, sans ajout sur la théorie des coques."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Les surfaces à double courbure sont celles où les deux courbures principales sont non nulles. La sphère en est l'exemple type : en tout point, la surface tourne dans les deux directions à la fois. Or un tissu est, au premier ordre, une surface plate. Il a été tissé à plat, il est resté à plat, et sa métrique de référence est celle du plan.",
+   "texte": "Les surfaces à double courbure sont celles où les deux courbures principales sont non nulles, ce qui donne une courbure de Gauss strictement positive. La sphère en est l'exemple type, avec $K=1/R^2$ pour un modèle sphérique de rayon $R$. Or un tissu à plat a $K=0$. Il a été tissé à plat, il est resté à plat, et sa métrique de référence est celle du plan : il ne possède pas cette courbure intrinsèque.",
+   "justification": "R1.7 - Réserve de K=1/R^2 au modèle sphérique, sans le présenter comme courbure intrinsèque du tissu au pôle."
+  },
+  {
+   "id": "R16.3",
+   "type": "remplacer",
+   "ancre": "La règle empirique est la suivante : plus la courbure à obtenir est forte, plus les fuseaux doivent être étroits. Un fuseau large ne peut pas suivre une forte courbure transversale sans fronces ou étirement. Un fuseau étroit, lui, se plie facilement : la courbure se concentre sur une petite largeur, et le tissu l'accepte.",
+   "texte": "*Il suit géométriquement que* la répartition d'une forte courbure sur une surface non développable exige de multiplier les coutures. *Je constate en atelier que* plus la courbure à obtenir est forte, plus les fuseaux doivent être étroits. Un fuseau large ne peut pas suivre une forte courbure transversale sans fronces ou étirement. Un fuseau étroit, lui, se plie facilement : la courbure se concentre sur une petite largeur, et le tissu l'accepte.",
+   "justification": "R16.3 - Distinction typographique entre l'énoncé géométrique et l'observation d'atelier."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "La hauteur du cône est \\(R - r\\), et la génératrice vaut \\(R - r\\) aussi si le secteur est un anneau complet... en réalité la génératrice du cône formé par le secteur est \\(R - r\\) lorsque le secteur est entre les rayons \\(r\\) et \\(R\\). Le point important est qu'aucun étirement n'est nécessaire : le secteur se plie le long de ses rayons, qui deviennent les génératrices du cône.",
+   "texte": "La génératrice du cône, c'est-à-dire la longueur de son bord latéral, vaut exactement la largeur du secteur, soit $R - r$. La hauteur du cône, elle, se calcule par le théorème de Pythagore : $h = \\sqrt{(R-r)^2 - R_{\\text{base}}^2}$. Le point important est qu'aucun étirement n'est nécessaire : le secteur se plie le long de ses rayons, qui deviennent les génératrices du cône.",
+   "justification": "R1.2 - Correction d'une erreur géométrique sur la hauteur du cône et vérification des dimensions et formules."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

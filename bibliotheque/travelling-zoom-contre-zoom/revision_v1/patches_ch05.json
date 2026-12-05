@@ -1,0 +1,46 @@
+{
+ "retouches": [
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "la plus fiable quando on veut qu’un objectif parle sans crier.",
+   "texte": "la plus fiable quand on veut qu’un objectif parle sans crier.",
+   "justification": "Correction de coquille : 'quando' (italien/espagnol) remplacé par 'quand' (français)."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "passer de 24 à 48 mm ne produces pas la même impression que passer de 96 à 120 mm",
+   "texte": "passer de 24 à 48 mm ne produit pas la même impression que passer de 96 à 120 mm",
+   "justification": "Correction d'anglicisme/coquille : 'produces' (anglais) remplacé par 'produit' (français)."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "Le plan gagne alors une articulations interne : il ne se contente pas de durer, il se structure.",
+   "texte": "Le plan gagne alors une articulation interne : il ne se contente pas de durer, il se structure.",
+   "justification": "Correction d'accord : 'articulations interne' (pluriel/singulier fautif) remplacé par 'articulation interne'."
+  },
+  {
+   "id": "R1a",
+   "type": "remplacer",
+   "ancre": "La meilleure courbe n’est pas celle qui « faitjoli », mais celle qui correspond à l’intention du plan.",
+   "texte": "La meilleure courbe n’est pas celle qui « fait joli », mais celle qui correspond à l’intention du plan.",
+   "justification": "Correction de coquille : 'faitjoli' (mot collé) remplacé par 'fait joli'."
+  },
+  {
+   "id": "R16c",
+   "type": "inserer_apres",
+   "ancre": "La règle la plus utile est donc la suivante : plus l’amplitude perceptive est grande, plus il faut laisser de temps au milieu de la courbe. Ce n’est pas le début ni la fin qui coûtent le plus en confort ; c’est le passage central, celui où la perspective se réorganise le plus vite.",
+   "texte": "Ces repères de durée se complètent par quelques heuristiques de précision, forgées par la pratique et valables dans les conditions courantes du zoom compensé. Première heuristique : lorsque le travelling et le zoom sont couplés, leurs courbes doivent partager la même durée et la même forme ; un écart supérieur à un dixième de seconde entre les deux suffit à faire percevoir la compensation comme un retard ou une anticipation, et le sujet semble flotter plutôt que respirer. Deuxième heuristique : en deçà d’environ deux secondes, la courbe cubique se distingue à peine d’un easing linéaire à l’œil nu — la retenue et la stabilisation n’ont pas le temps de se lire ; au-delà d’environ dix secondes, le point d’inflexion central devient lui aussi imperceptible, et la courbe donne surtout une impression de lenteur générale. Ces seuils ne sont pas des lois : ils dépendent de la taille du sujet, de la profondeur de l’arrière-plan, de la vitesse de lecture du spectateur et du support de diffusion. Ils constituent cependant une boussole fiable pour calibrer un plan avant de l’affiner image par image.",
+   "justification": "R16c : ajout des recommandations de précision (synchronisation travelling/zoom, écart d’un dixième de seconde, durées de courbe) présentées comme heuristiques d’expérience avec leurs conditions de validité, sans modifier les valeurs numériques déjà posées ni la voix du livre."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1a",
+   "raison": "Le titre 'L’équation focale(t) = f0 + (f1 − f0)(3τ² − 2τ³)' est mathématiquement exact : l’équation vérifie bien S(0)=0, S(1)=1, S'(0)=S'(1)=0, et la légende correspond. Les dérivées f'(t) et f''(t) ainsi que les valeurs du tableau sont également justes. Aucun 'while' ni 'reste while' n’apparaît dans ce chapitre 5. L’uniformisation complète de la notation (backticks vs LaTeX) toucherait des dizaines d’occurrences et dépasserait le seuil de 15 % ; la notation mixte actuelle reste lisible et cohérente avec le chapitre."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est correcte et nécessaire. Elle transforme la formule en ligne en une équation hors texte (display math) conforme aux consignes LaTeX pour les formules isolées. La notation R_{\\min} est typographiquement supérieure à R_min en mode mathématique, et la fraction \\frac{e}{2} est correctement formatée. Le contenu mathématique reste strictement identique à l'original (approximation du rayon minimal de pli pour une mousse souple), sans invention ni contradiction avec le contexte technique du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et cohérente : elle s'insère naturellement après la phrase sur le déplacement de la valeur, sans modifier le plan ni le numérotage du chapitre. L'homogénéité dimensionnelle est exacte (R_min et e sont des longueurs), les signes et limites sont corrects (R_min ≈ e/2 > 0 pour e > 0, R_min → 0 quand e → 0), et le rayon extérieur R_min + e est géométriquement juste pour un pli à épaisseur constante. La notation R_min correspond à celle déjà posée (rayon intérieur minimal). Aucune référence nouvelle, aucune marque, voix et registre du livre préservés.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptée. Elle précise rigoureusement la définition de la compression (conforme aux usages techniques du livre), introduit une formule LaTeX correcte avec les bonnes dimensions et contraintes ($0 \\le x < 100$), et conserve l'exemple numérique existant sans bouleverser le texte ni la voix. Aucune référence inventée, cohérence maintenue avec le contexte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est pertinente et nécessaire : elle lève une ambiguïté majeure sur la convention angulaire employée dans les formules suivantes (où 180° désigne un repli complet et non un angle plat géométrique). Elle respecte la voix didactique du chapitre, ne contredit aucune autre partie du livre, n'introduit aucune référence interdite et utilise une notation LaTeX correcte. L'insertion s'intègre syntaxiquement et sémantiquement sans bouleverser la structure existante.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche remplace correctement la formule en ligne par une notation LaTeX hors texte conforme aux règles typographiques demandées. La formule R_min(180°) ≈ e est physiquement cohérente pour un pli à 180° (demi-circonférence de rayon e), respecte les unités et le contexte du chapitre, et ne contredit aucune autre partie du livre. Aucune référence n'est ajoutée, la voix et le plan sont préservés.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche respecte la consigne de formatage LaTeX hors texte ($$…$$) pour une formule isolée. La notation R_{\\min}(45^\\circ) \\approx \\frac{e}{3} est mathématiquement correcte, cohérente avec les formules précédentes du chapitre (même variable e, même opérateur d'approximation), et ne modifie ni le sens ni la voix du texte. Aucune référence inventée, aucune contradiction.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte sur le plan géométrique (ΔL = e·θ pour un pli circulaire d’épaisseur e), cohérente avec les repères angulaires déjà donnés dans le chapitre, et respecte la voix didactique du livre. Elle ne bouleverse pas le plan, n’introduit aucune référence inventée ni marque, et utilise correctement le LaTeX en ligne. L’insertion après la phrase indiquée est pertinente et ne contredit pas le contexte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche modifie la règle d'arrondi appliquée dans le chapitre sans justification technique ni demande du jury. Pour les épaisseurs de 10 mm et 20 mm, le texte arrondit au millimètre le plus proche (3,75 → 4 ; 7,5 → 8). Appliquer un arrondi systématique au millimètre supérieur uniquement pour la mousse de 30 mm brise la cohérence interne de la série et introduit une asymétrie méthodologique non expliquée. De plus, la valeur exacte 11,25 mm est déjà fournie ; l'arrondi à 11 mm est cohérent avec les précédents et suffisant comme repère d'atelier.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est cohérente avec la voix pédagogique et prudente du livre. Elle précise utilement la nature indicative des mesures sans ajouter de référence, sans bouleverser le plan ni contredire le contexte technique (compression, rayons, retraits). La formulation reste dans le registre de l'ouvrage et respecte les règles absolues.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une référence croisée explicite au chapitre 19 qui n'est pas demandée par la consigne et risque de contredire la règle interdisant d'ajouter des références non explicitement nommées. De plus, l'ajout de 'promis' modifie légèrement la voix neutre et technique du passage original sans nécessité factuelle.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée (simple insertion) : elle précise le statut épistémique de la smoothstep et de τ=t/T sans modifier la voix, le plan, les personnages ni la numérotation. Les notations LaTeX (3τ²−2τ³, τ=t/T, d₀, d₁, T) sont exactes et cohérentes avec le chapitre ; aucune référence, marque, artiste ou outil n'est inventé ; l'idée du geste non interrupteur reprend le propos déjà posé en ouverture sans le contredire.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur factuelle et mathématique. À τ=0,25, le déplacement effectué est de 0,48 m (1,88 − 1,40), tandis qu'à τ=0,75, la distance restante est bien de 0,48 m (4,50 − 4,02). La version originale exprimait correctement cette symétrie temporelle et spatiale du smoothstep (« autant qu'il lui en restait à faire, en sens inverse »). La proposition « autant qu'il en avait déjà parcouru à τ=0,25 » est numériquement vraie mais brise la logique pédagogique du texte qui insiste sur la symétrie dynamique du geste (ce qui reste = ce qui restait au point miroir), et non sur l'égalité entre distance parcourue tôt et distance restante tard. De plus, elle affaiblit la cohérence avec la phrase suivante « ce qu'il économise au départ, il le rend à l'arrivée », qui repose sur la comparaison des restes symétriques.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est cohérente : elle annonce exactement la plage de la section suivante (« Choisir T : de 0,4 seconde à 4 secondes »), reprend les notations déjà en place ($0,4$ seconde à $4$ secondes, virgule décimale, unités), et ne contredit pas le « environ $0,4$ seconde » du paragraphe suivant puisqu'elle précise explicitement qu'il s'agit d'une convention pratique et non d'un seuil physiologique absolu. Elle s'insère sans bouleverser le plan ni la voix du chapitre (registre sobre, tutoiement/vouvoiement du livre respecté, pas de référence inventée, pas de marque ni d'outil nommé).",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche est bonne sur la forme : « vers la 23e image » corrige la liaison fautive « à la image » et « passe à » convient au milieu de bascule (à 25 i/s, l’image 23 est bien le milieu des 45 images de l’exemple à 1,8 s, et 2,95 m correspond au point médian de 1,4 m à 4,5 m). En revanche, le texte proposé conserve « neuf centimètres » pour les dix dernières images, ce qui est incompatible avec cet exemple : avec un profil $6\\tau(1-\\tau)$ et $D\\approx 3,1$ m sur 45 images, les dix dernières images ($\\tau$ de 7/9 à 1) couvrent $92/729\\times 3,1\\approx 0,39$ m, soit trente-neuf centimètres. Les neuf centimètres correspondent plutôt aux dix dernières images d’un plan de 4 s (100 images), où le milieu serait l’image 50 et non la 23. Petite correction suffisante : remplacer « neuf » par « trente-neuf ».",
+  "texte_corrige": "Le repère le plus utile est celui du milieu : vers la $23$e image de notre exemple, la netteté passe à $2,95$ mètres. Les dix dernières images ne couvrent que trente-neuf centimètres.",
+  "modele": "qwen-3.7-max"
+ }
+]

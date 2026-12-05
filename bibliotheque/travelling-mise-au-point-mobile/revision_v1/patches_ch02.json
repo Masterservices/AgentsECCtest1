@@ -1,0 +1,27 @@
+{
+ "retouches": [
+  {
+   "id": "R1-2",
+   "type": "inserer_apres",
+   "ancre": "Tant que le disque reste en dessous d’un certain seuil, je lis la zone comme nette. Dès qu’il dépasse le seuil, je lis un flou. Le passage n’est donc pas une ligne nette, mais une bande de transition. C’est important pour la bascule : ce que je perçois n’est pas un basculement soudain du monde, mais une progressive redistribution des disques.",
+   "texte": "Schéma de la géométrie du cône de netteté : pour un point du sujet à une distance donnée, les rayons qui traversent l’ouverture convergent vers son image ; si cette image tombe avant ou après le capteur, la section du cône sur le capteur est un disque dont le diamètre — le cercle de confusion — augmente avec l’écart à la distance de mise au point et avec le diamètre de l’ouverture.",
+   "justification": "Ajout de la phrase-légende demandée (distance, ouverture, cercle de confusion). Aucune formule LaTeX n’est présente dans l’extrait du chapitre 2 : les formules citées par la consigne n’y figurent pas, donc il n’y a ni dimensions, ni signes, ni cas τ=0/τ=1 à corriger. Aucune référence nouvelle."
+  },
+  {
+   "id": "R1-11",
+   "type": "remplacer",
+   "ancre": "Un visage à 2,8 mètres reste à 2,8 mètres que vous tourniez à 24 mm, à 85 mm, à f/1,4 ou à f/11.",
+   "texte": "Un visage à 2,8 mètres reste à 2,8 mètres que vous tourniez à 24 mm, à 85 mm, à f/1.4 ou à f/11.",
+   "justification": "Harmonisation de l’ouverture en f/1.4, avec point décimal. Les distances et les autres valeurs conservent la virgule française."
+  },
+  {
+   "id": "R1-11",
+   "type": "remplacer",
+   "ancre": "Ouvrir — f/1,4, f/2, f/2,8 — rend la zone de tolérance mince.",
+   "texte": "Ouvrir — f/1.4, f/2, f/2.8 — rend la zone de tolérance mince.",
+   "justification": "Harmonisation des ouvertures en f/1.4 et f/2.8. Les durées explicites (1,5 s) restent dans l’intervalle 0,4–4 s. Le chapitre 2 ne cite pas de valeur numérique de cercle de confusion et le chapitre 12 n’est pas fourni : l’identité des valeurs ne peut donc pas être contrôlée ici, et je n’invente aucun chiffre."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "deepseek-v4.1-flash"
+}

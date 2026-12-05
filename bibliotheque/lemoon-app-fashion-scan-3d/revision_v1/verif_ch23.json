@@ -1,0 +1,26 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et cohérente : elle ne modifie que le premier paragraphe du chapitre 23, sans toucher à la numérotation, au plan, aux personnages ni aux recommandations fidèles au cadrage Lemoon. La reformulation « verdict technique absolu, mais par une mise en ordre » reste grammaticalement correcte et dans la voix du livre. L'ajout sur la boîte à outils réutilisable n'invente aucune référence, ne cite ni marque, ni artiste, ni outil d'IA, et ne contredit aucun autre chapitre (il précise seulement que les méthodes illustrées sur le cas Lemoon sont transposables, sans nier le cadrage spécifique du MVP). Aucune formule ni unité en jeu. Le registre français du livre est préservé.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "L'encadré est ciblé, explicatif et sans rupture : il reprend exactement les trois notions déjà mobilisées dans le paragraphe (boîte englobante, masque par instance, segmentation sémantique), sans contredire le propos — notamment l'insuffisance de la segmentation sémantique pour deux vêtements superposés. Même registre de langue, pas de marque, pas d'outil nommé, pas de référence bibliographique inventée, pas de formule LaTeX. Seul défaut : un artefact « <> » en tête du texte à insérer, à retirer.",
+  "texte_corrige": "**Encadré de contexte : Boîte englobante, masque et segmentation**\n> Pour les lecteurs non initiés à la vision par ordinateur, il est utile de distinguer trois niveaux de précision. La *boîte englobante* est un simple rectangle qui cadre l'objet. Le *masque par instance* épouse les contours exacts d'un vêtement précis, pixel par pixel. La *segmentation sémantique*, quant à elle, colore les pixels par catégorie, sans distinguer deux vêtements superposés. Dans le commerce de détail, le masque par instance est indispensable pour isoler un article spécifique en vue d'une extraction ou d'un essayage virtuel.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Encadré de contexte ciblé, inséré juste après le paragraphe sur GLB/glTF 2.0 : définition exacte du format pivot, en français et au registre du livre, sans référence inventée, sans marque ni outil d’IA, sans formule ni numérotation touchées, et sans contradiction avec le reste du chapitre ni du livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche est ciblée et n'ajoute ni référence, ni marque, ni formule : sur ces points elle est conforme. Mais les deux phrases ajoutées dérapent sur trois aspects. (1) Exactitude/portée : affirmer que la démarche « est universelle » est une généralisation non étayée — le chapitre montre une mécanique de décision situada (phases, seuils, rôles), pas une validité universelle ; le livre reste prudent sur les transpositions. (2) Cohérence et voix : « Les méthodes illustrées tout au long de cet ouvrage sont pensées pour être réutilisables » est un méta-commentaire promotionnel sur le livre entier, placé dans un paragraphe transversal de chapitre, juste avant les exercices ; cela sort du registre technique et direct du chapitre et préempte le propos d'une conclusion générale. (3) Style : « contextes mode et retail » introduit un anglicisme inutile là où le chapitre parle de fournisseurs, campagnes et personnalisation. Une correction légère suffit : conserver le paragraphe intact et n'ajouter qu'une phrase sobre de transposabilité, conditionnée à l'adaptation des seuils, des rôles et des phases.",
+  "texte_corrige": "Je souligne un point transversal : les phases ne sont pas étanches. Un apprentissage de la phase 2 peut modifier un choix de la phase 5. Un incident de la phase 3 peut imposer une contrainte nouvelle à la phase 4. Le registre de décisions et les conditions de révision sont précisément conçus pour absorber ces interactions sans perdre la cohérence. Cette mécanique n'est pas propre à Lemoon : documenter, recommander, puis laisser la décision humaine trancher se transpose à d'autres organisations de mode, à condition de réadapter les phases, les rôles et les seuils au contexte.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

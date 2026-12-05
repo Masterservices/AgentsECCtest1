@@ -1,0 +1,41 @@
+{
+ "retouches": [
+  {
+   "id": "R16.12",
+   "type": "inserer_apres",
+   "ancre": "Le point essentiel est que le split de test reste intact jusqu’au rapport final : on ne l’utilise pas pour choisir les hyperparamètres.",
+   "texte": "La taille de l’échantillon doit être justifiée par la finesse de lecture attendue, et non par un chiffre rond. Je fixe donc, avant annotation, un effectif minimal d’objets par classe et par strate de difficulté — par exemple par angle, occlusion et qualité vidéo —, ainsi qu’un nombre minimal de vidéos distinctes par strate. Si une strate n’atteint pas cet effectif, elle est signalée comme sous-dimensionnée et ses résultats ne sont pas agrégés sans mention explicite. Le protocole documente les effectifs, les exclusions et les règles d’agrégation pour que la comparaison entre deux exécutions reste honnête, sans transformer un écart observé en preuve statistique.",
+   "justification": "Complète la constitution du jeu de test par une règle de taille d’échantillon et d’agrégation, sans résultat chiffré nouveau."
+  },
+  {
+   "id": "R16.12",
+   "type": "inserer_apres",
+   "ancre": "Dans Fashion Scan, `mAP@0.50` peut suffire pour étudier la génération de candidats, mais `mAP@0.50:0.95` est nécessaire pour ne pas masquer les boîtes mal positionnées.",
+   "texte": "Pour que le calcul soit reproductible, le rapport doit figer les conventions d’appariement : ordre de tri des prédictions, traitement des ex æquo de score, règle d’affectation d’une prédiction à une seule vérité-terrain, gestion des annotations ignorées ou non observables, et définition exacte de la moyenne macro. Il doit aussi indiquer si les classes absentes du split de test sont exclues de la moyenne ou comptées avec une valeur convenue. Ces conventions sont plus importantes qu’elles n’en ont l’air : un changement d’ordre ou de règle sur les ex æquo peut modifier la mAP sans qu’aucun modèle n’ait changé.",
+   "justification": "Fige les conventions de calcul de la mAP et des moyennes pour rendre les scores comparables."
+  },
+  {
+   "id": "R16.12",
+   "type": "inserer_apres",
+   "ancre": "Une moyenne seule est trompeuse : quelques frames très lentes peuvent ruiner l’expérience sans trop peser sur la moyenne.",
+   "texte": "Les percentiles et le FPS doivent être calculés sur des échantillons bruts conservés, avec le nombre de frames, le nombre de répétitions et les règles d’exclusion affichés. Je distingue le démarrage à froid du régime stable, j’exclus explicitement l’échauffement du calcul principal, et je mesure chaque étape avec la même horloge et les mêmes points d’instrumentation. Le rapport publie la distribution complète — au minimum P50, P95, maximum et nombre de mesures — plutôt qu’un seul chiffre ; il précise aussi si le décodage, le réseau et l’affichage sont inclus ou exclus. Sans ces mentions, deux évaluations peuvent sembler comparables alors qu’elles ne mesurent pas la même chose.",
+   "justification": "Précise les conditions de mesure de la latence et du FPS, y compris les données brutes et les exclusions."
+  },
+  {
+   "id": "R16.12",
+   "type": "inserer_apres",
+   "ancre": "Je fige donc six éléments : le jeu de données, le modèle, la configuration, l’environnement, la graine aléatoire et la commande d’exécution.",
+   "texte": "Le matériel visé doit être décrit comme un profil reproductible, et non par un simple nom d’appareil : famille de processeur ARM64, quantité de mémoire, classe de GPU ou d’accélérateur, version du système, build de l’application et mode d’exécution local ou serveur. Pour chaque profil, je documente l’état thermique initial, le niveau de batterie et l’alimentation, les applications de fond, la luminosité et la fréquence d’affichage, ainsi que les conditions réseau lorsque l’inférence n’est pas entièrement locale. Un résultat obtenu sur un appareil chaud, en cours de charge ou en réseau dégradé n’est pas comparable à un résultat obtenu à froid : ces variables doivent figurer dans le rapport, et non être corrigées après coup.",
+   "justification": "Décrit le matériel visé et les conditions d’environnement nécessaires à la reproductibilité."
+  },
+  {
+   "id": "R16.12",
+   "type": "inserer_apres",
+   "ancre": "Il doit permettre à une revue de comprendre pourquoi un résultat est bon ou mauvais, et quels correctifs sont possibles.",
+   "texte": "Pour qu’une évaluation soit réutilisable, le rapport doit inclure une fiche de reproductibilité : commande exacte, empreintes du code, du modèle, du manifeste et de la configuration, profil matériel, taille de l’échantillon, conditions de mesure, exclusions et décisions de revue. Cette fiche permet de rejouer le benchmark sur une autre machine ou à une autre date sans confondre un changement de modèle avec un changement d’environnement. Elle doit aussi indiquer ce qui n’a pas été mesuré : une absence de mesure n’est pas un résultat nul.",
+   "justification": "Ajoute une fiche de reproductibilité au rapport pour que l’évaluation puisse être rejouée."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "deepseek-v4.1-flash"
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et fidèle : la formulation reste exacte (180° + 180° = 360°, angle plein), cohérente avec la suite du passage sur la fermeture angulaire, dans la même voix pédagogique du chapitre, sans référence nouvelle ni modification de plan, de personnages ou de numérotation. Le verbe « referment » prolonge d’ailleurs naturellement le titre « fermeture d’un angle plein ».",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une contradiction logique et géométrique avec le paragraphe suivant du texte original. Le texte source explique correctement que deux demi-cercles (180° + 180°) forment un angle plein de 360° dans le plan, et que c'est précisément cette saturation angulaire qui force le volume. La retouche affirme à tort qu'il y a un « déficit angulaire » (somme < 360°) aux points de jonction des arcs, ce qui est faux pour l'assemblage bord à bord de deux demi-cercles identiques décrit dans l'expérience. Le déficit angulaire ne s'applique ici qu'aux pôles (extrémités du diamètre), comme le précise justement le paragraphe suivant non modifié. Accepter cette retouche créerait une incohérence majeure au sein de la même section explicative.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptée car elle corrige une imprécision géométrique majeure du texte original (qui attribuait à tort une courbure de Gauss positive au tissu plat avant assemblage) tout en respectant la voix pédagogique et le plan du chapitre. La formulation proposée distingue correctement la courbure intrinsèque nulle du tissu plan ($K=0$) de la courbure singulière concentrée créée par le déficit angulaire lors de l'assemblage. Les notations LaTeX sont correctes et aucune référence externe n'est inventée. La cohérence avec les expériences 9 à 12 et la suite du texte (sur la résistance à l'aplatissement) est préservée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une erreur conceptuelle majeure du texte original : les pièces planes assemblées ont une courbure de Gauss intrinsèque nulle partout (sauf singularités aux coutures), et non 1/R² au pôle. La reformulation distingue correctement la sphère modèle (référence géométrique) de la pièce cousue réelle, tout en conservant la voix pédagogique et le plan du chapitre. Aucune référence inventée, pas de marque, formules LaTeX correctes, et cohérence maintenue avec le reste du livre qui traite des volumes par assemblage de panneaux plans.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptée car elle corrige une imprécision géométrique majeure de la version originale. Dans un assemblage de deux demi-cercles plans cousus bord à bord, la courbure de Gauss est nulle partout sur les panneaux (qui restent intrinsèquement plats) et singulière (concentrée) le long de la couture ou aux pôles selon l'interprétation discrète. Dire que la signature est une 'courbure positive concentrée aux coutures' tout en précisant que 'le tissu reste plat entre elles' est mathématiquement rigoureux pour ce contexte de couture et pédagogiquement plus clair pour le lecteur. La reformulation respecte la voix, le plan et ne contredit aucune autre partie du livre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptée car elle corrige une imprécision conceptuelle majeure du texte original : la courbure de Gauss d'un tissu plan assemblé est nulle partout sauf aux points singuliers (coutures/sommets), où elle se manifeste comme un déficit angulaire. Dire que la courbure 'n'est pas uniforme' le long d'un arc de cercle parfait était mathématiquement incorrect dans ce contexte. La reformulation en termes de 'déficit angulaire' et de 'rayon du modèle sphérique associé' est rigoureuse, cohérente avec la définition donnée plus haut dans le chapitre, et respecte parfaitement la voix et les contraintes (pas de nouvelle référence, LaTeX correct).",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptée. Elle corrige une imprécision géométrique majeure de la version originale (qui attribuait à tort une courbure positive uniforme au tore) en introduisant la notion essentielle de déficit angulaire localisé et la distinction K=0 entre les coutures. Le format LaTeX $360^\\circ$ est correct. La mention du tore avec changement de signe est cohérente avec la suite annoncée du livre et mathématiquement exacte. Aucune référence inventée, voix respectée, pas de bouleversement structurel.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur mathématique et conceptuelle majeure. La courbure (gaussienne ou moyenne) d'une sphère de rayon R est proportionnelle à 1/R² uniquement pour la courbure gaussienne K=1/R², mais le tableau affiche des valeurs comme 1/10²=0,01 cm⁻¹ avec une unité en cm⁻¹ (inverse d'une longueur), ce qui correspond à une courbure moyenne ou géodésique (1/R), et non à 1/R² (qui serait en cm⁻²). De plus, affirmer que les pièces restent plates (K=0) contredit l'expérience décrite (formes à double courbure, mousse comprimée) et le contexte du chapitre qui traite précisément de la mise en volume par assemblage de panneaux courbes. Enfin, la notation $1/R^2$ n'est pas cohérente avec les unités du tableau existant.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche remplace le terme exact « courbure de Gauss » — qui est précisément ce qui interdit d'aplatir la surface sans la détruire (propriété intrinsèque) — par une formulation vague et géométriquement inexacte : la courbure n'est pas « concentrée aux coutures », elle est répartie sur la surface cousue. Le contexte suivant (« on ne peut plus la remettre à plat sans la détruire ») valide l'original et contredit la variante. La retouche appauvrit la leçon sans corriger d'erreur.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur factuelle et géométrique majeure. Le texte original annonce le chapitre suivant où un cercle est associé à une bande droite pour former un cylindre (récipient). Or, la courbure de Gauss d'un cylindre est bien nulle (surface développable), mais la phrase modifiée affirme que « la courbure de Gauss restera nulle sur le tissu à plat », ce qui est une tautologie triviale (tout tissu plan a une courbure nulle) et ne décrit pas la forme du récipient obtenu. De plus, cela rompt la logique pédagogique du paragraphe qui oppose la boule (courbure positive) au récipient cylindrique (courbure nulle). La version originale était correcte dans son intention de transition vers le cylindre, mais contenait une imprécision : c'est le récipient (cylindre) qui aura une courbure nulle, pas le tissu à plat. Cependant, remplacer « positive » par « nulle sur le tissu à plat » ne corrige pas cette nuance et affaiblit le propos.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]
