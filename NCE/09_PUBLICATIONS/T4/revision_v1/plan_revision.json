@@ -1,0 +1,265 @@
+{
+ "decisions": [
+  {
+   "id": "R1.1",
+   "decision": "appliquer",
+   "chapitres": [
+    13
+   ],
+   "consigne": "Dans la preuve « tout automate fini à q états se réalise par un réseau récurrent à seuil », l'encodage un-parmi-q ne permet pas à une seule porte par état de réaliser une transition arbitraire δ : Q × Σ → Q. Introduire explicitement une couche intermédiaire de portes ET (fan-in 2) qui sélectionne la transition (état courant, symbole lu), puis une couche OU par état cible qui agrège les transitions entrantes. Décompter les neurones de calcul ajoutés et mettre à jour la taille annoncée : O(q) reste valable mais la constante et la profondeur par pas doivent être corrigées. Vérifier la table de vérité sur un automate à 3 états et alphabet binaire donné en exemple.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1.2",
+   "decision": "appliquer",
+   "chapitres": [
+    9
+   ],
+   "consigne": "Remplacer toute occurrence de « gradient infini » à propos de la fonction seuil par « gradient nul presque partout et non défini au point de seuil ». Dans la discussion sur la nécessité des activations continues, reformuler : les activations continues (sigmoïde, ReLU) sont suffisantes pour la différentiabilité requise par la rétropropagation ; elles ne sont pas strictement nécessaires au calcul booléen exact (cf. Chapitre 2), mais elles le deviennent dès qu'on exige un gradient utilisable en tout point d'un domaine continu. Ne pas modifier les preuves existantes, seulement la phrase de motivation et la note de bas de section.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1.3",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "L'audit de l'ensemble des étiquettes PROUVÉ/CONNU et des affirmations historiques porte sur les seize chapitres ; il ne peut être limité à deux chapitres sans perdre sa cohérence. De plus, vérifier chaque affirmation historique (McCulloch-Pitts, Rosenblatt, Minsky-Papert, etc.) exige un travail de source primaire qui dépasse la retouche locale.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.4",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Le registre des statuts (PROUVÉ, CONNU, EXPÉRIMENTAL, CONJECTURE, RÉFUTÉ, OUVERT) est la colonne vertébrale méthodologique du livre, définie au Chapitre 1 et appliquée dans chaque chapitre. Alléger ou supprimer ces marqueurs modifierait la voix, le contrat de lecture et le public du livre, ce qui équivaut à un changement de plan et d'audience.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.5",
+   "decision": "appliquer",
+   "chapitres": [
+    6
+   ],
+   "consigne": "Reprendre l'exemple numérique en virgule flottante de la section « Marge et arrondi » : vérifier que les valeurs décimales affichées sont cohérentes avec la représentation binaire à p bits déclarée (mantisse, exposant, arrondi au plus proche). Corriger toute incohérence de chiffre significatif ou de seuil arrondi. L'exemple doit rester sur des entiers ou des dyadiques simples pour éviter toute ambiguïté de représentation.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1.6",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Ancrer « chaque partie » dans des exemples concrets accessibles touche les seize chapitres et modifie l'équilibre entre densité formelle et vulgarisation sur l'ensemble du livre. Une telle réécriture transversale dépasse la retouche locale à deux chapitres.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.7",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1.6 : ajouter des exemples concrets en début de chaque partie.",
+   "doublon_de": "R1.6"
+  },
+  {
+   "id": "R1.8",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même idée que R1.4 : alléger l'appareil de preuves pour le lecteur non spécialiste.",
+   "doublon_de": "R1.4"
+  },
+  {
+   "id": "R1.9",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1.5 : vérifier et uniformiser les exemples de précision flottante.",
+   "doublon_de": "R1.5"
+  },
+  {
+   "id": "R1.10",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même idée que R1.4 : déplacer les preuves hors du fil du texte pour alléger la lecture. Le plan du livre intègre les preuves complètes dans le corps du texte ; les déplacer en annexe modifierait la structure.",
+   "doublon_de": "R1.4"
+  },
+  {
+   "id": "R1.11",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1.6 : ancrer dans des exemples concrets et actuels. Par ailleurs, la consigne mentionne des noms d'outils d'IA (LLM), ce que les règles du tome interdisent.",
+   "doublon_de": "R1.6"
+  },
+  {
+   "id": "R1.12",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Réécrire l'annonce et l'introduction pour un « lecteur grand public » modifie le public cible et la promesse du livre, qui s'adresse à un lecteur acceptant des preuves formelles et un registre de statuts. Cela équivaut à changer l'audience et le plan.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1.13",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même idée que R1.12 : clarifier les apports pour un non-spécialiste dès l'introduction.",
+   "doublon_de": "R1.12"
+  },
+  {
+   "id": "R1.14",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même idée que R1.12 : alléger le ton académique et rendre le livre autonome.",
+   "doublon_de": "R1.12"
+  },
+  {
+   "id": "R1.15",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Repositionner le livre sur le « marché ML grand public » implique de changer l'audience, le niveau de formalisation et la promesse éditoriale, ce qui contredit le plan existant et le registre des statuts.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.1",
+   "decision": "appliquer",
+   "chapitres": [
+    10
+   ],
+   "consigne": "Dans la section « Énoncés », rédiger l'énoncé complet de Cybenko 1989 (densité dans C(K) pour toute sigmoïde continue non polynomiale, K compact de R^n) et celui de Hornik, Stinchcombe et White 1989 (cadre général, couche cachée unique, fonction d'activation squashing) en précisant les hypothèses : compacité, continuité, mesure. Dans la section « Idée de la preuve », ajouter une esquisse structurée en trois étapes (séparation par un fonctionnel linéaire, contradiction par mesure orthogonale, conclusion par densité) sans reproduire la démonstration intégrale, conformément au choix éditorial déclaré (« ce que nous ne reproduisons pas »). Ne pas ajouter de référence nouvelle.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16.2",
+   "decision": "appliquer",
+   "chapitres": [
+    14,
+    15
+   ],
+   "consigne": "Au Chapitre 14, après le lemme d'effondrement (PROUVÉ), ajouter un corollaire explicite : un transformer à précision p bits, L couches et largeur d se simule par un circuit à seuil de profondeur O(L) et de taille polynomiale en d et 2^p ; énoncer la contraposée : à profondeur et largeur fixées, une précision non bornée est nécessaire pour la Turing-complétude. Au Chapitre 15, dans la section « Le contraste des deux régimes », rédiger une preuve courte (PROUVÉ) que, à précision logarithmique en la longueur d'entrée, l'attention se ramène à un comptage arrondi donc à une porte à seuil de fan-in borné, en citant le mécanisme déjà décrit. Ne pas introduire de référence nouvelle ; s'appuyer sur Merrill et Sabharwal 2023 et Pérez, Marinković et Barceló 2019 déjà présents.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16.3",
+   "decision": "appliquer",
+   "chapitres": [
+    3,
+    13
+   ],
+   "consigne": "En fin de Chapitre 3, ajouter trois exercices gradués : (a) compiler un circuit de 4 portes (ET, OU, NON, XOR) en neurones à seuil via L-03 et vérifier la table de vérité ; (b) compiler un additionneur 2 bits et compter neurones, profondeur, magnitude des poids ; (c) déplier un petit graphe partagé en arbre et comparer la taille. En fin de Chapitre 13, ajouter deux exercices : (a) réaliser l'automate fini à 3 états qui accepte les mots se terminant par « 01 » en réseau récurrent à seuil, en exhibant les poids ; (b) dérouler ce réseau sur T = 4 pas et compter la taille du réseau sans boucle. Donner les réponses sous forme de tables de vérité ou de schémas, sans démonstration rédigée.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16.4",
+   "decision": "appliquer",
+   "chapitres": [
+    9,
+    6
+   ],
+   "consigne": "Au Chapitre 9 : (a) supprimer ou corriger toute mention de « dérivée distributionnelle » du seuil si elle est fautive ; rappeler que la dérivée usuelle de x ↦ [x ≥ 0] est 0 presque partout et n'existe pas en 0, sans invoquer la théorie des distributions sauf si la formule est exacte ; (b) dans la preuve ReLU calcule le seuil, expliciter que la condition est « s entier » et que la marge entre les deux cas (s ≤ 0 et s ≥ 1) est exactement 1 ; remplacer « sommes entières » par « marge d'au moins 1 entre valeurs entières consécutives » si l'ambiguïté existe. Au Chapitre 6 : dans la section « Marge et arrondi », expliciter l'hypothèse de précision (p bits, arrondi au plus proche) avant chaque inégalité et distinguer marge absolue et marge relative.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16.5",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "La remarque demande d'ajouter des références primaires (Werbos, Maass, Parberry, Anthony & Bartlett, Hahn, etc.) sans fournir pour chacune l'année et le titre exact. La règle du tome interdit d'ajouter une référence bibliographique que si le jury la nomme explicitement (auteur + année) et que l'éditeur est certain du titre exact. En l'état, cette condition n'est pas remplie pour la majorité des auteurs cités.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.6",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même correction que R1.1 sur la preuve automate → réseau récurrent. La demande de distinguer taille en unités, connexions et bits de poids est intégrée à la consigne de R1.1 (décompter les neurones de calcul ajoutés).",
+   "doublon_de": "R1.1"
+  },
+  {
+   "id": "R16.7",
+   "decision": "appliquer",
+   "chapitres": [
+    6
+   ],
+   "consigne": "Dans la section « Marge et arrondi » du Chapitre 6, ajouter un paragraphe (une demi-page au plus) qui explique qualitativement comment l'arithmétique flottante à précision finie (mantisse de p bits, exposant borné) interagit avec la marge : si la marge est inférieure à un ulp à l'échelle des poids, l'arrondi peut inverser la décision. Donner un contre-exemple numérique sur 4 bits de mantisse. Ne pas modifier les preuves existantes en poids entiers ; ce paragraphe est une note de mise en garde, pas une nouvelle preuve.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16.8",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "La remarque demande de mentionner des « résultats récents sur l'expressivité des transformers au-delà des automates finis » sans nommer précisément les références (auteur + année + titre). Ajouter ces résultats exigerait des recherches nouvelles et des références non fournies, ce que les règles du tome interdisent.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.9",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R16.3 : ajouter des exercices corrigés.",
+   "doublon_de": "R16.3"
+  },
+  {
+   "id": "R16.10",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R16.5 : étoffer la bibliographie avec des références primaires et un ouvrage de synthèse. Les mêmes restrictions s'appliquent.",
+   "doublon_de": "R16.5"
+  },
+  {
+   "id": "R16.11",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Joindre une citation précise (page ou théorème) à chaque affirmation CONNU du livre implique de vérifier et d'annoter des dizaines de passages répartis sur les seize chapitres. Ce travail transversal ne peut être circonscrit à deux chapitres sans perdre sa systématique.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.12",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "La demande combine une relecture de toutes les constantes et hypothèses d'entrée du livre (vérification contre les sources citées) et l'ajout d'une section « limites/ouvertures » par partie. La première tâche est un audit global ; la seconde ajoute une structure répétitive dans les seize chapitres, ce qui modifie le plan.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.13",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R16.3 : exercices guidés de traduction entre modèles.",
+   "doublon_de": "R16.3"
+  },
+  {
+   "id": "R16.14",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Le Chapitre 16 contient déjà « Le registre des traductions » qui récapitule, pour chaque paire de modèles, les ressources conservées, perdues et déplacées sur les sept colonnes. Ajouter un chapitre supplémentaire de synthèse visuelle modifierait le plan en seize chapitres et le budget de 220 pages déclaré au Chapitre 1.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16.15",
+   "decision": "appliquer",
+   "chapitres": [
+    1
+   ],
+   "consigne": "Dans la section « Conventions du tome » du Chapitre 1, ajouter un paragraphe « Prérequis » (cinq à huit lignes) qui liste explicitement : logique booléenne (tables de vérité, formes normales), notions élémentaires de complexité (taille et profondeur d'un circuit, classes P et NP mentionnées sans définition approfondie), arithmétique entière et notation binaire, et lecture de formules quantifiées. Indiquer que les preuves complètes fournissent tous les détails nécessaires et qu'aucun résultat de ces domaines n'est utilisé sans être rappelé ou démontré.",
+   "raison": null,
+   "doublon_de": null
+  }
+ ]
+}
