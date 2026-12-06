@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Exercice 1 — Trente secondes sur le souffle de l'acteur",
+   "corrige": "## Exercice 1 — Trente secondes sur le souffle de l'acteur\n\n### 1. Données et conversions de base\n\nOn reprend strictement les valeurs de l'énoncé et du chapitre :\n\n- Focale centrale : $f_0 = 85\\,\\text{mm}$\n- Amplitude : $\\Delta f = \\pm 6\\,\\text{mm}$, donc fenêtre $[79\\,;\\,91]\\,\\text{mm}$\n- Amplitude relative : $\\dfrac{6}{85} \\approx 0{,}071 = 7{,}1\\,\\%$, bien dans la bande de 5 à 12 % recommandée par le chapitre pour un plan rapproché.\n- Fréquence : $f = 0{,}25\\,\\text{Hz}$\n- Période (cycle complet aller-retour) : $T = \\dfrac{1}{f} = \\dfrac{1}{0{,}25} = 4\\,\\text{s}$\n- Durée du plan : $30\\,\\text{s}$, soit $N = \\dfrac{30}{4} = 7{,}5$ cycles.\n\n### 2. Cycle respiratoire de l'acteur et unisson de période\n\nL'acteur effectue : inspiration de $2\\,\\text{s}$ + expiration de $2\\,\\text{s}$. Son **cycle respiratoire complet** vaut donc $2 + 2 = 4\\,\\text{s}$.\n\nOn constate que le cycle respiratoire de l'acteur ($4\\,\\text{s}$) est **exactement égal** à la période $T$ de la pulsation optique ($4\\,\\text{s}$). Il y a unisson de période : un cycle de focale = un cycle de souffle.\n\nAttention à la terminologie du chapitre : le mot **battement** y désigne le demi-cycle ($T/2 = 2\\,\\text{s}$), c'est-à-dire une phase (inspiration seule ou expiration seule). Le « battement » de $2\\,\\text{s}$ n'est donc pas le cycle respiratoire complet, il n'en est que la moitié. L'unisson porte bien sur $T = 4\\,\\text{s}$, pas sur $T/2$.\n\n### 3. Décalage de phase : position des pics et des creux\n\nLe chapitre recommande un retard de la caméra sur le souffle de l'acteur de 100 à 200 ms. L'énoncé fixe $\\tau = 150\\,\\text{ms} = 0{,}15\\,\\text{s}$.\n\nAvec la **convention A** (inspiration = zoom avant) :\n\n- L'acteur commence une inspiration à $t = 0\\,\\text{s}$ ; elle se termine à $t = 2\\,\\text{s}$.\n- L'expiration se termine à $t = 4\\,\\text{s}$, puis le cycle recommence.\n- La caméra étant en retard de $0{,}15\\,\\text{s}$, **le pic de focale (fin d'inspiration, $f_{\\max} = 91\\,\\text{mm}$) arrive à $t = 2{,}15\\,\\text{s}$**, et **le creux (fin d'expiration, $f_{\\min} = 79\\,\\text{mm}$) arrive à $t = 4{,}15\\,\\text{s}$**, puis $6{,}15\\,\\text{s}$, $8{,}15\\,\\text{s}$, etc.\n\nLa formule exacte de la focale en fonction du temps est une sinusoïde décalée :\n\n$$f(t) = 85 - 6\\,\\cos\\!\\left(\\frac{2\\pi}{4}(t - 0{,}15)\\right) = 85 - 6\\,\\cos\\!\\left(\\frac{\\pi}{2}(t - 0{,}15)\\right)$$\n\nVérification :\n- $t = 0{,}15\\,\\text{s}$ : $\\cos(0) = 1 \\Rightarrow f = 85 - 6 = 79\\,\\text{mm}$ (creux) ✓\n- $t = 2{,}15\\,\\text{s}$ : $\\cos(\\pi) = -1 \\Rightarrow f = 85 + 6 = 91\\,\\text{mm}$ (pic) ✓\n- $t = 4{,}15\\,\\text{s}$ : $\\cos(2\\pi) = 1 \\Rightarrow f = 79\\,\\text{mm}$ (creux) ✓\n\nLe pic de focale ne se produit donc **ni au milieu de l'inspiration** (ce serait $t = 1\\,\\text{s}$), **ni à $1{,}15\\,\\text{s}$** : il se produit bien **à la fin de l'inspiration, décalée de $0{,}15\\,\\text{s}$**, c'est-à-dire à $2{,}15\\,\\text{s}$. Toute formulation du type « la focale cadre exactement la fin du souffle » sans mention du retard de $150\\,\\text{ms}$ est incorrecte.\n\n### 4. Perception : pourquoi « après huit secondes, c'est normal »\n\nLe chapitre énonce deux règles :\n\n- une pulsation ne « prend » que si elle a le temps de se répéter **au moins trois fois** ;\n- en dessous de huit secondes, mieux vaut renoncer à la pulsation.\n\nÀ $0{,}25\\,\\text{Hz}$, trois cycles durent $3 \\times 4 = 12\\,\\text{s}$. Il est donc parfaitement normal que le spectateur (et l'opérateur au visionnage) ne perçoive consciemment la pulsation qu'entre $8\\,\\text{s}$ et $12\\,\\text{s}$ : avant, le motif n'est pas encore installé. Ce délai est une propriété structurelle du procédé, pas un défaut.\n\n### 5. Si on ne perçoit jamais : attention à ne pas sortir de la bande\n\nL'énoncé propose de « doubler l'amplitude, pas la fréquence ». Si l'on passe de $\\pm 6\\,\\text{mm}$ à $\\pm 12\\,\\text{mm}$ sur $85\\,\\text{mm}$ :\n\n$$\\frac{12}{85} \\approx 0{,}141 = 14{,}1\\,\\%$$\n\nOr la bande visée par le chapitre est **5 à 12 %**. À 14 %, on sort de la respiration optique pour entrer dans un véritable travelling optique aller-retour — l'arrière-plan commence à « multiplier » le décor derrière l'acteur, comme le chapitre le met en garde. Avant de doubler l'amplitude, il faut donc :\n\n1. vérifier d'abord que la courbe est bien sinusoïdale (et non cubique, qui « claque ») ;\n2. vérifier qu'on ne confond pas cycle et battement (erreur fréquente du chapitre) ;\n3. si vraiment il faut monter, viser d'abord $\\pm 9\\,\\text{mm}$ ($\\approx 10{,}6\\,\\%$) plutôt que $\\pm 12\\,\\text{mm}$ ;\n4. ne **pas** augmenter la fréquence : à $0{,}25\\,\\text{Hz}$ on est dans le registre « calme mais habité » ; monter à $0{,}5\\,\\text{Hz}$ changerait radicalement l'état (on passerait à un personnage au bord de la trépidation, registre « traqué ») et trahirait l'intention.\n\n### 6. Les deux conventions : oppression vs apaisement\n\nLe chapitre tranche explicitement :\n\n- **Convention A — inspiration = zoom avant** : « l'air ne suffit pas, le regard se resserre malgré lui ». Émotion produite : **oppression**, intériorité anxieuse, resserrement.\n- **Convention B — inspiration = zoom arrière** : « l'expiration ouvre le cadre, et le personnage réintègre la pièce ». Émotion produite : **apaisement**, ouverture, réintégration du monde.\n\nLes deux prises ne sont donc **pas interchangeables** : elles racontent deux états intérieurs opposés. Le chapitre recommande de les conserver toutes deux et de les choisir en fonction de l'état du personnage, non par essai-erreur au montage.\n\n### 7. Résultat final attendu\n\n- $7{,}5$ cycles sinusoïdaux sur $30\\,\\text{s}$, dans la fenêtre $[79\\,;\\,91]\\,\\text{mm}$.\n- Pics de focale à $t = 2{,}15\\,;\\, 6{,}15\\,;\\, 10{,}15\\,;\\, 14{,}15\\,;\\, 18{,}15\\,;\\, 22{,}15\\,;\\, 26{,}15\\,\\text{s}$.\n- Creux à $t = 0{,}15\\,;\\, 4{,}15\\,;\\, 8{,}15\\,;\\, 12{,}15\\,;\\, 16{,}15\\,;\\, 20{,}15\\,;\\, 24{,}15\\,;\\, 28{,}15\\,\\text{s}$.\n- Perception consciente entre $8$ et $12\\,\\text{s}$.\n- Prise A = oppression ; prise B = apaisement.\n- Si invisibilité persistante : augmenter prudemment l'amplitude sans dépasser $\\approx 10\\,\\%$ (soit $\\pm 8{,}5\\,\\text{mm}$ sur $85\\,\\text{mm}$), et surtout ne pas toucher à la fréquence.",
+   "valide": true,
+   "erreurs": "Aucune erreur de calcul ni de raisonnement détectée (6/85≈7,1 %, T=4 s, 7,5 cycles, pics/creux exacts, 12/85≈14,1 % hors bande 5–12 %, 9/85≈10,6 %). Réserve mineure : le « retard de 100 à 200 ms » et les citations sur les conventions A/B sont attribués au chapitre mais absents de l'extrait fourni (section tronquée) — à vérifier sur le chapitre complet ; §4 mélange légèrement la règle des 3 cycles (12 s) et le seuil de 8 s (qui correspond en fait à 2 cycles, cf. « il le reconnaît en deux cycles »).",
+   "controles": [
+    {
+     "expression": "6/85*100",
+     "valeur": "7.1",
+     "ok": true,
+     "calcule": "7.05882"
+    },
+    {
+     "expression": "1/0.25",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "30/4",
+     "valeur": "7.5",
+     "ok": true,
+     "calcule": "7.5"
+    },
+    {
+     "expression": "12/85*100",
+     "valeur": "14.1",
+     "ok": true,
+     "calcule": "14.1176"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Vidéo IA : prompt de zoom pulsé et contrôle de régularité",
+   "corrige": "## Corrigé détaillé — Exercice 2\n\n### 1. Analyse du prompt — pourquoi chaque mot compte\n\nLe prompt proposé se décompose en sept contraintes indépendantes, chacune adressant un défaut connu des modèles de génération vidéo :\n\n| Fragment du prompt | Contrainte adressée | Défaut évité |\n|---|---|---|\n| « plan rapproché, visage immobile au centre » | Sujet et cadre fixes | Recadrage automatique, travelling caché |\n| « zoom avant et arrière très léger et continu » | Type de mouvement | Zoom brusque, saccades |\n| « oscillation régulière d'environ trois secondes par cycle aller-retour » | Période explicite | Dérive de fréquence |\n| « amplitude faible » | Échelle du mouvement | Zoom complet déguisé en pulsation |\n| « sujet parfaitement stable » | Sujet | Micro-mouvements du visage interprétés comme du jeu |\n| « pas de travelling, pas de recadrage » | Négation de mouvements parasites | Compensation automatique du cadre |\n| « arrière-plan qui se resserre et se détend doucement » | Signature optique du zoom | Flou constant qui trahirait un simple recadrage numérique |\n\nLa **négation ajoutée** (« pas de battement de paupières exagéré, pas de tremblement de caméra, pas de changement de taille cumulé d'un cycle à l'autre ») cible trois artefacts spécifiques : le *blink* amplifié par le modèle, le *shaky cam* involontaire, et surtout la **dérive d'amplitude** — ce défaut où le modèle interprète la pulsation comme un zoom avant progressif entrecoupé de « ratés ».\n\n### 2. Valeurs théoriques attendues sur la vidéo générée\n\n- **Durée totale** : $t_{\\text{tot}} = 12\\ \\text{s}$.\n- **Période** : $T = 3\\ \\text{s}$, donc fréquence $f_p = \\dfrac{1}{3} \\approx 0{,}333\\ \\text{Hz}$, dans la plage du chapitre (0,2 à 0,5 Hz).\n- **Nombre de cycles** : $N = \\dfrac{12}{3} = 4$ cycles complets.\n- **Amplitude relative** : non précisée dans le prompt, mais « faible » suggère 5 à 10 % de la focale apparente.\n\n### 3. Protocole de mesure — la démarche attendue\n\nOn ne se fie **jamais** à l'impression visuelle : l'œil humain est très mauvais pour juger de la régularité d'une oscillation lente. Voici la démarche.\n\n**Étape 1 — Échantillonnage.** Exportez la vidéo et relevez une image toutes les dix images. Si la cadence est $c$ images par seconde, l'intervalle temporel entre deux mesures est :\n\n$$\\Delta t = \\dfrac{10}{c}.$$\n\nÀ $c = 24\\ \\text{fps}$, $\\Delta t \\approx 0{,}417\\ \\text{s}$, ce qui donne environ 7 points par cycle de 3 s — suffisant pour reconstituer une sinusoïde. À $c = 25\\ \\text{fps}$, $\\Delta t = 0{,}4\\ \\text{s}$, soit 7,5 points par cycle.\n\n**Étape 2 — Mesure d'un repère fixe.** Choisissez un repère anatomique ou architectural **dans le plan du sujet** : largeur d'un œil, distance entre les deux pupilles, hauteur d'une oreille, montant d'une fenêtre dans le même plan que le visage. Mesurez cette distance en pixels sur chaque image échantillonnée. Notez $m_k$ la mesure à l'image $k$.\n\n**Étape 3 — Courbe.** Reportez $m_k$ en fonction du temps $t_k = k \\cdot \\Delta t$. Vous devez obtenir une courbe de la forme :\n\n$$m(t) = m_0 + A \\cdot \\sin\\!\\left(\\dfrac{2\\pi}{T}\\,t + \\varphi\\right)$$\n\navec :\n- $m_0$ : valeur moyenne du repère (largeur moyenne de l'œil, par exemple),\n- $A$ : amplitude en pixels,\n- $T = 3\\ \\text{s}$ : période,\n- $\\varphi$ : phase à l'origine.\n\n### 4. Critères de réussite — ce qu'on doit observer\n\nUne vidéo acceptable satisfait **simultanément** les quatre critères suivants :\n\n1. **Amplitude constante d'un cycle à l'autre** : si on note $A_1$ l'amplitude du cycle 1 et $A_4$ celle du cycle 4, on doit avoir\n\n$$\\dfrac{|A_4 - A_1|}{A_1} \\leq 0{,}10.$$\n\nAu-delà de 10 % de dérive, la pulsation est ratée.\n\n2. **Période constante** : les quatre pics successifs doivent être espacés de $T = 3\\ \\text{s}$ à $\\pm 0{,}1\\ \\text{s}$ près.\n\n3. **Pas de dérive de la moyenne** : $m_0$ doit rester stable. Si la moyenne monte d'un cycle à l'autre, c'est que le modèle a ajouté un zoom avant progressif par-dessus la pulsation.\n\n4. **Courbe lisse** : pas de « marche » ni de plateau aux extrémités. Une courbe en trapèze ou en dents de scie trahit une interpolation linéaire ou cubique — on veut une sinusoïde.\n\n### 5. Diagnostic des échecs et corrections\n\n**Cas A — La courbe « monte » d'un cycle sur l'autre.** Le modèle a interprété la pulsation comme un zoom avant avec ratés de retour. Correction du prompt : ajouter explicitement **« retour exact à la taille de départ à chaque cycle »** ou **« oscillation strictement périodique sans accumulation »**. Régénérer.\n\n**Cas B — Courbe irrégulière mais sans dérive.** Le modèle a produit une pulsation de période variable. C'est souvent une affaire de tirage aléatoire. Correction : **changer de graine** (*seed*) et régénérer. La régularité mécanique est rarement obtenue du premier coup.\n\n**Cas C — Amplitude quasi nulle.** Le modèle a ignoré la contrainte « oscillation ». Correction : remplacer « amplitude faible » par une estimation chiffrée, par exemple **« variation de taille du visage de ±6 % autour de la valeur initiale »**.\n\n**Cas D — Tremblement superposé.** Un *shaky cam* haute fréquence se superpose à la pulsation. Correction : renforcer la négation — **« caméra parfaitement fixe sur trépied, aucun mouvement de caméra, aucune vibration »**.\n\n**Cas E — Sujet qui bouge.** L'acteur généré cligne, sourit, tourne la tête. Correction : ajouter **« visage parfaitement immobile, aucune expression changeante, yeux ouverts et fixes »**.\n\n### 6. Résultat final attendu\n\nUne vidéo de 12 secondes dont la courbe de mesure présente :\n- **4 cycles** de période $T = 3 \\pm 0{,}1\\ \\text{s}$,\n- une amplitude relative stable à $\\pm 10\\ \\%$ près sur toute la durée,\n- une forme sinusoïdale lisse,\n- aucune dérive de la moyenne,\n- aucun mouvement parasite du sujet ni de la caméra.\n\nSi vous obtenez cela, votre prompt est validé et réutilisable. Sinon, itérer en modifiant **une seule contrainte à la fois** pour identifier celle que le modèle n'a pas comprise.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1/3",
+     "valeur": "0.333",
+     "ok": true,
+     "calcule": "0.333333"
+    },
+    {
+     "expression": "12/3",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "10/24",
+     "valeur": "0.417",
+     "ok": true,
+     "calcule": "0.416667"
+    },
+    {
+     "expression": "10/25",
+     "valeur": "0.4",
+     "ok": true,
+     "calcule": "0.4"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Exercice 3 — Pulsation optique contre pulsation de luminosité",
+   "corrige": "## Exercice 3 — Pulsation optique contre pulsation de luminosité\n\n### 1. Paramètres communs aux trois prises\n\n- Durée du plan : $20\\,\\text{s}$\n- Fréquence : $f = 0{,}25\\,\\text{Hz}$ (dans la plage $0{,}2$–$0{,}5\\,\\text{Hz}$ du chapitre)\n- Période : $T = \\dfrac{1}{0{,}25} = 4\\,\\text{s}$\n- Nombre de cycles : $N = \\dfrac{20}{4} = 5$ cycles complets.\n\nLa fréquence est fixée à $0{,}25\\,\\text{Hz}$ pour **les trois prises** A, B et C. Elle ne peut donc pas être invoquée comme cause d'un échec de l'exercice : si les trois prises donnent la même impression, la cause est ailleurs (amplitude, décalage, lecture).\n\n### 2. Prise A — Pulsation optique seule\n\n- Focale centrale : $85\\,\\text{mm}$\n- Amplitude : $\\pm 8\\,\\text{mm}$, fenêtre $[77\\,;\\,93]\\,\\text{mm}$\n- Amplitude relative : $\\dfrac{8}{85} \\approx 0{,}094 = 9{,}4\\,\\%$ (dans la bande 5–12 %).\n\nFormule :\n\n$$f_A(t) = 85 + 8\\,\\sin\\!\\left(\\frac{2\\pi}{4}\\,t\\right) = 85 + 8\\,\\sin\\!\\left(\\frac{\\pi}{2}\\,t\\right)$$\n\nCette prise mobilise uniquement l'échelle du cadre. Le chapitre associe cette variation à **un corps** : l'œil lit une respiration, c'est-à-dire un être vivant derrière l'image.\n\n### 3. Prise B — Lumière pulsée seule, amplitude d'un demi-diaphragme\n\nL'énoncé fixe une amplitude de $\\pm 0{,}5\\,\\text{IL}$ autour de l'exposition correcte $E_0$. Rappel : un indice de lumination (IL) correspond à un facteur 2 d'éclairement. L'éclairement suit donc une loi exponentielle de base 2 :\n\n$$E_B(t) = E_0 \\cdot 2^{\\,0{,}5\\,\\sin\\!\\left(\\frac{2\\pi}{4}\\,t\\right)}$$\n\nValeurs extrêmes :\n\n- Pic lumineux : $E_{\\max} = E_0 \\cdot 2^{+0{,}5} = E_0\\,\\sqrt{2} \\approx 1{,}414\\,E_0$, soit $+41\\,\\%$.\n- Creux lumineux : $E_{\\min} = E_0 \\cdot 2^{-0{,}5} = \\dfrac{E_0}{\\sqrt{2}} \\approx 0{,}707\\,E_0$, soit $-29\\,\\%$.\n\n**Attention à l'erreur fréquente** : on est parfois tenté d'écrire $\\sqrt{\\sqrt{2}} \\approx 1{,}19$, mais cela correspondrait à $\\pm 0{,}25\\,\\text{IL}$ (un quart de diaphragme), et non à un demi-diaphragme. La bonne racine est $\\sqrt{2} \\approx 1{,}414$. L'asymétrie $+41\\,\\%$ / $-29\\,\\%$ est normale : elle vient de la non-linéarité de l'échelle en IL.\n\nLe chapitre associe une lumière qui respire à **une source instable** (bougie, néon, conscience qui vacille), pas à un corps.\n\n### 4. Prise C — Les deux combinées, décalées d'un quart de cycle\n\nLe quart de cycle vaut :\n\n$$\\frac{T}{4} = \\frac{4}{4} = 1\\,\\text{s}$$\n\nLe chapitre recommande que **la lumière pique au moment où la focale traverse son centre**. Concrètement, on décale la sinusoïde de lumière d'un quart de cycle par rapport à celle de la focale :\n\n$$E_C(t) = E_0 \\cdot 2^{\\,0{,}5\\,\\sin\\!\\left(\\frac{\\pi}{2}\\,t + \\frac{\\pi}{2}\\right)} = E_0 \\cdot 2^{\\,0{,}5\\,\\cos\\!\\left(\\frac{\\pi}{2}\\,t\\right)}$$\n\nAinsi, à $t = 0\\,\\text{s}$, la focale est à $85\\,\\text{mm}$ (centre, vitesse maximale) et la lumière est à son pic ($+0{,}5\\,\\text{IL}$). À $t = 1\\,\\text{s}$, la focale est à son maximum ($93\\,\\text{mm}$, vitesse nulle) et la lumière repasse par $E_0$. Le chapitre écrit que, dans cette configuration, « l'image semble alors penser en rythme ».\n\n### 5. Lecture et diagnostic des trois prises\n\nLe protocole impose de visionner A, B, C **séparément** et d'associer un mot à chaque prise avant de comparer. Les étiquettes attendues, cohérentes avec le chapitre, sont :\n\n- **A** : « vivant » — l'échelle qui oscille évoque un souffle, donc un corps.\n- **B** : « instable » — la lumière qui ondule évoque une source défaillante.\n- **C** : « habité » — la combinaison décalée produit une image qui « pense ».\n\nSi A et B reçoivent la même étiquette, deux causes sont possibles, et **seulement deux** :\n\n1. **La pulsation de lumière est trop faible** pour être lue (amplitude IL insuffisante, ou compression du médium qui écrase les basses lumières). Remède : passer à $\\pm 0{,}7\\,\\text{IL}$ ou $\\pm 1\\,\\text{IL}$.\n2. **La pulsation optique est trop forte** et empiète sur le territoire de la lumière. Remède : descendre à $\\pm 5\\,\\text{mm}$, soit $\\dfrac{5}{85} \\approx 5{,}9\\,\\%$, valeur minimale de la bande recommandée.\n\nLa fréquence de $0{,}25\\,\\text{Hz}$ n'est **pas** en cause, puisqu'elle est commune aux trois prises et se situe dans la plage de travail.\n\n### 6. Objectif pédagogique de l'exercice\n\nIl ne s'agit pas de choisir une technique contre l'autre, mais d'apprendre à **distinguer** ce qui, dans l'image, relève du corps (focale) et de la source (lumière). Une fois cette distinction acquise, on peut combiner les deux à dessein — en particulier le décalage d'un quart de cycle — pour obtenir une image qui respire **et** qui pense, ce que le chapitre présente comme le « vrai luxe » de la technique.\n\n### 7. Résultat final attendu\n\n- 5 cycles sinusoïdaux de $4\\,\\text{s}$ sur $20\\,\\text{s}$, à $0{,}25\\,\\text{Hz}$, pour les trois prises.\n- Prise A : $85 \\pm 8\\,\\text{mm}$ ($9{,}4\\,\\%$), sans variation de lumière.\n- Prise B : $E_0 \\cdot 2^{\\pm 0{,}5}$, soit $[0{,}707\\,E_0\\,;\\,1{,}414\\,E_0]$, focale fixe.\n- Prise C : les deux, avec pic de lumière calé sur le passage par $85\\,\\text{mm}$ (décalage de $1\\,\\text{s}$).\n- Étiquettes attendues : A = « vivant », B = « instable », C = « habité ».\n- En cas d'échec du diagnostic : agir sur l'amplitude (lumière ou optique), jamais sur la fréquence.",
+   "valide": true,
+   "erreurs": "Aucune erreur de calcul (20/4=5 cycles, 8/85≈9,4 %, 2^0,5≈1,414 → +41 %, 2^-0,5≈0,707 → −29 %, T/4=1 s, sin(x+π/2)=cos(x) exact). Réserve mineure : les citations attribuées au chapitre (« la lumière pique… », « l'image semble alors penser en rythme », « source instable ») sont hors extrait fourni ; §4, le pic de lumière n'est calé que sur l'un des deux passages par 85 mm (t=0,4,8… et non t=2,6…).",
+   "controles": [
+    {
+     "expression": "20/4",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "8/85*100",
+     "valeur": "9.4",
+     "ok": true,
+     "calcule": "9.41176"
+    },
+    {
+     "expression": "2^0.5",
+     "valeur": "1.414",
+     "ok": true,
+     "calcule": "1.41421"
+    },
+    {
+     "expression": "2^-0.5",
+     "valeur": "0.707",
+     "ok": true,
+     "calcule": "0.707107"
+    }
+   ]
+  }
+ ]
+}

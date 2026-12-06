@@ -1,0 +1,136 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dessiner une pince de 60 mm et calculer la réduction effective du contour",
+   "corrige": "## Corrigé détaillé — Exercice 1\n\n### 1. Tracé du patron (échelle 1:1)\n\nSur une feuille, tracer un rectangle de $300\\,\\text{mm} \\times 180\\,\\text{mm}$. Le grand côté inférieur (300 mm) est horizontal. Repérer son milieu à $150\\,\\text{mm}$ de chaque extrémité : c'est l'**axe central** de la pince.\n\n- Marquer, sur le bord inférieur, deux points à $30\\,\\text{mm}$ de part et d'autre de l'axe (donc à $120\\,\\text{mm}$ et $180\\,\\text{mm}$ du coin gauche). Ces deux points sont les **pieds des branches**.\n- Tracer, perpendiculairement au bord inférieur et passant par l'axe, une ligne de $90\\,\\text{mm}$ vers le haut. Son extrémité haute est la **pointe** de la pince.\n- Troncature de la pointe : remplacer le sommet géométrique par un arrondi de $4\\,\\text{mm}$ (petit segment horizontal ou petit arc de rayon $2\\,\\text{mm}$) pour obtenir une pointe *moue* (conforme au chapitre).\n- Relier chaque pied de branche à l'extrémité de l'arrondi : on obtient un **V renversé** symétrique.\n\n#### (a) Branches et sens de pliage\n- **Branche gauche** : segment joignant le point à $120\\,\\text{mm}$ du coin gauche à la pointe.\n- **Branche droite** : segment joignant le point à $180\\,\\text{mm}$ du coin gauche à la pointe.\n- **Sens de pliage** : rabattre les deux branches l'une sur l'autre, faces tissu contre faces tissu. L'axe central devient la ligne de pli ; la matière comprise dans le V (triangle de $60\\,\\text{mm}$ de base et $90\\,\\text{mm}$ de hauteur) bascule à l'intérieur de la pièce.\n\n#### (b) Nouveau contour du grand côté inférieur\nLes deux pieds de branche, distants de $60\\,\\text{mm}$, sont ramenés au contact l'un de l'autre après couture. Le contour utile du grand côté inférieur devient :\n$$L_{\\text{après}} = 300\\,\\text{mm} - 60\\,\\text{mm} = 240\\,\\text{mm}.$$\n\n#### (c) Longueur de couture du V\nChaque branche mesure, par Pythagore (base $30\\,\\text{mm}$, hauteur $90\\,\\text{mm}$) :\n$$\\ell_{\\text{branche}} = \\sqrt{30^2 + 90^2} = \\sqrt{900 + 8100} = \\sqrt{9000} \\approx 94{,}87\\,\\text{mm}.$$\nLe chapitre simplifie en prenant $90\\,\\text{mm}$ par branche (branches quasi verticales, faible ouverture relative). En comptant l'écrêtage de la pointe ($\\approx 4\\,\\text{mm}$ non cousus), on obtient :\n$$L_{\\text{couture}} \\approx 90 + 90 - 4 \\approx 176\\,\\text{mm},$$\nvaleur arrondie à $180\\,\\text{mm}$ dans la fiche de simulation du chapitre.\n\n---\n\n### 2. Réduction effective et rapport coût/bénéfice (pince 60 × 90)\n\n- **Réduction effective du contour** : $\\Delta C = 60\\,\\text{mm}$ (égale à l'ouverture au bord, *indépendante* de la longueur du V — propriété énoncée au chapitre).\n- **Longueur de couture consommée** : $L_{\\text{couture}} \\approx 180\\,\\text{mm}$.\n- **Rapport coût/bénéfice** :\n$$R = \\frac{L_{\\text{couture}}}{\\Delta C} = \\frac{180}{60} = 3{,}0.$$\nOn dépense donc $3\\,\\text{mm}$ de couture pour retirer $1\\,\\text{mm}$ de contour — rapport **3:1**, qualifié de *coût élevé* dans le chapitre.\n\n---\n\n### 3. Analyse d'une pince de 120 mm d'ouverture et 60 mm de longueur\n\nNouvelle configuration : ouverture au bord $120\\,\\text{mm}$ (soit $60\\,\\text{mm}$ de chaque côté de l'axe), longueur $60\\,\\text{mm}$.\n\n- **Réduction effective** : $\\Delta C' = 120\\,\\text{mm}$.\n- **Longueur d'une branche** (Pythagore, base $60\\,\\text{mm}$, hauteur $60\\,\\text{mm}$) :\n$$\\ell'_{\\text{branche}} = \\sqrt{60^2 + 60^2} = 60\\sqrt{2} \\approx 84{,}85\\,\\text{mm}.$$\n- **Longueur de couture** (deux branches, en négligeant l'écrêtage) :\n$$L'_{\\text{couture}} \\approx 2 \\times 84{,}85 \\approx 169{,}7\\,\\text{mm}.$$\n- **Nouveau rapport** :\n$$R' = \\frac{L'_{\\text{couture}}}{\\Delta C'} = \\frac{169{,}7}{120} \\approx 1{,}41.$$\n\n**Le rapport s'améliore très nettement** : on passe de $3{,}0$ à $\\approx 1{,}41$. Une pince *courte et large* consomme proportionnellement beaucoup moins de couture pour une réduction de contour donnée.\n\n---\n\n### 4. Conclusion — efficacité relative\n\n- **Géométriquement**, les pinces courtes et larges sont plus économiques en fil et en temps : le rapport $L_{\\text{couture}}/\\Delta C$ se rapproche de $\\sqrt{2} \\approx 1{,}41$ (cas limite d'un V à $45°$), alors qu'il tend vers des valeurs bien supérieures pour des pinces longues et étroites.\n- **Mais** le chapitre rappelle un critère décisif : *ce que le tissu et la mousse acceptent*. Une pince large et courte concentre une forte courbure à la pointe et comprime la mousse sur deux rainures rapprochées. Si l'angle au sommet devient trop ouvert, le V forme un bourrelet dur. Inversement, une pince longue et fine (rapport coût/bénéfice élevé) crée une pointe aiguë qui *perce* la peau rembourrée (risque de « bouchon »).\n- **Règle d'atelier** : on préfère les pinces courtes et larges *tant que la pointe reste moue* (arrondi de $3$ à $5\\,\\text{mm}$). Au-delà d'une certaine largeur ($> 80\\,\\text{mm}$), on privilégie une **découpe symétrique** (Exp. 38) qui, elle, a un rapport coût/bénéfice quasi nul (pas de réduction de contour) et préserve la surface développable.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "300-60",
+     "valeur": "240",
+     "ok": true,
+     "calcule": "240"
+    },
+    {
+     "expression": "sqrt(30*30+90*90)",
+     "valeur": "94.87",
+     "ok": true,
+     "calcule": "94.8683"
+    },
+    {
+     "expression": "180/60",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "sqrt(60*60+60*60)",
+     "valeur": "84.85",
+     "ok": true,
+     "calcule": "84.8528"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Monter trois types de plis sur le même volume et comparer les formes au repos",
+   "corrige": "## Corrigé détaillé — Exercice 2 (exercice pratique)\n\n> ⚠️ Il s'agit d'un exercice de réalisation et de mesure. Le corrigé ne fournit **aucune mesure inventée** : il décrit la démarche attendue, les valeurs théoriques prévisibles d'après le chapitre, les observations à consigner et les erreurs fréquentes.\n\n### 1. Démarche de fabrication\n\n1. **Patron commun** : couper trois rectangles identiques de $400 \\times 200\\,\\text{mm}$.\n2. **Volume de base** : pour chaque rectangle, coudre un fond de $50\\,\\text{mm}$ sur le grand côté inférieur, refermer les côtés, retourner. Dimensions finales attendues du coussin : environ $200 \\times 150\\,\\text{mm}$.\n3. **Rembourrage** : utiliser la **même mousse**, la **même masse** (pesée) et la **même méthode de remplissage** pour les trois coussins, afin que la comparaison soit loyale.\n4. **Zone de plis** : appliquer sur la face supérieure de chaque coussin, au centre, une bande de $100\\,\\text{mm}$ de large traitée selon les trois variantes A (plat), B (creux), C (soufflet) du prompt de l'Expérience 39.\n\n### 2. Protocole de mesure et de prise de vue\n\n- Poser les trois coussins **côte à côte** sur une table plane, face supérieure vers le haut, sur la même ligne de mire.\n- Placer une règle graduée verticale en arrière-plan (référence $0\\,\\text{mm}$ au niveau de la table ou du plan de la face supérieure hors zone de plis).\n- Photographier **de profil**, objectif à hauteur de la face supérieure, focale fixe, même éclairage pour les trois.\n- Pour chaque coussin, mesurer au pied à coulisse ou à la règle :\n  - $H_{\\text{tot}}$ : hauteur totale du coussin (table → point le plus haut) ;\n  - $h_{\\text{pli}}$ : hauteur de la zone de plis **par rapport au plan moyen** de la face supérieure (positive si saillie, négative si enfoncement) ;\n  - $e_{\\text{pli}}$ : épaisseur locale de la zone de plis (tissu + mousse comprise dans le pli).\n\n### 3. Valeurs théoriques attendues (d'après le chapitre)\n\n| Coussin | $h_{\\text{pli}}$ attendue | $e_{\\text{pli}}$ | État de la mousse |\n|---|---|---|---|\n| A — pli plat | $0\\,\\text{mm}$ (pas de saillie) | $\\times 3$ l'épaisseur du tissu | Comprimée en 3 strates |\n| B — pli creux | $-15$ à $-20\\,\\text{mm}$ (rigole) | Fine au fond du creux | Tirée vers le bas |\n| C — soufflet | $+20$ à $+25\\,\\text{mm}$ (ailette) | Épaisse, déployée | Libre, en extension |\n\nCes valeurs doivent être **vérifiées à la règle** et reportées dans un tableau personnel. Trois profils nettement distincts sont attendus : plat (silhouette régulière), creux (ombre centrale), soufflet (ailette saillante).\n\n### 4. Exemple de paragraphe de synthèse (réponse modèle)\n\n> « Sur les trois coussins, c'est le **soufflet (C)** qui offre le plus grand changement de forme entre l'état rembourré à plat et l'état comprimé à la main. Au repos, l'ailette du soufflet dépasse de $20$ à $25\\,\\text{mm}$ au-dessus du plan de la face supérieure, et la mousse y est libre, en extension. Lorsqu'on comprime le coussin à la main, les deux ailes du soufflet (bords latéraux non cousus) peuvent se replier l'une vers l'autre : la saillie positive disparaît, la mousse circule du volume secondaire vers le volume principal, et le profil passe d'une silhouette à ailette à une silhouette quasi plane. Le pli plat (A), déjà figé en trois couches cousues latéralement, ne change presque pas de profil sous compression — c'est un bloc. Le pli creux (B) peut s'aplatir légèrement, mais la rigole est limitée en débattement par la profondeur du creux ($15$–$20\\,\\text{mm}$) et par la tension du tissu au fond. Le soufflet reste donc l'organe dont la *plage de formes* est la plus large. »\n\n### 5. Critères d'une bonne réponse\n\n- Citer **explicitement** les trois valeurs de saillie/enfoncement mesurées (ou les valeurs théoriques du chapitre si la mesure n'a pas pu être faite).\n- Justifier le choix du soufflet par **deux arguments** : la liberté des bords latéraux (déploiement/repli) et la circulation de la mousse entre volumes.\n- Mentionner au moins un **contre-exemple** (pourquoi le pli plat ne change pas de forme).\n\n### 6. Erreurs fréquentes à éviter\n\n- Utiliser des densités de mousse différentes d'un coussin à l'autre → fausse la comparaison.\n- Coudre par erreur les bords latéraux du soufflet : on obtiendrait alors une butée (cas 40c) et non une réserve, et le coussin C ne s'aplatirait plus sous la main.\n- Mesurer la saillie par rapport à la table au lieu du plan de la face supérieure : cela mélange hauteur du coussin et hauteur du pli.\n- Confondre *épaisseur de la zone de plis* (tissu) et *hauteur de saillie* (volume).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "400-200",
+     "valeur": "200",
+     "ok": true,
+     "calcule": "200"
+    },
+    {
+     "expression": "100/20",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "25-20",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "20+25",
+     "valeur": "45",
+     "ok": true,
+     "calcule": "45"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Rédiger la fiche de simulation d'un soufflet fermé puis ouvert",
+   "corrige": "## Corrigé détaillé — Exercice 3 (rédaction de fiches)\n\n> Exercice ouvert. On donne ci-dessous un **exemple de réponse modèle** conforme au format des fiches de simulation du chapitre (Exp. 37–40), puis les critères d'évaluation.\n\n### Fiche de simulation — 40c : soufflet fermé (butée active)\n\n- **Dimensions du soufflet** : bande centrale de $100\\,\\text{mm}$ de large sur la hauteur du coussin ($200\\,\\text{mm}$).\n- **Lignes de pli** : 2 lignes parallèles, écartement $40\\,\\text{mm}$.\n- **Sens des replis** : accordéon — 1ʳᵉ ligne pliée *vers le haut*, 2ᵉ ligne pliée *vers le bas*. Les deux lèvres se rejoignent sur un fond commun.\n- **Couture de base** : ligne médiane cousue pour fixer le fond du soufflet.\n- **Coutures latérales** : **présentes** — les deux bords latéraux du soufflet sont cousus.\n- **Taux de remplissage** : $100\\,\\%$ (remplissage serré, mousse dense).\n- **Hauteur de saillie obtenue** : $+20$ à $+25\\,\\text{mm}$, maintenue en permanence.\n- **Zone de mousse comprimée** : totalité du volume intérieur du soufflet, en compression permanente ; la mousse pousse sur les deux lèvres et les maintient ouvertes.\n- **Zone de mousse libre** : le reste du volume principal, hors zone du soufflet.\n- **Liberté laissée à une liaison placée sur l'aile** : **nulle** — l'aile est figée par les coutures latérales et la compression interne. La liaison hérite d'une butée, pas d'un débattement.\n- **Fonction** : butée active, alimentée par sa propre mousse.\n\n### Fiche de simulation — 40d : soufflet ouvert (réserve souple)\n\n- **Dimensions du soufflet** : bande centrale de $100\\,\\text{mm}$ de large sur la hauteur du coussin ($200\\,\\text{mm}$).\n- **Lignes de pli** : 2 lignes parallèles, écartement $40\\,\\text{mm}$.\n- **Sens des replis** : accordéon — 1ʳᵉ ligne *vers le haut*, 2ᵉ ligne *vers le bas*.\n- **Couture de base** : ligne médiane cousue.\n- **Coutures latérales** : **absentes** — les deux bords latéraux du soufflet restent libres, formant une poche ouverte sur les côtés.\n- **Taux de remplissage** : $0\\,\\%$ à $50\\,\\%$ (remplissage moyen ou nul).\n- **Hauteur de saillie obtenue** : variable, $0$ à $+25\\,\\text{mm}$ selon la pression extérieure.\n- **Zone de mousse comprimée** : aucune en permanence ; compression uniquement lorsque la pièce principale est tendue.\n- **Zone de mousse libre** : mousse du volume principal et mousse du soufflet **communiquent** par les bords latéraux ouverts.\n- **Liberté laissée à une liaison placée sur l'aile** : **maximale** — l'aile peut se déployer, se replier, s'ouvrir largement.\n- **Fonction** : réserve de matière ouverte, prête à donner du tissu au volume qui en a besoin.\n\n### Fiche de simulation — état intermédiaire : bords cousus, remplissage à 50 %\n\n- **Dimensions / lignes / sens des replis / couture de base / coutures latérales** : identiques au cas 40c (bords latéraux cousus).\n- **Taux de remplissage** : $50\\,\\%$ (mousse moyennement dense, non comprimée au repos).\n- **Hauteur de saillie au repos** : $+10$ à $+15\\,\\text{mm}$ (les lèvres sont entrouvertes mais non tendues).\n- **Comportement à l'appui manuel** :\n  - Sous pression modérée : le soufflet **cède**, les lèvres se referment partiellement, la saillie diminue jusqu'à $\\approx +5\\,\\text{mm}$. La mousse interne se comprime sans atteindre sa limite.\n  - Sous pression forte : la mousse arrive en butée contre elle-même et contre les coutures latérales ; le soufflet **résiste** et ne s'aplatit pas complètement.\n  - Au relâchement : le soufflet **revient** à sa forme de repos ($+10$ à $+15\\,\\text{mm}$) par détente de la mousse.\n- **Zone de mousse comprimée** : variable, proportionnelle à la pression appliquée.\n- **Zone de mousse libre** : le reste du volume principal.\n- **Liberté laissée à une liaison sur l'aile** : **encadrée** — débattement possible sur une course de $\\approx 10\\,\\text{mm}$, au-delà de laquelle la butée mousse+coutures latérales bloque le mouvement.\n- **Fonction** : butée **semi-active** à seuil — réserve sous faible charge, butée au-delà d'un seuil de pression.\n\n### Critères d'une bonne réponse\n\n1. **Structure respectée** : chaque fiche reprend les mêmes rubriques que celles du chapitre (dimensions, lignes, sens, coutures latérales, remplissage, saillie, mousse comprimée, mousse libre, liberté liaison).\n2. **Cohérence des valeurs numériques** avec celles du chapitre (saillie $+20$ à $+25\\,\\text{mm}$, écartement $40\\,\\text{mm}$, etc.).\n3. **État intermédiaire décrit dynamiquement** : le comportement attendu sous pression manuelle doit mentionner les trois phases (cède / résiste / revient) et la notion de *seuil*.\n4. **Dualité réserve/butée** clairement identifiée : 40c = butée active, 40d = réserve, intermédiaire = butée à seuil.\n\n### Erreurs fréquentes\n\n- Oublier de préciser le **sens des replis** (accordéon : haut/bas), ce qui rend la fiche inexploitable en atelier.\n- Confondre « bords latéraux cousus » et « couture de base sur la ligne médiane » : ce sont deux coutures distinctes.\n- Décrire l'état intermédiaire comme un simple « mixte » sans expliquer la notion de seuil de compression.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "100+40+40",
+     "valeur": "180",
+     "ok": true,
+     "calcule": "180"
+    },
+    {
+     "expression": "20+25",
+     "valeur": "45",
+     "ok": true,
+     "calcule": "45"
+    },
+    {
+     "expression": "10+15",
+     "valeur": "25",
+     "ok": true,
+     "calcule": "25"
+    },
+    {
+     "expression": "50/100",
+     "valeur": "0.5",
+     "ok": true,
+     "calcule": "0.5"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Rédiger le prompt de l'expérience 39 en indiquant le sens de repli de chaque pli",
+   "corrige": "## Corrigé détaillé — Exercice 4 (rédaction d'un prompt d'atelier)\n\n> Exercice ouvert de rédaction. On propose ci-dessous un **prompt complet, autonome et exécutable**, conforme au format des prompts du chapitre, puis les critères d'évaluation.\n\n---\n\n### PROMPT — Expérience 39 (trois plis sur volume identique)\n\n**Objectif.** Monter trois coussins strictement identiques en volume de base, différant uniquement par l'organe de plis appliqué sur leur face supérieure. À la fin du montage, les trois coussins doivent être identifiables au seul vu de leur profil.\n\n**Patron commun aux trois coussins.**\n- Couper trois rectangles de tissu de $400 \\times 200\\,\\text{mm}$.\n- Pour chaque rectangle : coudre un fond de $50\\,\\text{mm}$ sur le grand côté inférieur, refermer les deux petits côtés, retourner.\n- Dimensions finales du coussin : environ $200 \\times 150\\,\\text{mm}$.\n- Rembourrer les trois coussins avec la **même mousse, à la même masse**.\n- Sur la face supérieure de chaque coussin, réserver au centre une **bande de plis de $100\\,\\text{mm}$ de large**, sur toute la hauteur de la face supérieure.\n\n---\n\n#### Coussin A — Pli plat (renfort, sans saillie)\n\n- **Nombre de lignes de pli** : 3 lignes parallèles, tracées dans la bande de $100\\,\\text{mm}$.\n- **Intervalle** : $20\\,\\text{mm}$ entre chaque ligne.\n- **Sens de chaque repli** : **alterné**.\n  - 1ʳᵉ ligne : pli *vers le haut* ;\n  - 2ᵉ ligne : pli *vers le bas* ;\n  - 3ᵉ ligne : pli *vers le haut*.\n  - Le tissu forme un **zigzag face contre face**, en trois couches empilées.\n- **Couture qui fige le pli** : piquer les **bords latéraux** de la bande de $100\\,\\text{mm}$, perpendiculairement aux lignes de pli, pour maintenir les trois couches solidaires.\n- **Saillie / enfoncement attendu** : $0\\,\\text{mm}$. Aucune saillie visible, la face supérieure reste plane.\n- **Signature au toucher** : zone centrale nettement plus épaisse ($\\times 3$) et plus rigide que le reste du coussin.\n\n---\n\n#### Coussin B — Pli creux (rigole, relief négatif)\n\n- **Nombre de lignes de pli** : 2 lignes parallèles.\n- **Intervalle** : $30\\,\\text{mm}$ entre les deux lignes.\n- **Sens de chaque repli** : les deux lèvres sont pliées **vers le haut**, puis le milieu de la bande est **enfoncé vers le bas** pour former la rigole.\n  - Repli gauche : *vers le haut* ;\n  - Repli droit : *vers le haut* ;\n  - Fond du creux : poussé *vers le bas*.\n- **Couture qui fige le pli** : piquer **la ligne médiane** (fond du creux) à plat sur la face supérieure du coussin, en laissant les deux lèvres libres au-dessus.\n- **Saillie / enfoncement attendu** : enfoncement de $-15$ à $-20\\,\\text{mm}$ par rapport au plan de la face supérieure.\n- **Signature visuelle** : ligne d'ombre centrale, profil en V ou en U selon la compression de la mousse.\n\n---\n\n#### Coussin C — Soufflet (ailette, relief positif)\n\n- **Nombre de lignes de pli** : 2 lignes parallèles.\n- **Intervalle** : $40\\,\\text{mm}$ entre les deux lignes.\n- **Sens de chaque repli** : **accordéon**.\n  - 1ʳᵉ ligne : pli *vers le haut* ;\n  - 2ᵉ ligne : pli *vers le bas* ;\n  - Les deux plis se rejoignent en un **fond commun**.\n- **Couture qui fige le pli** : piquer la **ligne médiane** (fond de l'accordéon) sur la face supérieure du coussin.\n- **Bords latéraux** : **laissés libres** (non cousus). Les deux ailes du soufflet forment une poche ouverte sur les côtés.\n- **Saillie / enfoncement attendu** : saillie de $+20$ à $+25\\,\\text{mm}$ au-dessus du plan de la face supérieure.\n- **Signature visuelle** : ailette dressée qui accroche la lumière ; profil en toit ou en double pente.\n\n---\n\n**Contrôle final — identification après montage.**\n- **Coussin A** : face supérieure plane, zone centrale épaisse et rigide au toucher → *pli plat*.\n- **Coussin B** : rigole sombre au centre, creux de $15$–$20\\,\\text{mm}$ → *pli creux*.\n- **Coussin C** : ailette saillante de $20$–$25\\,\\text{mm}$, ailes libres sur les côtés → *soufflet*.\n\n---\n\n### Critères d'une bonne réponse\n\n1. **Autonomie du prompt** : une tierce personne n'ayant pas lu le chapitre peut exécuter la consigne de bout en bout.\n2. **Sens de repli précisé pour chaque ligne** (et non un seul sens global) — point explicitement demandé par l'énoncé.\n3. **Point de couture identifié** : bords latéraux (A) ou ligne médiane (B, C).\n4. **Valeurs numériques cohérentes** avec le chapitre : intervalles $20/30/40\\,\\text{mm}$, saillies $0\\,\\text{mm}$, $-15$ à $-20\\,\\text{mm}$, $+20$ à $+25\\,\\text{mm}$.\n5. **État des bords latéraux du soufflet** clairement mentionné (libres ici — cas 39C / 40d — et non cousus comme en 40c).\n6. **Clé d'identification finale** : chaque coussin possède une signature (visuelle ou tactile) permettant de le reconnaître après montage.\n\n### Erreurs fréquentes\n\n- Donner un sens de repli global (« vers le haut ») sans détailler ligne par ligne : l'exécutant ne sait alors pas comment former le zigzag ou l'accordéon.\n- Oublier de préciser que les bords latéraux du soufflet restent **libres** (sinon on obtient par défaut un soufflet fermé type 40c, ce qui change radicalement le résultat).\n- Confondre la couture de **base** (ligne médiane) et la couture **latérale** (bords de la bande).\n- Inverser les valeurs d'intervalle (ex. $40\\,\\text{mm}$ pour le pli plat) : les trois largeurs $20/30/40\\,\\text{mm}$ sont spécifiques à chaque type de pli et ne sont pas interchangeables.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "20*3",
+     "valeur": "60",
+     "ok": true,
+     "calcule": "60"
+    },
+    {
+     "expression": "30*2",
+     "valeur": "60",
+     "ok": true,
+     "calcule": "60"
+    },
+    {
+     "expression": "40*2",
+     "valeur": "80",
+     "ok": true,
+     "calcule": "80"
+    },
+    {
+     "expression": "20+30+40",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90"
+    }
+   ]
+  }
+ ]
+}

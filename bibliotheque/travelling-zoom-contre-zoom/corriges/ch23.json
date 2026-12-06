@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Exercice 1 — Design sonore pour un zoom avant de 8 secondes sur un visage",
+   "corrige": "**Objectif** : Comprendre comment le son prolonge le zoom avant sans l'illustrer, en évitant le piège du *whoosh*.\n\n**Étape 1 : Version 1 (Niveau et réverbération)**\n- **Niveau** : La source diégétique passe de $-6$ dB à $0$ dB sur $8$ s. La pente moyenne est de $0,75$ dB/s. Attention à la courbe : le chapitre montre que l'accélération ne se fait pas de façon linéaire sur les « trois dernières secondes », mais par paliers, avec une franche accélération sur la dernière demi-seconde. On suit le tableau du chapitre (adapté à $8$ s) : $-6$ dB à $0$ s, $-3$ dB à $3$ s ($1$ dB/s), $-1$ dB à $6$ s ($0,67$ dB/s), et $0$ dB à $8$ s (soit $2$ dB/s sur la dernière demi-seconde pour accompagner l'accélération optique finale).\n- **Réverbération** : L'envoi vers la réverbération descend de $-12$ dB à $-22$ dB. La queue de réverbération est automatisée pour raccourcir de $1,8$ s à $0,7$ s. Ce resserrement de l'espace acoustique est plus crédible qu'une simple montée de volume.\n\n**Étape 2 : Version 2 (Passe-bas, transitoires et stéréo)**\n- **Spectre** : Le filtre passe-bas s'ouvre progressivement de $7$ kHz à $16$ kHz. En fin de course (vers $7,6$ s), on ajoute un léger *high shelf* de $+1,5$ dB pour faire ressortir les transitoires (souffle, grain de la voix).\n- **Stéréo** : On resserre légèrement les hautes fréquences vers le centre pour renforcer l'intimité. La fiche Z-036 suggère une réduction de $15\\,\\%$, mais le texte principal insiste sur un resserrement « léger » sans pourcentage imposé ; l'essentiel est que le grave reste large et stable pour ne pas donner l'impression que la pièce tourne.\n\n**Étape 3 : Version 3 (Silence sculpté de 700 ms)**\n- **Tension avec la règle** : Le chapitre recommande de faire tomber la musique $300$ à $600$ ms avant le zoom. L'exercice impose $700$ ms. Pédagogiquement, notez que $700$ ms dépasse légèrement cette zone optimale et risque d'être perçu comme une coupure technique plutôt qu'une anticipation fluide, mais on respecte la consigne pour en tester les limites.\n- **Mise en œuvre** : On retire les couches principales, mais on conserve un *room tone* très bas (entre $-32$ et $-36$ dBFS, soit une moyenne de $-34$ dBFS) pour éviter le vide numérique.\n- **Réintroduction** : Le chapitre conseille de conserver le silence jusqu'à $70\\,\\%$ du mouvement. $70\\,\\%$ de $8$ s = $5,6$ s. À partir de $5,6$ s, on ne réintroduit qu'une seule source (ex: la respiration) avec $2$ à $3$ dB de plus et une réverbération plus courte, avant de redescendre en une demi-seconde.\n\n**Étape 4 : Comparaison avec le *whoosh***\n- Appliquez un *whoosh* générique sur la version 2. Vous constaterez qu'il « illustre » le mouvement (effet de montage plaqué) au lieu de le « prolonger ». Le spectateur identifie le son comme un artifice, ce qui brise la crédibilité de l'approche. Le design sonore sobre, lui, concentre le regard sur les micro-mouvements du visage.\n- **Garde-fou** : Comme l'avertit explicitement le chapitre, « au-delà de trois ou quatre secondes, le vide cesse d'être une concentration pour devenir une attente ». Le silence doit rester bref et décidé.",
+   "valide": false,
+   "erreurs": "Incohérence de calcul de pente : de −1 dB à 6 s à 0 dB à 8 s la pente moyenne est de 0,5 dB/s, pas « 2 dB/s sur la dernière demi-seconde » (ce taux supposerait −1 dB à 7,5 s). Citation inventée attribuée au chapitre (« au-delà de trois ou quatre secondes… » absente de l’extrait). Référence à la fiche Z-036 et à 15 % absente du chapitre fourni. Le reste (0,75 dB/s moyen, −12→−22 dB, 1,8→0,7 s, 7→16 kHz, +1,5 dB, 70 % = 5,6 s, room tone −34 dBFS, réserve sur 700 ms vs 300–600 ms) est juste et pédagogique.",
+   "controles": [
+    {
+     "expression": "6/8",
+     "valeur": "0.75",
+     "ok": true,
+     "calcule": "0.75"
+    },
+    {
+     "expression": "3/3",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "2/3",
+     "valeur": "0.67",
+     "ok": true,
+     "calcule": "0.666667"
+    },
+    {
+     "expression": "0.7*8",
+     "valeur": "5.6",
+     "ok": true,
+     "calcule": "5.6"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Exercice 2 — Synchroniser un zoom pulsé avec une piste de battement de cœur",
+   "corrige": "**Objectif** : Incarner un zoom pulsé par un rythme corporel, en évitant l'effet « métronome ».\n\n**Étape 1 : Construction du battement**\n- Créez deux composantes sans réverbération : une grave ($50$-$70$ Hz) et une moyenne ($120$-$250$ Hz). Ajoutez une once de bruit de contact pour le côté organique.\n- L'écart entre les deux composantes (le « lub-dub ») doit se serrer progressivement de $200$ ms à $160$ ms au fil des $4$ cycles.\n\n**Étape 2 : Résolution de la contradiction de synchronisation**\n- **Le problème** : L'exercice demande $4$ poussées sur $6$ s, ce qui impose un intervalle de $1,5$ s entre chaque poussée (soit un tempo visuel de $40$ BPM). Or, la fiche Z-038 du chapitre indique un cœur à $72$ BPM (période de $60/72 \\approx 0,833$ s). À $72$ BPM, $4$ battements ne durent que $3,33$ s : le cœur et l'image seraient totalement désynchronisés, ce qui ruine l'objet de l'exercice.\n- **La solution** : Pour conserver un tempo de « calme tendu » proche de $72$ BPM tout en calant $4$ poussées sur $6$ s, il faut choisir un tempo de $80$ BPM (période de $0,75$ s) et placer une poussée de zoom toutes les **deux** pulsations ($2 \\times 0,75 = 1,5$ s). Les poussées tomberont ainsi parfaitement sur les battements 1, 3, 5 et 7.\n\n**Étape 3 : Tests de décalage (Offset)**\n- **$-60$ ms (avant l'accent visuel)** : Crée une impression d'**anticipation**, utile pour l'angoisse.\n- **$0$ ms (exactement sur l'accent)** : Semble **mécanique**, artificiel, comme un métronome.\n- **$+50$ à $+60$ ms (après l'accent)** : Le chapitre précise qu'un décalage de $40$ à $80$ ms après l'accent visuel est perçu comme une **réaction**. C'est le réglage qui donne l'impression de vie et d'organicité.\n- *Note* : Variez légèrement les intervalles ($3$ à $5\\,\\%$) et l'amplitude ($1$ à $2$ dB) pour éviter la régularité machine. Le cœur doit rester $6$ dB sous la respiration (selon la fiche Z-038).\n\n**Étape 4 : Variante avec la respiration seule**\n- Supprimez le cœur. La respiration travaille à $0,25$ Hz (période de $4$ s), soit $1,5$ cycle sur $6$ s.\n- Le filtre passe-bas du bruit de respiration s'ouvre de $500$ Hz à $900$ Hz pendant l'inspiration (sur les poussées), puis se referme sur le maintien.\n- **Conclusion** : Comme le note l'auteur, retirer le cœur pour ne garder que le souffle et laisser le spectateur suppléer le battement est « souvent la version que je garde au montage ». C'est la version la plus forte car elle évite la caricature.",
+   "valide": false,
+   "erreurs": "Mesures et fiches inventées hors chapitre : Z-038, 72 BPM, 40–80 ms, cœur 6 dB sous la respiration, bandes 50–70 / 120–250 Hz, filtre 500–900 Hz, respiration à 0,25 Hz n’apparaissent pas dans l’extrait. La « contradiction » 40 vs 72 BPM est fabriquée : l’énoncé demande de créer son propre battement, pas un cœur à 72 BPM. Les calculs internes sont corrects (1,5 s → 40 BPM ; 4×60/72 ≈ 3,33 s ; 80 BPM → 0,75 s ; 2×0,75 = 1,5 s ; battements 1-3-5-7 ; 6/4 = 1,5 cycle), mais 4 poussées espacées de 1,5 s à partir de 0 ne couvrent que 4,5 s sur 6 s (lacune de synchronisation non traitée). Réponses d’offset (−60 anticipation / 0 mécanique / +60 réaction) plausibles mais non étayées par le chapitre.",
+   "controles": [
+    {
+     "expression": "6/4",
+     "valeur": "1.5",
+     "ok": true,
+     "calcule": "1.5"
+    },
+    {
+     "expression": "60/1.5",
+     "valeur": "40",
+     "ok": true,
+     "calcule": "40"
+    },
+    {
+     "expression": "4*(60/72)",
+     "valeur": "3.33",
+     "ok": true,
+     "calcule": "3.33333"
+    },
+    {
+     "expression": "60/80",
+     "valeur": "0.75",
+     "ok": true,
+     "calcule": "0.75"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Exercice 3 — Comparer l'impact émotionnel d'un zoom compensé avec et sans infrabasses",
+   "corrige": "**Objectif** : Évaluer l'apport des infrabasses sur un zoom compensé et valider le mixage sur différents supports.\n\n**Étape 1 : Correction optique préalable de la Fiche Z-037**\n- **L'erreur du livre** : La fiche Z-037 décrit un zoom de $85$ mm à $28$ mm avec un recul de caméra de $1,2$ m à $3,6$ m. C'est physiquement impossible pour un zoom compensé. Le grandissement est proportionnel à $f / d$. Ici, le facteur d'échelle du sujet serait $(28/85) / (3,6/1,2) \\approx 0,33 / 3 \\approx 0,11$. Le sujet rétrécirait d'environ $9$ fois !\n- **La correction** : Pour que la taille du sujet reste stable tandis que le monde s'étire, il faut un zoom **avant** compensé par un recul de caméra (dolly out). La focale doit passer de $28$ mm à $85$ mm (facteur $\\approx 3,04$) pendant que la distance passe de $1,2$ m à $3,6$ m (facteur $3$). Utilisez ces valeurs corrigées pour votre tournage ou export.\n\n**Étape 2 : Construction de la couche sous-grave**\n- Le chapitre distingue deux couches. La couche tactile ($20$-$35$ Hz) effectue un mouvement lent de filtre glissant de $60$ Hz vers $30$ Hz.\n- **Harmoniques** : Conservez impérativement les harmoniques à $60$ Hz et $90$ Hz. Un pur $30$ Hz disparaîtrait sur la plupart des systèmes.\n- **Modulation et timing** : Amplitude modulée à $0,5$ Hz. L'entrée du grave précède l'image de $300$ ms (dans la plage recommandée de $200$-$300$ ms). Le sommet est atteint à $4,5$ s sur $7$ s (soit $\\approx 64\\,\\%$, conformément à la règle des $55$-$70\\,\\%$). High-pass à $18$ Hz et headroom de $3$ dB sur le bus grave.\n\n**Étape 3 : Protocole de test A/B aveugle**\n- Exportez la version avec sub et la version sans sub.\n- Faites visionner les deux plans à trois personnes, d'abord dans un ordre, puis dans l'ordre inversé (pour éviter le biais d'habituation ou de fatigue).\n- **Critère d'évaluation** : Notez les mots employés (« vertige », « tension », « bizarre », « rien »), pas des notes chiffrées. L'impact émotionnel se mesure par le vocabulaire de l'instabilité, pas par une échelle de préférence.\n\n**Étape 4 : Vérification multi-supports et mixage correctif**\n- Écoutez la version avec sub sur un téléphone. Le $30$ Hz sera physiquement absent.\n- **Diagnostic** : Si le plan devient plat et perd son vertige sur petit haut-parleur, c'est que les harmoniques sont trop faibles.\n- **Action corrective** : Remontez les harmoniques ($60$ et $90$ Hz) de $2$ dB plutôt que de booster la fondamentale (qui ne ferait que saturer le subwoofer ou manger du headroom inutilement). Vous passez ainsi d'un simple « effet » à un véritable travail de mixage adaptatif.",
+   "valide": false,
+   "erreurs": "Erreur de bande : la couche tactile doit glisser dans 20–35 Hz (« du haut vers le bas de la bande »), pas de 60 Hz à 30 Hz (60 Hz hors bande). Durée de plan 7 s et sommet à 4,5 s inventés (absents de l’énoncé et du chapitre) bien que 4,5/7 ≈ 64 % soit bien dans 55–70 %. Contenu supposé de Z-037 non vérifiable dans l’extrait ; en revanche la correction optique est physiquement juste et alignée sur le chapitre (zoom avant compensé = recul). Protocole A/B, harmoniques +2 dB, HP 18 Hz, headroom 3 dB, avance 300 ms : conformes.",
+   "controles": [
+    {
+     "expression": "(28/85)/(3.6/1.2)",
+     "valeur": "0.11",
+     "ok": true,
+     "calcule": "0.109804"
+    },
+    {
+     "expression": "85/28",
+     "valeur": "3.04",
+     "ok": true,
+     "calcule": "3.03571"
+    },
+    {
+     "expression": "3.6/1.2",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "4.5/7",
+     "valeur": "0.64",
+     "ok": true,
+     "calcule": "0.642857"
+    }
+   ]
+  }
+ ]
+}

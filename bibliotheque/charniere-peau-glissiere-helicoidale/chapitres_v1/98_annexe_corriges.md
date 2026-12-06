@@ -2129,6 +2129,405 @@ Selon le générateur d'images utilisé, on peut :
 
 L'essentiel est que l'image produite reste un outil de travail fidèle à la géométrie du chapitre, et non une interprétation libre.
 
+## Chapitre 17 — Patron du manchon à fente et recouvrement tournant
+
+### Exercice 1 — Développer un manchon de rayon 25 mm sur 270° et tracer le rabat
+
+## Corrigé détaillé
+
+### Étape 1 — Calcul du rayon moyen
+
+On applique la formule du chapitre :
+
+$$r_m = r + j + \frac{t}{2}$$
+
+Avec $r = 25\,\text{mm}$, $j = 1\,\text{mm}$, $t = 1{,}2\,\text{mm}$ :
+
+$$r_m = 25 + 1 + \frac{1{,}2}{2} = 25 + 1 + 0{,}6 = 26{,}6\,\text{mm}$$
+
+> **Pourquoi la fibre neutre ?** La face interne (au contact de l'arbre) est plus courte que la face externe. Développer au rayon nominal $r$ sous-estimerait la longueur réelle de peau. On se place donc à mi-épaisseur, augmentée du jeu radial.
+
+---
+
+### Étape 2 — Conversion de l'angle de couverture en radians
+
+L'angle de couverture est $\alpha = 270°$ :
+
+$$\alpha_{\text{rad}} = 270 \times \frac{\pi}{180} = \frac{3\pi}{2} \approx 4{,}7124\,\text{rad}$$
+
+---
+
+### Étape 3 — Arc couvert sur 270°
+
+$$L_{\text{couvert}} = r_m \cdot \alpha = 26{,}6 \times 4{,}7124 \approx 125{,}3\,\text{mm}$$
+
+---
+
+### Étape 4 — Largeur du rabat au repos
+
+L'angle de recouvrement au repos est $\Delta\theta_0 = 40°$ :
+
+$$\Delta\theta_{0,\text{rad}} = 40 \times \frac{\pi}{180} \approx 0{,}6981\,\text{rad}$$
+
+$$e_0 = r_m \cdot \Delta\theta_0 = 26{,}6 \times 0{,}6981 \approx 18{,}6\,\text{mm}$$
+
+---
+
+### Étape 5 — Largeur utile du patron
+
+$$L_{\text{utile}} = L_{\text{couvert}} + e_0 = 125{,}3 + 18{,}6 = 143{,}9\,\text{mm}$$
+
+> **Point de contrôle atteint** : $L_{\text{utile}} = 143{,}9\,\text{mm}$.
+
+La hauteur utile est donnée par la fiche 24 : $h = 60\,\text{mm}$. Le **rectangle utile** mesure donc $143{,}9 \times 60\,\text{mm}$.
+
+---
+
+### Étape 6 — Rectangle de coupe (avec marges)
+
+On ajoute les marges prescrites :
+
+| Côté | Marge | Justification |
+|---|---|---|
+| Bord sous-jacent (gauche, $A$) | $+6\,\text{mm}$ | Pli de renfort interne |
+| Bord libre (droit, $B$) | $+4\,\text{mm}$ | Pli de renfort externe aminci |
+| Haut | $+8\,\text{mm}$ | Couture de collier |
+| Bas | $+8\,\text{mm}$ | Couture de collier |
+
+$$L_{\text{coupe}} = 143{,}9 + 6 + 4 = 153{,}9\,\text{mm}$$
+$$h_{\text{coupe}} = 60 + 8 + 8 = 76\,\text{mm}$$
+
+> **Point de contrôle atteint** : rectangle de coupe $153{,}9 \times 76\,\text{mm}$.
+
+---
+
+### Étape 7 — Tracé à l'échelle 1:1
+
+1. Tracer le rectangle utile $143{,}9 \times 60\,\text{mm}$ en **trait fort**. Nommer $A$ le bord gauche (sous-jacent) et $B$ le bord droit (libre).
+2. Tracer le rectangle de coupe $153{,}9 \times 76\,\text{mm}$ en **trait fin**, centré verticalement sur le rectangle utile (débord de 8 mm en haut et en bas, 6 mm à gauche, 4 mm à droite).
+3. Hachurer à 45° la **zone de rabat** : bande de $18{,}6\,\text{mm}$ adjacente au bord $B$, sur toute la hauteur utile. Légender « $\Delta\theta_0 = 40°$ ».
+4. Arrondir les deux coins du rabat (côté $B$) avec un **rayon de 3 mm**.
+5. Indiquer la **fenêtre angulaire** : $360° - 270° = 90°$, soit en degrés sur le cartouche, soit par une annotation « fenêtre 90° » en regard du bord sous-jacent.
+
+---
+
+### Résumé des résultats
+
+| Grandeur | Valeur |
+|---|---|
+| Rayon moyen $r_m$ | $26{,}6\,\text{mm}$ |
+| Arc couvert (270°) | $125{,}3\,\text{mm}$ |
+| Rabat au repos $e_0$ | $18{,}6\,\text{mm}$ |
+| Largeur utile | $143{,}9\,\text{mm}$ |
+| Hauteur utile | $60\,\text{mm}$ |
+| Rectangle de coupe | $153{,}9 \times 76\,\text{mm}$ |
+| Fenêtre | $90°$ |
+
+### Exercice 2 — Longueur d'arc à 270° et comparaison à ΔL ≈ rθ
+
+## Corrigé détaillé
+
+### Étape 1 — Conversion de 270° en radians
+
+$$\theta = 270° = 270 \times \frac{\pi}{180} = \frac{3\pi}{2} \approx 4{,}7124\,\text{rad}$$
+
+---
+
+### Étape 2 — Arc au rayon nominal $r = 25\,\text{mm}$
+
+$$s_1 = r \cdot \theta = 25 \times 4{,}7124 = 117{,}81\,\text{mm} \approx 117{,}8\,\text{mm}$$
+
+---
+
+### Étape 3 — Arc au rayon moyen $r_m = 26{,}6\,\text{mm}$
+
+$$s_2 = r_m \cdot \theta = 26{,}6 \times 4{,}7124 = 125{,}35\,\text{mm} \approx 125{,}3\,\text{mm}$$
+
+---
+
+### Étape 4 — Écart absolu et relatif
+
+$$\Delta s = s_2 - s_1 = 125{,}3 - 117{,}8 = 7{,}5\,\text{mm}$$
+
+$$\frac{\Delta s}{s_1} = \frac{7{,}5}{117{,}8} \approx 0{,}0637 = 6{,}4\,\%$$
+
+> **Confrontation au recouvrement minimal** : le recouvrement minimal admissible à $-25°$ vaut $e_{\min} = 7{,}0\,\text{mm}$. L'écart de $7{,}5\,\text{mm}$ dû au seul choix du rayon de développement est **supérieur** à ce recouvrement minimal. Un patron développé au rayon nominal $r$ produirait donc un rabat trop court : le manchon s'ouvrirait en position extrême. C'est la raison pour laquelle le chapitre insiste sur le développement à la fibre neutre $r_m$.
+
+---
+
+### Étape 5 — Comparaison avec la corde
+
+La corde sous-tendant l'arc de 270° au rayon $r$ vaut :
+
+$$c = 2r \cdot \sin\!\left(\frac{\theta}{2}\right) = 2 \times 25 \times \sin(135°) = 50 \times \frac{\sqrt{2}}{2} \approx 35{,}4\,\text{mm}$$
+
+> **Pourquoi la corde n'a-t-elle aucun sens ici ?** La peau du manchon épouse la surface cylindrique de l'arbre : elle ne traverse pas l'intérieur du cylindre en ligne droite, elle s'enroule sur la paroi. La corde correspondrait à une matière qui quitterait la surface pour couper au plus court, ce qui est physiquement impossible pour un textile plaqué sous tension circonférentielle. La corde n'intervient donc jamais dans le patronage d'un manchon ; elle n'a de sens que pour un câble tendu entre deux points d'un cercle.
+
+---
+
+### Étape 6 — Signification du signe « ≈ »
+
+Le signe « ≈ » employé dans les formules du chapitre ne traduit **pas** une incertitude sur la géométrie du cercle : la relation $s = r\theta$ est **exacte** pour un cercle mathématique. Il recouvre en réalité quatre sources d'écart entre la formule et la pièce réelle :
+
+1. **Épaisseur de la matière** : la fibre neutre n'est pas strictement à mi-épaisseur ; elle dépend du module en traction/compression du textile et se déplace légèrement lors de l'enroulement.
+2. **Jeu radial $j$** : le jeu n'est pas parfaitement constant sur toute la circonférence ; il varie avec la gravité, le poids de la peau, les tolérances de l'arbre.
+3. **Arrondis numériques** : $4{,}7124$ est un arrondi de $3\pi/2$ ; $r_m = 26{,}6$ est un arrondi au dixième.
+4. **Comportement du textile** : un tissé enduit n'est pas une surface mathématique. Il se déforme en biais, ses fils s'écartent, son enduit s'étire légèrement. Le patron donne une géométrie nominale ; la matière introduit son propre écart.
+
+> **Conclusion** : le « ≈ » signale que la formule géométrique est exacte mais que son application à un textile réel introduit des écarts d'origine technologique, et non mathématique. C'est pourquoi les cotes sont données au dixième de millimètre et vérifiées au banc (chapitre 23), et non revendiquées comme des valeurs absolues.
+
+---
+
+### Résumé des résultats
+
+| Grandeur | Valeur |
+|---|---|
+| Angle en radians | $4{,}7124\,\text{rad}$ |
+| Arc au rayon $r = 25\,\text{mm}$ | $117{,}8\,\text{mm}$ |
+| Arc au rayon $r_m = 26{,}6\,\text{mm}$ | $125{,}3\,\text{mm}$ |
+| Écart absolu | $7{,}5\,\text{mm}$ |
+| Écart relatif | $+6{,}4\,\%$ |
+| Corde à 270° (pour $r = 25$) | $35{,}4\,\text{mm}$ |
+
+### Exercice 4 — Écrire le prompt négatif de la fiche 24
+
+## Corrigé détaillé — Exemple de réponse modèle
+
+> L'exercice est ouvert : plusieurs formulations sont recevables, pourvu qu'elles respectent les consignes (huit interdits minimum, une phrase de justification par interdit, couverture des six thèmes imposés, phrase de cartouche finale). Le corrigé ci-dessous propose une réponse modèle complète.
+
+---
+
+### Prompt négatif proposé
+
+1. **Pas de tube fermé sans fente.**
+   *Défaut prévenu :* un manchon fermé est une liaison impossible sous torsion relative ; le dessiner fermé masque la nature même de la solution (la fente comme liberté de glissement).
+
+2. **Pas de rendu 3D en perspective ni de photoréalisme.**
+   *Défaut prévenu :* la perspective déforme les proportions angulaires et empêche la lecture directe des cotes ; le patron doit rester une planche technique à l'échelle 1:1, lue à plat.
+
+3. **Pas de main, de visage ni de personnage.**
+   *Défaut prévenu :* la planche décrit une pièce, pas un opérateur ; une présence humaine détourne l'attention et introduit une échelle implicite contradictoire avec l'échelle réelle du patron.
+
+4. **Pas de flèche de glissement double ou non légendée.**
+   *Défaut prévenu :* le rabat a un sens unique, dicté par la règle de l'aval. Une double flèche laisserait croire à une symétrie qui n'existe pas et conduirait à un montage à contresens, donc à un becquetage systématique.
+
+5. **Pas de couture, rivet, œillet ou agrafe traversant la bande balayée.**
+   *Défaut prévenu :* tout point dur dans la garde de glissement (0–32 mm depuis le bord sous-jacent) raye la face opposée du rabat et amorce une déchirure en quelques cycles.
+
+6. **Pas de rabat couché à contresens du glissement dominant.**
+   *Défaut prévenu :* un rabat à contresens se soulève, becquette, et s'arrache ; c'est l'erreur de montage la plus fréquente et la plus destructrice.
+
+7. **Pas d'échelle absente ni d'unités inventées.**
+   *Défaut prévenu :* sans échelle explicite (1:1) et sans unités (mm, degrés), le lecteur ne peut ni imprimer le patron ni le reporter sur matière ; la planche devient un dessin décoratif.
+
+8. **Pas de mention de performance garantie (durée de vie, étanchéité, nombre de cycles).**
+   *Défaut prévenu :* les performances d'un manchon textile dépendent du couple exact de matières, du montage et du banc d'essai ; annoncer un chiffre sans mesure relève de la promesse, non du patronage.
+
+9. **Pas de logo, de marque ni de lettrage décoratif.**
+   *Défaut prévenu :* le cartouche ne doit contenir que les données techniques ($r_m$, $\alpha$, $\Delta\theta_0$, $\phi_{\max}$, échelle, unités) ; tout élément ornemental brouille la lecture et peut être confondu avec un repère de montage.
+
+10. **Pas de cotes illisibles, superposées ou sans flèche de rappel.**
+    *Défaut prévenu :* une cote mal placée est pire qu'une absence de cote, car elle induit une erreur de coupe silencieuse ; chaque cote doit être lisible, fléchée, et exprimée dans les unités du cartouche.
+
+---
+
+### Phrase de cartouche finale
+
+> « Ce patron décrit une machine fictive (*PÉLICAN-3*, bras de démonstration de cet atlas). Ses cotes sont des valeurs nominales calculées à la fibre neutre ; elles ne garantissent aucune performance en service et doivent être vérifiées au banc, selon le protocole du chapitre 23, sur le couple exact de matières retenu. »
+
+---
+
+### Critères d'une bonne réponse
+
+Une réponse complète à cet exercice doit satisfaire les critères suivants :
+
+- **Nombre** : au moins huit interdits distincts (l'exemple en propose dix).
+- **Couverture thématique** : les six thèmes imposés doivent être couverts — (a) fente absente, (b) perspective trompeuse, (c) sens de glissement ambigu, (d) couture dans la bande balayée, (e) absence d'échelle, (f) performance non mesurée.
+- **Justification** : chaque interdit est assorti d'une phrase expliquant le défaut de lecture ou de fabrication qu'il prévient — et non d'une simple paraphrase de l'interdit.
+- **Cohérence technique** : les interdits renvoient aux notions du chapitre (règle de l'aval, garde de glissement, fibre neutre, recouvrement minimal) sans inventer de référence extérieure.
+- **Cartouche** : la phrase finale rappelle le statut fictif de la machine et renvoie explicitement au protocole de vérification du chapitre 23.
+- **Langue** : français technique, sans marque, sans artiste réel, sans nom d'outil.
+
+## Chapitre 18 — La vis et l'écrou : naissance de la peau spiralée
+
+### Exercice 1 — Déplier un tour de vis de rayon 18 mm et mesurer la longueur de la spire
+
+**Objectif.** Passer du cylindre enroulé au rectangle développé, puis en déduire la longueur réelle d'une spire.
+
+**Étape 1 — Calculer la circonférence de référence $C$.**
+Le rayon de référence est donné : $R = 18\,\text{mm}$. La circonférence du cylindre fictif sur lequel on développe vaut :
+$$C = 2\pi R = 2\pi \times 18 = 36\pi \approx 113{,}10\,\text{mm}.$$ 
+C'est la largeur du rectangle que l'on va tracer.
+
+**Étape 2 — Identifier la hauteur du rectangle.**
+La hauteur correspond à l'avance axiale d'un tour complet, c'est-à-dire au pas $p$. La fiche 25 impose :
+$$p = 12\,\text{mm}.$$
+⚠️ **Piège fréquent.** Un étudiant pressé reporte parfois la valeur $18\,\text{mm}$ (le rayon) comme hauteur du rectangle, parce qu'il confond « rayon » et « pas ». Le rectangle obtenu mesure alors $113{,}10 \times 18$ au lieu de $113{,}10 \times 12$, et la diagonale dépasse $114{,}5\,\text{mm}$. Avant tout traçage, vérifier que la hauteur est bien $p = 12\,\text{mm}$ et non $R = 18\,\text{mm}$.
+
+**Étape 3 — Calculer la longueur de la spire $L_1$.**
+Sur le développement, l'hélice d'un tour devient la diagonale du rectangle $C \times p$. Le théorème de Pythagore donne :
+$$L_1 = \sqrt{C^2 + p^2} = \sqrt{113{,}10^2 + 12^2}.$$
+Détail numérique :
+- $C^2 = 113{,}10^2 \approx 12\,791{,}61$,
+- $p^2 = 12^2 = 144$,
+- $C^2 + p^2 \approx 12\,935{,}61$,
+- $L_1 \approx \sqrt{12\,935{,}61} \approx 113{,}73\,\text{mm}$.
+
+On retient donc :
+$$\boxed{L_1 \approx 113{,}73\,\text{mm}}.$$
+
+**Étape 4 — Vérification expérimentale au cordeau.**
+- Tracer le rectangle $113{,}10 \times 12$ sur papier millimétré, avec un crayon bien taillé.
+- Tendre un cordeau fin (ou un fil à coudre non élastique) entre les deux coins opposés.
+- Reporter la longueur obtenue sur une règle graduée.
+
+**Valeur attendue.** La mesure doit tomber entre $113{,}5\,\text{mm}$ et $114{,}0\,\text{mm}$, selon l'épaisseur du trait et la tension du cordeau. L'écart de $\pm 0{,}25\,\text{mm}$ par rapport à la valeur calculée est acceptable pour un tracé manuel.
+
+**Interprétation physique.** La vis avance axialement de seulement $12\,\text{mm}$ par tour, mais la peau qui l'accompagne doit mesurer $113{,}73\,\text{mm}$. La matière est donc presque entièrement circonférentielle : l'angle d'hélice est faible ($\alpha \approx 6{,}06°$), ce qui explique pourquoi un petit déplacement axial mobilise beaucoup de longueur de bande. C'est cette disproportion qui rend la peau spiralée si douce à piloter.
+
+### Exercice 2 — Calculer l'allongement d'une spire pour un demi-tour supplémentaire
+
+**Objectif.** Comprendre que l'expression « ajouter un demi-tour » admet deux lectures physiques différentes, et identifier laquelle s'applique selon le montage.
+
+---
+
+**Première lecture : ajout d'un demi-tour de *chemin* à pas constant.**
+
+On conserve le même cylindre ($R = 18\,\text{mm}$, $p = 12\,\text{mm}$) et on fait parcourir à la peau un tour et demi au lieu d'un tour. La longueur devient :
+$$L' = 1{,}5 \, L_1 = 1{,}5 \times 113{,}73 \approx 170{,}60\,\text{mm}.$$
+L'accroissement est :
+$$\Delta L = L' - L_1 = 0{,}5 \, L_1 \approx 56{,}87\,\text{mm},$$
+soit un allongement relatif de :
+$$\frac{\Delta L}{L_1} = 0{,}5 = \mathbf{+\,50\,\%}.$$
+
+**Interprétation.** Un textile de gaine ne supporte pas $50\,\%$ d'extension élastique. Cet « allongement » n'est donc pas une déformation à imposer à la matière : c'est une **longueur de peau à prévoir au patron**, sous forme d'une réserve de spire qui se déplie au besoin sans étirer le tissu. C'est le principe du montage *solidaire de l'écrou avec réserve de torsion*.
+
+---
+
+**Deuxième lecture : augmentation du pas à nombre de tours constant.**
+
+On garde cette fois une seule spire, le même rayon $R = 18\,\text{mm}$, mais on impose à cette spire une avance axiale plus grande : $p$ passe de $12\,\text{mm}$ à $18\,\text{mm}$ (un demi-pas supplémentaire sur un seul tour). La longueur devient :
+$$L'' = \sqrt{C^2 + p'^2} = \sqrt{113{,}10^2 + 18^2}.$$
+Détail :
+- $18^2 = 324$,
+- $C^2 + p'^2 = 12\,791{,}61 + 324 = 13\,115{,}61$,
+- $L'' \approx \sqrt{13\,115{,}61} \approx 114{,}52\,\text{mm}$.
+
+L'accroissement n'est plus que :
+$$\Delta L = L'' - L_1 = 114{,}52 - 113{,}73 = 0{,}79\,\text{mm},$$
+soit un allongement relatif de :
+$$\frac{0{,}79}{113{,}73} \approx 0{,}0069 = \mathbf{+\,0{,}69\,\%}.$$
+
+**Interprétation.** La peau n'est pratiquement pas étirée : c'est seulement l'inclinaison de la diagonale qui change. Un millimètre de pas supplémentaire coûte $\sin\alpha \approx 0{,}106\,\text{mm}$ de longueur (formule différentielle $\mathrm{d}L = \sin\alpha \cdot \mathrm{d}p$ rappelée dans le chapitre).
+
+---
+
+**Quelle lecture s'applique à la fiche 25 ?**
+
+La fiche 25 décrit une gaine **vissée sur la vis**, c'est-à-dire solidaire du filet. Le pas de la vis reste $p = 12\,\text{mm}$ en permanence, et la peau n'est pas appelée à s'étirer. La situation pertinente est donc la **deuxième lecture** : toute variation axiale (jeu, dilatation) se traduit par un changement d'inclinaison infinitésimal, absorbé sans tension.
+
+La **première lecture** s'applique au montage avec *réserve de torsion* (fiche 26 et variantes), où la peau doit « payer » l'avance de l'écrou en dépliant des spires supplémentaires. Dans ce cas, on ne demande pas au textile de s'étirer de $50\,\%$ : on prévoit dès la coupe une réserve de $0{,}5\,L_1$ (soit $\approx 57\,\text{mm}$) sous forme d'une spire supplémentaire au repos.
+
+**Règle de décision à retenir.**
+- Si le demi-tour ajoute du **chemin autour de l'axe** → il faut de la *longueur* (réserve de spire).
+- Si le demi-tour ajoute de l'**avance axiale sur un tour déjà là** → il faut seulement un peu d'*inclinaison* (déformation négligeable).
+
+$$\boxed{\text{Fiche 25 (gaine vissée) : deuxième lecture, } +0{,}69\,\%.}$$
+
+### Exercice 3 — Comparer les fiches 25 et 26 selon le nombre de spires et l'encombrement
+
+**Objectif.** Construire un tableau comparatif lisible et en tirer une conclusion honnête sur le coût spatial de la course lente.
+
+**Étape 1 — Extraire les valeurs des fiches.**
+
+*Fiche 25* (gaine spiralée classique, pas unique de $12\,\text{mm}$) :
+- course par tour : $12\,\text{mm}$,
+- course totale : $72\,\text{mm}$,
+- nombre de tours : $6$,
+- encombrement axial : $\approx 72\,\text{mm}$,
+- diamètre extérieur : $42{,}6\,\text{mm}$.
+
+*Fiche 26* (peau à spires doubles différentielles, pas A = $12\,\text{mm}$, pas B = $13\,\text{mm}$) :
+- course par tour : $13 - 12 = 1\,\text{mm}$,
+- course totale : $12\,\text{mm}$,
+- nombre de tours : $12$,
+- encombrement axial : $12 \times 13 = 156\,\text{mm}$,
+- diamètre extérieur : $47{,}6\,\text{mm}$.
+
+**Étape 2 — Construire le tableau.**
+
+| Grandeur | Fiche 25 | Fiche 26 | Rapport 26 / 25 |
+|---|---|---|---|
+| Course par tour | $12\,\text{mm}$ | $1\,\text{mm}$ | $\approx 1/12$ |
+| Course totale | $72\,\text{mm}$ | $12\,\text{mm}$ | $\approx 1/6$ |
+| Nombre de tours | $6$ | $12$ | $\times 2$ |
+| Encombrement axial | $\approx 72\,\text{mm}$ | $\approx 156\,\text{mm}$ | $\approx 2{,}2$ |
+| Diamètre extérieur | $42{,}6\,\text{mm}$ | $47{,}6\,\text{mm}$ | $+5\,\text{mm}$ |
+| Rapport encombrement / course | $\approx 1$ | $\approx 13$ | $\times 13$ |
+
+**Étape 3 — Vérifier la cohérence des ordres de grandeur.**
+
+- Fiche 25 : $72\,\text{mm}$ de course dans $72\,\text{mm}$ d'espace, soit un rapport proche de $1$ (cas idéal d'une vis classique).
+- Fiche 26 : $12\,\text{mm}$ de course dans $156\,\text{mm}$ d'espace, soit $156 / 12 = 13$. Le chapitre annonce explicitement ce rapport : « la course lente s'achète environ treize fois plus d'espace axial ».
+- Le diamètre gagne $47{,}6 - 42{,}6 = 5{,}0\,\text{mm}$, ce qui correspond à l'épaisseur cumulée des deux bandes superposées ($2{,}3 + 0{,}4 + 2{,}3 = 5{,}0\,\text{mm}$) comparée à la peau unique de $2{,}5\,\text{mm}$.
+
+**Étape 4 — Conclure par une phrase de synthèse.**
+
+> La fiche 26 ne fait **pas** gagner de place : elle échange douze fois plus d'espace axial et $2{,}5\,\text{mm}$ de rayon supplémentaire contre une course dix fois plus lente. Ce compromis est justifié uniquement lorsque la languette de l'écrou doit se déplacer très peu par tour (réglage fin, rattrapage de jeu) ; il ne l'est pas si l'on cherche un gain de compacité.
+
+**Critère d'une bonne réponse.** Le tableau doit contenir les six lignes ci-dessus avec les bonnes unités. La phrase de conclusion doit contredire explicitement l'intuition « course lente = gain de place » et citer au moins le rapport $\approx 13$ pour justifier l'arbitrage.
+
+### Exercice 4 — Écrire en anglais le prompt d'image de la fiche 26
+
+**Objectif.** Rédiger un prompt d'image technique en anglais, suffisamment précis pour qu'un outil de génération produise une illustration fidèle aux valeurs numériques de la fiche 26, sans promettre de résultat industriel ni invoquer de référence réelle.
+
+**Étape 1 — Identifier les éléments à décrire.**
+
+Le prompt doit contenir :
+- le **type d'image** (dessin technique, pas une photo) ;
+- le **sujet** (peau spiralée sur vis fictive différentielle) ;
+- les **valeurs numériques de la fiche 26** : $R = 18\,\text{mm}$, pas A = $12\,\text{mm}$, pas B = $13\,\text{mm}$, battement = $1\,\text{mm/tour}$, angles $6{,}06°$ et $6{,}56°$ ;
+- la **languette souple de l'écrou**, pièce fonctionnelle du montage ;
+- le **patron développé** (trois diagonales parallèles, repères de pas) ;
+- des **contraintes de style** (pas de brillance photoréaliste, pas de logo, pas de texte autre que les cotes).
+
+**Étape 2 — Exclure toute référence réelle.**
+
+Aucun nom de marque, aucun artiste, aucun outil d'IA, aucune institution. Le style doit être décrit par ses qualités visuelles (« graphite lines on warm paper ») et non par un auteur.
+
+**Étape 3 — Rédiger le prompt en anglais technique.**
+
+```text
+Technical textile pattern illustration, exploded view of a helical skin on a
+fictitious differential screw, radius 18 mm, two interlaced spiral bands on the
+same cylinder: band A with 12 mm pitch, band B with 13 mm pitch, same winding
+sense. Show the slow 1 mm per turn beat as a narrow highlighted crossing band,
+and a small flexible tab attached to a sliding nut at that crossing. Include a
+developed flat pattern below with three parallel diagonals and pitch marks,
+angle labels 6.06 and 6.56 degrees, subtle padding cross-baffles, clean
+engineering drawing style, graphite lines on warm paper, measured dimensions,
+no photorealistic metal shine, no logos, no text beyond dimension labels.
+```
+
+**Étape 4 — Relire et vérifier la cohérence numérique.**
+
+On contrôle ligne par ligne :
+- « radius 18 mm » → conforme à la fiche ($R = 18\,\text{mm}$) ;
+- « 12 mm pitch » et « 13 mm pitch » → conforme aux pas A et B ;
+- « 1 mm per turn beat » → conforme à $p_B - p_A = 1\,\text{mm}$ ;
+- « 6.06 and 6.56 degrees » → conforme aux angles $\alpha_A$ et $\alpha_B$ de la fiche ;
+- aucune mention d'un pas de $24\,\text{mm}$ (erreur classique consistant à confondre vis différentielle et vis bifilaire à $180°$).
+
+**Critères d'une bonne réponse.**
+1. Le prompt est rédigé en anglais technique, sans phrase rédigée en français.
+2. Toutes les valeurs numériques citées correspondent exactement à celles de la fiche 26.
+3. Aucun nom de marque, d'artiste ou d'outil n'apparaît.
+4. Le prompt interdit explicitement les éléments trompeurs (brillance métal, logos, cotes fantaisistes).
+5. Une courte note de relecture accompagne le prompt pour rappeler qu'une image qui « fait joli » mais affiche un pas erroné (par exemple $24\,\text{mm}$ au lieu de $1\,\text{mm}$) ne documente rien : le dessin technique est ici une étape de vérification, pas une décoration.
+
+**Exemple de phrase de relecture type.**
+> Avant d'utiliser ce prompt, je vérifie que chaque chiffre qu'il contient figure bien dans la fiche. Une image qui dessinerait un pas de $24\,\text{mm}$ au lieu d'un battement de $1\,\text{mm}$ préparerait une mauvaise conversation avec le mécanicien : le dessin n'est pas une décoration du chapitre, c'est déjà une vérification.
+
 ## Chapitre 21 — Rembourrage qui encaisse la fin de course de l'écrou
 
 ### Exercice 1 — Calcul des tassements relatifs

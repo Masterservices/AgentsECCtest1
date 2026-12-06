@@ -1,0 +1,136 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calculer l’angle du cône et la différence des arcs",
+   "corrige": "**Corrigé détaillé**\n\n**Rappels des formules :**\n- Conversion en radians : $\\alpha_{rad} = \\alpha_{deg} \\times \\frac{\\pi}{180}$\n- Arc intérieur : $L_{int} = r \\times \\alpha_{rad}$\n- Arc extérieur : $L_{ext} = R \\times \\alpha_{rad}$\n- Différence (excès) : $L_{ext} - L_{int} = (R - r) \\times \\alpha_{rad}$\n- Angle au sommet : $\\sin(\\beta/2) = \\frac{\\alpha_{rad}}{2\\pi}$\n\n---\n\n**Secteur A ($r = 4$ cm, $R = 12$ cm, $\\alpha = 90^\\circ$)**\n- $\\alpha_{rad} = 90 \\times \\frac{\\pi}{180} = \\frac{\\pi}{2} \\approx 1,571$ rad.\n- a) $L_{int} = 4 \\times \\frac{\\pi}{2} = 2\\pi \\approx 6,28$ cm. $L_{ext} = 12 \\times \\frac{\\pi}{2} = 6\\pi \\approx 18,85$ cm.\n- b) Différence : $18,85 - 6,28 = 12,57$ cm (valeur exacte : $4\\pi$ cm).\n- c) $\\sin(\\beta/2) = \\frac{\\pi/2}{2\\pi} = \\frac{1}{4} = 0,25$. Donc $\\beta/2 = \\arcsin(0,25) \\approx 14,48^\\circ$, soit un angle au sommet $\\beta \\approx 28,96^\\circ$.\n\n---\n\n**Secteur B ($r = 0$ cm, $R = 10$ cm, $\\alpha = 60^\\circ$)**\n- $\\alpha_{rad} = 60 \\times \\frac{\\pi}{180} = \\frac{\\pi}{3} \\approx 1,047$ rad.\n- a) $L_{int} = 0$ cm (cas limite du secteur de disque, la pointe est fermée). $L_{ext} = 10 \\times \\frac{\\pi}{3} = \\frac{10\\pi}{3} \\approx 10,47$ cm.\n- b) Différence : $10,47 - 0 = 10,47$ cm (valeur exacte : $\\frac{10\\pi}{3}$ cm).\n- c) $\\sin(\\beta/2) = \\frac{\\pi/3}{2\\pi} = \\frac{1}{6} \\approx 0,167$. Donc $\\beta/2 = \\arcsin(1/6) \\approx 9,59^\\circ$, soit $\\beta \\approx 19,19^\\circ$.\n\n---\n\n**Secteur C ($r = 6$ cm, $R = 14$ cm, $\\alpha = 150^\\circ$)**\n- $\\alpha_{rad} = 150 \\times \\frac{\\pi}{180} = \\frac{5\\pi}{6} \\approx 2,618$ rad.\n- a) $L_{int} = 6 \\times \\frac{5\\pi}{6} = 5\\pi \\approx 15,71$ cm. $L_{ext} = 14 \\times \\frac{5\\pi}{6} = \\frac{35\\pi}{3} \\approx 36,65$ cm.\n- b) Différence : $36,65 - 15,71 = 20,94$ cm (valeur exacte : $\\frac{20\\pi}{3}$ cm).\n- c) $\\sin(\\beta/2) = \\frac{5\\pi/6}{2\\pi} = \\frac{5}{12} \\approx 0,417$. Donc $\\beta/2 = \\arcsin(5/12) \\approx 24,62^\\circ$, soit $\\beta \\approx 49,25^\\circ$.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "12*3.14159265/2",
+     "valeur": "18.85",
+     "ok": true,
+     "calcule": "18.8496"
+    },
+    {
+     "expression": "10*3.14159265/3",
+     "valeur": "10.47",
+     "ok": true,
+     "calcule": "10.472"
+    },
+    {
+     "expression": "14*5*3.14159265/6",
+     "valeur": "36.65",
+     "ok": true,
+     "calcule": "36.6519"
+    },
+    {
+     "expression": "2*asin(1/6)*180/3.14159265",
+     "valeur": "19.19",
+     "ok": true,
+     "calcule": "19.1881"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Couper deux secteurs, comparer les formes",
+   "corrige": "## Exercice 2 — Couper deux secteurs, comparer les formes\n\n### Données communes\n\nLes deux secteurs partagent les mêmes rayons :\n- $r = 5$ cm (rayon intérieur)\n- $R = 13$ cm (rayon extérieur)\n- Largeur radiale (génératrice du volume) : $R - r = 13 - 5 = 8$ cm\n\nLes angles diffèrent :\n- Secteur 1 : $\\alpha_1 = 80°$\n- Secteur 2 : $\\alpha_2 = 140°$\n\n---\n\n### 1. Conversion des angles en radians\n\n$$\\alpha_1 = 80 \\times \\frac{\\pi}{180} = \\frac{4\\pi}{9} \\approx 1{,}396 \\text{ rad}$$\n\n$$\\alpha_2 = 140 \\times \\frac{\\pi}{180} = \\frac{7\\pi}{9} \\approx 2{,}443 \\text{ rad}$$\n\n---\n\n### 2. Longueur des arcs et diamètres des grands cercles\n\n**Secteur 1 ($\\alpha_1 = 80°$) :**\n\nL'arc extérieur, une fois les deux rayons cousus, devient la circonférence du grand cercle de base :\n\n$$L_{\\text{ext},1} = R \\times \\alpha_1 = 13 \\times \\frac{4\\pi}{9} = \\frac{52\\pi}{9} \\approx 18{,}15 \\text{ cm}$$\n\nLe rayon de ce grand cercle vaut :\n\n$$R_{\\text{base},1} = \\frac{L_{\\text{ext},1}}{2\\pi} = \\frac{52\\pi/9}{2\\pi} = \\frac{52}{18} = \\frac{26}{9} \\approx 2{,}889 \\text{ cm}$$\n\nD'où le diamètre :\n\n$$\\boxed{D_1 = 2 \\times R_{\\text{base},1} = \\frac{52}{9} \\approx 5{,}78 \\text{ cm}}$$\n\n**Secteur 2 ($\\alpha_2 = 140°$) :**\n\n$$L_{\\text{ext},2} = R \\times \\alpha_2 = 13 \\times \\frac{7\\pi}{9} = \\frac{91\\pi}{9} \\approx 31{,}76 \\text{ cm}$$\n\n$$R_{\\text{base},2} = \\frac{91\\pi/9}{2\\pi} = \\frac{91}{18} \\approx 5{,}056 \\text{ cm}$$\n\n$$\\boxed{D_2 = 2 \\times R_{\\text{base},2} = \\frac{91}{9} \\approx 10{,}11 \\text{ cm}}$$\n\n**Comparaison :** le grand cercle du secteur 2 a un diamètre presque double de celui du secteur 1 ($10{,}11 / 5{,}78 \\approx 1{,}75$). L'angle plus ouvert produit une base nettement plus large.\n\n---\n\n### 3. Hauteur verticale (théorème de Pythagore sur le tronc)\n\nLa génératrice (couture du rayon) mesure $R - r = 8$ cm. La hauteur verticale $h$ vérifie :\n\n$$h^2 + (R_{\\text{base}} - r_{\\text{base}})^2 = (R - r)^2$$\n\n**Calcul des petits rayons de base :**\n\n$$r_{\\text{base},1} = \\frac{r \\times \\alpha_1}{2\\pi} = \\frac{5 \\times 4\\pi/9}{2\\pi} = \\frac{20}{18} = \\frac{10}{9} \\approx 1{,}111 \\text{ cm}$$\n\n$$r_{\\text{base},2} = \\frac{5 \\times 7\\pi/9}{2\\pi} = \\frac{35}{18} \\approx 1{,}944 \\text{ cm}$$\n\n**Hauteur du volume 1 :**\n\n$$R_{\\text{base},1} - r_{\\text{base},1} = \\frac{26}{9} - \\frac{10}{9} = \\frac{16}{9} \\approx 1{,}778 \\text{ cm}$$\n\n$$h_1^2 = 8^2 - \\left(\\frac{16}{9}\\right)^2 = 64 - \\frac{256}{81} = \\frac{5184 - 256}{81} = \\frac{4928}{81} \\approx 60{,}84$$\n\n$$\\boxed{h_1 = \\sqrt{\\frac{4928}{81}} \\approx 7{,}80 \\text{ cm}}$$\n\n**Hauteur du volume 2 :**\n\n$$R_{\\text{base},2} - r_{\\text{base},2} = \\frac{91}{18} - \\frac{35}{18} = \\frac{56}{18} = \\frac{28}{9} \\approx 3{,}111 \\text{ cm}$$\n\n$$h_2^2 = 8^2 - \\left(\\frac{28}{9}\\right)^2 = 64 - \\frac{784}{81} = \\frac{5184 - 784}{81} = \\frac{4400}{81} \\approx 54{,}32$$\n\n$$\\boxed{h_2 = \\sqrt{\\frac{4400}{81}} \\approx 7{,}37 \\text{ cm}}$$\n\n**Comparaison :** le volume 1 est plus haut ($7{,}80$ cm) que le volume 2 ($7{,}37$ cm) pour une même génératrice de $8$ cm. C'est logique : plus l'angle est grand, plus l'écart des rayons de base $(R_{\\text{base}} - r_{\\text{base}})$ est grand, et plus la hauteur verticale diminue (la pente « s'étale »).\n\n---\n\n### 4. Pente apparente (raideur)\n\nLa pente peut être caractérisée par l'angle $\\gamma$ que fait la génératrice avec la verticale :\n\n$$\\sin(\\gamma) = \\frac{R_{\\text{base}} - r_{\\text{base}}}{R - r}$$\n\n**Volume 1 :**\n\n$$\\sin(\\gamma_1) = \\frac{16/9}{8} = \\frac{16}{72} = \\frac{2}{9} \\approx 0{,}222 \\quad \\Rightarrow \\quad \\gamma_1 \\approx 12{,}8°$$\n\n**Volume 2 :**\n\n$$\\sin(\\gamma_2) = \\frac{28/9}{8} = \\frac{28}{72} = \\frac{7}{18} \\approx 0{,}389 \\quad \\Rightarrow \\quad \\gamma_2 \\approx 22{,}9°$$\n\nLe volume 1 a une pente deux fois moins inclinée que le volume 2 : il est plus « raide », plus proche d'un cylindre. Le volume 2 est plus « évasé ».\n\n---\n\n### 5. Angle au sommet du cône complet équivalent\n\nLa formule du chapitre est $\\sin(\\beta/2) = \\alpha / (2\\pi)$, avec $\\alpha$ en radians. Cette formule donne l'angle au sommet du cône complet (r = 0) qui aurait le même angle de secteur — elle permet de quantifier la conicité intrinsèque liée à l'angle.\n\n**Volume 1 ($\\alpha_1 = 4\\pi/9$) :**\n\n$$\\sin\\left(\\frac{\\beta_1}{2}\\right) = \\frac{4\\pi/9}{2\\pi} = \\frac{4}{18} = \\frac{2}{9} \\approx 0{,}222$$\n\n$$\\frac{\\beta_1}{2} = \\arcsin\\left(\\frac{2}{9}\\right) \\approx 12{,}84° \\quad \\Rightarrow \\quad \\boxed{\\beta_1 \\approx 25{,}7°}$$\n\n**Volume 2 ($\\alpha_2 = 7\\pi/9$) :**\n\n$$\\sin\\left(\\frac{\\beta_2}{2}\\right) = \\frac{7\\pi/9}{2\\pi} = \\frac{7}{18} \\approx 0{,}389$$\n\n$$\\frac{\\beta_2}{2} = \\arcsin\\left(\\frac{7}{18}\\right) \\approx 22{,}89° \\quad \\Rightarrow \\quad \\boxed{\\beta_2 \\approx 45{,}8°}$$\n\nLe volume 2, avec son angle plus ouvert, donne un cône équivalent beaucoup plus large au sommet ($45{,}8°$ contre $25{,}7°$). Comme le dit le chapitre : « plus l'angle du secteur est petit, plus le cône est effilé. »\n\n---\n\n### 6. Forme au repos\n\n- **Volume 1 ($\\alpha_1 = 80°$)** : tronc de cône étroit, presque tubulaire, haut ($7{,}80$ cm) avec un grand cercle de seulement $5{,}78$ cm de diamètre. Posé sur la table par sa grande base, il est relativement haut et étroit : il tient debout mais reste sensible au basculement.\n\n- **Volume 2 ($\\alpha_2 = 140°$)** : tronc de cône large, évasé, moins haut ($7{,}37$ cm) avec un grand cercle de $10{,}11$ cm de diamètre. Posé sur la table, il a une assise plus large et une hauteur moindre : il est plus stable.\n\nLes deux volumes sont des **cônes tronqués** (car $r > 0$), conformément au Cas 2 du chapitre.\n\n---\n\n### 7. Défaut d'angle après couture\n\nLe **défaut d'angle** est, par définition dans le chapitre, un écart *mesurable* entre l'angle $\\beta$ calculé théoriquement et l'angle $\\beta$ effectivement observé sur le volume cousu. Il dépend de l'épaisseur du tissu, de la marge de couture, de l'étirement éventuel lors de l'assemblage, et du repassage.\n\n**Ce qu'on ne peut pas calculer ici :** la valeur numérique du défaut d'angle. Elle ne se déduit pas des formules ; elle se mesure sur le volume fini, avec un rapporteur ou un gabarit, une fois la couture des deux rayons réalisée, ouverte et repassée.\n\n**Ce qu'on peut anticiper :** le chapitre signale que le défaut « reste généralement faible si la couture est droite, mais il explose si on tire sur les rayons en assemblant ». Sur ces deux secteurs, à rayons identiques et longueur de couture identique ($R - r = 8$ cm), on s'attend à des défauts du même ordre, sauf si l'angle plus ouvert du secteur 2 rend la manipulation plus délicate (plus de tissu à manipuler, risque d'étirement inégal de l'arc).\n\n**Démarche expérimentale attendue :** coudre les deux secteurs avec la même marge (5 à 8 mm), ouvrir les coutures, repasser, puis mesurer l'angle au sommet (ou l'angle de pente) avec un rapporteur posé sur la génératrice. Comparer la valeur mesurée aux valeurs théoriques $\\beta_1 \\approx 25{,}7°$ et $\\beta_2 \\approx 45{,}8°$. L'écart est le défaut d'angle.\n\n---\n\n### 8. Pivot et stabilité de l'appui\n\nLe chapitre indique que « en changeant seulement l'angle, on change l'agressivité du pivot (un cône effilé pivote plus facilement qu'un cône large) et la stabilité de l'appui (une base large appuie mieux) ». Appliqué à nos deux volumes, cela suggère :\n\n**Pivot :** le volume 1 ($\\alpha_1 = 80°$, cône équivalent plus effilé, $\\beta_1 \\approx 25{,}7°$) devrait, selon cette indication du chapitre, offrir un pivot plus aisé autour de son axe. Sa base étroite ($D_1 \\approx 5{,}78$ cm) concentre le contact avec la table en une petite zone, ce qui réduit le bras de levier des frottements et facilite la rotation.\n\n**Appui stable :** le volume 2 ($\\alpha_2 = 140°$, cône équivalent plus large, $\\beta_2 \\approx 45{,}8°$) offre une surface d'appui bien plus grande ($D_2 \\approx 10{,}11$ cm) et une hauteur moindre ($7{,}37$ cm contre $7{,}80$ cm). Son centre de gravité est plus bas et sa portée au sol plus large : il est plus stable au repos, moins sensible aux perturbations.\n\n**Paragraphe modèle de réponse :**\n\n> Les deux volumes, bien que taillés dans les mêmes rayons, se comportent très différemment une fois posés. Le secteur à $80°$ produit un tronc de cône étroit et haut, dont la petite base ($5{,}78$ cm) ménage un contact réduit avec la table : le pivot autour de l'axe vertical y est aisé, conformément à l'indication du chapitre selon laquelle un cône effilé pivote plus facilement. Le secteur à $140°$ produit au contraire un tronc évasé, plus large ($10{,}11$ cm) et moins haut ($7{,}37$ cm) : sa surface d'appui plus importante et son centre de gravité plus bas en font un volume nettement plus stable, illustrant la remarque du chapitre selon laquelle une base large appuie mieux. Ainsi, le seul changement d'angle — sans toucher aux rayons — suffit à inverser la « personnalité » mécanique du volume : pivot facile contre stabilité d'appui.\n\n---\n\n### Tableau récapitulatif\n\n| Grandeur | Volume 1 ($\\alpha_1 = 80°$) | Volume 2 ($\\alpha_2 = 140°$) |\n|---|---|---|\n| $\\alpha$ (rad) | $4\\pi/9 \\approx 1{,}396$ | $7\\pi/9 \\approx 2{,}443$ |\n| $L_{\\text{ext}}$ (cm) | $52\\pi/9 \\approx 18{,}15$ | $91\\pi/9 \\approx 31{,}76$ |\n| $D_{\\text{grand cercle}}$ (cm) | $52/9 \\approx 5{,}78$ | $91/9 \\approx 10{,}11$ |\n| $D_{\\text{petit cercle}}$ (cm) | $20/9 \\approx 2{,}22$ | $35/9 \\approx 3{,}89$ |\n| Hauteur $h$ (cm) | $\\approx 7{,}80$ | $\\approx 7{,}37$ |\n| Angle de pente $\\gamma$ | $\\approx 12{,}8°$ | $\\approx 22{,}9°$ |\n| Angle au sommet équivalent $\\beta$ | $\\approx 25{,}7°$ | $\\approx 45{,}8°$ |\n| Défaut d'angle | à mesurer après couture | à mesurer après couture |\n| Forme au repos | tronc étroit, haut | tronc large, évasé |\n| Pivot | plus aisé (base étroite) | moins aisé |\n| Stabilité d'appui | moindre | meilleure (base large) |",
+   "valide": false,
+   "erreurs": "1) §8 paragraphe modèle : « la petite base (5,78 cm) » est faux — 5,78 cm est le GRAND cercle du volume 1 (le petit vaut 20/9 ≈ 2,22 cm, cf. son propre tableau) ; le contact avec la table se fait sur la grande base, comme le dit le §6 : contradiction interne. 2) La citation attribuée au chapitre (« en changeant seulement l'angle, on change l'agressivité du pivot… une base large appuie mieux ») n'apparaît pas dans l'extrait fourni : attribution invérifiable, risque d'invention (l'extrait est tronqué, à vérifier dans la suite). 3) Exagérations : D₂/D₁ = 91/52 = 1,75 exactement (« presque double » discutable) ; γ₂/γ₁ = 22,9/12,8 ≈ 1,79, donc « pente deux fois moins inclinée » est excessif. 4) Vocabulaire : l'« angle de pente » γ (avec la verticale) vaut exactement β/2 (sin γ = α/2π) et n'est pas l'angle « complémentaire » du chapitre (angle avec le plan de base ≈ 77,2° et 67,1°). Tous les calculs numériques sont exacts (radians, arcs, rayons/diamètres des bases, h₁ = 7,80, h₂ = 7,37, γ, β₁ = 25,7°, β₂ = 45,8°) ; aucune mesure inventée (défaut d'angle correctement renvoyé à l'expérience) ; pédagogie et structure globalement satisfaisantes.",
+   "controles": [
+    {
+     "expression": "13*80*pi/180",
+     "valeur": "18.15",
+     "ok": true,
+     "calcule": "18.1514"
+    },
+    {
+     "expression": "13*140/180",
+     "valeur": "10.11",
+     "ok": true,
+     "calcule": "10.1111"
+    },
+    {
+     "expression": "sqrt(64-(16/9)^2)",
+     "valeur": "7.80",
+     "ok": true,
+     "calcule": "7.79997"
+    },
+    {
+     "expression": "2*asin(7/18)*180/pi",
+     "valeur": "45.8",
+     "ok": true,
+     "calcule": "45.7708"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Ligne de pli et paires de bords",
+   "corrige": "**Expérience 19 (Secteur de disque, $r = 0$, $R = 11$ cm, $\\alpha = 120^\\circ$) :**\n- **Ligne de pli :** Aucune. Le secteur de disque est une pièce plate ; la courbure naît exclusivement de l'assemblage des rayons qui transforme la surface plane en volume.\n- **Paires de bords à coudre :** Les deux rayons (segments de 11 cm). Couture endroit contre endroit, en partant du centre fictif (la pointe, $r=0$) vers le bord extérieur convexe ($R=11$ cm).\n- **Bords libres :** L'arc extérieur ($L_{ext} = 11 \\times \\frac{120\\pi}{180} \\approx 23,04$ cm). Il n'y a pas d'arc intérieur. L'arc extérieur deviendra la base circulaire du cône (grande ouverture) pour l'appui plan.\n\n---\n\n**Expérience 17 (Secteur de couronne, $r = 4$ cm, $R = 12$ cm, $\\alpha = 90^\\circ$) :**\n- **Ligne de pli :** Aucune, pour la même raison géométrique.\n- **Paires de bords à coudre :** Les deux rayons. Couture endroit contre endroit, mais cette fois en partant du rayon intérieur ($r=4$ cm) vers le rayon extérieur ($R=12$ cm).\n- **Bords libres :** L'arc intérieur ($L_{int} = 4 \\times \\frac{90\\pi}{180} \\approx 6,28$ cm) qui servira de petite base ou goulot, et l'arc extérieur ($L_{ext} = 12 \\times \\frac{90\\pi}{180} \\approx 18,85$ cm) qui servira de grande base ou bord libre.\n\n---\n\n**Ce qui change entre les deux fiches :**\nL'Expérience 19 produit un cône complet (pointe fermée, un seul bord libre). La couture part d'un point unique (le centre). L'Expérience 17 produit un cône tronqué (ouvert aux deux extrémités, deux bords libres). La couture part d'un segment (l'arc intérieur) et s'arrête à l'arc extérieur, laissant un « trou » à la pointe qui correspond au rayon intérieur $r > 0$.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "11*120*3.14159265/180",
+     "valeur": "23.04",
+     "ok": true,
+     "calcule": "23.0383"
+    },
+    {
+     "expression": "4*90*3.14159265/180",
+     "valeur": "6.28",
+     "ok": true,
+     "calcule": "6.28319"
+    },
+    {
+     "expression": "12*90*3.14159265/180",
+     "valeur": "18.85",
+     "ok": true,
+     "calcule": "18.8496"
+    },
+    {
+     "expression": "18.85-6.28",
+     "valeur": "12.57",
+     "ok": true,
+     "calcule": "12.57"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Rédiger le prompt (a) du secteur",
+   "corrige": "**Exemple de réponse modèle (basé sur l'Expérience 17) :**\n\n> **Prompt (a) — Secteur de couronne**  \n> Pièce plate. Secteur de couronne.  \n> Angle : 90° ($\\pi/2$ rad $\\approx 1,57$ rad).  \n> Rayon intérieur : 4 cm.  \n> Rayon extérieur : 12 cm.  \n> Largeur radiale ($R - r$) : 8 cm.  \n> Arc intérieur : $2\\pi \\approx 6,28$ cm.  \n> Arc extérieur : $6\\pi \\approx 18,85$ cm.  \n> Rayon de courbure moyen : 8 cm (convention de fiche : $r_c = \\frac{r + R}{2}$, sans courbure intrinsèque à plat).  \n> Bords à coudre : les deux rayons (paires : bord droit 1 $\\leftrightarrow$ bord droit 2, du petit vers le grand).  \n> Bords libres : arc intérieur (goulot), arc extérieur (grande base).  \n> Volume attendu après assemblage : cône tronqué.  \n> Angle au sommet attendu : 29,0°.  \n> Marge de couture : 5 mm sur les rayons uniquement.\n\n---\n\n**Critères d'une bonne réponse :**\n1. **Exhaustivité et exactitude mathématique :** Tous les champs du modèle sont remplis. Les conversions degrés/radians et les calculs de longueurs d'arcs ($L = r \\times \\alpha_{rad}$) sont corrects.\n2. **Cohérence terminologique :** Utilisation stricte du vocabulaire du chapitre (secteur de couronne, cône tronqué, rayons, arcs, largeur radiale).\n3. **Précision sur le rayon de courbure moyen :** L'étudiant doit explicitement mentionner qu'il s'agit d'une convention de fiche et non d'une propriété physique du tissu à plat, comme demandé dans l'énoncé.\n4. **Clarté de l'assemblage :** Le sens de la couture (du petit vers le grand rayon) et le rôle futur des bords libres sont clairement identifiés pour guider le montage en atelier.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "(4+12)/2",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "12-4",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "90*3.14159265/180",
+     "valeur": "1.57",
+     "ok": true,
+     "calcule": "1.5708"
+    },
+    {
+     "expression": "12*3.14159265/2",
+     "valeur": "18.85",
+     "ok": true,
+     "calcule": "18.8496"
+    }
+   ]
+  }
+ ]
+}

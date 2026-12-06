@@ -1624,6 +1624,220 @@ Identifions cette équation à la forme canonique du second ordre $s^2 + 2\zeta\
   $$M_p = e^{-\pi \times 1} = e^{-\pi} \approx 0{,}0432$$
   Le dépassement attendu est donc de **$4{,}3\,\%$**.
 
+## Chapitre 15 — Le régulateur PID : $u=K_p e+K_i\int e\,dt+K_d\dot e$
+
+### Exercice 1 — Ziegler-Nichols en boucle fermée sur un procédé simulé
+
+## Corrigé de l'exercice 1
+
+**Données du procédé** : $G(s)=\dfrac{2\,e^{-0{,}4s}}{(2s+1)(0{,}5s+1)}$, actionneur non saturé, $T_s=0{,}02\,\text{s}$.
+
+---
+
+### (a) Identification de $K_u$ et $P_u$ avec un P pur
+
+**Démarche**. En boucle fermée avec un régulateur $C(s)=K_p$, la fonction de transfert en boucle ouverte est $L(s)=K_p G(s)$. L'oscillation entretenue apparaît lorsque le lieu de Nyquist passe par le point critique $-1$, c'est-à-dire :
+
+$$\arg\,G(j\omega_u)=-\pi,\qquad K_u=\frac{1}{|G(j\omega_u)|}$$
+
+**Calcul de la pulsation ultime**. La phase de $G(j\omega)$ s'écrit :
+
+$$\phi(\omega)=-0{,}4\,\omega-\arctan(2\omega)-\arctan(0{,}5\omega)$$
+
+On cherche $\omega_u$ tel que $\phi(\omega_u)=-\pi$. Par recherche itérative (dichotomie ou pas de $0{,}01\,\text{rad/s}$) :
+
+| $\omega$ (rad/s) | $-0{,}4\omega$ | $-\arctan(2\omega)$ | $-\arctan(0{,}5\omega)$ | $\phi$ (rad) |
+|---|---|---|---|---|
+| $2{,}00$ | $-0{,}800$ | $-1{,}326$ | $-0{,}785$ | $-2{,}911$ |
+| $2{,}30$ | $-0{,}920$ | $-1{,}356$ | $-0{,}855$ | $-3{,}131$ |
+| $2{,}32$ | $-0{,}928$ | $-1{,}357$ | $-0{,}859$ | $-3{,}144$ |
+
+L'interpolation donne :
+
+$$\boxed{\omega_u\approx2{,}316\,\text{rad/s},\qquad P_u=\frac{2\pi}{\omega_u}\approx2{,}71\,\text{s}}$$
+
+**Calcul du gain ultime**. Le module vaut :
+
+$$|G(j\omega_u)|=\frac{2}{\sqrt{1+4\omega_u^2}\,\sqrt{1+0{,}25\omega_u^2}}=\frac{2}{\sqrt{1+4\times2{,}316^2}\,\sqrt{1+0{,}25\times2{,}316^2}}$$
+
+$$=\frac{2}{\sqrt{22{,}46}\times\sqrt{2{,}341}}=\frac{2}{4{,}739\times1{,}530}=\frac{2}{7{,}251}\approx0{,}2758$$
+
+$$\boxed{K_u=\frac{1}{|G(j\omega_u)|}\approx3{,}62}$$
+
+**En pratique, sur simulateur**. On augmente $K_p$ par pas de $0{,}1$ à partir de $K_p=1$ en appliquant un petit échelon de consigne. On observe l'amortissement des oscillations. Entre $K_p=3{,}6$ et $3{,}7$, l'oscillation devient entretenue ; on affine alors par pas de $0{,}01$. La période $P_u$ se mesure sur au moins cinq cycles pour réduire l'erreur de lecture.
+
+---
+
+### (b) Réglages Ziegler-Nichols en boucle fermée (forme standard ISA)
+
+Les formules du tableau de la section 15.5 (boucle fermée) donnent :
+
+| Régulateur | $K_p$ | $T_i$ | $T_d$ |
+|---|---|---|---|
+| P | $0{,}5\,K_u=0{,}5\times3{,}62=\mathbf{1{,}81}$ | — | — |
+| PI | $0{,}45\,K_u=0{,}45\times3{,}62=\mathbf{1{,}63}$ | $P_u/1{,}2=2{,}71/1{,}2=\mathbf{2{,}26\,\text{s}}$ | — |
+| PID | $0{,}6\,K_u=0{,}6\times3{,}62=\mathbf{2{,}17}$ | $P_u/2=2{,}71/2=\mathbf{1{,}36\,\text{s}}$ | $P_u/8=2{,}71/8=\mathbf{0{,}339\,\text{s}}$ |
+
+Sous forme standard ISA : $u(t)=K_p\bigl[e+\frac{1}{T_i}\int e\,dt+T_d\dot e\bigr]$.
+
+**Conversion en forme parallèle** (utile pour l'implémentation) :
+- P : $K_p=1{,}81$
+- PI : $K_p=1{,}63$, $K_i=K_p/T_i=0{,}721\,\text{s}^{-1}$
+- PID : $K_p=2{,}17$, $K_i=1{,}60\,\text{s}^{-1}$, $K_d=K_p T_d=0{,}736\,\text{s}$
+
+---
+
+### (c) Mesures de performance : démarche et valeurs attendues
+
+**Protocole**.
+1. Appliquer $r(t)=1$ pour $t\geq0$ (consigne unité).
+2. À $t=30\,\text{s}$, ajouter une perturbation de charge $d=0{,}3$ en entrée du procédé (somme sur $u$).
+3. Relever $y(t)$ sur $[0,60]\,\text{s}$, calculer $e(t)=r(t)-y(t)$.
+4. Mesurer : dépassement $D\,(\%)$, temps d'établissement $t_{s\,2\%}$, critère $\text{IAE}=\int_0^{60}|e(t)|\,dt$.
+
+**Valeurs théoriques prévisibles**. Les réglages ZN en boucle fermée visent une décroissance en quart d'amplitude. Pour un procédé d'ordre 3 avec retard comme celui-ci, on s'attend typiquement à :
+
+- **P** : pas de dépassement si $K_p<3{,}62$ (donc $K_p=1{,}81$ est stable avec une bonne marge), mais **erreur statique** $e_\infty=\frac{1}{1+K_p G(0)}=\frac{1}{1+1{,}81\times2}=\frac{1}{4{,}62}\approx0{,}216$, soit $21{,}6\,\%$. Temps d'établissement long, IAE dominé par l'erreur permanente.
+- **PI** : l'action intégrale annule $e_\infty$ sur consigne et rejette la perturbation à $t=30\,\text{s}$. Dépassement attendu de l'ordre de $25$ à $35\,\%$ ; temps d'établissement de l'ordre de $4$ à $6\,\text{s}$.
+- **PID** : la dérivée amortit. Dépassement typiquement $15$ à $25\,\%$, temps d'établissement plus court (environ $3$ à $5\,\text{s}$), IAE le plus faible des trois. La perturbation à $t=30\,\text{s}$ est mieux rejetée grâce à l'avance de phase.
+
+**Erreurs fréquentes**.
+- Mesurer le dépassement sur la mauvaise consigne (confusion entre réponse à $t=0$ et réponse à la perturbation).
+- Oublier de réinitialiser l'IAE à zéro avant la perturbation pour comparer les deux régimes séparément.
+- Calculer l'IAE avec un pas trop gros : préférer une intégration trapézoïdale à $T_s=0{,}02\,\text{s}$.
+
+---
+
+### (d) Identification par la méthode du relay
+
+**Montage**. On remplace le régulateur par un relais à deux positions : $u=+h$ si $e>\varepsilon$, $u=-h$ si $e<-\varepsilon$, avec $h=1$ et $\varepsilon=0{,}05$. Le procédé entre en oscillation entretenue limitée. On mesure l'amplitude $a$ de la sortie $y$ et la période $P_u$.
+
+**Prédiction théorique de l'amplitude**. Le relay idéal excite le procédé avec un signal carré d'amplitude $h=1$, dont la fondamentale a pour amplitude $4h/\pi=4/\pi\approx1{,}273$. À la pulsation $\omega_u\approx2{,}316\,\text{rad/s}$, l'amplitude de sortie vaut approximativement :
+
+$$a\approx\frac{4h}{\pi}\,|G(j\omega_u)|=\frac{4}{\pi}\times0{,}2758\approx0{,}351$$
+
+**Estimation de $K_u$** avec hystérésis (formule de la section 15.5) :
+
+$$K_u\simeq\frac{4h}{\pi\sqrt{a^2-\varepsilon^2}}=\frac{4}{\pi\sqrt{0{,}351^2-0{,}05^2}}=\frac{4}{\pi\sqrt{0{,}1232-0{,}0025}}=\frac{4}{\pi\times0{,}3474}\approx\boxed{3{,}66}$$
+
+**Comparaison**. L'écart relatif avec la valeur de (a) est :
+
+$$\frac{3{,}66-3{,}62}{3{,}62}\approx1{,}1\,\%$$
+
+**Commentaire**. L'écart est très faible. Il provient de deux sources : (i) l'approximation de la fonction de décrivant (le relay n'est pas un opérateur linéaire) ; (ii) le léger décalage de fréquence induit par l'hystérésis, qui force l'oscillation à une pulsation où $\arg G=-\pi+\arcsin(\varepsilon/a)\approx-\pi+0{,}143\,\text{rad}$. En pratique, cet écart de 1 % est négligeable devant les incertitudes du procédé. La méthode du relay est donc confirmée comme un substitut **sûr** (l'amplitude $a\approx0{,}35$ reste faible) et **fidèle** à la sensibilité ultime.
+
+---
+
+### (e) Conclusion sur l'agressivité des réglages
+
+Les réglages ZN boucle fermée, avec $K_p=2{,}17$ pour le PID, placent le gain à $60\,\%$ du gain ultime $K_u=3{,}62$, ce qui laisse une marge de gain d'environ $1/0{,}6\approx1{,}67$ ($\sim4{,}4\,\text{dB}$). La marge de phase, compte tenu du retard $\theta=0{,}4\,\text{s}$ et du terme dérivé $T_d=0{,}339\,\text{s}$, est de l'ordre de $30°$ à $40°$, ce qui est **limite pour un procédé industriel sensible**.
+
+Le dépassement visé par ZN (décroissance quart d'amplitude, soit environ $25$–$50\,\%$) est **trop agressif** dans les cas où la consigne est grande, où l'actionneur sature, ou où la mesure est bruitée. Pour ce procédé, on recommande de : (i) réduire $K_p$ de 30 % ($K_p\approx1{,}5$), (ii) allonger $T_i$ à $2\,\theta\times1{,}5$, (iii) conserver $T_d$ mais filtrer avec $N=10$. Les réglages obtenus ici doivent donc être considérés comme un **point de départ**, à affiner selon les critères de dépassement et de rejet de perturbation.
+
+### Exercice 2 — Anti-windup par back-calculation
+
+## Corrigé de l'exercice 2
+
+**Données**. Procédé $G(s)=\dfrac{2\,e^{-0{,}4s}}{(2s+1)(0{,}5s+1)}$, actionneur borné $u\in[0,\,3]$. Régulateur PID standard : $K_p=1{,}8$, $T_i=4\,\text{s}$, $T_d=0{,}6\,\text{s}$, $T_f=T_d/N=0{,}06\,\text{s}$. On en déduit $K_i=K_p/T_i=0{,}45\,\text{s}^{-1}$ et $K_d=K_p T_d=1{,}08\,\text{s}$.
+
+---
+
+### (a) Équations continues complètes
+
+On choisit la **dérivée sur mesure** (section 15.3) pour éviter le *derivative kick* lors d'un échelon de consigne, et la **back-calculation** (section 15.4) pour l'anti-windup. L'écart est $e=r-y$.
+
+**État de l'intégrale avec rappel** :
+$$\dot I=K_i\,e+\frac{1}{T_t}\bigl(u_{\text{sat}}-u\bigr)$$
+
+**Filtre de la mesure** (dérivée filtrée) :
+$$\dot x_f=\frac{y-x_f}{T_f}$$
+
+**Commande calculée** (forme position) :
+$$u=K_p\,e+I-K_d\,\frac{y-x_f}{T_f}$$
+
+**Saturation** :
+$$u_{\text{sat}}=\begin{cases}0 & \text{si } u<0\\ u & \text{si } 0\leq u\leq3\\ 3 & \text{si } u>3\end{cases}$$
+
+La commande réellement appliquée au procédé est $u_{\text{sat}}$. Le terme $u_{\text{sat}}-u$ est non nul uniquement en saturation ; il repousse alors l'intégrale $I$ vers la valeur qui rendrait $u=u_{\text{sat}}$, d'où le nom de *recalcul en arrière*.
+
+---
+
+### (b) Simulation sans anti-windup ($T_t\to\infty$)
+
+**Scénario**. Échelon de consigne $r=2{,}5$ à $t=0$. Gain statique du procédé : $G(0)=2$. En régime établi linéaire, $y_\infty=G(0)\,u_\infty=2\,u_\infty$. Pour atteindre $y=2{,}5$, il faudrait $u_\infty=1{,}25$, ce qui est dans la plage $[0,3]$ : **la cible est réalisable**.
+
+**Pourquoi il y a tout de même windup**. Pendant la montée, l'erreur $e=2{,}5-y$ est grande et positive ; la commande $u$ calculée par le PID dépasse rapidement $3$ et sature. L'intégrale $I$ continue de croître tant que $e>0$. Lorsque $y$ approche $2{,}5$, $e$ devient petit, mais $I$ a accumulé un **capital** qu'il faudra résorber par une erreur négative prolongée.
+
+**Ordre de grandeur théorique**. Supposons que la commande sature à $u_{\text{sat}}=3$ pendant environ $4\,\text{s}$ avec une erreur moyenne $\bar e\approx1{,}5$. L'intégrale accumule :
+
+$$\Delta I\approx K_i\,\bar e\,\Delta t=0{,}45\times1{,}5\times4=2{,}7$$
+
+Il faudra ensuite plusieurs secondes d'erreur négative pour ramener $I$ à sa valeur d'équilibre ($\approx1{,}25$, valeur nécessaire pour tenir $y=2{,}5$). Pendant ce temps, $u$ reste saturée haut puis tarde à redescendre.
+
+**Résultat attendu (à observer en simulation)**.
+- **Dépassement** : très important, typiquement $60$ à $100\,\%$ au-dessus de la consigne (soit un pic à $y\approx4$ à $4{,}5$, si l'actionneur le permet — ici borné à $3$, donc $y_{\max}\leq G(0)\times3=6$, mais la dynamique est limitée par les pôles).
+- **Temps de retour dans la bande à 2 %** ($y\in[2{,}45,\,2{,}55]$) : de l'ordre de $20$ à $30\,\text{s}$, largement supérieur à la durée de la simulation ($20\,\text{s}$). La boucle peut même ne pas être revenue dans la bande à $t=20\,\text{s}$.
+- **Oscillations** : possibles, selon que l'intégrale met plusieurs cycles à se décharger.
+
+**Erreurs fréquentes**. Confondre le dépassement relatif à la consigne ($D=(y_{\max}-2{,}5)/2{,}5$) et le dépassement absolu. Oublier que $y$ est limitée par la dynamique du procédé, pas uniquement par $u_{\text{sat}}$.
+
+---
+
+### (c) Essais avec trois valeurs de $T_t$
+
+Les trois valeurs proposées dans la section 15.4 :
+
+| Choix | Formule | Valeur | Interprétation |
+|---|---|---|---|
+| (1) | $T_t=T_i$ | $4\,\text{s}$ | Rappeler modéré, désaturation lente |
+| (2) | $T_t=\sqrt{T_i T_d}$ | $\sqrt{4\times0{,}6}=\sqrt{2{,}4}\approx1{,}55\,\text{s}$ | Compromis d'Åström-Hägglund |
+| (3) | $T_t=T_i/2$ | $2\,\text{s}$ | Rappeler plus vif, récupération rapide |
+
+**Tableau comparatif attendu (structure)**. Les valeurs exactes dépendent de la simulation ; voici la structure du tableau à remplir après essai :
+
+| $T_t$ | Dépassement (%) | $t_{s\,2\%}$ (s) | Durée de saturation (s) | IAE |
+|---|---|---|---|---|
+| $\infty$ (sans AW) | $\sim80$–$100$ | $>20$ | $\sim10$–$15$ | très grand |
+| $4\,\text{s}$ | $\sim30$–$40$ | $\sim10$–$14$ | $\sim5$ | grand |
+| $1{,}55\,\text{s}$ | $\sim15$–$25$ | $\sim7$–$10$ | $\sim3$–$4$ | modéré |
+| $2\,\text{s}$ | $\sim20$–$30$ | $\sim8$–$11$ | $\sim4$ | modéré |
+
+**Hiérarchie prévisible**. Le choix (2) $T_t=\sqrt{T_i T_d}\approx1{,}55\,\text{s}$ donne généralement le meilleur compromis : l'intégrale est rappelée assez vite pour limiter le dépassement, sans que le terme $(u_{\text{sat}}-u)/T_t$ n'amplifie exagérément le bruit de mesure. Le choix (3) est proche, légèrement plus vif. Le choix (1) sous-corrige : il reste trop de dépassement résiduel.
+
+---
+
+### (d) Choix justifié et transfert manuel → automatique
+
+**Choix recommandé** : $T_t=\sqrt{T_i T_d}\approx1{,}55\,\text{s}$. Justification : (i) compromis théorique établi par Åström et Hägglund pour les PID avec dérivée, (ii) désaturation en $\sim3$ constantes de temps de rappel, soit $\sim5\,\text{s}$, compatible avec la dynamique du procédé, (iii) pas d'amplification excessive du bruit puisque $T_t\gg T_s=0{,}02\,\text{s}$.
+
+**Transfert sans choc (bumpless transfer)**. À $t=t_0$, on passe du mode manuel (où l'opérateur tenait $u_{\text{manuel}}=1{,}2$) au mode automatique. Selon la section 15.6, on initialise l'intégrale pour que $u[t_0]=u_{\text{manuel}}$ :
+
+$$I[t_0]=u_{\text{manuel}}-K_p\,e[t_0]+K_d\,\dot y_f[t_0]$$
+
+À l'instant du transfert, la mesure est $y[t_0]$ (supposons $y[t_0]\approx1{,}2\times G(0)=2{,}4$ en régime manuel établi) et la consigne est $r=2{,}5$, donc $e[t_0]=0{,}1$. En régime établi, $\dot y_f[t_0]\approx0$. On obtient :
+
+$$I[t_0]=1{,}2-1{,}8\times0{,}1+0=1{,}2-0{,}18=1{,}02$$
+
+Vérification : $u[t_0]=K_p e[t_0]+I[t_0]-K_d\dot y_f[t_0]=0{,}18+1{,}02-0=1{,}20=u_{\text{manuel}}$. ✓
+
+La commande repart donc **sans saut**, et l'intégrale évolue ensuite librement pour amener la sortie à la consigne $2{,}5$. C'est le transfert *bumpless*.
+
+---
+
+### (e) Cas pathologique : $T_t$ réduit à $T_s$
+
+Si l'on prend $T_t=T_s=0{,}02\,\text{s}$, l'équation de l'intégrale devient :
+
+$$\dot I=K_i\,e+\frac{1}{0{,}02}\bigl(u_{\text{sat}}-u\bigr)=K_i\,e+50\,(u_{\text{sat}}-u)$$
+
+**Interprétation physique**. Le terme de rappel devient extrêmement raide ($\times50$). Dès la moindre différence entre $u$ et $u_{\text{sat}}$, l'intégrale est violemment tirée vers la valeur de saturation. Conséquences :
+
+1. **En régime saturé**, $I$ est presque instantanément forcé à la valeur $I\approx u_{\text{sat}}-K_p e+K_d\dot y_f$, ce qui revient à un **suivi parfait de la saturation** — comportement voisin du *clamping*.
+2. **Dès que la saturation cesse**, le moindre bruit sur $y$ (donc sur $u$) crée des à-coups dans $I$, car le gain $1/T_t=50$ amplifie le bruit de mesure. L'intégrale devient *nerveuse* et la commande oscille autour de la frontière de saturation.
+3. **En discrétisation**, le terme $(u_{\text{sat}}-u)/T_t\times T_s=(u_{\text{sat}}-u)$ donne une mise à jour de l'intégrale égale à la pleine différence, ce qui peut provoquer un cycle limite : l'intégrale oscille entre deux valeurs successives.
+
+**Conclusion** : $T_t\ll T_i$ transforme la back-calculation en une commutation brutale, ce qui détruit l'avantage de continuité du mécanisme. Il faut garder $T_t$ de l'ordre de $T_i$ ou $\sqrt{T_i T_d}$, jamais en dessous de quelques dizaines de $T_s$.
+
 ## Chapitre 16 — Au-delà du PID : commandes avancées
 
 ### Exercice 1 — Placement de pôles sur un second ordre

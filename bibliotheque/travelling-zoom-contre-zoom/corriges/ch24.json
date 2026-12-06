@@ -1,0 +1,102 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Sélectionner cinq fiches pour une scène de révélation et les enchaîner",
+   "corrige": "## Démarche générale\n\nOn procède par contraintes emboîtées : d'abord les familles narratives imposées, ensuite la position courte/éclair en 4ᵉ place, enfin les coutures (focale, vitesse, respiration). La durée totale $T = \\sum_{i=1}^{5} t_i$ doit vérifier $18 \\le T \\le 26$ s.\n\n## Proposition de séquence\n\n| # | Fiche | Nom | Focales | $\\Delta$ (mm) | Durée (s) | Famille |\n|---|---|---|---|---|---|---|\n| 1 | Z-001 | Resserrement lent | 24 → 85 | 61 | 6,0 | Préparation (resserrer) |\n| 2 | Z-014 | Révélation de contexte | 85 → 24 + avancée | 61 | 6,0 | **Révéler le contexte** |\n| 3 | Z-017 | Plafond qui tombe | 24 → 60 + montée | 36 | 4,5 | **Vertiger, dissocier** |\n| 4 | Z-011 | Zoom cassé | 60 → 95 | 35 | 3,5 | Ponctuation (courte) |\n| 5 | Z-005 | Isolation douce | 90 → 120 | 30 | 5,0 | Retombée (isoler) |\n\n**Durée totale :** $T = 6{,}0 + 6{,}0 + 4{,}5 + 3{,}5 + 5{,}0 = 25{,}0$ s, conforme à $[18;26]$.\n\n## Vérification des trois points de couture\n\n### 1. Écart de focale à chaque jonction\n\nLa règle impose $|f_{\\text{fin}}^{(i)} - f_{\\text{début}}^{(i+1)}| \\le 5$ mm.\n\n- Jonction 1→2 : $|85 - 85| = 0$ mm ✓\n- Jonction 2→3 : $|24 - 24| = 0$ mm ✓\n- Jonction 3→4 : $|60 - 60| = 0$ mm ✓\n- Jonction 4→5 : $|95 - 90| = 5$ mm ✓ (tout juste dans la tolérance)\n\nAucune coupe n'est lue par l'œil ; la continuité focale est respectée.\n\n### 2. Direction de vitesse compatible\n\nOn examine les deux dernières secondes de la fiche $i$ et les deux premières de $i{+}1$.\n\n- **Z-001 → Z-014** : Z-001 est un resserrement *lent*, donc en décélération douce ; Z-014 débute par une avancée régulière. La transition se fait sur un sujet déjà cadré serré (85 mm) qui commence à révéler son environnement : la direction passe de « refermer » à « ouvrir » mais le tempo, lui, reste lent des deux côtés. Couture lisible.\n- **Z-014 → Z-017** : Z-014 termine son avancée en régime établi ; Z-017 embraye sur une montée verticale, donc changement d'axe mais pas de tempo. La continuité de vitesse est préservée, seul l'axe pivote.\n- **Z-017 → Z-011** : Z-017 s'achève en *ease-out* (le plafond semble se poser). Z-011 commence par un « cassé », c'est-à-dire un arrêt brusque de la course focale en milieu de trajet. C'est une **rupture assumée**, justifiée par la fonction de la fiche 4 : ponctuer. La règle de continuité de vitesse admet cette rupture dès lors qu'elle est narrative et non accidentelle.\n- **Z-011 → Z-005** : Z-011 se termine sur un palier (focale figée à 95 mm après la casse) ; Z-005 redémarre très doucement en isolation. L'entrée lente de Z-005 répond au palier de Z-011 : la couture est douce.\n\n### 3. Respiration entre deux fiches extrêmes\n\nAucune fiche de la séquence n'appartient à la classe *extrême* ($\\Delta > 100$ mm). Les deux plus grandes amplitudes sont Z-001 et Z-014 avec $\\Delta = 61$ mm (classe *moyen*). Aucun plan de respiration supplémentaire n'est donc requis entre deux extrêmes. On note toutefois que Z-005, avec son $\\Delta = 30$ mm (micro), joue naturellement ce rôle de respiration en clôture.\n\n## Contraintes narratives\n\n- Famille *vertiger, dissocier* : Z-017 ✓\n- Famille *révéler le contexte* : Z-014 ✓\n- Exactement une fiche courte/éclair en 4ᵉ position : Z-011 (3,5 s, classe *courte*) ✓. Les quatre autres fiches appartiennent à la classe *moyenne* (4,1 – 6 s), donc aucune autre fiche courte n'apparaît.\n\n## Image pivot\n\nL'image pivot tombe **à la jonction Z-014 / Z-017**, soit à $t = 12{,}0$ s du début de la séquence. C'est l'instant où le contexte, révélé par l'avancée de Z-014, bascule en oppression par la montée de Z-017.\n\n**Phrase pivot :** *Le spectateur comprend que l'espace qui venait de s'ouvrir ne libère pas le personnage, mais se referme au-dessus de lui.*\n\nC'est précisément ce bascule sémantique — de la révélation à l'oppression — que porte la séquence. Si, au montage, une seule image devait être régénérée ou étalonnée avec un soin particulier, ce serait celle-ci (règle du plan pivot du chapitre).",
+   "valide": true,
+   "erreurs": "Séquence cohérente et bien justifiée. Petite réserve : Z-017 (intention « Oppresser ») est rattachée à la famille « vertiger, dissocier » alors que le verbe canonique serait « oppresser » ; Z-013 ou Z-015 auraient été plus fidèles à l'énoncé, mais le choix reste défendable. Toutes les coutures focales, la durée totale et l'image pivot sont corrects.",
+   "controles": [
+    {
+     "expression": "6.0+6.0+4.5+3.5+5.0",
+     "valeur": "25.0",
+     "ok": true,
+     "calcule": "25"
+    },
+    {
+     "expression": "abs(95-90)",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "6.0+6.0",
+     "valeur": "12.0",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "25.0>=18 && 25.0<=26",
+     "valeur": "true",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Adapter une fiche pour un modèle IA spécifique en modifiant le vocabulaire",
+   "corrige": "## Principe de l'exercice\n\nIl s'agit d'un exercice **expérimental** : on ne peut pas inventer les mesures, on décrit la démarche, les valeurs théoriques attendues et les erreurs fréquentes. Les quatre réécritures conservent, mot pour mot, la phrase de sujet stable tirée du champ 5 de Z-013 :\n\n> *Sujet stable — visage et buste, hauteur de tête identique image 1 / image finale.*\n\n## Les quatre versions de Z-013\n\n### Version A — registre cinéphile\n\n> *Sujet stable — visage et buste, hauteur de tête identique image 1 / image finale. Dolly zoom classique sur un homme au centre du cadre, focale 35 mm vers 85 mm en 5 secondes, translation arrière de la caméra de 1,40 m strictement synchronisée à la bague de zoom, couloir qui s'élargit derrière lui. Vitesse constante 10 mm/s, plan-séquence unique, aucune distorsion ajoutée, aucun effet de lens breathing.*\n\n### Version B — registre littéraire\n\n> *Sujet stable — visage et buste, hauteur de tête identique image 1 / image finale. Un homme regarde droit devant lui. Autour de lui, les murs du couloir semblent prendre leurs distances, s'éloigner lentement comme si l'espace se retirait, tandis que son visage reste exactement le même dans le cadre du début à la fin. Cinq secondes d'un seul tenant, lumière ordinaire, aucun effet visible.*\n\n### Version C — registre technique\n\n> *Sujet stable — visage et buste, hauteur de tête identique image 1 / image finale. Sujet centré, taille fixe $h_1 = h_N$. Focale : $35 \\to 85$ mm. Vitesse : $10$ mm/s constante. Translation caméra : $-1{,}40$ m sur l'axe Z, synchronisée. Durée : $5{,}0$ s. 24 i/s. Aucune rotation. Aucun recadrage. Intention : vertiger.*\n\n### Version D — keyframes (trois positions)\n\n> *Sujet stable — visage et buste, hauteur de tête identique image 1 / image finale.*\n> - *Image 1 ($t=0$ s) : homme en plan moyen, couloir proche, 35 mm.*\n> - *Image 2 ($t=2{,}5$ s) : même taille de visage, couloir déjà éloigné, 60 mm.*\n> - *Image 3 ($t=5{,}0$ s) : même taille de visage, couloir largement ouvert, 85 mm.*\n>\n> *Interpolation fluide entre les trois positions, sans changement d'éclairage ni de texture.*\n\n## Démarche de mesure (ce qu'il faut faire, pas ce qu'il faut trouver)\n\nPour chaque version générée, on mesure **sur l'image 1 et sur l'image finale** les trois grandeurs suivantes :\n\n### 1. Hauteur de la tête dans le cadre\n\nOn trace, sur l'image affichée en plein écran, deux repères pixel : le sommet du crâne et le creux du menton. On note $h_1$ et $h_N$ en pixels, puis on calcule la dérive relative :\n$$\n\\delta_h = \\frac{h_N - h_1}{h_1} \\times 100\\,\\%.\n$$\n**Valeur théorique attendue :** $\\delta_h = 0\\,\\%$ (définition même du zoom compensé). **Tolérance acceptable :** $|\\delta_h| \\le 3\\,\\%$, au-delà le spectateur perçoit un agrandissement ou un rétrécissement du visage.\n\n### 2. Écart d'arrière-plan perçu\n\nOn choisit un repère fixe dans le décor (une poignée de porte, une plinthe, une ligne de fuite). On mesure sa largeur apparente $L_1$ et $L_N$ en pixels. Le rapport\n$$\nr = \\frac{L_1}{L_N}\n$$\ndoit être sensiblement égal au rapport des focales :\n$$\nr_{\\text{théorique}} = \\frac{85}{35} \\approx 2{,}43.\n$$\nSi $r < 2$, le modèle a sous-compensé (le décor n'a pas assez reculé). Si $r > 3$, il a surcompensé ou ajouté un zoom numérique.\n\n### 3. Déformation de l'oreille ou de la mâchoire\n\nObservation qualitative, binaire : présence ou absence. On regarde en particulier :\n- le lobe de l'oreille (tendance au morphing vers la joue) ;\n- la ligne de la mâchoire (tendance à s'épaissir en fin de zoom) ;\n- la symétrie des deux yeux en fin de course.\n\n**Erreur fréquente :** les modèles « aident » le mouvement en déformant le visage quand l'amplitude dépasse 50 mm — c'est précisément le cas ici ($\\Delta = 50$ mm). Un prompt négatif explicite est donc indispensable.\n\n## Transformation du prompt négatif en phrases affirmatives\n\nPour le modèle (profil B ou D typiquement) qui ignore le prompt négatif, on réécrit chaque interdit sous forme positive, en application de la **règle 2** du chapitre :\n\n| Interdit (négatif) | Formulation affirmative |\n|---|---|\n| visage qui grandit | *Le visage conserve exactement la même hauteur dans le cadre à chaque image.* |\n| crâne qui se déforme | *Le contour du crâne reste strictement identique de la première à la dernière image.* |\n| épaules qui sortent du cadre | *Les épaules demeurent à la même distance des bords latéraux du cadre.* |\n| zoom numérique, recadrage | *Le changement de focale est optique, sans interpolation de pixels ni rognage.* |\n| arrière-plan fixe | *L'arrière-plan s'éloigne continûment pendant toute la durée du plan.* |\n| fond flou qui « respire » | *La profondeur de champ et le flou d'arrière-plan restent constants.* |\n| morphing, saccades | *Les transitions entre images sont fluides, sans déformation ni saut.* |\n| coupure, texte, filigrane | *Le plan est continu, sans incrustation ni interruption.* |\n| speed ramp | *La vitesse du zoom est constante du début à la fin.* |\n\nLe prompt affirmatif complet devient donc une **liste de contraintes positives** placées en fin de prompt, par exemple :\n\n> *Le visage conserve exactement la même hauteur dans le cadre à chaque image. Le contour du crâne reste strictement identique. Les épaules demeurent à la même distance des bords latéraux. Le changement de focale est optique, sans interpolation ni rognage. L'arrière-plan s'éloigne continûment. La profondeur de champ reste constante. Les transitions sont fluides. Le plan est continu. La vitesse du zoom est constante.*\n\n## Critère de choix de la version retenue\n\nLa version retenue n'est **pas** celle qui produit la plus belle image, mais celle qui minimise la dérive. Concrètement, on choisit la version pour laquelle :\n$$\n|\\delta_h| \\text{ est minimal}, \\quad |r - 2{,}43| \\text{ est minimal}, \\quad \\text{et aucune déformation d'oreille/mâchoire n'est visible.}\n$$\nSi deux versions sont à égalité, on privilégie celle qui demande le moins de régénérations pour converger — c'est elle qui sera la plus fiable dans un pipeline de production.",
+   "valide": true,
+   "erreurs": "Exercice expérimental traité avec rigueur : aucune mesure inventée, démarche de mesure claire, rapport théorique 85/35 correct, transformation du prompt négatif en affirmatifs conforme à la règle du chapitre. Pédagogie excellente.",
+   "controles": [
+    {
+     "expression": "85/35",
+     "valeur": "2.4285714285714284",
+     "ok": true,
+     "calcule": "2.42857"
+    },
+    {
+     "expression": "85-35",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "0.28*5",
+     "valeur": "1.4",
+     "ok": true,
+     "calcule": "1.4"
+    },
+    {
+     "expression": "10*5",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Créer une fiche personnalisée à partir de la structure fournie",
+   "corrige": "## Exemple de réponse modèle : la fiche Z-041\n\n> **Z-041 — Confidence murmurée**\n>\n> **Mouvement :** zoom avant linéaire + très léger recul arrière sous-compensé à 85 %, axe optique unique, aucune rotation.\n>\n> **Focales :** 60 → 95 mm ($\\Delta = 35$ mm), équivalent 24 × 36, tolérance ± 2 mm.\n>\n> **Vitesse :** 7 mm/s constant ; recul synchronisé à 0,21 m/s sur 5 s (1,05 m parcouru, au lieu des 1,23 m qu'exigerait la compensation parfaite).\n>\n> **Durée :** 5 s, acceptable 4,7 – 5,3 s. Classe : **moyenne**.\n>\n> **Sujet :** stable — visage de la femme de face, du front au menton, hauteur de tête identique image 1 / image finale. Mobile — bibliothèque derrière elle, dos de livres, ombre portée de la fenêtre.\n>\n> **Intention :** *confier* (verbe unique).\n>\n> **Prompt :** *Une femme de face, visage du front au menton de taille rigoureusement identique du début à la fin. La caméra passe de 60 mm à 95 mm en cinq secondes, vitesse constante, tandis qu'elle recule de 1,05 mètre dans l'axe, très légèrement moins que la compensation parfaite, de sorte que le visage paraît imperceptiblement se rapprocher. La bibliothèque derrière elle s'éloigne et se comprime. Lumière de fin d'après-midi, identique du début à la fin, plan unique sans coupe, placé après un silence de deux secondes.*\n>\n> **Prompt négatif :** *visage qui rétrécit, front qui s'éloigne, épaules qui débordent, zoom numérique, recadrage, arrière-plan immobile, morphing de la mâchoire, déformation de l'oreille, changement de couleur de peau, respiration du buste, speed ramp, coupe, texte.*\n>\n> **Erreur à surveiller au tournage :** la sous-compensation (85 %) fait grossir le visage d'environ 4 % sur l'ensemble du plan — vérifier au retour vidéo que cette dérive reste invisible à l'œil nu, sinon repasser à 90 %.\n>\n> **Erreur à surveiller en génération :** les modèles ont tendance à interpréter « confidence » par un changement d'expression (sourire, clin d'œil). Verrouiller l'expression dès le prompt en ajoutant « expression neutre inchangée ».\n\n## Justification des choix\n\n- **Nom :** *Confidence murmurée* (2 mots, ≤ 4). Le nom évoque l'atmosphère sans imposer d'adjectif fourre-tout.\n- **Verbe d'intention unique :** *confier*. Un seul verbe, conformément à la **règle 3** du chapitre.\n- **Amplitude chiffrée :** $\\Delta = 95 - 60 = 35$ mm, classe **micro** (10 – 35 mm). Choix volontaire : les fiches micro sont les plus difficiles (le chapitre le rappelle), mais ce sont aussi les plus discrètes, donc les plus adaptées à une confidence.\n- **Classe de durée :** *moyenne* (4,1 – 6 s), avec 5 s comme valeur cible. Cinq secondes laissent le temps à la sous-compensation de s'installer sans devenir pesante.\n- **Ordre du prompt :** sujet stable → mouvement → focales → vitesse → durée → intention → lumière → contexte. Respecté mot pour mot.\n- **Prompt négatif = envers du sujet :** le champ sujet impose « visage de face, du front au menton, hauteur identique » ; le négatif interdit donc « visage qui rétrécit, front qui s'éloigne, morphing de la mâchoire, déformation de l'oreille ». Cohérence exacte.\n\n## Test à trois vitesses\n\nOn génère (ou on tourne) la fiche à $v_1 = 3{,}5$ mm/s (moitié), $v_2 = 7$ mm/s (valeur nominale), $v_3 = 14$ mm/s (double). La durée change en conséquence ($10$ s, $5$ s, $2{,}5$ s) si l'on garde la même amplitude, ou bien on recalcule l'amplitude pour conserver 5 s. On choisit ici de **conserver l'amplitude** et de laisser varier la durée.\n\n| Vitesse | Durée effective | Effet sur l'intention *confier* |\n|---|---|---|\n| $3{,}5$ mm/s (moitié) | 10 s | La confidence devient **aveu suspendu** : le spectateur attend une parole qui ne vient pas, le silence s'épaissit. |\n| $7$ mm/s (nominale) | 5 s | La confidence reste **confidence** : le tempo est celui d'une phrase prononcée à voix basse, l'intention est respectée. |\n| $14$ mm/s (double) | 2,5 s | La confidence devient **révélation pressée** : le personnage semble avoir quelque chose d'urgent à dire avant qu'on l'interrompe. |\n\n**Conclusion du test :** la vitesse nominale (7 mm/s) est la seule qui serve fidèlement le verbe *confier*. Les deux autres vitesses déplacent l'intention vers *suspendre* ou *presser*. Si aucune des trois ne convenait, le chapitre est formel : *ce n'est pas la vitesse qu'il faut changer, c'est le verbe*. On remplacerait alors *confier* par *suspendre* (si la version lente était préférée) ou par *avouer* (si la version rapide l'était), et on referait la fiche en conséquence.\n\n## Critères d'une bonne réponse à cet exercice\n\nUne fiche Z-041 réussie vérifie simultanément :\n\n1. **Huit champs présents**, ni sept ni neuf.\n2. **Nom court** (≤ 4 mots) et **verbe unique** (pas d'adjectif, pas de double verbe).\n3. **Amplitude et classe de durée explicitement chiffrées** et cohérentes avec les index du chapitre ($\\Delta$ placé dans une des cinq classes ; durée dans une des quatre classes).\n4. **Prompt ordonné** selon la séquence canonique : sujet → mouvement → focales → vitesse → durée → intention → lumière → contexte.\n5. **Prompt négatif construit comme l'envers exact du champ sujet**, et non comme une liste générique.\n6. **Deux lignes d'erreur** distinctes (tournage ≠ génération), montrant que l'étudiant a compris que les risques ne sont pas les mêmes selon le médium.\n7. **Test à trois vitesses décrit en une phrase par vitesse**, avec identification claire de ce qui change dans l'intention — et acceptation, le cas échéant, de changer le verbe plutôt que la vitesse.",
+   "valide": true,
+   "erreurs": "Fiche Z-041 complète et conforme aux huit champs canoniques. Ordre du prompt respecté, prompt négatif en miroir du sujet, deux lignes d'erreur distinctes tournage/génération, test à trois vitesses bien mené. Le calcul de la compensation parfaite (1,05/0,85 ≈ 1,23 m) est cohérent avec l'hypothèse de sous-compensation à 85 %.",
+   "controles": [
+    {
+     "expression": "95-60",
+     "valeur": "35",
+     "ok": true,
+     "calcule": "35"
+    },
+    {
+     "expression": "1.05/0.85",
+     "valeur": "1.2352941176470589",
+     "ok": true,
+     "calcule": "1.23529"
+    },
+    {
+     "expression": "35/3.5",
+     "valeur": "10.0",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "35/14",
+     "valeur": "2.5",
+     "ok": true,
+     "calcule": "2.5"
+    }
+   ]
+  }
+ ]
+}

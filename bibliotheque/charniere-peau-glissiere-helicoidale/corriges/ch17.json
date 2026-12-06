@@ -1,0 +1,118 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Développer un manchon de rayon 25 mm sur 270° et tracer le rabat",
+   "corrige": "## Corrigé détaillé\n\n### Étape 1 — Calcul du rayon moyen\n\nOn applique la formule du chapitre :\n\n$$r_m = r + j + \\frac{t}{2}$$\n\nAvec $r = 25\\,\\text{mm}$, $j = 1\\,\\text{mm}$, $t = 1{,}2\\,\\text{mm}$ :\n\n$$r_m = 25 + 1 + \\frac{1{,}2}{2} = 25 + 1 + 0{,}6 = 26{,}6\\,\\text{mm}$$\n\n> **Pourquoi la fibre neutre ?** La face interne (au contact de l'arbre) est plus courte que la face externe. Développer au rayon nominal $r$ sous-estimerait la longueur réelle de peau. On se place donc à mi-épaisseur, augmentée du jeu radial.\n\n---\n\n### Étape 2 — Conversion de l'angle de couverture en radians\n\nL'angle de couverture est $\\alpha = 270°$ :\n\n$$\\alpha_{\\text{rad}} = 270 \\times \\frac{\\pi}{180} = \\frac{3\\pi}{2} \\approx 4{,}7124\\,\\text{rad}$$\n\n---\n\n### Étape 3 — Arc couvert sur 270°\n\n$$L_{\\text{couvert}} = r_m \\cdot \\alpha = 26{,}6 \\times 4{,}7124 \\approx 125{,}3\\,\\text{mm}$$\n\n---\n\n### Étape 4 — Largeur du rabat au repos\n\nL'angle de recouvrement au repos est $\\Delta\\theta_0 = 40°$ :\n\n$$\\Delta\\theta_{0,\\text{rad}} = 40 \\times \\frac{\\pi}{180} \\approx 0{,}6981\\,\\text{rad}$$\n\n$$e_0 = r_m \\cdot \\Delta\\theta_0 = 26{,}6 \\times 0{,}6981 \\approx 18{,}6\\,\\text{mm}$$\n\n---\n\n### Étape 5 — Largeur utile du patron\n\n$$L_{\\text{utile}} = L_{\\text{couvert}} + e_0 = 125{,}3 + 18{,}6 = 143{,}9\\,\\text{mm}$$\n\n> **Point de contrôle atteint** : $L_{\\text{utile}} = 143{,}9\\,\\text{mm}$.\n\nLa hauteur utile est donnée par la fiche 24 : $h = 60\\,\\text{mm}$. Le **rectangle utile** mesure donc $143{,}9 \\times 60\\,\\text{mm}$.\n\n---\n\n### Étape 6 — Rectangle de coupe (avec marges)\n\nOn ajoute les marges prescrites :\n\n| Côté | Marge | Justification |\n|---|---|---|\n| Bord sous-jacent (gauche, $A$) | $+6\\,\\text{mm}$ | Pli de renfort interne |\n| Bord libre (droit, $B$) | $+4\\,\\text{mm}$ | Pli de renfort externe aminci |\n| Haut | $+8\\,\\text{mm}$ | Couture de collier |\n| Bas | $+8\\,\\text{mm}$ | Couture de collier |\n\n$$L_{\\text{coupe}} = 143{,}9 + 6 + 4 = 153{,}9\\,\\text{mm}$$\n$$h_{\\text{coupe}} = 60 + 8 + 8 = 76\\,\\text{mm}$$\n\n> **Point de contrôle atteint** : rectangle de coupe $153{,}9 \\times 76\\,\\text{mm}$.\n\n---\n\n### Étape 7 — Tracé à l'échelle 1:1\n\n1. Tracer le rectangle utile $143{,}9 \\times 60\\,\\text{mm}$ en **trait fort**. Nommer $A$ le bord gauche (sous-jacent) et $B$ le bord droit (libre).\n2. Tracer le rectangle de coupe $153{,}9 \\times 76\\,\\text{mm}$ en **trait fin**, centré verticalement sur le rectangle utile (débord de 8 mm en haut et en bas, 6 mm à gauche, 4 mm à droite).\n3. Hachurer à 45° la **zone de rabat** : bande de $18{,}6\\,\\text{mm}$ adjacente au bord $B$, sur toute la hauteur utile. Légender « $\\Delta\\theta_0 = 40°$ ».\n4. Arrondir les deux coins du rabat (côté $B$) avec un **rayon de 3 mm**.\n5. Indiquer la **fenêtre angulaire** : $360° - 270° = 90°$, soit en degrés sur le cartouche, soit par une annotation « fenêtre 90° » en regard du bord sous-jacent.\n\n---\n\n### Résumé des résultats\n\n| Grandeur | Valeur |\n|---|---|\n| Rayon moyen $r_m$ | $26{,}6\\,\\text{mm}$ |\n| Arc couvert (270°) | $125{,}3\\,\\text{mm}$ |\n| Rabat au repos $e_0$ | $18{,}6\\,\\text{mm}$ |\n| Largeur utile | $143{,}9\\,\\text{mm}$ |\n| Hauteur utile | $60\\,\\text{mm}$ |\n| Rectangle de coupe | $153{,}9 \\times 76\\,\\text{mm}$ |\n| Fenêtre | $90°$ |",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "25+1+1.2/2",
+     "valeur": "26.6",
+     "ok": true,
+     "calcule": "26.6"
+    },
+    {
+     "expression": "26.6*4.7124+26.6*0.6981",
+     "valeur": "143.9",
+     "ok": true,
+     "calcule": "143.919"
+    },
+    {
+     "expression": "143.9+6+4",
+     "valeur": "153.9",
+     "ok": true,
+     "calcule": "153.9"
+    },
+    {
+     "expression": "60+8+8",
+     "valeur": "76",
+     "ok": true,
+     "calcule": "76"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Longueur d'arc à 270° et comparaison à ΔL ≈ rθ",
+   "corrige": "## Corrigé détaillé\n\n### Étape 1 — Conversion de 270° en radians\n\n$$\\theta = 270° = 270 \\times \\frac{\\pi}{180} = \\frac{3\\pi}{2} \\approx 4{,}7124\\,\\text{rad}$$\n\n---\n\n### Étape 2 — Arc au rayon nominal $r = 25\\,\\text{mm}$\n\n$$s_1 = r \\cdot \\theta = 25 \\times 4{,}7124 = 117{,}81\\,\\text{mm} \\approx 117{,}8\\,\\text{mm}$$\n\n---\n\n### Étape 3 — Arc au rayon moyen $r_m = 26{,}6\\,\\text{mm}$\n\n$$s_2 = r_m \\cdot \\theta = 26{,}6 \\times 4{,}7124 = 125{,}35\\,\\text{mm} \\approx 125{,}3\\,\\text{mm}$$\n\n---\n\n### Étape 4 — Écart absolu et relatif\n\n$$\\Delta s = s_2 - s_1 = 125{,}3 - 117{,}8 = 7{,}5\\,\\text{mm}$$\n\n$$\\frac{\\Delta s}{s_1} = \\frac{7{,}5}{117{,}8} \\approx 0{,}0637 = 6{,}4\\,\\%$$\n\n> **Confrontation au recouvrement minimal** : le recouvrement minimal admissible à $-25°$ vaut $e_{\\min} = 7{,}0\\,\\text{mm}$. L'écart de $7{,}5\\,\\text{mm}$ dû au seul choix du rayon de développement est **supérieur** à ce recouvrement minimal. Un patron développé au rayon nominal $r$ produirait donc un rabat trop court : le manchon s'ouvrirait en position extrême. C'est la raison pour laquelle le chapitre insiste sur le développement à la fibre neutre $r_m$.\n\n---\n\n### Étape 5 — Comparaison avec la corde\n\nLa corde sous-tendant l'arc de 270° au rayon $r$ vaut :\n\n$$c = 2r \\cdot \\sin\\!\\left(\\frac{\\theta}{2}\\right) = 2 \\times 25 \\times \\sin(135°) = 50 \\times \\frac{\\sqrt{2}}{2} \\approx 35{,}4\\,\\text{mm}$$\n\n> **Pourquoi la corde n'a-t-elle aucun sens ici ?** La peau du manchon épouse la surface cylindrique de l'arbre : elle ne traverse pas l'intérieur du cylindre en ligne droite, elle s'enroule sur la paroi. La corde correspondrait à une matière qui quitterait la surface pour couper au plus court, ce qui est physiquement impossible pour un textile plaqué sous tension circonférentielle. La corde n'intervient donc jamais dans le patronage d'un manchon ; elle n'a de sens que pour un câble tendu entre deux points d'un cercle.\n\n---\n\n### Étape 6 — Signification du signe « ≈ »\n\nLe signe « ≈ » employé dans les formules du chapitre ne traduit **pas** une incertitude sur la géométrie du cercle : la relation $s = r\\theta$ est **exacte** pour un cercle mathématique. Il recouvre en réalité quatre sources d'écart entre la formule et la pièce réelle :\n\n1. **Épaisseur de la matière** : la fibre neutre n'est pas strictement à mi-épaisseur ; elle dépend du module en traction/compression du textile et se déplace légèrement lors de l'enroulement.\n2. **Jeu radial $j$** : le jeu n'est pas parfaitement constant sur toute la circonférence ; il varie avec la gravité, le poids de la peau, les tolérances de l'arbre.\n3. **Arrondis numériques** : $4{,}7124$ est un arrondi de $3\\pi/2$ ; $r_m = 26{,}6$ est un arrondi au dixième.\n4. **Comportement du textile** : un tissé enduit n'est pas une surface mathématique. Il se déforme en biais, ses fils s'écartent, son enduit s'étire légèrement. Le patron donne une géométrie nominale ; la matière introduit son propre écart.\n\n> **Conclusion** : le « ≈ » signale que la formule géométrique est exacte mais que son application à un textile réel introduit des écarts d'origine technologique, et non mathématique. C'est pourquoi les cotes sont données au dixième de millimètre et vérifiées au banc (chapitre 23), et non revendiquées comme des valeurs absolues.\n\n---\n\n### Résumé des résultats\n\n| Grandeur | Valeur |\n|---|---|\n| Angle en radians | $4{,}7124\\,\\text{rad}$ |\n| Arc au rayon $r = 25\\,\\text{mm}$ | $117{,}8\\,\\text{mm}$ |\n| Arc au rayon $r_m = 26{,}6\\,\\text{mm}$ | $125{,}3\\,\\text{mm}$ |\n| Écart absolu | $7{,}5\\,\\text{mm}$ |\n| Écart relatif | $+6{,}4\\,\\%$ |\n| Corde à 270° (pour $r = 25$) | $35{,}4\\,\\text{mm}$ |",
+   "valide": true,
+   "erreurs": "Calculs tous exacts (117,8 / 125,3 / 7,5 mm / 6,4 % / corde 35,4 mm) et les quatre sources du « ≈ » demandées par l'énoncé sont traitées. Réserve de notation : le corrigé écrit « e_min = 7,0 mm », alors que le chapitre définit e_min = 6 mm (plancher de patron) ; 7,0 mm est le recouvrement réel minimal obtenu à φ = −25°.",
+   "controles": [
+    {
+     "expression": "25*4.7124",
+     "valeur": "117.8",
+     "ok": true,
+     "calcule": "117.81"
+    },
+    {
+     "expression": "26.6*4.7124",
+     "valeur": "125.3",
+     "ok": true,
+     "calcule": "125.35"
+    },
+    {
+     "expression": "(125.3-117.8)/117.8*100",
+     "valeur": "6.4",
+     "ok": true,
+     "calcule": "6.36672"
+    },
+    {
+     "expression": "2*25*sin(135*pi/180)",
+     "valeur": "35.4",
+     "ok": true,
+     "calcule": "35.3553"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Couture de fente de la fiche 24 et sens de glissement",
+   "corrige": "### Corrigé détaillé de l'Exercice 3\n\n**Objectif** : Maîtriser le placement des coutures hors de la garde de glissement, appliquer la règle de l'aval pour le sens du rabat, et évaluer le coût d'un double rabat.\n\n---\n\n#### Étape 1 : Tracé du patron et des coutures (Faces de renfort)\nOn reprend le rectangle utile de $143,9 \\times 60 \\text{ mm}$.\n- **Bord sous-jacent (A)** : Le renfort et la couture se placent sur la face **interne** (contre l'arbre). On trace la double piqûre à $2 \\text{ mm}$ et $5 \\text{ mm}$ du bord.\n- **Bord libre (B)** : Le renfort et la couture se placent sur la face **externe**. On trace la piqûre simple à $1,5 \\text{ mm}$ du bord. Les coins du rabat sont arrondis à $3 \\text{ mm}$.\n- **Intersections** : Dessiner les points d'arrêt en éventail aux quatre coins utiles (intersections fente/collier) et prévoir les renforts en goutte aux extrémités (sans cote millimétrique fixe imposée par l'exercice, se fier au patron de la fiche).\n\n> **Erreur fréquente relevée** : Placer le renfort du bord libre en face interne. La règle du chapitre impose que l'interface de glissement reste une rencontre de deux faces de peau nues. Un renfort en face interne créerait une marche d'escalier (surépaisseur) qui gratterait la face opposée et amorcerait la déchirure.\n\n#### Étape 2 : Garde de glissement et lignes de recouvrement\n- **Garde** : Griser la bande de $32 \\text{ mm}$ à partir du bord A sur la face externe. Porter la mention « aucune couture ». Les piqûres du bord A étant sur la face interne, elles ne traversent pas la face de contact externe : la garde est bien respectée.\n- **Lignes de recouvrement** : Tracer trois traits parallèles à A :\n  - À $7,0 \\text{ mm}$ : recouvrement minimal (butée à $-25^\\circ$).\n  - À $18,6 \\text{ mm}$ : recouvrement au repos ($e_0 = r_m \\cdot \\Delta\\theta_0$).\n  - À $30,2 \\text{ mm}$ : recouvrement maximal (butée à $+25^\\circ$).\n\n> **Erreur fréquente relevée** : Confondre le recouvrement au repos ($e_0 = 18,6 \\text{ mm}$) avec le recouvrement maximal ($30,2 \\text{ mm}$). La ligne de repos doit tomber exactement sur le bord gauche du hachurage du rabat.\n\n#### Étape 3 : Sens de glissement et règle de l'aval\n- **Orientation de la flèche** : Le chapitre ne fixe pas de sens de rotation dominant absolu (horaire ou anti-horaire) pour la fiche 24. Le sens de la flèche de A vers B est donc un **choix de conception** que le patronnier doit assumer en fonction du montage prévu sur la machine fictive.\n- **Justification (règle de l'aval)** : La flèche indique le sens de déplacement relatif de la surface sous-jacente. Le bord libre du rabat doit regarder vers l'aval de ce glissement. Si la surface sous-jacente glisse de la racine du rabat vers son bord libre, le frottement couche le bord (effet tuile). Si elle glisse en sens inverse, elle rencontre le bord et le soulève (becquetage).\n\n#### Étape 4 : Inversion de rotation et coût du double rabat\n- **Modification du patron** : Si la rotation dominante s'inverse, le rabat actuel sera becqueté. Trois issues :\n  1. Retourner le manchon (si la géométrie le permet).\n  2. Inverser le patron (le bord libre devient sous-jacent et vice-versa).\n  3. Passer à une **fente à double rabat antagoniste** pour accepter les deux sens.\n- **Bilan d'épaisseur** :\n  - *Simple recouvrement* : La zone de recouvrement empile déjà la lèvre sous-jacente et le rabat, soit **2 couches** de peau ($2 \\times 1,2 \\text{ mm} = 2,4 \\text{ mm}$). On ne part pas d'une base d'une seule couche.\n  - *Double rabat* : L'ajout d'un second rabat antagoniste fait passer l'empilement à **3 couches** ($3 \\times 1,2 \\text{ mm} = 3,6 \\text{ mm}$) dans la zone de croisement, voire **4 couches** ($4,8 \\text{ mm}$) si les deux lèvres sont doublées. Le coût en épaisseur est donc une augmentation de $1,2 \\text{ mm}$ à $2,4 \\text{ mm}$ par rapport au simple recouvrement, ce qui accroît significativement la raideur et le frottement dans la garde.\n\n---\n**Points de contrôle finaux** :\n- [x] Piqûres 2/5 mm sur face interne (bord A).\n- [x] Piqûre 1,5 mm sur face externe (bord B).\n- [x] Garde de 32 mm sans couture traversante sur la face de contact.\n- [x] $e_0 = 18,6 \\text{ mm}$ au repos, $30,2 \\text{ mm}$ à $+25^\\circ$.\n- [x] Flèche justifiée par la règle de l'aval (sens choisi arbitrairement mais assumé).\n- [x] Bilan d'épaisseur du double rabat basé sur 2 couches minimum au repos.",
+   "valide": false,
+   "erreurs": "Étape 4 : les trois issues listées ne coïncident pas avec le chapitre, qui propose (1) d'accepter un becquetage occasionnel dans l'autre sens, (2) de passer au double rabat antagoniste, (3) de monter un rabat flottant guidé par une coulisse ; « retourner le manchon » et « inverser le patron » sont inventés et le rabat flottant est omis. Mesure inventée : « coins du rabat arrondis à 3 mm » (absente du chapitre et de l'exercice). Le bilan d'épaisseur du double rabat (3 à 4 couches) n'est pas étayé par le chapitre : sur le seul chevauchement central, deux rabats antagonistes donnent 2 couches comme le recouvrement simple, le 3ᵉ niveau n'apparaissant qu'en zone de recouvrement rabat/lèvre adverse ; l'arithmétique cependant est juste. Piqûres 2/5 mm et 1,5 mm, garde 32 mm, lignes 7,0/18,6/30,2 mm, rectangle utile 143,9 × 60 mm et règle de l'aval sont corrects et pédagogiques.",
+   "controles": [
+    {
+     "expression": "18.6-11.6",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "18.6+11.6",
+     "valeur": "30.2",
+     "ok": true,
+     "calcule": "30.2"
+    },
+    {
+     "expression": "2*1.2",
+     "valeur": "2.4",
+     "ok": true,
+     "calcule": "2.4"
+    },
+    {
+     "expression": "3*1.2",
+     "valeur": "3.6",
+     "ok": true,
+     "calcule": "3.6"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Écrire le prompt négatif de la fiche 24",
+   "corrige": "## Corrigé détaillé — Exemple de réponse modèle\n\n> L'exercice est ouvert : plusieurs formulations sont recevables, pourvu qu'elles respectent les consignes (huit interdits minimum, une phrase de justification par interdit, couverture des six thèmes imposés, phrase de cartouche finale). Le corrigé ci-dessous propose une réponse modèle complète.\n\n---\n\n### Prompt négatif proposé\n\n1. **Pas de tube fermé sans fente.**\n   *Défaut prévenu :* un manchon fermé est une liaison impossible sous torsion relative ; le dessiner fermé masque la nature même de la solution (la fente comme liberté de glissement).\n\n2. **Pas de rendu 3D en perspective ni de photoréalisme.**\n   *Défaut prévenu :* la perspective déforme les proportions angulaires et empêche la lecture directe des cotes ; le patron doit rester une planche technique à l'échelle 1:1, lue à plat.\n\n3. **Pas de main, de visage ni de personnage.**\n   *Défaut prévenu :* la planche décrit une pièce, pas un opérateur ; une présence humaine détourne l'attention et introduit une échelle implicite contradictoire avec l'échelle réelle du patron.\n\n4. **Pas de flèche de glissement double ou non légendée.**\n   *Défaut prévenu :* le rabat a un sens unique, dicté par la règle de l'aval. Une double flèche laisserait croire à une symétrie qui n'existe pas et conduirait à un montage à contresens, donc à un becquetage systématique.\n\n5. **Pas de couture, rivet, œillet ou agrafe traversant la bande balayée.**\n   *Défaut prévenu :* tout point dur dans la garde de glissement (0–32 mm depuis le bord sous-jacent) raye la face opposée du rabat et amorce une déchirure en quelques cycles.\n\n6. **Pas de rabat couché à contresens du glissement dominant.**\n   *Défaut prévenu :* un rabat à contresens se soulève, becquette, et s'arrache ; c'est l'erreur de montage la plus fréquente et la plus destructrice.\n\n7. **Pas d'échelle absente ni d'unités inventées.**\n   *Défaut prévenu :* sans échelle explicite (1:1) et sans unités (mm, degrés), le lecteur ne peut ni imprimer le patron ni le reporter sur matière ; la planche devient un dessin décoratif.\n\n8. **Pas de mention de performance garantie (durée de vie, étanchéité, nombre de cycles).**\n   *Défaut prévenu :* les performances d'un manchon textile dépendent du couple exact de matières, du montage et du banc d'essai ; annoncer un chiffre sans mesure relève de la promesse, non du patronage.\n\n9. **Pas de logo, de marque ni de lettrage décoratif.**\n   *Défaut prévenu :* le cartouche ne doit contenir que les données techniques ($r_m$, $\\alpha$, $\\Delta\\theta_0$, $\\phi_{\\max}$, échelle, unités) ; tout élément ornemental brouille la lecture et peut être confondu avec un repère de montage.\n\n10. **Pas de cotes illisibles, superposées ou sans flèche de rappel.**\n    *Défaut prévenu :* une cote mal placée est pire qu'une absence de cote, car elle induit une erreur de coupe silencieuse ; chaque cote doit être lisible, fléchée, et exprimée dans les unités du cartouche.\n\n---\n\n### Phrase de cartouche finale\n\n> « Ce patron décrit une machine fictive (*PÉLICAN-3*, bras de démonstration de cet atlas). Ses cotes sont des valeurs nominales calculées à la fibre neutre ; elles ne garantissent aucune performance en service et doivent être vérifiées au banc, selon le protocole du chapitre 23, sur le couple exact de matières retenu. »\n\n---\n\n### Critères d'une bonne réponse\n\nUne réponse complète à cet exercice doit satisfaire les critères suivants :\n\n- **Nombre** : au moins huit interdits distincts (l'exemple en propose dix).\n- **Couverture thématique** : les six thèmes imposés doivent être couverts — (a) fente absente, (b) perspective trompeuse, (c) sens de glissement ambigu, (d) couture dans la bande balayée, (e) absence d'échelle, (f) performance non mesurée.\n- **Justification** : chaque interdit est assorti d'une phrase expliquant le défaut de lecture ou de fabrication qu'il prévient — et non d'une simple paraphrase de l'interdit.\n- **Cohérence technique** : les interdits renvoient aux notions du chapitre (règle de l'aval, garde de glissement, fibre neutre, recouvrement minimal) sans inventer de référence extérieure.\n- **Cartouche** : la phrase finale rappelle le statut fictif de la machine et renvoie explicitement au protocole de vérification du chapitre 23.\n- **Langue** : français technique, sans marque, sans artiste réel, sans nom d'outil.",
+   "valide": true,
+   "erreurs": "Critères de l'énoncé satisfaits : 10 interdits ≥ 8, une justification par interdit, les six thèmes imposés couverts (fente, perspective, glissement, bande balayée, échelle, performance), cartouche renvoyant au protocole du chapitre 23. Réserve : le nom « PÉLICAN-3 » et la mention « bras de démonstration » n'apparaissent pas dans le chapitre — à supprimer ou à vérifier sur la fiche 24, sous peine de contredire la désignation réelle de la machine fictive.",
+   "controles": [
+    {
+     "expression": "32-0",
+     "valeur": "32",
+     "ok": true,
+     "calcule": "32"
+    }
+   ]
+  }
+ ]
+}

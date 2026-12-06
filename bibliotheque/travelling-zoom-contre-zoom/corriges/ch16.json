@@ -1,0 +1,72 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dolly zoom dans un couloir avec portes latérales comme repères",
+   "corrige": "**Démarche attendue**\n\nL'objectif est de matérialiser le gradient de compression sans outil de mesure. On place le sujet à $S = 3$ m de la caméra avec une focale initiale $f_0 = 35$ mm. Pour un recul de $d = 1$ m, la focale finale théorique est $f_1 = f_0 \\times \\frac{S+d}{S} = 35 \\times \\frac{4}{3} \\approx 46,7$ mm.\n\n**Valeurs théoriques calculables**\n\nPour illustrer le gradient, prenons trois portes situées à $D_1 = 5$ m ($\\Delta_1 = 2$ m), $D_2 = 8$ m ($\\Delta_2 = 5$ m) et $D_3 = 12$ m ($\\Delta_3 = 9$ m). Le rapport de grandissement est donné par la formule du chapitre : $R = \\frac{S+d}{S} \\times \\frac{S+\\Delta}{S+\\Delta+d}$.\n- Porte 1 : $R_1 = \\frac{4}{3} \\times \\frac{5}{6} \\approx 1,11$ (soit $+11\\,\\%$).\n- Porte 2 : $R_2 = \\frac{4}{3} \\times \\frac{8}{9} \\approx 1,185$ (soit $+18,5\\,\\%$).\n- Porte 3 : $R_3 = \\frac{4}{3} \\times \\frac{12}{13} \\approx 1,23$ (soit $+23\\,\\%$).\n- Premier plan à $1,2$ m devant le sujet ($D = 1,8$ m, $\\Delta = -1,2$ m) : $R_{pp} = \\frac{4}{3} \\times \\frac{1,8}{2,8} \\approx 0,857$ (soit $-14,3\\,\\%$).\n\n**Ce qu'on doit observer et pourquoi**\n\nLe sujet reste strictement de la même taille (il agit comme charnière optique). Les portes grandissent d'autant plus en pourcentage qu'elles sont loin, mais l'écart de vitesse apparente entre deux portes est maximal près du sujet. Le premier plan rétrécit, créant une contraction symétrique de part et d'autre du comédien.\n\n**Erreurs fréquentes**\n\n- Le comédien qui bouge (modifie $S$ et casse la compensation).\n- Un rail mal nivelé qui crée des à-coups verticaux ou latéraux.\n- La respiration de l'objectif (focus breathing) qui fausse la taille du sujet lors du changement de focale.\n- L'absence de premier plan qui rend l'effet de « dégonflement » invisible à l'œil nu.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "35*4/3",
+     "valeur": "46.7",
+     "ok": true,
+     "calcule": "46.6667"
+    },
+    {
+     "expression": "4*5/(3*6)",
+     "valeur": "1.11",
+     "ok": true,
+     "calcule": "1.11111"
+    },
+    {
+     "expression": "4*8/(3*9)",
+     "valeur": "1.185",
+     "ok": true,
+     "calcule": "1.18519"
+    },
+    {
+     "expression": "4*1.8/(3*2.8)",
+     "valeur": "0.857",
+     "ok": true,
+     "calcule": "0.857143"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Mesurer la variation de taille apparente d'un bâtiment à l'arrière-plan",
+   "corrige": "**Démarche attendue**\n\nIl s'agit de passer de la sensation à la donnée chiffrée. On cadre un bâtiment à $25$ m derrière un sujet à $S = 3,5$ m. On prépare un recul de $d = 1,2$ m. La focale théorique est $f_1 = f_0 \\times \\frac{4,7}{3,5} \\approx 1,34 \\times f_0$. On mesure la largeur d'une arête nette (ex. un balcon) en pixels sur l'image de départ et sur l'image finale.\n\n**Valeurs théoriques calculables**\n\n- Bâtiment à $25$ m ($\\Delta = 21,5$ m) : $R = \\frac{4,7}{3,5} \\times \\frac{25}{26,2} \\approx 1,281$ (soit $+28,1\\,\\%$).\n- *Allongement (bâtiment à 60 m)* : $\\Delta = 56,5$ m. $R = \\frac{4,7}{3,5} \\times \\frac{60}{61,2} \\approx 1,316$ (soit $+31,6\\,\\%$).\n- *Allongement (bâtiment à 10 m)* : $\\Delta = 6,5$ m. $R = \\frac{4,7}{3,5} \\times \\frac{10}{11,2} \\approx 1,199$ (soit $+19,9\\,\\%$).\n\n**Ce qu'on doit observer (Pourcentage vs Pixels)**\n\nLe bâtiment à $60$ m gagne le plus en pourcentage ($+31,6\\,\\%$), mais s'il occupe initialement $50$ pixels, il ne gagne que $\\approx 16$ pixels. Le bâtiment à $10$ m gagne moins en pourcentage ($+19,9\\,\\%$), mais s'il occupe initialement $200$ pixels, il gagne $\\approx 40$ pixels. C'est la distinction fondamentale du chapitre : l'étage méso (proche) a un fort impact visuel en surface occupée, tandis que l'étage macro (lointain) a un fort pourcentage mais une faible surface.\n\n**Erreurs fréquentes**\n\n- Mesurer sur un bord flou ou mal contrasté.\n- Ne pas tenir compte de la distorsion en barillet de l'objectif grand-angle initial.\n- Le comédien qui avance de quelques centimètres, ce qui modifie $S$ et fausse le calcul de $f_1$.\n- Confondre la variation de taille apparente avec un simple zoom numérique.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "4.7*25/(3.5*26.2)",
+     "valeur": "1.281",
+     "ok": true,
+     "calcule": "1.28135"
+    },
+    {
+     "expression": "4.7*60/(3.5*61.2)",
+     "valeur": "1.316",
+     "ok": true,
+     "calcule": "1.31653"
+    },
+    {
+     "expression": "4.7*10/(3.5*11.2)",
+     "valeur": "1.199",
+     "ok": true,
+     "calcule": "1.19898"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Générer une vidéo IA avec prompt spécifiant « arrière-plan qui se comprime »",
+   "corrige": "**Exemple de réponse modèle (Prompt optimisé)**\n\n> « Plan fixe sur un homme immobile au centre du cadre, vêtu d'un manteau sombre. Il se tient dans un couloir de béton. Mouvement de caméra : recul continu sur rail pendant sept secondes, compensé par un zoom avant de sorte que la taille de l'homme reste rigoureusement identique du début à la fin. Arrière-plan qui se comprime : les portes situées à six et douze mètres derrière lui paraissent grandir et venir vers lui, tandis qu'un élément de premier plan au sol rétrécit. Perspective stable, axe droit, aucune rotation, éclairage constant, 24 i/s, format 16:9. »\n\n**Critères d'une bonne réponse (Grille de contrôle)**\n\n1. *Sujet verrouillé* : Le visage a exactement la même taille à l'image 1 et à l'image finale.\n2. *Arrière-plan gonflé* : Les portes du fond ont visiblement grandi (compression perspective).\n3. *Premier plan dégonflé* : L'élément au sol a rétréci.\n4. *Intégrité temporelle* : Aucun morphing, fondu ou déformation hallucinée par le modèle entre les images.\n\n**Analyse pédagogique**\n\nUn modèle de génération vidéo ne possède pas de moteur de rendu 3D physique ; il prédit des pixels. Si on lui demande simplement « zoom avant », il agrandira tout le cadre, y compris le sujet. Il faut donc forcer la contrainte géométrique par le texte (« taille strictement constante », « portes à six et douze mètres ») pour qu'il simule la relation $R = \\frac{f_1}{f_0} \\times \\frac{B}{B+d}$.\n\n**Exercice final de synthèse**\n\nLa comparaison entre le plan réel (Exercice 1) et le plan généré (Exercice 3) montre que la réalité obéit naturellement à l'optique géométrique (la charnière optique s'impose d'elle-même par la physique de l'objectif), tandis que la génération exige une micro-direction sémantique pour approximer cette physique. C'est la preuve que la compensation n'est pas un filtre stylistique, mais bien une relation géométrique stricte entre trois distances ($S$, $d$ et $\\Delta$).",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

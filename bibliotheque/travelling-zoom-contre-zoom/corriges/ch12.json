@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Exercice 1 — Photographier un visage à 1 m avec 24, 35, 50, 85, 135 mm en cadrant serré",
+   "corrige": "## Corrigé détaillé\n\n### 1. Rappel de la règle du chapitre\n\nLe chapitre énonce une règle fondamentale : **la focale cadre, la distance déforme, le zoom articule les deux**. Autrement dit, la déformation de perspective d'un visage (rapport apparent entre le nez et les oreilles) ne dépend **que de la distance** $d$ entre l'objectif et le centre de la tête. La focale, elle, ne fait que déterminer la portion du champ capturée.\n\nLe chapitre fournit un modèle simplifié :\n- le plan du nez est à $+0{,}08\\ \\text{m}$ en avant du centre de la tête ;\n- le plan des oreilles est à $-0{,}08\\ \\text{m}$ en arrière du centre de la tête ;\n- si la caméra est à une distance $d$ du centre, le nez est à $d - 0{,}08$ et les oreilles à $d + 0{,}08$.\n\nLe rapport des tailles apparentes (nez / oreilles) vaut donc :\n\n$$R = \\frac{d + 0{,}08}{d - 0{,}08}$$\n\n---\n\n### 2. Première passe — caméra fixe à $d = 1{,}00\\ \\text{m}$, cinq focales\n\n#### 2.1 Cadrages bruts\n\nÀ $1{,}00\\ \\text{m}$ fixe, les cinq focales donnent des cadrages très différents : la tête est minuscule au 24 mm et déborde largement au 135 mm. C'est normal : l'angle de champ varie.\n\n#### 2.2 Recadrage numérique\n\nOn recadre ensuite chaque image pour que la tête occupe la même hauteur. Mathématiquement, recadrer numériquement revient à **agrandir une portion centrale** de l'image. Or un agrandissement ne modifie **aucun rapport de perspective** interne à l'image.\n\nCalculons $R$ pour $d = 1{,}00\\ \\text{m}$ :\n\n$$R = \\frac{1{,}00 + 0{,}08}{1{,}00 - 0{,}08} = \\frac{1{,}08}{0{,}92} \\approx 1{,}17$$\n\nCe rapport est **identique** pour les cinq images, puisque la distance est la même. Le nez paraît environ 1,17 fois plus grand que les oreilles dans les cinq cas. Le recadrage confirme la règle : **la focale ne change rien à la déformation, seul le cadrage change**.\n\n> **À retenir** : un recadrage numérique d'un plan au 24 mm donne exactement la même perspective qu'un plan tourné au 135 mm à la même distance. C'est la démonstration la plus directe de la règle du chapitre.\n\n---\n\n### 3. Deuxième passe — distance adaptée à chaque focale\n\n#### 3.1 Point de cohérence sur les distances (correction importante)\n\nL'énoncé de l'exercice indique : *« 0,26 m à 24 mm, 0,39 m à 35 mm, 0,55 m à 50 mm, 0,95 m à 85 mm, 1,50 m à 135 mm »*. Or ces valeurs de 0,26 m et 0,39 m proviennent de la **fiche Z-015** (distances indicatives pour un zoom compensé), et non du **tableau du chapitre 12** (zone neutre), qui indique :\n\n| Focale | Distance du tableau du chapitre |\n|---|---:|\n| 24 mm | 0,25 m |\n| 35 mm | 0,40 m |\n| 50 mm | 0,55 m |\n| 85 mm | 0,95 m |\n| 135 mm | 1,50 m |\n\nPour rester **strictement cohérent avec les notations et valeurs du chapitre**, on adopte ici les distances du tableau (0,25 m et 0,40 m). Sur le terrain, la différence de 1 cm est invisible ; mais dans un corrigé, il faut lever l'ambiguïté et s'en tenir à une seule source.\n\n#### 3.2 Calcul des rapports $R$ pour chaque focale\n\nOn applique $R = \\dfrac{d + 0{,}08}{d - 0{,}08}$ pour chaque distance du tableau :\n\n- **24 mm, $d = 0{,}25\\ \\text{m}$** :\n$$R = \\frac{0{,}25 + 0{,}08}{0{,}25 - 0{,}08} = \\frac{0{,}33}{0{,}17} \\approx 1{,}94$$\nLe nez paraît presque **deux fois** plus grand que les oreilles (valeur citée dans le chapitre).\n\n- **35 mm, $d = 0{,}40\\ \\text{m}$** :\n$$R = \\frac{0{,}40 + 0{,}08}{0{,}40 - 0{,}08} = \\frac{0{,}48}{0{,}32} = 1{,}50$$\n\n- **50 mm, $d = 0{,}55\\ \\text{m}$** :\n$$R = \\frac{0{,}55 + 0{,}08}{0{,}55 - 0{,}08} = \\frac{0{,}63}{0{,}47} \\approx 1{,}34$$\n\n- **85 mm, $d = 0{,}95\\ \\text{m}$** :\n$$R = \\frac{0{,}95 + 0{,}08}{0{,}95 - 0{,}08} = \\frac{1{,}03}{0{,}87} \\approx 1{,}18$$\n\n- **135 mm, $d = 1{,}50\\ \\text{m}$** :\n$$R = \\frac{1{,}50 + 0{,}08}{1{,}50 - 0{,}08} = \\frac{1{,}58}{1{,}42} \\approx 1{,}11$$\nValeur explicitement citée dans le chapitre.\n\n#### 3.3 Tableau récapitulatif\n\n| Focale | Distance $d$ | Rapport $R$ (nez/oreilles) | Lecture dominante |\n|---|---:|---:|---|\n| 24 mm | 0,25 m | 1,94 | caricature, intrusion |\n| 35 mm | 0,40 m | 1,50 | proximité énergique |\n| 50 mm | 0,55 m | 1,34 | conversation franche |\n| 85 mm | 0,95 m | 1,18 | portrait, légère compression |\n| 135 mm | 1,50 m | 1,11 | masque, aplatissement |\n\n#### 3.4 Observation\n\nLe rapport $R$ **chute fortement** quand on passe de 24 à 50 mm (de 1,94 à 1,34), puis **varie très peu** entre 85 et 135 mm (de 1,18 à 1,11). Cela illustre la loi du chapitre : la transformation est **rapide dans les courtes focales**, **lente dans les longues**, parce que $R(d)$ est une fonction qui tend vers 1 quand $d$ croît.\n\n---\n\n### 4. Trois mots par image (réponse modèle)\n\nL'exercice demande de noter trois mots par image pour qualifier la lecture dominante. Voici un exemple de réponse attendue, cohérente avec le vocabulaire du chapitre :\n\n- **24 mm à 0,25 m** : *proche, caricatural, intrusif*\n- **35 mm à 0,40 m** : *proche, énergique, présent*\n- **50 mm à 0,55 m** : *neutre, franc, conversationnel*\n- **85 mm à 0,95 m** : *calme, posé, portrait*\n- **135 mm à 1,50 m** : *aplati, masque, distant*\n\n**Critères d'une bonne réponse** :\n- au moins un mot évoque la **distance ressentie** (proche / distant) ;\n- au moins un mot évoque la **déformation** (caricatural / aplati / neutre) ;\n- au moins un mot évoque la **lecture dramatique** (intrusif / conversationnel / masque).\n\n---\n\n### 5. Comparaison des deux passes — conclusion\n\n- **Première passe** (distance fixe, recadrage) : les cinq images ont **le même rapport $R \\approx 1{,}17$**. Aucune déformation nouvelle n'apparaît. La focale ne fait que cadrer.\n- **Seconde passe** (distance variable pour garder un cadrage serré) : $R$ varie de **1,94 à 1,11**. La déformation apparaît — et elle est **entièrement due au déplacement de la caméra**, jamais à la focale elle-même.\n\n**Résultat final** : l'exercice démontre expérimentalement la règle sèche du chapitre — *la focale cadre, la distance déforme* — en isolant les deux variables. Le zoom, lui, n'est que l'outil qui permet d'articuler les deux en conservant (ou non) la taille du sujet dans le cadre.\n\n### 6. Erreurs fréquentes à éviter\n\n- **Confondre recadrage et changement de perspective** : beaucoup d'étudiants pensent qu'un zoom numérique « corrige » le nez. Il ne fait que l'agrandir avec la même déformation.\n- **Mélanger les sources de distances** (fiche Z-015 vs tableau du chapitre) : toujours préciser d'où vient la valeur utilisée.\n- **Oublier que $R$ dépend de $d$ et non de la focale** : si un étudiant obtient des rapports différents pour la première passe, c'est qu'il a bougé la caméra entre les prises.",
+   "valide": false,
+   "erreurs": "Les six calculs de R = (d+0,08)/(d−0,08) sont exacts (1,08/0,92≈1,17 ; 0,33/0,17≈1,94 ; 0,48/0,32=1,50 ; 0,63/0,47≈1,34 ; 1,03/0,87≈1,18 ; 1,58/1,42≈1,11) et cohérents avec le chapitre (notamment « presque deux fois » à 0,25 m et 1,11 à 1,50 m). Deux défauts : (1) le corrigé affirme que les distances 0,26 m et 0,39 m de l'énoncé « proviennent de la fiche Z-015 » — or le contenu de Z-015 n'apparaît nulle part dans l'extrait fourni : c'est une source inventée/non vérifiable ; (2) il écarte les distances explicitement données par l'exercice (0,26 m et 0,39 m) au profit du tableau du chapitre (0,25 m et 0,40 m) sans calculer les valeurs de l'exercice (qui donneraient R≈1,89 et ≈1,52), ce qui rompt la consigne et masque la comparaison attendue. Le reste (recadrage sans effet sur la perspective, tendance de R vers 1, structure pédagogique, erreurs fréquentes) est juste et bien expliqué.",
+   "controles": [
+    {
+     "expression": "1.08/0.92",
+     "valeur": "1.17",
+     "ok": true,
+     "calcule": "1.17391"
+    },
+    {
+     "expression": "0.33/0.17",
+     "valeur": "1.94",
+     "ok": true,
+     "calcule": "1.94118"
+    },
+    {
+     "expression": "0.63/0.47",
+     "valeur": "1.34",
+     "ok": true,
+     "calcule": "1.34043"
+    },
+    {
+     "expression": "1.58/1.42",
+     "valeur": "1.11",
+     "ok": true,
+     "calcule": "1.11268"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Tourner un zoom continu de 24 à 135 mm en reculant pour garder la taille du visage",
+   "corrige": "**Objectif :** Maîtriser le zoom compensé (dolly zoom) sur un visage et comprendre son impact émotionnel.\n\n**Préparation et blocking :**\n- Le sujet doit être parfaitement immobile (idéalement assis, tête calée si nécessaire).\n- Tracer un cadre de référence au feutre effaçable sur le moniteur. La hauteur de la tête doit rester à l'intérieur de ce cadre avec une tolérance de $5\\,\\%$.\n- Marquer au sol les positions du chariot (slider/dolly) correspondant aux distances théoriques pour conserver la taille du sujet. La taille de l'image sur le capteur est proportionnelle à $\\frac{f}{d}$. Pour qu'elle soit constante, ce rapport doit rester stable. Les distances annoncées ($0,26 \\text{ m}$, $0,39 \\text{ m}$, $0,55 \\text{ m}$, $0,77 \\text{ m}$, $0,94 \\text{ m}$, $1,20 \\text{ m}$, $1,49 \\text{ m}$) maintiennent ce rapport autour de $90$ (par exemple, $\\frac{24}{0,26} \\approx 92$ et $\\frac{135}{1,49} \\approx 90$).\n\n**Exécution et courbe :**\n- Le mouvement dure 10 secondes. Il faut coordonner le zoom (de 24 à 135 mm) et le recul du chariot.\n- *Piège de la mise au point :* La profondeur de champ change et l'objectif peut « respirer ». Il faut faire le point avant le départ (souvent à 50 mm ou 85 mm selon la respiration de l'optique) et utiliser une ouverture fermée (ex. $f/5,6$) pour absorber les écarts.\n- *Piège du sujet :* Le comédien a tendance à reculer ou avancer imperceptiblement pour « aider » la caméra. Il doit rester figé sur sa marque.\n\n**Analyse du résultat (avec et sans son) :**\n- *Sans le son :* On doit lire une métamorphose optique. Le visage s'aplatit, le nez perd sa saillie, les oreilles avancent, tandis que l'arrière-plan semble s'étirer et grandir (compression de la perspective). Si on lit un simple éloignement, c'est que la compensation de taille a échoué (variation $> 5\\,\\%$).\n- *Avec le son :* L'ajout du son ancre la scène. Si le son est diégétique et stable, le contraste avec l'instabilité visuelle renforce le malaise.\n\n**Courbe inversée (135 $\\rightarrow$ 24 mm en avançant) :**\n- *Émotion produite :* Le mouvement inverse (téléobjectif vers grand-angle) donne l'impression que le visage « avance » vers le spectateur, que le masque tombe et que la chair reprend ses droits (résurgence du caractère, retour à l'enfance ou à la vulnérabilité). C'est un registre dramatique radicalement différent.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "24/0.26",
+     "valeur": "92",
+     "ok": true,
+     "calcule": "92.3077"
+    },
+    {
+     "expression": "135/1.49",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90.604"
+    },
+    {
+     "expression": "50/0.55",
+     "valeur": "90.91",
+     "ok": true,
+     "calcule": "90.9091"
+    },
+    {
+     "expression": "85/0.94",
+     "valeur": "90.43",
+     "ok": true,
+     "calcule": "90.4255"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Générer une vidéo IA avec prompt spécifiant « déformation progressive du visage »",
+   "corrige": "**Objectif :** Comprendre la différence entre une déformation de perspective (optique) et un morphing (altération de l'identité) en confrontant la théorie du chapitre aux limites actuelles des modèles de génération vidéo.\n\n**Démarche et ingénierie du prompt :**\n- Le prompt fourni sépare explicitement le mouvement de caméra (« la caméra recule lentement pendant que la focale passe de 24 mm à 135 mm ») de l'effet sur le sujet (« la taille du visage reste strictement constante »).\n- *Les indications négatives* sont cruciales : les modèles de synthèse ont tendance à interpréter « déformation » comme une altération de la géométrie du visage lui-même (morphing, yeux asymétriques, dents surnuméraires). Il faut forcer le modèle à simuler la *perspective* et non la *chair*.\n- *La graine aléatoire (seed)* : Maintenir la même graine permet d'isoler l'effet des modifications de prompt sans que le modèle ne régénère un visage totalement différent.\n\n**Vérification finale (Le test de l'arrière-plan) :**\n- *Ce qu'il faut observer :* Dans un vrai zoom compensé (dolly zoom), la caméra s'éloigne physiquement. L'angle de champ de l'arrière-plan est dicté par la focale qui augmente. Par conséquent, les objets en arrière-plan doivent paraître **grandir** et se tasser (compression des plans).\n- *L'erreur du modèle :* Si l'arrière-plan reste parfaitement immobile ou si le visage change de morphologie (le nez fond, les yeux s'écartent de manière irréaliste), le modèle a produit un simple recadrage numérique (zoom avant) ou un morphing d'identité.\n- *Correction du prompt :* Si le modèle échoue, il faut reformuler en décrivant l'arrière-plan : « l'arrière-plan semble se rapprocher et s'étirer, les objets derrière le sujet grossissent visuellement, tandis que le sujet reste de taille identique et son identité inchangée ».\n\n**Comparaison avec la fiche Z-015 :**\n- Une bonne réponse générée doit montrer le nez qui perd sa saillie et les oreilles qui semblent avancer (changement du rapport des distances $R$), tout en conservant le grain de peau, les pores et l'identité stricte du modèle de départ. La différence entre une déformation de perspective (Z-015) et un morphing d'identité (artefact d'IA) doit être flagrante : l'optique modifie les rapports spatiaux, le morphing modifie la biologie du sujet.\n\n**Critères d'une bonne réponse (pour l'étudiant) :**\n1. Le visage ne change pas d'identité (pas de morphing).\n2. La taille du visage dans le cadre est strictement constante.\n3. L'arrière-plan subit une compression visible (les objets grandissent).\n4. Les artefacts typiques (doigts, yeux asymétriques) sont absents.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

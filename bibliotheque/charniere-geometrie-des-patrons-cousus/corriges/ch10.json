@@ -1,0 +1,136 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Tracer et mesurer",
+   "corrige": "## Objectif\nConstruire à l'échelle 1:1 les deux pièces de l'expérience 5, vérifier la compatibilité de la couture commune et calculer le défaut d'angle qui génère le volume conique.\n\n## Étape 1 — Tracé du rectangle\n- Tracer un rectangle R1–R2–R3–R4 dans le sens horaire.\n- Côté R1–R2 = Côté R3–R4 = **24 cm** (côté A).\n- Côté R1–R4 = Côté R2–R3 = **12 cm** (côté B).\n- Vérifier les diagonales : $d = \\sqrt{24^2 + 12^2} = \\sqrt{720} \\approx 26{,}83\\ \\text{cm}$. Des diagonales égales garantissent les angles droits.\n\n## Étape 2 — Tracé du triangle isocèle\n- Tracer la base de **24 cm**.\n- Placer le milieu de la base, puis élever la perpendiculaire sur **12 cm** : c'est la hauteur $h$.\n- Relier le sommet S aux deux extrémités de la base. Les deux côtés latéraux ont pour longueur :\n$$L = \\sqrt{h^2 + \\left(\\frac{\\text{base}}{2}\\right)^2} = \\sqrt{12^2 + 12^2} = 12\\sqrt{2} \\approx 16{,}97\\ \\text{cm}$$\n\n## Étape 3 — Longueur de couture commune\nLa couture principale assemble le côté R1–R2 du rectangle à la base du triangle. Par construction :\n$$\\ell_{\\text{couture}} = 24\\ \\text{cm} \\quad \\text{sur les deux pièces.}$$\nLa concordance est parfaite en théorie. En pratique, on prévoit **0,5 cm de marge** de chaque côté (rappel du chapitre : le biais du triangle étire légèrement la ligne).\n\n## Étape 4 — Angle à la base du triangle\nOn applique la formule donnée :\n$$\\tan(\\alpha) = \\frac{h}{\\text{base}/2} = \\frac{12}{12} = 1$$\n$$\\alpha = \\arctan(1) = 45°$$\n\n> **Remarque sur la valeur du chapitre.** Le texte indique « environ 63° » pour ce même triangle. Cette valeur correspondrait à $\\tan(\\alpha) \\approx 1{,}96$, donc à un rapport $h/(\\text{base}/2) \\approx 2$, ce qui n'est pas le cas ici (rapport = 1). L'écart provient très probablement d'une inversion de rapport dans le calcul-source du chapitre ($\\text{base}/h = 24/12 = 2 \\Rightarrow \\arctan(2) \\approx 63{,}4°$). Pour le présent exercice, on s'en tient strictement à la formule prescrite, qui donne **$\\alpha = 45°$**.\n\n## Étape 5 — Défaut d'angle par bout de couture\nLe rectangle aborde la couture à 90°. Le triangle l'aborde à $\\alpha$. Le défaut par extrémité vaut :\n$$\\delta = 90° - \\alpha = 90° - 45° = 45°$$\nSur les deux bouts cumulés :\n$$\\Delta = 2\\delta = 2 \\times 45° = 90°$$\nC'est cette rotation relative totale de **90°** entre les bords du rectangle qui, une fois la couture fermée, transforme l'assemblage plat en volume conique.\n\n## Résultat final\n- Longueur de couture commune : $24\\ \\text{cm}$ (identique des deux côtés).\n- Angle à la base du triangle : $\\alpha = 45°$.\n- Défaut d'angle par bout : $45°$. Défaut cumulé : $90°$.\n\n## Points de vigilance\n- Bien reporter les cotes **au crayon** et non au stylo, pour pouvoir corriger.\n- Vérifier l'équerrage du rectangle par les diagonales avant de couper.\n- Ne pas confondre la hauteur du triangle (perpendiculaire à la base) avec la longueur du côté latéral ($\\approx 16{,}97\\ \\text{cm}$).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "sqrt(24^2+12^2)",
+     "valeur": "26.83",
+     "ok": true,
+     "calcule": "26.8328"
+    },
+    {
+     "expression": "12*sqrt(2)",
+     "valeur": "16.97",
+     "ok": true,
+     "calcule": "16.9706"
+    },
+    {
+     "expression": "90-45",
+     "valeur": "45",
+     "ok": true,
+     "calcule": "45"
+    },
+    {
+     "expression": "2*(90-45)",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Maquette et mesure",
+   "corrige": "## Corrigé de l'exercice 2 — Maquette et mesure\n\n### 1. Calcul théorique préalable\n\n**Données du patron (expérience 5) :**\n- Rectangle : 24 × 12 cm\n- Triangle isocèle : base 24 cm, hauteur 12 cm\n\n**Calcul de l'angle à la base du triangle :**\n\nLa formule donnée dans l'exercice est : $\\tan(\\alpha) = \\frac{\\text{hauteur}}{\\text{base}/2}$\n\nApplication numérique :\n$$\\tan(\\alpha) = \\frac{12}{24/2} = \\frac{12}{12} = 1$$\n\nDonc :\n$$\\alpha = \\arctan(1) = 45°$$\n\n**Remarque importante :** Le chapitre indique « environ 63° » dans sa fiche de simulation, mais cette valeur est géométriquement incorrecte pour un triangle isocèle de base 24 cm et hauteur 12 cm. Le calcul rigoureux donne exactement 45°. Cette correction est essentielle pour la suite.\n\n**Calcul du défaut d'angle :**\n\nLe rectangle aborde la couture à 90°. Le triangle l'aborde à l'angle $\\alpha = 45°$. Le défaut d'angle à chaque extrémité de la couture vaut :\n$$\\delta = 90° - \\alpha = 90° - 45° = 45°$$\n\n**Défaut cumulé sur les deux bouts :**\n$$\\Delta = 2 \\times \\delta = 2 \\times 45° = 90°$$\n\nCe défaut cumulé de 90° représente la rotation relative totale entre les deux pièces le long de la couture. C'est cette rotation qui transforme l'assemblage plat en volume conique.\n\n**Longueur des côtés latéraux du triangle :**\n\nPar le théorème de Pythagore, chaque côté latéral mesure :\n$$\\ell = \\sqrt{\\left(\\frac{\\text{base}}{2}\\right)^2 + h^2} = \\sqrt{12^2 + 12^2} = \\sqrt{288} = 12\\sqrt{2} \\approx 16{,}97 \\text{ cm}$$\n\n**Note sur l'orientation du droit-fil :** La base du triangle (24 cm) est coupée en droit-fil. Les côtés latéraux, qui forment un angle de 45° avec la base, se retrouvent donc en plein biais (direction à 45° du droit-fil). Cette orientation est cruciale pour comprendre le comportement du tissu lors de l'assemblage.\n\n---\n\n### 2. Confection de la maquette\n\n**Matériau :** Toile de coton lavée (non déformable, stable en droit-fil).\n\n**Ordre d'assemblage (tel que prescrit par le chapitre) :**\n\n1. **Couture principale :** Assembler la base du triangle (24 cm) au côté R1–R2 du rectangle (24 cm), endroit contre endroit. Piquer par segments de 4 cm pour contrôler le biais.\n\n2. **Seconde couture :** Rabattre le rectangle et coudre le côté R2–R3 à l'un des côtés latéraux du triangle.\n\n3. **Fermeture :** Refermer l'extrémité libre (côté R3–R4) par une couture droite ou légèrement courbe selon le résultat souhaité.\n\n4. **Ligne de pli :** Marquer au fer un pli net sur le milieu de R3–R4, juste en dessous du sommet S.\n\n**Marge de couture :** Le chapitre prévoit 0,5 cm de marge de chaque côté. Cette marge s'ajoute en dehors des 24 cm de couture utile ; elle ne réduit pas la longueur de couture effective, qui reste de 24 cm.\n\n---\n\n### 3. Mesure de l'angle au sommet du cône\n\n**Méthode de mesure :**\n\nUne fois le volume retourné, l'angle au sommet du cône tronqué peut être mesuré de deux façons :\n\n- **Au rapporteur :** Poser le rapporteur sur la pointe du volume (ou sur le bord supérieur si la pointe est tronquée) et mesurer l'angle entre les deux génératrices opposées.\n\n- **Par photo annotée :** Photographier le volume de profil avec une règle en référence. Tracer les génératrices sur l'image et mesurer l'angle avec un logiciel de géométrie.\n\n**Valeur théorique attendue :**\n\nLe défaut cumulé de 90° correspond à la rotation totale imposée au tissu. Pour un cône tronqué symétrique, cet excès angulaire se répartit sur la circonférence du volume. L'angle au sommet du cône (angle entre deux génératrices opposées vues en coupe) dépend de la géométrie exacte du volume formé.\n\n**Relation qualitative :** Un défaut cumulé de 90° produit un cône dont l'angle au sommet est significativement inférieur à 180° (volume plat). Plus le défaut est grand, plus le cône est fermé. Avec 90° de défaut, on s'attend à un cône modérément fermé, avec un angle au sommet de l'ordre de 60° à 90° selon la répartition de l'excès.\n\n---\n\n### 4. Comparaison et explication des écarts\n\n**Écarts possibles entre théorie et mesure :**\n\nPlusieurs facteurs peuvent expliquer un écart entre la valeur théorique (défaut cumulé de 90°) et l'angle effectivement mesuré :\n\n**a) Effet du biais :**\n\nLes côtés latéraux du triangle sont coupés en plein biais (45° par rapport au droit-fil). Le biais accepte d'être légèrement comprimé ou étiré, contrairement au droit-fil. Lors de l'assemblage, le biais peut :\n- Se comprimer légèrement sous la pression du pied-de-biche, réduisant localement la longueur effective.\n- S'étirer si le tissu est manipulé sans précaution, augmentant la longueur apparente.\n\nCet effet modifie la répartition de l'excès, mais **ne change pas le défaut d'angle géométrique**, qui dépend uniquement des angles initiaux des pièces, pas de la longueur de couture.\n\n**b) Marge de couture et épaisseur de tissu :**\n\nLa marge de 0,5 cm ajoute une épaisseur qui peut légèrement raidir les arêtes et empêcher le volume de se fermer complètement. Le pli marqué au fer peut aussi contraindre le tissu à adopter une forme plus anguleuse que prévue.\n\n**c) Répartition non uniforme de l'excès :**\n\nLe chapitre explique que l'excès n'est pas réparti au hasard : il se concentre là où le rectangle est le plus « trop long » par rapport à la section du triangle. Si l'excès est absorbé en un seul point (fronce localisée), l'angle mesuré sera différent que s'il est étalé sur toute la longueur (répartition douce).\n\n**d) Erreurs d'assemblage :**\n\n- Repères mal alignés (le triangle glisse pendant la couture).\n- Couture non strictement rectiligne.\n- Tension du fil trop forte ou trop faible.\n\n---\n\n### 5. Conclusion\n\n**Valeur théorique du défaut cumulé :** $\\Delta = 90°$ (calculé à partir de $\\alpha = 45°$).\n\n**Angle au sommet mesuré :** À déterminer expérimentalement, typiquement entre 60° et 90° selon la répartition de l'excès et les effets du biais.\n\n**Explication des écarts :** Les écarts proviennent principalement de la déformabilité du biais, de la répartition non uniforme de l'excès, et des contraintes ajoutées par la marge de couture et le pli au fer. Le défaut d'angle géométrique reste néanmoins la cause première de la forme conique obtenue.",
+   "valide": false,
+   "erreurs": "Calculs exacts (α=45°, défaut cumulé 90°, ℓ=12√2≈16,97 cm) et correction justifiée de la valeur erronée « environ 63° » du chapitre. Cependant : (1) l'exercice demande de comparer l'angle mesuré à une valeur théorique déduite du défaut d'angle, mais le corrigé confond défaut cumulé (90°, rotation le long de la couture) et angle au sommet du cône (autre grandeur) et ne fournit aucune dérivation rigoureuse de l'angle théorique ; (2) la plage « typiquement 60° à 90° » est une mesure inventée, non déduite ; (3) fausse affirmation : « la formule donnée dans l'exercice » — l'exercice ne donne pas la formule tan(α)=h/(base/2) ; (4) l'interprétation selon laquelle la marge de 0,5 cm s'ajoute « en dehors des 24 cm » est une hypothèse non établie par le chapitre (ambiguïté couture utile / bord coupé).",
+   "controles": [
+    {
+     "expression": "12/(24/2)",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "2*(90-45)",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90"
+    },
+    {
+     "expression": "sqrt(12^2+12^2)",
+     "valeur": "16.97",
+     "ok": true,
+     "calcule": "16.9706"
+    },
+    {
+     "expression": "24/2",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Fiche complète de l'expérience 5",
+   "corrige": "## Nature de l'exercice\nExercice ouvert de rédaction. Le corrigé propose un **exemple de réponse modèle** puis liste les **critères d'une bonne réponse**.\n\n---\n\n## Exemple de réponse modèle\n\n### Fiche de simulation — Expérience 5\n\n- **Nom :** Cône tronqué symétrique.\n- **Pièces :**\n  - 1 rectangle R1–R2–R3–R4, 24 × 12 cm.\n  - 1 triangle isocèle, base 24 cm, hauteur 12 cm, sommet S.\n- **Cotes clés :**\n  - Couture commune : 24 cm.\n  - Angle à la base du triangle : $\\alpha = 45°$ (par $\\tan\\alpha = 12/12 = 1$).\n  - Défaut d'angle par bout : $\\delta = 90° - 45° = 45°$.\n  - Défaut cumulé : $\\Delta = 90°$.\n  - Côtés latéraux du triangle : $12\\sqrt{2} \\approx 16{,}97\\ \\text{cm}$.\n- **Ordre d'assemblage :**\n  1. Couture principale : base du triangle sur R1–R2 (endroit contre endroit, épinglée par segments de 4 cm).\n  2. Seconde couture : R2–R3 sur le côté latéral droit du triangle.\n  3. Fermeture de R3–R4.\n- **Ligne de pli :** oui, marquée au fer au milieu de R3–R4, juste sous S. Elle fait office de nervure et fixe l'axe de symétrie du cône.\n- **Excès :** 2 cm répartis sur l'arc de base du cône (côté base large).\n- **Méthode de rattrapage :** fronce douce répartie sur 8 cm de longueur d'arc. On préfère la fronce au gousset car elle est réversible et conserve le caractère artisanal du volume.\n- **Mousse compatible :** rectangle de mousse 20 × 10 cm, épaisseur 2 cm, densité 30 kg/m³. Insérée plié dans le cône ; elle épouse la paroi conique, reste plane sur la base large et se comprime légèrement au sommet.\n- **Liaison obtenue :**\n  - Liaison principale : **charnière linéaire** le long de R1–R2 / base du triangle.\n  - Liaison secondaire : **liaison fixe** le long de R2–R3 / côté du triangle.\n- **Forme au repos :** cône tronqué stable, base large en haut, posé sur sa petite base. Volume symétrique, tenue debout sans appui.\n- **Remarque pratique :** variante la plus équilibrée du chapitre ; à réaliser en premier pour calibrer la méthode avant d'aborder les becs et pointes.\n\n### Points de vigilance — trois erreurs fréquentes\n\n1. **Erreur : inverser l'ordre des coutures.**\n   - *Symptôme :* le sommet S ne tombe pas au milieu de R3–R4 ; le cône penche.\n   - *Correction :* toujours coudre la couture principale **avant** la fermeture. Si l'erreur est faite, découdre la fermeture, repositionner S, puis refermer.\n\n2. **Erreur : piquer la couture principale en une seule passe.**\n   - *Symptôme :* le biais du triangle étire, la couture commune ne mesure plus 24 cm des deux côtés, un bec apparaît.\n   - *Correction :* épingler par segments de 4 cm, piquer segment par segment, en tenant le tissu du triangle légèrement en compression sous le pied-de-biche.\n\n3. **Erreur : oublier la ligne de pli au fer.**\n   - *Symptôme :* le volume s'aplatit, perd son axe de symétrie, le cône « tombe » d'un côté.\n   - *Correction :* marquer le pli au fer sur le milieu de R3–R4 avant l'assemblage final, et le rafraîchir après retournement.\n\n---\n\n## Critères d'une bonne réponse\n\nUne fiche complète et recevable doit contenir **toutes les rubriques** du modèle du chapitre, dans l'ordre :\n\n1. **Nom** de l'expérience (descriptif, pas un simple numéro).\n2. **Pièces** avec cotes exactes (rectangle ET triangle, tous deux cités).\n3. **Cotes clés** incluant au minimum : longueur de couture commune, angle à la base $\\alpha$, défaut d'angle par bout $\\delta$, défaut cumulé $\\Delta$.\n4. **Ordre d'assemblage** en trois étapes (couture principale → seconde couture → fermeture), dans cet ordre impératif.\n5. **Ligne de pli** : préciser « oui » ou « non » et sa position.\n6. **Excès** : valeur chiffrée (en cm) et localisation.\n7. **Méthode de rattrapage** : nommer la technique (fronce, empu ou gousset) avec ses dimensions.\n8. **Mousse compatible** : dimensions et épaisseur, comportement dans le volume.\n9. **Liaison obtenue** : type de la liaison principale (charnière linéaire) et secondaire (liaison fixe).\n10. **Forme au repos** : description qualitative de la tenue (stable, instable, couchée, etc.).\n11. **Remarque pratique** : conseil d'usage ou avertissement.\n12. **Section « points de vigilance »** ajoutée : au moins **trois erreurs** identifiées, chacune accompagnée de son **symptôme** et de sa **correction**.\n\n### Qualité de la rédaction\n- Vocabulaire technique du chapitre respecté (charnière linéaire, liaison fixe, empu, fronce, gousset, défaut d'angle).\n- Cotes numériques cohérentes avec celles du chapitre (24 × 12 cm pour le rectangle, 24 × 12 cm pour le triangle isocèle).\n- Pas d'invention de marque, d'outil ou de référence extérieure.\n- Formules en LaTeX si des calculs sont rappelés.\n- La section « points de vigilance » doit porter sur des erreurs **réalistes** d'atelier, pas sur des fautes de calcul abstraites.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "12/12",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "90-45",
+     "valeur": "45",
+     "ok": true,
+     "calcule": "45"
+    },
+    {
+     "expression": "2*(90-45)",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90"
+    },
+    {
+     "expression": "12*sqrt(2)",
+     "valeur": "16.97",
+     "ok": true,
+     "calcule": "16.9706"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Variante concave",
+   "corrige": "## Corrigé de l'exercice 4 — Variante concave\n\n### 1. Description de la variante\n\n**Modification du patron :**\n\nOn remplace le côté droit du rectangle (côté R2–R3, longueur 12 cm) par une courbe concave : un arc de cercle de flèche $f = 10$ cm environ, tout en gardant la longueur de couture commune (base du triangle / côté R1–R2) à 24 cm.\n\n**Interprétation géométrique :**\n\nLe côté R2–R3, initialement rectiligne et long de 12 cm, est remplacé par un arc de cercle qui « creuse » vers l'intérieur du rectangle. La corde de cet arc (distance entre R2 et R3) reste de 12 cm, mais le chemin courbe est plus long.\n\n---\n\n### 2. Calcul de la longueur de l'arc concave\n\n**Données :**\n- Corde $c = 12$ cm (distance R2–R3)\n- Flèche $f = 10$ cm (profondeur maximale de l'arc)\n\n**Calcul du rayon de l'arc :**\n\nLa relation entre rayon $R$, corde $c$ et flèche $f$ est :\n$$R = \\frac{c^2}{8f} + \\frac{f}{2}$$\n\nApplication numérique :\n$$R = \\frac{12^2}{8 \\times 10} + \\frac{10}{2} = \\frac{144}{80} + 5 = 1{,}8 + 5 = 6{,}8 \\text{ cm}$$\n\n**Détermination de l'angle au centre :**\n\nOn calcule d'abord le demi-angle $\\theta/2$ par :\n$$\\sin\\left(\\frac{\\theta}{2}\\right) = \\frac{c/2}{R} = \\frac{6}{6{,}8} \\approx 0{,}882$$\n\nCette équation admet **deux solutions** :\n- $\\theta/2 = \\arcsin(0{,}882) \\approx 61{,}9°$ (arc mineur)\n- $\\theta/2 = 180° - 61{,}9° = 118{,}1°$ (arc majeur)\n\n**Choix de la solution :**\n\nPuisque la flèche $f = 10$ cm est supérieure à la demi-corde $c/2 = 6$ cm, l'arc est nécessairement un **arc majeur** (plus grand qu'un demi-cercle). On retient donc :\n$$\\theta/2 \\approx 118{,}1° \\implies \\theta \\approx 236{,}2° \\approx 4{,}12 \\text{ rad}$$\n\n**Calcul de la longueur de l'arc :**\n$$L = R \\times \\theta = 6{,}8 \\times 4{,}12 \\approx 28{,}0 \\text{ cm}$$\n\n**Contrôle de cohérence :**\n\nLe chemin minimal des extrémités (R2 et R3) au sommet de l'arc (point de flèche maximale) mesure au moins :\n$$2 \\times \\sqrt{\\left(\\frac{c}{2}\\right)^2 + f^2} = 2 \\times \\sqrt{6^2 + 10^2} = 2 \\times \\sqrt{136} \\approx 2 \\times 11{,}66 \\approx 23{,}3 \\text{ cm}$$\n\nLa longueur d'arc de 28,0 cm est bien supérieure à cette borne minimale, ce qui est cohérent. Une valeur de 14,7 cm (qui correspondrait à un arc mineur) serait géométriquement impossible.\n\n---\n\n### 3. Problème géométrique : l'arc sort du rectangle\n\n**Analyse :**\n\nLe rectangle a une largeur de 12 cm (côté R1–R4 ou R2–R3). L'arc de cercle de rayon $R = 6{,}8$ cm et de flèche $f = 10$ cm s'étend sur une profondeur de 10 cm à partir du bord R2–R3.\n\n**Conséquence :**\n\nPuisque la flèche de 10 cm est proche de la largeur du rectangle (12 cm), l'arc majeur s'étend presque jusqu'au bord opposé (R1–R4). Près des sommets R2 et R3, le cercle s'étend même au-delà des bords latéraux du rectangle, car l'arc majeur dépasse le demi-cercle.\n\n**Conclusion pratique :**\n\nCette variante est difficilement réalisable sans modifier les dimensions du rectangle. L'arc de flèche 10 cm « mange » presque tout le rectangle et déborde sur les côtés. Une flèche plus modeste (par exemple $f = 5$ ou $6$ cm) produirait un arc mineur plus facile à intégrer.\n\n---\n\n### 4. Prédiction : le volume se ferme ou s'ouvre ?\n\n**Raisonnement par la répartition de l'excès :**\n\nDans l'expérience 5 originale (rectangle à bords droits), la couture principale (24 cm) relie la base du triangle au côté R1–R2 du rectangle. L'excès provient du fait que le rectangle a une longueur constante (12 cm sur le côté R2–R3), tandis que la section du triangle rétrécit en montant vers le sommet.\n\nDans la variante concave, le côté R2–R3 est remplacé par un arc de 28,0 cm (au lieu de 12 cm en ligne droite). Cet arc est beaucoup plus long que le côté latéral du triangle ($\\ell \\approx 16{,}97$ cm).\n\n**Comparaison des longueurs :**\n- Côté latéral du triangle : $\\ell \\approx 16{,}97$ cm\n- Arc concave du rectangle : $L \\approx 28{,}0$ cm\n\nL'arc est **nettement plus long** que le côté du triangle. Il y a donc un excès de matière du côté du rectangle, de l'ordre de :\n$$28{,}0 - 16{,}97 \\approx 11 \\text{ cm}$$\n\n**Conséquence sur la forme :**\n\nCet excès important ne peut pas être absorbé par une simple fronce ou un empu. Le tissu excédentaire va :\n- Soit former des plis importants le long de la couture latérale.\n- Soit forcer le volume à s'ouvrir vers l'extérieur, créant un évasement.\n\n**Prédiction :**\n\nLe volume final **s'ouvre** (section qui augmente vers le sommet) plutôt qu'il ne se ferme. La raison est double :\n\n1. **Manque de matière latérale du triangle :** Le côté latéral du triangle (16,97 cm) est insuffisant pour border l'arc de 28,0 cm. Le rectangle « déborde » et ne peut pas être contenu par le triangle.\n\n2. **Excès de longueur d'arc :** L'arc concave ajoute de la matière là où le patron original en manquait déjà. Cet excès supplémentaire aggrave le déséquilibre et pousse le volume à s'évaser.\n\n**Sens de la courbure :**\n\nLa concavité du rectangle (creusée vers l'intérieur) ajoute de la longueur de couture sans ajouter de surface utile pour fermer le volume. Le résultat est un volume qui s'ouvre comme une corolle, avec des plis ou un évasement marqué du côté de l'arc.\n\n---\n\n### 5. Confrontation à l'observation (si maquette réalisée)\n\n**Ce qu'on observerait :**\n\n- Le volume ne forme pas un cône fermé comme dans l'expérience 5.\n- Le côté de l'arc concave présente un excès visible : plis, fronces, ou évasement.\n- Le sommet du triangle ne parvient pas à « tirer » le rectangle vers une forme fermée.\n- Le volume tend à s'ouvrir vers le haut, avec une bouche élargie.\n\n**Confirmation de la prédiction :**\n\nL'observation confirmerait que le volume s'ouvre, conformément à la prédiction basée sur l'excès de longueur d'arc et le manque de matière latérale du triangle.\n\n---\n\n### 6. Remarques pratiques et limites de la variante\n\n**Difficulté de réalisation :**\n\nLa flèche de 10 cm impose un arc majeur qui sort presque du rectangle. Pour une variante plus réaliste, on pourrait réduire la flèche à 5 ou 6 cm, ce qui donnerait un arc mineur plus facile à coudre et un excès plus modéré.\n\n**Alternative :**\n\nSi l'on souhaite un volume qui se ferme malgré une courbe concave, il faut :\n- Réduire la flèche (par exemple $f = 4$ cm).\n- Augmenter la hauteur du triangle pour allonger ses côtés latéraux.\n- Ajouter un gousset pour compenser l'excès.\n\n**Conclusion :**\n\nLa variante concave avec $f = 10$ cm produit un volume ouvert, évasé, avec un excès de matière important. La prédiction théorique (volume qui s'ouvre) est cohérente avec la géométrie de l'arc et la répartition de l'excès.",
+   "valide": false,
+   "erreurs": "Les calculs sur l'arc sont justes (R=6,8 cm, θ/2≈118,1°, θ≈236,2°≈4,12 rad, L≈28,0 cm, borne 2√136≈23,3 cm, excès≈11 cm), et la prédiction « volume qui s'ouvre » reste plausible via la comparaison 28,0 vs 16,97 cm. Erreurs géométriques majeures en section 3 : (1) la flèche f=10 cm est comparée à la largeur de 12 cm alors qu'elle s'exerce perpendiculairement à R2–R3, c'est-à-dire dans la direction R1–R2 de 24 cm — l'arc de 10 cm de profondeur tient donc sans difficulté dans le rectangle ; (2) l'affirmation que l'arc majeur déborde « au-delà des bords latéraux » près de R2 et R3 est fausse : pour f=10>R, l'arc majeur choisie reste entièrement du côté intérieur de la corde (x≤24 si la corde est en x=24) ; (3) conséquence erronée : la variante n'est pas « difficilement réalisable » pour ce motif de débordement ; (4) la mention d'un arc mineur de 14,7 cm correspond en réalité à f=3,6 cm, pas à f=10 — formulation trompeuse.",
+   "controles": [
+    {
+     "expression": "12^2/(8*10)+10/2",
+     "valeur": "6.8",
+     "ok": true,
+     "calcule": "6.8"
+    },
+    {
+     "expression": "6/6.8",
+     "valeur": "0.882",
+     "ok": true,
+     "calcule": "0.882353"
+    },
+    {
+     "expression": "6.8*4.12",
+     "valeur": "28.0",
+     "ok": true,
+     "calcule": "28.016"
+    },
+    {
+     "expression": "2*sqrt(6^2+10^2)",
+     "valeur": "23.3",
+     "ok": true,
+     "calcule": "23.3238"
+    }
+   ]
+  }
+ ]
+}

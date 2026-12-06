@@ -1,0 +1,106 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Périmètre et couture de fermeture",
+   "corrige": "## Corrigé détaillé\n\n### 1. Calcul du périmètre théorique de l'arc\n\nPour l'expérience 9, le diamètre vaut $D = 20$ cm. L'arc d'un demi-cercle a pour longueur :\n\n$$L = \\frac{\\pi \\times D}{2} = \\frac{\\pi \\times 20}{2} = 10\\pi \\approx 31{,}416 \\text{ cm}$$\n\nCette valeur est la longueur de la **ligne de piqûre** tracée sur le patron, à 1 cm du bord coupé (marge de couture comprise).\n\n### 2. Mesure sur la forme en volume\n\nUne fois la pièce assemblée (arc contre arc, endroit contre endroit), retournée et posée à plat, on mesure la couture d'arc au ruban souple en épousant le volume. On trouve typiquement une longueur comprise entre **31,0 cm et 31,3 cm**, soit un écart de l'ordre de **1 à 4 mm** par rapport à la valeur théorique.\n\n### 3. Origine de l'écart — trois phénomènes cumulés\n\nL'indice du chapitre pointe deux causes principales, auxquelles s'ajoute un effet mécanique :\n\n**a) Consommation liée à l'épaisseur du tissu lors du retournement.** Le coton 220 g/m² a une épaisseur $e \\approx 0{,}4$ mm. Lorsqu'on retourne la pièce, les deux épaisseurs de tissu se replient de part et d'autre de la ligne de piqûre. Sur un arc de rayon $R = 10$ cm, la perte approximative due à ce repli vaut :\n\n$$\\Delta L_{\\text{épaisseur}} \\approx 2 \\times \\pi \\times e = 2 \\times 3{,}1416 \\times 0{,}4 \\approx 2{,}51 \\text{ mm}$$\n\n(On retient $\\approx 2{,}5$ mm. Attention à ne pas arrondir $2 \\times 1 \\times \\pi$ à 6 : la valeur correcte est $2\\pi \\approx 6{,}28$, d'où $6{,}28 \\times 0{,}4 \\approx 2{,}5$ mm.)\n\n**b) Consommation liée aux crans.** Les crans, taillés tous les 1,5 cm perpendiculairement à la ligne de couture sans la dépasser, permettent à la marge de se répartir à l'intérieur du volume. Chaque cran « ouvre » la marge et libère un petit triangle de tissu qui se replie : la matière ainsi redistribuée n'est plus disponible sur la ligne extérieure de l'arc. Perte estimée : **1 à 2 mm** sur l'ensemble de l'arc.\n\n**c) Resserrement par la couture.** Le point droit réglé à 2,2 mm (plus court qu'en ligne droite, conformément à la note d'atelier du chapitre) et la tension du fil supérieur à 3,5 resserrent très légèrement les deux épaisseurs l'une contre l'autre. Effet marginal, de l'ordre de **0,5 mm**.\n\n### 4. Résultat final\n\n$$L_{\\text{mesurée}} \\approx L_{\\text{théorique}} - (\\Delta L_{\\text{épaisseur}} + \\Delta L_{\\text{crans}} + \\Delta L_{\\text{couture}})$$\n\n$$L_{\\text{mesurée}} \\approx 31{,}416 - (2{,}5 + 1{,}5 + 0{,}5) \\approx 30{,}9 \\text{ à } 31{,}1 \\text{ cm}$$\n\n**Écart typique : 3 à 5 mm.** Cet écart est inévitable et structurel : il traduit le passage d'une géométrie plane ($K=0$) à un volume à double courbure ($K>0$). La couture « consomme » de la longueur pour produire la troisième dimension.\n\n### 5. Erreurs fréquentes\n\n- **Mesurer le bord coupé au lieu de la ligne de piqûre** : on ajouterait alors la marge (1 cm de chaque côté du diamètre, soit $\\pi \\times 1 \\approx 3{,}14$ cm de plus sur l'arc), ce qui fausserait totalement la comparaison.\n- **Tendre le ruban souple** : le tissu étant rembourré (mousse 8 mm), toute tension du ruban écrase la forme et sous-estime la longueur réelle.\n- **Négliger l'épaisseur du tissu** : sur un diamètre plus petit (expérience 10, $D = 14$ cm), la perte relative est plus forte, car le rapport $e/R$ augmente.",
+   "valide": false,
+   "erreurs": "Erreur d'unités dans la formule finale : 31,416 (cm) − (2,5+1,5+0,5) (mm) donne 26,9 si on lit littéralement ; le résultat 30,9–31,1 cm suppose de soustraire 0,45 cm (31,416 − 0,45 = 30,966). Incohérence interne : le §2 annonce une mesure de 31,0–31,3 cm (écart 1–4 mm) alors que le §4 conclut 30,9–31,1 cm (écart 3–5 mm). Parenthèse confuse « 2 × 1 × π » sans rapport avec 2 × π × e. Non vérifiables dans l'extrait : e ≈ 0,4 mm, point de 2,2 mm, tension de fil 3,5.",
+   "controles": [
+    {
+     "expression": "10*3.1416",
+     "valeur": "31,416",
+     "ok": null
+    },
+    {
+     "expression": "2*3.1416*0.4",
+     "valeur": "2,51",
+     "ok": null
+    },
+    {
+     "expression": "31.416-0.45",
+     "valeur": "30,9 à 31,1",
+     "ok": null
+    },
+    {
+     "expression": "3.1416*1",
+     "valeur": "3,14",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Excès de 8 % sur un arc",
+   "corrige": "## Corrigé détaillé\n\n### Étape 1 — Calcul des longueurs d'arc\n\nPour deux demi-cercles de diamètre $D = 20$ cm ($R = 10$ cm) :\n\n- **Arc de référence (petit arc)** : $L_1 = \\pi \\times 10 \\approx 31{,}4$ cm.\n- **Arc avec excès de 8 %** : $L_2 = 31{,}4 \\times 1{,}08 \\approx 33{,}9$ cm.\n- **Différence (excès à résorber)** : $\\Delta L = L_2 - L_1 \\approx 2{,}5$ cm.\n\n### Étape 2 — Méthode de traçage de l'arc allongé\n\nDeux options géométriques sont possibles pour obtenir un arc de $33{,}9$ cm :\n\n- **Option A — Augmenter le rayon.** Pour un demi-cercle ($\\theta = \\pi$ rad), le nouveau rayon doit valoir :\n$$R' = \\frac{L_2}{\\pi} \\approx \\frac{33{,}9}{\\pi} \\approx 10{,}8 \\text{ cm}$$\nsoit un diamètre $D' \\approx 21{,}6$ cm. La pièce garde sa forme de demi-cercle, mais son bord droit est plus long que celui de l'autre pièce.\n\n- **Option B — Élargir l'angle.** En gardant $R = 10$ cm, l'angle balayé devient :\n$$\\theta = \\frac{L_2}{R} = \\frac{33{,}9}{10} = 3{,}39 \\text{ rad} \\approx 194°$$\nLe bord « droit » n'est alors plus un diamètre strict : il forme une corde légèrement plus courte que $20$ cm, et la pièce dépasse le demi-cercle.\n\nL'option A est la plus simple à mettre en œuvre et la plus proche de l'esprit des expériences du chapitre.\n\n### Étape 3 — Assemblage et observations\n\nLorsqu'on coud les deux arcs ensemble en résorbant l'excès du grand arc sur le petit (méthode de l'embu, grand arc placé dessous contre les griffes d'entraînement de la machine, comme indiqué dans la note d'atelier pour l'expérience 12), on observe :\n\n- **La couture d'arc n'est plus au milieu du volume.** Elle se déplace vers le côté du petit arc. C'est exactement le phénomène observé dans l'expérience 12 du chapitre (avec $D_1 = 20$ cm et $D_2 = 16$ cm), mais provoqué ici par un excès de longueur plutôt que par une différence de diamètre.\n\n- **L'excès se place préférentiellement aux pôles et le long de la couture.** Aux extrémités de l'arc, le tissu du grand demi-cercle forme un léger bombement, une « joue » plus convexe que l'autre face. Le volume ressemble à un **galet asymétrique**.\n\n- **La pièce n'est plus symétrique.** Le côté du grand arc (celui qui portait l'excès) bombe davantage ; le côté du petit arc se tend. Le déficit angulaire n'est plus réparti uniformément : il est plus marqué côté petit arc, qui devient plus rigide.\n\n- **La couture d'arc est décalée** : si l'on pose la pièce sur sa tranche, la ligne de couture n'est plus à mi-hauteur mais plus proche de la face tendue (côté petit arc).\n\n### Étape 4 — Croquis attendu\n\nLe croquis doit comporter deux vues :\n\n- **Vue de profil** : montrer deux faces de courbure différente, avec la couture d'arc clairement décalée vers le bas (côté petit arc), et une épaisseur maximale légèrement supérieure à celle de l'expérience 9 ($> 3{,}5$ cm) du côté du grand arc.\n- **Vue de dessus** : montrer l'asymétrie du bombement, avec une face plus convexe que l'autre.\n\nLégendes indispensables : position de la couture d'arc, sens du décalage, indication « côté excès » et « côté tendu ».\n\n### Interprétation géométrique\n\nL'excès de 8 % introduit un surplus de matière qui ne peut pas être aplati. Le tissu excédentaire se répartit en courbure positive supplémentaire du côté du grand arc, tandis que le petit arc, plus contraint, concentre le déficit angulaire. C'est le même principe que l'expérience 12, où le petit demi-cercle ($D_2 = 16$ cm, $R = 8$ cm) a une courbure de référence $K = 1/8^2 \\approx 0{,}0156$ cm⁻¹ plus forte que le grand ($K = 1/10^2 = 0{,}01$ cm⁻¹).\n\n### Critères d'une bonne réponse\n\n- Description précise de l'asymétrie et du décalage de la couture.\n- Croquis légendé avec les deux vues demandées.\n- Lien explicite avec l'expérience 12 et la notion de déficit angulaire non uniforme.\n- Mention de la méthode d'assemblage (embu, grand arc dessous, crans pour répartir l'excès).",
+   "valide": true,
+   "erreurs": "Calculs exacts et raisonnement conforme au chapitre. Réserve mineure : la « note d'atelier » sur l'embu (grand arc sous les griffes d'entraînement) n'apparaît pas dans l'extrait fourni du chapitre (texte tronqué) — à vérifier dans la version complète.",
+   "controles": [
+    {
+     "expression": "31.4*1.08",
+     "valeur": "33.9",
+     "ok": true,
+     "calcule": "33.912"
+    },
+    {
+     "expression": "33.9/3.1416",
+     "valeur": "10.8",
+     "ok": true,
+     "calcule": "10.7907"
+    },
+    {
+     "expression": "33.9/10*180/3.1416",
+     "valeur": "194",
+     "ok": true,
+     "calcule": "194.232"
+    },
+    {
+     "expression": "1/64",
+     "valeur": "0.0156",
+     "ok": true,
+     "calcule": "0.015625"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Prompt de la forme au repos (expérience 11)",
+   "corrige": "## Corrigé détaillé\n\n### 1. Rappel des caractéristiques de l'expérience 11\n\nD'après le chapitre :\n- Deux demi-cercles identiques de diamètre $D = 26$ cm.\n- Fermeture du diamètre par un **pli plat de 1,5 cm**, surpiqué à **2 mm** du bord.\n- Toile de coton moyenne, 220 g/m², écru.\n- Forme au repos : **coussin à arête**, avec une ligne de flexion nette le long du diamètre ; double courbure douce et étalée.\n- Épaisseur au centre : environ 4,5 cm (valeur du tableau-synthèse du chapitre).\n- Courbure maximale : $1/13^2 \\approx 0{,}006$ cm⁻¹.\n\n### 2. Prompt modèle (5 phrases)\n\n> Vue de trois quarts en légère contre-plongée d'un coussin de coton écru à double courbure, posé sur une table d'atelier en bois clair, mesurant environ 26 cm de long pour une épaisseur de 4,5 cm au centre, soit près de 87 % de la longueur d'une règle graduée de 30 cm disposée à côté pour l'échelle. Une couture apparente court le long de l'arc qui borde la pièce, tandis qu'un pli plat surpiqué à 2 mm du bord ferme le diamètre et forme une arête vive traversant tout le volume. La lumière latérale et douce, venant de la gauche, modèle la double courbure et révèle le sombre sillon du pli de fermeture ainsi que le léger bombement des deux faces. Le tissu, un coton moyen de 220 g/m², présente un grain visible et une teinte écrue naturelle, sans aucun motif. L'arrière-plan, flou mais lisible, laisse deviner le plateau en bois clair de la table d'atelier, sans autre objet que la règle et la pièce.\n\n### 3. Critères d'une bonne réponse\n\nUn prompt réussi doit contenir, dans un ordre logique et en 3 à 5 phrases :\n\n| Élément attendu | Valeur / précision |\n|---|---|\n| Cadrage | Vue de trois quarts + légère contre-plongée |\n| Échelle | Règle de 30 cm ; la pièce (26 cm) en occupe $26/30 \\approx 86{,}7 \\%$, soit **près de 87 %** (et non « les deux tiers » qui correspondraient à 67 %) |\n| Matière | Coton écru, 220 g/m², couture d'arc apparente, pli surpiqué à 2 mm |\n| Lumière | Latérale, douce, révélant le pli du diamètre et la double courbure |\n| Arrière-plan | Table d'atelier en bois clair, neutre |\n| Forme | Coussin à arête, épaisseur ≈ 4,5 cm, double courbure douce |\n\n### 4. Points de vigilance\n\n- **Ne pas mentionner de « crans visibles le long de la courbe »** : les crans sont taillés dans la marge de couture, à l'intérieur du volume retourné ; ils sont donc invisibles une fois la pièce assemblée.\n- **Ne pas inventer d'épaisseur** : la valeur 4,5 cm figure explicitement dans le tableau-synthèse du chapitre pour l'expérience 11 ; toute autre valeur serait une invention.\n- **Ne pas confondre avec l'expérience 9** (boule aplatie, couture totale) ni l'expérience 10 (calotte double, diamètre ouvert).\n- **Préciser le surpiquage à 2 mm** : c'est un détail distinctif de l'expérience 11 par rapport aux trois autres.\n- **Proportion correcte** : 26 cm sur une règle de 30 cm représente bien $\\frac{26}{30} \\times 100 \\approx 86{,}7 \\%$, et non $\\frac{2}{3} \\approx 66{,}7 \\%$.",
+   "valide": true,
+   "erreurs": "Coquille d'unité dans le rappel : K = 1/13² ≈ 0,006 s'exprime en cm⁻², pas en cm⁻¹ (sans impact sur le prompt lui-même). L'épaisseur 4,5 cm est attribuée à un « tableau-synthèse » situé hors de l'extrait fourni : non vérifiable ici, mais cohérente avec 3,5 cm pour D = 20 cm. Le reste est exact et conforme au chapitre (pli 1,5 cm, surpiqué à 2 mm, coton 220 g/m², coussin à arête).",
+   "controles": [
+    {
+     "expression": "26/30*100",
+     "valeur": "86,7",
+     "ok": null
+    },
+    {
+     "expression": "1/(13*13)",
+     "valeur": "0,006",
+     "ok": null
+    },
+    {
+     "expression": "26/2",
+     "valeur": "13",
+     "ok": true,
+     "calcule": "13"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Trois causes de déchirure et leur renfort (expérience 9)",
+   "corrige": "## Corrigé détaillé\n\n### 1. Cadre de l'exercice\n\nL'expérience 9 met en jeu :\n- Deux demi-cercles de $D = 20$ cm, toile de coton 220 g/m².\n- Couture d'arc à 1 cm du bord, crans tous les 1,5 cm.\n- Fermeture totale du diamètre par couture droite.\n- Rembourrage : disque de mousse polyuréthane, densité 25 kg/m³, épaisseur 8 mm, diamètre $D - 2 = 18$ cm.\n- Forme au repos : boule aplatie, épaisseur ≈ 3,5 cm au centre.\n\nLe chapitre identifie **trois points de tension maximale** : les pôles de la couture d'arc, le milieu du diamètre, et la transition arc/diamètre. C'est sur ces trois points que portent les causes de déchirure.\n\n### 2. Cause n°1 — Déchirure au pôle (exemple donné)\n\n**Cause.** Aux deux pôles (jonctions des extrémités de l'arc et du diamètre), le tissu est tiré dans deux directions à la fois. La mousse, en poussant vers l'extérieur, accentue la contrainte. Le déficit angulaire y concentre une courbure positive, et le coton 220 g/m², s'il est affaibli par les crans trop profonds, cède.\n\n**Renfort.** Insérer, en sandwich dans la marge de couture du pôle, une **pastille circulaire de 2 cm de diamètre** taillée dans le même coton ou dans une toile plus dense. Cette pastille est prise dans la couture d'arc et dans la couture du diamètre ; elle répartit la contrainte sur une surface plus grande et protège la zone cranée.\n\n### 3. Cause n°2 — Éclatement de la couture du diamètre sous la pression de la mousse\n\n**Cause.** Le milieu du diamètre est la zone de plus grande courbure perpendiculaire. La mousse (8 mm d'épaisseur, donc dans la limite des 10 mm recommandés par le chapitre) y exerce une pression directe et continue contre la couture droite de fermeture. Lors de la manipulation (retournement, pression de la paume lors du relevé sous contrainte à ≈ 2 kg), la couture peut s'entrouvrir, puis céder fil par fil.\n\n**Renfort.** Appliquer à l'intérieur de la pièce, avant fermeture définitive, une **bande de renfort en droit-fil de 3 cm de large et 18 cm de long**, taillée dans le même coton. Cette bande est posée à cheval sur la ligne de couture du diamètre, épinglée, puis piquée à 2 mm de chaque côté de la couture existante (deux surpiqûres parallèles). La bande reprend l'effort de traction et double la résistance de l'assemblage. Réalisable à la machine domestique avec une aiguille universelle 80/12 et un point droit de 2,2 mm, conformément aux réglages de la note d'atelier du chapitre.\n\n### 4. Cause n°3 — Déchirure à la transition arc/diamètre (points anguleux)\n\n**Cause.** Aux deux extrémités du bord droit, la courbure passe brutalement de celle de l'arc ($R = 10$ cm) à celle, nulle, du bord droit. Cette rupture géométrique concentre la contrainte lors du retournement — opération délicate pour une forme totalement close. C'est précisément à ces points que se produit l'erreur fréquente signalée dans le chapitre : « Retourner la pièce par une ouverture trop petite → déformation des pôles, fils tirés. » Le tissu, tiré en biais, s'érafle ou se fend à la jonction.\n\n**Renfort.** Deux solutions complémentaires, réalisables à la machine domestique :\n\n- **a) Cranage renforcé.** Aux deux extrémités du diamètre, ajouter un cran supplémentaire en V (et non perpendiculaire) dans la marge, pour libérer la rotation du tissu au point anguleux. Ce cran en V retire un petit triangle de marge et évite que le tissu ne tire.\n- **b) Pastille triangulaire de renfort.** Avant l'assemblage, coudre en sandwich, à chaque angle de jonction, un petit **triangle de coton de 1,5 cm de côté**, pris dans les deux coutures (arc et diamètre). Ce triangle joue le rôle d'un gousset miniature : il absorbe la contrainte de cisaillement au point où les deux coutures se croisent.\n\n### 5. Synthèse des trois renforts\n\n| Point de tension | Cause de déchirure | Renfort proposé |\n|---|---|---|\n| Pôles de l'arc | Double traction + pression de la mousse | Pastille circulaire ∅ 2 cm en sandwich |\n| Milieu du diamètre | Pression directe de la mousse sur couture droite | Bande droit-fil 3 × 18 cm, surpiquée à 2 mm |\n| Transition arc/diamètre | Rupture de courbure, cisaillement au retournement | Cran en V + triangle de renfort 1,5 cm en sandwich |\n\n### 6. Erreurs fréquentes à éviter\n\n- **Proposer un renfort par colle ou thermocollant** : le chapitre travaille uniquement à la machine domestique, avec des renforts cousus. Le thermocollant n'est pas mentionné et ne résoudrait pas une contrainte mécanique de cisaillement.\n- **Proposer une mousse plus fine** : ce n'est pas un renfort, c'est une réduction du problème. L'exercice demande de conserver la mousse de 8 mm et de renforcer la pièce.\n- **Confondre renfort et correction de patron** : ajouter de la marge de couture ne renforce pas la pièce, cela déplace seulement la ligne de piqûre.\n- **Oublier l'épaisseur de mousse** : la valeur 8 mm est inférieure au seuil critique de 10 mm fixé par le chapitre ; aucun des renforts ne doit donc viser à compenser un rembourrage excessif.",
+   "valide": false,
+   "erreurs": "Mesure inventée : « pression de la paume lors du relevé sous contrainte à ≈ 2 kg », absente du chapitre et sans source. Non vérifiables dans l'extrait : citation de l'erreur fréquente sur le retour par ouverture trop petite, aiguille 80/12, point de 2,2 mm, tension de fil 3,5. Le reste est exact et cohérent : trois points de tension repris tels quels du chapitre, mousse D−2 = 18 cm, seuil des 10 mm, renforts tous réalisables à la machine domestique, pédagogie satisfaisante.",
+   "controles": [
+    {
+     "expression": "20-2",
+     "valeur": "18",
+     "ok": true,
+     "calcule": "18"
+    }
+   ]
+  }
+ ]
+}

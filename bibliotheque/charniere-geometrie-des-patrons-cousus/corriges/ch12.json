@@ -1,0 +1,126 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calcul du rayon",
+   "corrige": "**Objectif** : déterminer le rayon de coupe du disque pour obtenir une circonférence de couture (ligne de piqûre) de 620 mm, avec une marge de couture de 10 mm.\n\n**Étape 1 – Identifier la circonférence utile.**\nLa circonférence utile est celle qui sera effectivement assemblée au rectangle, mesurée sur la ligne de couture. L'énoncé impose :\n$$C_{\\text{utile}} = 620\\ \\text{mm}.$$\n\n**Étape 2 – Calculer le rayon utile.**\nLa relation fondamentale du chapitre est $C = 2\\pi r$. On isole $r$ :\n$$r_{\\text{utile}} = \\frac{C_{\\text{utile}}}{2\\pi} = \\frac{620}{2\\pi} \\approx \\frac{620}{6{,}2832} \\approx 98{,}68\\ \\text{mm}.$$\nOn retient $r_{\\text{utile}} \\approx 98{,}7\\ \\text{mm}$ (arrondi au dixième, cohérent avec la précision du mètre ruban).\n\n**Étape 3 – Ajouter la marge de couture.**\nLe chapitre précise systématiquement une marge de 10 mm tout autour du disque. Le rayon de coupe est donc :\n$$r_{\\text{coupe}} = r_{\\text{utile}} + 10\\ \\text{mm} \\approx 98{,}7 + 10 = 108{,}7\\ \\text{mm}.$$\nLe diamètre de coupe correspondant est $D_{\\text{coupe}} = 2 \\times 108{,}7 \\approx 217{,}4\\ \\text{mm}$.\n\n**Étape 4 – Vérification expérimentale.**\nUne fois le disque coupé, on pose un mètre ruban souple sur la ligne située à 10 mm du bord (c'est-à-dire à $r_{\\text{utile}}$ du centre) et on lit le périmètre. Théoriquement, on doit retrouver exactement :\n$$C_{\\text{mesurée}} = 2\\pi \\times r_{\\text{utile}} = 2\\pi \\times 98{,}7 \\approx 620\\ \\text{mm}.$$\n\n**Écart attendu.**\n- Si la coupe est soignée (ciseaux cranteurs ou rotary cutter guidé), l'écart doit rester inférieur à $\\pm 1\\ \\text{mm}$.\n- Un écart supérieur à 2 mm est significatif : le chapitre rappelle qu'« un écart de deux millimètres se voit, se sent sous les doigts, et produit soit un léger embu, soit une tension qui déforme le cercle ».\n- Sources d'erreur fréquentes : épaisseur du trait de craie, tissu qui glisse sous la règle, déformation du disque lors de la manipulation.\n\n**Résultat final** :\n$$\\boxed{r_{\\text{coupe}} \\approx 108{,}7\\ \\text{mm}\\quad (D_{\\text{coupe}} \\approx 217{,}4\\ \\text{mm}).}$$",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "620/(2*3,14159265)",
+     "valeur": "98,68",
+     "ok": null
+    },
+    {
+     "expression": "98,7+10",
+     "valeur": "108,7",
+     "ok": null
+    },
+    {
+     "expression": "2*108,7",
+     "valeur": "217,4",
+     "ok": null
+    },
+    {
+     "expression": "2*3,14159265*98,7",
+     "valeur": "≈620",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Prédiction de l'embu",
+   "corrige": "**Données de l'erreur.**\nLe disque est coupé avec un diamètre supérieur de 20 mm à la valeur prévue, soit un rayon excédentaire de $\\Delta r = +10\\ \\text{mm}$. L'excès de circonférence sur la ligne de couture vaut :\n$$\\Delta C = 2\\pi \\times \\Delta r = 2\\pi \\times 10 \\approx 62{,}83\\ \\text{mm} \\approx 63\\ \\text{mm}.$$\n\n**Prédiction : embu localisé plutôt que fronce régulière.**\nAvec 4 crans cardinaux (0°, 90°, 180°, 270°), l'excès de 63 mm se répartit en 4 quartiers, soit environ $63/4 \\approx 15{,}7\\ \\text{mm}$ d'excès par quartier. Or, entre deux crans, le bord du disque reste un arc de cercle rigide : on ne peut pas « absorber » 15 mm d'excès sur une longueur d'arc de $\\approx 141\\ \\text{mm}$ (un quart de la circonférence utile de 565 mm) sans former des godets. La prédiction est donc :\n- un **godaillage/embu localisé entre les crans**, car le tissu du disque, en excès, ne trouve pas à se loger dans la couture droite du rectangle ;\n- pas de fronce régulière, car la fronce suppose un serrage continu (fil de fronce), ce qui n'est pas le cas ici : la couture est une liaison linéaire annulaire à longueur fixe.\n\nLe chapitre le formule clairement : « Quand le disque est trop grand, le tissu du disque est en excès : il faut l'écraser en fronce pour le faire tenir dans la circonférence du rectangle. » Mais sans fil de fronce, cet « écrasement » se traduit par des plis radiaux localisés entre les crans.\n\n**Vérification expérimentale attendue.**\nÀ l'assemblage, on observera :\n- 4 zones lisses (au niveau des crans, là où l'épinglage a forcé l'alignement) ;\n- 4 zones godaillées entre les crans, avec de petits plis rayonnants partant de la couture vers l'extérieur du disque ;\n- le fond du cylindre sera légèrement bombé de manière irrégulière.\n\n**Comparaison avec un disque 10 mm trop petit.**\nSi le rayon est cette fois $\\Delta r = -10\\ \\text{mm}$, le déficit de circonférence est le même en valeur absolue ($\\approx 63\\ \\text{mm}$), mais le mécanchange de mécanisme :\n- c'est **le rectangle qui est en excès** par rapport au disque ;\n- l'excès se traduit par des **plis verticaux le long de la paroi du cylindre**, et non par des godets radiaux sur le fond ;\n- la couture tire le disque vers le haut et déforme le cercle en polygone.\n\n**La tension n'est donc pas symétrique.** Le chapitre le souligne : « Il faut distinguer ici deux situations qui se ressemblent visuellement mais qui relèvent de mécanismes différents. » Les deux défauts ont la même amplitude géométrique (63 mm) mais des manifestations morphologiques distinctes :\n- disque trop grand → godaillage radial sur le fond (excès de courbure) ;\n- disque trop petit → plis verticaux sur la paroi (excès de longueur linéaire).\n\n**Critères d'une bonne réponse.**\n- Calcul correct de $\\Delta C = 2\\pi\\times 10 \\approx 63\\ \\text{mm}$.\n- Prédiction argumentée par la répartition des crans (4 quartiers, excès par quartier).\n- Distinction claire des deux mécanismes (disque en excès vs rectangle en excès).\n- Conclusion explicite sur l'asymétrie des tensions : la liaison annulaire n'est pas symétrique par échange des rôles des deux pièces.",
+   "valide": true,
+   "erreurs": "Coquille : « mécanchange de mécanisme » → « changement de mécanisme ». Tolérance de coupe non issue du chapitre mais présentée comme pratique d'atelier.",
+   "controles": [
+    {
+     "expression": "2*3,14159265*10",
+     "valeur": "62,83",
+     "ok": null
+    },
+    {
+     "expression": "62,83/4",
+     "valeur": "15,7",
+     "ok": null
+    },
+    {
+     "expression": "565/4",
+     "valeur": "141",
+     "ok": true,
+     "calcule": "141.25"
+    },
+    {
+     "expression": "2*3,14159265*90",
+     "valeur": "565",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Contours en coordonnées",
+   "corrige": "**Données.**\nExpérience 13 : disque de diamètre 200 mm, ligne de couture à $r = 90\\ \\text{mm}$ (rayon utile = rayon de coupe 100 mm − marge 10 mm). On cherche les coordonnées de 12 points régulièrement espacés, soit un pas angulaire de $\\Delta\\theta = 360°/12 = 30°$.\n\n**Formules.**\n$$x(\\theta) = r\\cos\\theta,\\qquad y(\\theta) = r\\sin\\theta,\\qquad r = 90\\ \\text{mm}.$$\n\n**Valeurs de référence.**\nOn utilise $\\cos 30° = \\frac{\\sqrt{3}}{2} \\approx 0{,}8660$, $\\sin 30° = \\frac{1}{2} = 0{,}5$. Donc :\n$$90\\cos 30° = 90 \\times \\frac{\\sqrt{3}}{2} = 45\\sqrt{3} \\approx 77{,}94\\ \\text{mm},\\qquad 90\\sin 30° = 45\\ \\text{mm}.$$\n\n**Tableau des 12 points** (arrondi au centième de millimètre) :\n\n| $\\theta$ (°) | $x$ (mm) | $y$ (mm) |\n|---:|---:|---:|\n| 0 | 90,00 | 0,00 |\n| 30 | 77,94 | 45,00 |\n| 60 | 45,00 | 77,94 |\n| 90 | 0,00 | 90,00 |\n| 120 | −45,00 | 77,94 |\n| 150 | −77,94 | 45,00 |\n| 180 | −90,00 | 0,00 |\n| 210 | −77,94 | −45,00 |\n| 240 | −45,00 | −77,94 |\n| 270 | 0,00 | −90,00 |\n| 300 | 45,00 | −77,94 |\n| 330 | 77,94 | −45,00 |\n\n**Vérifications rapides (ordre de grandeur et cas limites).**\n- Aux angles cardinaux (0°, 90°, 180°, 270°), on retrouve bien $(\\pm r, 0)$ et $(0, \\pm r)$ : cohérent avec la définition des 4 crans cardinaux du chapitre.\n- La symétrie est respectée : $x(\\theta) = x(-\\theta)$ et $y(\\theta) = -y(-\\theta)$.\n- Le module de chaque point vaut $\\sqrt{x^2 + y^2} = r = 90\\ \\text{mm}$ (vérifiable par exemple pour $\\theta = 30°$ : $77{,}94^2 + 45^2 \\approx 6075 + 2025 = 8100 = 90^2$).\n\n**Usage en atelier.**\n- Les 4 lignes correspondant à 0°, 90°, 180°, 270° donnent les positions des **crans cardinaux** sur le gabarit.\n- Les 8 points intermédiaires servent de **crans secondaires** (le chapitre prévoit 4 crans principaux + 12 crans intermédiaires pour un crantage tous les 10 mm ; ici, on dispose de 8 crans secondaires espacés de 30°, suffisants pour guider l'épinglage avant d'ajouter les crans de marge).\n- Ce tableau permet de tracer la circonférence par points sur un papier-carton, puis de la reporter sur le tissu avec une précision supérieure au compas pour les grands rayons.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "360/12",
+     "valeur": "30",
+     "ok": true,
+     "calcule": "30"
+    },
+    {
+     "expression": "90*0,8660254",
+     "valeur": "77,94",
+     "ok": null
+    },
+    {
+     "expression": "90*0,5",
+     "valeur": "45",
+     "ok": null
+    },
+    {
+     "expression": "77,94*77,94+45*45",
+     "valeur": "8100",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Prompt d'étape de couture circulaire",
+   "corrige": "**Exemple de réponse modèle (5 phrases à l'impératif, conforme aux consignes du chapitre).**\n\n> 1. Épingle le disque à l'intérieur de l'anneau, endroit contre endroit, en alignant d'abord les quatre crans cardinaux (0°, 90°, 180°, 270°) puis en répartissant uniformément la circonférence entre eux.\n> 2. Couds au point droit, longueur 2,5 mm, dans le sens anti-horaire, sans lever le pied, en laissant la main gauche guider le tissu vers l'aiguille.\n> 3. Maintiens en permanence les marges de couture couchées vers le rectangle, du même côté, pour éviter tout basculement sous le pied-de-biche.\n> 4. Vérifie que la couture se referme exactement sur le premier point, sans chevauchement ni trou, puis arrête par trois points arrière.\n> 5. Cranter la marge du disque tous les 10 mm sur 5 mm de profondeur, sans atteindre la ligne de couture, puis retourne l'ouvrage et presse le fond au fer.\n\n**Critères d'une bonne réponse.**\n- **Nombre de phrases** : 5 maximum, toutes à l'impératif (consigne opérationnelle directe).\n- **Couverture des 5 points obligatoires** :\n  1. *Repérage des quatre crans* : mention explicite des crans cardinaux (0°, 90°, 180°, 270°) et de leur alignement.\n  2. *Sens de couture* : anti-horaire pour un droitier (justification du chapitre : la main gauche guide, la droite reste libre).\n  3. *Longueur de point* : 2,5 mm (valeur nominale du chapitre pour le sergé de coton standard ; 3 mm admis uniquement pour tissus épais/enduits, ce qui n'est pas le cas ici).\n  4. *Gestion des marges* : couchées vers le rectangle (et non vers le disque), car c'est la paroi cylindrique qui doit prolonger le fond sans rupture.\n  5. *Crantage final* : tous les 10 mm, profondeur 5 mm, sans entailler la ligne de couture (valeurs exactes du chapitre pour un rayon utile de 90 mm).\n- **Précision technique** : présence d'éléments concrets (arrêt de couture, pied-de-biche, épinglage endroit contre endroit).\n- **Affichage** : la consigne doit être lisible d'un coup d'œil au-dessus de la machine — phrases courtes, verbes d'action en tête.\n- **Exclusion** : aucune mention de marque, d'outil d'IA ou de référence externe ; uniquement le vocabulaire de l'atelier tel que défini dans le chapitre (liaison linéaire annulaire, crans cardinaux, crantage, marge de 10 mm).",
+   "valide": true,
+   "erreurs": "Mineurs : le chapitre impose seulement que les marges restent « couchées du même côté » (le choix rectangle est licite selon l'énoncé, mais la justification ajoutée n'est pas dans le chapitre) ; les trois points d'arrêt arrière et l'anti-horaire non conditionné au droitier relèvent de l'atelier, pas du texte.",
+   "controles": [
+    {
+     "expression": "360/4",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90"
+    },
+    {
+     "expression": "90*2",
+     "valeur": "180",
+     "ok": true,
+     "calcule": "180"
+    },
+    {
+     "expression": "90*3",
+     "valeur": "270",
+     "ok": true,
+     "calcule": "270"
+    },
+    {
+     "expression": "4+1",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    }
+   ]
+  }
+ ]
+}
