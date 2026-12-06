@@ -1,0 +1,15 @@
+{
+ "id": "E012",
+ "chapitre": 2,
+ "nature": "Proposition",
+ "titre": "2.23",
+ "enonce": "Si $G_0, \\ldots, G_k$ sont les graphes successifs, le nombre de nœuds alloués vérifie $|G_{i+1}| \\le |G_i| + |P|_d \\le 2|G_i|$, donc $|G_k| \\le 2^k |G_0|$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": false,
+ "ecarts": "Le théorème ne modélise pas réellement les graphes successifs d'une réduction avec partage. L'hypothèse h_step, avec ∃ p ≤ |G_i| et |G_{i+1}| ≤ |G_i| + p, est essentiellement équivalente à |G_{i+1}| ≤ 2|G_i| : elle suppose donc déjà la borne locale que l'énoncé du livre établit pour une étape de réduction. De plus, G est une suite arbitraire de SharedGraph réduits à un entier, sans relation de réduction, sans motif P sous-graphe de G_i et sans lien avec l'allocation d'une copie du corps. Le Lean ne prouve que l'induction arithmétique à partir de la borne par pas, pas la proposition sur les graphes de réduction ; il est à la fois plus général sur les objets et conditionnel à l'ingrédient clé de l'énoncé.",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:60:2: error: Type mismatch\n  Nat.le_add_right ?m.12 ?m.13\nhas type\n  ?m.12 ≤ ?m.12 + ?m.13\nbut is expected to have type\n  s.G_in.size + s.motif.bodySize ≤ s.G_in.size + s.motif.dagSize\nFichier.lean:83:10: error: `Seq` has already been declared\nFichier.lean:97:20: error: type expected, got\n  (Seq : (Type ?u.3 → Type ?u.2) → Type (max (?u.3 + 1) ?u.2))\nFichier.lean:116:32: error: unexpected token ':'; expected command\n",
+ "hypotheses_ajoutees": "Définitions locales : SharedGraph (structure nodeCount), MotifRedex (corps+argument), Step (allocation copie corps + partage argument), et séquence de steps. Aucune hypothèse n'impose |G_{i+1}| ≤ 2|G_i| ni la conclusion."
+}

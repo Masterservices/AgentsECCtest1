@@ -1,0 +1,15 @@
+{
+ "id": "E047",
+ "chapitre": 9,
+ "nature": "Proposition",
+ "titre": "9.1 (Porte ET à $k$ entrées,",
+ "enonce": "La fonction $\\text{ET}_k(x_1, \\ldots, x_k) = x_1 \\wedge x_2 \\wedge \\ldots \\wedge x_k$ est réalisable par un neurone à seuil avec $w_i = 1$ pour tout $i$ et $\\theta = k$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:47:52: error: unexpected token 'in'; expected ','\nFichier.lean:45:12: error: Unexpected syntax\n  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)\nFichier.lean:38:58: error: unsolved goals\nk : ℕ\nw : Fin k → ℤ := fun x => 1\nθ : ℤ := ↑k\nx : Fin k → Bool\nh_ge : (∑ i, if x i = true then 1 else 0) ≥ ↑k\ni : Fin k\nh_eq : (∑ j, if x j = true then 1 else 0) = ↑k\nh_ne : ¬(if x i = true then 1 else 0) = 1\nh_lt_1 : (if x i = true then 1 else 0) < 1\nh_sum_lt : (∑ j, if x j = true then 1 else 0) < ↑k\n⊢ False\nFichier.lean:28:6: error: unsolved goals\ncase mp\nk : ℕ\nw : Fin k → ℤ := fun x => 1\nθ : ℤ := ↑k\nx : Fin k → Bool\nh_ge : (∑ i, if x i = true then 1 else 0) ≥ ↑k\ni : Fin k\nh_eq : (∑ j, if x j = true then 1 else 0) = ↑k\nh_term : (if x i = true then 1 else 0) = 1\n⊢ x i = true\nFichier.lean:26:97: error: unsolved goals\ncase mpr\nk : ℕ\nw : Fin k → ℤ := ⋯\nθ : ℤ := ⋯\nx : Fin k → Bool\n⊢ (∀ (i : Fin k), x i = true) → (∑ i, if x i = true then 1 else 0) ≥ ↑k\nFichier.lean:23:2: error: unsolved goals\ncase left\nk : ℕ\nw : Fin k → ℤ := fun x => 1\nθ : ℤ := ↑k\nx : Fin k → Bool\nh_iff : (∑ i, if x i = true then 1 else 0) ≥ ↑k ↔ ∀ (i : Fin k), x i = true\n⊢ decide ((∑ x_1, if x x_1 = true then 1 else 0) ≥ ↑k) = decide (∀ (i : Fin k), x i = true)\nFichier.lean:20:47: error: unsolved goals\ncase right\nk : ℕ\nw : Fin k → ℤ := ⋯\nθ : ℤ := ⋯\n⊢ ∀ (i : Fin k), w i ∈ {-1, 0, 1}\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. Les définitions du neurone à seuil et de la fonction ET sont des modélisations directes et fidèles des concepts décrits dans le livre."
+}

@@ -1,0 +1,15 @@
+{
+ "id": "E001",
+ "chapitre": 2,
+ "nature": "Théorème",
+ "titre": "2.5 (Unicité du type",
+ "enonce": "Si $\\Gamma \\vdash M : A$ et $\\Gamma \\vdash M : B$, alors $A = B$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:107:6: error: No goals to be solved\nFichier.lean:116:38: error: Application type mismatch: The argument\n  (x, C) :: Γ\nhas type\n  List (String × Ty)\nof sort `Type` but is expected to have type\n  HasType ?m.402 P ?m.403\nof sort `Prop` in the application\n  ih ((x, C) :: Γ)\nFichier.lean:124:20: error: Application type mismatch: The argument\n  Γ\nhas type\n  Ctx\nof sort `Type` but is expected to have type\n  HasType ?m.621 P ?m.622\nof sort `Prop` in the application\n  ihP Γ\n",
+ "hypotheses_ajoutees": "Aucune. L'hypothèse du livre « les variables sont distinctes dans Γ » est satisfaite par construction via la fonction `lookup` déterministe (shadowing : première occurrence)."
+}

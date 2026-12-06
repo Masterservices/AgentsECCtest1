@@ -1,0 +1,15 @@
+{
+ "id": "E009",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.24",
+ "enonce": "$\\mathrm{sd}(M[x:=N]) \\leq \\mathrm{sd}(M) + \\mathrm{sd}(N)$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "Aucun écart substantiel : la représentation locally nameless est standard et rend l'α-équivalence égale à l'égalité syntaxique ; subst, subterms et sd correspondent au lemme du livre.",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:15:2: error: unexpected token '}'; expected command\nFichier.lean:46:2: error: unexpected token '}'; expected command\nFichier.lean:56:58: error: unsolved goals\nN : Term\nx y : ℕ\nT : Term\nhxy : ¬y = x\nh : T ∈ subterms (Term.fvar y)\n⊢ T = Term.fvar y\nFichier.lean:59:56: error: Application type mismatch: The argument\n  h\nhas type\n  T ∈ subterms (Term.bvar n)\nbut is expected to have type\n  T = subst x N (Term.bvar n)\nin the application\n  ⟨Finset.mem_singleton.mpr rfl, h⟩\nFichier.lean:56:79: warning: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [subst, hxy]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:75:32: warning: This simp argument is unused:\n  Finset.mem_union\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [subst, subterms, Finset.mem_insert] at h\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:89:6: error: Tactic `left` failed: target is not an inductive datatype\n\ncase inl\nM N : Term\nx : ℕ\nP : Term\nhP : P ∈ subterms M\nhT : subst x N P ∈ subterms (subst x N M)\n⊢ subst x N P ∈ Finset.image (subst x N) (subterms M) ∪ subterms N\nFichier.lean:90:6: error: Tactic `right` failed: target is not an inductive datatype\n\ncase inr\nM N : Term\nx : ℕ\nT : Term\nhT : T ∈ subterms (subst x N M)\nhP : T ∈ subterms N\n⊢ T ∈ Finset.image (subst x N) (subterms M) ∪ subterms N\nFichier.lean:96:69: error: Type mismatch\n  Finset.card_union_le\nhas type\n  ∀ (s t : Finset ?m.93), (s ∪ t).card ≤ s.card + t.card\nbut is expected to have type\n  (Finset.image (subst x N) (subterms M) ∪ subterms N).card ≤\n    (Finset.image (subst x N) (subterms M)).card + (subterms N).card\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée hors des définitions du lambda-calcul (Term, subst, subterms, sd). Représentation locally nameless : l'α-équivalence est l'égalité syntaxique, ce qui est fidèle au livre modulo choix de représentation."
+}

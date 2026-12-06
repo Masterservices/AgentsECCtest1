@@ -1,0 +1,15 @@
+{
+ "id": "E023",
+ "chapitre": 7,
+ "nature": "Lemme",
+ "titre": "7.11",
+ "enonce": "Pour $\\mu \\ge 2$ et tout $x$, $\\min_z Q_C(x,z) = P_C(x)$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "Le théorème énonce bien min_{z∈{0,1}} Q_C(x,z) = P_C(x) pour tout x et μ ≥ 2 : existence d'un z réalisant l'égalité (z = v₁v₂) et minoration Q_C ≥ P_C pour tout autre z. La restriction des littéraux et de z à {0,1} et le traitement de P_C comme constante entière arbitraire correspondent aux hypothèses déclarées (littéraux booléens, pénalité Q_C = P_C + terme de degré ≤ 2 + μ·indicateur), et restent une modélisation honnête du même objet ; aucune conclusion n'est supposée par une hypothèse cachée.",
+ "essais": 1,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "",
+ "hypotheses_ajoutees": "Les variables v₁, v₂, v₃ et z prennent des valeurs dans {0, 1} (littéraux booléens). Le produit (v₁v₂ - z)v₃ est minoré par -1 sous cette hypothèse."
+}

@@ -1,0 +1,15 @@
+{
+ "id": "E012",
+ "chapitre": 8,
+ "nature": "Lemme",
+ "titre": "8.3 (la largeur n'est pas un invariant de la fonction,",
+ "enonce": "Considérons $f = x_1 \\wedge \\dots \\wedge x_n$. Le circuit en chaîne $((x_1\\wedge x_2)\\wedge x_3)\\dots$ a une largeur de front au plus $2$ : on place les entrées paresseusement et l'on garde un accumulateur. Le circuit qui calcule deux fois $f$ en parallèle, $g_1 = \\bigwedge_j x_j$ et $g_2 = \\bigwedge_j x_j$, sortie $g_1 \\wedge g_2$, a une taille $O(n)$ lui aussi, mais toute ordering topologique doit placer les $n$ entrées avant la première des deux portes $g_1, g_2$ ; à cet instant l'autre porte reste à placer, donc au moins $n$ fils sont coupés. Largeur $\\ge n$. $\\square$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "réponse illisible : qwen-3.7-max-thinking : pas de réponse",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée hors définitions standard de circuit/DAG et de largeur de front (topoWidth = max du nombre d'arêtes coupées entre les k premiers et le reste). On suppose n ≥ 3 pour éviter les cas dégénérés (le résultat tient aussi pour n ≥ 2)."
+}

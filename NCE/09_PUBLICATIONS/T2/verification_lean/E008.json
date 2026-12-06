@@ -1,0 +1,15 @@
+{
+ "id": "E008",
+ "chapitre": 7,
+ "nature": "Lemme",
+ "titre": "de recollement",
+ "enonce": ": Soient deux mots $x = uv$ et $y = u'v'$ (où $u, u'$ sont les préfixes et $v, v'$ les suffixes). Si la séquence de croisement à la frontière entre $u$ et $v$ pour le mot $x$ est identique à la séquence de croisement à la frontière entre $u'$ et $v'$ pour le mot $y$, alors la machine $M$ accepte le mot hybride $x' = uv'$ si et seulement si elle accepte $x$ et $y$.\n*Idée de la preuve du lemme* : L'état de la machine et le contenu du ruban à gauche de la frontière sont identiques pour $u$ et $u'$. Le premier passage de la frontière se fait dans le même état. La machine va alors explorer la partie droite ($v$ ou $v'$), revenir à la frontière dans un certain état, explorer la partie gauche, etc. Puisque les séquences d'états à la frontière sont identiques, la machine ne peut pas distinguer, du point de vue de la partie gauche, si elle interagit avec $v$ ou avec $v'$. Le calcul sur $uv'$ est donc une alternance valide des calculs sur $uv$ et $u'v'$.",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 0,
+ "modele": "deepseek-v4.1-flash",
+ "derniere_erreur": "Écarté au tri préalable : La notion de séquence de croisement et l'équivalence des calculs sur mot hybride nécessitent la sémantique fine des machines de Turing.",
+ "hypotheses_ajoutees": ""
+}

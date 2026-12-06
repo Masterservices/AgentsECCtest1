@@ -1,0 +1,15 @@
+{
+ "id": "E048",
+ "chapitre": 9,
+ "nature": "Proposition",
+ "titre": "9.2 (Porte OU à $k$ entrées,",
+ "enonce": "La fonction $\\text{OU}_k(x_1, \\ldots, x_k) = x_1 \\vee x_2 \\vee \\ldots \\vee x_k$ est réalisable par un neurone à seuil avec $w_i = 1$ pour tout $i$ et $\\theta = 1$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:23:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nFichier.lean:28:42: error: Tactic `rfl` failed: The left-hand side\n  x i\nis not definitionally equal to the right-hand side\n  true\n\ncase true\nk : ℕ\nx : Fin k → Bool\nh : ∑ i, (if x i = true then 1 else 0) * 1 ≥ 1\nhcontra : ∀ (i : Fin k), x i ≠ true\ni : Fin k\n⊢ x i = true\nFichier.lean:43:6: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.single_le_sum`\n  ?f ?a ≤ ∑ x ∈ ?s, ?f x\nwith the goal\n  (if x i = true then 1 else 0) * 1 ≤ ∑ j, (if x j = true then 1 else 0) * 1\n\nNote: The full type of `@Finset.single_le_sum` is\n  ∀ {ι : Type ?u.94} {N : Type ?u.93} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}\n    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → ∀ {a : ι}, a ∈ s → f a ≤ ∑ x ∈ s, f x\n\nk : ℕ\nx : Fin k → Bool\ni : Fin k\nhi : x i = true\nh₁ : (if x i = true then 1 else 0) * 1 = 1\nh₂ : ∀ (j : Fin k), 0 ≤ (if x j = true then 1 else 0) * 1\n⊢ (if x i = true then 1 else 0) * 1 ≤ ∑ j, (if x j = true then 1 else 0) * 1\n",
+ "hypotheses_ajoutees": "aucune"
+}

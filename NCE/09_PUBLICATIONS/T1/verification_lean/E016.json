@@ -1,0 +1,15 @@
+{
+ "id": "E016",
+ "chapitre": 9,
+ "nature": "Théorème",
+ "titre": "de non-typabilité de l'auto-application",
+ "enonce": "Énoncé :* Le terme $\\lambda x.x\\,x$ n'est pas typable dans le lambda-calcul simplement typé",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:26:33: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nFichier.lean:26:29: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:26:33: warning: Unused tactic linter: `omega` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:95:62: error: Application type mismatch: The argument\n  hv₁\nhas type\n  Γ.extend \"x\" σ₁ \"x\" = some ρ\nbut is expected to have type\n  Γ.extend \"x\" σ₁ \"x\" = some (ρ.arrow σ₂)\nin the application\n  Eq.symm hv₁\nFichier.lean:96:20: error: Type mismatch\n  hv₂\nhas type\n  Γ.extend \"x\" σ₁ \"x\" = some (ρ.arrow σ₂)\nbut is expected to have type\n  Γ.extend \"x\" σ₁ \"x\" = some ρ\n",
+ "hypotheses_ajoutees": "Aucune"
+}

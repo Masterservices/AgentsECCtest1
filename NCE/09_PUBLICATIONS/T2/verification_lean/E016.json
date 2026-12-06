@@ -1,0 +1,15 @@
+{
+ "id": "E016",
+ "chapitre": 11,
+ "nature": "Corollaire",
+ "titre": "1 : $PSPACE = NPSPACE$",
+ "enonce": "Preuve :* Si un langage est dans $NPSPACE$, il est décidé par une machine non-déterministe en espace $s(n) = n^k$ pour un certain $k$. Par le théorème de Savitch, il est décidé par une machine déterministe en espace $O((n^k)^2) = O(n^{2k})$. Puisque $2k$ est encore un entier constant, cet espace est polynomial. Donc $NPSPACE \\subseteq PSPACE$. L'inclusion inverse $PSPACE \\subseteq NPSPACE$ étant triviale (une machine déterministe est un cas particulier de machine non-déterministe), l'égalité est",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 0,
+ "modele": "deepseek-v4.1-flash",
+ "derniere_erreur": "Écarté au tri préalable : L’égalité NPSPACE = PSPACE repose sur le théorème de Savitch et une formalisation complète des machines de Turing et des classes en espace.",
+ "hypotheses_ajoutees": ""
+}

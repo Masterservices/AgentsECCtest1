@@ -1,0 +1,15 @@
+{
+ "id": "E029",
+ "chapitre": 14,
+ "nature": "Théorème",
+ "titre": "de Savitch",
+ "enonce": ": $NPSPACE = PSPACE$ L'intuition derrière cette égalité est profonde. En temps, le non-déterminisme semble offrir un pouvoir exponentiel (c'est tout l'enjeu de la question $P$ contre $NP$). En espace, il n'en est rien. Savitch a montré que toute machine non déterministe utilisant un espace $S(n)$ peut être simulée par une machine déterministe utilisant un espace $O(S(n)^2)$. Puisque le carré d'un polynôme reste un polynôme, la classe $PSPACE$ absorbe parfaitement le non-déterminisme. La preuve repose sur un algorithme de recherche de chemin dans le graphe des configurations par diviser pour régner : pour savoir si on peut passer de la configuration $A$ à la configuration $B$ en $t$ étapes, on cherche une configuration intermédiaire $C$ telle que l'on puisse passer de $A$ à $C$ en $t/2$ étapes, puis de $C$ à $B$ en $t/2$ étapes. La profondeur de la récursion est logarithmique en le nombre total de configurations, et chaque niveau ne stocke que quelques configurations sur le ruban, d'où le coût quadratique en espace.",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 0,
+ "modele": "deepseek-v4.1-flash",
+ "derniere_erreur": "Écarté au tri préalable : Le théorème de Savitch NPSPACE = PSPACE demande une reconstruction complète des configurations, du non-déterminisme et de la complexité en espace.",
+ "hypotheses_ajoutees": ""
+}

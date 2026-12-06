@@ -1,0 +1,15 @@
+{
+ "id": "E001",
+ "chapitre": 1,
+ "nature": "Proposition",
+ "titre": "",
+ "enonce": "Soit $D$ un domaine fini, $f : D \\to \\{0,1\\}$, et $N : D \\to \\mathbb{R}$ tel que $|N(x) - f(x)| \\le \\varepsilon < 1/2$ pour tout $x$. Alors $\\tilde N(x) = [N(x) \\ge 1/2]$ vaut $f(x)$ partout",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:56:4: error: No goals to be solved\nFichier.lean:66:4: error: No goals to be solved\nFichier.lean:87:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nFichier.lean:83:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nFichier.lean:83:29: warning: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n",
+ "hypotheses_ajoutees": "Aucune. La finitude de D mentionnée dans le livre n'est pas utilisée dans la preuve (le résultat vaut pour tout D) ; on la retire donc des hypothèses formelles sans affaiblir l'énoncé."
+}

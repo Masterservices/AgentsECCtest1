@@ -1,0 +1,15 @@
+{
+ "id": "E004",
+ "chapitre": 4,
+ "nature": "Lemme",
+ "titre": "de composition",
+ "enonce": "Énoncé :* Soit $M_1$ une macro calculant la fonction $f_1$ en temps $t_1(n)$ et en espace $s_1(n)$, et $M_2$ une macro calculant $f_2$ en temps $t_2(m)$ et en espace $s_2(m)$. La machine composée $M_2 \\circ M_1$, qui calcule $f_2(f_1(x))$, opère en temps $t_1(n) + t_2(|f_1(x)|) + O(1)$ et en espace $\\max(s_1(n), s_2(|f_1(x)|))$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 0,
+ "modele": "deepseek-v4.1-flash",
+ "derniere_erreur": "Écarté au tri préalable : Il faut modéliser les macros, leurs temps et espaces, la composition et les notations asymptotiques, ce qui relève de la théorie de la complexité.",
+ "hypotheses_ajoutees": ""
+}

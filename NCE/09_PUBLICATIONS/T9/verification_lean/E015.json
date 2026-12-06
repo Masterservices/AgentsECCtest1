@@ -1,0 +1,15 @@
+{
+ "id": "E015",
+ "chapitre": 6,
+ "nature": "Lemme",
+ "titre": "6.3 (amplification des erreurs",
+ "enonce": "Si l'on remplace $R$ par $R+\\varepsilon$ sans changer les décisions $\\beta_j$, alors $\\mathrm{rest}(R+\\varepsilon)=\\mathrm{rest}(R)+b\\varepsilon$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": false,
+ "ecarts": "Le champ affine_par_morceaux de la structure contient déjà la conclusion sous forme généralisée : pour tous β, R₁, R₂, rest R₂ β = rest R₁ β + b(R₂-R₁). Le théorème n'est donc qu'une instanciation directe avec R₁=R et R₂=R+ε. De plus, b est supposé identique pour toutes les décisions β, ce qui est plus fort que nécessaire, et la condition « sans changer les décisions » n'est modélisée que par le fait de réutiliser le même argument β.",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:15:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLT', which is 'noncomputable'\nFichier.lean:19:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'decision', which is 'noncomputable'\n",
+ "hypotheses_ajoutees": "Modélisation des décisions β_j comme des comparaisons à des seuils (R > seuil_j) et de la fonction rest comme étant de la forme b*R + c(β). Cela reflète la nature affine par morceaux de pente b et la mention explicite des seuils dans le texte, sans mettre la conclusion dans les axiomes."
+}

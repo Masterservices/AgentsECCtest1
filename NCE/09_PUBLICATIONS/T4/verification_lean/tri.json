@@ -1,0 +1,70 @@
+{
+ "E001": {
+  "classe": "calculatoire",
+  "raison": "Il suffit de séparer les cas f(x)=0 et f(x)=1 et d'utiliser ε<1/2 pour comparer N(x) à 1/2."
+ },
+ "E002": {
+  "classe": "calculatoire",
+  "raison": "La monotonie s'obtient en sommant les inégalités w_i x_i ≤ w_i y_i pour x≤y, avec w_i≥0."
+ },
+ "E003": {
+  "classe": "theorie",
+  "raison": "L'affirmation qu'un biais négatif suffit à briser la monotonie est fausse (il ne fait que décaler le seuil) et la partie géométrique est qualitative, donc l'énoncé complet n'est pas un théorème prouvable tel quel."
+ },
+ "E004": {
+  "classe": "calculatoire",
+  "raison": "La construction DNF donne un réseau de profondeur 2 avec un neurone caché par minterm (largeur ≤2^n), ce qui formalise l'énoncé et sa borne exponentielle comme borne supérieure."
+ },
+ "E005": {
+  "classe": "theorie",
+  "raison": "L'énoncé est tronqué (il s'arrête à « de telle sorte que : ») et ne contient donc aucune conclusion formalisable."
+ },
+ "E006": {
+  "classe": "theorie",
+  "raison": "L'énoncé est incomplet (il s'arrête à « l'ensemble ») et ne permet pas de savoir quelle propriété est affirmée."
+ },
+ "E007": {
+  "classe": "calculatoire",
+  "raison": "On moyenne les poids sur le groupe fini G ; l'invariance de f garantit que la moyenne représente encore f et elle est constante sur les orbites."
+ },
+ "E008": {
+  "classe": "calculatoire",
+  "raison": "Les quatre inégalités de séparation pour (0,0),(1,0),(0,1),(1,1) donnent une contradiction immédiate."
+ },
+ "E009": {
+  "classe": "calculatoire",
+  "raison": "En fixant n-2 coordonnées, la parité se réduit à XOR sur deux variables, dont la non-séparabilité linéaire fournit la contradiction."
+ },
+ "E010": {
+  "classe": "calculatoire",
+  "raison": "La symétrisation (E007) rend tous les poids égaux, et le signe de ce poids donne exactement les formes constante, « au moins k » ou « au plus k »."
+ },
+ "E011": {
+  "classe": "calculatoire",
+  "raison": "On multiplie poids et seuils par le ppcm des dénominateurs ; le ppcm de k+1 entiers ≤2^b est ≤2^{b(k+1)}, d'où la borne de bits."
+ },
+ "E012": {
+  "classe": "calculatoire",
+  "raison": "Un réseau fini de sigmoïdes strictes est continu, tandis que la fonction échelon est discontinue en 1/2, ce qui suffit à exclure une représentation exacte."
+ },
+ "E013": {
+  "classe": "theorie",
+  "raison": "Cette borne inférieure asymptotique en Ω(2^n) relève de la théorie de l'approximation par réseaux sigmoïdes et nécessite une analyse fine des oscillations, hors de portée en moins de 100 lignes."
+ },
+ "E014": {
+  "classe": "theorie",
+  "raison": "L'énoncé est qualitatif et dépend d'une définition précise de la descente de gradient, de l'initialisation et du paysage de perte, absente ici."
+ },
+ "E015": {
+  "classe": "calculatoire",
+  "raison": "La marge γ sépare strictement N(x) de 1/2 selon que f(x)=1 ou 0, donc la fonction de Heaviside redonne f exactement."
+ },
+ "E016": {
+  "classe": "theorie",
+  "raison": "Il faudrait d'abord reconstruire toute la sémantique des Transformers (attention, précision finie p bits) et des circuits à seuil, puis établir des bornes asymptotiques O(L) et polynomiales en d et 2^p, ce qui dépasse largement une formalisation locale de moins de 100 lignes."
+ },
+ "E017": {
+  "classe": "calculatoire",
+  "raison": "C'est une construction finie porte par porte : on définit localement les circuits booléens et les neurones à seuil, puis on vérifie explicitement que des poids entiers de valeur absolue 1 (donc ≤ 2) et des seuils entiers bornés réalisent exactement ET, OU et NON, ce qui se prouve en quelques dizaines de lignes."
+ }
+}

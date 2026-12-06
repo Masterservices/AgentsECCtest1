@@ -1,0 +1,15 @@
+{
+ "id": "E006",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.6 (Transport de l'indécidabilité",
+ "enonce": "*Soit $\\mathcal{T}$ une traduction effective (calculable par une machine de Turing) du lambda-calcul vers un modèle de calcul $M$. Si $\\mathcal{T}$ est fidèle pour la terminaison (c'est-à-dire que $t$ possède une forme normale si et seulement si l'exécution de $\\mathcal{T}(t)$ termine dans $M$), alors le problème de l'arrêt dans $M$ est indécidable.*\n*Preuve.* Supposons par l'absurde que le problème de l'arrêt dans $M$ soit décidable. Il existe alors une procédure algorithmique $D_M$ qui, étant donné une description de $\\mathcal{T}(t)$, répond \"oui\" si $\\mathcal{T}(t)$ termine et \"non\" sinon. Puisque $\\mathcal{T}$ est effective (calculable), la composition $D_\\Lambda = D_M \\circ \\mathcal{T}$ est également une procédure algorithmique. Cette procédure $D_\\Lambda$ déciderait donc si un terme $t$ du lambda-calcul possède une forme normale. Or, d'après le théorème de Church (1936), ce problème est indécidable. Contradiction. $\\blacksquare$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 0,
+ "modele": "deepseek-v4.1-flash",
+ "derniere_erreur": "Écarté au tri préalable : Théorème d'indécidabilité de l'arrêt nécessitant la théorie des machines de Turing et l'indécidabilité du lambda-calcul.",
+ "hypotheses_ajoutees": ""
+}
