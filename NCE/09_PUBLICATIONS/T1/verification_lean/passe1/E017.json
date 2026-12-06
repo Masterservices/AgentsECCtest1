@@ -1,0 +1,15 @@
+{
+ "id": "E017",
+ "chapitre": 9,
+ "nature": "Corollaire",
+ "titre": ": non-typabilité de $\\Omega$ et de $Y$",
+ "enonce": "Puisque $\\lambda x.x\\,x$ n'est pas typable, le terme $\\Omega = (\\lambda x.x\\,x)(\\lambda x.x\\,x)$ ne l'est pas non plus. Plus grave encore pour l'expressivité, le combinateur de point fixe $Y = \\lambda f.(\\lambda x.f(x\\,x))(\\lambda x.f(x\\,x))$, qui permet d'encoder la récursion générale dans le calcul pur, est lui aussi non typable. La preuve est immédiate : le sous-terme $\\lambda x.f(x\\,x)$ exige que $x$ soit appliqué à $x$, ce qui réintroduit la contrainte impossible $\\sigma_1 = \\sigma_1 \\to \\sigma_2$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:137:40: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  _τ_arg.arrow w✝² = w✝¹.arrow w✝\n\nΓ : List Ty\n_τ_f w✝² : Ty\nh_body :\n  HasType (_τ_f :: Γ)\n    (((Tm.var 1).app ((Tm.var 0).app (Tm.var 0))).lam.app ((Tm.var 1).app ((Tm.var 0).app (Tm.var 0))).lam) w✝²\nh : HasType Γ Y (_τ_f.arrow w✝²)\n_τ_arg : Ty\nh₁ : HasType (_τ_f :: Γ) ((Tm.var 1).app ((Tm.var 0).app (Tm.var 0))).lam (_τ_arg.arrow w✝²)\nright✝ : HasType (_τ_f :: Γ) ((Tm.var 1).app ((Tm.var 0).app (Tm.var 0))).lam _τ_arg\nw✝¹ w✝ : Ty\nleft✝ : _τ_arg.arrow w✝² = w✝¹.arrow w✝\nh_inner : HasType (w✝¹ :: _τ_f :: Γ) ((Tm.var 1).app ((Tm.var 0).app (Tm.var 0))) w✝\n⊢ False\n",
+ "hypotheses_ajoutees": "aucune"
+}

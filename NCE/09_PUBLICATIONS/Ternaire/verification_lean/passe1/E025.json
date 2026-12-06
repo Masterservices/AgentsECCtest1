@@ -1,0 +1,15 @@
+{
+ "id": "E025",
+ "chapitre": 3,
+ "nature": "Corollaire",
+ "titre": "3.2 (RÉFUTÉ",
+ "enonce": "L'énoncé « $\\{\\neg, \\min, \\max\\}$ est fonctionnellement complet pour les fonctions monotones ternaires » est **faux**. La fonction constante $T$ est monotone pour l'ordre de vérité, mais viole (a). De même, l'indicatrice $J_T$ (vraie seulement en $T$) viole (a), et $\\to_L$ viole (a) puisque $I \\to_L I = T$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:96:45: error: unsolved goals\nx y : Ternary\na✝ : x ≤ y\n⊢ T ≤ T\nFichier.lean:106:25: error: Application type mismatch: The argument\n  Eq.symm h1\nhas type\n  T = eval e fun x => I\nbut is expected to have type\n  I = ?m.37\nin the application\n  Eq.trans h2 (Eq.symm h1)\nFichier.lean:106:38: error: `simp` made no progress\nFichier.lean:101:57: error: unsolved goals\ne : Expr\nhe : ∀ (env : ℕ → Ternary), eval e env = (env 0).const_T\nh1 : (eval e fun x => I) = T\nh2 : (eval e fun x => I) = I\n⊢ False\nFichier.lean:122:25: error: Application type mismatch: The argument\n  Eq.symm h1\nhas type\n  F = eval e fun x => I\nbut is expected to have type\n  I = ?m.37\nin the application\n  Eq.trans h2 (Eq.symm h1)\nFichier.lean:122:38: error: `simp` made no progress\nFichier.lean:117:53: error: unsolved goals\ne : Expr\nhe : ∀ (env : ℕ → Ternary), eval e env = (env 0).J_T\nh1 : (eval e fun x => I) = F\nh2 : (eval e fun x => I) = I\n⊢ False\nFichier.lean:141:25: error: Application type mismatch: The argument\n  Eq.symm h1\nhas type\n  T = eval e fun x => I\nbut is expected to have type\n  I = ?m.39\nin the application\n  Eq.trans h2 (Eq.symm h1)\nFichier.lean:141:38: error: `simp` made no progress\nFichier.lean:136:64: error: unsolved goals\ne : Expr\nhe : ∀ (env : ℕ → Ternary), eval e env = (env 0).impl_L (env 1)\nh1 : (eval e fun x => I) = T\nh2 : (eval e fun x => I) = I\n⊢ False\n",
+ "hypotheses_ajoutees": "aucune"
+}

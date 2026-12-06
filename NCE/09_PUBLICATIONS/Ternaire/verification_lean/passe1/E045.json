@@ -1,0 +1,15 @@
+{
+ "id": "E045",
+ "chapitre": 6,
+ "nature": "Propriété",
+ "titre": "remarquable",
+ "enonce": ": La multiplication de deux trits en ternaire équilibré ne génère **jamais** de retenue. En effet :",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:100:6: error: Type mismatch: After simplification, term\n  h3\n has type\n  14 ≤ 15 * (k + 1)\nbut is expected to have type\n  14 * (k + 1) ≤ 15 * ((k + 1) * (k + 1))\nFichier.lean:122:2: error: No goals to be solved\nFichier.lean:129:2: error: No goals to be solved\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. Le modèle de coût (1 porte par produit partiel, RCA ternaire = 7 portes/trit, additionneur RCA sur 2n trits pour chaque somme partielle) est celui explicitement donné par le livre : ce sont des définitions du modèle, pas des hypothèses masquant la conclusion. La propriété « jamais de retenue » est formalisée comme bornage du produit seul (max|a×b| = 1), exactement ce qu'affirme le livre."
+}

@@ -1,0 +1,15 @@
+{
+ "id": "E016",
+ "chapitre": 9,
+ "nature": "Lemme",
+ "titre": "de dépliage",
+ "enonce": "Pour toute fermeture $c = (t, \\rho)$, le terme $\\lfloor c \\rfloor$ est un terme bien formé du lambda-calcul pur. De plus, si $\\rho$ ne contient que des fermetures dont le dépliage est clos, alors $\\lfloor c \\rfloor$ est clos.\n*Preuve.* Par induction structurelle sur la profondeur des références dans $\\rho$. Comme nous évaluons des termes clos (ou des termes dont les variables libres sont liées dans un environnement global clos), chaque lookup de variable retombe sur une fermeture valide. L'absence de capture est garantie par la convention $\\alpha$ sur le dépliage des abstractions.",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:64:12: error: Function expected at\n  List.mem_cons_self\nbut this term has type\n  ?m.100 ∈ ?m.100 :: ?m.101\n\nNote: Expected a function because this term is being applied to the argument\n  hd\nFichier.lean:74:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑k₂\n b := ↑k₁\n",
+ "hypotheses_ajoutees": "L'hypothèse implicite du livre selon laquelle tout lookup de variable aboutit (l'environnement couvre toutes les variables libres du terme) est modélisée par le fait que la relation Unfold n'a pas de cas d'échec de lookup : le théorème est conditionné par l'existence d'un dépliage. Si un lookup échoue, aucune preuve de Unfold n'existe et l'implication est vacuellement vraie."
+}

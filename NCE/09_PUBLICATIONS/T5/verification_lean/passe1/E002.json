@@ -1,0 +1,15 @@
+{
+ "id": "E002",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.16 (comptage exact de la taille",
+ "enonce": "Soient $M, N$ des termes, $x$ une variable, et $k$ le nombre d'occurrences *libres* de $x$ dans $M$. Alors",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:43:31: error: No goals to be solved\nFichier.lean:53:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  b - c ≥ 0\n  a ≥ 1\nwhere\n a := ↑(size N)\n b := ↑(if True then 1 else 0) * ↑(size N - 1)\n c := ↑(size (if True then N else Term.var y))\nFichier.lean:55:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 1\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑(if x = y then 1 else 0) * ↑(size N - 1)\n b := ↑(size (if False then N else Term.var y))\n c := ↑x\n d := ↑y\nFichier.lean:58:79: error: Type mismatch\n  ih1\nhas type\n  NoCapture x N M1\nbut is expected to have type\n  size (subst x N M1) = size M1 + countFree x M1 * (size N - 1)\nFichier.lean:59:79: error: Type mismatch\n  ih2\nhas type\n  NoCapture x N M2\nbut is expected to have type\n  size (subst x N M2) = size M2 + countFree x M2 * (size N - 1)\nTry this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nFichier.lean:62:20: error: unsolved goals\ncase lam_same\nM✝ N : Term\ny : ℕ\nM : Term\n⊢ size (if True then Term.lam y M else Term.lam y (subst y N M)) =\n    1 + size M + (if True then 0 else countFree y M) * (size N - 1)\nFichier.lean:69:75: error: Type mismatch\n  ih\nhas type\n  NoCapture x N M\nbut is expected to have type\n  size (subst x N M) = size M + countFree x M * (size N - 1)\nFichier.lean:70:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  size (subst x N M)\nin the target expression\n  size (if False then Term.lam y M else Term.lam y (subst x N M)) =\n    1 + size M + (if False then 0 else countFree x M) * (size N - 1)\n\ncase lam_diff\nM✝ N : Term\nx y : ℕ\nM : Term\nhy : y ≠ x\nhfv : y ∉ fv N\nih : NoCapture x N M\na_ih✝ : size (subst x N M) = size M + countFree x M * (size N - 1)\nhxne : x ≠ y\nh : size (subst x N M) = size M + countFree x M * (size N - 1)\n⊢ size (if False then Term.lam y M else Term.lam y (subst x N M)) =\n    1 + size M + (if False then 0 else countFree x M) * (size N - 1)\n",
+ "hypotheses_ajoutees": "Convention de Barendregt : on suppose que les variables liées dans M (différentes de x) n'appartiennent pas à FV(N), ce qui évite l'alpha-conversion explicite dans la définition de subst."
+}

@@ -1,0 +1,15 @@
+{
+ "id": "E039",
+ "chapitre": 11,
+ "nature": "Théorème",
+ "titre": "Correction de la résolution",
+ "enonce": "Si les prémisses $C_1$ et $C_2$ sont vraies sous une assignment $I$, alors la résolvante $C$ est vraie sous $I$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:40:6: error: Tactic `contradiction` failed\n\ncase pos\nVar : Type\ninst✝ : DecidableEq Var\nx : Var\nC₁ C₂ : Finset (Literal Var)\nhx₁ : Literal.pos x ∈ C₁\nhx₂ : Literal.neg x ∈ C₂\nI : Var → Bool\nh₁ : sat_clause I C₁\nhx : I x = true\nhlC₂ : Literal.neg x ∈ C₂\nhlsat : I x = false\n⊢ sat_clause I (C₁.erase (Literal.pos x) ∪ C₂.erase (Literal.neg x))\nFichier.lean:53:17: error: Type mismatch\n  h\nhas type\n  I x = false\nbut is expected to have type\n  false = false\n",
+ "hypotheses_ajoutees": "Aucune. Les hypothèses hx₁ et hx₂ (appartenance du pivot aux clauses) sont dans l'énoncé du livre mais ne sont pas nécessaires à la preuve."
+}

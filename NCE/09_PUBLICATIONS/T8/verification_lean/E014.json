@@ -1,0 +1,15 @@
+{
+ "id": "E014",
+ "chapitre": 7,
+ "nature": "Théorème",
+ "titre": "comptage des fermetures",
+ "enonce": "Soit un réseau déterministe d'ensemble de configurations $\\mathcal{S}$, $|\\mathcal{S}|=C$, et un décodage $\\delta:\\mathcal{S}\\rightharpoonup\\text{valeurs}$. On suppose la simulation *reprenable* : pour toute valeur close $v$ produite par la machine, il existe une configuration atteignable $s_v$ avec $\\delta(s_v)=v$, depuis laquelle le réseau reproduit le calcul de la machine pour tout continuant de test. Alors le nombre de fermetures deux à deux *comportementalement distinctes* ainsi représentables est au plus $C$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": false,
+ "ecarts": "L'hypothèse h_reprenable ne requiert pas que la configuration s soit atteignable, ni que v soit effectivement produite par la machine. Le théorème couvre donc toutes les valeurs décodées par une configuration arbitraire, un ensemble potentiellement plus large que les fermetures représentables au sens du livre. Il est plus général (plus fort) que l'énoncé, même si la borne C reste la même.",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Lean accepte la preuve, mais un relecteur juge la formalisation infidèle au livre : L'hypothèse h_reprenable ne requiert pas que la configuration s soit atteignable, ni que v soit effectivement produite par la machine. Le théorème couvre donc toutes les valeurs décodées par une configuration arbitraire, un ensemble potentiellement plus large que les fermetures représentables au sens du livre. Il est plus général (plus fort) que l'énoncé, même si la borne C reste la même.\nRéécris l'énoncé pour qu'il dise exactement ce que dit le livre, sans supposer la conclusion.",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. Seule la modélisation : comportement v k modélise la réponse sémantique de la fermeture v sur le continuant k, 𝒮 est fini (Fintype, conformément à |𝒮|=C), et S est l'ensemble (Finset) des valeurs représentées, deux à deux comportementalement distinctes — ce qui est exactement l'objet compté par l'énoncé, non la conclusion."
+}

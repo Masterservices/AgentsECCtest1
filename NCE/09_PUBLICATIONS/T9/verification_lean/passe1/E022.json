@@ -1,0 +1,15 @@
+{
+ "id": "E022",
+ "chapitre": 7,
+ "nature": "Théorème",
+ "titre": "7.10",
+ "enonce": "$\\min_x E_{\\mathrm{SAT}}(x) = 0$ si et seulement si la formule est satisfiable, et les minimiseurs sont alors exactement les affectations satisfaisantes. *Démonstration :* somme de termes non négatifs, nulle si et seulement si chacun est nul. $\\square$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:93:18: error: Function expected at\n  List.mem_cons_self\nbut this term has type\n  ?m.79 ∈ ?m.79 :: ?m.80\n\nNote: Expected a function because this term is being applied to the argument\n  0\nFichier.lean:101:6: error: Invalid alternative name `inl`: Expected `head` or `tail`\nFichier.lean:104:6: error: Invalid alternative name `inr`: Expected `head` or `tail`\nFichier.lean:100:6: error: Alternative `head` has not been provided\nFichier.lean:100:6: error: Alternative `tail` has not been provided\nFichier.lean:120:6: error: Invalid alternative name `inl`: Expected `head` or `tail`\nFichier.lean:123:6: error: Invalid alternative name `inr`: Expected `head` or `tail`\nFichier.lean:119:6: error: Alternative `head` has not been provided\nFichier.lean:119:6: error: Alternative `tail` has not been provided\nFichier.lean:126:30: error: Function expected at\n  List.mem_cons_self\nbut this term has type\n  ?m.158 ∈ ?m.158 :: ?m.159\n\nNote: Expected a function because this term is being applied to the argument\n  a\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. On modélise fidèlement les définitions du livre : littéraux, clauses, formules CNF, énergie SAT comme somme de produits de pénalités booléennes."
+}

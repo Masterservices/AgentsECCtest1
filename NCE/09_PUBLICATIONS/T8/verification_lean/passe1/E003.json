@@ -1,0 +1,15 @@
+{
+ "id": "E003",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.3 (Échange des renommages",
+ "enonce": "*Soient $x$ et $y$ deux variables distinctes. Pour tout terme $t$, si $z$ est une variable fraîche (n'apparaissant ni dans $t$, ni dans $u$), alors :*\n$$ t[x := z][z := y] = t[x := y] $$\n*Preuve.* Par induction sur $t$.\n*Cas $t = w$ (variable).* Si $w = x$, $x[x:=z][z:=y] = z[z:=y] = y$, et $x[x:=y] = y$. Si $w \\neq x$, $w[x:=z][z:=y] = w[z:=y]$. Puisque $z$ est fraîche, $z \\neq w$, donc $w[z:=y] = w$. Et $w[x:=y] = w$.\n*Cas $t = t_1\\ t_2$.* Application directe de l'hypothèse d'induction.\n*Cas $t = \\lambda w.\\, t_1$.* On suppose $w \\neq x, z, y$ par $\\alpha$-conversion. $(\\lambda w.\\, t_1)[x:=z][z:=y] = \\lambda w.\\, (t_1[x:=z][z:=y]) = \\lambda w.\\, t_1[x:=y]$ par hypothèse d'induction. $\\blacksquare$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:92:8: error: Type mismatch\n  ih hz₁ hbv₁\nhas type\n  subst z (var y) (subst x (var z) t₁) = subst x (var y) t₁\nbut is expected to have type\n  z = x\n",
+ "hypotheses_ajoutees": "Convention de Barendregt (NoBoundVarEq z t) : aucune variable liée dans t n'est égale à z. Cela correspond à l'α-conversion évoquée dans la preuve du livre. De plus, on suppose x ≠ y (sinon le résultat est trivial mais l'énoncé le mentionne implicitement en disant 'variables distinctes')."
+}

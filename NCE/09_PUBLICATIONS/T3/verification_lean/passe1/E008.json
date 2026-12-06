@@ -1,0 +1,15 @@
+{
+ "id": "E008",
+ "chapitre": 9,
+ "nature": "Théorème",
+ "titre": "2 (Complétude en réfutation",
+ "enonce": "Si une formule CNF $F$ est insatisfiable, il existe une réfutation par résolution de $F$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:150:78: error: Application type mismatch: The argument\n  hpos\nhas type\n  0 < #(Formula.vars F)\nbut is expected to have type\n  (#(Formula.vars F)).sub 0 ≠ 0\nin the application\n  Nat.pred_lt hpos\nFichier.lean:214:49: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:232:49: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:273:29: error: Application type mismatch: The argument\n  hcard\nhas type\n  Finset Clause\nof sort `Type` but is expected to have type\n  #(Formula.vars F) ≤ 0\nof sort `Prop` in the application\n  Nat.le_zero.mp hcard\nFichier.lean:279:14: error: Function expected at\n  hunsat\nbut this term has type\n  #(Formula.vars hcard) ≤ 0\n\nNote: Expected a function because this term is being applied to the argument\n  _\nFichier.lean:282:14: error(lean.unknownIdentifier): Unknown identifier `eq_empty_of_forall_not_mem`\nFichier.lean:283:14: error: No goals to be solved\nFichier.lean:288:6: error: Type mismatch\n  Derivable.base ∅ (hC_empty ▸ hC)\nhas type\n  Derivable F ∅\nbut is expected to have type\n  Unsatisfiable hcard → HasRefutation hcard\nFichier.lean:294:30: error: Application type mismatch: The argument\n  hcard_zero_le\nhas type\n  #(Formula.vars F) ≤ 0\nof sort `Prop` but is expected to have type\n  Finset Clause\nof sort `Type` in the application\n  ih F ?m.123 hcard_zero_le\nFichier.lean:307:47: error: Application type mismatch: The argument\n  hcard_F'\nhas type\n  #(Formula.vars F') ≤ n\nbut is expected to have type\n  Unsatisfiable F'\nin the application\n  ih F' hcard_F'\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. On formalise fidèlement l'énoncé : pour toute formule CNF (représentée comme un Finset de clauses, chaque clause étant un Finset de littéraux), si elle est insatisfiable, alors il existe une dérivation par résolution de la clause vide à partir de F."
+}

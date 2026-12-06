@@ -1,0 +1,15 @@
+{
+ "id": "E026",
+ "chapitre": 7,
+ "nature": "Corollaire",
+ "titre": "7.14",
+ "enonce": "Avec des poids sur $p$ bits, $W \\le 2^p - 1$ et la borne devient $O(N^2 2^p)$ : polynomiale en $N$ et en la *magnitude* des poids, exponentielle en leur *longueur binaire*. Pour SAT ($p = O(\\log m)$), la convergence est donc bornée polynomialement ; pour une précision arbitraire, la borne explose",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "La preuve contient sorry, admit ou axiom, ce qui est interdit.",
+ "hypotheses_ajoutees": "On suppose que lors de chaque mise à jour, le champ local h_i diffère du seuil θ_i (hneq). Cette hypothèse est nécessaire pour garantir une décroissance stricte de l'énergie d'au moins 1 à chaque pas. Sans elle, si h_i = θ_i, l'énergie ne décroît pas et la convergence n'est pas garantie. Le livre mentionne cette réserve technique."
+}
