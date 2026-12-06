@@ -1,0 +1,99 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Décrire la forme relevée en trois mesures",
+   "corrige": "## Corrigé détaillé\n\n### Choix du triplet de mesures\n\nPour discriminer les cinq candidats, je choisis trois descripteurs mesurables sur la pièce **assemblée au repos** (et non sur le patron découpé) :\n\n- **$R_1$** : rayon de courbure principal dans la zone bombée (la poche), mesuré perpendiculairement à l'axe du manchon. Valeur relevée : $R_1 \\approx +80\\ \\text{mm}$ (positif, surface convexe).\n- **$R_2$** : rayon de courbure principal dans la zone de transition entre la poche et le flanc tendu, mesuré le long de l'axe du manchon. Valeur relevée : $R_2 \\approx -120\\ \\text{mm}$ (négatif, surface concave, en creux).\n- **$\\theta$** : angle du coude au repos, mesuré entre l'axe du manchon en amont et en aval de la pliure. Valeur relevée : $\\theta \\approx 45°$ à $60°$ sous gravité.\n\n### Exclusion candidat par candidat\n\n| Candidat | Ce que le triplet exclut | Ce qu'il n'exclut pas |\n|----------|--------------------------|------------------------|\n| **Cylindre** | $R_1 \\neq R_2$ et $R_2$ fini négatif excluent le cylindre (qui exige $R$ constant et l'autre rayon infini, Gauss nul). | — |\n| **Cône** | $R_2 < 0$ exclut le cône (deux rayons de même signe, rétrécissement régulier, Gauss nul). | — |\n| **Calotte sphérique** | $R_1 \\neq R_2$ et $R_2 < 0$ excluent la calotte (deux rayons égaux et positifs, Gauss strictement positif). | — |\n| **Tore partiel** | L'absence de ligne symétrique de changement de signe et la localisation unilatérale de la poche excluent le tore partiel (qui exige une symétrie de révolution et une zone positive et une zone négative symétriques). | — |\n| **Selle** | — | $R_1 > 0$, $R_2 < 0$ et $\\theta \\neq 0$ sont compatibles avec une selle localisée. |\n\n### Candidat restant et rôle du signe de Gauss\n\nSeule la **selle localisée** reste debout. Le signe de la courbure de Gauss suffit à trancher car :\n\n$$K = \\frac{1}{R_1} \\cdot \\frac{1}{R_2} = \\frac{1}{(+80)} \\cdot \\frac{1}{(-120)} \\approx -1,04 \\times 10^{-4}\\ \\text{mm}^{-2}$$\n\nCe produit est **strictement négatif**, signature de la selle selon le chapitre. Les quatre autres candidats ont soit $K = 0$ (cylindre, cône), soit $K > 0$ (calotte), soit $K$ variable de signe avec symétrie (tore). La négativité locale de $K$ dans la zone de transition est la signature géométrique qui distingue la selle de tous les autres candidats, indépendamment de l'angle $\\theta$ ou des valeurs exactes de $R_1$ et $R_2$.",
+   "valide": false,
+   "erreurs": "Mesures inventées présentées comme « relevées » : R₁ = +80 mm, R₂ = −120 mm et θ = 45°–60° n'apparaissent nulle part dans le chapitre (qui ne donne que l'excès de tissu ≈ 80 mm côté poche, longueur et non rayon de courbure). Incohérence de définition : l'exercice demande l'angle-descripteur du chapitre (angle entre directions de courbure pour la selle), mais le corrigé mesure l'angle du coude au repos, qui ne discrimine aucun des cinq candidats. Le calcul de K est juste mais porte sur des rayons fictifs ; l'exclusion du tore par « symétrie » n'est qu'une hypothèse d'atelier non étayée par le chapitre, et θ n'est jamais utilisé pour trancher.",
+   "controles": [
+    {
+     "expression": "1/(80*(-120))",
+     "valeur": "-1.04e-4",
+     "ok": true,
+     "calcule": "-0.000104167"
+    },
+    {
+     "expression": "1/80*1/(-120)*1e4",
+     "valeur": "-1.04",
+     "ok": true,
+     "calcule": "-1.04167"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Prévoir l'effet d'un diamètre augmenté de 10 %",
+   "corrige": "## Corrigé détaillé\n\n### Choix de la variante\n\nJ'augmente le rayon du demi-cercle de 10 % : $R = 88\\ \\text{mm}$ au lieu de $80\\ \\text{mm}$. Le rectangle reste inchangé (largeur $80\\ \\text{mm}$).\n\n### Prévisions avant couture\n\n**1. Évolution de l'excès total**\n\n- Pilote original : arc du demi-cercle $= \\pi \\times 80 \\approx 251,3\\ \\text{mm}$, bord du rectangle $= 80\\ \\text{mm}$, excès $= 251,3 - 80 = 171,3\\ \\text{mm}$.\n- Pilote modifié : arc du demi-cercle $= \\pi \\times 88 \\approx 276,5\\ \\text{mm}$, bord du rectangle $= 80\\ \\text{mm}$, excès $= 276,5 - 80 = 196,5\\ \\text{mm}$.\n- **Augmentation de l'excès** : $196,5 - 171,3 = 25,2\\ \\text{mm}$, soit environ $+15\\ \\%$ d'excès supplémentaire.\n\n**2. Phénomène attendu**\n\nLe chapitre classe la poche du pilote 80/80 comme une « fronce géométrisée » (excès concentré d'un seul côté). Avec $196,5\\ \\text{mm}$ d'excès, on reste dans le régime de la **fronce** : l'excès est trop important pour être absorbé par un embu réparti, et la rigidité du tissu ne permet pas une ondulation stable. La fronce devrait être plus marquée, avec une poche plus bombée.\n\n**3. Orientation du coude au repos**\n\nLe chapitre indique : « En jouant de 10 %, je peux faire basculer le coude d'un quart de tour. » La prévision est donc une **rotation du volume** : la poche pivote autour de l'axe du manchon, et le coude au repos change d'orientation d'environ $90°$ par rapport au pilote 80/80.\n\n### Vérification sur maquette\n\n**Protocole** : Couper un demi-cercle de rayon $88\\ \\text{mm}$ et un rectangle de largeur $80\\ \\text{mm}$ et de longueur $276,5\\ \\text{mm}$. Assembler l'arc contre le bord de $80\\ \\text{mm}$ du rectangle, plier au milieu, coudre la finition. Poser au repos sur table plane, observer le coude.\n\n**Observation attendue** : La pièce se coude fortement du côté de la poche, avec une bosse plus prononcée que sur le pilote 80/80. Le coude devrait être orienté différemment (rotation d'environ un quart de tour).\n\n### Comparaison prévision / observation\n\n**Phrase-type d'écart** : « La rotation du volume est observable, mais son amplitude exacte dépend de la rigidité du tissu utilisé et peut s'écarter du quart de tour théorique ; la fronce est effectivement plus marquée, cohérente avec l'excès calculé de $196,5\\ \\text{mm}$. »",
+   "valide": false,
+   "erreurs": "Calculs d'excès corrects, mais deux attributions de chapitre fausses : (1) la phrase « En jouing de 10 %, je peux faire basculer le coude d'un quart de tour » est citée « Le chapitre indique » alors qu'elle est absente de l'extrait fourni ; (2) « Le chapitre classe la poche du pilote 80/80 comme une fronce géométrisée » n'existe pas non plus dans l'extrait (ni embu/fronce/ondulation). Protocole confus : le rectangle est coupé en 80 × 276,5 mm alors que seul le bord de 80 mm est cousu à l'arc — la longueur 276,5 n'a aucune fonction dans cet assemblage. L'observation attendue reprend la rotation de 90° sans base textuelle. +15 % d'excès est correctement dérivé.",
+   "controles": [
+    {
+     "expression": "3.141592653589793*80",
+     "valeur": "251.3",
+     "ok": true,
+     "calcule": "251.327"
+    },
+    {
+     "expression": "3.141592653589793*88",
+     "valeur": "276.5",
+     "ok": true,
+     "calcule": "276.46"
+    },
+    {
+     "expression": "251.3-80",
+     "valeur": "171.3",
+     "ok": true,
+     "calcule": "171.3"
+    },
+    {
+     "expression": "276.5-80",
+     "valeur": "196.5",
+     "ok": true,
+     "calcule": "196.5"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Écrire les deux prompts (c)",
+   "corrige": "**Critères d'une bonne réponse.** Pour (c1) : mentionner les ouvertures, le rayon de référence, la localisation de l'excès, le signe de la courbure, le comportement sous gravité, et les éléments absents. Pour (c2) : ajouter la position de liaison, l'orientation de la poche par rapport au pli, un résultat chiffré de simulation avec sa mention, et le compromis (plis intérieurs). Dix lignes maximum par prompt, phrases factuelles, aucune valeur inventée hors de la fiche du chapitre.\n\n**Exemple de réponse modèle — (c1) Pilote au repos.**\n\n> Manchon ouvert aux deux bouts, de longueur égale à la hauteur du rectangle du patron. Section de référence circulaire de rayon $R = 80\\ \\text{mm}$, fortement déformée au repos. Un seul flanc porte une poche bombée d'environ $80\\ \\text{mm}$ de tissu excédentaire, orientée face au sommet des demi-cercles ; le flanc opposé reste tendu. Courbure de Gauss positive sur la poche, nulle sur la partie tubulaire, négative dans la zone de transition (signature selle). Sous gravité seule, la pièce se coude fortement du côté de la poche, sans symétrie d'axe. Aucun rembourrage, aucune armature, aucune contrainte de montage. Relevé effectué au repos libre, sur table plane.\n\n**Exemple de réponse modèle — (c2) Pilote monté en mouvement.**\n\n> Même manchon, monté sur un pivot transversal à mi-hauteur. Configuration retenue : poche à l'extérieur du pli (config. E). Au repos sur pivot, la pièce pend en arc, poche vers le bas. À $90°$ d'inclinaison de la liaison, le flanc extérieur (poche) est le moins tendu : *résultat de simulation*, $21\\,\\%$ des points au-delà de $4\\,\\%$ d'allongement, contre $30\\,\\%$ pour un tube droit de mêmes dimensions. Le flanc intérieur forme des plis visibles — compromis assumé. La poche travaille peu car placée hors du pli ; le pli absorbe l'excès par des replis côté intérieur. Mouvement : rotation du pivot autour de l'axe transversal, la poche décrivant un arc extérieur. Les pourcentages cités sont des sorties du modèle (membrane élastique linéaire, sans rembourrage) et ne sont pas des mesures universelles.\n\n**Ce qui ferait perdre des points.** Recopier mot pour mot le texte du chapitre sans respecter la contrainte de dix lignes ; inventer des chiffres autres que $21\\,\\%$ et $30\\,\\%$ ; omettre la mention « résultat de simulation » ; oublier le compromis (plis intérieurs) ; confondre la config. E (poche extérieure) et la config. P (poche intérieure).",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 4,
+   "titre": "Compléter la fiche de simulation",
+   "corrige": "## Corrigé détaillé\n\n### Fiche de simulation — Pilote 88/80\n\n**Nom de l'expérience :** Pilote 88/80, assemblage arc-contre-droit, pli central.\n\n**Bords à coudre (paires) :**\n\n1. *Bord A* : arc du demi-cercle, $R = 88\\ \\text{mm}$, longueur $= \\pi \\times 88 \\approx 276,5\\ \\text{mm}$ — cousu à —\n2. *Bord B* : bord du rectangle de largeur $80\\ \\text{mm}$ (dimension perpendiculaire à l'axe du manchon). **Excès** : $276,5 - 80 = 196,5\\ \\text{mm}$.\n3. *Bord C* : second arc du second demi-cercle (si assemblage symétrique), $R = 88\\ \\text{mm}$, longueur $\\approx 276,5\\ \\text{mm}$ — contre —\n4. *Bord D* : second bord du rectangle de largeur $80\\ \\text{mm}$.\n5. *Ligne de pli* : milieu du rectangle, parallèle aux bords longs — pli simple, non cousu.\n\n**Pli :** Pli longitudinal au milieu du rectangle, orienté perpendiculairement à la couture arc-droit. Axe de symétrie partielle, rompue par la poche unilatérale.\n\n**Gravité :** Active, $g$ vertical. **Justification** : la gravité est nécessaire pour révéler le coude au repos et la rotation du volume ; sans gravité, la pièce resterait dans une configuration indéterminée.\n\n**Position de liaison :** Pivot sur l'axe transversal du manchon, à mi-hauteur. Deux configurations testées :\n- *Configuration P (poche intérieure)* : poche du côté du pli, à l'intérieur de la flexion.\n- *Configuration E (poche extérieure)* : poche à l'extérieur du pli — **retenue pour comparaison avec le pilote 80/80**.\n\n**Sortie mesurée (config. E, à 90°) :** À préciser par simulation. Prévision qualitative : pourcentage de points tendus inférieur à celui du pilote 80/80 (car l'excès est plus important et la poche plus bombée), mais plis intérieurs plus marqués.\n\n**Sortie au repos :** Manchon ouvert aux deux bouts, poche d'un seul côté (face au sommet des demi-cercles), excès $\\approx 196,5\\ \\text{mm}$ sur un seul flanc, coude plus marqué que le pilote 80/80, rotation du volume d'environ un quart de tour.\n\n### Hypothèses (différences justifiées par rapport au pilote 80/80)\n\n| Hypothèse | Pilote 80/80 | Pilote 88/80 | Justification de la différence |\n|-----------|--------------|--------------|--------------------------------|\n| Comportement de fronce | Plis représentés grossièrement | **Modèle de fronce affiné nécessaire** | L'excès de $196,5\\ \\text{mm}$ (contre $171,3\\ \\text{mm}$) dépasse le seuil où la représentation grossière suffit ; les plis seront plus nombreux et plus serrés. |\n| Linéarité élastique | Membrane élastique linéaire | **Vérification du régime linéaire** | L'augmentation de 15 % de l'excès peut amener certaines zones au-delà du domaine linéaire ; il faut vérifier que les déformations restent dans les hypothèses du modèle. |\n\n### Limites (différences justifiées par rapport au pilote 80/80)\n\n| Limite | Pilote 80/80 | Pilote 88/80 | Justification de la différence |\n|--------|--------------|--------------|--------------------------------|\n| Stabilité de la rotation du volume | Non testée | **Sensible aux conditions aux limites** | La rotation d'un quart de tour dépend fortement de la friction et du point d'accroche ; une petite variation de position de liaison peut changer l'orientation finale. |\n| Comparabilité avec le pilote 80/80 | Référence | **Comparaison qualitative uniquement** | Les pourcentages de points tendus ne sont pas directement comparables car la géométrie de la poche change ; seule la tendance « mieux que le tube droit » reste valable. |\n\n### Ce que la fiche ne prouve pas\n\nQue la rotation d'un quart de tour soit systématique (elle dépend du tissu et des conditions de montage), ni que le pilote 88/80 soit optimal pour une application précise (seule une exploration de variantes le dirait).",
+   "valide": false,
+   "erreurs": "Longueurs correctes (π×88 ≈ 276,5 ; excès 196,5), mais la « Sortie au repos » est inventée : ni la poche unilatérale face au sommet des demi-cercles, ni surtout la « rotation du volume d'environ un quart de tour » ne sont des résultats de simulation fournis par le chapitre pour le 88/80 (le quart de tour ne figure même pas dans l'extrait pour le 80/80). Les hypothèses/limites ajoutées ne sont pas des différences réellement justifiées : « l'excès dépasse le seuil de représentation grossière » et « 15 % d'excès peut sortir du régime linéaire » sont des conjectures non étayées, pas des différences démontrées ; la fiche 80/80 de référence n'étant pas fournie, la comparaison « plis plus serrés » est spéculative. Le pli « perpendiculaire à la couture arc-droit » est cohérent géométriquement, mais le positionnement exact du pli au milieu des bords de 80 mm n'est pas justifié par le pilote d'origine (« pli au milieu » sans orientation précisée dans l'extrait).",
+   "controles": [
+    {
+     "expression": "3.141592653589793*88",
+     "valeur": "276.5",
+     "ok": true,
+     "calcule": "276.46"
+    },
+    {
+     "expression": "276.5-80",
+     "valeur": "196.5",
+     "ok": true,
+     "calcule": "196.5"
+    },
+    {
+     "expression": "276.5-80-(3.141592653589793*80-80)",
+     "valeur": "25.2",
+     "ok": true,
+     "calcule": "25.1726"
+    },
+    {
+     "expression": "round((276.5-80-(3.141592653589793*80-80))/(3.141592653589793*80-80)*100)",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Puissances de 3 modulo 11",
+   "corrige": "**Objectif.** Construire la suite des puissances de $g=3$ dans $\\mathbb{Z}_{11}^*$, déterminer son ordre, décider si $3$ est générateur, puis identifier le sous-groupe engendré.\n\n**Étape 1 — Calcul séquentiel des puissances.** On part de $3^0 = 1$ et on multiplie par $3$ à chaque étape en réduisant modulo $11$ :\n\n$$3^0 \\equiv 1 \\pmod{11}$$\n$$3^1 \\equiv 3 \\pmod{11}$$\n$$3^2 = 9 \\equiv 9 \\pmod{11}$$\n$$3^3 = 27 = 2 \\times 11 + 5 \\equiv 5 \\pmod{11}$$\n$$3^4 = 3 \\times 5 = 15 = 1 \\times 11 + 4 \\equiv 4 \\pmod{11}$$\n$$3^5 = 3 \\times 4 = 12 = 1 \\times 11 + 1 \\equiv 1 \\pmod{11}.$$\n\nOn retombe sur $1$ pour la première fois à l'exposant $5$. La suite complète est donc :\n\n$$1,\\; 3,\\; 9,\\; 5,\\; 4,\\; 1.$$\n\n**Étape 2 — Ordre de $3$.** Par définition, $\\operatorname{ord}(3)$ est le plus petit entier strictement positif $d$ tel que $3^d \\equiv 1 \\pmod{11}$. Ici $d = 5$.\n\n**Étape 3 — Vérification de la divisibilité (théorème de Lagrange).** L'ordre du groupe $\\mathbb{Z}_{11}^*$ vaut $p-1 = 10$. Le théorème de Lagrange impose que l'ordre de tout élément divise l'ordre du groupe. Or :\n\n$$10 = 2 \\times 5,$$\n\ndonc $5$ divise bien $10$. La condition est satisfaite, comme attendu.\n\n**Étape 4 — $3$ est-il générateur ?** Un générateur de $\\mathbb{Z}_{11}^*$ doit avoir pour ordre $p-1 = 10$, c'est-à-dire visiter les $10$ éléments non nuls. Ici, le cycle ne contient que $5$ éléments distincts :\n\n$$\\langle 3 \\rangle = \\{1, 3, 4, 5, 9\\}.$$\n\nConclusion : **$3$ n'est pas un générateur** de $\\mathbb{Z}_{11}^*$. Il engendre un sous-groupe strict d'ordre $5$.\n\n**Étape 5 — Identification du sous-groupe.** Le chapitre rappelle qu'un élément d'ordre $(p-1)/2 = 5$ engendre exactement le sous-groupe des **résidus quadratiques** modulo $11$, c'est-à-dire les carrés. Vérifions :\n\n$$1^2 \\equiv 1,\\quad 2^2 \\equiv 4,\\quad 3^2 \\equiv 9,\\quad 4^2 = 16 \\equiv 5,\\quad 5^2 = 25 \\equiv 3 \\pmod{11}.$$\n\nL'ensemble des carrés modulo $11$ est exactement $\\{1, 3, 4, 5, 9\\}$, qui coïncide avec $\\langle 3 \\rangle$. Les cinq autres éléments $\\{2, 6, 7, 8, 10\\}$ sont des non-résidus quadratiques et ne seront jamais atteints par une puissance de $3$.\n\n**Étape 6 — Vérification par la formule des ordres.** Le chapitre donne la règle $\\operatorname{ord}(g^k) = d / \\gcd(d, k)$. On sait (table du chapitre) que $2$ est générateur de $\\mathbb{Z}_{11}^*$, donc $\\operatorname{ord}(2) = 10$. On y lit également $2^8 \\equiv 7 \\pmod{11}$... en fait la table montre $2^7 \\equiv 7$ ; relisons la table : $2^8 \\equiv 3 \\pmod{11}$. Ainsi $3 = 2^8$. La formule donne alors :\n\n$$\\operatorname{ord}(3) = \\operatorname{ord}(2^8) = \\frac{10}{\\gcd(10, 8)} = \\frac{10}{2} = 5.$$\n\nOn retrouve bien $5$.\n\n**Résultat final.** La suite des puissances de $3$ modulo $11$ est $(1, 3, 9, 5, 4)$, de longueur $5$. L'ordre de $3$ vaut $5$, qui divise $10$. $3$ n'est pas générateur de $\\mathbb{Z}_{11}^*$ ; il engendre le sous-groupe cyclique des résidus quadratiques $\\{1, 3, 4, 5, 9\\}$. La formule $\\operatorname{ord}(2^8) = 10 / \\gcd(10, 8) = 5$ confirme le résultat.",
+   "valide": true,
+   "erreurs": "Calculs exacts (suite 1,3,9,5,4,1 ; ordre 5 | 10 ; {1,3,4,5,9} = résidus quadratiques ; 3=2^8 et 10/gcd(10,8)=5). Seul défaut : artefact de rédaction en Étape 6 (« 2^8≡7 » aussitôt rectifié en « 2^8≡3 ») ; conclusion finale exacte.",
+   "controles": [
+    {
+     "expression": "27-2*11",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "15-11",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "12-11",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "25-2*11",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Accord de clé avec de petits nombres",
+   "corrige": "**Objectif.** Mettre en œuvre le protocole de Diffie–Hellman sur $p = 23$, $g = 5$, avec $a = 6$ et $b = 15$, puis se placer du côté d'un observateur passif.\n\n**Étape 1 — Vérifier que $g = 5$ est générateur de $\\mathbb{Z}_{23}^*$.** On construit la table des puissances de $5$ modulo $23$ en multipliant par $5$ à chaque pas et en réduisant :\n\n| $n$ | $5^n \\bmod 23$ | | $n$ | $5^n \\bmod 23$ |\n|---|---|---|---|---|\n| 0 | 1 | | 11 | 22 |\n| 1 | 5 | | 12 | 18 |\n| 2 | 2 | | 13 | 21 |\n| 3 | 10 | | 14 | 13 |\n| 4 | 4 | | 15 | 19 |\n| 5 | 20 | | 16 | 3 |\n| 6 | 8 | | 17 | 15 |\n| 7 | 17 | | 18 | 6 |\n| 8 | 16 | | 19 | 7 |\n| 9 | 11 | | 20 | 12 |\n| 10 | 9 | | 21 | 14 |\n\nÀ l'exposant $22 = p-1$, on retombe sur $1$, et les $22$ éléments non nuls $\\{1, 2, \\ldots, 22\\}$ apparaissent chacun exactement une fois dans le cycle. Donc $\\operatorname{ord}(5) = 22$ : **$5$ est un générateur de $\\mathbb{Z}_{23}^*$.**\n\nRemarque intermédiaire utile : $5^{11} \\equiv 22 \\equiv -1 \\pmod{23}$, conformément au petit théorème de Fermat (puisque $(p-1)/2 = 11$), ce qui confirme que $5$ est un non-résidu quadratique — condition nécessaire pour être générateur.\n\n**Étape 2 — Calcul de $A$ et $B$.**\n\n$$A \\equiv g^a = 5^6 \\pmod{23}.$$\n\nOn lit dans la table : $5^6 \\equiv 8$. Donc $A = 8$.\n\n$$B \\equiv g^b = 5^{15} \\pmod{23}.$$\n\nOn lit dans la table : $5^{15} \\equiv 19$. Donc $B = 19$.\n\n**Étape 3 — Calcul du secret partagé côté Alice.** Alice reçoit $B = 19$ et calcule $s_A = B^a = 19^6 \\bmod 23$. On procède par exponentiation rapide :\n\n$$19^2 = 361 = 15 \\times 23 + 16 \\equiv 16 \\pmod{23}.$$\n$$19^4 = (19^2)^2 \\equiv 16^2 = 256 = 11 \\times 23 + 3 \\equiv 3 \\pmod{23}.$$\n$$19^6 = 19^4 \\times 19^2 \\equiv 3 \\times 16 = 48 = 2 \\times 23 + 2 \\equiv 2 \\pmod{23}.$$\n\nDonc $s_A = 2$.\n\n**Étape 4 — Calcul du secret partagé côté Bob.** Bob reçoit $A = 8$ et calcule $s_B = A^b = 8^{15} \\bmod 23$. Décomposons $15 = 8 + 4 + 2 + 1$ :\n\n$$8^2 = 64 = 2 \\times 23 + 18 \\equiv 18 \\pmod{23}.$$\n$$8^4 \\equiv 18^2 = 324 = 14 \\times 23 + 2 \\equiv 2 \\pmod{23}.$$\n$$8^8 \\equiv 2^2 = 4 \\pmod{23}.$$\n\nPuis :\n$$8^{15} = 8^8 \\times 8^4 \\times 8^2 \\times 8^1 \\equiv 4 \\times 2 \\times 18 \\times 8.$$\n\nOn regroupe : $4 \\times 2 = 8$, puis $8 \\times 18 = 144 = 6 \\times 23 + 6 \\equiv 6$, enfin $6 \\times 8 = 48 \\equiv 2 \\pmod{23}$.\n\nDonc $s_B = 2$. On a bien $s_A = s_B = 2$ : **le secret partagé vaut $2$.**\n\n**Étape 5 — Vérification par réduction de l'exposant.** L'ordre de $g = 5$ vaut $22$. Les exposants se réduisent donc modulo $22$. Calculons :\n\n$$ab = 6 \\times 15 = 90.$$\n$$90 = 4 \\times 22 + 2 \\quad\\Longrightarrow\\quad 90 \\equiv 2 \\pmod{22}.$$\n\nAinsi :\n$$s = g^{ab} \\equiv 5^{90} \\equiv 5^2 \\pmod{23}.$$\n\nOr $5^2 = 25 = 23 + 2 \\equiv 2 \\pmod{23}$. On retombe bien sur $2$, ce qui confirme l'égalité $B^a = A^b = g^{ab}$.\n\n**Étape 6 — Point de vue de l'observateur passif.** Un observateur qui connaît $p$, $g$ et intercepte $A = 8$ peut simplement parcourir la table des puissances de $5$ : il lit la ligne $n = 6$, où figure $8$, et en déduit immédiatement $a = 6$. De même, à partir de $B = 19$, il lit $b = 15$ à la ligne $n = 15$. Une fois $a$ (ou $b$) retrouvé, il calcule $s = B^a = 19^6 \\equiv 2$ et casse le secret.\n\nCet exercice illustre la **mécanique** du protocole, pas sa sécurité : avec $p = 23$, la table ne contient que $22$ lignes, et le DLP se résout par simple lecture. La sécurité réelle exige $p$ de plusieurs milliers de bits et un sous-groupe d'ordre $q$ premier d'au moins $256$ bits, comme détaillé dans le chapitre.\n\n**Résultat final.** $5$ est générateur de $\\mathbb{Z}_{23}^*$ ; $A = 8$, $B = 19$ ; le secret partagé est $s = 2$ ; contrôle via $ab \\bmod 22 = 2$ et $5^2 \\equiv 2$. Un observateur retrouve $a = 6$ (ou $b = 15$) par lecture directe de la table.",
+   "valide": true,
+   "erreurs": "Tout est exact : table des 22 puissances de 5 mod 23 complète et correcte, A=8, B=19, 19^6≡2, 8^15≡2, 90≡2 mod 22, 5^2≡2. Léger flou de justification sur 5^11≡-1 attribué au petit théorème de Fermat (celui-ci donne 5^22≡1, donc 5^11≡±1 ; le signe moins vient de l'ordre 22 / non-résidu) — sans effet sur les résultats.",
+   "controles": [
+    {
+     "expression": "19*19-15*23",
+     "valeur": "16",
+     "ok": true,
+     "calcule": "16"
+    },
+    {
+     "expression": "16*16-11*23",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "4*2*18*8-50*23",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "90-4*22",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Ordres de grandeur",
+   "corrige": "**Objectif.** Donner une intuition chiffrée du coût des attaques contre le DLP, et comprendre pourquoi la taille de $p$ et la taille de $q$ jouent des rôles distincts.\n\nOn suppose un adversaire capable de $R = 10^{12}$ opérations par seconde (soit un téra-opération par seconde).\n\n**Étape 1 — Recherche exhaustive sur $2^{40}$.** Le nombre de valeurs à tester est :\n\n$$2^{40} = 1\\,099\\,511\\,627\\,776 \\approx 1{,}1 \\times 10^{12}.$$\n\nTemps nécessaire :\n\n$$t = \\frac{2^{40}}{R} \\approx \\frac{1{,}1 \\times 10^{12}}{10^{12}} \\approx 1{,}1\\text{ s}.$$\n\n**Conclusion :** un espace de $40$ bits est cassé en environ une seconde avec une machine raisonnablement puissante. C'est pourquoi un exposant de seulement $40$ bits est totalement insuffisant.\n\n**Étape 2 — Recherche exhaustive sur $2^{64}$.** On a :\n\n$$2^{64} = 18\\,446\\,744\\,073\\,709\\,551\\,616 \\approx 1{,}84 \\times 10^{19}.$$\n\nTemps nécessaire :\n\n$$t = \\frac{2^{64}}{10^{12}} \\approx 1{,}84 \\times 10^{7}\\text{ s}.$$\n\nEn convertissant (une année $\\approx 3{,}156 \\times 10^7$ s) :\n\n$$t \\approx \\frac{1{,}84 \\times 10^7}{3{,}156 \\times 10^7} \\approx 0{,}58\\text{ année},$$\n\nsoit environ **sept mois** (l'ordre de grandeur de plusieurs mois est retenu dans le corrigé indicatif). En pratique, une recherche exhaustive trouve la solution en moyenne à $q/2 = 2^{63}$ essais, ce qui divise le temps par deux (environ trois à quatre mois), mais l'ordre de grandeur reste celui d'une campagne réaliste pour un adversaire motivé.\n\n**Conclusion :** un espace de $64$ bits n'est plus considéré comme sûr face à un adversaire doté de ressources importantes.\n\n**Étape 3 — Attaque générique sur un sous-groupe d'ordre $q \\approx 2^{256}$.** Les attaques génériques (baby-step giant-step, rho de Pollard) atteignent le DLP en $\\sqrt{q}$ opérations, ce qui est optimal d'après la borne de Shoup. Ici :\n\n$$\\sqrt{q} \\approx \\sqrt{2^{256}} = 2^{128} \\approx 3{,}4 \\times 10^{38}.$$\n\nTemps nécessaire :\n\n$$t = \\frac{2^{128}}{10^{12}} \\approx 3{,}4 \\times 10^{26}\\text{ s}.$$\n\nEn années :\n\n$$t \\approx \\frac{3{,}4 \\times 10^{26}}{3{,}156 \\times 10^7} \\approx 1{,}1 \\times 10^{19}\\text{ années}.$$\n\n**Conclusion :** l'ordre de grandeur est $\\sim 10^{19}$ années, à comparer à l'âge de l'Univers ($\\sim 1{,}4 \\times 10^{10}$ années). L'attaque est physiquement irréalisable. C'est précisément le niveau visé par les paramètres modernes (par exemple les courbes elliptiques à $256$ bits, où il n'existe pas d'attaque meilleure que les méthodes génériques).\n\n**Étape 4 — Piège : augmenter $q$ sans augmenter $p$.** Dans $\\mathbb{Z}_p^*$, l'attaque la moins chère n'est pas toujours l'attaque générique en $\\sqrt{q}$. Dès que $p$ est de taille modérée, le **crible de corps de nombres (NFS)** s'applique, dont la complexité dépend de $p$ et non de $q$ :\n\n$$L_p(1/3) = \\exp\\!\\big(c\\,(\\ln p)^{1/3}(\\ln\\ln p)^{2/3}\\big).$$\n\nConséquence : si l'on prend par exemple $p$ de $2048$ bits et $q$ de $512$ bits, l'attaque générique coûterait $\\sqrt{q} \\approx 2^{256}$ opérations — inaccessible — mais le NFS, qui ne regarde que $p$, coûte environ $2^{112}$ opérations, ce qui fixe la vraie sécurité. **Augmenter $q$ sans augmenter $p$ ne fait donc pas monter la sécurité réelle** : c'est $p$ qui devient le goulot d'étranglement.\n\nC'est précisément la leçon du chapitre :\n\n- pour viser environ $112$ bits de sécurité en corps finis, il faut $p \\approx 2048$ bits (et $q \\approx 256$ bits suffisent, puisque $\\sqrt{q} \\approx 2^{128}$ dépasse déjà les $112$ bits) ;\n- pour viser environ $128$ bits de sécurité, il faut monter à $p \\approx 3072$ bits ;\n- à sécurité égale, les courbes elliptiques (chapitre 17) permettent des clés bien plus courtes parce qu'aucun analogue du NFS n'y est connu.\n\n**Mises en garde.** Ces chiffres sont idéalisés : ils supposent un coût unitaire constant par opération, ignorent la mémoire (baby-step giant-step demande $O(\\sqrt{q})$ éléments stockés), le parallélisme, les coûts de communication et les progrès algorithmiques futurs. Une évaluation rigoureuse de sécurité doit considérer l'attaque la moins chère, pas la plus mise en avant, et réévaluer périodiquement les tailles, comme le recommandent le NIST SP 800-57 et l'ANSSI.\n\n**Résultat final.** À $10^{12}$ opérations par seconde : $2^{40}$ est cassé en $\\sim 1$ s ; $2^{64}$ en quelques mois ; une attaque générique contre $q \\approx 2^{256}$ coûterait $\\sim 10^{19}$ années — hors d'atteinte. Mais dans $\\mathbb{Z}_p^*$, augmenter $q$ sans augmenter $p$ n'apporte rien, car le NFS dépend de $p$ : c'est cette limitation structurelle qui motive le passage aux courbes elliptiques.",
+   "valide": true,
+   "erreurs": "Chiffres tous vérifiés : 2^40=1 099 511 627 776, 2^64≈1,84e19, t≈1,84e7 s ≈0,58 an (≈7 mois, ce qui corrige les « six mois » de l'indicatif), 2^128≈3,4e38, 3,4e26 s≈1,1e19 ans, L_p(1/3) et les repères 2048→112 bits / 3072→128 bits conformes aux standards cités ; aucune mesure inventée.",
+   "controles": [
+    {
+     "expression": "1099511627776/1000000000000",
+     "valeur": "1.1",
+     "ok": true,
+     "calcule": "1.09951"
+    },
+    {
+     "expression": "18446744073709551616/1000000000000",
+     "valeur": "1.84e7",
+     "ok": true,
+     "calcule": "1.84467e+07"
+    },
+    {
+     "expression": "18446744073709551616/1000000000000/31560000",
+     "valeur": "0.58",
+     "ok": true,
+     "calcule": "0.584498"
+    },
+    {
+     "expression": "340282366920938463463374607431768211456/1000000000000/31560000",
+     "valeur": "1.1e19",
+     "ok": true,
+     "calcule": "1.07821e+19"
+    }
+   ]
+  }
+ ]
+}

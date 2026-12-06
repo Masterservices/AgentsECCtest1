@@ -1,0 +1,134 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Tassement",
+   "corrige": "## Exercice 1 — Tassement\n\n### Rappel des notations du chapitre\n\n- $t_0$ : épaisseur libre de la butée, mesurée sous la pression de référence $0{,}5\\ \\mathrm{kPa}$.\n- $\\delta$ : enfoncement consommé.\n- $\\varepsilon_c = \\delta / t_0$ : tassement de structure (sans unité).\n- $\\varepsilon_d$ : tassement auquel commence la branche de densification, mesuré sur coupon.\n- Marge de dimensionnement : $\\varepsilon_c \\le \\varepsilon_d - 0{,}10$, soit $t_0 \\ge \\delta / (\\varepsilon_d - 0{,}10)$.\n\n---\n\n### 1. Butée neuve : $t_0 = 25\\ \\mathrm{mm}$, $\\delta = 8\\ \\mathrm{mm}$\n\n**Étape 1 — Calculer $\\varepsilon_c$ :**\n\n$$\n\\varepsilon_c = \\frac{\\delta}{t_0} = \\frac{8}{25} = 0{,}32\n$$\n\nSoit **32 % de tassement**. C'est le même chiffre que l'exemple d'atelier du chapitre.\n\n**Étape 2 — Épaisseur restante :**\n\n$$\n\\text{épaisseur restante} = t_0 - \\delta = 25 - 8 = 17\\ \\mathrm{mm}\n$$\n\nIl reste **17 mm de matière** sous la face de contact.\n\n**Étape 3 — Marge disponible avant densification ($\\varepsilon_d = 0{,}65$) :**\n\nSeuil admissible de tassement :\n\n$$\n\\varepsilon_{\\text{max}} = \\varepsilon_d - 0{,}10 = 0{,}65 - 0{,}10 = 0{,}55\n$$\n\nÉpaisseur minimale requise :\n\n$$\nt_{0,\\min} = \\frac{\\delta}{\\varepsilon_{\\text{max}}} = \\frac{8}{0{,}55} \\approx 14{,}5\\ \\mathrm{mm}\n$$\n\nMarge en tassement :\n\n$$\n\\Delta\\varepsilon = \\varepsilon_{\\text{max}} - \\varepsilon_c = 0{,}55 - 0{,}32 = 0{,}23\n$$\n\nMarge en épaisseur (par rapport au minimum) :\n\n$$\n\\Delta t = t_0 - t_{0,\\min} = 25 - 14{,}5 = 10{,}5\\ \\mathrm{mm}\n$$\n\n**Conclusion neuve :** $\\varepsilon_c = 0{,}32 < 0{,}55$ : la condition $\\varepsilon_c \\le \\varepsilon_d - 0{,}10$ est **largement satisfaite**. La butée de 25 mm travaille dans le plateau, loin de la densification.\n\n---\n\n### 2. Butée vieillie : $t_0 = 21\\ \\mathrm{mm}$, même $\\delta = 8\\ \\mathrm{mm}$\n\n**Étape 1 — Nouveau $\\varepsilon_c$ :**\n\n$$\n\\varepsilon_c = \\frac{8}{21} \\approx 0{,}381\n$$\n\nSoit environ **38 % de tassement** (contre 32 % neuf).\n\n**Étape 2 — Épaisseur restante :**\n\n$$\n21 - 8 = 13\\ \\mathrm{mm}\n$$\n\n**Étape 3 — Marge :**\n\n$$\n\\Delta\\varepsilon = 0{,}55 - 0{,}381 \\approx 0{,}169\n$$\n\nLa condition reste encore respectée ($0{,}381 < 0{,}55$), mais la marge a **foncé de 0,23 à environ 0,17** : elle a perdu près d'un tiers.\n\n**Étape 4 — Quand devient-ce critique ?**\n\nLe seuil exact où l'on passe en densification prématurée est $\\varepsilon_c = \\varepsilon_d - 0{,}10 = 0{,}55$, soit :\n\n$$\nt_{0,\\text{critique}} = \\frac{8}{0{,}55} \\approx 14{,}5\\ \\mathrm{mm}\n$$\n\nSi le vieillissement fait tomber $t_0$ en dessous de 14,5 mm, la butée **talonne** : densification précoce, raideur qui s'envole, choc métal contre métal — exactement ce que le chapitre redoute.\n\n---\n\n### 3. Conclusion : intérêt du passeport de patronage\n\n1. **Deux butées « identiques » au dessin ne sont plus identiques après cycles** : la même consigne de $\\delta$ produit un $\\varepsilon_c$ différent selon l'état de $t_0$.\n2. **Sans $t_0$ consigné, le $\\varepsilon_c$ calculé n'a plus de sens** : deux opérateurs, deux mesures, deux interprétations — le chapitre insiste déjà sur la convention de pression de référence pour la même raison.\n3. **Le passeport permet de recalculer la marge** $\\varepsilon_d - 0{,}10 - \\varepsilon_c$ après chaque série de cycles et de décider objectivement : continuer, recharger, ou remplacer la butée (pièce d'usure, démontable).\n4. **Ordre de grandeur à retenir** : une perte de 4 mm sur $t_0$ (25 → 21 mm) fait passer $\\varepsilon_c$ de 0,32 à 0,38 ; c'est modéré, mais cela montre la tendance — et le seuil dur est à $t_0 \\approx 14{,}5\\ \\mathrm{mm}$ pour $\\delta = 8\\ \\mathrm{mm}$.\n\n**Réponses finales :**\n\n- Neuve : $\\varepsilon_c = 0{,}32$ ; restant $= 17\\ \\mathrm{mm}$ ; marge $= 0{,}23$ (ou $t_{0,\\min} \\approx 14{,}5\\ \\mathrm{mm}$, soit 10,5 mm d'épaisseur de sécurité).\n- Vieillie : $\\varepsilon_c \\approx 0{,}38$ ; restant $= 13\\ \\mathrm{mm}$ ; marge $\\approx 0{,}17$.\n- Passeport : indispensable pour suivre $t_0$, recalculer $\\varepsilon_c$ et anticiper le talonnage.",
+   "valide": true,
+   "erreurs": "Calculs exacts et conformes au chapitre (règle εc ≤ εd − 0,10). Seule imprécision de style : « perdu près d'un tiers » pour 0,23 → 0,169 (perte réelle ≈ 26 %, soit plutôt un quart).",
+   "controles": [
+    {
+     "expression": "8/25",
+     "valeur": "0.32",
+     "ok": true,
+     "calcule": "0.32"
+    },
+    {
+     "expression": "8/0.55",
+     "valeur": "14.545≈14.5",
+     "ok": null
+    },
+    {
+     "expression": "0.55-0.32",
+     "valeur": "0.23",
+     "ok": true,
+     "calcule": "0.23"
+    },
+    {
+     "expression": "8/21",
+     "valeur": "0.381",
+     "ok": true,
+     "calcule": "0.380952"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Trois phases",
+   "corrige": "## Exercice 2 — Trois phases (fiche 15)\n\nCet exercice est un **exercice de tracé** : on ne peut pas dessiner ici, mais on donne le cahier des charges complet de la planche, les cotes exactes tirées de la fiche 15, et les points de contrôle qui font qu'une copie est juste ou fausse.\n\n---\n\n### 1. Données à reprendre telles quelles (fiche 15)\n\n| Élément | Valeur |\n|---|---|\n| Tige | $\\varnothing\\ 20\\ \\mathrm{mm}$ |\n| Alésage de la peau | $\\varnothing\\ 26\\ \\mathrm{mm}$ |\n| **Jeu radial** | $(26 - 20)/2 = 3\\ \\mathrm{mm}$ |\n| Couronne $\\varnothing$ extérieur | $76\\ \\mathrm{mm}$ |\n| Largeur radiale | $25\\ \\mathrm{mm}$ |\n| Circonférence moyenne | $\\approx 160\\ \\mathrm{mm}$ |\n| Semelle | $5\\ \\mathrm{mm}$ |\n| Étages | 2 étages de 4 fuseaux, décalés de $45^\\circ$ |\n| Flèche $f$ | $10\\ \\mathrm{mm}$ (tolérance $\\pm 1\\ \\mathrm{mm}$ sur gabarit) |\n| Corde $b$ | $40\\ \\mathrm{mm}$ |\n| **Épaisseur libre $t_0$** | $5 + 10 + 10 = 25\\ \\mathrm{mm}$ |\n| Enfoncement visé $\\delta$ | $8\\ \\mathrm{mm}$ |\n\nVérification de $t_0$ : semelle (5) + flèche étage 1 (10) + flèche étage 2 (10) $= 25\\ \\mathrm{mm}$. Cohérent.\n\nVérification du jeu radial : la tige $\\varnothing\\ 20$ passe dans l'alésage $\\varnothing\\ 26$ ; le jeu radial vaut bien $3\\ \\mathrm{mm}$ de chaque côté. Sur axe horizontal, la tige peut fléchir : **ce jeu doit rester intact en phase C**, la butée ne servant jamais de palier.\n\n---\n\n### 2. Convention de hachures (identique dans les trois vues)\n\nComme demandé dans la section « Figure à tracer » du chapitre :\n\n- **Hachures serrées** : âme dense (côté semelle / âme mousse $35\\ \\mathrm{kg/m^3}$).\n- **Hachures croisées** : ouate de plateau (étage de semelle, nappes 200 g/m²).\n- **Pointillé léger** : nappe de contact (nappes 100 g/m² croisées à $90^\\circ$).\n- **Blanc réservé** : vides d'air / évents.\n- Les trois vues s'alignent sur **la même ligne de semelle**.\n\n---\n\n### 3. Phase A — Repos\n\n**État :** mobile à quelques millimètres de la butée, rien n'est en contact.\n\n**À coter :**\n\n- $t_0 = 25\\ \\mathrm{mm}$ (épaisseur libre totale, semelle + deux flèches).\n- $f = 10\\ \\mathrm{mm}$ (flèche de chaque fuseau), $b = 40\\ \\mathrm{mm}$ (corde, brides sur la semelle).\n- Jeu radial $= 3\\ \\mathrm{mm}$ (coter le diamètre tige 20 et l'alésage 26).\n- Vides d'air : blancs réservés entre fuseaux et sous les évents (4 œillets $\\varnothing\\ 3\\ \\mathrm{mm}$ en périphérie de semelle).\n\n**Flèches de sens :** flèche de montage (sens de l'axe du vérin), position des évents.\n\n**Direction de coucher (à indiquer même au repos, par des flèches fantômes ou une légende) :**\n\n- Les deux étages sont décalés de $45^\\circ$ (quinconce).\n- Les fuseaux se couchent **vers la périphérie** (vers $\\varnothing\\ 76\\ \\mathrm{mm}$), **jamais vers l'alésage** (vers $\\varnothing\\ 26\\ \\mathrm{mm}$).\n- Sur une coupe longitudinale passant par l'axe : les fuseaux du plan de coupe montrent leurs flèches vers l'extérieur ; les fuseaux hors plan sont représentés en pointillé ou par la mention « décalés $45^\\circ$ ».\n\n---\n\n### 4. Phase B — Contact ($\\delta_1 \\approx 1\\ \\mathrm{mm}$)\n\n**État :** le mobile affleure ; première touche marquée par une **étoile**.\n\n**Ce que l'on montre :**\n\n- Enfoncement $\\delta_1$ « de l'ordre du millimètre » : $\\delta_1 \\sim 1\\ \\mathrm{mm}$, donc $\\varepsilon_{c,1} \\approx 1/25 = 0{,}04$ (4 %) — encore loin de la densification.\n- L'empreinte est **ponctuelle** : seuls les sommets des fuseaux (crêtes) et les reliefs de la peau de garde touchent. Le premier étage seul commence à travailler.\n- Les flèches fines d'**amorçage du coucher** partent des sommets, orientées **vers la périphérie**, pour chaque étage.\n\n**Erreur fréquente :** représenter l'empreinte déjà pleine largeur en phase B — c'est faux, le contact n'est encore que ponctuel.\n\n---\n\n### 5. Phase C — Compression ($\\delta = 8\\ \\mathrm{mm}$)\n\n**État :** mobile enfoncé de la course visée.\n\n**À coter et écrire :**\n\n- Enfoncement : $\\delta = 8\\ \\mathrm{mm}$.\n- Épaisseur restante : $t_0 - \\delta = 25 - 8 = 17\\ \\mathrm{mm}$.\n- À côté : $\\varepsilon_c = \\delta / t_0 = 8/25 = 0{,}32$.\n- Jeu radial toujours **préservé** (3 mm intacts) : le dessin doit montrer la tige centrée, sans contact avec l'alésage.\n\n**Ce que l'on montre :**\n\n- Fuseaux **couchés** vers la périphérie (flèches de phase B devenues état réel).\n- Empreinte **élargie** (le contact n'est plus ponctuel).\n- Cloisons en chicane (même si la fiche 15 ne détaille pas le cloisonnement comme la 16, les nervures restent hors de la ligne de contact principale).\n- En **trait interrompu fantôme** : la zone de densification que l'on cherche à ne pas atteindre (le dessin doit signaler que $\\varepsilon_c = 0{,}32$ reste sous $\\varepsilon_d - 0{,}10$).\n\n**Vérification demandée — aucun fuseau vers l'alésage :**\n\n- Sur coupe, les flèches de coucher des 4 fuseaux du plan de coupe pointent toutes vers $\\varnothing\\ 76\\ \\mathrm{mm}$.\n- Les 4 fuseaux décalés de $45^\\circ$ sont hors plan : ils ne peuvent pas converger vers l'axe dans cette coupe — le décalage en quinconce garantit qu'aucun ne se couche vers l'alésage dans le plan utile.\n- Critique de conformité : **si une flèche de coucher croise le rayon vers l'alésage, la copie est fausse.**\n\n---\n\n### 6. Liste de contrôle de la planche\n\n1. Trois vues alignées sur la même ligne de semelle (même origine verticale).\n2. Mêmes hachures dans les trois phases (pas de convention qui change).\n3. Cotes présentes : $t_0 = 25$, $\\delta = 8$ (et $\\delta_1 \\sim 1$ en B), $f = 10$, $b = 40$, jeu radial $3$ (ou $\\varnothing 20 / \\varnothing 26$).\n4. Écriture $\\varepsilon_c = 0{,}32$ et épaisseur restante $17\\ \\mathrm{mm}$ en phase C.\n5. Étoile de première touche en phase B, empreinte ponctuelle.\n6. Toutes les flèches de coucher vers la périphérie ; **zéro** direction vers l'alésage.\n7. Zone de densification en trait fantôme interrompu ; jeu radial préservé en phase C.\n8. Mention des évents et du sens de montage en phase A.\n\n**Réponse finale :** la planche juste est celle qui montre, sans ambiguïté, $t_0 = 25\\ \\mathrm{mm}$ au repos, un contact ponctuel vers $\\delta_1 \\sim 1\\ \\mathrm{mm}$, puis $\\delta = 8\\ \\mathrm{mm}$ avec $\\varepsilon_c = 0{,}32$, 17 mm restants, un jeu radial de 3 mm intact, et des fuseaux qui se couchent tous vers la périphérie.",
+   "valide": true,
+   "erreurs": "Cotes conformes à la fiche 15 ; jeu radial, t0 et εc exacts. Léger flottement de raisonnement : le décalage en quinconce à 45° n'a pas par lui-même « garanti » le sens de couchage — c'est l'amorçage vers la périphérie qui l'impose.",
+   "controles": [
+    {
+     "expression": "(26-20)/2",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "5+10+10",
+     "valeur": "25",
+     "ok": true,
+     "calcule": "25"
+    },
+    {
+     "expression": "8/25",
+     "valeur": "0.32",
+     "ok": true,
+     "calcule": "0.32"
+    },
+    {
+     "expression": "1/25",
+     "valeur": "0.04",
+     "ok": true,
+     "calcule": "0.04"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Points à vérifier par essai",
+   "corrige": "## Exercice 3 — Points à vérifier par essai (fiche 16)\n\nRédaction de la liste de contrôle en **quatre rubriques**. Contrainte : **aucune promesse** (ni énergie absorbée, ni durée de vie, ni niveau sonore garanti) — uniquement des **observations**, des **moyens de mesure**, des **moments d'inspection** et des **seuils de décision**.\n\nLes valeurs de la fiche 16 servent de références de calcul, pas d'engagements : $m = 3\\ \\mathrm{kg}$, $v = 0{,}4\\ \\mathrm{m/s}$, $E = 0{,}24\\ \\mathrm{J}$, $F_{\\text{moy}} = 30\\ \\mathrm{N}$, crête visée $\\sim 50\\ \\mathrm{N}$ ($\\eta \\approx 0{,}6$), empreinte $2{,}4 \\times 10^{-3}\\ \\mathrm{m^2}$, $\\delta = 8\\ \\mathrm{mm}$, $t_0 = 30\\ \\mathrm{mm}$, $\\varepsilon_c \\approx 0{,}27$.\n\n---\n\n### Rubrique 1 — Rebond\n\n| Élément | Contenu |\n|---|---|\n| **Ce que l'on observe** | La vitesse de retour du chariot après contact ; d'où la fraction d'énergie restituée. |\n| **Comment on le mesure** | Mesurer la vitesse de retour $v_r$ du chariot juste après la fin du contact (même méthode de mesure que la vitesse d'arrivée $v = 0{,}4\\ \\mathrm{m/s}$). Fraction d'énergie restituée : $f_r = (v_r / v)^2$ (même masse de part et d'autre). À défaut de capteur, comparer la hauteur ou la course de retour. |\n| **Quand on l'inspecte** | Dès la première série d'essais, puis après chaque série de cycles (le rembourrage se tasse, la porosité effective évolue). |\n| **Seuil déclenchant une reprise de patron** | Si $f_r$ est trop élevé (le chariot renvoyé dans la zone de travail) : **reprendre la porosité des évents** — les évents sont trop étanches ou insuffisants selon le cas, la restitution élastique domine sur l'hystérésis. Décision : ajuster les évents, puis **relancer l'essai** ; ne pas conclure sur l'absence de rebond tant que $f_r$ n'est pas mesuré. |\n\n---\n\n### Rubrique 2 — Bruit\n\n| Élément | Contenu |\n|---|---|\n| **Ce que l'on observe** | Le bruit de l'effondrement ; en particulier un **claquement unique**, qui signale des plis **trop semblables** s'effondrant simultanément. |\n| **Comment on l'écoute** | Écoute à l'oreille pendant l'essai, consignée (présence/absence de claquement unique, nombre de claquements, caractère continu ou saccadé). Comparer avec le même essai sur coupon si possible. Pas de promesse de niveau sonore : on note un **fait acoustique**, pas un dB garanti. |\n| **Quand on l'inspecte** | Pendant chaque impact, puis immédiatement après la série ; l'oreille juge le **type** de bruit, pas son intensité normalisée. |\n| **Seuil déclenchant une reprise de patron** | Un **claquement unique** au lieu d'un effondrement échelonné → les six plis (pas libres 5,5 / 5 / 4,5 mm) ne sont pas assez étages ou se sont tassés au même rythme → **reprendre le patron** : augmenter l'écart de pas entre étages, vérifier la décalage réel des hauteurs après garnissage. |\n\n---\n\n### Rubrique 3 — Déchirure\n\n| Élément | Contenu |\n|---|---|\n| **Ce que l'on observe** | L'état des **quatre onglets d'angle** et des **fonds de pli** : déchirure, fil rompu, séparation de couture, ouverture de l'onglet. Les coins sont « les derniers à s'effondrer et les premiers à déchirer » (patron, fiche 16). |\n| **Comment on le mesure** | Inspection visuelle (et au besoin à la main, sans forcer) : photographie ou croquis avant/après ; compter les onglets et fonds de pli atteints ; noter la longueur de déchirure si elle existe. |\n| **Quand on l'inspecte** | **Après chaque série de cycles**, et en fin de vie de la pièce (pièce d'usure). Avant la série : état de référence des quatre onglets. |\n| **Seuil déclenchant une reprise de patron** | Toute **déchirure d'un onglet** ou ouverture d'un **fond de pli** → reprise du patron : renforcer l'onglet, décaler l'excédent hors du fond de pli (jamais dedans), revérifier que le cœur des plis reste creux (« un pli garni ne se replie plus, il se casse »). Décision : réparer ou remplacer la butée, puis relancer l'essai. |\n\n---\n\n### Rubrique 4 — Déplacement du rembourrage\n\n| Élément | Contenu |\n|---|---|\n| **Ce que l'on observe** | Migration de l'ouate : caisson qui se vide, autre qui se densifie ; **ouate tassée en partie basse** (sur axe vertical) ou sur un côté (talonnage unilatéral). La moyenne de $\\varepsilon_c$ peut rester rassurante tout en masquant un défaut local. |\n| **Comment on le mesure** | **Peser** chaque caisson avant et après la série (balance, masse surfacique × nombre de nappes) ; **repérer** visuellement les caissons (numéroter) ; comparer les masses caisson par caisson — c'est le contrôle « bien plus fiablement qu'au jugé de la main » (cloisonnement, chapitre 11). |\n| **Quand on l'inspecte** | Avant la série (masses de référence) et **après chaque série de cycles**, en ouvrant la bride démontable. |\n| **Seuil déclenchant une reprise de patron** | Masses de caissons **déséquilibrées** au-delà de la tolérance de remplissage (rappel : $\\tau_r$ visé 0,50–0,75 ; l'écart caisson-à-caisson doit rester dans la tolérance de pose) ou **ouate nettement accumulée en partie basse** → reprise : revérifier le pas de cloisonnement (entre $t_0/2$ et $2t_0$, ici $30/2 = 15\\ \\mathrm{mm}$ à $60\\ \\mathrm{mm}$), le nombre de caissons sous l'empreinte (≥ 3), l'étanchéité des cloisons en chicane, et le gradient de densité (contact léger / plateau / âme dense). |\n\n---\n\n### Synthèse : format attendu\n\nChaque rubrique répond aux **quatre questions** dans l'ordre :\n\n1. **Observer** quoi ?\n2. **Mesurer / écouter** comment ?\n3. **Inspecter** quand ?\n4. **Quel seuil** déclenche une reprise de patron ?\n\nAucune rubrique ne dit « la butée absorbe X joules » ni « le bruit restera sous Y » : on dit **ce que l'on voit, ce que l'on pèse, ce que l'on décide**.\n\n**Réponse finale :** les quatre rubriques (rebond → porosité des évents ; bruit → étagement des pas ; déchirure → onglets et fonds de pli ; déplacement → équilibre des masses de caissons) forment la liste de contrôle complète de la fiche 16, sans promesse, avec un critère de reprise de patron explicite pour chacune.",
+   "valide": true,
+   "erreurs": "Format à quatre questions respecté, aucune promesse. Les valeurs attribuées à la fiche 16 (hors extrait fourni) sont toutes internes cohérentes avec les formules du chapitre : E=½mv², F=E/δ, F_crête=F_moy/η, εc=δ/t0, pas de cloisonnement entre t0/2 et 2t0.",
+   "controles": [
+    {
+     "expression": "0.5*3*0.4^2",
+     "valeur": "0.24",
+     "ok": true,
+     "calcule": "0.24"
+    },
+    {
+     "expression": "0.24/0.008",
+     "valeur": "30",
+     "ok": true,
+     "calcule": "30"
+    },
+    {
+     "expression": "30/0.6",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "8/30",
+     "valeur": "0.267≈0.27",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Prompts",
+   "corrige": "## Exercice 4 — Prompts (fiche 16)\n\nOn écrit **deux couples** de prompts (image + négatif) : l'un pour une **vue de trois quarts**, l'autre pour la **coupe seule**, puis on compare pour garder celle qui rend le **cloisonnement lisible**.\n\nLe prompt négatif doit interdire explicitement ce qui ferait mentir le dessin :\n\n- garnissage **au cœur des plis** (le cœur reste creux : « un pli garni ne se replie plus, il se casse »),\n- **coins sans onglets** (les onglets d'angle sont les derniers à s'effondrer et les premiers à déchirer),\n- **cloisons traversant l'empreinte** (piqûre qui crée un plot rigide),\n- **cotes inventées**.\n\n---\n\n### Version A — Vue de trois quarts\n\n**Prompt image (A) :**\n\n> « Vue en trois quarts d'une butée textile rectangulaire à six plis effondrables pour axe linéaire, cadre 60 × 40 mm, six pas libres légèrement étagés 5,5 / 5 / 4,5 mm, trois cloisons verticales en chicane d'une face à l'autre formant quatre caissons de 15 × 40 mm, onglets d'angle visibles sur les quatre coins, cœur des plis creux, deux nappes d'ouate par paroi, platine de fixation en bout d'axe linéaire et bride démontable, hachures distinctes par densité, trait technique noir sur fond blanc, style planche de patronage. »\n\n**Prompt négatif (A) :**\n\n> « Pas de texte, pas de cotes inventées, pas de légende incrustée, pas de logo, pas de mains, pas de photoréalisme, pas de fond d'atelier, pas de garnissage remplissant le cœur des plis, pas de coins arrondis qui effacent les onglets, pas de cloisons traversant l'empreinte de contact, pas de plis régularisés à l'excès, pas de reflets métalliques, pas de perspective écrasée. »\n\n---\n\n### Version B — Coupe seule\n\n**Prompt image (B) :**\n\n> « Coupe longitudinale d'une butée textile rectangulaire à six plis effondrables pour axe linéaire, cadre 60 × 40 mm, épaisseur libre 30 mm, pas libre 5 mm, plis de hauteurs étagées 5,5 / 5 / 4,5 mm, quatre caissons cloisonnés en chicane vus en coupe, cœur des plis creux, onglets d'angle en coupe, platine de fixation et bride démontable, hachures distinctes par densité, cœur blanc pour les vides d'air, trait technique noir sur fond blanc, style planche de coupe. »\n\n**Prompt négatif (B) :**\n\n> « Pas de texte, pas de cotes inventées, pas de légende incrustée, pas de logo, pas de mains, pas de photoréalisme, pas de fond d'atelier, pas de garnissage au cœur des plis, pas de coins sans onglets, pas de cloisons traversant l'empreinte, pas de plis régularisés à l'excès, pas de reflets métalliques, pas de perspective écrasée. »\n\n---\n\n### Comparaison des deux versions\n\n| Critère | Trois quarts (A) | Coupe seule (B) |\n|---|---|---|\n| Généralité de la pièce | Vue d'ensemble : platine, bride, volume | Vue réduite à la structure interne |\n| **Lisibilité du cloisonnement** | Les cloisons sont vues de l'extérieur : on devine la chicane, on ne la **voit pas** pleinement ; le remplissage des caissons peut sembler continu | Les cloisons apparaissent **en coupe, alternées d'une face à l'autre** : la chicane et les quatre caissons de 15 × 40 mm sont lisibles d'un coup d'œil |\n| Cœur des plis | Moins visible (masqué par la paroi) | Explicitement blanc / vide en coupe |\n| Onglets d'angle | Visibles sur les coins | Visibles en coupe, mais moins « reconnaissables » que de face |\n| Risque de mensonge | Confondre cloisons et nervures pleines, cacher la chicane | Aplatir la géométrie, faire croire à des plis tous identiques |\n\n**Décision :** on **garde la coupe seule (version B)** pour la planche de contrôle du cloisonnement : c'est elle qui montre la chicane, le cœur creux et l'absence de piqûre sous l'empreinte. La vue trois quarts (A) reste utile comme **vue d'ensemble** (montage, bride, sens de l'axe), mais elle ne suffit pas à vérifier le cloisonnement.\n\n**Réponse finale :** deux couples de prompts rédigés ci-dessus ; pour le cloisonnement lisible, retenir le couple **coupe seule (B)**, et n'utiliser la vue trois quarts (A) qu'en complément d'ensemble.",
+   "valide": true,
+   "erreurs": "Prompts conformes à l'exercice : les quatre interdits exigés figurent dans les négatifs ; 60 mm / 4 caissons = 15 mm exact ; somme des pas 2×(5,5+5+4,5) = 30 mm cohérente avec t0 de la fiche 16 ; décision (coupe B) conforme à la consigne.",
+   "controles": [
+    {
+     "expression": "60/4",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    },
+    {
+     "expression": "2*(5.5+5+4.5)",
+     "valeur": "30",
+     "ok": true,
+     "calcule": "30"
+    },
+    {
+     "expression": "3+1",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "5.5+5+4.5",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    }
+   ]
+  }
+ ]
+}

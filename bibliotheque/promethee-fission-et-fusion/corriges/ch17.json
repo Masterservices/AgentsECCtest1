@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Comparaison de scénarios de confinement",
+   "corrige": "## Corrigé de l'exercice 1\n\n### Étape 1 : Rappel de la grandeur à calculer\n\nLe **triple produit de Lawson** est :\n\n$$n \\cdot \\tau_E \\cdot T$$\n\nSes unités, en utilisant $n$ en $\\text{m}^{-3}$, $\\tau_E$ en $\\text{s}$ et $T$ en $\\text{keV}$, sont $\\text{keV} \\cdot \\text{s} \\cdot \\text{m}^{-3}$, exactement les unités du seuil donné : $3 \\times 10^{21} \\text{ keV} \\cdot \\text{s} \\cdot \\text{m}^{-3}$. Aucune conversion d'unité n'est nécessaire : les températures sont déjà exprimées en keV, comme le veut la convention du chapitre.\n\n### Étape 2 : Scénario A (tokamak avancé)\n\nDonnées : $n = 1,5 \\times 10^{20} \\text{ m}^{-3}$, $\\tau_E = 3,0 \\text{ s}$, $T = 15 \\text{ keV}$.\n\n$$n \\tau_E T = (1,5 \\times 10^{20}) \\times 3{,}0 \\times 15$$\n\nOn calcule d'abord les facteurs numériques : $1{,}5 \\times 3{,}0 \\times 15 = 67{,}5$.\n\nPuis la puissance de 10 : $10^{20} \\times 1 = 10^{20}$.\n\nDonc :\n\n$$n \\tau_E T = 67{,}5 \\times 10^{20} = 6{,}75 \\times 10^{21} \\text{ keV} \\cdot \\text{s} \\cdot \\text{m}^{-3}$$\n\n**Comparaison au seuil :**\n\n$$6{,}75 \\times 10^{21} \\geq 3 \\times 10^{21} \\quad \\checkmark$$\n\nLe scénario A franchit le seuil, avec un facteur $\\frac{6{,}75}{3} = 2{,}25$, soit environ 2,2 fois le seuil.\n\n### Étape 3 : Scénario B (compression inertielle par faisceaux d'ions)\n\nDonnées : $n = 5{,}0 \\times 10^{31} \\text{ m}^{-3}$, $\\tau_E = 2{,}0 \\times 10^{-11} \\text{ s}$, $T = 10 \\text{ keV}$.\n\n$$n \\tau_E T = (5{,}0 \\times 10^{31}) \\times (2{,}0 \\times 10^{-11}) \\times 10$$\n\nFacteurs numériques : $5{,}0 \\times 2{,}0 \\times 10 = 100$.\n\nPuissances de 10 : $10^{31} \\times 10^{-11} = 10^{20}$.\n\nDonc :\n\n$$n \\tau_E T = 100 \\times 10^{20} = 1{,}0 \\times 10^{22} \\text{ keV} \\cdot \\text{s} \\cdot \\text{m}^{-3}$$\n\n**Comparaison au seuil :**\n\n$$1{,}0 \\times 10^{22} \\geq 3 \\times 10^{21} \\quad \\checkmark$$\n\nLe scénario B franchit aussi le seuil, avec un facteur $\\frac{1{,}0 \\times 10^{22}}{3 \\times 10^{21}} \\approx 3{,}3$, soit environ 3,3 fois le seuil.\n\n### Étape 4 : Réponse à la question de synthèse\n\n**Résultats finaux :**\n\n| Scénario | $n\\tau_E T$ (keV·s·m⁻³) | Seuil $3\\times10^{21}$ ? | Marge |\n|---|---|---|---|\n| A (tokamak) | $6{,}75 \\times 10^{21}$ | Franchi | ×2,25 |\n| B (inertiel) | $1{,}0 \\times 10^{22}$ | Franchi | ×3,3 |\n\n**Les deux scénarios franchissent le seuil de Lawson.**\n\n**Ce que nous apprend cette comparaison :** le seuil $n\\tau_E T$ n'impose aucune voie unique. On peut y parvenir de deux manières radicalement opposées :\n\n- **Confinement magnétique (A)** : densité modeste ($\\sim 10^{20} \\text{ m}^{-3}$, comparable aux ordres de grandeur du chapitre) compensée par un temps de confinement long (quelques secondes).\n- **Confinement inertiel (B)** : densité extrême ($\\sim 10^{31} \\text{ m}^{-3}$, des centaines de fois la densité du plomb solide) compensée par un temps de confinement infinitésimal ($\\sim 10^{-11}$ s, le temps de traversée de l'onde de choc).\n\nLe triple produit est donc un **arbitre impartial** : ce qui compte, c'est le produit final, pas la manière dont chacun des trois facteurs y contribue. Une faible densité exige un long confinement ; un temps de confinement minuscule exige une densité colossale. C'est précisément la flexibilité physique décrite dans le chapitre.\n\n**Erreurs fréquentes :**\n- Oublier de multiplier par $T$ et ne calculer que $n\\tau_E$.\n- Mal gérer les puissances de 10 dans le scénario B ($10^{31} \\times 10^{-11} = 10^{20}$, pas $10^{42}$ ni $10^{22}$).\n- Comparer le résultat à un mauvais seuil, ou exprimer $T$ en kelvins alors que le seuil est donné en keV.\n- Conclure que « plus grand est toujours mieux » sans remarquer que les deux scénarios dépassent le seuil malgré des ordres de grandeur de $n$ et $\\tau_E$ opposés.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1.5*3*15",
+     "valeur": "67.5",
+     "ok": true,
+     "calcule": "67.5"
+    },
+    {
+     "expression": "6.75e21/3e21",
+     "valeur": "2.25",
+     "ok": true,
+     "calcule": "2.25"
+    },
+    {
+     "expression": "5*2*10",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    },
+    {
+     "expression": "1e22/3e21",
+     "valeur": "3.33",
+     "ok": true,
+     "calcule": "3.33333"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "L'illusion du rendement",
+   "corrige": "## Corrigé de l'exercice 2\n\n### Étape 1 : Distinguer $Q_{plasma}$ et gain global (ingénierial)\n\nD'après le chapitre, ces deux grandeurs ne mesurent pas la même chose :\n\n**Le gain scientifique du plasma :**\n\n$$Q_{plasma} = \\frac{P_{fusion}}{P_{chauffage\\ injecté\\ dans\\ le\\ plasma}}$$\n\nIci, $Q_{plasma} = 1{,}2 > 1$ : c'est le *breakeven* scientifique. Le plasma produit légèrement plus d'énergie de fusion que l'énergie des micro-ondes injectées pour le maintenir chaud. C'est une démonstration physique, **pas** un bilan de centrale.\n\n**Le gain d'ingénierie / bilan mural (wall-plug) :**\n\n$$Q_{eng} = \\frac{P_{électrique\\ utile\\ produite}}{P_{électrique\\ totale\\ prélevée\\ sur\\ le\\ réseau}}$$\n\nIl faut y intégrer **tous** les auxiliaires (aimants, cryogénie, pompes à vide, refroidissement, traitement du tritium) et **toutes** les étapes de conversion (captage de la chaleur, rendement des turbines), conformément à la leçon du chapitre sur « l'illusion du bilan mural ».\n\nLa confusion de l'article consiste à faire passer $Q_{plasma} = 1{,}2$ pour « l'électricité gratuite », alors que ce coefficient ignore la facture globale.\n\n### Étape 2 : Puissance électrique réellement produite\n\nLe réacteur génère $P_{fusion} = 40 \\text{ MW}$ de chaleur de fusion. Seule une partie est captée :\n\n$$P_{captée} = 15 \\text{ MW}$$\n\n(les $40 - 15 = 25 \\text{ MW}$ restants ne sont pas convertis dans ce scénario : pertes, auto-chauffage alpha non récupéré, etc.).\n\nCette puissance thermique alimente une turbine au rendement thermodynamique $\\eta = 35\\% = 0{,}35$ :\n\n$$P_{électrique} = \\eta \\times P_{captée} = 0{,}35 \\times 15 \\text{ MW}$$\n\n$$\\boxed{P_{électrique} = 5{,}25 \\text{ MW}}\n\n### Étape 3 : Puissance nette de l'installation\n\nLes auxiliaires consomment en continu :\n\n$$P_{auxiliaires} = 50 \\text{ MW}$$\n\nLa puissance électrique nette envoyée (ou retirée) du réseau est :\n\n$$P_{net} = P_{électrique} - P_{auxiliaires} = 5{,}25 - 50$$\n\n$$\\boxed{P_{net} = -44{,}75 \\text{ MW}}$$\n\n**Le signe est négatif :** l'installation est **déficitaire de 44,75 MW**. Elle prélève bien plus sur le réseau qu'elle n'en renvoie.\n\n### Étape 4 : L'article a-t-il raison ?\n\n**Non, l'article a tort sur les deux points.**\n\n1. **Ni gratuite ni excédentaire :** le bilan électrique net est négatif ($-44{,}75 \\text{ MW}$). Il faudrait capter toute la chaleur de fusion et disposer d'auxiliaires bien moins gourmands pour seulement approcher le bilan nul.\n2. **Le chiffre $Q = 1{,}2$ est hors sujet pour la conclusion de l'article :** il ne concerne que le plasma. En dimensionnant le $Q_{eng}$ approximatif sur la seule chaîne chauffage plasma :\n\n$$P_{chauffage\\ plasma} = \\frac{P_{fusion}}{Q_{plasma}} = \\frac{40}{1{,}2} \\approx 33{,}3 \\text{ MW}$$\n\nmais même en ne retenant que le chauffage plasma comme charge, la centrale ne produit que $5{,}25 \\text{ MW}$ électriques : le bilan reste très négatif. Le chapitre insiste justement sur ce point : avec un rendement thermique de l'ordre de 40 %, il faut une puissance de fusion brute largement supérieure à la puissance des auxiliaires pour qu'un seul watt net soit envoyé sur le réseau.\n\n**Conclusion :** le titre de l'article commet l'erreur classique confondue dans le chapitre : faire d'un $Q_{plasma}$ légèrement supérieur à 1 la preuve d'une rentabilité industrielle. La démonstration scientifique ($Q_{plasma} > 1$) et la viabilité commerciale ($Q_{eng} > 1$, puis rentabilité économique) sont deux étapes radicalement différentes.\n\n**Erreurs fréquentes :** confondre $Q_{plasma}$ et $Q_{eng}$ ; oublier le rendement de la turbine ($\\times 0{,}35$) ; ne retenir que 15 MW au lieu des 40 MW de chaleur de fusion ; calculer $40 \\times 0{,}35$ en oubliant que seule une fraction est captée ; conclure à un bilan positif alors que $5{,}25 < 50$.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.35*15",
+     "valeur": "5.25",
+     "ok": true,
+     "calcule": "5.25"
+    },
+    {
+     "expression": "5.25-50",
+     "valeur": "-44.75",
+     "ok": true,
+     "calcule": "-44.75"
+    },
+    {
+     "expression": "40/1.2",
+     "valeur": "33.3",
+     "ok": true,
+     "calcule": "33.3333"
+    },
+    {
+     "expression": "40-15",
+     "valeur": "25",
+     "ok": true,
+     "calcule": "25"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Classification des concepts",
+   "corrige": "## Corrigé de l'exercice 3\n\n### Méthode\n\nPour chaque affirmation, on confronte le texte du chapitre à la définition des trois catégories :\n\n- **Établi** : démontré expérimentalement et validé par les pairs.\n- **En développement** : faisable sur le papier, prototypes en cours, mais verrous majeurs restants.\n- **Spéculatif** : hypothèses non vérifiées ou technologies inexistantes à ce jour.\n\n---\n\n### 1. « Pic de section efficace D-T autour de 65 keV dans le centre de masse »\n\n**Classification : Établi**\n\n**Justification :** le chapitre présente ce pic de résonance comme un fait établi de la physique nucléaire : « La section efficace de la réaction D-T présente un pic de réonance immense à une énergie relativement “basse” (environ 65 keV dans le centre de masse, ce qui correspond à une température de plasma d'environ 10 à 20 keV). » Il s'agit d'une propriété mesurée de la réaction nucléaire elle-même, indépendante de toute machine de confinement. C'est précisément cette donnée expérimentale qui justifie le choix pragmatique du D-T comme « voie royale » des premiers réacteurs. Aucun verrou technologique n'est en jeu : la section efficace existe et est connue.\n\n---\n\n### 2. « Réacteur commercial p-B11 connecté au réseau, en régime continu »\n\n**Classification : Spéculatif**\n\n**Justification :** le chapitre décrit le p-B11 comme « le rêve anéutronique ultime », mais dresse un triple obstacle non résolu : (i) température exigée « vertigineuse » (plus de 100 keV) ; (ii) pertes par *Bremsstrahlung* si importantes que « le plasma risque de s'éteindre de lui-même avant même d'atteindre l'ignition » ; (iii) maîtrise du confinement et des pertes radiatives qui « dépasse nos capacités actuelles ». De plus, le régime continu figure explicitement parmi « ce qui reste à faire » même pour le D-T (le régime permanent reste un verrou majeur). Un réacteur commercial p-B11 connecté au réseau n'existe donc pas, n'a pas de prototype démontrant ces conditions, et repose sur des hypothèses non vérifiées : c'est le cas typique du **spéculatif**.\n\n---\n\n### 3. « Couverture fertile au lithium-6 pour régénérer le tritium avec les neutrons de 14,1 MeV »\n\n**Classification : En développement**\n\n**Justification :** le principe est physiquement solide et retenu comme « la voie privilégiée » du chapitre : entourer le plasma de lithium-6, où les neutrons de 14,1 MeV engendrent du tritium — c'est la voie retenue pour la couverture tritigène d'ITER et des concepts de réacteurs. C'est « faisable sur le papier », la physique neutronique est comprise. Mais le chapitre est explicite sur les verrous restants : « aucun réacteur n'a démontré un cycle complet autosuffisant », le TBR $> 1{,}05$ est « un objectif d'ingénierie, pas une valeur mesurée », et ses prédictions comportent des incertitudes (données nucléaires, géométrie, enrichissement, pertes, inventaire). Le prototype reste donc en cours de développement, avec des verrous majeurs : c'est le cas typique de **en développement**.\n\n---\n\n### Tableau récapitulatif\n\n| Affirmation | Catégorie | Mot-clé dans le chapitre |\n|---|---|---|\n| 1. Pic de résonance D-T à ~65 keV | **Établi** | fait physique mesuré, base du choix du D-T |\n| 2. Réacteur commercial p-B11 en régime continu | **Spéculatif** | « dépasse nos capacités actuelles », Bremsstrahlung fatale |\n| 3. Couverture lithium-6 pour le tritium | **En développement** | « aucun réacteur n'a démontré un cycle complet autosuffisant » |\n\n**Erreurs fréquentes :** classer l'affirmation 3 comme « Établi » au motif que la réaction $^{6}\\text{Li} + n \\rightarrow {}^{4}\\text{He} + {}^{3}\\text{H}$ est bien connue — la physique de la réaction est établie, mais la **démonstration d'un cycle tritium autosuffisant en réacteur** ne l'est pas ; classer l'affirmation 2 comme « En développement » alors qu'aucun prototype p-B11 ne franchit les conditions de température et de pertes radiatives requises.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

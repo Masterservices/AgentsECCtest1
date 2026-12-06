@@ -1,0 +1,66 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Énergie récupérable à 55 bars",
+   "corrige": "**a) Puissance hydraulique à l'entrée du récupérateur**\nLa puissance hydraulique contenue dans le fluide est donnée par la formule du chapitre :\n$$P_{in} = \\frac{p_{in} \\times Q}{36}$$\nAvec $p_{in} = 55$ bars et $Q = 120$ m³/h :\n$$P_{in} = \\frac{55 \\times 120}{36} \\approx 183,3 \\text{ kW}$$\nCette valeur représente l'énergie mécanique totale emmagasinée dans la saumure sous forme de pression à l'entrée du dispositif.\n\n**b) Puissance disponible pour la récupération**\nLe récupérateur ne peut exploiter que la différence de pression entre son entrée et sa sortie. La pression de rejet étant de 2 bars, la chute de pression utile est :\n$$\\Delta p = p_{in} - p_{out} = 55 - 2 = 53 \\text{ bars}$$\nLa puissance réellement disponible (ou extractible) est donc :\n$$P_{dispo} = \\frac{\\Delta p \\times Q}{36} = \\frac{53 \\times 120}{36} \\approx 176,7 \\text{ kW}$$\n*Note pédagogique :* La différence de $183,3 - 176,7 = 6,6$ kW (soit $2 \\times 120 / 36$) correspond à l'énergie résiduelle qui quitte le récupérateur avec la saumure à 2 bars. Elle n'est pas « perdue » par le récupérateur, mais elle lui est indisponible.\n\n**c) Puissance restituée selon la technologie**\n- **Turbine Pelton (rendement $\\eta = 0,85$) :**\nLa turbine convertit la chute de pression en énergie mécanique sur son arbre.\n$$P_{Pelton} = \\eta_{Pelton} \\times P_{dispo} = 0,85 \\times 176,7 \\approx 150,2 \\text{ kW}$$\n- **Échangeur isobare (rendement $\\eta = 0,96$) :**\nL'échangeur transfère directement la pression de la saumure à l'eau d'alimentation.\n$$P_{isobare} = \\eta_{isobare} \\times P_{dispo} = 0,96 \\times 176,7 \\approx 169,6 \\text{ kW}$$\n\n**d) Commentaire sur l'écart entre les deux technologies**\nL'écart de puissance récupérée ($169,6 - 150,2 = 19,4$ kW) ne s'explique pas par une qualité de fabrication supérieure de l'échangeur, mais par le **chemin thermodynamique et mécanique de l'énergie**.\n- La **turbine** subit plusieurs conversions : l'énergie de pression devient énergie cinétique (buse), puis énergie mécanique de rotation (roue), puis doit être reconvertie (via un alternateur et un moteur électrique, ou par couplage mécanique direct à une pompe). Chaque interface prélève des pertes (frottements, rendement électrique).\n- L'**échangeur isobare** réalise un transfert direct de pression d'un fluide à l'autre (la saumure pousse l'eau d'alimentation comme un piston fluide), évitant les conversions intermédiaires.\nCependant, le choix ne se résume pas au rendement : la turbine Pelton accepte beaucoup mieux des débits déséquilibrés ou des variations de pression, tandis que l'échangeur isobare exige des débits entrants et sortants très proches pour fonctionner optimalement. Le « meilleur » choix dépend donc de l'architecture globale de la ligne (notamment du taux de conversion et de l'équilibre des débits).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "55*120/36",
+     "valeur": "183,3",
+     "ok": null
+    },
+    {
+     "expression": "53*120/36",
+     "valeur": "176,7",
+     "ok": null
+    },
+    {
+     "expression": "0.85*53*120/36",
+     "valeur": "150,2",
+     "ok": null
+    },
+    {
+     "expression": "0.96*53*120/36",
+     "valeur": "169,6",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Dimensionnement d'un échangeur pour 1000 m³/j",
+   "corrige": "## Exercice 2 — Dimensionnement d'un échangeur pour 1000 m³/j\n\n**Données rappelées :**\n- Production de perméat : $Q_p = 1000\\ \\text{m}^3/\\text{j}$\n- Taux de conversion : $Y = 0{,}45$\n- Pression d'alimentation des membranes : $p_{\\text{HP}} = 60\\ \\text{bar}$\n- Pression de la saumure en sortie de modules : $p_s = 58\\ \\text{bar}$\n- Rendement de l'échangeur isobare : $\\eta_{\\text{PX}} = 0{,}96$\n- Formule hydraulique du chapitre : $P\\ (\\text{kW}) = \\dfrac{p\\ (\\text{bar}) \\times Q\\ (\\text{m}^3/\\text{h})}{36}$\n\n---\n\n### a) Débits d'alimentation et de saumure\n\nLe taux de conversion est défini par $Y = Q_p / Q_{\\text{alim}}$, donc :\n\n$$\nQ_{\\text{alim}} = \\frac{Q_p}{Y} = \\frac{1000}{0{,}45} = 2222{,}2\\ \\text{m}^3/\\text{j}\n$$\n\nConversion en débit horaire (jour de 24 h) :\n\n$$\nQ_{\\text{alim}} = \\frac{2222{,}2}{24} = 92{,}6\\ \\text{m}^3/\\text{h}\n$$\n\nLe débit de saumure est la différence entre l'alimentation et le perméat (bilan matière global, en négligeant la densité) :\n\n$$\nQ_s = Q_{\\text{alim}} - Q_p = 2222{,}2 - 1000 = 1222{,}2\\ \\text{m}^3/\\text{j}\n$$\n\n$$\nQ_s = \\frac{1222{,}2}{24} = 50{,}9\\ \\text{m}^3/\\text{h}\n$$\n\n**Vérification :** $Q_p = 1000/24 = 41{,}7\\ \\text{m}^3/\\text{h}$ et $41{,}7 + 50{,}9 = 92{,}6\\ \\text{m}^3/\\text{h} = Q_{\\text{alim}}$. Le bilan boucle.\n\n> **Résultat :** $Q_{\\text{alim}} = 2222\\ \\text{m}^3/\\text{j}$ soit $92{,}6\\ \\text{m}^3/\\text{h}$ ; $Q_s = 1222\\ \\text{m}^3/\\text{j}$ soit $50{,}9\\ \\text{m}^3/\\text{h}$.\n\n---\n\n### b) Débit transitant par l'échangeur isobare et valeur nominale\n\nD'après le chapitre 17 (§2), l'échangeur isobare traite le débit de saumure, car c'est ce flux qui porte la pression résiduelle à transmettre. La pompe haute pression ne traite plus que le débit équivalent au perméat. Le débit à faire transiter est donc :\n\n$$\nQ_{\\text{PX}} = Q_s = 50{,}9\\ \\text{m}^3/\\text{h}\n$$\n\nAvec une marge de conception de 10 % (pour absorber les variations de taux de conversion, l'encrassement léger ou un point de fonctionnement légèrement déplacé) :\n\n$$\nQ_{\\text{PX,nom}} = 1{,}10 \\times 50{,}9 = 56{,}0\\ \\text{m}^3/\\text{h}\n$$\n\nEn pratique, on retient la valeur standardisée immédiatement supérieure dans la gamme du constructeur, typiquement **55 à 60 m³/h**, soit environ **1320 à 1440 m³/j**.\n\n> **Résultat :** débit de service $\\approx 51\\ \\text{m}^3/\\text{h}$ ; valeur nominale recommandée $\\approx 56\\ \\text{m}^3/\\text{h}$ (soit ~1350 m³/j).\n>\n> *Piège fréquent :* ne pas confondre ce débit avec le débit total d'alimentation ($92{,}6\\ \\text{m}^3/\\text{h}$). L'échangeur ne traite qu'une fraction du flux, ce qui est précisément la source de son avantage énergétique.\n\n---\n\n### c) Débit encore fourni par la pompe haute pression\n\nDans un schéma avec échangeur isobare, la pompe HP ne met en pression que le débit qui n'est pas couvert par le transfert, c'est-à-dire le débit équivalent au perméat :\n\n$$\nQ_{\\text{pompe HP}} = Q_p = 41{,}7\\ \\text{m}^3/\\text{h}\n$$\n\nPuissance hydraulique fournie par cette pompe à 60 bar :\n\n$$\nP_{\\text{HP}} = \\frac{60 \\times 41{,}7}{36} = 69{,}5\\ \\text{kW}\n$$\n\nLe débit restant ($Q_s = 50{,}9\\ \\text{m}^3/\\text{h}$) est porté par l'échangeur isobare à une pression :\n\n$$\np_{\\text{sortie PX}} = \\eta_{\\text{PX}} \\times p_s = 0{,}96 \\times 58 = 55{,}68\\ \\text{bar}\n$$\n\nIl manque donc, pour atteindre les 60 bar requis par les membranes :\n\n$$\n\\Delta p_{\\text{surp}} = 60 - 55{,}68 = 4{,}32\\ \\text{bar}\n$$\n\nUn surpresseur (boosteur) comble cet écart. Sa puissance hydraulique est :\n\n$$\nP_{\\text{surp}} = \\frac{\\Delta p_{\\text{surp}} \\times Q_s}{36} = \\frac{4{,}32 \\times 50{,}9}{36} = 6{,}1\\ \\text{kW}\n$$\n\n**Apport net de la section haute pression :**\n\n$$\nP_{\\text{net}} = P_{\\text{HP}} + P_{\\text{surp}} = 69{,}5 + 6{,}1 \\approx 75{,}6\\ \\text{kW}\n$$\n\n**À titre de comparaison, sans récupérateur :** la pompe HP devrait pressuriser la totalité du débit d'alimentation :\n\n$$\nP_{\\text{sans PX}} = \\frac{60 \\times 92{,}6}{36} = 154{,}3\\ \\text{kW}\n$$\n\nLe gain hydraulique est donc de l'ordre de $154{,}3 - 75{,}6 \\approx 78{,}7\\ \\text{kW}$, soit environ **51 %** de la puissance initiale.\n\n> **Résultat :** la pompe HP fournit encore $41{,}7\\ \\text{m}^3/\\text{h}$ à 60 bar (69,5 kW), complétés par un surpresseur de 6,1 kW. Apport net de la section HP : $\\approx 75{,}6\\ \\text{kW}$, contre $154{,}3\\ \\text{kW}$ sans récupération.\n\n---\n\n### d) Disposition avec redondance pour continuité de service\n\nUn échangeur unique de 55–60 m³/h constitue un point de défaillance unique : en cas d'arrêt pour maintenance (remplacement de joints, inspection des plaques de distribution, rinçage), la ligne perd sa récupération et sa production chute. Le chapitre recommande explicitement la redondance pour les lignes fonctionnant en continu.\n\n**Deux dispositions sont envisageables :**\n\n1. **Redondance 1+1 (une unité en service, une en réserve).**\n   On installe deux échangeurs de 55–60 m³/h chacun, avec vannes d'isolement, bypass et clapets anti-retour. En fonctionnement normal, un seul échangeur traite l'intégralité du débit de saumure ; le second est isolé, prêt à être mis en ligne. Avantage : rendement au point nominal élevé (courbe plate de l'échangeur, §2). Inconvénient : investissement plus lourd.\n\n2. **Fonctionnement en parallèle avec réserve (N+1).**\n   On installe trois unités plus petites, par exemple de 25–30 m³/h, dont deux fonctionnent en parallèle pour couvrir les 51 m³/h et la troisième est en réserve. Avantage : maintenance tournante sans arrêt. Inconvénient : chaque unité fonctionne à charge partielle (~85 % de son nominal), avec un rendement de transfert légèrement inférieur à celui d'une unité plus grosse à 90 % de son nominal.\n\n**Recommandation pour ce cas (1000 m³/j) :** la solution **1+1 avec deux échangeurs de 55–60 m³/h** est la plus pertinente, car les échangeurs isobares conservent un rendement plat au-dessus de la moitié de leur débit nominal (chapitre 17, §2). Une seule unité en service à ~90 % de son nominal est préférable à deux petites unités à ~85 %.\n\n**Équipements indissociables du dimensionnement (rappel du §5) :**\n- Filtres à cartouche en amont de chaque échangeur (protection contre l'abrasion) ;\n- Vannes de bypass pour démarrage et isolation ;\n- Clapets anti-retour pour empêcher tout retour de saumure vers l'eau prétraitée ;\n- Ligne de rinçage à l'eau de perméat ou à faible salinité avant chaque arrêt prolongé (prévention de la précipitation minérale dans les canaux du rotor) ;\n- Instrumentation de suivi : pressions haute/basse de part et d'autre, conductivité en sortie d'échangeur (indicateur de mélange saumure/alimentation).\n\n> **Résultat :** deux échangeurs de 55–60 m³/h en configuration 1+1 (un en service, un en réserve), avec bypass, clapets, filtration amont et rinçage à l'arrêt. Cette disposition protège la production sans dégrader le rendement de transfert.",
+   "valide": false,
+   "erreurs": "Calculs a)–c) tous exacts et cohérents avec le chapitre (Q_alim=2222,2 m³/j puis 92,6 m³/h; Q_s=1222,2 m³/j puis 50,9 m³/h; Q_PX=Q_s; 1,10×50,9=56,0 m³/h; P_HP=60×41,7/36=69,5 kW; 0,96×58=55,68 bar (η=0,96 bien dans la plage 94–97 % du chapitre); Δp=4,32 bar; P_surp=6,1 kW; P_net=75,6 kW vs 154,3 kW sans PX; gain 78,7 kW≈51 %). Le principe 'PX sur le débit de saumure, pompe HP sur le débit perméat', la courbe plate au-dessus de 50 % du nominal et la filtration amont sont bien appuyés sur le §2. Défauts: (1) attributions au chapitre non étayées par l'extrait fourni — 'le chapitre recommande explicitement la redondance' et 'rappel du §5' (l'extrait s'arrête en §3); (2) 'gamme du constructeur typiquement 55 à 60 m³/h' : assertion pratique non sourcée; (3) borne basse du N+1 '25–30 m³/h' insuffisante: 2×25=50 < 50,9 m³/h (il faut ≥25,5 m³/h par unité; le '~85 % de charge' suppose des unités de 30 m³/h). Pédagogie par ailleurs excellente (données, vérifications, piège du débit total, comparaison chiffrée).",
+   "controles": [
+    {
+     "expression": "1000/0.45",
+     "valeur": "2222.2",
+     "ok": true,
+     "calcule": "2222.22"
+    },
+    {
+     "expression": "1.1*50.9",
+     "valeur": "56.0",
+     "ok": true,
+     "calcule": "55.99"
+    },
+    {
+     "expression": "60*41.7/36",
+     "valeur": "69.5",
+     "ok": true,
+     "calcule": "69.5"
+    },
+    {
+     "expression": "60*92.6/36",
+     "valeur": "154.3",
+     "ok": true,
+     "calcule": "154.333"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calcul du SAR d'un mélange pour l'irrigation",
+   "corrige": "**Question 1 : Calcul des concentrations du mélange**\n\nLa règle du mélange de deux eaux est linéaire pour les concentrations ioniques. Si l'on mélange une fraction volumique $f_A$ d'eau A et $f_B$ d'eau B, la concentration d'un ion $i$ dans le mélange est donnée par :\n$$C_{i,mélange} = f_A \\cdot C_{i,A} + f_B \\cdot C_{i,B}$$\nAvec $f_A = 0,70$ et $f_B = 0,30$, on calcule pour chaque ion :\n\n- **Sodium ($Na^+$)** : \n  $$[Na^+] = 0,70 \\times 0,4 + 0,30 \\times 8 = 0,28 + 2,4 = 2,68 \\text{ mmol/L}$$\n- **Calcium ($Ca^{2+}$)** : \n  $$[Ca^{2+}] = 0,70 \\times 0,05 + 0,30 \\times 2,5 = 0,035 + 0,75 = 0,785 \\text{ mmol/L}$$\n- **Magnésium ($Mg^{2+}$)** : \n  $$[Mg^{2+}] = 0,70 \\times 0,03 + 0,30 \\times 1,5 = 0,021 + 0,45 = 0,471 \\text{ mmol/L}$$\n\n**Question 2 : Calcul du SAR du mélange**\n\nLe *Sodium Adsorption Ratio* (SAR) évalue le risque de dégradation de la structure du sol par dispersion des argiles. La formule définie dans le chapitre est :\n$$SAR = \\frac{[Na^+]}{\\sqrt{\\dfrac{[Ca^{2+}] + [Mg^{2+}]}{2}}}$$\n*Attention : cette formule n'est pas linéaire, c'est pourquoi il faut d'abord calculer les concentrations du mélange (Question 1) avant d'appliquer la formule, et non faire la moyenne des SAR des deux eaux.*\n\nCalculons d'abord le dénominateur (la racine carrée de la moyenne des cations divalents) :\n$$\\frac{[Ca^{2+}] + [Mg^{2+}]}{2} = \\frac{0,785 + 0,471}{2} = \\frac{1,256}{2} = 0,628 \\text{ mmol/L}$$\n$$\\sqrt{0,628} \\approx 0,7925 \\text{ (mmol/L)}^{1/2}$$\n\nOn applique ensuite la formule complète :\n$$SAR = \\frac{2,68}{0,7925} \\approx 3,38$$\nOn retiendra **SAR ≈ 3,4**.\n\n**Question 3 : Acceptabilité et correction**\n\n**Analyse du risque :** \nSelon le chapitre, un SAR entre 3 et 9 indique un **risque modéré**, nécessitant une surveillance sur les sols fins. Le verger étant planté sur un sol **limono-argileux** (sol fin, sensible à la dispersion), ce SAR de 3,4 impose une vigilance accrue. De plus, les agrumes font partie des cultures sensibles à la toxicité spécifique du sodium (dégâts foliaires dès 3 à 5 mmol/L). Ici, $[Na^+] = 2,68$ mmol/L, on s'approche donc de la zone de stress pour les agrumes.\n\n**Propositions de correction :**\n1. **Amendement calcique (Solution recommandée)** : Ajouter du calcium (par exemple sous forme de gypse, $CaSO_4 \\cdot 2H_2O$, ou de chlorure de calcium) directement dans l'eau d'irrigation ou au sol. Cela augmentera le dénominateur du SAR et favorisera la floculation des argiles.\n2. **Fraction de lessivage** : Appliquer une fraction de lessivage légèrement supérieure pour évacuer le sodium hors de la zone racinaire et limiter son accumulation sur le complexe argilo-humique.\n3. **Ajustement du mélange** : Augmenter la proportion d'eau A (osmose inverse) diminuerait le sodium, mais diminuerait aussi drastiquement le calcium et le magnésium, ce qui pourrait paradoxalement maintenir ou aggraver le SAR tout en rendant l'eau agressive pour le sol. Ce n'est donc pas la solution optimale sans reminéralisation préalable.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.70*0.4+0.30*8",
+     "valeur": "2.68",
+     "ok": true,
+     "calcule": "2.68"
+    },
+    {
+     "expression": "0.70*0.05+0.30*2.5",
+     "valeur": "0.785",
+     "ok": true,
+     "calcule": "0.785"
+    },
+    {
+     "expression": "0.70*0.03+0.30*1.5",
+     "valeur": "0.471",
+     "ok": true,
+     "calcule": "0.471"
+    },
+    {
+     "expression": "2.68/sqrt((0.785+0.471)/2)",
+     "valeur": "3.38",
+     "ok": true,
+     "calcule": "3.38185"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Détermination de la fraction de lessivage",
+   "corrige": "**Question 1 : Calcul de la fraction de lessivage minimale (LF)**\n\nLa fraction de lessivage ($LF$) représente la part de l'eau d'irrigation qui doit percoler sous la zone racinaire pour entraîner les sels et éviter leur accumulation. À l'équilibre, le bilan salin impose que la salinité de la solution du sol ($CE_e$) ne dépasse pas le seuil de tolérance de la culture ($CE_e^{max}$). La relation approchée est :\n$$LF \\approx \\frac{CE_w}{CE_e^{max}}$$\n\nAvec $CE_w = 1,8 \\text{ dS/m}$ et le seuil de la tomate $CE_e^{max} = 2,5 \\text{ dS/m}$ :\n$$LF = \\frac{1,8}{2,5} = 0,72$$\n**Résultat :** La fraction de lessivage minimale est de **72 %**. \n*Commentaire :* C'est une valeur extrêmement élevée. Cela signifie que pour chaque goutte d'eau consommée par la plante, il faut en apporter plus de 3 supplémentaires uniquement pour lessiver les sels. Cela illustre la difficulté agronomique d'irriguer une culture sensible avec une eau modérément salée.\n\n**Question 2 : Volume total d'irrigation**\n\nLe volume d'eau nettement consommé par la culture est $V_{net} = 6\\,000 \\text{ m}^3\\text{/ha/an}$. \nLe bilan hydrique s'écrit :\n$$V_{irr} = V_{net} + V_{drainage}$$\nSachant que par définition $V_{drainage} = LF \\times V_{irr}$, on obtient :\n$$V_{irr} = V_{net} + (LF \\times V_{irr}) \\implies V_{net} = V_{irr} \\times (1 - LF)$$\n\nEn isolant $V_{irr}$ :\n$$V_{irr} = \\frac{V_{net}}{1 - LF} = \\frac{6\\,000}{1 - 0,72} = \\frac{6\\,000}{0,28} \\approx 21\\,428,57 \\text{ m}^3\\text{/ha/an}$$\n**Résultat :** Il faut appliquer environ **21 429 m³/ha/an**.\n\n**Question 3 : Volume et salinité du drainage**\n\nLe volume de drainage correspond à la fraction de lessivage appliquée au volume total :\n$$V_{drain} = V_{irr} \\times LF = 21\\,429 \\times 0,72 \\approx 15\\,429 \\text{ m}^3\\text{/ha/an}$$\n*Vérification :* $V_{net} + V_{drain} = 6\\,000 + 15\\,429 = 21\\,429 \\text{ m}^3\\text{/ha/an}$ (le bilan hydrique est cohérent).\n\nConcernant la salinité de cette eau de drainage, le modèle d'équilibre utilisé stipule qu'en première approximation, la salinité de l'eau de drainage est égale à la salinité de la solution du sol, que l'on maintient à son seuil maximal :\n$$CE_{drainage} \\approx CE_e^{max} = 2,5 \\text{ dS/m}$$\n**Résultat :** Le volume de drainage est de **15 429 m³/ha/an**, avec une conductivité d'environ **2,5 dS/m**. Ce volume massif pose un problème environnemental majeur (gestion des rejets, contamination des nappes).\n\n**Question 4 : Évolution avec un perméat d'osmose inverse**\n\nSi l'on remplace l'eau par un perméat d'osmose inverse à $CE_w = 0,4 \\text{ dS/m}$, recalculons les paramètres :\n\n1. **Nouvelle fraction de lessivage :**\n   $$LF = \\frac{0,4}{2,5} = 0,16 \\text{ soit } 16\\,\\%$$\n2. **Nouveau volume total d'irrigation :**\n   $$V_{irr} = \\frac{6\\,000}{1 - 0,16} = \\frac{6\\,000}{0,84} \\approx 7\\,143 \\text{ m}^3\\text{/ha/an}$$\n3. **Nouveau volume de drainage :**\n   $$V_{drain} = 7\\,143 \\times 0,16 \\approx 1\\,143 \\text{ m}^3\\text{/ha/an}$$\n\n**Conclusion et interprétation :**\nLe gain hydrique et environnemental est considérable. En utilisant l'eau dessalée :\n- Le volume d'eau à appliquer est divisé par 3 (de 21 429 à 7 143 m³/ha/an).\n- Le volume de drainage à gérer est divisé par plus de 13 (de 15 429 à 1 143 m³/ha/an).\nC'est l'argument agronomique et écologique majeur en faveur du dessalement pour les cultures à haute valeur ajoutée. *Attention toutefois au paradoxe souligné dans le chapitre :* une eau à 0,4 dS/m est très pure et agressive. Il faudra prévoir une reminéralisation post-osmose (apport de calcium) pour éviter que cette eau ne lessive le calcium naturel du sol, ce qui dégraderait sa structure à long terme.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1.8/2.5",
+     "valeur": "0.72",
+     "ok": true,
+     "calcule": "0.72"
+    },
+    {
+     "expression": "6000/0.28",
+     "valeur": "21428.57",
+     "ok": true,
+     "calcule": "21428.6"
+    },
+    {
+     "expression": "21429*0.72",
+     "valeur": "15428.88",
+     "ok": true,
+     "calcule": "15428.9"
+    },
+    {
+     "expression": "6000/0.84",
+     "valeur": "7142.86",
+     "ok": true,
+     "calcule": "7142.86"
+    }
+   ]
+  }
+ ]
+}

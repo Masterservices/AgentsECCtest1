@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dimensionner un champ photovoltaïque pour une usine fonctionnant uniquement aux heures d’ensoleillement",
+   "corrige": "**Question 1 : Calculer l’énergie électrique quotidienne nécessaire.**\n\nL'énergie électrique quotidienne $E_{\\text{jour}}$ nécessaire pour produire le volume d'eau quotidien $V_{\\text{jour}}$ s'obtient en multipliant ce volume par le besoin électrique spécifique global $E_{\\text{spec}}$ (qui inclut la pompe haute pression, le prétraitement et les auxiliaires).\n$$E_{\\text{jour}} = V_{\\text{jour}} \\times E_{\\text{spec}}$$\nAvec $V_{\\text{jour}} = 100 \\text{ m}^3\\text{/jour}$ et $E_{\\text{spec}} = 3,8 \\text{ kWh/m}^3$ :\n$$E_{\\text{jour}} = 100 \\times 3,8 = 380 \\text{ kWh/jour}$$\n*Résultat :* L'usine consomme **380 kWh par jour**.\n\n---\n\n**Question 2 : En déduire la puissance crête du champ photovoltaïque.**\n\nLa productivité photovoltaïque du site est donnée à $5,0 \\text{ kWh/kWc/jour}$. Cela signifie que chaque kilowatt-crête (kWc) installé produit en moyenne 5,0 kWh d'électricité par jour, après prise en compte des pertes (température, onduleur, encrassement).\nLa puissance crête minimale requise $P_c$ est donc :\n$$P_c = \\frac{E_{\\text{jour}}}{\\text{Productivité}} = \\frac{380}{5,0} = 76 \\text{ kWc}$$\n*Résultat :* La puissance crête nominale du champ est de **76 kWc**.\n\n---\n\n**Question 3 : Convertir cette puissance en nombre de modules, puis proposer une marge de 12 %.**\n\n*Sans marge :*\nChaque module a une puissance unitaire de $P_{\\text{mod}} = 550 \\text{ Wc} = 0,55 \\text{ kWc}$.\nLe nombre de modules $N$ nécessaire est :\n$$N = \\frac{P_c}{P_{\\text{mod}}} = \\frac{76}{0,55} \\approx 138,18$$\nIl faudrait théoriquement 138,18 modules. En pratique, on arrondit à l'entier supérieur (139 modules) pour ne pas sous-dimensionner, mais l'ordre de grandeur retenu est d'environ **138 à 139 modules**.\n\n*Avec une marge de 12 % :*\nCette marge permet de compenser les jours à faible ensoleillement, le vieillissement prématuré des modules et les pertes non anticipées.\nLa nouvelle puissance crête cible $P_{c,\\text{marge}}$ est :\n$$P_{c,\\text{marge}} = P_c \\times (1 + 0,12) = 76 \\times 1,12 = 85,12 \\text{ kWc}$$\nLe nombre de modules correspondant est :\n$$N_{\\text{marge}} = \\frac{85,12}{0,55} \\approx 154,76$$\nOn arrondit à l'entier supérieur, soit **155 modules**.\n*Résultat :* On retiendra un champ d'environ **85 kWc**, composé de **155 modules** de 550 Wc. Ce dimensionnement devra être vérifié avec les données météo horaires et l'étude des ombres portées.\n\n---\n\n**Question 4 : Expliquer pourquoi un fonctionnement « uniquement aux heures d’ensoleillement » ne dispense pas d’une rampe de pression et d’un rinçage.**\n\n*Réponse modèle :*\nMême si l'usine ne fonctionne que lorsque le soleil brille et sans stockage électrique (fonctionnement par lots), le démarrage le matin et l'arrêt le soir constituent des régimes transitoires critiques pour le procédé.\n1. **Rampe de pression ($dP/dt$) :** Le chapitre précise qu'une montée en pression trop brusque lors de l'apparition du soleil compacte les éléments membranaires, modifie la polarisation de concentration et peut provoquer des chocs hydrauliques. Inversement, une chute brutale à la tombée de la nuit réduit le flux et laisse la saumure concentrée dans les modules. Une logique de rampe (quelques bar par minute) est donc indispensable, pilotée par un variateur de fréquence.\n2. **Rinçage :** L'arrêt n'est pas une simple coupure électrique. Si la membrane est laissée stagnante avec une saumure chaude et chargée, un biofilm bactérien ou des précipitations de sels (entartrage) peuvent se former. Un rinçage à l'eau de perméat ou à faible salinité doit être engagé avant l'arrêt complet pour mettre la membrane dans un état sûr. Le champ solaire ne supprime donc pas la cinétique et les contraintes physico-chimiques de la membrane.\n\n*Critères d'une bonne réponse :* Mentionner la notion de transitoire (démarrage/arrêt), les risques mécaniques (choc hydraulique, compaction) et chimiques/biologiques (stagnation de saumure, biofilm, précipitation), et la nécessité d'un rinçage et d'une montée en charge progressive.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "100*3.8",
+     "valeur": "380",
+     "ok": true,
+     "calcule": "380"
+    },
+    {
+     "expression": "380/5.0",
+     "valeur": "76",
+     "ok": true,
+     "calcule": "76"
+    },
+    {
+     "expression": "76*1.12",
+     "valeur": "85.12",
+     "ok": true,
+     "calcule": "85.12"
+    },
+    {
+     "expression": "85.12/0.55",
+     "valeur": "154.76",
+     "ok": true,
+     "calcule": "154.764"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Calculer le volume de bâche nécessaire pour lisser la production sur 24 h",
+   "corrige": "**Question 1 : Établir le bilan horaire pendant les 8 heures de production.**\n\nPendant la fenêtre solaire de 8 heures, l'usine produit à son débit nominal et la demande est constante.\n- Production horaire : $Q_p = 15 \\text{ m}^3\\text{/h}$\n- Demande horaire : $Q_d = 5 \\text{ m}^3\\text{/h}$\n- Bilan horaire (excédent) : $Q_p - Q_d = 15 - 5 = +10 \\text{ m}^3\\text{/h}$\n\nSur la durée totale de la fenêtre (8 h) :\n- Production totale : $15 \\times 8 = 120 \\text{ m}^3$\n- Consommation totale : $5 \\times 8 = 40 \\text{ m}^3$\n- Excédent total accumulé : $120 - 40 = 80 \\text{ m}^3$\n*Résultat :* L'usine génère un excédent de **10 m³/h**, soit **80 m³** accumulés sur les 8 heures.\n\n---\n\n**Question 2 : Établir le bilan pendant les 16 heures sans production.**\n\nPendant les 16 heures restantes (nuit et heures creuses), l'usine est à l'arrêt.\n- Production horaire : $Q_p = 0 \\text{ m}^3\\text{/h}$\n- Demande horaire : $Q_d = 5 \\text{ m}^3\\text{/h}$\n- Bilan horaire (déficit) : $0 - 5 = -5 \\text{ m}^3\\text{/h}$\n\nSur la durée totale sans production (16 h) :\n- Consommation totale : $5 \\times 16 = 80 \\text{ m}^3$\n- Déficit total à combler : $80 \\text{ m}^3$\n*Résultat :* Le réseau subit un déficit de **5 m³/h**, soit **80 m³** à puiser dans le stockage sur les 16 heures.\n\n---\n\n**Question 3 : Calculer le volume utile minimal de la bâche, puis le volume avec réserve.**\n\nLe volume utile minimal de la bâche correspond à l'écart entre le maximum et le minimum de la courbe cumulée de stockage $S(t) = S_0 + \\int (Q_p(t)-Q_d(t))\\,dt$.\nPuisque l'excédent diurne (80 m³) doit exactement compenser le déficit nocturne (80 m³), la bâche doit pouvoir stocker cet excédent.\n$$V_{\\text{utile}} = 80 \\text{ m}^3$$\n\nPour tenir compte des imprévus, des nettoyages, des pannes ou d'une consommation exceptionnelle, on applique une réserve de 15 % :\n$$V_{\\text{réserve}} = V_{\\text{utile}} \\times 1,15 = 80 \\times 1,15 = 92 \\text{ m}^3$$\n*Résultat :* Le volume utile minimal est de **80 m³**. Avec la réserve, le volume cible est de **92 m³**. En pratique, on choisira une bâche commerciale de **95 ou 100 m³**, de préférence couverte pour éviter l'évaporation, les algues et la perte de désinfectant résiduel.\n\n---\n\n**Question 4 : Discuter brièvement l’intérêt d’une petite batterie associée à cette bâche.**\n\n*Réponse modèle :*\nLe chapitre distingue clairement le rôle de la batterie (« stocke de la réactivité ») et celui de la bâche (« stocke du temps »).\n- **La bâche** agit après la conversion hydraulique : elle lisse la production sur 24 h et garantit la disponibilité de l'eau la nuit. Cependant, elle ne peut pas absorber les variations électriques rapides (passage d'un nuage, rafale de vent, micro-coupure) ni protéger la pompe haute pression des coups de bélier.\n- **La petite batterie** agit avant la conversion. Elle répond en quelques millisecondes pour maintenir le variateur de fréquence alimenté, assurer des rampes de pression douces ($dP/dt$), alimenter l'automate et les capteurs, et éviter un arrêt brutal de la pompe lors d'une baisse soudaine d'irradiance.\n*Conclusion :* Associer une petite batterie à la bâche permet de découpler les échelles de temps : la batterie encaisse les fluctuations de la minute (qualité du courant, sécurité du procédé), tandis que la cuve encaisse les fluctuations de la nuit (bilan massique). C'est la combinaison la plus élégante pour réduire les cycles profonds de la batterie tout en protégeant les membranes.\n\n*Critères d'une bonne réponse :* Avoir compris la complémentarité des deux stockages (électrique vs hydraulique, court terme vs long terme, protection du procédé vs satisfaction de la demande). Mentionner les rampes de pression et la protection contre les transitoires électriques.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "15*8",
+     "valeur": "120",
+     "ok": true,
+     "calcule": "120"
+    },
+    {
+     "expression": "5*8",
+     "valeur": "40",
+     "ok": true,
+     "calcule": "40"
+    },
+    {
+     "expression": "5*16",
+     "valeur": "80",
+     "ok": true,
+     "calcule": "80"
+    },
+    {
+     "expression": "80*1.15",
+     "valeur": "92",
+     "ok": true,
+     "calcule": "92"
+    }
+   ]
+  }
+ ]
+}

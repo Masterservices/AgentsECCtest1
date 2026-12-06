@@ -1,0 +1,136 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Construire une grille de relevé avec cinq colonnes pour la fiche 33",
+   "corrige": "**Objectif pédagogique** : s'entraîner à consigner un essai selon la discipline du chapitre — cinq colonnes dans un ordre fixe (Repère, Cote visée, Cote relevée, Écart signé, Correction), un écart toujours signé, une correction formulée comme un geste, et une ligne blanche pour l'imprévu.\n\n**Méthode** :\n1. Reprendre les trois fragments de la fiche 33 : 33-G (glissière), 33-P (pivot glissant), 33-H (hélicoïdale).\n2. Choisir au moins un repère pertinent par fragment, en lien avec les essais décrits (h du pli 4, L₀, recouvrement r, δ₂, retard s, épaisseur e au repos).\n3. Écrire l'écart signé avec son signe (+ ou −) : un écart non signé n'indique pas la direction de correction.\n4. Formuler la correction comme un geste chiffré (« réduire de 1 mm », « déplacer de 2 mm ») et non comme une intention vague (« ajuster »).\n5. Réserver la dernière ligne à un imprévu réel ou plausible, avec une correction qui est elle-même un relevé à reprendre, et non une réparation immédiate.\n\n**Corrigé — exemple de grille complète (sept lignes)** :\n\n| Repère | Cote visée | Cote relevée | Écart signé | Correction |\n|---|---:|---:|---:|---|\n| 33-G, pli 4 | h = 12,0 mm | h = 13,6 mm | +1,6 mm | Réduire le rayon du pli 4 de 1 mm ; vérifier la marge de couture |\n| 33-G, longueur L₀ | L₀ = 48,0 mm | L₀ = 50,2 mm | +2,2 mm | Raccourcir le développement de 2 mm sur la zone centrale |\n| 33-P, recouvrement | r = 8,0 mm | r = 6,4 mm | −1,6 mm | Augmenter la largeur d'écaille de 1,5 mm ; conserver le sens des flèches |\n| 33-P, trait C/D | δ₂ = 0 mm | δ₂ = 1,8 mm | +1,8 mm | Déplacer la couture de jonction de 2 mm dans le sens opposé au glissement |\n| 33-H, retard spirale | s = 0 mm | s = 2,5 mm | +2,5 mm | Reprendre le pas de développement sur les deux premiers tours |\n| 33-H, repos | e = 3,0 mm | e = 2,7 mm | −0,3 mm | Remplacer la mousse du fragment par une densité plus ferme |\n| Imprévu | — | léger grincement au retour du manchon ; huile appliquée sur le guide | — | Nettoyer le guide et reprendre la mesure à froid au prochain cycle |\n\n**Points de vigilance** :\n- La colonne « Écart signé » porte toujours un signe. Une valeur absolue seule (« 1,6 mm ») est refusée car elle ne dit pas dans quel sens corriger.\n- La ligne « Imprévu » ne contient pas de cote chiffrée dans les colonnes centrales : l'imprévu sort du cadre mesurable, il se consigne en trace littérale.\n- La correction de l'imprévu n'est pas « réparer le grincement » (intention), mais « nettoyer le guide et reprendre la mesure à froid » (geste + condition).\n- On laisse volontairement une ligne blanche supplémentaire en bas de grille pour un second imprévu éventuel, conformément à la règle du chapitre.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "13.6-12.0",
+     "valeur": "1.6",
+     "ok": true,
+     "calcule": "1.6"
+    },
+    {
+     "expression": "50.2-48.0",
+     "valeur": "2.2",
+     "ok": true,
+     "calcule": "2.2"
+    },
+    {
+     "expression": "6.4-8.0",
+     "valeur": "-1.6",
+     "ok": true,
+     "calcule": "-1.6"
+    },
+    {
+     "expression": "2.7-3.0",
+     "valeur": "-0.3",
+     "ok": true,
+     "calcule": "-0.3"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Mesurer sur une maquette de papier un allongement et le comparer au calcul",
+   "corrige": "**Objectif pédagogique** : appliquer la formule d'allongement relatif $\\varepsilon = \\dfrac{L - L_0}{L_0}$ sur une manipulation réelle, comparer la mesure à une valeur calculée, et formuler une correction de patron sans conclure hâtivement.\n\n**Démarche attendue** :\n1. Tracer sur une bande de papier fort deux repères distants de $L_0 = 120\\,\\text{mm}$.\n2. Plier la bande en soufflet, la déplier, puis remesurer la distance $L$ entre les deux repères.\n3. Calculer $\\varepsilon_{\\text{mesuré}}$ en valeur décimale, puis l'exprimer en pourcentage.\n4. Comparer à la valeur calculée de 4 % (issue d'un écart de développement de 4,8 mm sur la même base).\n5. Proposer au moins une correction de patron, puis refaire une mesure avant de conclure.\n\n**Exemple de mesure** : supposons qu'après manipulation on lise $L = 126\\,\\text{mm}$.\n\nCalcul de l'allongement relatif mesuré :\n$$\\varepsilon_{\\text{mesuré}} = \\frac{L - L_0}{L_0} = \\frac{126 - 120}{120} = \\frac{6}{120} = 0{,}05$$\nsoit $\\varepsilon_{\\text{mesuré}} = 5\\,\\%$.\n\n**Comparaison avec la valeur calculée** :\n- Valeur calculée : $\\varepsilon_{\\text{calculé}} = 4\\,\\%$ (correspondant à un écart de développement de $4{,}8\\,\\text{mm}$ sur $120\\,\\text{mm}$, vérification : $4{,}8 / 120 = 0{,}04$).\n- Écart entre les deux : $5\\,\\% - 4\\,\\% = +1$ point de pourcentage, soit un allongement supplémentaire de $120 \\times 0{,}01 = 1{,}2\\,\\text{mm}$ non expliqué par le seul développement.\n\n**Corrections envisageables** (une seule à retenir, puis à vérifier par une nouvelle mesure) :\n1. Raccourcir le patronage de $4\\,\\text{mm}$ pour compenser l'excès global.\n2. Arrondir légèrement le rayon de pli, si le papier marque un pli trop vif qui « ouvre » la longueur dépliée.\n3. Réduire la marge de couture d'un millimètre, si la marge actuelle introduit un jeu non compté dans le développement.\n\n**Exemple de réponse modèle** :\n> « Sur une base $L_0 = 120\\,\\text{mm}$, j'ai relevé $L = 126\\,\\text{mm}$ après pliage-dépliage, soit $\\varepsilon_{\\text{mesuré}} = 5\\,\\%$. L'écart avec la valeur calculée de 4 % est de +1 point. Je retiens la correction n°1 (raccourcir le patronage de 4 mm), je la reporte sur la bande, et je refais la mesure avant de conclure. »\n\n**Erreurs fréquentes à éviter** :\n- Confondre un écart en millimètres et un écart en pourcentage : $6\\,\\text{mm}$ sur $120\\,\\text{mm}$ ne se corrige pas comme $6\\,\\text{mm}$ sur $200\\,\\text{mm}$.\n- Conclure après une seule mesure : le chapitre insiste sur le fait qu'un premier cycle est une découverte, pas une preuve.\n- Oublier de consigner la condition de manipulation (papier fort, nombre de pliages, humidité ambiante) : une mesure sans condition est une anecdote.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "(126-120)/120",
+     "valeur": "0.05",
+     "ok": true,
+     "calcule": "0.05"
+    },
+    {
+     "expression": "4.8/120",
+     "valeur": "0.04",
+     "ok": true,
+     "calcule": "0.04"
+    },
+    {
+     "expression": "126-120",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "120*0.01",
+     "valeur": "1.2",
+     "ok": true,
+     "calcule": "1.2"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Rédiger trois corrections de patron à partir d'une observation d'essai fictive",
+   "corrige": "**Objectif pédagogique** : traduire trois observations d'essai en trois gestes de patron, chacun formulé avec un verbe d'action et une valeur chiffrée, sans promettre de résultat.\n\n**Rappel de la règle du chapitre** : la colonne « Correction » d'une grille ne doit contenir ni un mot vague (« ajuster », « améliorer »), ni une promesse (« pour garantir la tenue »). Elle décrit un geste : raccourcir de X mm, déplacer de Y mm, remplacer, reprendre le pas.\n\n**Observation fictive donnée** : « Après cinquante cycles sur la fiche 33, le pli n°4 de la glissière est plus ouvert de 1,6 mm, la lèvre basse du manchon a glissé de 1,8 mm vers l'arrière, et la spirale accuse un retard de 2,5 mm sur ses deux premiers tours. »\n\n**Corrigé — trois corrections formulées** :\n\n1. **Observation 1** (pli n°4 plus ouvert de 1,6 mm) :\n   > « Réduire le rayon du pli n°4 de 1 mm et contrôler sa marge de couture. »\n   Le geste porte sur le rayon local, car un pli solitaire qui s'ouvre davantage que les autres relève d'un écart local, non d'un développement global.\n\n2. **Observation 2** (lèvre basse glissée de 1,8 mm vers l'arrière) :\n   > « Déplacer la ligne de couture de jonction du manchon de 2 mm vers l'avant, dans le sens opposé au glissement observé. »\n   Le déplacement compense la migration sans promettre sa disparition. La valeur (2 mm) est légèrement supérieure à l'écart (1,8 mm) pour couvrir l'imprécision de report.\n\n3. **Observation 3** (retard de 2,5 mm sur les deux premiers tours) :\n   > « Reprendre le pas de développement de la spirale sur les deux premiers tours en gagnant 1,2 mm par tour. »\n   Le retard est réparti sur les deux premiers tours ($2 \\times 1{,}2 = 2{,}4\\,\\text{mm}$, arrondi à l'écart observé de 2,5 mm au prochain relevé). On ne modifie pas le pas global, seulement la zone où le retard s'est manifesté.\n\n**Exemple de réponse modèle complète** :\n> « 1. Réduire le rayon du pli n°4 de 1 mm et contrôler sa marge de couture. 2. Déplacer la ligne de couture de jonction du manchon de 2 mm vers l'avant, dans le sens opposé au glissement. 3. Reprendre le pas de développement de la spirale sur les deux premiers tours en gagnant 1,2 mm par tour. Aucune de ces phrases ne promet une amélioration : chacune décrit un geste à vérifier par un nouvel essai. »\n\n**Critères d'une bonne réponse** :\n- Chaque correction commence par un verbe d'action à l'infinitif (réduire, déplacer, reprendre, remplacer, ajouter, retirer).\n- Chaque correction contient au moins une valeur chiffrée en millimètres ou en nombre de tours.\n- Aucune correction ne contient de promesse (« afin que », « pour garantir », « ce qui assurera »).\n- La correction est localisée : elle ne modifie que la zone concernée par l'observation, et non l'ensemble du patron.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2*1.2",
+     "valeur": "2.4",
+     "ok": true,
+     "calcule": "2.4"
+    },
+    {
+     "expression": "1.2+1.2",
+     "valeur": "2.4",
+     "ok": true,
+     "calcule": "2.4"
+    },
+    {
+     "expression": "2.5-1.8",
+     "valeur": "0.7",
+     "ok": true,
+     "calcule": "0.7"
+    },
+    {
+     "expression": "2-1.8",
+     "valeur": "0.2",
+     "ok": true,
+     "calcule": "0.2"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Écrire le prompt d'image de la fiche 33 en anglais, sur un banc fictif sans marque",
+   "corrige": "**Objectif pédagogique** : rédiger un prompt d'illustration technique qui décrit la fiche 33 sans introduire de marque, de logo, de texte lisible ni de revendication de performance. Le prompt doit être en anglais pour l'outil de génération, mais vérifié en français pour en exclure tout mot promettant un résultat.\n\n**Démarche attendue** :\n1. Citer les trois liaisons dans l'ordre de la fiche : glissière à plis annulaires (33-G), pivot glissant à écailles (33-P), hélicoïdale à spirale (33-H).\n2. Préciser le style : planche d'atlas technique, vue isométrique, fond neutre.\n3. Interdire explicitement : logos, noms de marque, texte lisible, revendications de performance.\n4. Ajouter des éléments pédagogiques du chapitre : repères, marges de couture visibles, fragments de patron papier, mètre ruban.\n5. Relire en français pour supprimer tout mot de type `perfect`, `guaranteed`, `lifetime`, `certified`, `ultimate`.\n\n**Corrigé — exemple de prompt acceptable** :\n\n```\nIsometric technical atlas plate of a fictional unbranded test bench showing three linked textile skins: a linear bellows sleeve with six annular folds on a horizontal sliding rod, a rotating-sliding sleeve with overlapping scales and direction arrows, and a spiral skin wrapped around a short hand-driven lead screw. Neutral grey workshop background, no logos, no brand names, no readable text, numbered callouts 1-2-3, visible seam allowances, paper pattern fragments, a measuring tape, soft daylight, muted fabric colors, clean pedagogical linework, high detail --ar 4:3\n```\n\n**Vérification en français** (à faire avant envoi) :\n- « fictional unbranded » → banc fictif sans marque : conforme.\n- « no logos, no brand names, no readable text » → interdictions explicites : conforme.\n- Aucun mot de performance (`perfect`, `guaranteed`, `lifetime`, `certified`, `durable`, `waterproof`) n'apparaît : conforme.\n- Les trois liaisons sont bien décrites (bellows / overlapping scales / spiral skin) : conforme à la fiche 33.\n- Le style « technical atlas plate » et la vue « isometric » sont spécifiés : conforme.\n\n**Exemple de réponse modèle** (commentaire accompagnant le prompt) :\n> « Le prompt ci-dessus décrit la fiche 33 comme une planche d'atlas pédagogique, sans marque et sans promesse. Il ne revendique ni rendement, ni durée de vie, ni étanchéité, conformément à la section \"Ce que le livre ne garantit pas\" du chapitre 23. Toute modification doit conserver ces exclusions. »\n\n**Critères d'une bonne réponse** :\n- Le prompt est en anglais et contient les trois liaisons de la fiche 33.\n- Il mentionne explicitement l'absence de marque, de logo et de texte lisible.\n- Il exclut tout vocabulaire de promesse ou de performance.\n- Il inclut au moins deux éléments de contexte pédagogique du chapitre (repères, marges, patron papier, instrument de mesure).\n- Il est accompagné d'une relecture en français confirmant l'absence de mots interdits.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2*3",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "1+1+1",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "1+2+3",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "4*3",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    }
+   ]
+  }
+ ]
+}

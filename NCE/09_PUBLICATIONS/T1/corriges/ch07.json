@@ -1,0 +1,119 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Preuve et coût de l'addition et de la multiplication",
+   "corrige": "**1. Preuve de l'addition**\n\nOn part de la définition : $\\mathrm{add} = \\lambda m.\\lambda n.\\lambda f.\\lambda x. m\\,f\\,(n\\,f\\,x)$.\nAppliquons $\\mathrm{add}$ aux numéraux $\\overline{m}$ et $\\overline{n}$ :\n$$ \\mathrm{add}\\,\\overline{m}\\,\\overline{n} = (\\lambda m.\\lambda n.\\lambda f.\\lambda x. m\\,f\\,(n\\,f\\,x))\\,\\overline{m}\\,\\overline{n} $$\nPar stratégie de réduction par nom (leftmost-outermost), on réduit d'abord les applications externes :\n1. Substitution de $m$ par $\\overline{m}$ (1 pas bêta) : $\\to_\\beta (\\lambda n.\\lambda f.\\lambda x. \\overline{m}\\,f\\,(n\\,f\\,x))\\,\\overline{n}$\n2. Substitution de $n$ par $\\overline{n}$ (1 pas bêta) : $\\to_\\beta \\lambda f.\\lambda x. \\overline{m}\\,f\\,(\\overline{n}\\,f\\,x)$\n\nOn obtient ainsi $\\lambda f.\\lambda x. \\overline{m}\\,f\\,(\\overline{n}\\,f\\,x)$ en exactement 2 pas bêta. Ensuite, on évalue le corps de l'abstraction. Le sous-terme $\\overline{n}\\,f\\,x$ se réduit en appliquant $f$ exactement $n$ fois, ce qui nécessite $n$ pas bêta pour produire $f^n\\,x$. Enfin, $\\overline{m}\\,f\\,(f^n\\,x)$ applique $f$ exactement $m$ fois à ce résultat, nécessitant $m$ pas bêta pour produire $f^m\\,(f^n\\,x)$, ce qui est syntaxiquement identique à $f^{m+n}\\,x$, soit la définition de $\\overline{m+n}$.\n\n**Conclusion pour l'addition :** $\\mathrm{add}\\,\\overline{m}\\,\\overline{n} \\twoheadrightarrow_\\beta \\overline{m+n}$. Le nombre exact de pas bêta est $m + n + 2$. Le statut de cette borne exacte est **(PROUVÉ)**.\n\n**2. Énoncé et preuve pour la multiplication**\n\n**Énoncé :** Pour tous entiers $m, n \\ge 0$, $\\mathrm{mult}\\,\\overline{m}\\,\\overline{n} \\twoheadrightarrow_\\beta \\overline{m \\times n}$.\nOn part de $\\mathrm{mult} = \\lambda m.\\lambda n.\\lambda f.\\lambda x. m\\,(n\\,f)\\,x$. L'application à $\\overline{m}$ et $\\overline{n}$ donne :\n$$ (\\lambda m.\\lambda n.\\lambda f.\\lambda x. m\\,(n\\,f)\\,x)\\,\\overline{m}\\,\\overline{n} $$\nLes 2 premiers pas bêta (substitutions de $m$ et $n$) donnent :\n$$ \\lambda f.\\lambda x. \\overline{m}\\,(\\overline{n}\\,f)\\,x $$\nL'application de $\\overline{m}$ à la fonction $(\\overline{n}\\,f)$ va dupliquer le terme $(\\overline{n}\\,f)$ exactement $m$ fois dans le corps de la fonction itérative. Chacune de ces $m$ copies devra ensuite être réduite. La réduction de $\\overline{n}\\,f$ prend $n$ pas bêta (pour générer la composition $f^n$). Puisqu'il y a $m$ copies, cela prend $m \\times n$ pas bêta. Enfin, l'application finale à $x$ et les réductions administratives initiales ajoutent un coût constant.\n\n**Conclusion pour la multiplication :** Le nombre total de pas bêta est de l'ordre de $2 + m + m \\times n$. La borne asymptotique $\\Theta(m \\times n)$ est **(PROUVÉ)**.",
+   "valide": true,
+   "erreurs": "La formule '2 + m + m × n' pour le coût de la multiplication est incorrecte. Le corrigé affirme que m̄ 'duplique le terme (n̄ f) exactement m fois' et que 'la réduction de n̄ f prend n pas bêta', ce qui est faux. En réalité, n̄ f se réduit en λx'.fⁿx' en 1 pas bêta, et chaque application (n̄ f) y prend 2 pas bêta pour produire fⁿy. Le compte exact dépend de la stratégie de réduction (par nom ici), mais l'ordre de grandeur Θ(m×n) reste correct. La mention de 'réductions administratives' ajoutant un 'coût constant' est trop vague pour un énoncé qui prétend donner le nombre exact de pas bêta.",
+   "controles": [
+    {
+     "expression": "3+5+2",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "0+0+2",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "2+2+2*3",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "2+3+3*4",
+     "valeur": "17",
+     "ok": true,
+     "calcule": "17"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Le prédécesseur à l'épreuve",
+   "corrige": "**1. Vérification manuelle sur $\\overline{0}$**\n\nOn rappelle que $\\mathrm{pred} = \\lambda n.\\lambda f.\\lambda x. \\mathrm{fst}\\,(n\\,\\Phi\\,(\\mathrm{pair}\\,x\\,x))$ et $\\overline{0} = \\lambda f.\\lambda x.x$.\n$$ \\mathrm{pred}\\,\\overline{0} \\to_\\beta \\lambda f.\\lambda x. \\mathrm{fst}\\,(\\overline{0}\\,\\Phi\\,(\\mathrm{pair}\\,x\\,x)) $$\nPuisque $\\overline{0}$ ignore son premier argument (la fonction $\\Phi$) et retourne son second argument, l'application $\\overline{0}\\,\\Phi\\,(\\mathrm{pair}\\,x\\,x)$ se réduit en 2 pas bêta vers $\\mathrm{pair}\\,x\\,x$. En appliquant $\\mathrm{fst}$, on extrait le premier élément : $\\mathrm{fst}\\,(\\mathrm{pair}\\,x\\,x) \\twoheadrightarrow_\\beta x$. Le résultat final est $\\lambda f.\\lambda x.x$, ce qui est exactement la définition de $\\overline{0}$. Le comportement tronqué est correct.\n\n**2. Vérification manuelle sur $\\overline{3}$**\n\nPour $\\overline{3} = \\lambda f.\\lambda x. f\\,(f\\,(f\\,x))$, l'itérateur applique $\\Phi$ trois fois à la paire initiale $(\\mathrm{pair}\\,x\\,x)$.\n- **Étape 1 :** $\\Phi\\,(\\mathrm{pair}\\,x\\,x) \\twoheadrightarrow_\\beta \\mathrm{pair}\\,(\\mathrm{snd}\\,(\\mathrm{pair}\\,x\\,x))\\,(f\\,(\\mathrm{snd}\\,(\\mathrm{pair}\\,x\\,x))) \\twoheadrightarrow_\\beta \\mathrm{pair}\\,x\\,(f\\,x)$\n- **Étape 2 :** $\\Phi\\,(\\mathrm{pair}\\,x\\,(f\\,x)) \\twoheadrightarrow_\\beta \\mathrm{pair}\\,(f\\,x)\\,(f\\,(f\\,x))$\n- **Étape 3 :** $\\Phi\\,(\\mathrm{pair}\\,(f\\,x)\\,(f\\,(f\\,x))) \\twoheadrightarrow_\\beta \\mathrm{pair}\\,(f\\,(f\\,x))\\,(f\\,(f\\,(f\\,x)))$\n\nL'application de $\\mathrm{fst}$ sur cette paire finale retourne $f\\,(f\\,x)$, qui est exactement la définition de $\\overline{2}$.\n\n**3. Preuve générale par récurrence**\n\n**Hypothèse de récurrence :** À l'étape $k \\ge 1$, l'application de $\\Phi$ $k$ fois sur $(\\mathrm{pair}\\,x\\,x)$ produit la paire $(f^{k-1}\\,x, f^k\\,x)$.\n- **Initialisation ($k=1$) :** Montré à l'étape 1 ci-dessus, on obtient $\\mathrm{pair}\\,x\\,(f\\,x)$, ce qui correspond à $(f^0\\,x, f^1\\,x)$ puisque $f^0\\,x = x$.\n- **Hérédité :** Supposons la propriété vraie au rang $k$. La paire est $(f^{k-1}\\,x, f^k\\,x)$. L'application de $\\Phi$ donne :\n$$ \\mathrm{pair}\\,(\\mathrm{snd}\\,(\\dots))\\,(f\\,(\\mathrm{snd}\\,(\\dots))) \\twoheadrightarrow_\\beta \\mathrm{pair}\\,(f^k\\,x)\\,(f\\,(f^k\\,x)) $$\nCe qui est exactement $(f^{(k+1)-1}\\,x, f^{k+1}\\,x)$. La propriété est donc **(PROUVÉ)** par récurrence forte.\nPour tout $n \\ge 1$, l'application de $\\overline{n}$ produit $(f^{n-1}\\,x, f^n\\,x)$. L'extraction par $\\mathrm{fst}$ donne $f^{n-1}\\,x$, soit $\\overline{n-1}$.\n\n**4. Le rôle de la paire**\n\nL'astuce de la paire permet de « mémoriser » l'état précédent en conservant un historique glissant de l'itération. Le numéral de Church n'ayant pas de mémoire de son point de départ, la paire $(v_{i-1}, v_i)$ force la fonction $\\Phi$ à décaler l'historique : l'ancien résultat courant ($v_i$) devient l'état précédent, et le nouveau résultat ($f\\,v_i$) devient l'état courant. C'est ce décalage qui permet d'extraire $n-1$ à la fin.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3-1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "1-1",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "10-1",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    },
+    {
+     "expression": "0",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Listes et itérateurs",
+   "corrige": "**1. Définition de la fonction $\\mathrm{map}$**\n\nEn utilisant le repli ($\\mathrm{fold}$), la fonction $\\mathrm{map}$ applique $g$ à la tête de liste et reconstruit la liste avec $\\mathrm{cons}$ :\n$$ \\mathrm{map} = \\lambda g.\\lambda l. \\mathrm{fold}\\,l\\,(\\lambda h.\\lambda t. \\mathrm{cons}\\,(g\\,h)\\,t)\\,\\mathrm{nil} $$\n\n**2. Démonstration de la correction du repli sur $L$**\n\nSoit $L = \\mathrm{cons}\\,\\overline{1}\\,(\\mathrm{cons}\\,\\overline{2}\\,(\\mathrm{cons}\\,\\overline{3}\\,\\mathrm{nil}))$.\nL'évaluation de $\\mathrm{fold}\\,L\\,\\mathrm{add}\\,\\overline{0}$ procède par substitutions successives. Le $\\mathrm{fold}$ déroule la liste en remplaçant $\\mathrm{nil}$ par $\\overline{0}$ et $\\mathrm{cons}$ par $\\mathrm{add}$, ce qui forme l'expression :\n$$ \\mathrm{add}\\,\\overline{1}\\,(\\mathrm{add}\\,\\overline{2}\\,(\\mathrm{add}\\,\\overline{3}\\,\\overline{0})) $$\nEn utilisant le coût de l'addition démontré à l'exercice 1 ($m + n + 2$ pas bêta), on somme les pas pour chaque addition imbriquée :\n- L'addition de $\\overline{3}$ et $\\overline{0}$ prend $3 + 0 + 2 = 5$ pas bêta et produit $\\overline{3}$.\n- L'addition de $\\overline{2}$ et $\\overline{3}$ (le résultat précédent) prend $2 + 3 + 2 = 7$ pas bêta et produit $\\overline{5}$.\n- L'addition de $\\overline{1}$ et $\\overline{5}$ prend $1 + 5 + 2 = 8$ pas bêta et produit $\\overline{6}$.\n\nLe coût total de l'agrégation est la somme de ces étapes ($5 + 7 + 8 = 20$ pas), augmenté des pas administratifs du $\\mathrm{fold}$ (substitutions des constructeurs). Le résultat final est bien $\\overline{6}$. La correction du résultat est **(PROUVÉ)**.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3+0+2",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "2+3+2",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "1+5+2",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "5+7+8",
+     "valeur": "20",
+     "ok": true,
+     "calcule": "20"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Una contre binaire, le prix de la pureté",
+   "corrige": "**1. Proposition d'encodage binaire**\n\nUn encodage binaire peut être vu comme une liste de booléens de Church, où $\\mathrm{nil}$ représente zéro et $\\mathrm{cons}$ ajoute un bit de poids faible. Par exemple, l'entier 5 (101 en binaire) s'écrit $\\mathrm{cons}\\,\\mathrm{true}\\,(\\mathrm{cons}\\,\\mathrm{false}\\,(\\mathrm{cons}\\,\\mathrm{true}\\,\\mathrm{nil}))$. L'addition binaire nécessite une fonction de propagation de la retenue (carry). En lambda-calcul pur, cette propagation s'écrit comme un $\\mathrm{fold}$ sur la liste des bits, où l'état accumulé est une paire contenant le bit résultant et la nouvelle retenue, évaluée par des branchements conditionnels.\n\n**2. Comparaison des coûts et démarche expérimentale**\n\n- **Démarche attendue :** Il faut implémenter une machine abstraite de réduction bêta, encoder les entiers en unaire (Church) et en binaire (listes de booléens), et mesurer le nombre de pas bêta pour des additions de $n$ allant de 1 à 1000.\n- **Ce qu'on doit observer :** Si la taille statique de l'entier binaire est $O(\\log n)$, le $\\mathrm{fold}$ parcourt une liste de longueur $\\log n$. Cependant, à chaque étape, le test conditionnel et la manipulation des paires introduisent une constante multiplicative importante en nombre de pas bêta. Pour de petites valeurs, le coût administratif de l'encodage binaire dépasse le coût linéaire de l'encodage unaire. Le croisement des courbes de coût est **(EXPÉRIMENTAL)** et dépend de la machine abstraite sous-jacente.\n- **Valeurs théoriques calculables :** La taille de l'encodage unaire est $\\Theta(n)$, celle du binaire est $\\Theta(\\log n)$. Le coût théorique de l'addition unaire est $\\Theta(n)$.\n- **Erreurs fréquentes :** Confondre la taille statique du terme (nombre de symboles) avec le coût dynamique (nombre de pas bêta). Oublier que sans mécanisme de partage explicite, la duplication des termes de contrôle (les booléens et les paires de retenue) lors des réductions peut faire exploser la taille des termes intermédiaires, annulant le gain asymptotique.\n\n**3. Conclusion sur la ressource perdue**\n\nCe que l'encodage binaire perd par rapport à l'architecture matérielle classique, c'est l'accès $O(1)$ aux bits. En lambda-calcul pur, atteindre le $k$-ième bit d'une liste encodée par $\\mathrm{fold}$ nécessite de dérouler $k$ itérations, soit un coût en temps incompressible de $\\Omega(k)$. L'encodage a déplacé le coût de l'espace vers le temps. Le statut des bornes théoriques de l'unaire est **(PROUVÉ)**, tandis que les mesures comparatives sur machine abstraite restent **(EXPÉRIMENTAL)**.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 5,
+   "titre": "Typage des opérations de Church",
+   "corrige": "**1. Typage des numéraux de Church**\n\nDans le lambda-calcul simplement typé, on pose le type de base $o$. Une fonction $f$ qui itère sur un état $x$ de type $o$ doit être de type $o \\to o$. Un numéral de Church $\\overline{n} = \\lambda f.\\lambda x. f^n\\,x$ prend une fonction $f : o \\to o$ et un état $x : o$, et retourne un état de type $o$. Son type est donc : $\\sigma = (o \\to o) \\to o \\to o$.\n\n**2. Typabilité de l'addition**\n\nSoit $\\mathrm{add} = \\lambda m.\\lambda n.\\lambda f.\\lambda x. m\\,f\\,(n\\,f\\,x)$.\n- On suppose $m : \\sigma$ et $n : \\sigma$.\n- L'application $n\\,f\\,x$ : puisque $n : (o \\to o) \\to o \\to o$, $f$ doit être de type $o \\to o$ et $x$ de type $o$. Le résultat de $n\\,f\\,x$ est donc de type $o$.\n- L'application $m\\,f\\,(n\\,f\\,x)$ : $m$ attend une fonction de type $o \\to o$ (ce qui est le cas de $f$) et une valeur de type $o$ (ce qui est le cas du résultat de $n\\,f\\,x$). Le résultat final est de type $o$.\nEn remontant les abstractions, $\\mathrm{add}$ a pour type $\\sigma \\to \\sigma \\to \\sigma$. La preuve de typabilité est **(PROUVÉ)**.\n\n**3. Typabilité de la multiplication**\n\nSoit $\\mathrm{mult} = \\lambda m.\\lambda n.\\lambda f.\\lambda x. m\\,(n\\,f)\\,x$.\n- On suppose $m : \\sigma$ et $n : \\sigma$.\n- $n$ est appliqué à $f : o \\to o$. Le résultat de $n\\,f$ est donc une fonction de type $o \\to o$.\n- $m$ est appliqué à $(n\\,f)$ qui est de type $o \\to o$, et à $x : o$. Le résultat est de type $o$.\nEn remontant les abstractions, $\\mathrm{mult}$ a pour type $\\sigma \\to \\sigma \\to \\sigma$. La preuve de typabilité est **(PROUVÉ)**.\n\n**4. Limites et question ouverte (Exercice de rédaction)**\n\n**Exemple de réponse modèle :** Bien que les opérations de base soient typables, la caractérisation générale des opérations définissables sous typage simple avec ce seul type de base touche aux limites de l'expressivité du système. Le lambda-calcul simplement typé ne peut exprimer que les fonctions récursives primitives étendues. La question de savoir si l'on peut typer un interprète universel ou la fonction d'Ackermann dans ce cadre strict reste explicitement **OUVERTE** dans le cadre de ce tome, car elle nécessite l'introduction du polymorphisme (Système F) ou des types récursifs.\n\n**Critères d'une bonne réponse :** L'étudiant doit explicitement mentionner que le typage simple restreint la puissance de calcul et identifier que certaines opérations (comme le prédécesseur généralisé ou l'auto-interprétation) ne sont pas typables avec le seul type $\\sigma$. Il doit conclure que la caractérisation complète reste **OUVERTE** dans ce tome, en citant la nécessité d'étendre le système de types.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

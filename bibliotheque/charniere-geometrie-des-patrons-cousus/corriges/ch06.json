@@ -1,0 +1,111 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calculer le défaut d'angle",
+   "corrige": "## Étape 1 : Calculer l'angle demandé par le cône\n\nLe cône a une base de rayon $B = 8$ cm et une génératrice $G = 12$ cm. L'angle de développement nécessaire est :\n\n$$\\theta_{\\text{demandé}} = \\frac{2\\pi B}{G} = \\frac{2\\pi \\times 8}{12} = \\frac{16\\pi}{12} = \\frac{4\\pi}{3} \\text{ rad}$$\n\nConversion en degrés :\n\n$$\\theta_{\\text{demandé}} = \\frac{4\\pi}{3} \\times \\frac{180°}{\\pi} = 240°$$\n\n**L'angle demandé est donc exactement 240°.**\n\n---\n\n## Étape 2 : Analyser chaque secteur\n\n### Secteur A\n- Angle fourni : $\\theta_A = 240°$\n- Défaut d'angle : $\\Delta\\theta = |240° - 240°| = 0°$\n\n**Conclusion** : Aucun défaut. Le secteur correspond exactement au cône demandé. La couture refermante se fermera sans tension ni excès. Le cône sera géométriquement parfait.\n\n---\n\n### Secteur B\n- Angle fourni : $\\theta_B = 300°$\n- Défaut d'angle : $\\Delta\\theta = |300° - 240°| = 60°$\n\nLe secteur fournit **60° de trop** (excès de matière).\n\n**Conversion en longueur d'arc** sur le rayon extérieur $R = 12$ cm :\n\n$$L_{\\text{excès}} = \\frac{60°}{360°} \\times 2\\pi \\times 12 = \\frac{1}{6} \\times 75,4 \\approx 12,6 \\text{ cm}$$\n\nLa couture refermante a une longueur de $R - r = 12 - 4 = 8$ cm. Il faut donc compenser **12,6 cm d'excès sur 8 cm de couture**, soit environ 1,6 cm par centimètre de couture.\n\n**Conclusion** : Excès (bosse). La compensation demandée est **énorme** : plus de 1,5 fois la longueur de couture. Même un tissu souple refusera cet excès sans fronces très visibles ou vrillage du cône. Le bord de la base ondulera fortement.\n\n---\n\n### Secteur C\n- Angle fourni : $\\theta_C = 270°$\n- Défaut d'angle : $\\Delta\\theta = |270° - 240°| = 30°$\n\nLe secteur fournit **30° de trop** (excès de matière).\n\n**Conversion en longueur d'arc** sur le rayon extérieur $R = 14$ cm :\n\n$$L_{\\text{excès}} = \\frac{30°}{360°} \\times 2\\pi \\times 14 = \\frac{1}{12} \\times 87,96 \\approx 7,3 \\text{ cm}$$\n\nLa couture refermante a une longueur de $R - r = 14 - 6 = 8$ cm. Il faut donc compenser **7,3 cm d'excès sur 8 cm de couture**, soit environ 0,9 cm par centimètre de couture.\n\n**Conclusion** : Excès (bosse). La compensation demandée est **importante mais envisageable** pour un tissu souple sur une couture de 8 cm. Un tissu raide refusera et formera des plis rigides le long de la couture refermante.\n\n---\n\n## Synthèse\n\n| Secteur | $\\Delta\\theta$ | Type | Compensation | Acceptable ? |\n|---------|----------------|------|--------------|--------------|\n| A | 0° | Parfait | Aucune | Oui, idéal |\n| B | 60° | Excès | 12,6 cm sur 8 cm | Non, impossible |\n| C | 30° | Excès | 7,3 cm sur 8 cm | Limite, tissu souple uniquement |\n\n**Règle pratique** : Un défaut d'angle supérieur à 5° (tissu souple) ou 2° (tissu raide) nécessite une correction du patron. Ici, seul le secteur A est utilisable tel quel.",
+   "valide": true,
+   "erreurs": "Aucune erreur de calcul. Note pédagogique : l'expression 'compenser 12,6 cm d'excès sur 8 cm de couture' est un raccourci de langage. L'excès de matière se situe sur le bord extérieur (la base), pas le long de la génératrice (la couture). Cependant, l'image est parlante pour un couturier et la conclusion reste juste.",
+   "controles": [
+    {
+     "expression": "16*pi/12 * 180/pi",
+     "valeur": "240",
+     "ok": true,
+     "calcule": "240"
+    },
+    {
+     "expression": "60/360 * 2 * pi * 12",
+     "valeur": "12.6",
+     "ok": true,
+     "calcule": "12.5664"
+    },
+    {
+     "expression": "30/360 * 2 * pi * 14",
+     "valeur": "7.3",
+     "ok": true,
+     "calcule": "7.33038"
+    },
+    {
+     "expression": "12 - 4",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Assembler deux arcs de rayons différents",
+   "corrige": "## Démarche expérimentale attendue\n\n### Matériel nécessaire\n- Deux bandes de tissu (idéalement un tissu souple type jersey ou coton fin)\n- Première paire : largeurs 4 cm et 6 cm, longueur 30 cm chacune\n- Deuxième paire : largeurs 4 cm et 8 cm, longueur 30 cm chacune\n- Mètre ruban, épingles, machine à coudre\n\n---\n\n## Protocole\n\n**Premier assemblage (4 cm et 6 cm)** :\n1. Poser les deux bandes bord à bord, endroit contre endroit\n2. Épingler en répartissant uniformément la différence de largeur (2 cm) sur toute la longueur de 30 cm\n3. Coudre à 1 cm du bord\n4. Mesurer la longueur réelle de chaque bord après assemblage\n5. Observer la forme prise par l'assemblage : pli, courbure, tension\n\n**Deuxième assemblage (4 cm et 8 cm)** :\n1. Répéter avec les bandes de 4 cm et 8 cm (différence de 4 cm)\n2. Mesurer et observer de la même manière\n\n---\n\n## Observations attendues\n\n### Premier assemblage (écart de 2 cm)\n- **Longueur mesurée** : Les deux bords devraient mesurer environ 30 cm après couture (la couture force l'égalisation)\n- **Forme obtenue** : L'assemblage se courbe naturellement. Le bord de 6 cm (le plus long) forme un léger excès qui se traduit par une courbure convexe du côté du bord de 4 cm\n- **Intensité du pli** : Modérée. Si le tissu est souple, la courbure est régulière et le pli est fin et réparti\n\n### Deuxième assemblage (écart de 4 cm)\n- **Longueur mesurée** : Environ 30 cm également\n- **Forme obtenue** : La courbure est nettement plus prononcée. Le bord de 8 cm forme un excès important qui crée une courbure forte, voire des fronces si le tissu ne peut pas s'étirer suffisamment\n- **Intensité du pli** : Forte. Le pli est plus marqué, plus serré, et peut former des vagues visibles\n\n---\n\n## Relation observée\n\n**Plus l'écart de largeurs est grand, plus la courbure imposée est forte, et plus le pli (ou les fronces) est intense.**\n\nCette relation est linéaire en première approximation : doubler l'écart de largeurs double approximativement l'intensité de la courbure.\n\n---\n\n## Vérification avec la formule du défaut d'angle\n\nLa formule donnée est :\n\n$$\\Delta\\theta = L \\frac{|R_1 - R_2|}{R_1 R_2}$$\n\nDans notre cas, les « rayons » correspondent aux largeurs des bandes (car la largeur détermine la courbure lorsqu'on roule la bande). Posons :\n- $R_1 = 4$ cm (bande étroite)\n- $R_2 = 6$ cm (première bande large), puis $R_2 = 8$ cm (deuxième bande large)\n- $L = 30$ cm (longueur de couture)\n\n**Premier cas** ($R_1 = 4$, $R_2 = 6$) :\n\n$$\\Delta\\theta = 30 \\times \\frac{|4 - 6|}{4 \\times 6} = 30 \\times \\frac{2}{24} = 30 \\times 0,083 = 2,5 \\text{ rad} \\approx 143°$$\n\n**Deuxième cas** ($R_1 = 4$, $R_2 = 8$) :\n\n$$\\Delta\\theta = 30 \\times \\frac{|4 - 8|}{4 \\times 8} = 30 \\times \\frac{4}{32} = 30 \\times 0,125 = 3,75 \\text{ rad} \\approx 215°$$\n\n**Rapport** : $\\frac{3,75}{2,5} = 1,5$\n\nLe défaut d'angle est 1,5 fois plus grand dans le deuxième cas, ce qui correspond bien à l'observation : la courbure est nettement plus prononcée quand l'écart de largeurs passe de 2 cm à 4 cm.\n\n---\n\n## Erreurs fréquentes\n\n- **Ne pas répartir uniformément** : Si l'on concentre la différence de largeur à un seul endroit, on obtient un pli localisé au lieu d'une courbure régulière\n- **Tirer sur le tissu pendant la couture** : Cela fausse les mesures et crée des tensions artificielles\n- **Mesurer avant couture** : Les bords ont des longueurs différentes avant assemblage ; c'est après couture que la contrainte s'exerce et que la courbure apparaît\n\n---\n\n## Conclusion\n\nL'expérience confirme que la formule $\\Delta\\theta = L |R_1 - R_2| / (R_1 R_2)$ prédit correctement la tendance : un écart de rayons (ou de largeurs) plus grand produit un défaut d'angle plus important, donc une courbure plus forte et un pli plus intense.",
+   "valide": true,
+   "erreurs": "Aucune erreur. Les calculs sont exacts et la transposition des largeurs de bandes en rayons pour appliquer la formule du chapitre est cohérente avec l'objectif pédagogique de l'exercice.",
+   "controles": [
+    {
+     "expression": "30 * 2 / 24",
+     "valeur": "2.5",
+     "ok": true,
+     "calcule": "2.5"
+    },
+    {
+     "expression": "2.5 * 180 / pi",
+     "valeur": "143",
+     "ok": true,
+     "calcule": "143.239"
+    },
+    {
+     "expression": "30 * 4 / 32",
+     "valeur": "3.75",
+     "ok": true,
+     "calcule": "3.75"
+    },
+    {
+     "expression": "3.75 * 180 / pi",
+     "valeur": "215",
+     "ok": true,
+     "calcule": "214.859"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Le tissu raide contre le tissu souple",
+   "corrige": "## Démarche expérimentale attendue\n\nL'exercice demande de reprendre deux expériences déjà réalisées (assemblage de bandes de largeurs différentes, et assemblage d'un arc long sur un arc court) en changeant uniquement la nature du tissu : remplacer un tissu souple par un tissu raide (toile écrue, coton épais, matelassage).\n\n**Protocole :**\n1. Réaliser l'assemblage avec le tissu souple, observer et noter les résultats.\n2. Répéter exactement le même assemblage avec le tissu raide, en utilisant les mêmes dimensions.\n3. Comparer systématiquement les deux résultats selon les critères demandés.\n\n## Ce qu'on doit observer\n\n### Nature des plis\n\nAvec le **tissu souple**, les plis formés sont fins, nombreux, et se répartissent sur toute la longueur de la couture. Ils s'estompent progressivement et le tissu épouse la courbure imposée de manière continue.\n\nAvec le **tissu raide**, les plis sont larges, rigides, et peu nombreux. Ils marquent la surface au lieu de s'y fondre. Le tissu résiste à la déformation et forme des angles nets plutôt que des courbes douces.\n\n### Capacité à répartir la compensation\n\nLe **tissu souple** répartit la différence de longueur (ou le défaut d'angle $\\Delta\\theta$) sur l'ensemble de la couture. Chaque centimètre absorbe une petite partie de la contrainte.\n\nLe **tissu raide** concentre la contrainte en quelques points. La compensation ne se répartit pas : elle se localise, créant des zones de forte tension alternant avec des zones presque plates.\n\n### Apparence du volume une fois terminé\n\nAvec le **tissu souple**, le volume obtenu est lisse, continu, et correspond à la forme géométrique attendue (cône, cylindre, etc.).\n\nAvec le **tissu raide**, le volume présente des facettes, des angles saillants, ou une base ovale au lieu d'être circulaire. Le cône peut se vriller, et le bord libre ondule au lieu de former un cercle net.\n\n### Rayon de courbure minimal acceptable\n\nLe chapitre fournit des ordres de grandeur : un tissu souple accepte de suivre un rayon de courbure de l'ordre de 2 à 3 cm, tandis qu'un tissu raide nécessite un rayon de 8 à 10 cm au minimum. En dessous de ces valeurs, le tissu raide forme des facettes au lieu d'une courbe continue.\n\n## Valeurs théoriques calculables\n\nLe défaut d'angle imposé par la géométrie reste identique quel que soit le tissu :\n\n$$\\Delta\\theta = L\\,\\frac{|R_1 - R_2|}{R_1 R_2}$$\n\nLa courbure moyenne imposée à l'assemblage est :\n\n$$\\bar{\\kappa} = \\frac{1}{2}\\left(\\frac{1}{R_1} + \\frac{1}{R_2}\\right)$$\n\nCes valeurs ne dépendent que de la géométrie des pièces, pas du tissu. Ce qui change, c'est la capacité du tissu à absorber ce défaut sans symptôme visible.\n\n## Erreurs fréquentes\n\n- **Confondre géométrie et mécanique** : penser que le défaut d'angle change avec le tissu. Non, $\\Delta\\theta$ est imposé par les dimensions des pièces. Le tissu détermine seulement s'il peut l'accepter.\n- **Croire que le tissu raide \"casse\" la couture** : en réalité, il ne casse pas, il refuse de se déformer et produit des symptômes visibles (plis larges, facettes, vrillage).\n- **Ne pas distinguer les types de déformation** : l'étirement change la métrique (les fibres s'allongent), le cisaillement change les angles sans étirer les fibres, la flexion courbe le tissu. Un tissu raide peut être rigide en cisaillement mais souple en flexion, ou l'inverse.\n\n## Conclusion attendue\n\nDans cette expérience, le tissu raide refuse principalement **le cisaillement** (sa raideur en cisaillement est élevée, ce qui l'empêche de se déformer en losange pour suivre la courbure imposée) et **l'étirement en biais** (sa faible étirabilité en biais limite sa capacité à compenser les différences de longueur). C'est la combinaison de ces deux refus qui produit les symptômes observés : plis larges, facettes, et incapacité à répartir la compensation sur toute la longueur de couture.",
+   "valide": false,
+   "erreurs": "1) Mesures inventées / fausse attribution : le corrigé affirme que « le chapitre fournit des ordres de grandeur » de 2 à 3 cm (tissu souple) et 8 à 10 cm (tissu raide) pour le rayon de courbure minimal — ces valeurs n'apparaissent nulle part dans l'extrait du chapitre fourni. 2) La conclusion « refuse principalement le cisaillement » n'est pas étayée par le chapitre, qui ne traite pas du cisaillement dans l'extrait (il parle d'étirement, de fronces, de plis larges pour le tissu raide) : affirmation trop catégorique et hors contenu. 3) La demande pédagogique d'estimer le rayon de courbure minimal par l'expérience est court-circuitée par des chiffres non sourcés au lieu d'un protocole d'observation. Formules Δθ = L|R1−R2|/(R1R2) et κ̄ = ½(1/R1+1/R2) exactes et cohérentes avec le chapitre.",
+   "controles": [
+    {
+     "expression": "20*abs(10-15)/(10*15)",
+     "valeur": "0.667",
+     "ok": true,
+     "calcule": "0.666667"
+    },
+    {
+     "expression": "(1/10+1/15)/2",
+     "valeur": "0.0833",
+     "ok": true,
+     "calcule": "0.0833333"
+    },
+    {
+     "expression": "1/((1/10+1/15)/2)",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "20*5/(10*15)*180/3.14159265",
+     "valeur": "38.2",
+     "ok": true,
+     "calcule": "38.1972"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Trois objets du foyer, trois preuves de fuseaux",
+   "corrige": "## Critères d'une bonne réponse\n\nUne réponse complète doit :\n- Identifier trois objets dont la forme tridimensionnelle prouve une découpe par fuseaux (surface non développable ou fortement courbe).\n- Pour chaque objet, décrire précisément : nombre de fuseaux, forme de chaque fuseau, nature des coutures, courbure portée.\n- Expliquer, pour chaque objet, ce qui se passerait si l'on tentait de le réaliser en une seule pièce de tissu.\n- Utiliser le vocabulaire du chapitre : surface développable, courbure de Gauss $K$, défaut d'angle, étirement, fronces.\n- Ne pas inventer de mesures numériques spécifiques (pourcentages d'étirement, dimensions précises non mesurées).\n\n## Exemple de réponse modèle\n\n### Objet 1 : Un ballon sphérique en tissu (type ballon de football ou balle en tissu)\n\n**Description :**\n- Nombre de fuseaux : environ 6 à 8 fuseaux (parfois plus selon la qualité).\n- Forme de chaque fuseau : étroit et effilé aux deux extrémités, plus large au centre (forme de feuille ou de pétale).\n- Nature des coutures : courbes, suivant les méridiens de la sphère.\n- Courbure portée par chaque couture : chaque couture suit un grand cercle de la sphère, donc une courbure constante $\\kappa = 1/R$ où $R$ est le rayon du ballon.\n\n**Que se passerait-il avec une seule pièce ?**\nLa sphère a une courbure de Gauss $K = 1/R^2 > 0$, donc elle n'est pas développable. Une pièce de tissu plate ($K = 0$) ne peut pas la recouvrir sans déformation. Le tissu formerait des plis concentriques autour du point central, ou s'étirerait au point de se tendre excessivement. La forme sphérique ne serait pas obtenue : on aurait une surface bosselée, irrégulière, avec des zones de forte tension et d'autres lâches.\n\n### Objet 2 : Un abat-jour conique\n\n**Description :**\n- Nombre de fuseaux : souvent 1 seul fuseau (un secteur de couronne complet), parfois 2 ou 4 si le cône est très évasé ou si le tissu est raide.\n- Forme du fuseau : secteur de couronne circulaire (un \"camembert\" avec un trou au centre).\n- Nature des coutures : une seule couture droite (la génératrice du cône) si un seul fuseau, ou plusieurs coutures droites radiales si plusieurs fuseaux.\n- Courbure portée par chaque couture : la couture refermante est droite (courbure nulle dans le plan du tissu), mais elle impose au tissu une courbure circonférentielle $\\kappa = 1/R_{\\text{base}}$ une fois le cône formé.\n\n**Que se passerait-il avec une seule pièce ?**\nLe cône est une surface développable ($K = 0$), donc il peut théoriquement être réalisé en une seule pièce (un secteur de couronne). C'est d'ailleurs souvent le cas. Mais si le cône est très évasé (angle de développement proche de 360° ou supérieur), le secteur de couronne devient difficile à manipuler, et on peut préférer le découper en plusieurs fuseaux pour faciliter la coupe et l'assemblage. Si l'on tentait de former un cône très évasé avec un disque plein (sans trou central), le tissu devrait s'étirer considérablement au centre, ce qui est impossible sans déformation.\n\n### Objet 3 : Un béret ou une coiffe de cuisine (toque)\n\n**Description :**\n- Nombre de fuseaux : environ 6 à 8 fuseaux pour un béret, parfois plus pour une toque.\n- Forme de chaque fuseau : triangulaire ou en forme de goutte d'eau, large à la base et effilé vers le sommet.\n- Nature des coutures : courbes, partant du bord circulaire et convergeant vers le sommet.\n- Courbure portée par chaque couture : chaque couture porte une courbure variable, plus forte près du sommet (où le rayon de courbure est petit) et plus faible près du bord.\n\n**Que se passerait-il avec une seule pièce ?**\nLa calotte sphérique (ou hémisphérique) a une courbure de Gauss $K > 0$, donc elle n'est pas développable. Un disque de tissu plat posé sur une forme de béret formerait des plis radiaux importants, ou s'étirerait au centre. Le volume ne serait pas lisse : il présenterait des bosses et des creux, et le bord ondule au lieu d'être circulaire. La découpe en fuseaux permet de répartir l'excès de matière sur plusieurs coutures, chacune absorbant une petite partie du défaut d'angle total.\n\n## Analyse géométrique commune\n\nDans les trois cas, la découpe en fuseaux répond à une nécessité géométrique : couvrir une surface à courbure de Gauss non nulle (sphère, calotte) ou fortement courbée (cône très évasé). Chaque couture entre deux fuseaux porte une partie de la courbure totale, et le tissu, au niveau de chaque couture, doit accepter une petite déformation (cisaillement, étirement en biais) plutôt qu'une déformation énorme en un seul point.\n\nLa règle empirique du chapitre s'applique : plus la courbure à obtenir est forte, plus les fuseaux doivent être étroits et nombreux. Un ballon sphérique exige plus de fuseaux qu'un abat-jour conique, car la sphère a une courbure de Gauss plus élevée que le cône (qui a $K = 0$).",
+   "valide": false,
+   "erreurs": "1) L'abat-jour conique est un mauvais exemple de « preuve de fuseaux » : le corrigé admet lui-même qu'il se réalise souvent en une seule pièce (secteur de couronne, K=0), ce qui ne prouve pas une découpe par fuseaux comme l'exige l'exercice. 2) Raisonnement confus sur le « disque plein sans trou central » pour un cône très évasé : un secteur à rayon intérieur nul (avec ou sans trou) se roule en cône sans étirement au centre ; l'apex est un point, pas une zone à étirer. 3) « Ballon de football » moderne à panneaux tronqués-icosaédriques n'est pas une structure de fuseaux méridiens (les fuseaux longitudinaux décrivent bien des grands cercles, mais ce modèle correspond plutôt à des ballons/balles à fuseaux type plage ou rugby ancien) : imprécision à corriger. Sinon : K sphère = 1/R² correct, K=0 pour cône/cylindre correct, vocabulaire et règle « courbure forte ⇒ fuseaux étroits » conformes au chapitre, aucune mesure chiffrée inventée.",
+   "controles": []
+  }
+ ]
+}

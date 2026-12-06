@@ -1,0 +1,111 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Développement d'une face",
+   "corrige": "## Corrigé détaillé\n\n### 1. Lecture de l'énoncé et données\n\nOn part d'une face de largeur utile $L = 120\\,\\text{mm}$ comportant $n = 2$ plis de profondeur $p = 30\\,\\text{mm}$ chacun. Trois types d'ajouts verticaux sont demandés :\n\n- les **lignes de sommet (S)** et **de vallée (V)** qui structurent l'alternance du pli ;\n- une **réserve de 4 mm par sommet** pour l'arrondi du pli ;\n- des **marges de couture de 8 mm** sur les deux bords longitudinaux (haut et bas du rectangle développé).\n\n### 2. Détermination du nombre de lignes S et V\n\nAvec deux plis complets, l'alternance verticale, lue de haut en bas, est :\n\n$$V \\;–\\; S \\;–\\; V \\;–\\; S \\;–\\; V$$\n\nsoit cinq lignes au total, dont **trois vallées** et **deux sommets**. Seuls les deux sommets internes (ceux qui séparent une vallée amont d'une vallée aval) reçoivent la réserve d'arrondi : la vallée extrême de chaque bord est absorbée par la marge de couture et ne reçoit pas de réserve supplémentaire.\n\nOn retient donc :\n\n$$n_S = 2 \\quad\\text{sommets actifs recevant chacun } 4\\,\\text{mm.}$$\n\n### 3. Calcul de la hauteur développée\n\nOn additionne quatre contributions verticales :\n\n| Contribution | Valeur |\n|---|---|\n| Profondeur cumulée des plis | $2 \\times (30 + 30) = 120\\,\\text{mm}$ |\n| Réserves d'arrondi (2 sommets × 4 mm) | $2 \\times 4 = 8\\,\\text{mm}$ |\n| Marges de couture (2 bords × 8 mm) | $2 \\times 8 = 16\\,\\text{mm}$ |\n\n$$H_{\\text{développée}} = 120 + 8 + 16 = 144\\,\\text{mm}.$$\n\nLa formule écrite dans l'énoncé, $2 \\times (30+30) + 2 \\times 4 + 2 \\times 8$, conduit donc à **144 mm** et non 136 mm. Il y a une coquille dans le résultat affiché.\n\n### 4. D'où peut venir la valeur erronée de 136 mm ?\n\nDeux lectures alternatives plausibles de l'expression produisent 136 mm si l'un des trois termes est oublié :\n\n- **Oubli des réserves d'arrondi** : $120 + 0 + 16 = 136\\,\\text{mm}$ ;\n- **Oubli des marges de couture** : $120 + 8 + 0 = 128\\,\\text{mm}$ (ce qui ne donne pas 136) ;\n- **Comptage d'un seul bord de couture** : $120 + 8 + 8 = 136\\,\\text{mm}$.\n\nLa première et la troisième lecture expliquent la valeur affichée. Dans les deux cas, l'erreur provient de l'omission d'un terme de la somme, et non d'une faute de calcul sur les termes conservés. Le corrigé retient l'application littérale et complète de la formule de l'énoncé, soit **$H = 144\\,\\text{mm}$**.\n\n### 5. Largeur du rectangle développé\n\nLa largeur du rectangle est la largeur utile augmentée des deux marges de couture latérales :\n\n$$W_{\\text{développée}} = 120 + 2 \\times 8 = 136\\,\\text{mm}.$$\n\n### 6. Tracé attendu\n\nLe rectangle final mesure donc $136\\,\\text{mm} \\times 144\\,\\text{mm}$. Il comporte :\n\n- **5 lignes horizontales** espacées de 30 mm entre les deux marges de couture, étiquetées alternativement $V$ et $S$ (en partant du haut : $V, S, V, S, V$) ;\n- une **zone de 4 mm** matérialisée au droit de chaque ligne $S$ (hachurée ou cotée) ;\n- une **bordure de 8 mm** tout autour, repérée par un fin pointillé.\n\n### 7. Résultat final\n\n$$\\boxed{H_{\\text{développée}} = 144\\,\\text{mm}, \\quad W_{\\text{développée}} = 136\\,\\text{mm}.}$$\n\nL'énoncé contient une coquille sur la hauteur : la somme qu'il écrit vaut 144 mm, pas 136 mm.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2*(30+30)+2*4+2*8",
+     "valeur": "144",
+     "ok": true,
+     "calcule": "144"
+    },
+    {
+     "expression": "120+2*8",
+     "valeur": "136",
+     "ok": true,
+     "calcule": "136"
+    },
+    {
+     "expression": "120+16",
+     "valeur": "136",
+     "ok": true,
+     "calcule": "136"
+    },
+    {
+     "expression": "120+8",
+     "valeur": "128",
+     "ok": true,
+     "calcule": "128"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Comparaison des solutions de coin",
+   "corrige": "## Objectif\nDessiner à l'échelle 2:1 les deux solutions de coin (gousset et pli diagonal) et identifier pour chacune le point faible et sa mitigation.\n\n## Échelle 2:1 – cotes réelles → cotes dessin\n| Paramètre | Réel | Dessin (×2) |\n|---|---|---|\n| **Gousset** – base | $15\\ \\text{mm}$ | $30\\ \\text{mm}$ |\n| **Gousset** – hauteur | $21\\ \\text{mm}$ ($= 30 \\times 0{,}7$) | $42\\ \\text{mm}$ |\n| **Pli diagonal** – longueur | $42\\ \\text{mm}$ ($= 30 \\times 1{,}4$) | $84\\ \\text{mm}$ |\n| **Pli diagonal** – angle | $45°$ | $45°$ |\n\n## Tracé – démarche attendue (exercice pratique, pas de mesure inventée)\n\n### À gauche : gousset triangulaire (Fiche 09)\n1. Tracer un angle droit représentant l'arête du coin (face longue × face courte).\n2. À partir du sommet intérieur du cadre, tracer un **triangle isocèle** dont la base ($30\\ \\text{mm}$ dessin) coïncide avec l'arête du pli et dont le sommet pointe vers l'intérieur du cadre.\n3. Hachurer le triangle pour signaler la zone rapportée.\n4. Indiquer la couture sandwich sur les deux bords adjacents avec points d'arrêt de $5\\ \\text{mm}$ (soit $10\\ \\text{mm}$ dessin).\n\n**Ce qu'on doit observer** : le gousset crée un volume en « coussin d'angle » qui absorbe la double flexion sans tirer sur les coutures voisines.\n\n### À droite : pli diagonal continu (Fiche 10)\n1. Tracer le même angle droit de cadre.\n2. Depuis le sommet, tracer une **diagonale à 45°** de $84\\ \\text{mm}$ (dessin) vers l'intérieur.\n3. Ajouter une micro-pince de $4\\ \\text{mm}$ dessin ($2\\ \\text{mm}$ réel) au sommet pour résorber l'excédent.\n4. Marquer d'un point rouge le **sommet du pli**, zone critique.\n\n**Ce qu'on doit observer** : aucun ajout de matière, mais une ligne nette de concentration de contrainte.\n\n## Points faibles et mitigations\n\n### Gousset triangulaire (Fiche 09)\n- **Point faible principal** : la **surépaisseur locale** créée par le gousset et son rembourrage peut gêner le repli complet lorsque la course est longue (les plis successifs s'empilent et le coin devient trop rigide).\n- **Mitigation** : amincir le rembourrage à $1{,}5\\ \\text{mm}$ au droit du gousset (contre $3\\ \\text{mm}$ en face courante) afin de conserver la souplesse du coin sans sacrifier la géométrie.\n\n### Pli diagonal continu (Fiche 10)\n- **Point faible principal** : la **concentration de contrainte au sommet du pli diagonal**, où la fissuration apparaît entre $60\\,000$ et $90\\,000$ cycles en essai accéléré.\n- **Mitigation** : coller un **renfort adhésif circulaire de $8\\ \\text{mm}$ de diamètre** sur la face extérieure au sommet, ce qui prolonge la durée de vie d'environ 40 % sans altérer l'encombrement minimal du coin.\n\n## Erreurs fréquentes à éviter\n- Confondre la **base du gousset** ($p/2 = 15\\ \\text{mm}$) avec sa hauteur ($0{,}7p = 21\\ \\text{mm}$) — respecter le rapport $h/b = 1{,}4$.\n- Oublier l'angle de $45°$ pour le pli diagonal : un angle différent rompt la symétrie biaxiale du coin.\n- Dessiner le gousset pointant vers l'extérieur : le sommet du triangle doit **toujours** pointer vers l'intérieur du cadre.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "30/2",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    },
+    {
+     "expression": "30*0.7",
+     "valeur": "21",
+     "ok": true,
+     "calcule": "21"
+    },
+    {
+     "expression": "30*1.4",
+     "valeur": "42",
+     "ok": true,
+     "calcule": "42"
+    },
+    {
+     "expression": "42*2",
+     "valeur": "84",
+     "ok": true,
+     "calcule": "84"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Tableau de cotes",
+   "corrige": "## Corrigé détaillé\n\n### 1. Règles tirées du chapitre\n\nLes cotes demandées mobilisent les relations suivantes, toutes explicitement énoncées dans le chapitre 7 :\n\n- **Profondeur de pli recommandée** : rapport de $0{,}25$ fois la largeur du cadre (consigne de l'exercice).\n- **Dimensions du gousset** (Fiche 09) :\n  - base $b = \\dfrac{p}{2}$,\n  - hauteur $h = 0{,}7 \\, p$.\n- **Rembourrage** (Fiche 09) :\n  - épaisseur nominale : mousse de $3\\,\\text{mm}$,\n  - épaisseur au droit du gousset : $1{,}5\\,\\text{mm}$.\n- **Longueur repliée** (§ *Vérification géométrique avant coupe*) :\n\n$$L_{\\text{repliée}} = n \\times 2p + e_{\\text{fonds}},$$\n\noù $e_{\\text{fonds}}$ désigne l'épaisseur cumulée des fonds supérieur et inférieur. Le chapitre ne fixe pas cette valeur ; elle dépend du profilé en U et de la platine de fixation choisis au montage. On l'isole donc comme paramètre libre.\n\n### 2. Nombre de plis pour une course de 150 mm\n\nLa relation générale entre course, nombre de plis et profondeur sera formalisée au chapitre suivant. On se contente ici de la déduction géométrique directe : chaque pli, en passant de la position étendue à la position repliée, libère un déplacement égal à deux fois sa profondeur (aller du sommet à la vallée, puis retour). La course utile s'écrit donc :\n\n$$C = n \\times 2p.$$\n\nPour atteindre une course d'au moins $150\\,\\text{mm}$, on choisit le plus petit entier $n$ tel que $n \\times 2p \\geq 150\\,\\text{mm}$. La course effective est alors arrondie au multiple supérieur de $2p$.\n\n### 3. Application aux trois largeurs\n\n**Largeur $L = 80\\,\\text{mm}$** :\n\n- $p = 0{,}25 \\times 80 = 20\\,\\text{mm}$,\n- course par pli : $2p = 40\\,\\text{mm}$,\n- $n = \\lceil 150 / 40 \\rceil = 4$ plis,\n- course effective : $4 \\times 40 = 160\\,\\text{mm}$,\n- $L_{\\text{repliée}} = 4 \\times 40 + e_{\\text{fonds}} = 160 + e_{\\text{fonds}}$,\n- gousset : $b = 10\\,\\text{mm}$, $h = 14\\,\\text{mm}$,\n- rembourrage : $3\\,\\text{mm}$ (nominal), $1{,}5\\,\\text{mm}$ (au droit du gousset).\n\n**Largeur $L = 120\\,\\text{mm}$** :\n\n- $p = 0{,}25 \\times 120 = 30\\,\\text{mm}$,\n- course par pli : $2p = 60\\,\\text{mm}$,\n- $n = \\lceil 150 / 60 \\rceil = 3$ plis,\n- course effective : $3 \\times 60 = 180\\,\\text{mm}$,\n- $L_{\\text{repliée}} = 3 \\times 60 + e_{\\text{fonds}} = 180 + e_{\\text{fonds}}$,\n- gousset : $b = 15\\,\\text{mm}$, $h = 21\\,\\text{mm}$,\n- rembourrage : $3\\,\\text{mm}$ (nominal), $1{,}5\\,\\text{mm}$ (au droit du gousset).\n\n**Largeur $L = 200\\,\\text{mm}$** :\n\n- $p = 0{,}25 \\times 200 = 50\\,\\text{mm}$,\n- course par pli : $2p = 100\\,\\text{mm}$,\n- $n = \\lceil 150 / 100 \\rceil = 2$ plis,\n- course effective : $2 \\times 100 = 200\\,\\text{mm}$,\n- $L_{\\text{repliée}} = 2 \\times 100 + e_{\\text{fonds}} = 200 + e_{\\text{fonds}}$,\n- gousset : $b = 25\\,\\text{mm}$, $h = 35\\,\\text{mm}$,\n- rembourrage : $3\\,\\text{mm}$ (nominal), $1{,}5\\,\\text{mm}$ (au droit du gousset).\n\n### 4. Tableau de synthèse\n\n| Grandeur | $L = 80\\,\\text{mm}$ | $L = 120\\,\\text{mm}$ | $L = 200\\,\\text{mm}$ |\n|---|---|---|---|\n| Profondeur de pli $p$ | $20\\,\\text{mm}$ | $30\\,\\text{mm}$ | $50\\,\\text{mm}$ |\n| Nombre de plis $n$ | $4$ | $3$ | $2$ |\n| Course effective | $160\\,\\text{mm}$ | $180\\,\\text{mm}$ | $200\\,\\text{mm}$ |\n| Longueur repliée | $160 + e_{\\text{fonds}}$ | $180 + e_{\\text{fonds}}$ | $200 + e_{\\text{fonds}}$ |\n| Gousset : base $b$ | $10\\,\\text{mm}$ | $15\\,\\text{mm}$ | $25\\,\\text{mm}$ |\n| Gousset : hauteur $h$ | $14\\,\\text{mm}$ | $21\\,\\text{mm}$ | $35\\,\\text{mm}$ |\n| Rembourrage nominal | $3\\,\\text{mm}$ | $3\\,\\text{mm}$ | $3\\,\\text{mm}$ |\n| Rembourrage au droit du gousset | $1{,}5\\,\\text{mm}$ | $1{,}5\\,\\text{mm}$ | $1{,}5\\,\\text{mm}$ |\n\n### 5. Cohérence et cas limites\n\n- Le nombre de plis reste dans la plage de 3 à 9 plis indiquée par la Fiche 09 pour les deux premières largeurs ; pour $L = 200\\,\\text{mm}$, $n = 2$ sort par le bas de cette plage indicative, ce qui signale que, sur une section aussi large, une course de 150 mm est facilement atteinte avec très peu de plis.\n- La course effective dépasse la course demandée de 10 à 50 mm : c'est la conséquence inévitable de la quantification du nombre de plis.\n- Le terme $e_{\\text{fonds}}$ reste symbolique car le chapitre ne prescrit pas d'épaisseur de fond ; il devra être chiffré au moment du choix du profilé en U et de la platine inférieure.",
+   "valide": false,
+   "erreurs": "Tous les calculs numériques sont exacts (p = 0,25×L : 20/30/50 mm ; n = 4/3/2 ; courses 160/180/200 mm ; goussets b = 10/15/25 mm et h = 14/21/35 mm ; rembourrage 3 et 1,5 mm issus de la Fiche 09). Deux défauts toutefois : (1) la formule de la longueur repliée L = n×2p + e_fonds est attribuée à un § « Vérification géométrique avant coupe » qui n'existe pas dans le chapitre fourni (citation inventée) ; (2) cette équation rend la longueur repliée égale à la course, ce qui est physiquement incohérent — la longueur repliée repliée devrait croître comme n×épaisseur de pli + épaisseurs de fonds, et le chapitre renvoie explicitement course et longueur repliée au chapitre suivant. Le terme e_fonds laissé symbolique est en revanche bien justifié.",
+   "controles": [
+    {
+     "expression": "0.25*80",
+     "valeur": "20",
+     "ok": true,
+     "calcule": "20"
+    },
+    {
+     "expression": "4*40",
+     "valeur": "160",
+     "ok": true,
+     "calcule": "160"
+    },
+    {
+     "expression": "3*60",
+     "valeur": "180",
+     "ok": true,
+     "calcule": "180"
+    },
+    {
+     "expression": "0.7*50",
+     "valeur": "35",
+     "ok": true,
+     "calcule": "35"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Prompt négatif commun",
+   "corrige": "## Corrigé détaillé\n\n### 1. Analyse de la consigne\n\nLe prompt négatif doit :\n\n- couvrir les **quatre exclusions** demandées : fabricant réel de soufflets ou de guidages linéaires, modèle commercial connu, référence à un brevet spécifique, marque de tissu technique ;\n- rester **générique**, c'est-à-dire applicable indifféremment à la Fiche 09 (goussets) et à la Fiche 10 (pli d'angle continu) ;\n- tenir en **une seule phrase négative** ;\n- ne contenir **aucune virgule superflue**.\n\n### 2. Choix de construction\n\nPour éviter la virgule d'énumération, on remplace la virgule par la conjonction *ni* répétée, qui porte naturellement la négation et énumère sans ponctuation interne. Le verbe *exclure* ou la tournure *ne faire apparaître* portent la négation globale.\n\n### 3. Phrase modèle\n\n> Ne faire apparaître aucun fabricant réel de soufflets ou de guidages linéaires ni aucun modèle commercial connu ni aucune référence à un brevet spécifique ni aucune marque de tissu technique.\n\n### 4. Vérification des critères\n\n| Critère | Vérification |\n|---|---|\n| Les quatre exclusions sont présentes | fabricant réel, modèle commercial, brevet, marque de tissu : oui |\n| Applicabilité aux deux fiches | aucune mention propre à la Fiche 09 ou à la Fiche 10 : oui |\n| Une seule phrase | un seul point final : oui |\n| Négation portée | *Ne … aucun … ni … ni … ni* : oui |\n| Pas de virgule | aucune virgule dans la phrase : oui |\n| Pas de nom propre | aucun nom de marque, d'entreprise, de brevet, d'outil : oui |\n\n### 5. Critères d'une bonne réponse (exercice ouvert)\n\nUne réponse satisfaisante doit :\n\n1. **Couvrir les quatre exclusions** sans en omettre et sans en ajouter d'autres (pas de dérive vers l'exclusion de noms d'artistes, d'outils numériques, ou de procédés non demandés).\n2. **Rester générique** : aucune allusion à la géométrie particulière du gousset (Fiche 09) ni au pli diagonal (Fiche 10).\n3. **Être formulée négativement** (interdiction, exclusion) et non positivement (liste de ce qui est autorisé).\n4. **Tenir en une phrase unique**, ce qui impose de recourir à la coordination (*ni*, *ou*, *ainsi que*) plutôt qu'à la juxtaposition par virgules.\n5. **Éviter toute virgule superflue**, c'est-à-dire toute virgule qui ne serait pas grammaticalement obligatoire. L'absence totale de virgule est la solution la plus sûre.\n6. **Ne contenir aucun nom propre** réel, qu'il s'agisse d'une entreprise, d'un modèle, d'un brevet déposé ou d'une marque.\n\n### 6. Variante acceptable\n\nUne variante équivalente, également sans virgule, peut utiliser l'infinitif d'instruction :\n\n> Exclure tout fabricant réel de soufflets ou de guidages linéaires ainsi que tout modèle commercial connu et toute référence à un brevet spécifique et toute marque de tissu technique.\n\nLes deux formulations sont recevables ; la première, par la répétition de *ni*, marque plus nettement le caractère cumulatif des exclusions.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

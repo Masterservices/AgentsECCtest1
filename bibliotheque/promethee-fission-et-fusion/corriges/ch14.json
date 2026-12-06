@@ -1,0 +1,91 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Construire un arbre d'événements à trois branches",
+   "corrige": "## Corrigé de l'exercice 1\n\n### 1. Définition des trois systèmes de sauvegarde\n\nSuite à l'événement initiateur **« Perte du réseau électrique externe »**, nous définissons trois lignes de défense successives :\n\n- **S1 : Démarrage du groupe diesel de secours principal** — Ce générateur doit démarrer automatiquement et alimenter les circuits électriques vitaux du site.\n- **S2 : Mise en service de la pompe de refroidissement d'appoint sur batteries dédiées** — Ce système dispose de sa propre source d'énergie (batteries indépendantes) pour refroidir les installations critiques, même si S1 échoue.\n- **S3 : Intervention humaine de dernier recours** — L'opérateur doit effectuer des manœuvres manuelles de stabilisation (ouverture de vannes de décharge, bascule vers un circuit de refroidissement passif).\n\n**Note importante sur les dépendances :** Bien que S1 et S2 soient techniquement indépendants pour leur alimentation électrique, ils partagent le même local technique. Un incendie ou une inondation dans ce local pourrait les affecter simultanément — c'est ce que le chapitre appelle une **défaillance de cause commune**, que nous analyserons en fin d'exercice.\n\n---\n\n### 2. Arbre d'événements avec 8 états finaux\n\nL'arbre se développe en $2^3 = 8$ séquences. Chaque branche se divise en **Oui** (succès, probabilité $p$) et **Non** (échec, probabilité $1-p$).\n\n```\nÉvénement initiateur : Perte du réseau électrique externe\n│\n├─ S1 (Groupe diesel) ?\n│  ├─ Oui (S1 réussi)\n│  │  └─ S2 (Pompe sur batteries) ?\n│  │     ├─ Oui (S2 réussi)\n│  │     │  └─ S3 (Intervention humaine) ?\n│  │     │     ├─ Oui → Séquence 1 : État sûr optimal (redondance maximale)\n│  │     │     └─ Non → Séquence 2 : État sûr (automatismes suffisants)\n│  │     └─ Non (S2 échoué)\n│  │        └─ S3 ?\n│  │           ├─ Oui → Séquence 3 : État sûr (diesel + humain compensent)\n│  │           └─ Non → Séquence 4 : État dégradé (diesel seul, risque de surchauffe)\n│  └─ Non (S1 échoué)\n│     └─ S2 ?\n│        ├─ Oui (S2 réussi)\n│        │  └─ S3 ?\n│        │     ├─ Oui → Séquence 5 : État sûr (batteries + humain)\n│        │     └─ Non → Séquence 6 : État dégradé (batteries seules, autonomie limitée)\n│        └─ Non (S2 échoué)\n│           └─ S3 ?\n│              ├─ Oui → Séquence 7 : État dégradé critique (humain seul, moyens limités)\n│              └─ Non → Séquence 8 : ÉCHEC TOTAL (fusion du cœur)\n```\n\n**Tableau récapitulatif des 8 séquences :**\n\n| Séquence | S1 | S2 | S3 | État final | Probabilité |\n|----------|----|----|----|-----------|-------------|\n| 1 | Oui | Oui | Oui | État sûr optimal | $0{,}95 \\times 0{,}95 \\times 0{,}95 = 0{,}857$ |\n| 2 | Oui | Oui | Non | État sûr | $0{,}95 \\times 0{,}95 \\times 0{,}05 = 0{,}045$ |\n| 3 | Oui | Non | Oui | État sûr | $0{,}95 \\times 0{,}05 \\times 0{,}95 = 0{,}045$ |\n| 4 | Oui | Non | Non | État dégradé | $0{,}95 \\times 0{,}05 \\times 0{,}05 = 0{,}0024$ |\n| 5 | Non | Oui | Oui | État sûr | $0{,}05 \\times 0{,}95 \\times 0{,}95 = 0{,}045$ |\n| 6 | Non | Oui | Non | État dégradé | $0{,}05 \\times 0{,}95 \\times 0{,}05 = 0{,}0024$ |\n| 7 | Non | Non | Oui | État dégradé critique | $0{,}05 \\times 0{,}05 \\times 0{,}95 = 0{,}0024$ |\n| 8 | Non | Non | Non | **Échec total** | $0{,}05 \\times 0{,}05 \\times 0{,}05 = 1{,}25 \\times 10^{-4}$ |\n\n**Logique de propagation :**\n- Si **S1 et S2 réussissent**, les automatismes suffisent (séquences 1 et 2).\n- Si **un seul des deux échoue** (séquences 3, 4, 5, 6), l'intervention humaine (S3) peut compenser ou aggraver la situation.\n- Si **les deux échouent** (séquences 7 et 8), l'humain est le dernier rempart. Son succès mène à un état dégradé critique (séquence 7), son échec à la catastrophe (séquence 8).\n\n---\n\n### 3. Calcul de la probabilité de l'échec total et analyse\n\n**Probabilités attribuées :**\n- $P(S1_{\\text{succès}}) = 0{,}95$, donc $P(S1_{\\text{échec}}) = 0{,}05$\n- $P(S2_{\\text{succès}}) = 0{,}95$, donc $P(S2_{\\text{échec}}) = 0{,}05$\n- $P(S3_{\\text{succès}}) = 0{,}95$, donc $P(S3_{\\text{échec}}) = 0{,}05$\n\n**Calcul de la séquence 8 (échec total) :**\n\nEn supposant l'indépendance des trois branches :\n\n$$\nP(\\text{Séquence 8}) = P(S1_{\\text{échec}}) \\times P(S2_{\\text{échec}}) \\times P(S3_{\\text{échec}})\n$$\n\n$$\nP(\\text{Séquence 8}) = 0{,}05 \\times 0{,}05 \\times 0{,}05 = 0{,}000125 = 1{,}25 \\times 10^{-4}\n$$\n\n**Résultat :** La probabilité de l'échec total est de $\\boxed{1{,}25 \\times 10^{-4}}$ par événement initiateur.\n\n---\n\n### Analyse critique : l'impact de la dernière branche et les dépendances cachées\n\n**1. Impact de l'intervention humaine (S3) lorsque les deux premières branches ont échoué :**\n\nSi S1 et S2 ont échoué (séquences 7 et 8), l'opérateur se retrouve dans une situation de **stress extrême** :\n- Plus d'alimentation électrique générale (S1 échoué).\n- Plus de refroidissement automatique (S2 échoué).\n- Nécessité d'agir manuellement, dans l'urgence, avec des moyens dégradés.\n\nLe chapitre insiste sur le fait que **la fiabilité humaine ne se réduit pas à un facteur multiplicateur constant**. Dans ces conditions, la probabilité de succès de S3 ($0{,}95$) est probablement **surestimée**. Le stress, la confusion, la fatigue (intervention à 3 heures du matin après une semaine de travaux) et la complexité de la situation peuvent faire chuter cette probabilité bien en dessous de $0{,}95$.\n\n**2. Dépendance S1 → S2 : la défaillance de cause commune :**\n\nL'hypothèse d'indépendance entre S1 et S2 est **probablement fausse dans la réalité**. Le chapitre souligne que *« si le premier groupe diesel échoue à cause d'un incendie dans le local commun, la probabilité que le second groupe diesel (situé dans le même local) démarre n'est plus celle d'un succès indépendant ; elle s'effondre ».*\n\nDans notre exercice :\n- S1 (groupe diesel) et S2 (batteries) sont physiquement situés dans le **même local technique**.\n- Un **incendie**, une **inondation** ou une **erreur de maintenance commune** pourrait les rendre indisponibles simultanément.\n- Dans ce cas, la probabilité conjointe $P(S1_{\\text{échec}} \\cap S2_{\\text{échec}})$ n'est plus le produit $0{,}05 \\times 0{,}05 = 2{,}5 \\times 10^{-3}$, mais une valeur bien plus élevée, proche de $0{,}05$ si la cause commune est le facteur dominant.\n\n**3. Conséquence sur le calcul de risque :**\n\nSi nous introduisons une probabilité de cause commune $P(\\text{cause commune}) = 0{,}02$ (incendie du local), alors :\n\n$$\nP(S1_{\\text{échec}} \\cap S2_{\\text{échec}}) \\approx P(\\text{cause commune}) + P(\\text{pannes indépendantes})\n$$\n\n$$\nP(S1_{\\text{échec}} \\cap S2_{\\text{échec}}) \\approx 0{,}02 + (0{,}05 \\times 0{,}05) = 0{,}02 + 0{,}0025 = 0{,}0225\n$$\n\nLa probabilité de l'échec total devient alors :\n\n$$\nP(\\text{Séquence 8}) \\approx 0{,}0225 \\times 0{,}05 = 1{,}125 \\times 10^{-3}\n$$\n\nSoit **9 fois plus élevée** que le calcul indépendant ($1{,}25 \\times 10^{-4}$).\n\n**Conclusion :** L'arbre d'événements révèle la **vulnérabilité cachée** du système. La dernière branche (intervention humaine) est un rempart fragile lorsque les automatismes ont échoué. Plus grave encore, les **défaillances de cause commune** (incendie, inondation, erreur de procédure commune) peuvent anéantir la redondance supposée par les portes ET. Comme l'écrit le chapitre : *« la porte ET s'effondre, et la redondance devient une illusion optique »*. L'analyse probabiliste ne consiste pas seulement à multiplier des chiffres ; elle exige de **cartographier les dépendances physiques et organisationnelles** que le modèle mathématique tend à masquer.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.05*0.05*0.05",
+     "valeur": "1.25e-4",
+     "ok": true,
+     "calcule": "0.000125"
+    },
+    {
+     "expression": "0.95*0.95*0.95",
+     "valeur": "0.857",
+     "ok": true,
+     "calcule": "0.857375"
+    },
+    {
+     "expression": "0.02+0.05*0.05",
+     "valeur": "0.0225",
+     "ok": true,
+     "calcule": "0.0225"
+    },
+    {
+     "expression": "0.0225*0.05",
+     "valeur": "1.125e-3",
+     "ok": true,
+     "calcule": "0.001125"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Calculer un ordre de grandeur de fréquence",
+   "corrige": "### 1. Probabilité d'indisponibilité (Porte OU)\nLa porte OU modélise la vulnérabilité : la vanne est indisponible si elle est mécaniquement bloquée (A) OU si l'opérateur oublie de la réarmer (B).\nLa formule exacte de l'union est $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.\nPour de très faibles probabilités, le terme $P(A \\cap B)$ est négligeable, et les probabilités s'additionnent :\n$$P_{\\text{indispo}} \\approx P_A + P_B = 10^{-3} + 10^{-2} = 0,001 + 0,01 = 0,011$$\n**Ordre de grandeur :** $10^{-2}$.\n*Analyse :* La porte OU est dominée par l'événement le plus probable. Ici, l'erreur humaine ($10^{-2}$) dégrade fortement la fiabilité mécanique intrinsèque ($10^{-3}$).\n\n### 2. Défaillance du système à deux vannes (Porte ET)\nAvec deux vannes en série, le système global n'est bloqué que si la vanne 1 ET la vanne 2 sont indisponibles simultanément. En supposant une indépendance totale, on multiplie les probabilités d'indisponibilité de chaque vanne (calculées à la question 1) :\n$$P_{\\text{système}} = P_{\\text{indispo}} \\times P_{\\text{indispo}} = (1,1 \\times 10^{-2})^2 = 1,21 \\times 10^{-4}$$\n**Ordre de grandeur :** $10^{-4}$.\n*Analyse :* La porte ET agit comme un bouclier (redondance), faisant chuter la probabilité de défaillance de deux ordres de grandeur.\n\n### 3. Question de réflexion : l'illusion de l'indépendance\nL'hypothèse d'indépendance totale est fausse car elle ignore les **défaillances de cause commune**. Dans la réalité d'une salle de maintenance :\n- Les deux vannes sont souvent entretenues par le même opérateur ou la même équipe, lors de la même campagne de maintenance.\n- Ils utilisent la même procédure écrite. Si la procédure est ambiguë ou erronée, l'oubli de réarmement sera commis sur les deux vannes simultanément.\n- Des facteurs environnementaux communs (éclairage défaillant, fatigue de fin de quart, interruption par une alarme) affectent les deux actions.\nPar conséquent, la probabilité que les deux vannes soient laissées non réarmées est bien supérieure au produit mathématique de leurs probabilités individuelles. La redondance physique est annulée par la vulnérabilité organisationnelle.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.001+0.01",
+     "valeur": "0.011",
+     "ok": true,
+     "calcule": "0.011"
+    },
+    {
+     "expression": "0.011*0.011",
+     "valeur": "1.21e-4",
+     "ok": true,
+     "calcule": "0.000121"
+    },
+    {
+     "expression": "(1.1*10^-2)^2",
+     "valeur": "1.21e-4",
+     "ok": true,
+     "calcule": "0.000121"
+    },
+    {
+     "expression": "1.21e-4/1.1e-2",
+     "valeur": "0.011",
+     "ok": true,
+     "calcule": "0.011"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Distinguer risque individuel, risque collectif et perception du risque",
+   "corrige": "### Critères d'une bonne réponse\nUne réponse complète doit :\n1. **Angle 1** : Citer que $10^{-6}$ par an correspond au seuil réglementaire internationalement reconnu pour le risque individuel de cancer supplémentaire, le rendant \"acceptable\" d'un point de vue purement technique.\n2. **Angle 2** : Appliquer la logique de l'espérance mathématique ($R \\approx F \\times C$) sur la durée. Multiplier un risque faible par une population future potentiellement grande et une durée de 100 000 ans génère un risque collectif (nombre de victimes potentielles) qui soulève un problème éthique intergénérationnel.\n3. **Angle 3** : Contraster le risque subi (déchet imposé sans consentement) avec le risque choisi (route, tabac). Souligner l'asymétrie entre le bénéfice global (énergie pour le pays) et l'absence de bénéfice local (stigmatisation du territoire).\n\n### Exemple de réponse modèle\n« D'un point de vue technique (Angle 1), le régulateur validera le projet car le risque individuel de $10^{-6}$ par an se situe en deçà des seuils réglementaires internationaux, garantissant une protection sanitaire jugée adéquate pour l'individu le plus exposé.\n\nCependant, l'analyse probabiliste atteint ses limites face au temps long (Angle 2). Sur 100 000 ans, l'équation $R \\approx F \\times C$ doit intégrer l'évolution démographique. Une urbanisation future multipliant la population exposée transforme un risque individuel négligeable en un risque collectif significatif (nombre total de cancers potentiels), posant la question éthique de l'héritage toxique laissé aux générations futures.\n\nEnfin, la perception sociale (Angle 3) rejette souvent cette rationalité mathématique. Contrairement au risque choisi et quotidien de la route, le risque nucléaire est un risque subi, invisible et anxiogène. De plus, il existe une forte asymétrie : le bénéfice de l'énergie est global et national, tandis que les riverains supportent seuls la charge mentale et la stigmatisation territoriale, sans compensation perçue. L'acceptabilité nulle ne reflète pas une ignorance des statistiques, mais un refus légitime de servir de variable d'ajustement à un modèle technocratique. »",
+   "valide": true,
+   "erreurs": "Aucune mesure inventée (10⁻-6/ans est donné par l'énoncé) et raisonnement conforme au chapitre (R≈F×C, risque subi vs choisi, incertitude de longue durée). Nuance mineure : l'affirmation selon laquelle 10⁻-6/an serait « le seuil réglementaire internationalement reconnu » est une simplification pédagogique — en pratique les autorités retiennent une bande 10⁻-6 à 10⁻-5 par an selon les référentiels ; à nuancer dans une réponse de niveau avancé.",
+   "controles": [
+    {
+     "expression": "10^-6",
+     "valeur": "1e-6",
+     "ok": true,
+     "calcule": "1e-06"
+    },
+    {
+     "expression": "10^-6*100000",
+     "valeur": "0.1",
+     "ok": true,
+     "calcule": "0.1"
+    }
+   ]
+  }
+ ]
+}

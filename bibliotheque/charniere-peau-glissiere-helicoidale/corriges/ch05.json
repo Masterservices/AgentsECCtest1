@@ -1,0 +1,130 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Choisir un nombre de plis sous contrainte d'enveloppe radiale",
+   "corrige": "**Objectif pédagogique.** On cherche le plus petit nombre entier de plis $N$ qui permette d'absorber la course $C = 260\\,\\text{mm}$ du vérin V-260 tout en restant à l'intérieur d'une enveloppe radiale imposée : rayon de base $R_{\\text{bas}} = 45\\,\\text{mm}$, rayon de crête maximal $R_{\\text{max}} = 75\\,\\text{mm}$. L'étudiant doit comprendre que le nombre de plis n'est pas un choix esthétique mais la conséquence d'une inégalité géométrique.\n\n**Étape 1 — Traduire l'enveloppe en excursion maximale.** L'excursion radiale maximale admissible au repli est la différence entre le rayon de crête autorisé et le rayon de vallée :\n$$A_{\\max} = R_{\\text{max}} - R_{\\text{bas}} = 75 - 45 = 30\\,\\text{mm}.$$\nC'est la hauteur radiale dont dispose chaque pli pour « ranger » sa réserve de toile.\n\n**Étape 2 — Mobiliser la formule du chapitre.** Avec le coefficient de matière $k = 1{,}02$ et les données du vérin V-260 (distance entre collerettes au repos $27\\,\\text{mm}$, en extension $287\\,\\text{mm}$), le chapitre établit l'approximation :\n$$A_{\\text{rep}} \\approx \\frac{145{,}8}{N}\\,\\text{mm}.$$\nCette relation vient de $A_{\\text{rep}} = \\tfrac{1}{2}\\sqrt{\\ell^2 - p_{\\text{rep}}^2}$ avec $\\ell = k\\,p_{\\text{ext}}$ et $p_{\\text{rep}} = 27/N$, $p_{\\text{ext}} = 287/N$.\n\n**Étape 3 — Résoudre l'inégalité.** Il faut que l'excursion au repli reste inférieure ou égale à l'excursion maximale :\n$$\\frac{145{,}8}{N} \\le 30 \\quad\\Longleftrightarrow\\quad N \\ge \\frac{145{,}8}{30} = 4{,}86.$$\nLe plus petit entier supérieur ou égal est $N = 5$.\n\n**Étape 4 — Vérification numérique complète.**\n- Pas au repos : $p_{\\text{rep}} = 27/5 = 5{,}4\\,\\text{mm}$.\n- Pas en extension : $p_{\\text{ext}} = 287/5 = 57{,}4\\,\\text{mm}$.\n- Course absorbée par pli : $p_{\\text{ext}} - p_{\\text{rep}} = 52{,}0\\,\\text{mm}$, soit $5 \\times 52 = 260\\,\\text{mm}$ ✓.\n- Longueur développée d'un pli : $\\ell = 1{,}02 \\times 57{,}4 = 58{,}5\\,\\text{mm}$.\n- Excursion au repli recalculée : $A_{\\text{rep}} \\approx 145{,}8/5 = 29{,}2\\,\\text{mm}$, bien inférieure à $30\\,\\text{mm}$.\n- Rayon de crête au repli : $R_{c,\\text{rep}} = 45 + 29{,}2 = 74{,}2\\,\\text{mm}$, soit un diamètre $\\approx 148\\,\\text{mm}$, compatible avec l'enveloppe de la fiche 07.\n\n**Étape 5 — Pourquoi pas $N = 3$ ?** Avec trois plis, l'excursion serait $A_{\\text{rep}} \\approx 145{,}8/3 = 48{,}6\\,\\text{mm}$, donnant un rayon de crête de $93{,}6\\,\\text{mm}$ (diamètre $\\approx 188\\,\\text{mm}$) : c'est la fiche 06, qui dépasse largement l'enveloppe demandée de $75\\,\\text{mm}$. Trois plis sont donc exclus par la contrainte.\n\n**Réponse finale.** Le nombre de plis retenu est $\\boxed{N = 5}$, correspondant à la fiche 07. C'est le plus petit entier qui respecte l'enveloppe radiale imposée.\n\n**Erreurs fréquentes à éviter.**\n- Oublier que l'excursion se mesure depuis le rayon de vallée ($45\\,\\text{mm}$) et non depuis l'axe : on obtiendrait alors une inégalité incohérente.\n- Arrondir $4{,}86$ à $4$ au lieu de prendre l'entier supérieur : un pli de plus n'est pas optionnel, il est imposé par la géométrie.\n- Confondre $A_{\\text{rep}}$ et $A_{\\text{ext}}$ : c'est au repli que le fourreau est le plus gonflant, c'est donc cet état qui dimensionne.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "145.8/30",
+     "valeur": "4.86",
+     "ok": true,
+     "calcule": "4.86"
+    },
+    {
+     "expression": "27/5",
+     "valeur": "5.4",
+     "ok": true,
+     "calcule": "5.4"
+    },
+    {
+     "expression": "287/5",
+     "valeur": "57.4",
+     "ok": true,
+     "calcule": "57.4"
+    },
+    {
+     "expression": "1.02*57.4",
+     "valeur": "58.5",
+     "ok": true,
+     "calcule": "58.548"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Coupe axiale cotée de la fiche 06 (trois plis, extension)",
+   "corrige": "**Objectif pédagogique.** Savoir produire une coupe axiale lisible, correctement cotée, qui distingue l'état étendu (trait plein) de l'enveloppe repliée (trait fantôme). L'étudiant doit identifier toutes les grandeurs à faire figurer et les disposer sans surcharger le dessin.\n\n**Étape 1 — Rappeler les données de la fiche 06.**\n- Course $C = 260\\,\\text{mm}$, saillie $s_0 = 45\\,\\text{mm}$.\n- Distance entre brides : $D(0) = 45\\,\\text{mm}$ au repos, $D(260) = 305\\,\\text{mm}$ en extension.\n- Collerettes : $L_b = 2 \\times 9 = 18\\,\\text{mm}$.\n- Nombre de plis : $N = 3$.\n- Rayon de vallée (fibre neutre) : $R_v = 45\\,\\text{mm}$.\n- Épaisseur de toile : $e = 1{,}0\\,\\text{mm}$.\n- Coefficient de matière : $k = 1{,}02$.\n\n**Étape 2 — Calculer pas et longueurs.**\n$$p_{\\text{rep}} = \\frac{27}{3} = 9{,}0\\,\\text{mm},\\qquad p_{\\text{ext}} = \\frac{287}{3} = 95{,}7\\,\\text{mm}.$$\nLongueurs totales entre brides :\n$$L_{\\text{repli}} = 18 + 3 \\times 9{,}0 = 45\\,\\text{mm},\\qquad L_{\\text{ext}} = 18 + 3 \\times 95{,}7 = 305\\,\\text{mm}.$$\n\n**Étape 3 — Calculer les rayons de crête.**\n- En extension : $A_{\\text{ext}} \\approx 28{,}8/3 = 9{,}6\\,\\text{mm}$, donc $R_{c,\\text{ext}} = 45 + 9{,}6 = 54{,}6\\,\\text{mm}$.\n- Au repli (enveloppe fantôme) : $A_{\\text{rep}} \\approx 145{,}8/3 = 48{,}6\\,\\text{mm}$, donc $R_{c,\\text{rep}} = 45 + 48{,}6 = 93{,}6\\,\\text{mm}$.\n\n**Étape 4 — Placer les points caractéristiques sur l'axe $x$.** L'origine est la bride fixe ($x=0$). La première collerette va de $0$ à $9\\,\\text{mm}$, la seconde de $296$ à $305\\,\\text{mm}$. Entre $x = 9$ et $x = 296$, on répartit trois plis de pas $95{,}7\\,\\text{mm}$ :\n- Vallées (toile au rayon $R_v = 45\\,\\text{mm}$) : $x = 9{,}0\\ ;\\ 104{,}7\\ ;\\ 200{,}3\\ ;\\ 296{,}0$.\n- Crêtes étendues (toile au rayon $R_{c,\\text{ext}} = 54{,}6\\,\\text{mm}$) : $x = 56{,}8\\ ;\\ 152{,}5\\ ;\\ 248{,}2$.\n\n**Étape 5 — Tracer et coter.** On dessine :\n1. L'axe horizontal et la tige centrale de $30\\,\\text{mm}$ de diamètre.\n2. Les deux collerettes hachurées, de $9\\,\\text{mm}$ chacune.\n3. En trait plein, les trois « V » du fourreau étendu reliant vallées et crêtes.\n4. En trait fantôme (pointillés longs), l'enveloppe repliée à $R_{c,\\text{rep}} = 93{,}6\\,\\text{mm}$, déportée au-dessus pour ne pas chevaucher les traits pleins.\n5. Un double trait intérieur/extérieur pour traduire l'épaisseur $e = 1{,}0\\,\\text{mm}$.\n\n**Schéma de principe (coupe axiale, demi-vue supérieure) :**\n```\n R (mm)\n 93,6 ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─  (enveloppe fantôme repliée)\n 54,6 ───────╱╲─────────╱╲─────────╱╲───────  crêtes étendues\n 45,0 ─[c9]─╱────╲─────╱────╲─────╱────╲─[c9]  vallées\n 15,0 ──────│tige Ø30 │─────│──────────│──────  axe\n       0   9  56,8 104,7 152,5 200,3 248,2 296 305   x (mm)\n```\n\n**Cotes à faire figurer explicitement :**\n- Au-dessus : $L_{\\text{ext}} = 305\\,\\text{mm}$, $p_{\\text{ext}} = 95{,}7\\,\\text{mm}$.\n- Sur les rayons : $R_v = 45\\,\\text{mm}$, $R_{c,\\text{ext}} = 54{,}6\\,\\text{mm}$.\n- En dessous, en fantôme : $L_{\\text{repli}} = 45\\,\\text{mm}$, $p_{\\text{rep}} = 9{,}0\\,\\text{mm}$, $R_{c,\\text{rep}} = 93{,}6\\,\\text{mm}$.\n- Mention manuscrite en marge : « crête maxi au repli, pas à l'extension ».\n\n**Réponse finale.** La coupe axiale complète est entièrement définie par les valeurs suivantes :\n$$\\boxed{R_v = 45\\,\\text{mm},\\quad R_{c,\\text{ext}} = 54{,}6\\,\\text{mm},\\quad p_{\\text{ext}} = 95{,}7\\,\\text{mm},\\quad p_{\\text{rep}} = 9{,}0\\,\\text{mm},\\quad L_{\\text{ext}} = 305\\,\\text{mm},\\quad L_{\\text{repli}} = 45\\,\\text{mm}}$$\net l'enveloppe fantôme repliée culmine à $R_{c,\\text{rep}} = 93{,}6\\,\\text{mm}$.\n\n**Critères d'un bon rendu.**\n- Les deux états (étendu et replié) sont lisibles simultanément sans confusion.\n- Les collerettes sont hachurées, la toile ne l'est pas.\n- Aucune cote ne manque ; aucune cote n'est en double.\n- La mention « crête maxi au repli » figure explicitement.",
+   "valide": true,
+   "erreurs": "Léger défaut d'arrondi d'affichage (identique à celui du chapitre) : 18+3*95.7 = 305.1, et non 305 ; 305 est exact avec p_ext = 287/3. De même 104.7+95.7 = 200.4 ≠ 200.3 : les positions 9 / 104.7 / 200.3 / 296.0 et les crêtes 56.8 / 152.5 / 248.2 sont exactes uniquement si l'on recalcule avec 287/3 non arrondi, ce que le corrigé fait implicitement.",
+   "controles": [
+    {
+     "expression": "27/3",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    },
+    {
+     "expression": "287/3",
+     "valeur": "95.7",
+     "ok": true,
+     "calcule": "95.6667"
+    },
+    {
+     "expression": "45+28.8/3",
+     "valeur": "54.6",
+     "ok": true,
+     "calcule": "54.6"
+    },
+    {
+     "expression": "45+145.8/3",
+     "valeur": "93.6",
+     "ok": true,
+     "calcule": "93.6"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Tableau comparatif des fiches 06 et 07",
+   "corrige": "**Objectif pédagogique.** Savoir résumer un compromis de conception en trois lignes structurées. Chaque ligne doit opposer les deux fiches sur un critère précis, avec des valeurs numériques issues du chapitre, et non des impressions.\n\n**Méthode.** On relit les fiches 06 et 07 pour en extraire : (i) la course et les distances entre brides, identiques par construction puisqu'il s'agit du même vérin V-260 ; (ii) la géométrie au repli (longueur, nombre de plis, pas, diamètre de crête) ; (iii) les contraintes de montage et de couture décrites dans le texte.\n\n**Réponse modèle.**\n\n| Critère | Fiche 06 | Fiche 07 |\n|---|---|---|\n| **Course** | $C = 260\\,\\text{mm}$, de $45\\,\\text{mm}$ à $305\\,\\text{mm}$ entre brides | $C = 260\\,\\text{mm}$, de $45\\,\\text{mm}$ à $305\\,\\text{mm}$ entre brides |\n| **Repli** | $L_{\\text{repli}} = 45\\,\\text{mm}$, $N=3$ plis de $p_{\\text{rep}} = 9{,}0\\,\\text{mm}$, diamètre de crête $\\approx 188\\,\\text{mm}$ | $L_{\\text{repli}} = 45\\,\\text{mm}$, $N=5$ plis de $p_{\\text{rep}} = 5{,}4\\,\\text{mm}$, diamètre de crête $\\approx 150\\,\\text{mm}$ |\n| **Difficulté de couture** | Faible : 3 bandes larges, peu de coutures, mais gonflement radial important | Plus élevée : 5 bandes, alternance $H/B/H/B/H$ à respecter, arrondi des vallées logé dans la marge |\n\n**Commentaire pédagogique sur les trois lignes.**\n- *Course* : c'est la ligne « invariante ». Les deux fiches répondent au même vérin V-260, donc la course et les distances entre brides sont strictement identiques. L'étudiant doit le mentionner explicitement pour montrer qu'il a compris que le nombre de plis ne change pas la course totale, seulement sa répartition.\n- *Repli* : c'est la ligne « compromis ». On y lit le gain de compacité radiale ($188 \\to 150\\,\\text{mm}$, soit $38\\,\\text{mm}$ de diamètre gagnés) au prix d'un pas plus fin ($9{,}0 \\to 5{,}4\\,\\text{mm}$) et de deux plis supplémentaires. Les valeurs numériques doivent être présentes ; un « plus compact » sans chiffre ne suffit pas.\n- *Difficulté de couture* : c'est la ligne « métier ». On y traduit la géométrie en gestes : nombre de bandes à couper, ordre d'alternance, traitement des vallées. C'est ici que la fiche 07 « paie » sa compacité.\n\n**Ce qui distingue une bonne réponse.**\n- Les trois lignes sont bien présentes et dans l'ordre demandé.\n- Les valeurs numériques clés ($260$, $45 \\to 305$, $3$ vs $5$, $9{,}0$ vs $5{,}4$, $188$ vs $150$) figurent toutes.\n- La ligne « difficulté » ne se contente pas de « facile / difficile » : elle explique pourquoi (alternance, marges, arrondis).\n- Aucune invention : pas de matériau, de marque ou d'outil qui ne soit dans le chapitre.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "305-45",
+     "valeur": "260",
+     "ok": true,
+     "calcule": "260"
+    },
+    {
+     "expression": "27/3",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    },
+    {
+     "expression": "27/5",
+     "valeur": "5.4",
+     "ok": true,
+     "calcule": "5.4"
+    },
+    {
+     "expression": "188-150",
+     "valeur": "38",
+     "ok": true,
+     "calcule": "38"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Prompts image et négatif pour la fiche 07",
+   "corrige": "**Objectif pédagogique.** Savoir traduire une fiche technique en une paire de prompts (positif et négatif) qui pilote une génération d'image sans trahir les données du chapitre. Le prompt positif décrit ce qu'il faut voir ; le prompt négatif interdit les dérives fréquentes des modèles de synthèse.\n\n**Méthode.** On extrait de la fiche 07 tous les paramètres visuellement signifiants : type de vue, géométrie, cotes, matières, ambiance. On liste ensuite les artefacts courants que l'on veut éviter (références à des objets réels, styles hors sujet, détails anatomiques, textes illisibles).\n\n**Réponse modèle — Prompt image (positif).**\n> *Coupe axiale technique d'un fourreau textile plissé monté sur un vérin fictif, tige centrale de $30\\,\\text{mm}$, deux brides annulaires, cinq plis alternés oscillant entre rayon bas $46\\,\\text{mm}$ et rayon haut $75\\,\\text{mm}$, toile enduite de $1\\,\\text{mm}$, collerettes de $9\\,\\text{mm}$, cotations discrètes en millimètres, pas étendu $57{,}4\\,\\text{mm}$, pas replié $5{,}4\\,\\text{mm}$, éclairage d'atelier, style plan de patronage, net et pédagogique.*\n\n**Réponse modèle — Prompt négatif.**\n> *pas de soufflet automobile, pas de métal chromé, pas de plis tous identiques, pas de crête unique, pas de texte généré illisible, pas de logo, pas de marque, pas de perspective exagérée, pas de doigts, pas de promesse publicitaire, pas de déformation impossible de la toile.*\n\n**Justification pédagogique, terme à terme.**\n\n*Prompt positif :*\n- « coupe axiale technique » : impose le type de vue (coupe, pas photo réaliste).\n- « vérin fictif » : évite que le modèle n'aille chercher un vérin industriel réel.\n- « cinq plis alternés oscillant entre $46$ et $75\\,\\text{mm}$ » : force l'alternance $H/B/H/B/H$ propre à la fiche 07, par opposition à la fiche 06 où tous les plis reviennent à $45\\,\\text{mm}$.\n- « toile enduite de $1\\,\\text{mm}$ » : fixe l'épaisseur visible sur la coupe.\n- « cotations discrètes en millimètres » : demande des annotations lisibles mais non envahissantes.\n- « pas étendu $57{,}4\\,\\text{mm}$, pas replié $5{,}4\\,\\text{mm}$ » : ancre la géométrie dans les valeurs exactes du chapitre.\n- « éclairage d'atelier, style plan de patronage » : oriente l'esthétique vers un document technique plutôt que vers un rendu marketing.\n\n*Prompt négatif :*\n- « pas de soufflet automobile » : empêche la contamination par les soufflets de cardan, visuellement proches mais géométriquement différents.\n- « pas de métal chromé » : le fourreau est textile, pas métallique.\n- « pas de plis tous identiques / pas de crête unique » : protège la spécificité alternée de la fiche 07.\n- « pas de texte généré illisible » : les modèles produisent souvent des cotes fantaisistes ; on les exclut.\n- « pas de logo / pas de marque » : règle générale de neutralité, cohérente avec l'interdiction d'inventer des références.\n- « pas de perspective exagérée » : on veut une coupe orthogonale, pas une vue éclatée.\n- « pas de doigts » : artefact fréquent des générateurs d'images.\n- « pas de déformation impossible de la toile » : rappelle que la fibre ne s'étire pas de $260\\,\\text{mm}$, elle déplie une réserve.\n\n**Critères d'une bonne réponse.**\n- Les deux prompts sont présents et clairement distingués.\n- Le prompt positif contient au moins : le type de vue, le nombre de plis ($5$), l'alternance des rayons ($46$ et $75\\,\\text{mm}$), les deux pas ($57{,}4$ et $5{,}4\\,\\text{mm}$), l'épaisseur ($1\\,\\text{mm}$) et le style.\n- Le prompt négatif exclut au moins : les objets réels (soufflet automobile), les marques, les textes illisibles, les artefacts (doigts), la confusion avec la fiche 06 (plis identiques).\n- Aucune référence réelle (marque, artiste, outil d'IA) n'est mentionnée, conformément aux règles du chapitre.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "287/5",
+     "valeur": "57.4",
+     "ok": true,
+     "calcule": "57.4"
+    },
+    {
+     "expression": "27/5",
+     "valeur": "5.4",
+     "ok": true,
+     "calcule": "5.4"
+    },
+    {
+     "expression": "305-45",
+     "valeur": "260",
+     "ok": true,
+     "calcule": "260"
+    }
+   ]
+  }
+ ]
+}

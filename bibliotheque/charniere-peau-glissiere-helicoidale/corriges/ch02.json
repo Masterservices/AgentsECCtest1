@@ -1,0 +1,120 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Génératrice balayée et zones de comportement",
+   "corrige": "## Démarche attendue\n\nCet exercice est un tracé à main levée. Il ne s'agit pas d'un dessin technique au millimètre, mais d'un **croquis de compréhension** qui montre que vous avez identifié les trois régimes mécaniques que subit une même zone de peau au cours d'un cycle complet.\n\n**Support** : feuille A4 en paysage (297 × 210 mm), ce qui laisse environ 280 mm de largeur utile pour représenter la course de 250 mm à une échelle proche de 1:1.\n\n**Axes à tracer** :\n- En abscisse : la position axiale $x$ le long de la tige, de $x = 0$ (vérin rentré) à $x = 250\\,$mm (vérin sorti).\n- En ordonnée : l'état local de la peau au point considéré — on peut par exemple porter la *longueur de matière mobilisée* ou simplement indiquer qualitativement l'état (déployé / glissant / replié).\n\n**Point de départ** : le point P est initialement au repère B, soit à mi-course. D'après la fiche 02, B se situe à $143\\,$mm du bord inférieur de la bande, ce qui correspond à une course utile de $143 - 15 = 128\\,$mm depuis la position rentrée — proche de la mi-course théorique $C/2 = 125\\,$mm.\n\n---\n\n## Tracé attendu (description)\n\nLa génératrice balayée par P doit présenter **trois segments de comportement distinct**, reliés par des transitions douces (le tissu ne passe pas d'un état à l'autre de façon discontinue) :\n\n1. **Zone de glissement** (portion centrale du cycle, autour de la mi-course) : la génératrice est une droite horizontale ou quasi horizontale. Le point P translate avec la tige sans que la peau locale ne s'étire ni ne se comprime. La longueur de matière entre deux fils de trame reste constante.\n\n2. **Zone d'allongement** (en fin de sortie, quand la tige approche de $x = 250\\,$mm) : la génératrice s'incurve vers le haut. La peau est tirée par l'ancrage supérieur ; la matière s'étire mécaniquement.\n\n3. **Zone de tassement** (en fin de rentrée, quand la tige approche de $x = 0$) : la génératrice s'incurve vers le bas, éventuellement en formant de petits festons (évocation du repli en soufflet). La peau se comprime, les plis s'empilent.\n\n---\n\n## Exemple de justification des trois frontières (réponse modèle)\n\n> **Frontière glissement → allongement** : « La peau cesse de coulisser librement sur la tige lorsque l'ancrage supérieur arrive en butée ; à partir de cette position, tout déplacement supplémentaire de la tige est intégralement repris par l'étirement du textile. »\n>\n> **Frontière glissement → tassement** : « En fin de rentrée, la peau excédentaire ne peut plus être absorbée par le coulissement ; elle s'accumule en plis successifs contre la butée inférieure, ce qui fait passer la zone d'un régime de translation à un régime de compression locale. »\n>\n> **Caractère continu des transitions** : « Les deux frontières ne sont pas des points géométriques nets mais des zones de transition de quelques millimètres, car le tissu possède une raideur finie et le rembourrage s'écrase progressivement avant de se bloquer. »\n\n---\n\n## Critères d'une bonne réponse\n\n- [ ] Les trois zones sont clairement identifiées et nommées (glissement, allongement, tassement).\n- [ ] Le point B (mi-course) figure comme point de départ du tracé.\n- [ ] La course totale de $250\\,$mm est respectée en abscisse.\n- [ ] Chaque frontière est accompagnée d'au moins une phrase de justification mécanique (pas seulement descriptive).\n- [ ] Le tracé montre que les transitions sont progressives et non des décrochages brutaux.\n\n---\n\n## Erreurs fréquentes\n\n- Tracer trois segments rectilignes avec des angles vifs : le tissu a une raideur, les transitions sont courbes.\n- Confondre *position du point dans l'espace* et *état mécanique de la peau* : ce qui est demandé, c'est bien le second.\n- Oublier la zone de tassement en fin de rentrée : elle est symétrique de la zone d'allongement et tout aussi critique pour la durée de vie du rembourrage.\n- Placer la zone d'allongement au milieu de la course : au contraire, l'allongement maximal se produit en fin de sortie, quand la peau est la plus tendue.",
+   "valide": true,
+   "erreurs": "Aucune erreur de calcul (143−15=128, C/2=125, A4 297×210). Remarque de cohérence : le corrigé localise le glissement « autour de la mi-course » et l'allongement seulement « en fin de sortie », alors que la fiche 02 étale le glissement de A (15 mm) à B (143 mm) et l'allongement de B à C (273 mm) ; mieux vaut caler les frontières à justifier sur les repères A, B, C. Pedagogie et critères de correction corrects, aucune mesure inventée.",
+   "controles": [
+    {
+     "expression": "143-15",
+     "valeur": "128",
+     "ok": true,
+     "calcule": "128"
+    },
+    {
+     "expression": "250/2",
+     "valeur": "125",
+     "ok": true,
+     "calcule": "125"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Calcul et interprétation de l'allongement",
+   "corrige": "## Exercice 2 — Calcul et interprétation de l'allongement\n\n### Étape 1 — Calcul de l'allongement relatif\n\nDonnées :\n\n- Longueur initiale au repos : $L_0 = 200$ mm\n- Augmentation de longueur : $\\Delta L = 26$ mm\n\nOn applique la définition du chapitre :\n\n$$\n\\varepsilon = \\frac{\\Delta L}{L_0} = \\frac{26}{200}\n$$\n\nCalcul :\n\n$$\n\\frac{26}{200} = \\frac{13}{100} = 0{,}13\n$$\n\n### Étape 2 — Conversion en pourcentage\n\n$$\n\\varepsilon = 0{,}13 = 13\\,\\%\n$$\n\n**Résultat final :** $\\boxed{\\varepsilon = 13\\,\\%}$\n\n---\n\n### Étape 3 — Application du critère de conception du chapitre\n\nLe critère énoncé dans le chapitre est le suivant : **l'allongement local maximal ne doit jamais dépasser $80\\,\\%$ de l'allongement à rupture du textile choisi**, soit :\n\n$$\n\\varepsilon \\leq 0{,}8 \\times \\varepsilon_{\\text{rupture}}\n$$\n\nou, de manière équivalente :\n\n$$\n\\frac{\\varepsilon}{\\varepsilon_{\\text{rupture}}} \\leq 80\\,\\%\n$$\n\nOn teste ce critère pour chaque textile cité dans le chapitre.\n\n#### Cas du jersey de coton ($\\varepsilon_{\\text{rupture}}$ entre $15\\,\\%$ et $20\\,\\%$)\n\n**Fourchette basse, $\\varepsilon_{\\text{rupture}} = 15\\,\\%$ :**\n\nLimite admissible :\n\n$$\n0{,}8 \\times 15\\,\\% = 12\\,\\%\n$$\n\nOr $13\\,\\% > 12\\,\\%$ : **non conforme**.\n\nVérification par le rapport :\n\n$$\n\\frac{13}{15} \\approx 0{,}87 = 87\\,\\% > 80\\,\\%\n$$\n\nLe critère est dépassé : avec un jersey de coton en bas de fourchette, la conception n'est **pas acceptable** telle quelle.\n\n**Fourchette haute, $\\varepsilon_{\\text{rupture}} = 20\\,\\%$ :**\n\nLimite admissible :\n\n$$\n0{,}8 \\times 20\\,\\% = 16\\,\\%\n$$\n\nOr $13\\,\\% < 16\\,\\%$ : **conforme**.\n\nVérification par le rapport :\n\n$$\n\\frac{13}{20} = 0{,}65 = 65\\,\\% \\leq 80\\,\\%\n$$\n\n**Conclusion pour le jersey :** l'acceptabilité dépend de la position dans la fourchette. En haut de fourchette, oui ; en bas de fourchette ($15\\,\\%$), **non** : on franchit la limite des $80\\,\\%$. Il ne suffit donc pas de constater que $13\\,\\%$ est « inférieur » à $15\\,\\%$ ou $20\\,\\%$ — il faut impérativement appliquer la marge de sécurité à $80\\,\\%$.\n\n*Repère du chapitre :* pour $\\varepsilon = 13\\,\\%$ et une rupture à $22\\,\\%$, on serait à $13/22 \\approx 59\\,\\%$ de la limite, ce qui est confortable ; pour une rupture à $16\\,\\%$, on serait à $13/16 \\approx 81\\,\\% > 80\\,\\%$, ce qui impose de changer de textile ou de revoir le patron.\n\n#### Cas de la toile de lin enduite\n\nLe chapitre indique que cette toile **commence à souffrir au-delà de $5\\,\\%$** — ce n'est pas une valeur de rupture de la fibre, mais le seuil à partir duquel le matériau se dégrade. Avec :\n\n$$\n\\varepsilon = 13\\,\\% \\gg 5\\,\\%\n$$\n\nOn dépasse largement ce seuil : la toile de lin enduite est **inadaptée** à cet allongement de $13\\,\\%$. Ce textile ne convient pas à la sollicitation calculée.\n\n#### Cas d'un textile ne tolérant que $8\\,\\%$ d'allongement\n\nSi la tolérance n'est que de $8\\,\\%$ :\n\n$$\n13\\,\\% > 8\\,\\%\n$$\n\n**Non conforme**, et même en supposant que $8\\,\\%$ soit déjà la rupture :\n\n$$\n\\frac{13}{8} = 1{,}625 = 162{,}\\% \\gg 80\\,\\%\n$$\n\nOn dépasse très largement le critère (et d'ailleurs la rupture elle-même). **Action à mener :** changer de textile (choisir un matériau dont l'allongement à rupture $\\varepsilon_{\\text{rupture}}$ vérifie $13\\,\\% \\leq 0{,}8\\,\\varepsilon_{\\text{rupture}}$, c'est-\\u00e0-dire $\\varepsilon_{\\text{rupture}} \\geq 13/0{,}8 = 16{,}25\\,\\%$), ou revoir le patron pour réduire $\\varepsilon$ en dessous de $8\\,\\%$ (ancrages, répartition de la course, etc.).\n\n---\n\n### Étape 4 — Commentaire (trois phrases minimum)\n\n1. L'allongement relatif vaut $\\varepsilon = 13\\,\\%$ ; pour un jersey de coton, l'acceptabilité dépend de la fourchette : à $20\\,\\%$ de rupture on est à $65\\,\\%$ de la limite admissible ($0{,}8 \\times 20\\,\\% = 16\\,\\%$), donc conforme, mais à $15\\,\\%$ de rupture on monte à $87\\,\\%$ de la limite ($0{,}8 \\times 15\\,\\% = 12\\,\\%$), donc **non conforme**.\n2. Pour une toile de lin enduite, qui commence à souffrir au-delà de $5\\,\\%$, un allongement de $13\\,\\%$ est largement au-dessus du seuil de tolérance : ce textile convient mal à la sollicitation, sans qu'il soit question d'atteindre la rupture de la fibre.\n3. Si le textile choisi ne tolère que $8\\,\\%$, le montage est inacceptable ($13\\,\\% > 8\\,\\%$) : il faut impérativement changer de textile — dont l'allongement à rupture soit au moins $16{,}25\\,\\%$ pour respecter le critère des $80\\,\\%$ — ou revoir le patron pour diminuer l'allongement local en dessous de $8\\,\\%$.\n\n---\n\n### Résultat final\n\n$$\n\\varepsilon = \\frac{26}{200} = 0{,}13 = \\boxed{13\\,\\%}\n$$\n\n- **Jersey de coton :** conforme seulement si $\\varepsilon_{\\text{rupture}} \\geq 16{,}25\\,\\%$ (donc non conforme en bas de fourchette à $15\\,\\%$).\n- **Toile de lin enduite :** inadaptée ($13\\,\\%$ dépasse le seuil de $5\\,\\%$ à partir duquel elle commence à souffrir).\n- **Tissu à $8\\,\\%$ de tolérance :** non conforme ; changer de textile ou revoir le patron.\n\n### Erreurs fréquentes\n\n1. oublier le critère des $80\\,\\%$ et se contenter de comparer $13\\,\\%$ à la valeur de rupture brute (conclure « à $15\\,\\%$ on est en dessous, donc OK » est faux : $13/15 \\approx 87\\,\\% > 80\\,\\%$) ;\n2. traiter la fourchette du jersey comme une valeur unique, en ne testant que le haut de fourchette ($20\\,\\%$) ;\n3. dire que le lin enduit « rompt » à $5\\,\\%$ : le chapitre parle d'un seuil à partir duquel il **commence à souffrir**, pas d'une rupture ;\n4. mélanger allongement géométrique et allongement mécanique : ici $13\\,\\%$ est bien un allongement **mécanique** du textile ($\\Delta L/L_0$), pas le facteur de majoration géométrique du patronage évoqué pour le chapitre 4.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "26/200",
+     "valeur": "0.13",
+     "ok": true,
+     "calcule": "0.13"
+    },
+    {
+     "expression": "0.8*15",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "13/15*100",
+     "valeur": "86.67",
+     "ok": true,
+     "calcule": "86.6667"
+    },
+    {
+     "expression": "13/0.8",
+     "valeur": "16.25",
+     "ok": true,
+     "calcule": "16.25"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Tassement et stratégies de répartition",
+   "corrige": "## Étape 1 — Calcul du tassement initial\n\nLe tassement local est défini par :\n\n$$\\varepsilon_c = \\frac{\\delta}{t_0}$$\n\navec $t_0 = 20\\,$mm (épaisseur initiale) et $\\delta = 6\\,$mm (écrasement en fin de course).\n\n$$\\varepsilon_c = \\frac{6}{20} = 0{,}30 = 30\\,\\%$$\n\n**Résultat** : $\\boxed{\\varepsilon_c = 30\\,\\%}$\n\nCe taux est acceptable pour une mousse à cellules ouvertes de densité 25 kg/m³, mais **dépasse la limite de déformation permanente** (25 %) d'une mousse à cellules fermées de densité 60 kg/m³. Une redistribution s'impose dans le second cas.\n\n---\n\n## Étape 2 — Stratégie 1 : répartir sur plusieurs plis\n\n**Principe** : au lieu d'un seul pli qui absorbe tout l'écrasement $\\delta = 6\\,$mm, on répartit cet écrasement sur $n = 3$ plis. Chaque pli subit alors :\n\n$$\\delta_{\\text{pli}} = \\frac{\\delta}{n} = \\frac{6}{3} = 2\\,$$mm\n\nLe tassement local par pli devient :\n\n$$\\varepsilon_c^{(1)} = \\frac{2}{20} = 0{,}10 = 10\\,\\%$$\n\n**Résultat** : $\\boxed{\\varepsilon_c^{(1)} = 10\\,\\%}$\n\n| Avantage | Inconvénient |\n|---|---|\n| Contrainte divisée par 3, très douce pour la mousse ; durée de vie fortement augmentée. | Complexité de couture accrue : il faut assembler et cloisonner 3 plis distincts. Nombre de pièces multiplié, temps de fabrication plus long. |\n\n---\n\n## Étape 3 — Stratégie 2 : augmenter l'épaisseur initiale\n\n**Principe** : on conserve un pli unique, mais on porte l'épaisseur initiale du rembourrage de $t_0 = 20\\,$mm à $t_0' = 30\\,$mm. L'écrasement total reste $\\delta = 6\\,$mm, donc :\n\n$$\\varepsilon_c^{(2)} = \\frac{6}{30} = 0{,}20 = 20\\,\\%$$\n\n**Résultat** : $\\boxed{\\varepsilon_c^{(2)} = 20\\,\\%}$\n\n| Avantage | Inconvénient |\n|---|---|\n| Mise en œuvre simple : une seule pièce de rembourrage, pas de couture supplémentaire. | Encombrement au repos accru : la peau est plus volumineuse, le diamètre extérieur du manchon augmente d'environ $2 \\times (30 - 20) = 20\\,$mm. Peut gêner dans un environnement contraint. |\n\n---\n\n## Étape 4 — Synthèse et stratégie combinée\n\nLe chapitre souligne que **les deux stratégies ne s'excluent pas**. En combinant $n = 3$ plis *et* $t_0 = 30\\,$mm, on obtiendrait :\n\n$$\\varepsilon_c^{(\\text{combiné})} = \\frac{6/3}{30} = \\frac{2}{30} \\approx 6{,}7\\,\\%$$\n\nCe taux est extrêmement confortable pour toute mousse, au prix d'un volume au repos plus important — un compromis typique des prototypes d'atelier.\n\n---\n\n## Critères d'une bonne réponse\n\n- [ ] Calcul correct de $\\varepsilon_c = 30\\,\\%$ avec unité.\n- [ ] Deux stratégies **distinctes** proposées (pas deux variantes de la même idée).\n- [ ] Pour chaque stratégie : nouvelle valeur chiffrée de $\\varepsilon_c$, un avantage et un inconvénient.\n- [ ] Cohérence des ordres de grandeur (un tassement ne peut pas être négatif ni supérieur à 100 %).\n\n---\n\n## Erreurs fréquentes\n\n- Confondre $\\delta$ (écrasement absolu) et $\\varepsilon_c$ (taux relatif) dans le calcul des stratégies.\n- Proposer comme stratégie « utiliser une mousse plus dure » : cela ne *répartit* pas le tassement, cela change seulement le matériau — la question portait sur la répartition.\n- Oublier que multiplier les plis augmente aussi le nombre de coutures, donc les points de faiblesse potentiels.",
+   "valide": true,
+   "erreurs": "Calculs exacts et identiques au chapitre : 6/20 = 30 %, 6/3 = 2 mm, 2/20 = 10 %, 6/30 = 20 %, 2/30 ≈ 6,7 %, 2×(30−20) = 20 mm ; interprétation des densités 25 et 60 kg/m³ conforme. Seul défaut : coquille de mise en forme à l'étape 2 (« = 2 … mm » avec des signes $ parasites) qui casse le rendu de la formule. Aucune mesure inventée (t0 = 30 mm vient du chapitre).",
+   "controles": [
+    {
+     "expression": "6/20*100",
+     "valeur": "30 %",
+     "ok": null
+    },
+    {
+     "expression": "6/3/20*100",
+     "valeur": "10 %",
+     "ok": null
+    },
+    {
+     "expression": "6/30*100",
+     "valeur": "20 %",
+     "ok": null
+    },
+    {
+     "expression": "2/30*100",
+     "valeur": "6.7 %",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Figure à tracer de la fiche 02 — patron d'une bande longitudinale",
+   "corrige": "## Objectif de l'exercice\n\nIl s'agit de produire le **premier patron de travail** du livre, à conserver pour le chapitre 5. Ce n'est pas un simple croquis : c'est un document d'atelier qui doit être lisible, coté, et porter les conventions graphiques définies au chapitre 2 (hachures obliques pour les zones glissantes, pointillés pour les zones d'allongement, traits doubles pour les zones de tassement).\n\n---\n\n## Étape 1 — Cotes de la bande (rappel de la fiche 02)\n\nChaque bande est un rectangle de :\n\n**Longueur** :\n$$L_0 = C + 2\\,m_r + m_c = 250 + 2 \\times 15 + 8 = 288\\,$$mm\n\n**Largeur** (pour $r = 20\\,$mm) :\n$$l = \\frac{\\pi\\,r}{2} + 2\\,m_c = \\frac{\\pi \\times 20}{2} + 16 \\approx 31{,}4 + 16 = 47{,}4\\,$$mm\n\nValeur arrondie retenue : $\\boxed{l = 48\\,$mm$}$\n\n---\n\n## Étape 2 — Placement des trois repères\n\nLes repères sont mesurés depuis le **bord inférieur** de la bande (celui qui sera fixé au corps du vérin) :\n\n| Repère | Position depuis le bord inférieur | Signification |\n|---|---|---|\n| **A** | $15\\,$mm | Position en fin de rentrée (vérin comprimé) |\n| **B** | $143\\,$mm | Mi-course |\n| **C** | $273\\,$mm | Position en fin de sortie (vérin déployé) |\n\nVérification de cohérence :\n- Distance A–B : $143 - 15 = 128\\,$mm (proche de $C/2 = 125\\,$mm, l'écart vient des marges).\n- Distance B–C : $273 - 143 = 130\\,$mm (symétrique à A–B à 2 mm près, dû à l'asymétrie des marges).\n- Distance A–C : $273 - 15 = 258\\,$mm, légèrement supérieure à la course $C = 250\\,$mm à cause des marges de part et d'autre.\n\n---\n\n## Étape 3 — Tracé des flèches de comportement\n\n**Entre A et B — zone de glissement** :\n- Tracer des **flèches horizontales** (parallèles à la largeur de la bande), orientées dans le sens du déplacement relatif de la peau par rapport à la tige.\n- Convention graphique du chapitre : **hachures obliques** sur cette zone.\n- Interprétation : la peau coulisse sans s'étirer ; la longueur de matière entre A et B reste constante.\n\n**Entre B et C — zone d'allongement** :\n- Tracer des **flèches verticales** (parallèles à la longueur de la bande), orientées du bas vers le haut (sens de l'étirement).\n- Convention graphique : **pointillés**.\n- Interprétation : la peau est tirée par l'ancrage ; l'allongement local $\\varepsilon$ y est maximal au voisinage de C.\n\n**Aux extrémités (au-delà de A et de C) — zones de tassement / repli** :\n- Les marges de repli $m_r = 15\\,$mm (en bas) et la zone au-delà de C sont le siège d'un repli en fin de course.\n- Convention graphique : **traits doubles**.\n\n---\n\n## Étape 4 — Légende à placer en marge\n\n> **Légende du patron (bande 1/4 — fiche 02)**\n>\n> - ▤ Zone glissante (A ↔ B) : longueur de matière constante, frottement dominant.\n> - ··· Zone d'allongement (B ↔ C) : étirement mécanique, $\\varepsilon$ maximal près de C.\n> - ═ Zone de tassement / repli : extrémités et ourlets, compression du rembourrage éventuel.\n> - ↦ Flèche de trame : à indiquer impérativement sur la bande (sens chaîne ou trame, cf. notes d'atelier du chapitre 2).\n\n---\n\n## Étape 5 — Démarche pratique recommandée\n\n1. Prendre une feuille A4 (ou A3 si disponible pour un vrai 1:1).\n2. Tracer un rectangle de $288 \\times 48\\,$mm à la règle.\n3. Reporter les repères A, B, C sur le grand axe.\n4. Hachurer, pointer et doubler les trois zones selon les conventions.\n5. Ajouter la flèche de trame et la légende en marge.\n6. **Dater et signer** le patron : c'est un document d'atelier, pas un exercice scolaire.\n7. Le conserver dans une pochette pour le chapitre 5 (transformation en soufflet à plis annulaires).\n\n---\n\n## Ce que l'on doit observer une fois le patron tracé\n\n- La zone d'allongement (B–C) est visiblement plus longue ($130\\,$mm) que la zone glissante utile ; c'est elle qui imposera le choix du textile au chapitre 3.\n- Les marges de couture $m_c = 8\\,$mm apparaissent clairement aux deux extrémités et sur les bords latéraux : elles ne doivent pas être confondues avec les zones fonctionnelles.\n- La largeur de $48\\,$mm correspond à un quart de la circonférence ($\\pi r / 2$) plus les coutures : quatre bandes assemblées reconstituent le tour complet de la tige.\n\n---\n\n## Critères d'une bonne réponse\n\n- [ ] Rectangle aux cotes exactes ($288 \\times 48\\,$mm).\n- [ ] Trois repères A, B, C placés aux bonnes positions.\n- [ ] Flèches horizontales entre A et B, flèches verticales entre B et C.\n- [ ] Respect des conventions graphiques du chapitre (hachures, pointillés, traits doubles).\n- [ ] Légende complète en marge.\n- [ ] Flèche de trame indiquée (point souvent oublié mais explicitement demandé dans les notes d'atelier).\n\n---\n\n## Erreurs fréquentes\n\n- Confondre la course utile $C = 250\\,$mm avec la longueur totale $L_0 = 288\\,$mm : le patron doit bien faire 288 mm.\n- Oublier les marges de couture latérales dans la largeur : $l = 48\\,$mm et non $\\pi r/2 \\approx 31{,}4\\,$mm.\n- Tracer les flèches d'allongement horizontalement : l'allongement se produit **le long de la bande**, donc verticalement sur le patron.\n- Ne pas dater le patron : en atelier, un patron non daté est un patron orphelin.",
+   "valide": true,
+   "erreurs": "Calculs exacts et conformes à la fiche 02 (250+2×15+8 = 288 mm ; π×20/2+16 ≈ 47,4 → 48 mm ; 143−15 = 128 ; 273−143 = 130 ; 273−15 = 258), conventions graphiques (hachures/pointillés/traits doubles) reprises correctement du chapitre. Deux réserves : (1) la « flèche de trame » est présentée comme « explicitement demandée dans les notes d'atelier du chapitre 2 », or elle n'apparaît nulle part dans l'extrait fourni — pratique d'atelier saine, mais à sourcer ou à retirer des critères de notation ; (2) m_c = 8 mm n'intervient qu'une seule fois dans L0, dire qu'il apparaît « aux deux extrémités » est imprécis (il est réparti en un seul point en longueur, contre 2×8 mm sur les bords latéraux).",
+   "controles": [
+    {
+     "expression": "250+2*15+8",
+     "valeur": "288",
+     "ok": true,
+     "calcule": "288"
+    },
+    {
+     "expression": "3.14*20/2+16",
+     "valeur": "47.4",
+     "ok": true,
+     "calcule": "47.4"
+    },
+    {
+     "expression": "143-15",
+     "valeur": "128",
+     "ok": true,
+     "calcule": "128"
+    },
+    {
+     "expression": "273-143",
+     "valeur": "130",
+     "ok": true,
+     "calcule": "130"
+    }
+   ]
+  }
+ ]
+}

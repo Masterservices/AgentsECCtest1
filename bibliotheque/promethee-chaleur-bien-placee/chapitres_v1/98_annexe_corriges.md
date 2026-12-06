@@ -453,6 +453,83 @@ L'appareil a fonctionné pendant **4 heures**, soit **240 minutes**.
 - Oublier la conversion en minutes ($4 \times 60 = 240$, pas $40$).
 - Mélanger les unités : si $E$ était en joules, il faudrait $1 \text{ kWh} = 3{,}6 \times 10^{6} \text{ J}$, et $P$ en watts, pour obtenir le temps en secondes. La cohérence des unités est la première chose à vérifier.
 
+## Chapitre 5 — Carnot comme boussole
+
+### Exercice 1 — COP de Carnot et part minimale du travail
+
+### Étape 1 : Conversion des températures en kelvin
+
+La première règle absolue en thermodynamique est de travailler en températures absolues pour évaluer les niveaux d'entropie. On utilise la relation de conversion $T\,[\mathrm{K}] = t\,[\mathrm{°C}] + 273{,}15$.
+
+- Température de la source froide : $T_c = 10 + 273{,}15 = 283{,}15\,\mathrm{K}$
+- Température du puits chaud : $T_h = 35 + 273{,}15 = 308{,}15\,\mathrm{K}$
+- Écart de température (saut) : $\Delta T = T_h - T_c = 35 - 10 = 25\,\mathrm{K}$ (ou $308{,}15 - 283{,}15 = 25\,\mathrm{K}$).
+
+### Étape 2 : Calcul du COP de Carnot en chauffage
+
+En régime de chauffage, le service rendu est la chaleur livrée au puits chaud ($Q_h$). Le COP maximal théorique (plafond de Carnot) s'écrit :
+
+$$COP_{\text{Carnot, ch}} = \frac{T_h}{T_h - T_c}$$
+
+Application numérique :
+
+$$COP_{\text{Carnot, ch}} = \frac{308{,}15}{25} \approx 12{,}3$$
+
+### Étape 3 : Calcul du COP de Carnot en froid
+
+En régime de froid, le service rendu est la chaleur prélevée à la source froide ($Q_c$). Le plafond de Carnot s'écrit :
+
+$$COP_{\text{Carnot, froid}} = \frac{T_c}{T_h - T_c}$$
+
+Application numérique :
+
+$$COP_{\text{Carnot, froid}} = \frac{283{,}15}{25} \approx 11{,}3$$
+
+*Vérification :* On retrouve bien la relation fondamentale liant les deux régimes pour une même machine et les mêmes limites : $COP_{\text{ch}} = COP_{\text{froid}} + 1$ (soit $11{,}3 + 1 = 12{,}3$).
+
+### Étape 4 : Part minimale du travail dans la chaleur livrée
+
+Le COP de chauffage est défini par $COP_{\text{ch}} = Q_h / W$. La part du travail $W$ dans la chaleur totale livrée $Q_h$ est donc l'inverse du COP :
+
+$$\frac{W}{Q_h} = \frac{1}{COP_{\text{Carnot, ch}}} = \frac{1}{12{,}326} \approx 0{,}081$$
+
+**Conclusion :** La part minimale du travail est d'environ **8,1 %**. Cela signifie que pour fournir 1 kWh de chaleur à 35 °C, il faut dépenser au minimum 0,081 kWh d'électricité (travail). Les 91,9 % restants sont gratuitement prélevés à la source à 10 °C.
+
+### Exercice 2 — Comparaison de deux sources de chaleur et facteur de dégradation
+
+### Étape 1 : Paramètres communs et conversion
+
+Le puits chaud est commun aux deux cas : $T_h = 40\,\mathrm{°C}$, soit $T_h = 40 + 273{,}15 = 313{,}15\,\mathrm{K}$.
+
+### Étape 2 : Cas A – Source à 20 °C
+
+- Source froide : $T_c = 20 + 273{,}15 = 293{,}15\,\mathrm{K}$
+- Saut de température : $\Delta T = 40 - 20 = 20\,\mathrm{K}$
+
+Calcul des COP de Carnot :
+
+$$COP_{\text{Carnot, ch}} = \frac{313{,}15}{20} \approx 15{,}7$$
+$$COP_{\text{Carnot, froid}} = \frac{293{,}15}{20} \approx 14{,}7$$
+
+### Étape 3 : Cas B – Source à 0 °C
+
+- Source froide : $T_c = 0 + 273{,}15 = 273{,}15\,\mathrm{K}$
+- Saut de température : $\Delta T = 40 - 0 = 40\,\mathrm{K}$
+
+Calcul des COP de Carnot :
+
+$$COP_{\text{Carnot, ch}} = \frac{313{,}15}{40} \approx 7{,}8$$
+$$COP_{\text{Carnot, froid}} = \frac{273{,}15}{40} \approx 6{,}8$$
+
+### Étape 4 : Commentaire sur le facteur de dégradation
+
+En passant d'une source à 20 °C à une source à 0 °C, le saut de température $\Delta T$ double (de 20 K à 40 K). Observons l'impact sur les plafonds :
+
+1. **En chauffage :** Le numérateur ($T_h$) reste strictement identique ($313{,}15\,\mathrm{K}$). Puisque le dénominateur ($\Delta T$) double, le COP de chauffage est **exactement divisé par deux** ($15{,}66 / 7{,}83 = 2$).
+2. **En froid :** Le numérateur ($T_c$) diminue (de $293{,}15\,\mathrm{K}$ à $273{,}15\,\mathrm{K}$) tandis que le dénominateur ($\Delta T$) double. Le COP subit donc une **double peine** et est divisé par un facteur supérieur à deux ($14{,}66 / 6{,}83 \approx 2{,}15$).
+
+**Conclusion :** À consigne de chauffage égale, la dégradation des performances due à une source plus froide est sévère. Le facteur de dégradation montre que la qualité de la source (sa température) est un levier au moins aussi puissant que la température de consigne du puits.
+
 ## Chapitre 7 — Le fluide frigorigène : un véhicule, pas un combustible
 
 ### Exercice 1 — Lire une table pression-température générique

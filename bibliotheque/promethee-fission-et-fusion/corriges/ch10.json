@@ -1,0 +1,97 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Tableau entrées/sorties d'un combustible irradié",
+   "corrige": "**Objectif** : Construire un bilan de masse et isotopique pour 1 tonne d'uranium enrichi à 4,2 % irradiée à 45 GWd/tU, en distinguant ce qui entre, ce qui se transforme et ce qui sort.\n\n**1. Données initiales et bilan global**\n- Masse initiale : 1000 kg (1 tU).\n- Enrichissement : 4,2 % en $^{235}$U, soit 42 kg d'$^{235}$U et 958 kg d'$^{238}$U.\n- Énergie extraite (burnup) : 45 GWd/tU.\n- Masse fissionnée : environ 47 kg (comme indiqué dans le chapitre).\n- **Défaut de masse** : L'énergie de 45 GWd/tU équivaut à $E = 45 \\times 10^9 \\text{ W} \\times 86400 \\text{ s} = 3,888 \\times 10^{15} \\text{ J}$. Par la relation d'Einstein $E = \\Delta m \\cdot c^2$, la masse convertie en énergie est :\n$$ \\Delta m = \\frac{3,888 \\times 10^{15}}{(3 \\times 10^8)^2} \\approx 0,043 \\text{ kg} \\text{ (soit 43 g)} $$\nCe défaut de masse de ~43 g correspond à environ 0,1 % de la masse fissionnée (47 kg). La masse des produits de fission formés est donc de $47 - 0,043 \\approx 46,96 \\text{ kg}$.\n\n**2. Tableau détaillé des espèces**\n\n| Espèce | Avant irradiation (kg/tU) | Origine de ce qui apparaît | Devenir pendant l'irradiation | Après irradiation (kg/tU) |\n|---|---|---|---|---|\n| $^{238}$U | ~958 | Présent au départ | Capture (fertile) et fission (rapide) | ~930 |\n| $^{235}$U | ~42 | Présent au départ | Fission (principal) et capture | ~8 |\n| $^{236}$U | 0 | Capture neutronique sur $^{235}$U | Capture (très faible) | ~5 |\n| $^{239}$Pu | 0 | Chaîne $^{238}$U(n,$\\gamma$)$^{239}$U $\\xrightarrow{\\beta^-}$ $^{239}$Np $\\xrightarrow{\\beta^-}$ $^{239}$Pu | Fission et capture (donne $^{240}$Pu) | ~6 |\n| $^{240}$Pu | 0 | Capture sur $^{239}$Pu | Capture (donne $^{241}$Pu) | ~2 |\n| $^{241}$Pu | 0 | Capture sur $^{240}$Pu | Fission et désintégration $\\beta^-$ | 1 à 2 |\n| $^{241}$Am | 0 | Désintégration $\\beta^-$ du $^{241}$Pu (surtout *après* l'arrêt) | Capture neutronique | Quasi nul à la sortie |\n| $^{137}$Cs | 0 | Produit de fission (rendement ~6,2 %) | Désintégration $\\beta^-$ ($T_{1/2} = 30,1$ ans) | ~1,7 |\n| $^{90}$Sr | 0 | Produit de fission (rendement ~5,75 %) | Désintégration $\\beta^-$ ($T_{1/2} = 28,8$ ans) | ~1,0 |\n| $^{135}$Xe | 0 | Produit de fission (direct et via $^{135}$I) | Capture géante (2,6 Mb) et désintégration | Équilibre (traces) |\n| $^{99}$Tc | 0 | Produit de fission | Accumulation et transmutation | ~1 |\n| Actinides mineurs | 0 | Captures et désintégrations en cascade (Np, Am, Cm) | Transmutation, fission, désintégration | 0,5 à 0,7 |\n| Gaz nobles | 0 | Produits de fission (Xe, Kr) | Migration vers les vides, pression | ~1 à 2 |\n\n**3. Justifications et calculs complémentaires**\n- **Strontium 90** : La masse fissionnée est de 47 kg, soit environ $47000 / 236 \\approx 199$ moles de noyaux lourds. Avec un rendement cumulé de 5,75 %, on obtient $199 \\times 0,0575 \\approx 11,45$ moles de $^{90}$Sr. La masse finale est $11,45 \\times 90 \\approx 1030 \\text{ g}$, soit **~1,0 kg** (et non 1,4 kg comme on le lit parfois par erreur).\n- **Césium 137** : Avec un rendement cumulé d'environ 6,2 %, le calcul analogue donne $199 \\times 0,062 \\times 137 \\approx 1690 \\text{ g}$, soit **~1,7 kg**.\n- **Xénon 135** : Sa section efficace de capture énorme (2,6 millions de barns) fait qu'il atteint un état d'équilibre (saturation) sous flux, puis disparaît rapidement après l'arrêt du réacteur. Sa masse à la sortie est négligeable à l'échelle du kg.\n- **Actinides mineurs** : Leur masse totale (0,5 à 0,7 kg) représente bien l'ordre de grandeur de 0,05 à 0,1 % de la matière lourde initiale cité dans le chapitre.",
+   "valide": false,
+   "erreurs": "Calculs exacts (E=3,888e15 J ; Δm≈0,0432 kg ; 47000/236≈199 mol ; Sr-90≈1030 g→1,0 kg ; Cs-137≈1690 g→1,7 kg ; bilan de masse ≈1000 kg), raisonnement conforme au chapitre (47 kg fissionnés, défaut de masse, saturation du Xe-135, 0,05-0,1 % d'actinides mineurs). Deux ordres de grandeur du tableau sont toutefois fautifs : (a) « gaz nobles ~1 à 2 kg » est sous-estimé d'un facteur ~3 — les rendements cumulés stables (¹³¹Xe 2,86 %, ¹³²Xe 4,26 %, ¹³⁴Xe 7,87 %, ¹³⁶Xe 8,99 % ≈ 24 % des fissions) donnent Σ(yield×A)/236 ≈ 13,6 % de 47 kg ≈ 6 kg de Xe produit (⁸⁵Kr négligeable) ; (b) « Am-241 quasi nul à la sortie » est inexact : la production continue depuis le ²⁴¹Pu (14,3 ans) contrebalancée par la capture sur le ²⁴¹Am donne ~0,05-0,1 kg à la sortie, déjà inclus dans les 0,5-0,7 kg d'actinides mineurs (la croissance après l'arrêt, elle, est bien notée).",
+   "controles": [
+    {
+     "expression": "45e9*86400",
+     "valeur": "3.888e15",
+     "ok": true,
+     "calcule": "3.888e+15"
+    },
+    {
+     "expression": "3.888e15/(3e8)^2",
+     "valeur": "0.0432 (≈0.043)",
+     "ok": null
+    },
+    {
+     "expression": "199*0.0575*90",
+     "valeur": "1030 (≈1,0 kg)",
+     "ok": null
+    },
+    {
+     "expression": "199*0.062*137",
+     "valeur": "1690 (≈1,7 kg)",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Comparer deux scénarios de burnup",
+   "corrige": "**Objectif pédagogique** : Comprendre que le burnup n'est pas seulement un chiffre, mais qu'il dicte la composition isotopique, la charge thermique et les contraintes de manutention. On utilise ici des règles de proportionnalité et les ordres de grandeur du chapitre.\n\n**Données** : Enrichissement initial de 4,2 % (42 kg d'U-235). Scénario A : 33 GWd/tU. Scénario B : 55 GWd/tU.\n\n### Étape 1 : Estimation de la masse fissionnée\nLe chapitre indique qu'à 45 GWd/tU, environ 47 kg de matière lourde ont fissionné. La masse fissionnée est approximativement proportionnelle au burnup :\n$$M_{fiss} \\approx \\frac{BU}{45} \\times 47 \\text{ kg}$$\n- **Scénario A (33 GWd/tU)** : $M_{fiss} \\approx \\frac{33}{45} \\times 47 \\approx 34,5 \\text{ kg}$\n- **Scénario B (55 GWd/tU)** : $M_{fiss} \\approx \\frac{55}{45} \\times 47 \\approx 57,4 \\text{ kg}$\n\n### Étape 2 : Uranium 235 résiduel\nL'U-235 est consommé par fission et capture. Plus le burnup est élevé, plus il est épuisé.\n- **Scénario A** : La consommation est modérée. Il reste environ 1,2 % de l'uranium initial, soit $\\sim 12 \\text{ kg}$.\n- **Scénario B** : La consommation est poussée. Il reste moins de 0,5 %, soit $< 5 \\text{ kg}$.\n\n### Étape 3 : Plutonium total et vecteur isotopique\nLe plutonium naît de l'U-238. Sa production croît avec la fluence, mais les captures successives (vers ²⁴⁰Pu, ²⁴¹Pu, ²⁴²Pu) s'accentuent à haut burnup.\n- **Scénario A** : $\\sim 0,8 \\%$ de la masse lourde, soit $\\sim 8 \\text{ kg}$ de plutonium total.\n- **Scénario B** : $\\sim 1,3 \\text{ à } 1,4 \\%$, soit $\\sim 13 \\text{ à } 14 \\text{ kg}$. Le vecteur est « dégradé » : il contient une plus forte proportion d'isotopes pairs (²⁴⁰Pu, ²⁴²Pu) qui capturent sans fissionner en spectre thermique et émettent des neutrons spontanés.\n\n### Étape 4 : Produits de fission et actinides mineurs\n- **Produits de fission** : Ils suivent la masse fissionnée. $\\sim 35 \\text{ kg}$ pour A contre $\\sim 57 \\text{ kg}$ pour B.\n- **Actinides mineurs** (Np, Am, Cm) : Ils nécessitent des captures multiples (sur U, puis Pu, puis Am). Leur croissance est donc **plus que linéaire** par rapport au burnup. On passe d'environ 0,03 % ($\\sim 0,3 \\text{ kg}$) pour A à 0,10 % ($\\sim 1 \\text{ kg}$) pour B.\n\n### Étape 5 : Chaleur résiduelle et réponses aux questions\n\n**1. Lequel contient le plus de matière fissile résiduelle ?**\nC'est une question piège. L'assemblage A contient beaucoup plus d'**U-235** résiduel ($\\sim 12 \\text{ kg}$ contre $< 5 \\text{ kg}$). En revanche, l'assemblage B contient **plus de plutonium fissile** (²³⁹Pu + ²⁴¹Pu) en valeur absolue, mais noyé dans un vecteur isotopique global moins favorable (plus de ²⁴⁰Pu et ²⁴²Pu). Si l'on parle de « qualité » pour un recyclage, A est plus propre ; si l'on parle de quantité brute de noyaux fissiles générés, B en a produit davantage.\n\n**2. Lequel dégage le plus de chaleur ?**\n**L'assemblage B (55 GWd/tU)**. La chaleur résiduelle à un an est dominée par les produits de fission à vie moyenne (¹³⁷Cs, ⁹⁰Sr) et les actinides (notamment le curium 244). Comme les masses de PF et d'actinides mineurs sont nettement supérieures dans B, sa puissance thermique résiduelle est beaucoup plus élevée.\n\n**3. Lequel sera le plus pénalisant pour la manutention ?**\n**L'assemblage B**. La manutention est contrainte par deux facteurs : la **chaleur** (qui impose des limites de dissipation dans les châteaux de transport et les piscines) et l'**activité neutronique**. Le curium 244 et le ²⁴⁰Pu (fission spontanée) sont beaucoup plus abondants à 55 GWd/tU, ce qui augmente le débit de dose neutronique et complique la radioprotection.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "33/45*47",
+     "valeur": "34.5",
+     "ok": true,
+     "calcule": "34.4667"
+    },
+    {
+     "expression": "55/45*47",
+     "valeur": "57.4",
+     "ok": true,
+     "calcule": "57.4444"
+    },
+    {
+     "expression": "0.012*1000",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "0.001*1000",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Pourquoi deux combustibles « usés » peuvent être très différents",
+   "corrige": "**Objectif** : Montrer que l'étiquette « usé » masque des réalités physiques et isotopiques très différentes selon l'historique de l'assemblage (irradiation et refroidissement).\n\n**Exemple de réponse modèle en cinq points :**\n\n1. **Enrichissement initial et burnup atteint**\nL'assemblage A (3,5 %) et l'assemblage B (4,5 %) n'ont pas le même potentiel initial. L'assemblage B, conçu pour un cycle de 18 mois, atteindra probablement un burnup plus élevé, ce qui signifie une masse fissionnée plus importante, une production de plutonium accrue et un vecteur isotopique global plus riche en isotopes pairs (comme le $^{240}$Pu) et en actinides mineurs.\n\n2. **Gestion du spectre et présence de poisons consommables**\nL'assemblage B contient des poisons consommables (ex. gadolinium) pour maîtriser la réactivité sur un cycle plus long. Ces poisons modifient le spectre neutronique local et les taux de capture. À burnup égal, la présence de gadolinium ou une gestion différente du bore soluble altèrent la quantité et la qualité du plutonium produit par rapport à l'assemblage A.\n\n3. **Temps de refroidissement et inventaire des produits de fission**\nC'est une différence radiologique majeure. L'assemblage A est arrêté depuis 6 mois (environ 180 jours). L'iode 131 ($T_{1/2} = 8$ jours) a subi plus de 22 demi-vies et a **totalement disparu** (activité résiduelle $< 10^{-6}$). En revanche, le césium 134 ($T_{1/2} = 2,06$ ans) est encore présent à ~85 % et domine, avec le $^{137}$Cs, le débit de dose gamma.\nL'assemblage B, arrêté depuis 30 ans, a vu disparaître tous ses produits de fission à vie courte et moyenne (le $^{134}$Cs a subi environ 14 demi-vies et est indétectable). Son inventaire gamma est dominé uniquement par le $^{137}$Cs et les rayonnements des actinides.\n\n4. **Évolution du vecteur Plutonium et croissance de l'Américium**\nLe plutonium 241 ($T_{1/2} = 14,3$ ans) se désintègre par émission $\\beta^-$ en américium 241.\n- Pour l'assemblage A (6 mois), le $^{241}$Pu est quasi intact.\n- Pour l'assemblage B (30 ans), le nombre de demi-vies écoulées est $30 / 14,3 \\approx 2,1$. La fraction désintégrée est $1 - (1/2)^{2,1} \\approx 76 \\%$.\nL'assemblage B contient donc massivement de l'$^{241}$Am (un actinide mineur émetteur alpha et gamma), ce qui modifie profondément sa radiotoxicité, sa chaleur résiduelle et les conditions de sa manutention par rapport à A.\n\n5. **Fluence, dommages matériaux et « rim effect »**\nLa durée d'irradiation (12 mois pour A contre 18 mois pour B) et les flux associés impliquent des fluences neutroniques différentes. L'assemblage B aura subi une fluence plus forte, accentuant les dommages structuraux (déplacements par atome) et le « rim effect » en périphérie des pastilles (restructuration, porosité, accumulation locale de plutonium). Bien que le bilan de masse global ne le montre pas, la géographie interne et la rétention des gaz de fission sous gaine seront très différentes.\n\n**Critères d'une bonne réponse :**\n- **Identification des paramètres** : Ne pas se limiter au temps, mais croiser enrichissement, burnup, fluence et temps de refroidissement.\n- **Rigueur sur les échelles de temps** : Ne pas commettre l'erreur de citer l'iode 131 comme actif après 6 mois. Utiliser les périodes radioactives du chapitre (I-131 : 8 j ; Cs-134 : 2,06 ans ; Pu-241 : 14,3 ans) pour justifier les présences et absences.\n- **Calculs de désintégration** : Montrer le calcul de la fraction de Pu-241 transformée en Am-241 sur 30 ans (~76 %).\n- **Conséquences pratiques** : Relier l'inventaire isotopique à la chaleur résiduelle, à la radiotoxicité, à la manutention et à la microstructure (rim effect).\n- **Conclusion synthétique** : Affirmer que le combustible irradié n'est pas un « déchet unique » mais un objet dont l'identité dépend de son historique complet, condition sine qua non pour aborder le crédit de burnup ou le retraitement.",
+   "valide": true,
+   "erreurs": "Raisonnement et calculs exacts (180/8=22,5 demi-vies ; 2^(-180/8)≈1,7e-7<10⁻⁶ ; 2^(-0,5/2,06)≈84,5 % ; 30/14,3≈2,1 et 1-(1/2)^2,1≈76 % ; toutes les périodes citées sont celles du chapitre, aucune mesure inventée, points 1-2-5 rédigés sans chiffre non étayé). Léger excès de généralisation au point 3 : « tous ses produits de fission à vie courte et moyenne » ont disparu est trop absolu — le ⁸⁵Kr (T=10,8 ans, cité au chapitre) n'en est qu'à 30/10,8≈2,8 demi-vies et il en subsiste ~15 %. À signaler aussi que, dès 6 mois, le débit gamma n'est pas seulement fait de ¹³⁴Cs/¹³⁷Cs (⁹⁵Zr-⁹⁵Nb, ¹⁰⁶Ru, ¹⁴⁴Ce contribuent encore), mais cela ne contredit pas le chapitre.",
+   "controles": [
+    {
+     "expression": "180/8",
+     "valeur": "22.5",
+     "ok": true,
+     "calcule": "22.5"
+    },
+    {
+     "expression": "2^(-180/8)",
+     "valeur": "1.68e-7 (<10^-6)",
+     "ok": null
+    },
+    {
+     "expression": "2^(-0.5/2.06)*100",
+     "valeur": "84.5 (≈85 %)",
+     "ok": null
+    },
+    {
+     "expression": "(1-2^(-30/14.3))*100",
+     "valeur": "76.7 (≈76 %)",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

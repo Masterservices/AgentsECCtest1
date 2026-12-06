@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Rapport maximisant l'accélération",
+   "corrige": "### Question 1 — Expression de l'accélération\n\nD'après la section 19.5 du cours, le réducteur remplit deux fonctions vis-à-vis de la charge : il multiplie le couple moteur par $\\eta N$ et ramène l'inertie du moteur côté charge sous la forme $N^2 J_m$.\n\nL'équation fondamentale de la dynamique côté charge s'écrit donc :\n$$ (J_L + N^2 J_m) \\alpha_L = \\eta N T_m - T_L $$\n\nEn isolant l'accélération, on obtient l'expression demandée :\n$$ \\alpha_L(N) = \\frac{\\eta N T_m - T_L}{J_L + N^2 J_m} $$\n\n### Question 2 — Rapport optimal et comparaison\n\nPour trouver le rapport $N^\\star$ qui maximise l'accélération, on annule la dérivée $d\\alpha_L/dN$. Le cours établit la formule suivante :\n$$ N^\\star = \\frac{T_L + \\sqrt{T_L^2 + (\\eta T_m)^2 \\dfrac{J_L}{J_m}}}{\\eta T_m} $$\n\n**Calcul des termes intermédiaires :**\n- Couple moteur effectif : $\\eta T_m = 0{,}94 \\times 8 = 7{,}52 \\text{ N·m}$\n- Rapport d'inertie : $\\dfrac{J_L}{J_m} = \\dfrac{0{,}12}{3 \\times 10^{-4}} = 400$\n- Racine du rapport d'inertie : $\\sqrt{\\dfrac{J_L}{J_m}} = \\sqrt{400} = 20$\n\n**Application numérique :**\n$$ N^\\star = \\frac{2 + \\sqrt{2^2 + (7{,}52)^2 \\times 400}}{7{,}52} = \\frac{2 + \\sqrt{4 + 56{,}5504 \\times 400}}{7{,}52} $$\n$$ N^\\star = \\frac{2 + \\sqrt{4 + 22620{,}16}}{7{,}52} = \\frac{2 + \\sqrt{22624{,}16}}{7{,}52} \\approx \\frac{2 + 150{,}413}{7{,}52} \\approx 20{,}27 $$\n\n**Comparaison :**\nLa valeur $\\sqrt{J_L/J_m} = 20$ correspond au rapport optimal théorique si le couple résistant $T_L$ était nul (cas de la pure adaptation d'impédance inertielle). Ici, la présence du couple résistant $T_L = 2 \\text{ N·m}$ décale légèrement l'optimum vers une valeur plus élevée ($20{,}27 > 20$). Comme le souligne le cours, lorsqu'il y a un couple résistant, « davantage de couple devient plus utile que davantage de légèreté apparente », ce qui pousse à augmenter légèrement le rapport de réduction pour vaincre ce couple.\n\n### Question 3 — Évaluation et analyse\n\nÉvaluons $\\alpha_L(N)$ pour les trois valeurs de $N$ demandées.\n\n**Pour $N = 10$ (système sous-réduit) :**\n$$ \\alpha_L(10) = \\frac{7{,}52 \\times 10 - 2}{0{,}12 + 10^2 \\times 3 \\times 10^{-4}} = \\frac{75{,}2 - 2}{0{,}12 + 0{,}03} = \\frac{73{,}2}{0{,}15} = 488 \\text{ rad/s}^2 $$\n\n**Pour $N = N^\\star \\approx 20{,}27$ (optimum) :**\n$$ \\alpha_L(20{,}27) = \\frac{7{,}52 \\times 20{,}27 - 2}{0{,}12 + (20{,}27)^2 \\times 3 \\times 10^{-4}} \\approx \\frac{152{,}43 - 2}{0{,}12 + 0{,}123} \\approx \\frac{150{,}43}{0{,}243} \\approx 618{,}4 \\text{ rad/s}^2 $$\n*(Note : en utilisant la valeur exacte non arrondie de $N^\\star$, le résultat précis est bien de $618{,}4 \\text{ rad/s}^2$.)*\n\n**Pour $N = 40$ (système sur-réduit) :**\n$$ \\alpha_L(40) = \\frac{7{,}52 \\times 40 - 2}{0{,}12 + 40^2 \\times 3 \\times 10^{-4}} = \\frac{300{,}8 - 2}{0{,}12 + 0{,}48} = \\frac{298{,}8}{0{,}60} = 498 \\text{ rad/s}^2 $$\n\n**Que constate-t-on ?**\n1. Le maximum d'accélération est logiquement obtenu pour le rapport optimal $N^\\star$ ($\\approx 618 \\text{ rad/s}^2$).\n2. La courbe $\\alpha_L(N)$ est relativement « plate » autour de son optimum mais asymétrique. \n3. Pour $N=10$, l'inertie ramenée du moteur est très faible ($0{,}03 \\text{ kg·m}^2$), mais le couple disponible côté charge ($73{,}2 \\text{ N·m}$ nets) limite la capacité d'accélération.\n4. Pour $N=40$, le couple réfléchi est très important ($>298 \\text{ N·m}$ nets), mais l'inertie du moteur ramenée à la charge ($N^2 J_m = 0{,}48 \\text{ kg·m}^2$) devient largement prépondérante devant l'inertie de la charge elle-même ($0{,}12 \\text{ kg·m}^2$). Le moteur doit alors dépenser la majeure partie de son couple pour accélérer sa propre inertie « démultipliée », ce qui plombe l'accélération globale.\n\nCet exercice illustre parfaitement le compromis fondamental de l'adaptation d'impédance mécanique : « plus c'est réduit, mieux c'est » est faux, car la pénalité inertielle en $N^2$ finit toujours par l'emporter sur le gain de couple linéaire en $N$.",
+   "valide": true,
+   "erreurs": "Calculs et raisonnement exacts (formule de N*, α(10)=488, α(N*)≈618,4, α(40)=498). Formule de N* vérifiée par dérivation. Seule réserve mineure : la citation attribuée au cours (« davantage de couple devient plus utile… ») n'apparaît pas dans l'extrait fourni — attribution non vérifiable ici, sans impact sur les nombres.",
+   "controles": [
+    {
+     "expression": "0.94*8",
+     "valeur": "7.52",
+     "ok": true,
+     "calcule": "7.52"
+    },
+    {
+     "expression": "0.12/0.0003",
+     "valeur": "400",
+     "ok": true,
+     "calcule": "400"
+    },
+    {
+     "expression": "(2+sqrt(4+7.52^2*400))/7.52",
+     "valeur": "20.27",
+     "ok": true,
+     "calcule": "20.2677"
+    },
+    {
+     "expression": "(7.52*40-2)/(0.12+40^2*0.0003)",
+     "valeur": "498",
+     "ok": true,
+     "calcule": "498"
+    }
+   ]
+  }
+ ]
+}

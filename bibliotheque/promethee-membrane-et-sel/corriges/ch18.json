@@ -1,0 +1,64 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dilution initiale d'un émissaire sous-marin multi-ports",
+   "corrige": "### Étape 1 : Bilan des excès de salinité et de température\n\nOn commence par calculer les écarts entre le rejet (concentrat) et le milieu ambiant (eau de mer).\n- Excès de salinité : $\\Delta S = S_{\\text{rejet}} - S_{\\text{ambiant}} = 63{,}5 - 35{,}0 = 28{,}5 \\text{ g/L}$.\n- Excès de température : $\\Delta T = T_{\\text{rejet}} - T_{\\text{ambiant}} = 24 - 22 = 2 \\text{ °C}$.\n\n### Étape 2 : Variation de densité et gravité réduite\n\nLa densité de la saumure est modifiée par le sel (qui l'augmente) et la température (qui la diminue). On utilise la formule linéarisée du chapitre :\n$$ \\frac{\\Delta\\rho}{\\rho} \\approx \\beta_S\\,\\Delta S - \\alpha_T\\,\\Delta T $$\nApplication numérique :\n$$ \\frac{\\Delta\\rho}{\\rho} = (7{,}7\\times10^{-4} \\times 28{,}5) - (2{,}5\\times10^{-4} \\times 2) = 0{,}021945 - 0{,}0005 = 0{,}021445 \\approx 0{,}0214 $$\nCela signifie que la saumure est environ 2,14 % plus dense que l'eau de mer ambiante. Si l'eau de mer est à 1024 kg/m³, la saumure est à environ 1046 kg/m³.\nOn en déduit la gravité réduite $g'$, qui représente la force de flottabilité (négative ici, car le rejet est plus dense et a tendance à couler, mais on raisonne en valeur absolue pour les formules de panache) :\n$$ g' = g \\frac{\\Delta\\rho}{\\rho} = 9{,}81 \\times 0{,}0214 \\approx 0{,}210 \\text{ m/s}^2 $$\n\n### Étape 3 : Débit linéique et flux de flottabilité\n\nLe diffuseur répartit le débit total $Q_b$ sur sa longueur $L$. Le débit par mètre de diffuseur est :\n$$ q = \\frac{Q_b}{L} = \\frac{2{,}4}{120} = 0{,}020 \\text{ m}^2\\text{/s} $$\nLe flux de flottabilité par unité de longueur $b$ combine la gravité réduite et ce débit linéique :\n$$ b = g' \\times q = 0{,}210 \\times 0{,}020 = 0{,}0042 \\text{ m}^3\\text{/s}^3 $$\n\n### Étape 4 : Hauteur de piégeage et profondeur effective\n\nLe panache, bien que dense, possède une quantité de mouvement initiale qui le fait monter (ou s'étaler) avant que la stratification du milieu ne le bloque. La hauteur de piégeage $z_t$ est donnée par :\n$$ z_t \\approx 2{,}2\\left(\\frac{b}{N^3}\\right)^{1/3} $$\nAvec $N = 0{,}01 \\text{ s}^{-1}$, on a $N^3 = 10^{-6} \\text{ s}^{-3}$.\n$$ z_t = 2{,}2 \\times \\left(\\frac{0{,}0042}{10^{-6}}\\right)^{1/3} = 2{,}2 \\times (4200)^{1/3} $$\nSachant que $16^3 = 4096$, $(4200)^{1/3} \\approx 16{,}13$.\n$$ z_t \\approx 2{,}2 \\times 16{,}13 \\approx 35{,}5 \\text{ m} $$\n**Point pédagogique crucial :** Le panache s'arrête à 35,5 m au-dessus du diffuseur. Comme le diffuseur est posé par 45 m de fond, le panache reste piégé à environ 9,5 m sous la surface. Il ne faut **jamais** utiliser la profondeur totale $H = 45 \\text{ m}$ dans la suite du calcul, mais la hauteur effective $H_{\\text{eff}} = \\min(H, z_t) = 35 \\text{ m}$ (on arrondit à 35 m pour la suite, cohérent avec le corrigé indicatif). Utiliser 45 m serait une erreur classique conduisant à surestimer la dilution.\n\n### Étape 5 : Calcul de la dilution initiale $S_0$\n\nLa formule de dilution initiale additionne l'effet du courant ambiant (balayage) et l'effet de la flottabilité (entraînement lors de la montée/descente) :\n$$ S_0 \\approx \\alpha\\,\\frac{u\\,H_{\\text{eff}}}{q} + \\beta\\left(\\frac{g'\\,H_{\\text{eff}}^3}{q^2}\\right)^{1/3} $$\n- *Terme de courant :* $0{,}40 \\times \\frac{0{,}12 \\times 35}{0{,}020} = 0{,}40 \\times 210 = 84$\n- *Terme de flottabilité :* $0{,}20 \\times \\left(\\frac{0{,}210 \\times 35^3}{0{,}020^2}\\right)^{1/3} = 0{,}20 \\times \\left(\\frac{0{,}210 \\times 42875}{0{,}0004}\\right)^{1/3} = 0{,}20 \\times \\left(\\frac{9003{,}75}{0{,}0004}\\right)^{1/3} \\approx 0{,}20 \\times (22509375)^{1/3}$\nVérification : $(22509375)^{1/3} \\approx 282{,}35$. Donc $0{,}20 \\times 282{,}35 = 56{,}47 \\approx 56$.\n$$ S_0 \\approx 84 + 56 = 140 $$\nLa saumure est diluée 140 fois à la fin de la zone proche.\n\n### Étape 6 : Excès résiduel en fin de zone proche\n\nL'excès de salinité après dilution initiale est :\n$$ \\Delta S_{\\text{nf}} = \\frac{\\Delta S}{S_0} = \\frac{28{,}5}{140} \\approx 0{,}20 \\text{ g/L} $$\nLa salinité absolue dans le panache dilué est donc $35{,}0 + 0{,}20 = 35{,}20 \\text{ g/L}$. Il ne reste que 0,7 % de l'excès initial.\n\n### Étape 7 : Sensibilité au courant faible\n\nSi le courant tombe à $u = 0{,}04 \\text{ m/s}$ (situation de morte-eau ou d'été) :\n- Le terme de courant devient : $0{,}40 \\times \\frac{0{,}04 \\times 35}{0{,}020} = 0{,}40 \\times 70 = 28$.\n- Le terme de flottabilité reste inchangé à 56 (il ne dépend pas de $u$).\n- La nouvelle dilution est $S_0 \\approx 28 + 56 = 84$.\nLe nouvel excès résiduel est :\n$$ \\Delta S_{\\text{nf}} = \\frac{28{,}5}{84} \\approx 0{,}34 \\text{ g/L} $$\n**Interprétation :** Bien que le rejet reste dilué, l'excès de salinité augmente de 70 % (de 0,20 à 0,34 g/L) alors que le débit de l'usine n'a pas changé. C'est pourquoi les études d'impact doivent toujours dimensionner et vérifier les émissaires sur les **courants faibles** (conditions pénalisantes) et non sur le courant moyen.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "7.7e-4*28.5-2.5e-4*2",
+     "valeur": "0.021445 (≈0.0214)",
+     "ok": null
+    },
+    {
+     "expression": "2.2*(0.0042/0.01^3)^(1/3)",
+     "valeur": "≈35.5",
+     "ok": null
+    },
+    {
+     "expression": "0.4*(0.12*35/0.02)+0.2*((0.21*35^3)/(0.02^2))^(1/3)",
+     "valeur": "≈140",
+     "ok": null
+    },
+    {
+     "expression": "28.5/84",
+     "valeur": "≈0.34",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Salinité maximale au fond marin à une distance donnée",
+   "corrige": "### Étape 1 : Flux de sel en excès total\n\nLe flux massique de sel en excès rejeté par l'usine correspond au débit de saumure multiplié par l'écart de salinité avec le milieu ambiant.\n$$ F = Q_b \\times \\Delta S_{\\text{brine}} $$\nPuisque $1 \\text{ g/L} = 1 \\text{ kg/m}^3$, le produit d'un débit en $\\text{m}^3\\text{/s}$ par une concentration en $\\text{g/L}$ donne directement un flux en $\\text{kg/s}$.\n$$ F = 2{,}4 \\times 28{,}5 = 68{,}4 \\text{ kg/s} $$\n\n### Étape 2 : Flux piégé et excès initial au fond\n\nLe problème stipule qu'une fraction $\\varphi = 0{,}30$ de ce flux de sel sédimente ou est piégée dans le courant de fond.\n$$ F_{\\text{fond}} = \\varphi \\times F = 0{,}30 \\times 68{,}4 = 20{,}52 \\text{ kg/s} $$\nÀ la distance de référence $x_0 = 150 \\text{ m}$, cette couche de fond a une section mouillée $w_0 \\times h_0 = 60 \\times 3 = 180 \\text{ m}^2$. Le débit d'eau ambiant traversant cette section est :\n$$ Q_{\\text{couche}} = u \\times w_0 \\times h_0 = 0{,}12 \\times 180 = 21{,}6 \\text{ m}^3\\text{/s} $$\nL'excès de salinité initial dans cette couche de fond est donc :\n$$ \\Delta S_b(x_0) = \\frac{F_{\\text{fond}}}{Q_{\\text{couche}}} = \\frac{20{,}52}{21{,}6} \\approx 0{,}95 \\text{ g/L} $$\n**Remarque pédagogique :** Cet excès au fond (0,95 g/L) est nettement supérieur à l'excès moyen calculé en fin de zone proche dans l'exercice 1 (0,20 g/L). Ce n'est pas une contradiction : la dilution initiale $S_0$ est une moyenne sur l'ensemble du panache, tandis que la dynamique de densité re-concentre ensuite une partie du sel dans une couche mince au niveau du lit marin.\n\n### Étape 3 : Modélisation de l'excès à $x = 1000 \\text{ m}$\n\nLe modèle simplifié prend en compte l'élargissement de la couche (dilution transversale et verticale) et l'échange vertical avec l'eau sus-jacente (atténuation par diffusion/entraînement) :\n$$ \\Delta S_b(x) = \\Delta S_b(x_0) \\times \\frac{w_0 h_0}{w(x)h(x)} \\times \\exp\\left[-\\frac{v_e\\,(x-x_0)}{u\\,h_0}\\right] $$\nPour $x = 1000 \\text{ m}$, la distance parcourue depuis $x_0$ est $\\Delta x = 1000 - 150 = 850 \\text{ m}$.\n- *Géométrie de la couche :*\n  $w(1000) = 60 + 0{,}04 \\times 850 = 60 + 34 = 94 \\text{ m}$\n  $h(1000) = 3 + 0{,}004 \\times 850 = 3 + 3{,}4 = 6{,}4 \\text{ m}$\n  Section à 1000 m : $w \\times h = 94 \\times 6{,}4 = 601{,}6 \\text{ m}^2$\n- *Facteur de dilution géométrique :*\n  $\\frac{w_0 h_0}{w h} = \\frac{180}{601{,}6} \\approx 0{,}299$\n- *Facteur d'échange vertical (exponentielle) :*\n  L'exposant est $\\frac{v_e \\Delta x}{u h_0} = \\frac{3\\times10^{-4} \\times 850}{0{,}12 \\times 3} = \\frac{0{,}255}{0{,}36} \\approx 0{,}708$\n  Le facteur d'atténuation est $e^{-0{,}708} \\approx 0{,}49$.\n- *Excès final :*\n  $\\Delta S_b(1000) \\approx 0{,}95 \\times 0{,}299 \\times 0{,}49 \\approx 0{,}14 \\text{ g/L}$\nLa salinité absolue au fond à 1000 m est donc d'environ $35{,}0 + 0{,}14 = \\mathbf{35{,}14 \\text{ g/L}}$. Le maximum de salinité se situe bien au lit, et non en surface.\n\n### Étape 4 : Modélisation de l'excès à $x = 500 \\text{ m}$\n\nPour $x = 500 \\text{ m}$, $\\Delta x = 500 - 150 = 350 \\text{ m}$.\n- *Géométrie :*\n  $w(500) = 60 + 0{,}04 \\times 350 = 60 + 14 = 74 \\text{ m}$\n  $h(500) = 3 + 0{,}004 \\times 350 = 3 + 1{,}4 = 4{,}4 \\text{ m}$\n  Section : $74 \\times 4{,}4 = 325{,}6 \\text{ m}^2$\n- *Facteur géométrique :* $\\frac{180}{325{,}6} \\approx 0{,}553$\n- *Exposant :* $\\frac{3\\times10^{-4} \\times 350}{0{,}12 \\times 3} = \\frac{0{,}105}{0{,}36} \\approx 0{,}292$\n  Facteur d'échange : $e^{-0{,}292} \\approx 0{,}747 \\approx 0{,}75$\n- *Excès final :*\n  $\\Delta S_b(500) \\approx 0{,}95 \\times 0{,}553 \\times 0{,}75 \\approx 0{,}39 \\text{ g/L}$\nLa salinité au fond à 500 m est d'environ **35,39 g/L**. On observe une décroissance nette de l'excès entre 500 m et 1000 m.\n\n### Étape 5 : Interprétation et limites\n\nLes valeurs calculées (0,39 g/L à 500 m et 0,14 g/L à 1000 m) sont très inférieures au seuil indicatif de 2 g/L souvent cité pour la limite de la zone de mélange.\nCependant, **ce résultat ne permet pas de conclure à l'innocuité totale du rejet** pour plusieurs raisons :\n1. *Sensibilité aux paramètres :* Si la fraction piégée au fond $\\varphi$ passe de 0,30 à 0,60 (à cause d'un relief sous-marin ou d'une densité plus forte), les excès doublent (0,78 g/L à 500 m).\n2. *Conditions hydrodynamiques :* Si le courant $u$ diminue (morte-eau), le débit de la couche $u w_0 h_0$ chute, ce qui augmente fortement l'excès initial $\\Delta S_b(x_0)$.\n3. *Effets cumulés :* Si un autre émissaire (industriel ou urbain) rejette dans la même baie, les flux s'additionnent.\n4. *Sensibilité écologique :* Le seuil de 2 g/L est un repère réglementaire général. Pour un herbier de posidonies déjà stressé par la température estivale, un excès chronique de 0,5 g/L couplé à une baisse de luminosité peut suffire à déclencher un déclin.\n*Conclusion :* Le calcul de zone lointaine sert à poser les bonnes questions et à identifier les points de surveillance prioritaires, mais il ne remplace pas un suivi environnemental in situ.",
+   "valide": true,
+   "erreurs": "Calculs exacts et cohérents avec le chapitre. Léger abus de langage : le seuil de 2 g/L est qualifié de « réglementaire » alors que le chapitre le range parmi les repères d'enseignement, pas parmi des garanties de conformité.",
+   "controles": [
+    {
+     "expression": "2.4*28.5",
+     "valeur": "68.4",
+     "ok": true,
+     "calcule": "68.4"
+    },
+    {
+     "expression": "0.3*68.4/(0.12*60*3)",
+     "valeur": "0.95",
+     "ok": true,
+     "calcule": "0.95"
+    },
+    {
+     "expression": "0.95*(180/(94*6.4))*exp(-3e-4*850/(0.12*3))",
+     "valeur": "≈0.14",
+     "ok": null
+    },
+    {
+     "expression": "0.95*(180/(74*4.4))*exp(-3e-4*350/(0.12*3))",
+     "valeur": "≈0.39",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

@@ -2,10 +2,10 @@
 
 Rédaction : qwen-3.7-max-thinking · relecture : xiaomi-mimo-2.6 · contrôles numériques : sympy.
 
-- Chapitres traités : 15 / 16
-- Exercices trouvés : 47
-- Corrigés validés et publiés en annexe : 40
-- Contrôles de calcul recalculés : 79 (justes : 79, faux : 0)
+- Chapitres traités : 16 / 16
+- Exercices trouvés : 52
+- Corrigés validés et publiés en annexe : 45
+- Contrôles de calcul recalculés : 91 (justes : 91, faux : 0)
 
 Les corrigés non validés après deux passes ne figurent pas dans l'annexe :
 

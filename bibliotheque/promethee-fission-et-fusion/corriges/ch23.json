@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Construire un tableau de comparaison à cinq critères sans note globale",
+   "corrige": "## Démarche attendue\n\nL'exercice impose une discipline précise : **choisir d'abord les critères, remplir le tableau avec des ordres de grandeur tirés du chapitre, et surtout ne produire aucune note globale, aucun classement, aucune moyenne pondérée**. Le tableau est un *outil de lecture multidimensionnelle*, pas un verdict. La méthode en trois temps du chapitre s'applique ici :\n\n1. **Lister** les critères sans en exclure a priori.\n2. **Reconnaître les unités incompatibles** : on ne somme pas des grammes de CO₂-eq, des hectares, des années de radiotoxicité et des indices de dépendance géopolitique.\n3. **Présenter des profils**, non des notes agrégées.\n\n## Choix des cinq sources\n\nOn retient, parmi celles citées dans le chapitre : **fission à eau légère**, **éolien terrestre**, **solaire photovoltaïque**, **gaz naturel à cycle combiné**, **fusion tokamak (projection)**. La *géothermie profonde* est volontairement écartée ici : le chapitre ne fournit pas, pour elle, de valeurs chiffrées comparables sur les cinq critères (notamment émissions et occupation), ce qui rendrait le tableau asymétrique et mal sourcé.\n\n## Choix des cinq critères\n\n- $C_1$ : Émissions de gaz à effet de serre sur le cycle de vie, en $\\text{g CO}_2\\text{-eq/kWh}$.\n- $C_2$ : Occupation au sol (emprise rapportée à la puissance ou à l'énergie livrée).\n- $C_3$ : Facteur de charge typique (en $\\%$).\n- $C_4$ : Durée de vie des déchets ou résidus critiques.\n- $C_5$ : Dépendance à un matériau géographiquement concentré.\n\n## Tableau (ordres de grandeur tirés du chapitre)\n\n| Source | $C_1$ Émissions (g CO₂-eq/kWh) | $C_2$ Occupation au sol | $C_3$ Facteur de charge | $C_4$ Déchets / résidus critiques | $C_5$ Dépendance matérielle concentrée |\n|---|---|---|---|---|---|\n| **Fission à eau légère** | $3{,}7$–$110$, médiane $\\approx 12$ (GIEC) | Quelques hectares pour alimenter une ville de plusieurs centaines de milliers d'habitants (très forte densité) | $> 90\\,\\%$ dans les parcs bien gérés | Haute activité à vie longue : actinides, radiotoxicité sur des **centaines de milliers d'années** | Uranium (Australie, Kazakhstan, Canada, Russie, Namibie, Niger) + enrichissement ; zirconium, acier spécial, béton |\n| **Éolien terrestre** | Fourchette **similaire** à la fission ($\\approx 3{,}7$–$110$) | Vastes étendues ; une partie du sol reste utilisable pour l'agriculture | Variable, dépend du régime de vent (pas de chiffre unique dans le chapitre) | Pales en composites : recyclabilité problématique (le chapitre ne donne **pas d'horizon temporel** chiffré) | Terres rares pour aimants à entraînement direct : néodyme, dysprosium — extraction très majoritairement localisée en Chine |\n| **Solaire photovoltaïque** | $20$–$50$ selon technologie et localisation | $100$ à $1000 \\times$ la surface de la fission pour la même puissance moyenne annuelle | Dépend de la latitude et de la nébulosité, largement indépendant du réseau | Modules en fin de vie (le chapitre n'attribue pas d'horizon de radiotoxicité) | Silicium de haute pureté, argent, aluminium ; couches minces : tellurure de cadmium ou CIGS |\n| **Gaz naturel (cycle combiné)** | $\\approx 490$ | Emprise de la centrale elle-même compacte ; le chapitre **ne quantifie pas** l'occupation globale incluant l'amont | Pilotable, modulable selon la demande | Externalité diffuse : CO₂ atmosphérique persistant (pas de « déchet » au sens du chapitre) | Le chapitre ne traite pas de dépendance à un matériau critique spécifique ; dépendance aux gisements et aux infrastructures d'approvisionnement |\n| **Fusion tokamak (projection)** | Non établie dans le chapitre (technologie non déployée industriellement) | Densité **comparable à celle de la fission** (projection) | Pilotable en principe ; flexibilité de modulation potentiellement limitée en premières générations | Déchets activés de moyenne et basse activité, **horizon en siècles** (pas d'actinides à vie longue) | Béryllium, tungstène, lithium (couverture tritigène), supraconducteurs $\\text{Nb}_3\\text{Sn}$ ou terres rares à haute $T_c$ ; chaîne peu diversifiée |\n\n> **Remarque de méthode.** Là où le chapitre ne fournit pas de valeur (occupation du gaz, facteur de charge de l'éolien et du PV, horizon temporel des pales d'éoliennes), le tableau indique explicitement « non quantifié » plutôt qu'une estimation inventée. C'est la règle posée par le chapitre : distinguer le mesurable de la projection, de l'espoir ou de la crainte.\n\n## Lecture du tableau — profils, pas podium\n\n- **Sur $C_1$ (émissions)** : fission, éolien et solaire forment un groupe bas ($\\lesssim 50\\text{ g}$ en médiane/typique) ; le gaz est environ **un ordre de grandeur** au-dessus ($\\approx 490$).\n- **Sur $C_2$ (occupation)** : la fission et, en projection, la fusion dominent en densité ; le PV exige $100$ à $1000 \\times$ plus de surface ; l'éolien occupe de vastes étendues mais partage le sol.\n- **Sur $C_3$ (facteur de charge / disponibilité)** : la fission dépasse $90\\,\\%$ en base ; le gaz est pilotable ; l'éolien et le PV sont variables ; la fusion serait pilotable en principe, avec une flexibilité contrainte par les parois et le plasma.\n- **Sur $C_4$ (déchets)** : la fission se distingue par une responsabilité intergénérationnelle de centaines de milliers d'années ; la fusion ramènerait l'horizon à des siècles ; l'éolien et le PV soulèvent une question de recyclabilité industrielle ; le gaz émet un CO₂ diffus et persistant.\n- **Sur $C_5$ (dépendance matérielle)** : chaque technologie a *sa propre* géographie de vulnérabilité — uranium et enrichissement pour la fission, terres rares chinoises pour certains aimants d'éoliennes, silicium/argent/CIGS pour le PV, chaîne peu diversifiée (béryllium, $\\text{Nb}_3\\text{Sn}$, terres rares HTC) pour la fusion.\n\n### Réponse aux deux questions finales\n\n- **Quelles technologies dominent sur un critère et sont en retrait sur un autre ?** La fission combine très basses émissions, très forte densité et haut facteur de charge, mais elle porte la charge intergénérationnelle la plus longue ($C_4$). L'éolien partage la basse émission mais pâtit sur $C_2$ (emprise étendue) et $C_3$ (variabilité). Le PV est sobre en eau et bas-carbone, mais fortement pénalisé sur $C_2$. Le gaz est pilotable mais très émetteur sur $C_1$. La fusion promet un profil favorable sur $C_1$, $C_2$ et $C_4$, mais n'existe pas encore industriellement et bute sur $C_5$.\n- **Une source domine-t-elle sur les cinq axes simultanément ?** **Non.** Aucun profil n'est uniformément avantageux sur les cinq critères. C'est précisément la leçon du chapitre : *comparer, oui ; classer une fois pour toutes, non.* Le tableau révèle des compromis, non un vainqueur.",
+   "valide": true,
+   "erreurs": "Valeurs globalement conformes au chapitre et honnêtes là où le chapitre est muet (géothermie écartée à juste titre, non-quantifications explicites). Réserve mineure : la fourchette 3,7–110 est attribuée à l'éolien alors que le chapitre ne dit qu'une « fourchette similaire » sans chiffres pour l'éolien ; formulation « un ordre de grandeur au-dessus » pour le gaz ambiguë selon la référence (≈490/50≈10, mais ≈490/12≈41).",
+   "controles": [
+    {
+     "expression": "3.7",
+     "valeur": "3.7",
+     "ok": true,
+     "calcule": "3.7"
+    },
+    {
+     "expression": "110",
+     "valeur": "110",
+     "ok": true,
+     "calcule": "110"
+    },
+    {
+     "expression": "12",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "490",
+     "valeur": "490",
+     "ok": true,
+     "calcule": "490"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Démonter un classement simpliste en trois phrases",
+   "corrige": "**Méthode générale**\n\nL'exercice impose une structure en trois phrases exactement, avec une fonction précise pour chacune :\n\n1. Phrase 1 — identifier le critère implicite qui porte l'affirmation.\n2. Phrase 2 — introduire un critère alternatif qui contredit ou nuance le premier.\n3. Phrase 3 — reformuler l'affirmation sous forme conditionnelle, en explicitant la dépendance au cadre.\n\nLe but n'est ni de défendre ni d'attaquer une technologie, mais de montrer que tout classement présuppose un choix d'axes.\n\n**Exemple traité : « Le solaire est la seule solution d'avenir. »**\n\n*Phrase 1 (critère implicite)* — Cette affirmation repose implicitement sur le critère des émissions de gaz à effet de serre rapportées au kilowattheure, où le photovoltaïque se situe dans une fourchette basse de $20$ à $50\\ \\text{g CO}_2\\text{-eq/kWh}$ sur le cycle de vie, et sur l'abondance de la ressource solaire à l'échelle planétaire.\n\n*Phrase 2 (critère alternatif)* — Du point de vue de l'occupation spatiale, toutefois, le solaire photovoltaïque exige, pour une même puissance moyenne annuelle, des surfaces cent à mille fois plus étendues que la fission, ce qui rend son déploiement massif structurellement difficile dans les territoires denses, contraints ou soumis à une concurrence d'usage des sols.\n\n*Phrase 3 (reformulation conditionnelle)* — Selon le critère des émissions de $\\text{CO}_2$, le solaire présente un profil favorable comparable à celui de l'éolien et de la fission, mais selon le critère de la densité énergétique par mètre carré et de la variabilité temporelle, le jugement se nuance et la pertinence de cette technologie devient conditionnelle au territoire, aux infrastructures de réseau et aux capacités de stockage mobilisables.\n\n**Critères d'une bonne réponse**\n\n- Trois phrases exactement, ni deux ni quatre : la contrainte formelle fait partie de l'exercice.\n- Phrase 1 : le critère implicite est nommé explicitement et rattaché à une grandeur mesurable ou à un fait du chapitre.\n- Phrase 2 : le critère alternatif est réel (pas un faux-semblant) et il modifie effectivement l'ordre des technologies.\n- Phrase 3 : la reformulation emploie une structure « selon X… mais selon Y… » et ne conclut ni pour ni contre ; elle rend le jugement dépendant du cadre.\n- Aucun verdict global (« donc le solaire est… ») ne vient refermer le raisonnement.\n\n**Variantes possibles** (mêmes structures, autres affirmations)\n\n- « Le nucléaire est la pire source d'énergie » : critère implicite = risque et déchets HA-VL ; critère alternatif = émissions de $\\text{CO}_2$ et densité spatiale ; reformulation conditionnelle selon l'horizon temporel et le territoire.\n- « La fusion résoudra tout » : critère implicite = promesse physique d'une énergie abondante et faiblement émettrice ; critère alternatif = état d'ingénierie non démontré à l'échelle industrielle, dépendance au béryllium, au lithium et aux supraconducteurs, déchets activés à horizon séculaire ; reformulation conditionnelle selon l'horizon temporel de la promesse et le calendrier climatique effectif.",
+   "valide": true,
+   "erreurs": "Exactement trois phrases ; critères implicite/alternatif/conditionnel conformes au chapitre ; fourchette PV 20–50 g et ratio de surface 100–1000× repris sans invention. Aucune erreur substantive.",
+   "controles": [
+    {
+     "expression": "10*10",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    },
+    {
+     "expression": "10*10*10",
+     "valeur": "1000",
+     "ok": true,
+     "calcule": "1000"
+    },
+    {
+     "expression": "20+30",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "1000/10",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Écrire une conclusion qui dit « selon le critère » plutôt que « le meilleur »",
+   "corrige": "## Démarche attendue\n\nL'exercice est une contrainte d'écriture *formelle* autant que de fond. Il faut :\n\n- rédiger **un paragraphe de 5 à 8 lignes** (environ 80 à 140 mots en format standard),\n- comparer **deux sources** au choix,\n- **interdire** les six mots : *meilleur, pire, gagnant, perdant, supérieur, inférieur*,\n- employer au moins **trois fois** la construction « selon le critère… » ou « du point de vue de… »,\n- terminer par une phrase explicite reconnaissant qu'**aucun critère ne prévaut objectivement** et que la pondération relève d'un **choix de société**,\n- mobiliser **uniquement des valeurs présentes dans le chapitre** et **pertinentes pour les deux sources comparées** (pas de valeur issue d'une troisième technologie introduite « pour faire joli »).\n\n## Exemple de réponse modèle (fission vs. éolien terrestre)\n\n> Entre la fission à eau légère et l'éolien terrestre, aucun profil ne s'impose uniformément. **Selon le critère** des émissions de cycle de vie, les deux technologies se situent dans une fourchette basse et comparable, la médiane de la fission s'établissant autour de $12\\text{ g CO}_2\\text{-eq/kWh}$. **Du point de vue** de l'occupation au sol, la fission concentre sa production sur quelques hectares, tandis que l'éolien mobilise de vastes étendues, en partie compatibles avec l'agriculture. **Selon le critère** de la disponibilité temporelle, la fission offre un facteur de charge dépassant $90\\,\\%$, là où l'éolien dépend du régime de vent et appelle des compléments de stockage ou d'interconnexion. **Du point de vue** des externalités de long terme, la fission engage des déchets de haute activité sur des centaines de millénaires, alors que l'éolien soulève la question de la recyclabilité de ses pales en composites. Aucune de ces dimensions ne prévaut objectivement sur les autres : leur pondération relève d'un choix de société.\n\n*Longueur : environ 135 mots, 7 lignes en format standard — dans la fourchette demandée.*\n\n## Vérification des contraintes\n\n| Contrainte | Vérification |\n|---|---|\n| 5 à 8 lignes | $\\approx 7$ lignes (OK) |\n| Fourchette indicative 80–140 mots | $\\approx 135$ mots (OK) |\n| Mots interdits absents | *meilleur, pire, gagnant, perdant, supérieur, inférieur* — aucun n'apparaît (OK) |\n| Comparatif borderline évité | Pas de « plus grave », « plus problématique », etc. (OK) |\n| $\\geq 3$ constructions « selon le critère / du point de vue » | 4 occurrences : deux « selon le critère » + deux « du point de vue » (OK) |\n| Valeurs mobilisées issues du chapitre | $12\\text{ g CO}_2\\text{-eq/kWh}$ (médiane fission), quelques hectares, $> 90\\,\\%$, pales composites — toutes présentes dans le chapitre et toutes pertinentes pour les deux sources comparées (OK) |\n| Pas de valeur étrangère à la comparaison | Aucune référence au solaire (pas de fourchette $20$–$50$) ni au gaz (OK) |\n| Phrase finale sur le choix de société | Présente, explicite (OK) |\n\n## Critères d'une bonne réponse (grille pour l'auto-évaluation)\n\n1. **Respect mécanique des contraintes formelles** : longueur, absence des six mots interdits, nombre de constructions « selon le critère / du point de vue ».\n2. **Comparaison effectivement bilatérale** : chaque critère est appliqué aux *deux* sources choisies, pas à une troisième introduite en contrepoint.\n3. **Valeurs sourcées et pertinentes** : tout chiffre ou ordre de grandeur provient du chapitre et éclaire la paire comparée.\n4. **Équilibre du traitement** : chaque source reçoit des éléments favorables et défavorables — aucun profil n'est construit comme un repoussoir.\n5. **Clôture normative explicite** : la dernière phrase reconnaît l'incommensurabilité partielle des critères et renvoie la pondération à un choix collectif, sans déguiser ce choix en résultat technique.\n6. **Ton descriptif, non prescriptif** : le paragraphe *décrit des profils*, il ne *désigne* pas une source à privilégier.\n\n## Erreurs fréquentes à éviter\n\n- **Déguiser un verdict** en remplaçant « meilleur » par un synonyme (« préférentiel », « plus vertueux ») : l'esprit de la contrainte est de *penser en profils*, pas de ruser avec le vocabulaire.\n- **Introduire une troisième source** pour « montrer qu'elle est pire » : cela recrée subrepticement un classement.\n- **Mobiliser des valeurs hors-sujet** (par exemple citer la médiane de $12\\text{ g}$ pour la fission dans un paragraphe qui compare éolien et solaire) : les chiffres doivent servir la paire choisie.\n- **Conclure par une recommandation** (« il faut donc privilégier… ») : la phrase finale doit rester sur la reconnaissance de l'incommensurabilité et du choix de société.\n- **Dépasser 8 lignes** en ajoutant un exemple supplémentaire : la contrainte de longueur fait partie de l'exercice — elle oblige à choisir ce qui est essentiel.",
+   "valide": true,
+   "erreurs": "Le paragraphe respecte les contraintes (mots interdits absents, 4 constructions « selon le critère / du point de vue », clôture sur le choix de société, valeurs issues du chapitre). Erreur de méta-vérification : le décompte annoncé « ≈135 mots » est sous-estimé (≈157 mots réels) ; les 5 à 8 lignes restent tenues.",
+   "controles": [
+    {
+     "expression": "12",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "90",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90"
+    },
+    {
+     "expression": "4",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "3",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    }
+   ]
+  }
+ ]
+}

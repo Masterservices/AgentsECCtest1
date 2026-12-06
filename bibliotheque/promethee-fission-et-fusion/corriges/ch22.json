@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "La tyrannie du taux",
+   "corrige": "## Corrigé détaillé — Exercice 1 : La tyrannie du taux\n\n### 1. Rappel des données et de la structure du problème\n\nOn compare deux scénarios sur $n = 40$ ans, avec une production identique $P = 8\\ \\text{TWh/an}$ :\n\n| | Scénario A (Nucléaire) | Scénario B (Gaz) |\n|---|---|---|\n| CAPEX ($t=0$) | $I_A = 6\\ \\text{G€}$ | $I_B = 1\\ \\text{G€}$ |\n| Coûts annuels (OPEX + combustible) | $C_A = 50\\ \\text{M€/an}$ | $C_B = 400\\ \\text{M€/an}$ |\n| Production annuelle | $P = 8\\ \\text{TWh/an}$ | $P = 8\\ \\text{TWh/an}$ |\n\nLe LCOE s'écrit :\n\n$$\\text{LCOE} = \\frac{I + \\displaystyle\\sum_{t=1}^{n} \\frac{C}{(1+r)^t}}{\\displaystyle\\sum_{t=1}^{n} \\frac{P}{(1+r)^t}}$$\n\nPuisque la production $P$ est constante et identique dans les deux scénarios, le dénominateur est strictement le même. **Comparer les LCOE revient donc à comparer les numérateurs** (la valeur actuelle des coûts totaux).\n\n### 2. Outil mathématique : le facteur de somme actualisée\n\nPour un flux annuel constant $C$ sur $n$ années, la valeur actuelle s'écrit :\n\n$$\\text{VA}(C, r, n) = C \\times S(r, n) \\quad \\text{avec} \\quad S(r, n) = \\sum_{t=1}^{n} \\frac{1}{(1+r)^t} = \\frac{1 - (1+r)^{-n}}{r}$$\n\nCalculons $S$ pour les deux taux étudiés :\n\n- À $r = 3\\ \\%$ sur $n = 40$ ans :\n$$S(3\\%, 40) = \\frac{1 - 1{,}03^{-40}}{0{,}03} = \\frac{1 - 0{,}3066}{0{,}03} \\approx 23{,}11$$\n\n- À $r = 10\\ \\%$ sur $n = 40$ ans :\n$$S(10\\%, 40) = \\frac{1 - 1{,}10^{-40}}{0{,}10} = \\frac{1 - 0{,}0221}{0{,}10} \\approx 9{,}78$$\n\n**Constat clé** : quand $r$ passe de 3 % à 10 %, le facteur de somme est divisé par environ $2{,}36$. Les flux futurs « fondent » massivement en valeur actuelle.\n\n### 3. Valeur actuelle des coûts totaux dans chaque scénario\n\n**Scénario A (Nucléaire)** :\n\n| Taux | CAPEX | VA des coûts annuels ($50 \\times S$) | Total actualisé |\n|---|---|---|---|\n| $r = 3\\ \\%$ | $6{,}00\\ \\text{G€}$ | $50 \\times 23{,}11 = 1155\\ \\text{M€} \\approx 1{,}16\\ \\text{G€}$ | $7{,}16\\ \\text{G€}$ |\n| $r = 10\\ \\%$ | $6{,}00\\ \\text{G€}$ | $50 \\times 9{,}78 = 489\\ \\text{M€} \\approx 0{,}49\\ \\text{G€}$ | $6{,}49\\ \\text{G€}$ |\n\n**Scénario B (Gaz)** :\n\n| Taux | CAPEX | VA des coûts annuels ($400 \\times S$) | Total actualisé |\n|---|---|---|---|\n| $r = 3\\ \\%$ | $1{,}00\\ \\text{G€}$ | $400 \\times 23{,}11 = 9244\\ \\text{M€} \\approx 9{,}24\\ \\text{G€}$ | $10{,}24\\ \\text{G€}$ |\n| $r = 10\\ \\%$ | $1{,}00\\ \\text{G€}$ | $400 \\times 9{,}78 = 3912\\ \\text{M€} \\approx 3{,}91\\ \\text{G€}$ | $4{,}91\\ \\text{G€}$ |\n\n### 4. Comparaison des compétitivités relatives\n\nRatio des coûts actualisés $\\dfrac{\\text{Total}_A}{\\text{Total}_B}$ (puisque les dénominateurs de production sont identiques, ce ratio est aussi le ratio des LCOE) :\n\n- À $r = 3\\ \\%$ : $\\quad \\dfrac{7{,}16}{10{,}24} \\approx 0{,}70$ — le nucléaire est environ **30 % moins cher** que le gaz.\n- À $r = 10\\ \\%$ : $\\quad \\dfrac{6{,}49}{4{,}91} \\approx 1{,}32$ — le nucléaire devient environ **32 % plus cher** que le gaz.\n\n**La compétitivité relative s'est donc inversée** lorsque le taux est passé de 3 % à 10 %.\n\n### 5. Explication qualitative et structurelle (réponse à la première question)\n\nLe chapitre 22 distingue deux « profils de coût » :\n\n- **Le nucléaire a un profil tourné vers le passé** : l'essentiel de la dépense (le CAPEX de $6\\ \\text{G€}$) est concentré au temps $t = 0$, avant toute production. Ce CAPEX n'est **pas actualisé** puisqu'il est déjà en valeur présente : il ne dépend pas de $r$. Seuls les coûts annuels modestes ($50\\ \\text{M€/an}$) subissent l'actualisation, mais ils pèsent peu dans le total.\n\n- **Le gaz a un profil tourné vers l'avenir** : le CAPEX est faible ($1\\ \\text{G€}$), mais les coûts annuels sont massifs ($400\\ \\text{M€/an}$) et s'étalent sur 40 ans. Ce sont ces flux futurs qui dominent le coût total, et ce sont eux qui subissent de plein fouet l'actualisation.\n\n**Conséquence structurelle** : lorsque $r$ augmente, la fonction exponentielle au dénominateur $(1+r)^t$ écrase les flux lointains. Le scénario B, dont la masse financière est projetée dans le futur, voit sa valeur actuelle **chuter bien plus vite** que celle du scénario A. Mathématiquement, un taux élevé agit comme un « trou noir comptable » (expression du chapitre) qui aspire la valeur du futur, et ce trou noir profite structurellement aux technologies à CAPEX faible et coûts récurrents élevés.\n\nEn résumé : un taux d'actualisation élevé **pénalise structurellement les technologies à fort investissement initial et longue durée de vie**, et **favorise les technologies à faible CAPEX et coûts de flux élevés**, indépendamment de toute considération physique ou technique.\n\n### 6. La vulnérabilité cachée du scénario B (réponse à la seconde question)\n\nLe paramètre économique que le scénario B expose à une vulnérabilité extrême, et que le LCOE statique ne capture pas, est **le prix du combustible fossile (le gaz) et sa volatilité sur les marchés de commodités**.\n\n**Justification à partir des données de l'exercice** :\n\nLes coûts annuels du scénario B s'élèvent à $400\\ \\text{M€/an}$ (OPEX + combustible). Comme le souligne la section « L'anatomie de la facture » du chapitre 22, *« pour le gaz ou le charbon, le combustible représente 60 à 80 % du coût actualisé »*. Dans notre exercice, la part combustible domine donc très largement les $400\\ \\text{M€/an}$, soit typiquement de l'ordre de $240$ à $320\\ \\text{M€/an}$ selon la clé de répartition.\n\n**Pourquoi le LCOE statique est aveugle à ce risque** :\n\n1. **Le LCOE est calculé avec un prix du gaz figé** (un prix moyen supposé constant sur 40 ans). Or, le prix du gaz sur les marchés internationaux peut varier d'un facteur 5 à 10 en quelques années (crises géopolitiques, tensions sur les gazoducs, conflits). Le LCOE publié ne reflète qu'une espérance, pas une trajectoire réelle.\n\n2. **La facture électrique devient le reflet direct des soubresauts des marchés de commodités** (formulation du chapitre). Un doublement du prix du gaz alourdit massivement et immédiatement le coût réel du MWh gazier, alors qu'un doublement du prix de l'uranium n'affecterait qu'à la marge le LCOE nucléaire, du fait de la densité énergétique exceptionnelle du combustible nucléaire mentionnée dans le chapitre.\n\n3. **L'exposition géopolitique** : la dépendance au gaz expose le système électrique aux ruptures d'approvisionnement, aux sanctions, aux chantages sur les infrastructures de transport. Aucune de ces dimensions n'apparaît dans un LCOE calculé en univers certain.\n\n**Conclusion de l'exercice** : le LCOE statique, calculé à taux d'actualisation et prix du combustible figés, donne une illusion de parité ou de supériorité du gaz lorsque le capital est cher. Mais il occulte deux vulnérabilités majeures : (i) la sensibilité du résultat au choix conventionnel du taux $r$, qui reflète une préférence pour le présent plutôt qu'une propriété physique de la technologie ; (ii) l'exposition extrême du coût final à la volatilité du prix du combustible, que le chapitre identifie comme une faiblesse structurelle des technologies fossiles par rapport au nucléaire.",
+   "valide": false,
+   "erreurs": "Calculs numériques tous exacts ; raisonnement qualitatif (profil de coût A vs B, effet du taux, CAPEX non actualisé à t=0) cohérent avec le chapitre ; pédagogie excellente. Erreurs : (1) mesures présentées comme issues du chapitre mais absentes de l'extrait fourni — citation « le combustible représente 60 à 80 % du coût actualisé » et « soubresauts des marchés de commodités (formulation du chapitre) » alors que l'extrait s'arrête avant la section « L'anatomie de la facture » ; (2) « facteur 5 à 10 » de volatilité du prix du gaz avancé comme fait sans source dans le chapitre ; (3) déclinaison 240–320 M€/an dépendant de cette part non vérifiée.",
+   "controles": [
+    {
+     "expression": "(1-1.03^(-40))/0.03",
+     "valeur": "23.11",
+     "ok": true,
+     "calcule": "23.1148"
+    },
+    {
+     "expression": "(1-1.1^(-40))/0.1",
+     "valeur": "9.78",
+     "ok": true,
+     "calcule": "9.77905"
+    },
+    {
+     "expression": "400*23.11",
+     "valeur": "9244",
+     "ok": true,
+     "calcule": "9244"
+    },
+    {
+     "expression": "6.49/4.91",
+     "valeur": "1.32",
+     "ok": true,
+     "calcule": "1.32179"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "L'art du scepticisme face aux communiqués de presse",
+   "corrige": "## Corrigé détaillé\n\nL'affirmation compare deux LCOE ($35\\ \\text{€/MWh}$ solaire vs $55\\ \\text{€/MWh}$ nucléaire « historique ») pour en tirer une conclusion systémique (« la transition est gagnée »). Cette comparaison est méthodologiquement **invalide** pour planifier un réseau fiable en hiver, car au moins quatre hypothèses critiques sont cachées ou absentes.\n\n---\n\n### Hypothèse cachée n°1 — La valeur temporelle de l'électron est ignorée\n\nLe LCOE traite **tous les électrons comme parfaitement interchangeables**, indépendamment du moment où ils sont injectés sur le réseau (cf. chapitre : « le défaut fondamental du LCOE »).\n\n- Le solaire produit massivement **en milieu de journée et en été**, précisément quand la demande peut être faible → valeur systémique faible, voire prix spot négatifs.\n- Le nucléaire (et l'hydraulique de lac) fournit de la puissance **pilotable lors du pic de 19 h en hiver**, moment où la survie du réseau se joue.\n\n**Ce qui manque** : la **valeur capacitaire** de l'électron hivernal et la capacité à couvrir le pic de demande.\n\n---\n\n### Hypothèse cachée n°2 — Les coûts systémiques d'intégration sont exclus\n\nUn parc solaire massif impose au système des coûts non inclus dans le LCOE de $35\\ \\text{€/MWh}$ :\n\n- **Back-up gaz** indispensable quand le soleil ne brille pas (plusieurs jours d'affilée en hiver, phénomène d'*anticyclones hivernaux*).\n- **Renforcement des réseaux** de transport et de distribution pour absorber une production décentralisée et intermittente.\n- **Stockage intersaisonnier** (batteries, STEP, hydrogène) pour lisser la variabilité, aujourd'hui coûteux et limité.\n\n**Ce qui manque** : le **coût système complet** (LCOE + intégration + back-up + réseau), seul pertinent pour un gestionnaire de réseau.\n\n---\n\n### Hypothèse cachée n°3 — La durée de vie retenue est ambiguë et potentiellement asymétrique\n\nLe LCOE est extrêmement sensible à la durée d'amortissement (chapitre, section « L'épreuve de la sensibilité »).\n\n- Pour le solaire, la durée de vie typique est de **25 à 30 ans** (dégradation des modules, onduleurs à remplacer).\n- Pour le « nucléaire historique » mentionné, l'amortissement a souvent été réalisé sur **40 ans**, et les programmes de « grand carénage » permettent de prolonger à **60 voire 80 ans**.\n- Un réacteur dont le CAPEX est déjà amorti produit une électricité à **coût marginal très bas** (actif « vache à lait » du système), ce qui rend le $55\\ \\text{€/MWh}$ potentiellement très conservateur.\n\n**Ce qui manque** : la **durée de vie exacte** utilisée pour chaque technologie et la prise en compte des prolongations.\n\n---\n\n### Hypothèse cachée n°4 — Le coût du capital ($r$) n'est pas précisé\n\nLe taux d'actualisation est la variable **la plus explosive** du LCOE. Un lobby a intérêt à :\n\n- Calculer le LCOE solaire avec un **taux bas** (3–4 %), favorable aux technologies à CAPEX initial.\n- Calculer le LCOE nucléaire avec un **taux élevé** (8–10 %), pénalisant les projets à construction longue.\n\nComparer $35$ et $55\\ \\text{€/MWh}$ sans connaître les $r$ respectifs revient à comparer des masses mesurées avec des balances différentes.\n\n**Ce qui manque** : le **WACC** (coût moyen pondéré du capital) utilisé pour chaque technologie, et s'il reflète un financement public garanti ou un financement de marché.\n\n---\n\n### Réponse synthétique (à retenir)\n\nLes quatre hypothèses manquantes sont :\n1. **Valeur temporelle** de l'électron (solaire jour/été vs pic hivernal).\n2. **Coûts systémiques** d'intégration (back-up, réseau, stockage).\n3. **Durée de vie** retenue pour chaque technologie.\n4. **Taux d'actualisation** ($r$) appliqué à chaque LCOE.\n\nTant que ces quatre paramètres ne sont pas **explicités et harmonisés**, la comparaison $35$ vs $55\\ \\text{€/MWh}$ est une **illusion d'optique comptable** (expression du chapitre) impropre à fonder une politique énergétique.",
+   "valide": true,
+   "erreurs": "Les quatre hypothèses (valeur temporelle, coûts systémiques, durée de vie, taux d'actualisation) sont conformes aux attentes de l'énoncé et, pour trois d'entre elles, explicitement étayées par l'extrait (électrons interchangeables, coûts d'intégration/back-up/réseau, rôle explosif de r). Référence à une section « L'épreuve de la sensibilité » non incluse dans l'extrait fourni, mais sans impact sur la validité du raisonnement. Aucune mesure de fait inventée : 35/55 €/MWh et les taux 3–4 % / 8–10 % sont présentés comme hypothèses d'exemple, non comme données de référence.",
+   "controles": [
+    {
+     "expression": "55-35",
+     "valeur": "20",
+     "ok": true,
+     "calcule": "20"
+    },
+    {
+     "expression": "35/55*100",
+     "valeur": "63.6",
+     "ok": true,
+     "calcule": "63.6364"
+    },
+    {
+     "expression": "8-3",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "10-4",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "La mise en garde",
+   "corrige": "## Corrigé détaillé\n\n### Nature de l'exercice\n\nExercice ouvert de rédaction : il s'agit de produire une **mise en garde méthodologique** d'environ **150 mots**, adressée à un décideur politique, sur les limites du LCOE comme critère unique d'investissement public. Une bonne réponse doit être :\n\n- **Directe et hiérarchique** (un décideur lit vite).\n- **Techniquement juste** sans jargon excessif.\n- **Centrée sur les risques pour la résilience du système électrique** (pas seulement sur la critique académique du LCOE).\n- **Conclusive** : elle doit proposer une alternative ou une condition, pas seulement alerter.\n\n---\n\n### Exemple de réponse modèle (~150 mots)\n\n> Monsieur le Ministre,\n>\n> Orienter exclusivement les investissements publics vers les technologies à plus bas LCOE expose le système électrique national à trois risques majeurs.\n>\n> Premièrement, le LCOE **ignore la valeur temporelle de l'électron** : un mégawattheure solaire produit en été à midi n'a pas la même utilité systémique qu'un mégawattheure pilotable lors du pic hivernal de 19 heures. Piloter au LCOE, c'est optimiser un système qui n'existe pas.\n>\n> Deuxièmement, le LCOE **exclut les coûts d'intégration** : back-up gaz, renforcement des réseaux, stockage intersaisonnier. Ces coûts, supportés par la collectivité, peuvent inverser le classement apparent des technologies.\n>\n> Troisièmement, le LCOE est **ultra-sensible au taux d'actualisation** et à la durée de vie retenue — paramètres conventionnels, non physiques, aisément manipulables.\n>\n> Je recommande de subordonner tout investissement public à une **analyse systémique** (valeur capacitaire, résilience hivernale, indépendance en combustible, sûreté), et non au seul LCOE.\n\n---\n\n### Critères d'évaluation d'une bonne réponse\n\n| Critère | Exigence |\n|---|---|\n| **Longueur** | $150 \\pm 20$ mots (ni télégraphique, ni dissertation). |\n| **Structure** | Au moins 2 à 3 limites distinctes, clairement identifiées. |\n| **Contenu technique** | Mention de la valeur temporelle de l'électron, des coûts systémiques, et de la sensibilité à $r$ (au moins deux sur trois). |\n| **Ton** | Adapté à un décideur : ferme, clair, non polémique. |\n| **Ouverture** | Propose une alternative (analyse systémique, critères multiples) — une mise en garde purement négative est insuffisante. |\n| **Cohérence avec le chapitre** | Réemploi des notions clés : LCOE, actualisation, valeur capacitaire, coûts d'intégration, résilience. |\n\n---\n\n### Erreurs fréquentes à éviter\n\n- **Hors sujet** : partir sur une critique politique ou idéologique du solaire/éolien au lieu d'une critique méthodologique de l'indicateur.\n- **Oubli de la dimension résilience** : le ministre doit comprendre que le risque est un **black-out hivernal**, pas seulement une mauvaise allocation budgétaire.\n- **Absence de proposition** : une mise en garde sans alternative laisse le décideur sans outil de substitution.\n- **Jargon excessif** : utiliser « WACC », « FOAK/NOAK » ou « coût marginal » sans les expliciter perd le lecteur non spécialiste.",
+   "valide": true,
+   "erreurs": "Aucune erreur. La réponse modèle (~150 mots) est fidèle au chapitre : valeur temporelle de l'électron, coûts d'intégration exclus, sensibilité à r et à la durée de vie, résilience/black-out hivernal, ouverture constructive avec alternative. Ton et structure adaptés au cahier des charges. Aucune mesure quantitative inventée dans la réponse.",
+   "controles": [
+    {
+     "expression": "150-20",
+     "valeur": "130",
+     "ok": true,
+     "calcule": "130"
+    },
+    {
+     "expression": "150+20",
+     "valeur": "170",
+     "ok": true,
+     "calcule": "170"
+    },
+    {
+     "expression": "3*50",
+     "valeur": "150",
+     "ok": true,
+     "calcule": "150"
+    },
+    {
+     "expression": "19-0",
+     "valeur": "19",
+     "ok": true,
+     "calcule": "19"
+    }
+   ]
+  }
+ ]
+}
