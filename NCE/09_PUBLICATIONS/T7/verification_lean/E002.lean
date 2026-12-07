@@ -34,23 +34,21 @@ theorem enonce {ι : Type*} [Fintype ι] [DecidableEq ι] {m : Type*} [Fintype m
     ∀ a ∈ D, layer_eval V b a = layer_eval_reduced V b j c a := by
   intro a ha
   funext k
-  have h_preact : (∑ i : ι, V k i * a i) + b k =
+  have hj : a j = c := h_const a ha
+  -- Décomposition de la somme sur univ en le terme d'indice j et le reste.
+  -- On prouve l'égalité par symétrie pour éviter que `rw` ne réécrive
+  -- `Finset.univ` simultanément des deux côtés.
+  have hsplit : (∑ i : ι, V k i * a i) =
+      V k j * a j + ∑ i ∈ (Finset.univ : Finset ι).erase j, V k i * a i := by
+    apply Eq.symm
+    rw [← Finset.sum_insert (Finset.not_mem_erase j (Finset.univ : Finset ι))]
+    rw [Finset.insert_erase (Finset.mem_univ j)]
+  -- Les deux pré-activations sont égales : transfert de V k j * c dans le biais.
+  have hpre : (∑ i : ι, V k i * a i) + b k =
       (∑ i ∈ (Finset.univ : Finset ι).erase j, V k i * a i) + (b k + V k j * c) := by
-    have h_eq : (Finset.univ : Finset ι) = insert j ((Finset.univ : Finset ι).erase j) := by
-      ext i; by_cases h : i = j <;> simp [h]
-    have h_split : (∑ i : ι, V k i * a i) =
-        V k j * a j + ∑ i ∈ (Finset.univ : Finset ι).erase j, V k i * a i := by
-      rw [h_eq]
-      rw [Finset.sum_insert (Finset.not_mem_erase j (Finset.univ : Finset ι))]
-    calc
-      (∑ i : ι, V k i * a i) + b k
-      = (V k j * a j + ∑ i ∈ (Finset.univ : Finset ι).erase j, V k i * a i) + b k := by
-          rw [h_split]
-      _ = (V k j * c + ∑ i ∈ (Finset.univ : Finset ι).erase j, V k i * a i) + b k := by
-          rw [h_const a ha]
-      _ = (∑ i ∈ (Finset.univ : Finset ι).erase j, V k i * a i) + (b k + V k j * c) := by
-          abel
-  simp only [layer_eval, layer_eval_reduced]
-  rw [h_preact]
-
-end
+    rw [hsplit, hj]
+    ring
+  -- Conclusion par réécriture de la pré-activation sous la fonction d'activation.
+  show step ((∑ i : ι, V k i * a i) + b k) =
+    step ((∑ i ∈ (Finset.univ : Finset ι).erase j, V k i * a i) + (b k + V k j * c))
+  rw [hpre]

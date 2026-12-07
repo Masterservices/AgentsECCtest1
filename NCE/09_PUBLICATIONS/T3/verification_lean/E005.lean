@@ -1,6 +1,6 @@
 import Mathlib
 
-def Var := ℕ
+abbrev Var := ℕ
 
 inductive Circuit : Type where
   | var : Var → Circuit
@@ -45,23 +45,27 @@ def tseitin_aux : Circuit → Var → TseitinResult
   | .not c₁, nv =>
     let r₁ := tseitin_aux c₁ nv
     let y := r₁.next_var
-    ⟨r₁.cnf ++ [[.neg y, .neg r₁.output_var], [.pos y, .pos r₁.output_var]], y, y + 1⟩
+    let new_clauses : CNF := [[.neg y, .neg r₁.output_var], [.pos y, .pos r₁.output_var]]
+    ⟨r₁.cnf ++ new_clauses, y, y + 1⟩
   | .and c₁ c₂, nv =>
     let r₁ := tseitin_aux c₁ nv
     let r₂ := tseitin_aux c₂ r₁.next_var
     let y := r₂.next_var
-    ⟨r₁.cnf ++ r₂.cnf ++ [[.neg y, .pos r₁.output_var], [.neg y, .pos r₂.output_var],
-       [.pos y, .neg r₁.output_var, .neg r₂.output_var]], y, y + 1⟩
+    let new_clauses : CNF := [[.neg y, .pos r₁.output_var], [.neg y, .pos r₂.output_var],
+       [.pos y, .neg r₁.output_var, .neg r₂.output_var]]
+    ⟨r₁.cnf ++ r₂.cnf ++ new_clauses, y, y + 1⟩
   | .or c₁ c₂, nv =>
     let r₁ := tseitin_aux c₁ nv
     let r₂ := tseitin_aux c₂ r₁.next_var
     let y := r₂.next_var
-    ⟨r₁.cnf ++ r₂.cnf ++ [[.neg y, .pos r₁.output_var, .pos r₂.output_var],
-       [.pos y, .neg r₁.output_var], [.pos y, .neg r₂.output_var]], y, y + 1⟩
+    let new_clauses : CNF := [[.neg y, .pos r₁.output_var, .pos r₂.output_var],
+       [.pos y, .neg r₁.output_var], [.pos y, .neg r₂.output_var]]
+    ⟨r₁.cnf ++ r₂.cnf ++ new_clauses, y, y + 1⟩
 
 def tseitin_transform (c : Circuit) (nv : Var) : CNF × Var :=
   let r := tseitin_aux c nv
-  (r.cnf ++ [[.pos r.output_var]], r.output_var)
+  let unit_clause : CNF := [[.pos r.output_var]]
+  (r.cnf ++ unit_clause, r.output_var)
 
 def restrict_to_inputs (σ : Assignment) (n : Nat) : Assignment :=
   fun x => if x < n then σ x else false
@@ -72,147 +76,210 @@ def all_vars_lt : Circuit → Nat → Prop
   | .and c₁ c₂, n => all_vars_lt c₁ n ∧ all_vars_lt c₂ n
   | .or c₁ c₂, n => all_vars_lt c₁ n ∧ all_vars_lt c₂ n
 
+-- ======== Lemmes auxiliaires ========
+
+lemma eval_cnf_append {Φ₁ Φ₂ : CNF} {M : Assignment} :
+    eval_cnf (Φ₁ ++ Φ₂) M = true ↔ eval_cnf Φ₁ M = true ∧ eval_cnf Φ₂ M = true := by
+  simp only [eval_cnf, List.all_eq_true, List.mem_append]
+  constructor
+  · intro h; constructor <;> intro cl hcl
+    · exact h cl (Or.inl hcl)
+    · exact h cl (Or.inr hcl)
+  · rintro ⟨h₁, h₂⟩ cl (hcl | hcl)
+    · exact h₁ cl hcl
+    · exact h₂ cl hcl
+
 lemma eval_cnf_append_left {Φ₁ Φ₂ : CNF} {M : Assignment}
-  (h : eval_cnf (Φ₁ ++ Φ₂) M = true) : eval_cnf Φ₁ M = true := by
-  simp only [eval_cnf, List.all_eq_true] at h ⊢
-  intro cl hcl
-  exact h cl (Or.inl hcl)
+    (h : eval_cnf (Φ₁ ++ Φ₂) M = true) : eval_cnf Φ₁ M = true :=
+  (eval_cnf_append.mp h).1
 
 lemma eval_cnf_append_right {Φ₁ Φ₂ : CNF} {M : Assignment}
-  (h : eval_cnf (Φ₁ ++ Φ₂) M = true) : eval_cnf Φ₂ M = true := by
-  simp only [eval_cnf, List.all_eq_true] at h ⊢
-  intro cl hcl
-  exact h cl (Or.inr hcl)
+    (h : eval_cnf (Φ₁ ++ Φ₂) M = true) : eval_cnf Φ₂ M = true :=
+  (eval_cnf_append.mp h).2
 
-lemma not_gate_correct (y a : Var) (M : Assignment)
-  (h1 : eval_clause [.neg y, .neg a] M = true)
-  (h2 : eval_clause [.pos y, .pos a] M = true) :
-  M y = !M a := by
-  unfold eval_clause eval_literal at h1 h2
-  simp only [List.any, Bool.or_false] at h1 h2
-  cases hy : M y <;> cases ha : M a <;>
-    simp [hy, ha] at h1 h2 ⊢
+lemma all_vars_lt_mono {c : Circuit} {n m : Nat}
+    (h : all_vars_lt c n) (hle : n ≤ m) : all_vars_lt c m := by
+  induction c generalizing n m with
+  | var x => exact Nat.lt_of_lt_of_le h hle
+  | not c ih => exact ih h hle
+  | and c₁ c₂ ih₁ ih₂ => exact ⟨ih₁ h.1 hle, ih₂ h.2 hle⟩
+  | or c₁ c₂ ih₁ ih₂ => exact ⟨ih₁ h.1 hle, ih₂ h.2 hle⟩
 
-lemma and_gate_correct (y a b : Var) (M : Assignment)
-  (h1 : eval_clause [.neg y, .pos a] M = true)
-  (h2 : eval_clause [.neg y, .pos b] M = true)
-  (h3 : eval_clause [.pos y, .neg a, .neg b] M = true) :
-  M y = (M a && M b) := by
-  unfold eval_clause eval_literal at h1 h2 h3
-  simp only [List.any, Bool.or_false] at h1 h2 h3
-  cases hy : M y <;> cases ha : M a <;> cases hb : M b <;>
-    simp [hy, ha, hb] at h1 h2 h3 ⊢
-
-lemma or_gate_correct (y a b : Var) (M : Assignment)
-  (h1 : eval_clause [.neg y, .pos a, .pos b] M = true)
-  (h2 : eval_clause [.pos y, .neg a] M = true)
-  (h3 : eval_clause [.pos y, .neg b] M = true) :
-  M y = (M a || M b) := by
-  unfold eval_clause eval_literal at h1 h2 h3
-  simp only [List.any, Bool.or_false] at h1 h2 h3
-  cases hy : M y <;> cases ha : M a <;> cases hb : M b <;>
-    simp [hy, ha, hb] at h1 h2 h3 ⊢
-
-lemma eval_circuit_restrict (c : Circuit) (σ : Assignment) (n : Nat)
-  (h : all_vars_lt c n) :
-  eval_circuit c σ = eval_circuit c (restrict_to_inputs σ n) := by
-  induction c with
-  | var x =>
-    simp only [eval_circuit, restrict_to_inputs, all_vars_lt] at h ⊢
-    rw [if_pos h]
+lemma tseitin_aux_next_var_ge (c : Circuit) (nv : Var) :
+    nv ≤ (tseitin_aux c nv).next_var := by
+  induction c generalizing nv with
+  | var x => rfl
   | not c₁ ih =>
-    simp only [eval_circuit, all_vars_lt] at h ⊢
-    simp only [ih h]
+    dsimp [tseitin_aux]
+    exact Nat.le_trans ih (Nat.le_succ _)
   | and c₁ c₂ ih₁ ih₂ =>
-    simp only [eval_circuit, all_vars_lt] at h ⊢
-    simp only [ih₁ h.1, ih₂ h.2]
+    dsimp [tseitin_aux]
+    have h1 : nv ≤ (tseitin_aux c₁ nv).next_var := ih₁ nv
+    have h2 : (tseitin_aux c₁ nv).next_var ≤ (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var := ih₂ _
+    exact Nat.le_trans (Nat.le_trans h1 h2) (Nat.le_succ _)
   | or c₁ c₂ ih₁ ih₂ =>
-    simp only [eval_circuit, all_vars_lt] at h ⊢
-    simp only [ih₁ h.1, ih₂ h.2]
+    dsimp [tseitin_aux]
+    have h1 : nv ≤ (tseitin_aux c₁ nv).next_var := ih₁ nv
+    have h2 : (tseitin_aux c₁ nv).next_var ≤ (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var := ih₂ _
+    exact Nat.le_trans (Nat.le_trans h1 h2) (Nat.le_succ _)
 
-theorem tseitin_aux_correct (c : Circuit) (nv : Var) (M : Assignment)
-  (h : eval_cnf (tseitin_aux c nv).cnf M = true) :
-  M (tseitin_aux c nv).output_var = eval_circuit c M := by
+-- ======== Correction des portes Tseitin ========
+
+lemma tseitin_not_correct {y v : Var} {M : Assignment}
+    (h1 : eval_clause [.neg y, .neg v] M = true)
+    (h2 : eval_clause [.pos y, .pos v] M = true) :
+    M y = !M v := by
+  simp only [eval_clause, eval_literal, List.any_cons, List.any_nil,
+    Bool.or_eq_true, Bool.not_eq_true] at h1 h2
+  cases hy : M y <;> cases hv : M v <;>
+    simp [hy, hv] at h1 h2 ⊢ <;> (try contradiction) <;> (try rfl)
+
+lemma tseitin_and_correct {y v1 v2 : Var} {M : Assignment}
+    (h1 : eval_clause [.neg y, .pos v1] M = true)
+    (h2 : eval_clause [.neg y, .pos v2] M = true)
+    (h3 : eval_clause [.pos y, .neg v1, .neg v2] M = true) :
+    M y = (M v1 && M v2) := by
+  simp only [eval_clause, eval_literal, List.any_cons, List.any_nil,
+    Bool.or_eq_true, Bool.not_eq_true, Bool.and_eq_true] at h1 h2 h3
+  cases hy : M y <;> cases hv1 : M v1 <;> cases hv2 : M v2 <;>
+    simp [hy, hv1, hv2] at h1 h2 h3 ⊢ <;> (try contradiction) <;> (try rfl)
+
+lemma tseitin_or_correct {y v1 v2 : Var} {M : Assignment}
+    (h1 : eval_clause [.neg y, .pos v1, .pos v2] M = true)
+    (h2 : eval_clause [.pos y, .neg v1] M = true)
+    (h3 : eval_clause [.pos y, .neg v2] M = true) :
+    M y = (M v1 || M v2) := by
+  simp only [eval_clause, eval_literal, List.any_cons, List.any_nil,
+    Bool.or_eq_true, Bool.not_eq_true] at h1 h2 h3
+  cases hy : M y <;> cases hv1 : M v1 <;> cases hv2 : M v2 <;>
+    simp [hy, hv1, hv2] at h1 h2 h3 ⊢ <;> (try contradiction) <;> (try rfl)
+
+-- ======== Lemme principal : correction de tseitin_aux ========
+
+lemma tseitin_aux_correct (c : Circuit) (nv : Var) (M : Assignment)
+    (hvars : all_vars_lt c nv)
+    (hsat : eval_cnf (tseitin_aux c nv).cnf M = true) :
+    M (tseitin_aux c nv).output_var = eval_circuit c M := by
   induction c generalizing nv with
   | var x =>
-    dsimp only [tseitin_aux, eval_circuit]
+    dsimp [tseitin_aux, eval_circuit]
+    rfl
   | not c₁ ih =>
-    dsimp only [tseitin_aux] at h ⊢
-    have h_cnf₁ : eval_cnf (tseitin_aux c₁ nv).cnf M = true := eval_cnf_append_left h
-    have h_clauses : eval_cnf [[.neg (tseitin_aux c₁ nv).next_var, .neg (tseitin_aux c₁ nv).output_var],
-                               [.pos (tseitin_aux c₁ nv).next_var, .pos (tseitin_aux c₁ nv).output_var]] M = true :=
-      eval_cnf_append_right h
-    have ih_app : M (tseitin_aux c₁ nv).output_var = eval_circuit c₁ M := ih nv h_cnf₁
-    simp only [eval_cnf, List.all_eq_true] at h_clauses
-    have hc1 : eval_clause [.neg (tseitin_aux c₁ nv).next_var, .neg (tseitin_aux c₁ nv).output_var] M = true :=
-      h_clauses _ (by simp)
-    have hc2 : eval_clause [.pos (tseitin_aux c₁ nv).next_var, .pos (tseitin_aux c₁ nv).output_var] M = true :=
-      h_clauses _ (by simp)
-    have hgate := not_gate_correct _ _ M hc1 hc2
-    simp only [hgate, ih_app, eval_circuit]
+    dsimp [tseitin_aux] at hsat ⊢
+    let r₁ := tseitin_aux c₁ nv
+    let y := r₁.next_var
+    dsimp [r₁, y] at hsat ⊢
+    have h_r₁ : eval_cnf r₁.cnf M = true := eval_cnf_append_left hsat
+    let new_clauses : CNF := [[.neg y, .neg r₁.output_var], [.pos y, .pos r₁.output_var]]
+    have h_cls : eval_cnf new_clauses M = true := eval_cnf_append_right hsat
+    have ih_app := ih nv hvars h_r₁
+    have h_cls_prop : ∀ cl ∈ new_clauses, eval_clause cl M = true := by
+      simp only [eval_cnf] at h_cls
+      exact List.all_eq_true.mp h_cls
+    have hcl1 : eval_clause [.neg y, .neg r₁.output_var] M = true := h_cls_prop _ (by simp [new_clauses])
+    have hcl2 : eval_clause [.pos y, .pos r₁.output_var] M = true := h_cls_prop _ (by simp [new_clauses])
+    have h_not := tseitin_not_correct hcl1 hcl2
+    rw [h_not, ih_app]
+    rfl
   | and c₁ c₂ ih₁ ih₂ =>
-    dsimp only [tseitin_aux] at h ⊢
-    have h_lr : eval_cnf ((tseitin_aux c₁ nv).cnf ++ (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).cnf) M = true :=
-      eval_cnf_append_left h
-    have h_clauses : eval_cnf [[.neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .pos (tseitin_aux c₁ nv).output_var],
-                               [.neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var],
-                               [.pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .neg (tseitin_aux c₁ nv).output_var, .neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var]] M = true :=
-      eval_cnf_append_right h
-    have h_cnf₁ : eval_cnf (tseitin_aux c₁ nv).cnf M = true := eval_cnf_append_left h_lr
-    have h_cnf₂ : eval_cnf (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).cnf M = true := eval_cnf_append_right h_lr
-    have ih₁_app : M (tseitin_aux c₁ nv).output_var = eval_circuit c₁ M := ih₁ nv h_cnf₁
-    have ih₂_app : M (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var = eval_circuit c₂ M :=
-      ih₂ (tseitin_aux c₁ nv).next_var h_cnf₂
-    simp only [eval_cnf, List.all_eq_true] at h_clauses
-    have hc1 : eval_clause [.neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .pos (tseitin_aux c₁ nv).output_var] M = true :=
-      h_clauses _ (by simp)
-    have hc2 : eval_clause [.neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var] M = true :=
-      h_clauses _ (by simp)
-    have hc3 : eval_clause [.pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .neg (tseitin_aux c₁ nv).output_var, .neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var] M = true :=
-      h_clauses _ (by simp)
-    have hgate := and_gate_correct _ _ _ M hc1 hc2 hc3
-    simp only [hgate, ih₁_app, ih₂_app, eval_circuit]
+    dsimp [tseitin_aux] at hsat ⊢
+    let r₁ := tseitin_aux c₁ nv
+    let r₂ := tseitin_aux c₂ r₁.next_var
+    let y := r₂.next_var
+    dsimp [r₁, r₂, y] at hsat ⊢
+    let new_clauses : CNF := [[.neg y, .pos r₁.output_var], [.neg y, .pos r₂.output_var],
+       [.pos y, .neg r₁.output_var, .neg r₂.output_var]]
+    have hvars₁ : all_vars_lt c₁ nv := hvars.1
+    have hvars₂ : all_vars_lt c₂ nv := hvars.2
+    have hvars₂' : all_vars_lt c₂ r₁.next_var :=
+      all_vars_lt_mono hvars₂ (tseitin_aux_next_var_ge c₁ nv)
+    have h_app : eval_cnf (r₁.cnf ++ (r₂.cnf ++ new_clauses)) M = true := by
+      simpa [List.append_assoc] using hsat
+    have h_r₁ : eval_cnf r₁.cnf M = true := eval_cnf_append_left h_app
+    have h_rest : eval_cnf (r₂.cnf ++ new_clauses) M = true := eval_cnf_append_right h_app
+    have h_r₂ : eval_cnf r₂.cnf M = true := eval_cnf_append_left h_rest
+    have h_cls : eval_cnf new_clauses M = true := eval_cnf_append_right h_rest
+    have ih₁_app := ih₁ nv hvars₁ h_r₁
+    have ih₂_app := ih₂ r₁.next_var hvars₂' h_r₂
+    have h_cls_prop : ∀ cl ∈ new_clauses, eval_clause cl M = true := by
+      simp only [eval_cnf] at h_cls
+      exact List.all_eq_true.mp h_cls
+    have hcl1 : eval_clause [.neg y, .pos r₁.output_var] M = true := h_cls_prop _ (by simp [new_clauses])
+    have hcl2 : eval_clause [.neg y, .pos r₂.output_var] M = true := h_cls_prop _ (by simp [new_clauses])
+    have hcl3 : eval_clause [.pos y, .neg r₁.output_var, .neg r₂.output_var] M = true := h_cls_prop _ (by simp [new_clauses])
+    have h_and := tseitin_and_correct hcl1 hcl2 hcl3
+    rw [h_and, ih₁_app, ih₂_app]
+    rfl
   | or c₁ c₂ ih₁ ih₂ =>
-    dsimp only [tseitin_aux] at h ⊢
-    have h_lr : eval_cnf ((tseitin_aux c₁ nv).cnf ++ (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).cnf) M = true :=
-      eval_cnf_append_left h
-    have h_clauses : eval_cnf [[.neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .pos (tseitin_aux c₁ nv).output_var, .pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var],
-                               [.pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .neg (tseitin_aux c₁ nv).output_var],
-                               [.pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var]] M = true :=
-      eval_cnf_append_right h
-    have h_cnf₁ : eval_cnf (tseitin_aux c₁ nv).cnf M = true := eval_cnf_append_left h_lr
-    have h_cnf₂ : eval_cnf (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).cnf M = true := eval_cnf_append_right h_lr
-    have ih₁_app : M (tseitin_aux c₁ nv).output_var = eval_circuit c₁ M := ih₁ nv h_cnf₁
-    have ih₂_app : M (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var = eval_circuit c₂ M :=
-      ih₂ (tseitin_aux c₁ nv).next_var h_cnf₂
-    simp only [eval_cnf, List.all_eq_true] at h_clauses
-    have hc1 : eval_clause [.neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .pos (tseitin_aux c₁ nv).output_var, .pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var] M = true :=
-      h_clauses _ (by simp)
-    have hc2 : eval_clause [.pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .neg (tseitin_aux c₁ nv).output_var] M = true :=
-      h_clauses _ (by simp)
-    have hc3 : eval_clause [.pos (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var, .neg (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).output_var] M = true :=
-      h_clauses _ (by simp)
-    have hgate := or_gate_correct _ _ _ M hc1 hc2 hc3
-    simp only [hgate, ih₁_app, ih₂_app, eval_circuit]
+    dsimp [tseitin_aux] at hsat ⊢
+    let r₁ := tseitin_aux c₁ nv
+    let r₂ := tseitin_aux c₂ r₁.next_var
+    let y := r₂.next_var
+    dsimp [r₁, r₂, y] at hsat ⊢
+    let new_clauses : CNF := [[.neg y, .pos r₁.output_var, .pos r₂.output_var],
+       [.pos y, .neg r₁.output_var], [.pos y, .neg r₂.output_var]]
+    have hvars₁ : all_vars_lt c₁ nv := hvars.1
+    have hvars₂ : all_vars_lt c₂ nv := hvars.2
+    have hvars₂' : all_vars_lt c₂ r₁.next_var :=
+      all_vars_lt_mono hvars₂ (tseitin_aux_next_var_ge c₁ nv)
+    have h_app : eval_cnf (r₁.cnf ++ (r₂.cnf ++ new_clauses)) M = true := by
+      simpa [List.append_assoc] using hsat
+    have h_r₁ : eval_cnf r₁.cnf M = true := eval_cnf_append_left h_app
+    have h_rest : eval_cnf (r₂.cnf ++ new_clauses) M = true := eval_cnf_append_right h_app
+    have h_r₂ : eval_cnf r₂.cnf M = true := eval_cnf_append_left h_rest
+    have h_cls : eval_cnf new_clauses M = true := eval_cnf_append_right h_rest
+    have ih₁_app := ih₁ nv hvars₁ h_r₁
+    have ih₂_app := ih₂ r₁.next_var hvars₂' h_r₂
+    have h_cls_prop : ∀ cl ∈ new_clauses, eval_clause cl M = true := by
+      simp only [eval_cnf] at h_cls
+      exact List.all_eq_true.mp h_cls
+    have hcl1 : eval_clause [.neg y, .pos r₁.output_var, .pos r₂.output_var] M = true := h_cls_prop _ (by simp [new_clauses])
+    have hcl2 : eval_clause [.pos y, .neg r₁.output_var] M = true := h_cls_prop _ (by simp [new_clauses])
+    have hcl3 : eval_clause [.pos y, .neg r₂.output_var] M = true := h_cls_prop _ (by simp [new_clauses])
+    have h_or := tseitin_or_correct hcl1 hcl2 hcl3
+    rw [h_or, ih₁_app, ih₂_app]
+    rfl
 
-theorem enonce
-  (c : Circuit)
-  (num_input_vars : Nat)
-  (M : Assignment)
-  (h_vars : all_vars_lt c num_input_vars)
-  (hM : eval_cnf (tseitin_transform c num_input_vars).1 M = true) :
-  eval_circuit c (restrict_to_inputs M num_input_vars) = true := by
-  dsimp only [tseitin_transform] at hM
-  have h_aux : eval_cnf (tseitin_aux c num_input_vars).cnf M = true := eval_cnf_append_left hM
-  have h_output : M (tseitin_aux c num_input_vars).output_var = true := by
-    have h_unit : eval_cnf [[.pos (tseitin_aux c num_input_vars).output_var]] M = true := eval_cnf_append_right hM
-    unfold eval_cnf at h_unit
-    simp only [List.all, Bool.and_true] at h_unit
-    unfold eval_clause at h_unit
-    simp only [List.any, Bool.or_false] at h_unit
-    unfold eval_literal at h_unit
-    exact h_unit
-  have h_correct := tseitin_aux_correct c num_input_vars M h_aux
-  have h_restrict := eval_circuit_restrict c M num_input_vars h_vars
-  rw [← h_restrict, ← h_correct]
-  exact h_output
+-- ======== L'évaluation d'un circuit ne dépend que de ses variables d'entrée ========
+
+lemma eval_circuit_restrict (c : Circuit) (M : Assignment) (n : Nat)
+    (hvars : all_vars_lt c n) :
+    eval_circuit c (restrict_to_inputs M n) = eval_circuit c M := by
+  induction c generalizing n with
+  | var x =>
+    simp [eval_circuit, restrict_to_inputs]
+    have : x < n := hvars
+    simp [this]
+  | not c₁ ih =>
+    simp [eval_circuit]
+    exact ih n hvars
+  | and c₁ c₂ ih₁ ih₂ =>
+    simp [eval_circuit]
+    rw [ih₁ n hvars.1, ih₂ n hvars.2]
+  | or c₁ c₂ ih₁ ih₂ =>
+    simp [eval_circuit]
+    rw [ih₁ n hvars.1, ih₂ n hvars.2]
+
+-- ======== Théorème principal ========
+
+theorem enonce (C : Circuit) (nv : Var) (M : Assignment)
+    (hvars : all_vars_lt C nv)
+    (hmodel : eval_cnf (tseitin_transform C nv).fst M = true) :
+    eval_circuit C (restrict_to_inputs M nv) = true := by
+  dsimp [tseitin_transform] at hmodel
+  have h_r : eval_cnf (tseitin_aux C nv).cnf M = true := eval_cnf_append_left hmodel
+  have h_unit : eval_cnf (([[.pos (tseitin_aux C nv).output_var]] : CNF)) M = true :=
+    eval_cnf_append_right hmodel
+  have h_out : M (tseitin_aux C nv).output_var = true := by
+    simp only [eval_cnf] at h_unit
+    replace h_unit := List.all_eq_true.mp h_unit
+    have h_cl : eval_clause [.pos (tseitin_aux C nv).output_var] M = true := h_unit _ (by simp)
+    simp [eval_clause, eval_literal] at h_cl
+    exact h_cl
+  have h_correct : M (tseitin_aux C nv).output_var = eval_circuit C M :=
+    tseitin_aux_correct C nv M hvars h_r
+  have h_eval : eval_circuit C M = true := by
+    rw [← h_correct]
+    exact h_out
+  rw [eval_circuit_restrict C M nv hvars]
+  exact h_eval

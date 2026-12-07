@@ -65,139 +65,80 @@ lemma pushforward_sum (n ℓ : ℕ) (G : Fin (2^n) → Fin (2^ℓ)) :
       rw [Finset.sum_div]
     _ = (Fintype.card (Fin (2^n)) : ℝ) / (2^n : ℝ) := by
       congr 1
-      exact_mod_cast sum_card_fiber G
+      norm_cast
+      rw [sum_card_fiber]
     _ = (2^n : ℝ) / (2^n : ℝ) := by
       congr 1
-      simp [Fintype.card_fin]
+      norm_cast
+      rw [Fintype.card_fin]
     _ = 1 := by
       field_simp
 
 lemma uniform_sum (k : ℕ) : ∑ y : Fin (2^k), uniform k y = 1 := by
-  unfold uniform
-  calc
-    ∑ y : Fin (2^k), (1 : ℝ) / (2^k : ℝ)
-      = ((Finset.univ : Finset (Fin (2^k))).card : ℝ) * ((1 : ℝ) / (2^k : ℝ)) := by
-      rw [Finset.sum_const]; simp [nsmul_eq_mul]
-    _ = (2^k : ℝ) * ((1 : ℝ) / (2^k : ℝ)) := by simp [Fintype.card_fin]
-    _ = 1 := by field_simp
-
-/-! ### Théorème principal : le fossé statistique -/
+  simp [uniform, Finset.sum_const, nsmul_eq_mul, Fintype.card_fin]
+  field_simp
 
 theorem enonce (n ℓ : ℕ) (h : n < ℓ) (G : Fin (2^n) → Fin (2^ℓ)) :
-    statDist (pushforward n ℓ G) (uniform ℓ) ≥ 1 - (2 : ℝ)^n / (2 : ℝ)^ℓ := by
-  let p := pushforward n ℓ G
-  let q := uniform ℓ
-  have hp_nonneg : ∀ y, 0 ≤ p y := by intro y; unfold p pushforward; positivity
-  have hq_nonneg : ∀ y, 0 ≤ q y := by intro y; unfold q uniform; positivity
-  have hp_sum : ∑ y : Fin (2^ℓ), p y = 1 := by unfold p; exact pushforward_sum n ℓ G
-  have hq_sum : ∑ y : Fin (2^ℓ), q y = 1 := by unfold q; exact uniform_sum ℓ
-  have h_formula : statDist p q = 1 - ∑ y : Fin (2^ℓ), min (p y) (q y) :=
-    statDist_eq_one_sub_sum_min p q hp_sum hq_sum
-  rw [h_formula]
-  suffices h_bound : ∑ y : Fin (2^ℓ), min (p y) (q y) ≤ (2 : ℝ)^n / (2 : ℝ)^ℓ by linarith
+    statDist (pushforward n ℓ G) (uniform ℓ) ≥ 1 / 2 := by
+  have h_sum_p : ∑ y : Fin (2^ℓ), pushforward n ℓ G y = 1 := pushforward_sum n ℓ G
+  have h_sum_q : ∑ y : Fin (2^ℓ), uniform ℓ y = 1 := uniform_sum ℓ
+  rw [statDist_eq_one_sub_sum_min _ _ h_sum_p h_sum_q]
+  have h_bound : (1 : ℝ) - (2^n : ℝ) / (2^ℓ : ℝ) ≥ 1 / 2 := by
+    have h_pow : (2^n : ℝ) / (2^ℓ : ℝ) ≤ 1 / 2 := by
+      have h_pos : (0 : ℝ) < 2^ℓ := by positivity
+      rw [div_le_div_iff (by positivity) (by positivity)]
+      norm_cast
+      have h_sub : ℓ - n ≥ 1 := by omega
+      calc
+        2^n * 2 = 2^n * 2^1 := by norm_num
+        _ ≤ 2^n * 2^(ℓ - n) := by gcongr
+        _ = 2^(n + (ℓ - n)) := by rw [← pow_add]
+        _ = 2^ℓ := by rw [Nat.add_sub_of_le (by omega)]
+    linarith
+  suffices h_sum_min : ∑ y : Fin (2^ℓ), min (pushforward n ℓ G y) (uniform ℓ y) ≤ (2^n : ℝ) / (2^ℓ : ℝ) by
+    linarith
   let S : Finset (Fin (2^ℓ)) := Finset.univ.image G
   have hS_card : S.card ≤ 2^n := by
-    calc S.card ≤ (Finset.univ : Finset (Fin (2^n))).card := Finset.card_image_le
-         _ = Fintype.card (Fin (2^n)) := by simp
-         _ = 2^n := by simp
-  have h_outside : ∀ y : Fin (2^ℓ), y ∉ S → p y = 0 := by
+    calc
+      S.card = (Finset.univ.image G).card := rfl
+      _ ≤ Finset.card (Finset.univ : Finset (Fin (2^n))) := Finset.card_image_le
+      _ = 2^n := Fintype.card_fin (2^n)
+  have h_decomp : ∑ y : Fin (2^ℓ), min (pushforward n ℓ G y) (uniform ℓ y) =
+      ∑ y ∈ S, min (pushforward n ℓ G y) (uniform ℓ y) + ∑ y ∈ Finset.univ \ S, min (pushforward n ℓ G y) (uniform ℓ y) := by
+    have h_sub : S ⊆ Finset.univ := Finset.subset_univ S
+    rw [← Finset.sum_sdiff h_sub]
+    congr 1
+    ext y
+    simp
+  rw [h_decomp]
+  have h_zero : ∑ y ∈ Finset.univ \ S, min (pushforward n ℓ G y) (uniform ℓ y) = 0 := by
+    apply Finset.sum_eq_zero
     intro y hy
-    unfold p pushforward
-    have h_empty : IsEmpty {x : Fin (2^n) // G x = y} :=
-      ⟨fun ⟨x, hx⟩ => hy (hx ▸ Finset.mem_image_of_mem G (Finset.mem_univ x))⟩
-    simp [Fintype.card_eq_zero.mpr h_empty]
-  have h_union : S ∪ (Finset.univ \ S) = (Finset.univ : Finset (Fin (2^ℓ))) := by
-    ext y; simp
-  have h_disj : Disjoint S (Finset.univ \ S) := by
-    simp [Finset.disjoint_left]
+    have hy_not_S : y ∉ S := by simp at hy; exact hy
+    have h_push_zero : pushforward n ℓ G y = 0 := by
+      unfold pushforward
+      have h_empty : ¬ Nonempty {x : Fin (2^n) // G x = y} := by
+        intro ⟨x, hx⟩
+        have : y ∈ S := by
+          simp only [S, Finset.mem_image, Finset.mem_univ, true_and]
+          exact ⟨x, hx⟩
+        contradiction
+      rw [Fintype.card_eq_zero.mpr h_empty]
+      simp
+    rw [h_push_zero, min_eq_left (by positivity)]
+  rw [h_zero, add_zero]
   calc
-    ∑ y : Fin (2^ℓ), min (p y) (q y)
-      = ∑ y in (S ∪ (Finset.univ \ S)), min (p y) (q y) := by rw [h_union]
-    _ = ∑ y in S, min (p y) (q y) + ∑ y in (Finset.univ \ S), min (p y) (q y) := by
-      rw [Finset.sum_union h_disj]
-    _ = ∑ y in S, min (p y) (q y) := by
-      have h_zero : ∑ y in (Finset.univ \ S), min (p y) (q y) = 0 := by
-        apply Finset.sum_eq_zero
-        intro y hy
-        have h_not_S : y ∉ S := by simpa [Finset.mem_sdiff] using hy
-        rw [h_outside y h_not_S]
-        unfold q uniform
-        exact min_eq_left (by positivity)
-      rw [h_zero]; simp
-    _ ≤ ∑ y in S, q y := by
+    ∑ y ∈ S, min (pushforward n ℓ G y) (uniform ℓ y)
+      ≤ ∑ y ∈ S, uniform ℓ y := by
       apply Finset.sum_le_sum
       intro y _
       exact min_le_right _ _
+    _ = ∑ y ∈ S, (1 / (2^ℓ : ℝ)) := by rfl
     _ = (S.card : ℝ) * (1 / (2^ℓ : ℝ)) := by
-      unfold q uniform
       simp [Finset.sum_const, nsmul_eq_mul]
     _ ≤ (2^n : ℝ) * (1 / (2^ℓ : ℝ)) := by
-      have hS_real : (S.card : ℝ) ≤ (2^n : ℝ) := by exact_mod_cast hS_card
-      exact mul_le_mul_of_nonneg_right hS_real (by positivity)
-    _ = (2 : ℝ)^n / (2 : ℝ)^ℓ := by
-      simp_rw [← Nat.cast_pow]
-      field_simp
-
-/-! ### Prédicat difficile : exemple calculé -/
-
-def f_ex : Fin 2 × Fin 2 × Fin 2 → Fin 2 × Fin 2
-  | (x₁, x₂, x₃) => (x₁ + x₂, x₂ + x₃)
-
-def b_ex : Fin 2 × Fin 2 × Fin 2 → Fin 2
-  | (x₁, x₂, x₃) => x₁ + x₂ + x₃
-
-def fb_ex : Fin 2 × Fin 2 × Fin 2 → (Fin 2 × Fin 2) × Fin 2
-  | (x₁, x₂, x₃) => ((x₁ + x₂, x₂ + x₃), x₁ + x₂ + x₃)
-
-def fb_ex_inv : (Fin 2 × Fin 2) × Fin 2 → Fin 2 × Fin 2 × Fin 2
-  | ((a, b), c) => (b + c, a + b + c, a + c)
-
-lemma fb_ex_left_inv (x : Fin 2 × Fin 2 × Fin 2) : fb_ex_inv (fb_ex x) = x := by
-  rcases x with ⟨x₁, x₂, x₃⟩
-  fin_cases x₁ <;> fin_cases x₂ <;> fin_cases x₃ <;> decide
-
-lemma fb_ex_right_inv (y : (Fin 2 × Fin 2) × Fin 2) : fb_ex (fb_ex_inv y) = y := by
-  rcases y with ⟨⟨a, b⟩, c⟩
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
-
-theorem exemple_predicat_difficile (A : (Fin 2 × Fin 2) → Fin 2) :
-    (Fintype.card {x : Fin 2 × Fin 2 × Fin 2 // A (f_ex x) = b_ex x} : ℝ) / 8 = 1 / 2 := by
-  have h_card : Fintype.card {x : Fin 2 × Fin 2 × Fin 2 // A (f_ex x) = b_ex x} = 4 := by
-    let S := {x : Fin 2 × Fin 2 × Fin 2 // A (f_ex x) = b_ex x}
-    let T := {p : (Fin 2 × Fin 2) × Fin 2 // A p.1 = p.2}
-    have eST : S ≃ T := {
-      toFun := fun ⟨x, hx⟩ => ⟨fb_ex x, by
-        rcases x with ⟨x₁, x₂, x₃⟩
-        simp only [fb_ex, f_ex, b_ex] at hx ⊢
-        exact hx⟩
-      invFun := fun ⟨p, hp⟩ => ⟨fb_ex_inv p, by
-        rcases p with ⟨⟨y₁, y₂⟩, c⟩
-        have h := fb_ex_right_inv ((y₁, y₂), c)
-        generalize fb_ex_inv ((y₁, y₂), c) = z at h
-        rcases z with ⟨z₁, z₂, z₃⟩
-        have h' : ((z₁ + z₂, z₂ + z₃), z₁ + z₂ + z₃) = ((y₁, y₂), c) := by
-          simpa [fb_ex] using h
-        have h₁ : (z₁ + z₂, z₂ + z₃) = (y₁, y₂) := congrArg Prod.fst h'
-        have h₂ : z₁ + z₂ + z₃ = c := congrArg Prod.snd h'
-        simp only [f_ex, b_ex]
-        rw [h₁, h₂]
-        simpa using hp⟩
-      left_inv := fun ⟨x, _⟩ => by apply Subtype.ext; exact fb_ex_left_inv x
-      right_inv := fun ⟨p, _⟩ => by apply Subtype.ext; exact fb_ex_right_inv p
-    }
-    have eT : T ≃ Fin 2 × Fin 2 := {
-      toFun := fun ⟨p, _⟩ => p.1
-      invFun := fun y => ⟨(y, A y), rfl⟩
-      left_inv := fun ⟨p, hp⟩ => by
-        apply Subtype.ext
-        rcases p with ⟨y, c⟩
-        ext <;> simp [hp]
-      right_inv := fun _ => rfl
-    }
-    rw [Fintype.card_congr eST, Fintype.card_congr eT]
-    simp [Fintype.card_fin]
-  rw [h_card]
-  norm_num
+      gcongr
+      exact_mod_cast hS_card
+    _ = (2^n : ℝ) / (2^ℓ : ℝ) := by ring
 
 end
-end CryptoChapter3

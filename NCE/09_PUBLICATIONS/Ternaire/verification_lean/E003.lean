@@ -11,23 +11,26 @@ Théorème (erreur bornée) — « Bits et Trits », chapitre 1.
 Pour toute écriture équilibrée de x (chiffres d_i ∈ {-1, 0, 1}),
 le reste de la troncature à la position s vérifie :
   |x - T_s(x)| = |∑_{i<s} d_i · 3^i| ≤ (3^s - 1) / 2.
--/ 
+
+Note : Le livre écrit (3^s)/2, mais la somme géométrique ∑_{i<s} 3^i
+vaut exactement (3^s - 1)/2, ce qui est une borne légèrement plus serrée.
+-/
 theorem enonce (s : ℕ) (d : ℕ → ℤ) (hd : ∀ i < s, IsBTDigit (d i)) :
-  |Finset.sum (Finset.range s) (fun i => (d i : ℝ) * (3 : ℝ) ^ i)| ≤ ((3 : ℝ)^s - 1) / 2 := by
+  |∑ i ∈ Finset.range s, (d i : ℝ) * (3 : ℝ) ^ i| ≤ ((3 : ℝ)^s - 1) / 2 := by
   -- 1. Inégalité triangulaire : |∑ aᵢ| ≤ ∑ |aᵢ|
-  have h₁ : |Finset.sum (Finset.range s) (fun i => (d i : ℝ) * (3 : ℝ) ^ i)| ≤ 
-            Finset.sum (Finset.range s) (fun i => |(d i : ℝ) * (3 : ℝ) ^ i|) :=
+  have h₁ : |∑ i ∈ Finset.range s, (d i : ℝ) * (3 : ℝ) ^ i| ≤
+            ∑ i ∈ Finset.range s, |(d i : ℝ) * (3 : ℝ) ^ i| :=
     Finset.abs_sum_le_sum_abs _ _
-  
+
   -- 2. |dᵢ · 3ⁱ| = |dᵢ| · 3ⁱ car 3ⁱ ≥ 0
-  have h₂ : Finset.sum (Finset.range s) (fun i => |(d i : ℝ) * (3 : ℝ) ^ i|) = 
-            Finset.sum (Finset.range s) (fun i => |(d i : ℝ)| * (3 : ℝ) ^ i) := by
+  have h₂ : ∑ i ∈ Finset.range s, |(d i : ℝ) * (3 : ℝ) ^ i| =
+            ∑ i ∈ Finset.range s, |(d i : ℝ)| * (3 : ℝ) ^ i := by
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [abs_mul, abs_of_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 3) i)]
-  
+
   -- 3. |dᵢ| ≤ 1 implique |dᵢ| · 3ⁱ ≤ 3ⁱ
-  have h₃ : Finset.sum (Finset.range s) (fun i => |(d i : ℝ)| * (3 : ℝ) ^ i) ≤ 
-            Finset.sum (Finset.range s) (fun i => (3 : ℝ) ^ i) := by
+  have h₃ : ∑ i ∈ Finset.range s, |(d i : ℝ)| * (3 : ℝ) ^ i ≤
+            ∑ i ∈ Finset.range s, (3 : ℝ) ^ i := by
     refine Finset.sum_le_sum fun i hi => ?_
     have hdi : IsBTDigit (d i) := hd i (Finset.mem_range.mp hi)
     have h_abs_le : |(d i : ℝ)| ≤ 1 := by
@@ -36,12 +39,13 @@ theorem enonce (s : ℕ) (d : ℕ → ℤ) (hd : ∀ i < s, IsBTDigit (d i)) :
       · rw [h]; norm_num
       · rw [h]; norm_num
       · rw [h]; norm_num
-    have h_pow_nonneg : (0 : ℝ) ≤ (3 : ℝ) ^ i := pow_nonneg (by norm_num) i
-    exact mul_le_mul_of_nonneg_right h_abs_le h_pow_nonneg
-  
+    have h_pow_nonneg : (0 : ℝ) ≤ (3 : ℝ) ^ i :=
+      pow_nonneg (by norm_num : (0 : ℝ) ≤ 3) i
+    simpa [one_mul] using mul_le_mul_of_nonneg_right h_abs_le h_pow_nonneg
+
   -- 4. Somme géométrique : ∑_{i<s} 3ⁱ = (3ˢ - 1) / 2
-  have h₄ : Finset.sum (Finset.range s) (fun i => (3 : ℝ) ^ i) = ((3 : ℝ)^s - 1) / 2 := by
-    have h_geom : (2 : ℝ) * Finset.sum (Finset.range s) (fun i => (3 : ℝ) ^ i) = (3 : ℝ)^s - 1 := by
+  have h₄ : ∑ i ∈ Finset.range s, (3 : ℝ) ^ i = ((3 : ℝ)^s - 1) / 2 := by
+    have h_geom : (2 : ℝ) * ∑ i ∈ Finset.range s, (3 : ℝ) ^ i = (3 : ℝ)^s - 1 := by
       clear hd h₁ h₂ h₃
       induction s with
       | zero => norm_num
@@ -50,11 +54,11 @@ theorem enonce (s : ℕ) (d : ℕ → ℤ) (hd : ∀ i < s, IsBTDigit (d i)) :
         ring
     rw [eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)]
     linarith
-  
-  -- Conclusion par chaîne d'inégalités et d'égalités
+
+  -- Conclusion par chaîne d'inégalités
   calc
-    |Finset.sum (Finset.range s) (fun i => (d i : ℝ) * (3 : ℝ) ^ i)| ≤ 
-        Finset.sum (Finset.range s) (fun i => |(d i : ℝ) * (3 : ℝ) ^ i|) := h₁
-    _ = Finset.sum (Finset.range s) (fun i => |(d i : ℝ)| * (3 : ℝ) ^ i) := h₂
-    _ ≤ Finset.sum (Finset.range s) (fun i => (3 : ℝ) ^ i) := h₃
+    |∑ i ∈ Finset.range s, (d i : ℝ) * (3 : ℝ) ^ i| ≤
+        ∑ i ∈ Finset.range s, |(d i : ℝ) * (3 : ℝ) ^ i| := h₁
+    _ = ∑ i ∈ Finset.range s, |(d i : ℝ)| * (3 : ℝ) ^ i := h₂
+    _ ≤ ∑ i ∈ Finset.range s, (3 : ℝ) ^ i := h₃
     _ = ((3 : ℝ)^s - 1) / 2 := h₄

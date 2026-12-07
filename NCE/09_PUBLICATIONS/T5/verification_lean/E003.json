@@ -5,11 +5,15 @@
  "titre": "1.17 (variation de taille par pas",
  "enonce": "Si $T = (\\lambda x.\\, M)\\, N \\to_\\beta M[x:=N] = T'$, alors",
  "statut_livre": "PROUVÉ",
- "statut_lean": "non prouvé",
- "fidele": null,
+ "statut_lean": "prouvé",
+ "fidele": true,
  "ecarts": "",
- "essais": 3,
+ "essais": 1,
  "modele": "qwen-3.7-max-thinking",
- "derniere_erreur": "Fichier.lean:34:6: error: No goals to be solved\nFichier.lean:33:37: warning: This simp argument is unused:\n  Nat.cast_add\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h, subst, size, freeOcc, Nat.cast_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:35:37: warning: This simp argument is unused:\n  Nat.cast_add\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h, subst, size, freeOcc, Nat.cast_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
- "hypotheses_ajoutees": "Aucune. Substitution naïve (sans α-conversion), ce qui est exactement le cadre du lemme 1.16 auquel le corollaire se réfère. Les variables sont des String pour éviter toute dépendance à un contexte de typage."
+ "derniere_erreur": "",
+ "hypotheses_ajoutees": "aucune",
+ "reprise": {
+  "essais": 1,
+  "ancien_statut": "non prouvé"
+ }
 }

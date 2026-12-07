@@ -10,156 +10,200 @@ def dyadiques_01 : Set ℝ := {x | 0 ≤ x ∧ x < 1 ∧ ∃ (k n : ℕ), x = (k
 theorem enonce : ¬ ∃ (f : ℝ → ℝ), Continuous f ∧ ∀ x ∈ dyadiques_01, f x = ⌊2 * x⌋ := by
   rintro ⟨f, hf_cont, hf_eq⟩
 
-  -- Suites : x_n = 1/2 - 1/2^{n+2} ↗ 1/2, y_n = 1/2 + 1/2^{n+2} ↘ 1/2
   let x : ℕ → ℝ := fun n => 1 / 2 - 1 / (2 ^ (n + 2) : ℝ)
   let y : ℕ → ℝ := fun n => 1 / 2 + 1 / (2 ^ (n + 2) : ℝ)
 
-  -- x_n ∈ dyadiques_01
   have hx_mem : ∀ n, x n ∈ dyadiques_01 := by
     intro n
-    dsimp only [x, dyadiques_01]
-    refine' ⟨_, _, _⟩
-    · -- 0 ≤ x_n
-      have h : (1 : ℝ) / 2 ≥ 1 / (2 ^ (n + 2) : ℝ) := by
-        apply div_le_div_of_le_of_pos (by norm_num)
-        · norm_num
-        · exact_mod_cast Nat.pow_pos (by norm_num)
-        · exact_mod_cast (Nat.pow_le_pow_right (by norm_num) (by omega : 2 ≤ n + 2))
+    dsimp only [dyadiques_01]
+    refine ⟨?_, ?_, ?_⟩
+    · have h : (1 : ℝ) / (2 ^ (n + 2) : ℝ) ≤ 1 / 2 := by
+        rw [one_div_le_one_div (by positivity) (by positivity)]
+        exact_mod_cast calc
+          (2 : ℕ) = 2 ^ 1 := by norm_num
+          _ ≤ 2 ^ (n + 2) := Nat.pow_le_pow_right (by norm_num) (by omega)
+      change 1 / 2 - 1 / (2 ^ (n + 2) : ℝ) ≥ 0
       linarith
-    · -- x_n < 1
+    · change 1 / 2 - 1 / (2 ^ (n + 2) : ℝ) < 1
       have h : (0 : ℝ) < 1 / (2 ^ (n + 2) : ℝ) := by positivity
       linarith
-    · -- ∃ k n, x_n = k / 2^n
-      use 2 ^ (n + 1) - 1, n + 2
+    · use 2 ^ (n + 1) - 1, n + 2
       have h1 : (1 : ℝ) / 2 = (2 ^ (n + 1) : ℝ) / (2 ^ (n + 2) : ℝ) := by
         field_simp
-        rw [← pow_succ]
-        ring
+        rw [show (n + 2 : ℕ) = (n + 1) + 1 by omega, pow_succ]
+        <;> ring
+      change 1 / 2 - 1 / (2 ^ (n + 2) : ℝ) = _
       rw [h1, ← sub_div]
-      simp [Nat.cast_sub (Nat.one_le_pow _ _ (by norm_num))]
+      have hsub : 1 ≤ (2 : ℕ) ^ (n + 1) := Nat.one_le_pow _ _ (by norm_num)
+      simp [Nat.cast_sub hsub]
 
-  -- y_n ∈ dyadiques_01
   have hy_mem : ∀ n, y n ∈ dyadiques_01 := by
     intro n
-    dsimp only [y, dyadiques_01]
-    refine' ⟨_, _, _⟩
-    · -- 0 ≤ y_n
-      positivity
-    · -- y_n < 1
+    dsimp only [dyadiques_01]
+    refine ⟨?_, ?_, ?_⟩
+    · positivity
+    · change 1 / 2 + 1 / (2 ^ (n + 2) : ℝ) < 1
       have h1 : (1 : ℝ) / 2 = (2 ^ (n + 1) : ℝ) / (2 ^ (n + 2) : ℝ) := by
         field_simp
-        rw [← pow_succ]
-        ring
-      have hlt : (2 ^ (n + 1) : ℕ) + 1 < 2 ^ (n + 2) := by
-        have h1 : (1 : ℕ) < 2 ^ (n + 1) := by
+        rw [show (n + 2 : ℕ) = (n + 1) + 1 by omega, pow_succ]
+        <;> ring
+      have hlt : (2 ^ (n + 1) + 1 : ℝ) < (2 ^ (n + 2) : ℝ) := by
+        norm_cast
+        have h2 : (2 : ℕ) ^ (n + 2) = 2 ^ (n + 1) + 2 ^ (n + 1) := by
+          rw [show (n + 2 : ℕ) = (n + 1) + 1 by omega, pow_succ]
+          ring
+        rw [h2]
+        have : (1 : ℕ) < 2 ^ (n + 1) := by
           calc
             (1 : ℕ) < 2 ^ 1 := by norm_num
             _ ≤ 2 ^ (n + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
-        have h2 : 2 ^ (n + 2) = 2 ^ (n + 1) + 2 ^ (n + 1) := by
-          rw [← pow_succ, pow_succ]
-          ring
-        rw [h2]
         omega
       rw [h1, ← add_div]
-      apply div_lt_one (by positivity)
-      exact_mod_cast hlt
-    · -- ∃ k n, y_n = k / 2^n
-      use 2 ^ (n + 1) + 1, n + 2
+      rw [div_lt_iff (by positivity)]
+      simp [one_mul]
+      exact hlt
+    · use 2 ^ (n + 1) + 1, n + 2
       have h1 : (1 : ℝ) / 2 = (2 ^ (n + 1) : ℝ) / (2 ^ (n + 2) : ℝ) := by
         field_simp
-        rw [← pow_succ]
-        ring
+        rw [show (n + 2 : ℕ) = (n + 1) + 1 by omega, pow_succ]
+        <;> ring
+      change 1 / 2 + 1 / (2 ^ (n + 2) : ℝ) = _
       rw [h1, ← add_div]
       simp [Nat.cast_add]
 
-  -- ⌊2 * x_n⌋ = 0
   have hx_floor : ∀ n, ⌊2 * x n⌋ = 0 := by
     intro n
     have h : 2 * x n = 1 - 1 / (2 ^ (n + 1) : ℝ) := by
       dsimp only [x]
-      ring
-      field_simp
-      rw [← pow_succ]
-      ring
+      calc
+        2 * (1 / 2 - 1 / (2 ^ (n + 2) : ℝ))
+          = 2 * (1 / 2) - 2 * (1 / (2 ^ (n + 2) : ℝ)) := by ring
+        _ = 1 - 2 / (2 ^ (n + 2) : ℝ) := by
+          congr 1
+          · norm_num
+          · field_simp
+        _ = 1 - 1 / (2 ^ (n + 1) : ℝ) := by
+          congr 1
+          rw [show (n + 2 : ℕ) = 1 + (n + 1) by omega]
+          rw [pow_add, pow_one]
+          field_simp
     rw [h]
     rw [Int.floor_eq_iff]
-    refine' ⟨_, _⟩
-    · -- (0 : ℝ) ≤ 1 - 1 / 2^(n+1)
-      have hle : (1 : ℝ) ≤ 2 ^ (n + 1) := by
+    constructor <;> norm_num
+    · have h_le : (1 : ℝ) / (2 ^ (n + 1) : ℝ) ≤ 1 := by
+        rw [one_div_le_one (by positivity)]
         exact_mod_cast Nat.one_le_pow _ _ (by norm_num)
-      have hdiv : (1 : ℝ) / (2 ^ (n + 1) : ℝ) ≤ 1 := by
-        exact div_le_one_of_le hle (by positivity)
       linarith
-    · -- 1 - 1 / 2^(n+1) < (0 : ℝ) + 1
-      have hpos : (0 : ℝ) < 1 / (2 ^ (n + 1) : ℝ) := by positivity
+    · have : (0 : ℝ) < 1 / (2 ^ (n + 1) : ℝ) := by positivity
       linarith
 
-  -- ⌊2 * y_n⌋ = 1
   have hy_floor : ∀ n, ⌊2 * y n⌋ = 1 := by
     intro n
     have h : 2 * y n = 1 + 1 / (2 ^ (n + 1) : ℝ) := by
       dsimp only [y]
-      ring
-      field_simp
-      rw [← pow_succ]
-      ring
+      calc
+        2 * (1 / 2 + 1 / (2 ^ (n + 2) : ℝ))
+          = 2 * (1 / 2) + 2 * (1 / (2 ^ (n + 2) : ℝ)) := by ring
+        _ = 1 + 2 / (2 ^ (n + 2) : ℝ) := by
+          congr 1
+          · norm_num
+          · field_simp
+        _ = 1 + 1 / (2 ^ (n + 1) : ℝ) := by
+          congr 1
+          rw [show (n + 2 : ℕ) = 1 + (n + 1) by omega]
+          rw [pow_add, pow_one]
+          field_simp
     rw [h]
     rw [Int.floor_eq_iff]
-    refine' ⟨_, _⟩
-    · -- (1 : ℝ) ≤ 1 + 1 / 2^(n+1)
-      positivity
-    · -- 1 + 1 / 2^(n+1) < (1 : ℝ) + 1
-      have hlt : (1 : ℝ) < 2 ^ (n + 1) := by
-        have h1n : (1 : ℕ) < 2 ^ (n + 1) := by
-          calc
-            (1 : ℕ) < 2 ^ 1 := by norm_num
-            _ ≤ 2 ^ (n + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
-        exact_mod_cast h1n
-      have hdiv : (1 : ℝ) / (2 ^ (n + 1) : ℝ) < 1 := by
-        exact (div_lt_one (by positivity)).mpr hlt
+    constructor <;> norm_num
+    · have : (0 : ℝ) ≤ 1 / (2 ^ (n + 1) : ℝ) := by positivity
+      linarith
+    · have : (1 : ℝ) / (2 ^ (n + 1) : ℝ) < 1 := by
+        rw [one_div_lt_one (by positivity)]
+        exact_mod_cast Nat.lt_pow_self (by norm_num)
       linarith
 
-  -- 1/2^{n+2} → 0
-  have h_inv : Tendsto (fun n : ℕ => (1 : ℝ) / (2 ^ (n + 2) : ℝ)) atTop (𝓝 0) := by
-    have h_pow : Tendsto (fun n : ℕ => (2 : ℝ) ^ (n + 2)) atTop atTop :=
-      (tendsto_pow_atTop_atTop_of_one_lt (by norm_num)).comp (tendsto_add_atTop_nat 2)
-    have h : Tendsto (fun n : ℕ => ((2 : ℝ) ^ (n + 2))⁻¹) atTop (𝓝 0) :=
-      tendsto_inv_atTop_zero.comp h_pow
-    have heq : (fun n : ℕ => (1 : ℝ) / (2 ^ (n + 2) : ℝ)) = fun n : ℕ => ((2 : ℝ) ^ (n + 2))⁻¹ := by
-      funext n
-      simp
-    rw [heq]
+  have h_half : (1 / 2 : ℝ) ∈ dyadiques_01 := by
+    refine ⟨?_, ?_, ?_⟩
+    · norm_num
+    · norm_num
+    · use 1, 1
+      norm_num
+
+  have hf_half : f (1 / 2) = 1 := by
+    have h := hf_eq (1 / 2) h_half
+    rw [h]
+    norm_num
+
+  have hfx : ∀ n, f (x n) = 0 := by
+    intro n
+    have h := hf_eq (x n) (hx_mem n)
+    rw [h, hx_floor n]
+    norm_cast
+
+  have hfy : ∀ n, f (y n) = 1 := by
+    intro n
+    have h := hf_eq (y n) (hy_mem n)
+    rw [h, hy_floor n]
+    norm_cast
+
+  have h_inv_pow_lim : Tendsto (fun n : ℕ => (1 : ℝ) / (2 ^ (n + 2) : ℝ)) atTop (𝓝 0) := by
+    have h : Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ n) atTop (𝓝 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+    have h2 : Tendsto (fun n : ℕ => n + 2) atTop atTop :=
+      tendsto_add_atTop_nat 2
+    have h3 : Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ (n + 2)) atTop (𝓝 0) :=
+      h.comp h2
+    have h4 : (fun n : ℕ => (1 : ℝ) / (2 ^ (n + 2) : ℝ)) = (fun n : ℕ => (1 / 2 : ℝ) ^ (n + 2)) := by
+      ext n
+      symm
+      rw [div_pow]
+      norm_num
+    rw [h4]
+    exact h3
+
+  have hx_lim : Tendsto x atTop (𝓝 (1 / 2)) := by
+    dsimp only [x]
+    have h : Tendsto (fun n : ℕ => (1 : ℝ) / 2 - 1 / (2 ^ (n + 2) : ℝ)) atTop (𝓝 (1 / 2 - 0)) :=
+      Tendsto.sub tendsto_const_nhds h_inv_pow_lim
+    have : (1 / 2 - 0 : ℝ) = 1 / 2 := by norm_num
+    rw [this] at h
     exact h
 
-  -- x_n → 1/2 et y_n → 1/2
-  have hx_lim : Tendsto x atTop (𝓝 (1 / 2 : ℝ)) := by
-    dsimp only [x]
-    exact tendsto_const_nhds.sub h_inv
-  have hy_lim : Tendsto y atTop (𝓝 (1 / 2 : ℝ)) := by
+  have hy_lim : Tendsto y atTop (𝓝 (1 / 2)) := by
     dsimp only [y]
-    exact tendsto_const_nhds.add h_inv
+    have h : Tendsto (fun n : ℕ => (1 : ℝ) / 2 + 1 / (2 ^ (n + 2) : ℝ)) atTop (𝓝 (1 / 2 + 0)) :=
+      Tendsto.add tendsto_const_nhds h_inv_pow_lim
+    have : (1 / 2 + 0 : ℝ) = 1 / 2 := by norm_num
+    rw [this] at h
+    exact h
 
-  -- f est continue en 1/2 : f ∘ x → f(1/2) et f ∘ y → f(1/2)
-  have hf_at : Tendsto f (𝓝 (1 / 2 : ℝ)) (𝓝 (f (1 / 2))) := hf_cont.continuousAt
-  have hfx : Tendsto (f ∘ x) atTop (𝓝 (f (1 / 2))) := hf_at.comp hx_lim
-  have hfy : Tendsto (f ∘ y) atTop (𝓝 (f (1 / 2))) := hf_at.comp hy_lim
+  have hf_cont_half : ContinuousAt f (1 / 2) := hf_cont.continuousAt
 
-  -- f(x_n) = 0 et f(y_n) = 1 (pour tout n)
-  have hfx_ev : (fun n => f (x n)) =ᶠ[atTop] fun _ => (0 : ℝ) := by
-    filter_upwards [eventually_ge_atTop 0] with n _
-    rw [hf_eq (x n) (hx_mem n), hx_floor n]
-    simp
-  have hfy_ev : (fun n => f (y n)) =ᶠ[atTop] fun _ => (1 : ℝ) := by
-    filter_upwards [eventually_ge_atTop 0] with n _
-    rw [hf_eq (y n) (hy_mem n), hy_floor n]
-    simp
+  have hfx_lim : Tendsto (f ∘ x) atTop (𝓝 (f (1 / 2))) :=
+    hf_cont_half.tendsto.comp hx_lim
 
-  have hfx_zero : Tendsto (fun n => f (x n)) atTop (𝓝 (0 : ℝ)) :=
-    hfx_ev.congr' tendsto_const_nhds
-  have hfy_one : Tendsto (fun n => f (y n)) atTop (𝓝 (1 : ℝ)) :=
-    hfy_ev.congr' tendsto_const_nhds
+  have hfy_lim : Tendsto (f ∘ y) atTop (𝓝 (f (1 / 2))) :=
+    hf_cont_half.tendsto.comp hy_lim
 
-  -- f(1/2) = 0 et f(1/2) = 1 : contradiction
-  have h0 : f (1 / 2) = 0 := tendsto_nhds_unique hfx hfx_zero
-  have h1 : f (1 / 2) = (1 : ℝ) := tendsto_nhds_unique hfy hfy_one
+  have hfx_const : Tendsto (f ∘ x) atTop (𝓝 0) := by
+    have h : f ∘ x = (fun _ => (0 : ℝ)) := by
+      ext n
+      exact hfx n
+    rw [h]
+    exact tendsto_const_nhds
+
+  have hfy_const : Tendsto (f ∘ y) atTop (𝓝 1) := by
+    have h : f ∘ y = (fun _ => (1 : ℝ)) := by
+      ext n
+      exact hfy n
+    rw [h]
+    exact tendsto_const_nhds
+
+  have h0 : f (1 / 2) = 0 :=
+    tendsto_nhds_unique hfx_lim hfx_const
+
+  have h1 : f (1 / 2) = 1 :=
+    tendsto_nhds_unique hfy_lim hfy_const
+
   linarith

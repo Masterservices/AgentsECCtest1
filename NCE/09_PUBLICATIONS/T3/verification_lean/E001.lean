@@ -1,9 +1,6 @@
 import Mathlib
 
-open Classical
-open Finset
-
-/-! # Types de base -/
+open Classical Finset Function
 
 abbrev Literal (n : ℕ) := Fin n × Bool
 abbrev Assignment (n : ℕ) := Fin n → Bool
@@ -12,447 +9,278 @@ abbrev Clause (n : ℕ) := Finset (Literal n)
 def satLit (a : Assignment n) (l : Literal n) : Prop :=
   if l.2 then a l.1 = true else a l.1 = false
 
-def satClause (a : Assignment n) (c : Clause n) : Prop :=
-  ∃ l ∈ c, satLit a l
+@[simp] lemma satLit_pos (a : Assignment n) (i : Fin n) : satLit a (i, true) ↔ a i = true := by simp [satLit]
+@[simp] lemma satLit_neg (a : Assignment n) (i : Fin n) : satLit a (i, false) ↔ a i = false := by simp [satLit]
 
-def satCNF (a : Assignment n) (F : List (Clause n)) : Prop :=
-  ∀ c ∈ F, satClause a c
+def satClause (a : Assignment n) (c : Clause n) : Prop := ∃ l ∈ c, satLit a l
+def satCNF (a : Assignment n) (F : List (Clause n)) : Prop := ∀ c ∈ F, satClause a c
+def satTerm (a : Assignment n) (t : Clause n) : Prop := ∀ l ∈ t, satLit a l
+def satDNF (a : Assignment n) (D : List (Clause n)) : Prop := ∃ t ∈ D, satTerm a t
 
-def satTerm (a : Assignment n) (t : Clause n) : Prop :=
-  ∀ l ∈ t, satLit a l
-
-def satDNF (a : Assignment n) (D : List (Clause n)) : Prop :=
-  ∃ t ∈ D, satTerm a t
-
-def paritySum (a : Assignment n) : ZMod 2 :=
-  (univ : Finset (Fin n)).sum fun i : Fin n => if a i then 1 else 0
-
-def parity (a : Assignment n) : Prop := paritySum a = 1
-
-def mentions (c : Clause n) (i : Fin n) : Prop :=
-  (i, true) ∈ c ∨ (i, false) ∈ c
-
-def flip (a : Assignment n) (i : Fin n) : Assignment n :=
-  Function.update a i (Bool.not (a i))
-
+def mentions (c : Clause n) (i : Fin n) : Prop := (i, true) ∈ c ∨ (i, false) ∈ c
+def flip (a : Assignment n) (i : Fin n) : Assignment n := update a i (!(a i))
 def isTautology (c : Clause n) : Prop := ∀ a, satClause a c
+def isTermContradiction (t : Clause n) : Prop := ∃ i, (i, true) ∈ t ∧ (i, false) ∈ t
 
-def removeTautologies (F : List (Clause n)) : List (Clause n) :=
-  F.filter fun c => ¬isTautology c
+@[simp] lemma flip_flip (a : Assignment n) (i : Fin n) : flip (flip a i) i = a := by
+  funext j; by_cases h : j = i <;> simp [flip, update, h]
 
-def negateLit (l : Literal n) : Literal n := (l.1, !l.2)
+def paritySum {n : ℕ} (a : Assignment n) : ZMod 2 := ∑ i : Fin n, if a i then 1 else 0
+def parity {n : ℕ} (a : Assignment n) : Prop := paritySum a = 1
 
-def negateTerm (t : Clause n) : Clause n := t.image negateLit
+lemma ZMod2_one_add_one : (1 + 1 : ZMod 2) = 0 := by decide
 
-/-! # Lemmes sur flip -/
+lemma ZMod2_cases (x : ZMod 2) : x = 0 ∨ x = 1 := by
+  revert x; decide
 
-lemma flip_flip (a : Assignment n) (i : Fin n) : flip (flip a i) i = a := by
-  funext j; by_cases h : j = i
-  · subst h; simp [flip, Function.update]
-  · simp [flip, Function.update, h]
+lemma paritySum_flip {n : ℕ} (a : Assignment n) (j : Fin n) :
+    paritySum (flip a j) = paritySum a + 1 := by
+  unfold paritySum flip
+  have h : ∀ i : Fin n, (if (update a j !(a j)) i then (1 : ZMod 2) else 0) =
+      (if a i then (1 : ZMod 2) else 0) + if i = j then 1 else 0 := by
+    intro i; by_cases hij : i = j
+    · subst hij; simp [update_same]; cases a j <;> simp [ZMod2_one_add_one]
+    · simp [update_noteq hij.symm, hij]
+  calc
+    ∑ i : Fin n, (if (update a j !(a j)) i then (1 : ZMod 2) else 0)
+    = ∑ i : Fin n, ((if a i then (1 : ZMod 2) else 0) + if i = j then 1 else 0) := by
+      refine sum_congr rfl (fun i _ => h i)
+    _ = ∑ i : Fin n, (if a i then (1 : ZMod 2) else 0) + ∑ i : Fin n, (if i = j then 1 else 0) :=
+      sum_add_distrib
+    _ = ∑ i : Fin n, (if a i then (1 : ZMod 2) else 0) + 1 := by
+      congr 1
+      calc
+        ∑ i ∈ (univ : Finset (Fin n)), (if i = j then (1 : ZMod 2) else 0)
+        = (if j = j then (1 : ZMod 2) else 0) := by
+          refine sum_eq_single j (fun b _ hbj => by simp [hbj]) (fun hj => False.elim (hj (mem_univ j)))
+        _ = 1 := by simp
 
-lemma flip_other (a : Assignment n) (i j : Fin n) (h : j ≠ i) :
-    flip a i j = a j := by simp [flip, Function.update, h]
-
-lemma satLit_flip_self (a : Assignment n) (i : Fin n) (b : Bool) :
-    satLit (flip a i) (i, b) ↔ ¬satLit a (i, b) := by
-  cases b
-  · simp [satLit, flip, Function.update]; cases a i <;> simp
-  · simp [satLit, flip, Function.update]; cases a i <;> simp
+lemma parity_flip {n : ℕ} (a : Assignment n) (j : Fin n) :
+    parity (flip a j) ↔ ¬parity a := by
+  unfold parity; rw [paritySum_flip]
+  rcases ZMod2_cases (paritySum a) with (h0 | h1)
+  · simp [h0]; decide
+  · simp [h1, ZMod2_one_add_one]
 
 lemma satLit_flip_other (a : Assignment n) (i j : Fin n) (h : j ≠ i) (b : Bool) :
     satLit (flip a i) (j, b) ↔ satLit a (j, b) := by
-  cases b <;> simp [satLit, flip, Function.update, h]
+  cases b <;> simp [satLit, flip, update, h]
 
 lemma satClause_flip (c : Clause n) (i : Fin n) (h_not : ¬mentions c i) (a : Assignment n) :
     satClause (flip a i) c ↔ satClause a c := by
+  have h_aux : ∀ l ∈ c, satLit (flip a i) l ↔ satLit a l := by
+    intro l hl; cases l with | mk k b =>
+    by_cases hki : k = i
+    · subst hki; cases b
+      · exact False.elim (h_not (Or.inl hl))
+      · exact False.elim (h_not (Or.inr hl))
+    · exact satLit_flip_other a i k hki b
   constructor
-  all_goals
-    intro h; unfold satClause at h ⊢
-    obtain ⟨l, hl, hl_sat⟩ := h
-    refine ⟨l, hl, ?_⟩
-    cases l with | mk j b =>
-    have hji : j ≠ i := by
-      intro hji; subst hji
-      unfold mentions at h_not
-      cases b <;> exact h_not (by simp [hl])
-    rw [satLit_flip_other a i j hji b]
-    exact hl_sat
+  · rintro ⟨l, hl, hs⟩; exact ⟨l, hl, (h_aux l hl).mp hs⟩
+  · rintro ⟨l, hl, hs⟩; exact ⟨l, hl, (h_aux l hl).mpr hs⟩
 
-/-! # Lemmes sur la parité -/
+lemma clause_taut_if_not_men (c : Clause n)
+    (h_sat : ∀ a, parity a → satClause a c) (j : Fin n) (h_not : ¬mentions c j) :
+    isTautology c := by
+  intro a; by_cases h : parity a
+  · exact h_sat a h
+  · have : parity (flip a j) := by rw [parity_flip]; exact h
+    exact (satClause_flip c j h_not a).mp (h_sat (flip a j) this)
 
-lemma ZMod2_add_self (x : ZMod 2) : x + x = 0 := by
-  calc x + x = 2 * x := by ring
-       _ = 0 := by simp [CharP.cast_eq_zero (R := ZMod 2)]
+lemma clause_men_all (c : Clause n)
+    (h_sat : ∀ a, parity a → satClause a c) (h_nt : ¬isTautology c) :
+    ∀ i, mentions c i := by
+  intro i; by_contra h; exact h_nt (clause_taut_if_not_men c h_sat i h)
 
-lemma paritySum_flip (a : Assignment n) (i : Fin n) :
-    paritySum (flip a i) = paritySum a + 1 := by
-  unfold paritySum
-  let f (a : Assignment n) (j : Fin n) : ZMod 2 := if a j then 1 else 0
-  let s := (univ : Finset (Fin n))
-  have hi : i ∈ s := mem_univ _
-  have h_not_mem : i ∉ s.erase i := by simp
-  have h_ins : insert i (s.erase i) = s := insert_erase hi
-  have h_erase (g : Fin n → ZMod 2) : s.sum g = g i + (s.erase i).sum g := by
-    rw [← h_ins, sum_insert h_not_mem]
-  have h_eq : (s.erase i).sum (f (flip a i)) = (s.erase i).sum (f a) := by
-    refine sum_congr rfl ?_
-    intro j hj
-    have hji : j ≠ i := (mem_erase.mp hj).1
-    simp [f, flip, Function.update_noteq hji]
-  have h_i : f (flip a i) i = 1 - f a i := by
-    simp [f, flip, Function.update]; cases a i <;> simp
-  calc
-    s.sum (f (flip a i)) = f (flip a i) i + (s.erase i).sum (f (flip a i)) := h_erase _
-    _ = (1 - f a i) + (s.erase i).sum (f a) := by rw [h_i, h_eq]
-    _ = (1 - f a i) + (s.sum (f a) - f a i) := by
-      have := h_erase (f a)
-      have h_sub : (s.erase i).sum (f a) = s.sum (f a) - f a i := by
-        rw [add_comm] at this; exact (eq_sub_of_add_eq this).symm
-      rw [h_sub]
-    _ = s.sum (f a) + 1 := by
-      calc
-        (1 - f a i) + (s.sum (f a) - f a i) =
-            s.sum (f a) + 1 - f a i - f a i := by abel
-        _ = s.sum (f a) + 1 - (f a i + f a i) := by abel
-        _ = s.sum (f a) + 1 - 0 := by rw [ZMod2_add_self]
-        _ = s.sum (f a) + 1 := by simp
+lemma unique_falsifier (c : Clause n) (h_all : ∀ i, mentions c i)
+    (h_nt : ¬isTautology c) (a₁ a₂ : Assignment n)
+    (h₁ : ¬satClause a₁ c) (h₂ : ¬satClause a₂ c) : a₁ = a₂ := by
+  funext i
+  have h₁n : ∀ l ∈ c, ¬satLit a₁ l := fun l hl hs => h₁ ⟨l, hl, hs⟩
+  have h₂n : ∀ l ∈ c, ¬satLit a₂ l := fun l hl hs => h₂ ⟨l, hl, hs⟩
+  rcases h_all i with (ht | hf)
+  · have h₁i := h₁n (i, true) ht; have h₂i := h₂n (i, true) ht
+    simp at h₁i h₂i; cases a₁ i <;> cases a₂ i <;> simp at h₁i h₂i ⊢ <;> (try contradiction) <;> (try rfl)
+  · have h₁i := h₁n (i, false) hf; have h₂i := h₂n (i, false) hf
+    simp at h₁i h₂i; cases a₁ i <;> cases a₂ i <;> simp at h₁i h₂i ⊢ <;> (try contradiction) <;> (try rfl)
 
-lemma ZMod2_cases (x : ZMod 2) : x = 0 ∨ x = 1 := by
-  rw [← ZMod.natCast_val x]
-  have : x.val < 2 := ZMod.val_lt x
-  have : x.val = 0 ∨ x.val = 1 := by omega
-  rcases this with (rfl | rfl) <;> simp
-
-lemma parity_flip (a : Assignment n) (i : Fin n) :
-    parity (flip a i) ↔ ¬parity a := by
-  unfold parity
-  rw [paritySum_flip]
-  suffices ∀ x : ZMod 2, (x + 1 = 1) ↔ x ≠ 1 by simpa
-  intro x
-  rcases ZMod2_cases x with (rfl | rfl)
-  · simp
-  · simp; omega
-
-/-! # Lemmes sur les clauses et la CNF -/
-
-lemma satCNF_removeTaut (a : Assignment n) (F : List (Clause n)) :
-    satCNF a F ↔ satCNF a (removeTautologies F) := by
-  unfold satCNF removeTautologies
+lemma satTerm_flip (t : Clause n) (i : Fin n) (h_not : ¬mentions t i) (a : Assignment n) :
+    satTerm (flip a i) t ↔ satTerm a t := by
+  have h_aux : ∀ l ∈ t, satLit (flip a i) l ↔ satLit a l := by
+    intro l hl; cases l with | mk k b =>
+    by_cases hki : k = i
+    · subst hki; cases b
+      · exact False.elim (h_not (Or.inl hl))
+      · exact False.elim (h_not (Or.inr hl))
+    · exact satLit_flip_other a i k hki b
   constructor
-  · intro h c hc
-    simp [List.mem_filter] at hc; exact h c hc.1
-  · intro h c hc
-    by_cases ht : isTautology c
-    · exact ht a
-    · exact h c (by simp [List.mem_filter, hc, ht])
+  · intro h l hl; exact (h_aux l hl).mp (h l hl)
+  · intro h l hl; exact (h_aux l hl).mpr (h l hl)
 
-lemma mentions_all_vars (F : List (Clause n))
-    (h_equiv : ∀ a, satCNF a F ↔ parity a)
-    (c : Clause n) (hc : c ∈ F) (hnt : ¬isTautology c) (i : Fin n) :
-    mentions c i := by
-  by_contra h_not
-  obtain ⟨a, ha⟩ : ∃ a, ¬satClause a c := by
-    simpa [isTautology] using hnt
-  have ha_flip : ¬satClause (flip a i) c := by
-    rwa [satClause_flip c i h_not]
-  have h_notsat : ¬satCNF a F := fun h => ha (h c hc)
-  have h_notsat_flip : ¬satCNF (flip a i) F := fun h => ha_flip (h c hc)
-  have h_np : ¬parity a := by rwa [← h_equiv a]
-  have h_npf : ¬parity (flip a i) := by rwa [← h_equiv (flip a i)]
-  have h_pf : parity (flip a i) := (parity_flip a i).mpr h_np
-  exact h_npf h_pf
+lemma term_men_all (t : Clause n)
+    (h_sat : ∀ a, satTerm a t → parity a) (h_nc : ¬isTermContradiction t) :
+    ∀ i, mentions t i := by
+  intro i; by_contra h_not
+  by_cases h_ex : ∃ a, satTerm a t
+  · obtain ⟨a, ha⟩ := h_ex
+    have hp : parity a := h_sat a ha
+    have hf : satTerm (flip a i) t := (satTerm_flip t i h_not a).mpr ha
+    have : parity (flip a i) := h_sat (flip a i) hf
+    rw [parity_flip] at this
+    exact this hp
+  · have hc : isTermContradiction t := by
+      unfold isTermContradiction
+      by_contra h_nc2
+      let a : Assignment n := fun k => if (k, true) ∈ t then true else if (k, false) ∈ t then false else true
+      have : ∃ x, satTerm x t := ⟨a, fun l hl => by
+        cases l with | mk k b => cases b
+        · simp [satLit]; dsimp [a]; simp [hl]
+        · simp [satLit]; dsimp [a]
+          by_cases hk : (k, true) ∈ t
+          · exact False.elim (h_nc2 ⟨k, hk, hl⟩)
+          · simp [hk]⟩
+      exact h_ex this
+    exact h_nc hc
 
-lemma falsified_at_most_one (c : Clause n)
-    (hm : ∀ i, mentions c i) (hnt : ¬isTautology c) :
-    ∀ a₁ a₂, ¬satClause a₁ c → ¬satClause a₂ c → a₁ = a₂ := by
-  intro a₁ a₂ h₁ h₂; funext i
-  have hmi := hm i
-  have h_nb : ¬((i, true) ∈ c ∧ (i, false) ∈ c) := by
-    intro ⟨ht, hf⟩
-    have : isTautology c := by
-      intro a; unfold satClause
-      cases a i
-      · exact ⟨(i, false), hf, by simp [satLit]⟩
-      · exact ⟨(i, true), ht, by simp [satLit]⟩
-    exact hnt this
-  cases hmi with
-  | inl ht =>
-    have hf : (i, false) ∉ c := fun h => h_nb ⟨ht, h⟩
-    have ha₁ : a₁ i = false := by
-      by_contra h; have : a₁ i = true := by cases a₁ i <;> simp_all
-      exact h₁ ⟨(i, true), ht, by simp [satLit, this]⟩
-    have ha₂ : a₂ i = false := by
-      by_contra h; have : a₂ i = true := by cases a₂ i <;> simp_all
-      exact h₂ ⟨(i, true), ht, by simp [satLit, this]⟩
-    simp [ha₁, ha₂]
-  | inr hf =>
-    have ht : (i, true) ∉ c := fun h => h_nb ⟨h, hf⟩
-    have ha₁ : a₁ i = true := by
-      by_contra h; have : a₁ i = false := by cases a₁ i <;> simp_all
-      exact h₁ ⟨(i, false), hf, by simp [satLit, this]⟩
-    have ha₂ : a₂ i = true := by
-      by_contra h; have : a₂ i = false := by cases a₂ i <;> simp_all
-      exact h₂ ⟨(i, false), hf, by simp [satLit, this]⟩
-    simp [ha₁, ha₂]
+lemma unique_satisfier (t : Clause n) (h_all : ∀ i, mentions t i)
+    (h_nc : ¬isTermContradiction t) (a₁ a₂ : Assignment n)
+    (h₁ : satTerm a₁ t) (h₂ : satTerm a₂ t) : a₁ = a₂ := by
+  funext i
+  rcases h_all i with (ht | hf)
+  · have h₁i := h₁ (i, true) ht; have h₂i := h₂ (i, true) ht; simp at h₁i h₂i; rw [h₁i, h₂i]
+  · have h₁i := h₁ (i, false) hf; have h₂i := h₂ (i, false) hf; simp at h₁i h₂i; rw [h₁i, h₂i]
 
-/-! # Comptage -/
+def evenAssignments (n : ℕ) : Finset (Assignment n) := univ.filter fun a => ¬parity a
+def oddAssignments (n : ℕ) : Finset (Assignment n) := univ.filter fun a => parity a
 
-lemma count_parity_true (hn : 0 < n) :
-    (univ.filter (fun a : Assignment n => parity a)).card = 2 ^ (n - 1) := by
-  let i0 : Fin n := ⟨0, hn⟩
-  have h_bij : Fintype.card {a : Assignment n // parity a} =
-      Fintype.card {a : Assignment n // ¬parity a} := by
-    apply Fintype.card_eq_of_equiv
-    refine {
-      toFun := fun ⟨a, ha⟩ => ⟨flip a i0, by
-        intro hf; exact ha ((parity_flip a i0).mp hf)⟩
-      invFun := fun ⟨a, ha⟩ => ⟨flip a i0, by
-        exact (parity_flip a i0).mpr ha⟩
-      left_inv := by
-        intro ⟨a, _⟩
-        apply Subtype.ext
-        simp [flip_flip]
-      right_inv := by
-        intro ⟨a, _⟩
-        apply Subtype.ext
-        simp [flip_flip]
-    }
-  have h_card_true : (univ.filter (fun a : Assignment n => parity a)).card =
-      Fintype.card {a : Assignment n // parity a} := by
-    rw [← Fintype.card_subtype]
-  have h_card_false : (univ.filter (fun a : Assignment n => ¬parity a)).card =
-      Fintype.card {a : Assignment n // ¬parity a} := by
-    rw [← Fintype.card_subtype]
-  have h_sum : (univ.filter (fun a : Assignment n => parity a)).card +
-      (univ.filter (fun a : Assignment n => ¬parity a)).card =
-      (univ : Finset (Assignment n)).card := by
-    classical
-    let s := univ.filter (fun a : Assignment n => parity a)
-    let t := univ.filter (fun a : Assignment n => ¬parity a)
-    have h1 : s ∪ t = (univ : Finset (Assignment n)) := by ext a; simp [s, t]
-    have h2 : s ∩ t = (∅ : Finset (Assignment n)) := by ext a; simp [s, t]
-    have := card_union_add_card_inter s t
-    simp [h1, h2] at this
-    omega
-  have h_total : (univ : Finset (Assignment n)).card = 2 ^ n := by
-    simp [Fintype.card_fun, Fintype.card_fin, Fintype.card_bool]
-  have h_double : 2 * (univ.filter (fun a : Assignment n => parity a)).card = 2 ^ n := by
-    rw [← h_bij, ← h_card_true, ← h_card_false] at h_sum
-    omega
-  have h_pow : 2 ^ n = 2 * 2 ^ (n - 1) := by
-    cases n with
-    | zero => contradiction
-    | succ m => simp [Nat.pow_succ, Nat.mul_comm, Nat.mul_left_comm]
-  rw [h_pow] at h_double; omega
+lemma even_card (hn : 0 < n) : (evenAssignments n).card = 2^(n-1) := by
+  let j : Fin n := ⟨0, hn⟩
+  have h_bij : (evenAssignments n).card = (oddAssignments n).card := by
+    have h_img : (evenAssignments n).image (fun x : Assignment n => flip x j) = oddAssignments n := by
+      ext a; simp [evenAssignments, oddAssignments]
+      constructor
+      · rintro ⟨b, _, hb, rfl⟩; rw [parity_flip]; exact hb
+      · intro ha; refine ⟨flip a j, mem_univ _, ?_, flip_flip a j⟩; rw [parity_flip]; exact ha.2
+    have h_inj : Injective (fun x : Assignment n => flip x j) := fun a₁ a₂ h => by
+      have : flip (flip a₁ j) j = flip (flip a₂ j) j := congrArg (fun x => flip x j) h
+      simpa using this
+    rw [←h_img, card_image_of_injective _ h_inj]
+  have h_sum : (evenAssignments n).card + (oddAssignments n).card = 2^n := by
+    have h_disj : Disjoint (evenAssignments n) (oddAssignments n) := by
+      simp [evenAssignments, oddAssignments, Disjoint]; intro a h₁ h₂; exact h₂ h₁
+    have h_union : (evenAssignments n) ∪ (oddAssignments n) = (univ : Finset (Assignment n)) := by
+      ext a; simp [evenAssignments, oddAssignments]; tauto
+    calc
+      (evenAssignments n).card + (oddAssignments n).card
+      = ((evenAssignments n) ∪ (oddAssignments n)).card := (card_union_of_disjoint h_disj).symm
+      _ = (univ : Finset (Assignment n)).card := by rw [h_union]
+      _ = Fintype.card (Assignment n) := card_univ
+      _ = 2^n := by simp [Assignment]
+  rw [h_bij] at h_sum
+  have : 2 * (evenAssignments n).card = 2^n := by rw [←h_sum, two_mul]
+  have hpow : 2 * 2^(n-1) = 2^n := by
+    rw [← pow_succ', Nat.sub_add_cancel (Nat.le_of_lt hn)]
+  rw [← hpow] at this
+  exact Nat.mul_left_cancel (by decide : 0 < 2) this
 
-lemma count_parity_false (hn : 0 < n) :
-    (univ.filter (fun a : Assignment n => ¬parity a)).card = 2 ^ (n - 1) := by
-  let i0 : Fin n := ⟨0, hn⟩
-  have h_bij : Fintype.card {a : Assignment n // parity a} =
-      Fintype.card {a : Assignment n // ¬parity a} := by
-    apply Fintype.card_eq_of_equiv
-    refine {
-      toFun := fun ⟨a, ha⟩ => ⟨flip a i0, by
-        intro hf; exact ha ((parity_flip a i0).mp hf)⟩
-      invFun := fun ⟨a, ha⟩ => ⟨flip a i0, by
-        exact (parity_flip a i0).mpr ha⟩
-      left_inv := by
-        intro ⟨a, _⟩
-        apply Subtype.ext
-        simp [flip_flip]
-      right_inv := by
-        intro ⟨a, _⟩
-        apply Subtype.ext
-        simp [flip_flip]
-    }
-  have h_card_true : (univ.filter (fun a : Assignment n => parity a)).card =
-      Fintype.card {a : Assignment n // parity a} := by
-    rw [← Fintype.card_subtype]
-  have h_card_false : (univ.filter (fun a : Assignment n => ¬parity a)).card =
-      Fintype.card {a : Assignment n // ¬parity a} := by
-    rw [← Fintype.card_subtype]
-  have h_sum : (univ.filter (fun a : Assignment n => parity a)).card +
-      (univ.filter (fun a : Assignment n => ¬parity a)).card =
-      (univ : Finset (Assignment n)).card := by
-    classical
-    let s := univ.filter (fun a : Assignment n => parity a)
-    let t := univ.filter (fun a : Assignment n => ¬parity a)
-    have h1 : s ∪ t = (univ : Finset (Assignment n)) := by ext a; simp [s, t]
-    have h2 : s ∩ t = (∅ : Finset (Assignment n)) := by ext a; simp [s, t]
-    have := card_union_add_card_inter s t
-    simp [h1, h2] at this
-    omega
-  have h_total : (univ : Finset (Assignment n)).card = 2 ^ n := by
-    simp [Fintype.card_fun, Fintype.card_fin, Fintype.card_bool]
-  have h_double : 2 * (univ.filter (fun a : Assignment n => ¬parity a)).card = 2 ^ n := by
-    rw [← h_bij, ← h_card_true, ← h_card_false] at h_sum
-    omega
-  have h_pow : 2 ^ n = 2 * 2 ^ (n - 1) := by
-    cases n with
-    | zero => contradiction
-    | succ m => simp [Nat.pow_succ, Nat.mul_comm, Nat.mul_left_comm]
-  rw [h_pow] at h_double; omega
+lemma odd_card (hn : 0 < n) : (oddAssignments n).card = 2^(n-1) := by
+  let j : Fin n := ⟨0, hn⟩
+  have h_bij : (oddAssignments n).card = (evenAssignments n).card := by
+    have h_img : (oddAssignments n).image (fun x : Assignment n => flip x j) = evenAssignments n := by
+      ext a; simp [evenAssignments, oddAssignments]
+      constructor
+      · rintro ⟨b, _, hb, rfl⟩; rw [parity_flip]; exact hb
+      · intro ha; refine ⟨flip a j, mem_univ _, ?_, flip_flip a j⟩; rw [parity_flip]; exact ha.2
+    have h_inj : Injective (fun x : Assignment n => flip x j) := fun a₁ a₂ h => by
+      have : flip (flip a₁ j) j = flip (flip a₂ j) j := congrArg (fun x => flip x j) h
+      simpa using this
+    rw [←h_img, card_image_of_injective _ h_inj]
+  rw [h_bij, even_card hn]
 
-/-! # Théorème principal (borne inférieure CNF) -/
-
-theorem cnf_lower_bound (n : ℕ) (hn : 0 < n) (F : List (Clause n))
-    (f : Assignment n → Prop)
-    (h_half : (univ.filter (fun a : Assignment n => f a)).card = 2 ^ (n - 1))
-    (h_flip : ∀ (a : Assignment n) (i : Fin n), f (flip a i) ↔ ¬f a)
-    (h_equiv : ∀ a, satCNF a F ↔ f a) :
-    F.length ≥ 2 ^ (n - 1) := by
-  let F' := removeTautologies F
-  have h_equiv' : ∀ a, satCNF a F' ↔ f a := fun a => by
-    rw [← satCNF_removeTaut]; exact h_equiv a
-  have h_len : F'.length ≤ F.length := List.length_filter_le _ _
-  have h_mem : ∀ c ∈ F', c ∈ F := fun c hc =>
-    (List.mem_filter.mp hc).1
-  have h_nt : ∀ c ∈ F', ¬isTautology c := fun c hc =>
-    (List.mem_filter.mp hc).2
-  have h_mentions : ∀ c ∈ F', ∀ i : Fin n, mentions c i := by
-    intro c hc i
-    by_contra h_not
-    obtain ⟨a, ha⟩ : ∃ a, ¬satClause a c := by
-      simpa [isTautology] using h_nt c hc
-    have ha_flip : ¬satClause (flip a i) c := by
-      rwa [satClause_flip c i h_not]
-    have h_notsat : ¬satCNF a F := fun h => ha (h c (h_mem c hc))
-    have h_notsat_flip : ¬satCNF (flip a i) F := fun h => ha_flip (h c (h_mem c hc))
-    have h_nf : ¬f a := by rwa [← h_equiv a]
-    have h_nff : ¬f (flip a i) := by rwa [← h_equiv (flip a i)]
-    have h_ff : f (flip a i) := (h_flip a i).mpr h_nf
-    exact h_nff h_ff
-  let falsified (c : Clause n) : Finset (Assignment n) :=
-    univ.filter fun a => ¬satClause a c
-  have h_fals_le1 : ∀ c ∈ F', (falsified c).card ≤ 1 := by
-    intro c hc
-    refine card_le_one.mpr ?_
-    intro a₁ ha₁ a₂ ha₂
-    simp [falsified] at ha₁ ha₂
-    exact falsified_at_most_one c (h_mentions c hc) (h_nt c hc) a₁ a₂ ha₁.2 ha₂.2
-  let S : Finset (Assignment n) := univ.filter fun a => ¬f a
-  have hS : S.card = 2 ^ (n - 1) := by
-    classical
-    let s := univ.filter (fun a : Assignment n => f a)
-    let t := S
-    have h1 : s ∪ t = (univ : Finset (Assignment n)) := by ext a; simp [s, t, S]
-    have h2 : s ∩ t = (∅ : Finset (Assignment n)) := by ext a; simp [s, t, S]
-    have hsum := card_union_add_card_inter s t
-    simp [h1, h2] at hsum
-    have htot : (univ : Finset (Assignment n)).card = 2 ^ n := by
-      simp [Fintype.card_fun, Fintype.card_fin, Fintype.card_bool]
-    have h_pow : 2 ^ n = 2 * 2 ^ (n - 1) := by
-      cases n with
-      | zero => contradiction
-      | succ m => simp [Nat.pow_succ, Nat.mul_comm, Nat.mul_left_comm]
-    rw [htot, h_pow] at hsum
-    rw [h_half] at hsum
-    omega
-  let F'_set := F'.toFinset
-  have h_cover : S ⊆ F'_set.biUnion falsified := by
-    intro a ha
-    simp [S] at ha
-    have h_ns : ¬satCNF a F' := by rwa [← h_equiv' a]
-    unfold satCNF at h_ns
-    push_neg at h_ns
-    obtain ⟨c, hc, hcf⟩ := h_ns
-    refine mem_biUnion.mpr ⟨c, ?_, ?_⟩
-    · simp [F'_set, List.mem_toFinset, hc]
-    · simp [falsified, hcf]
-  have h₁ : S.card ≤ (F'_set.biUnion falsified).card := card_le_card h_cover
-  have h₂ : (F'_set.biUnion falsified).card ≤
-      F'_set.sum (fun c => (falsified c).card) := card_biUnion_le _ _
-  have h₃ : F'_set.sum (fun c => (falsified c).card) ≤
-      F'_set.sum (fun _ => (1 : ℕ)) := by
-    refine sum_le_sum ?_
-    intro c hc
-    exact h_fals_le1 c (List.mem_toFinset.mp hc)
-  have h₄ : F'_set.sum (fun _ => (1 : ℕ)) = F'_set.card := by simp
-  have h₅ : F'_set.card ≤ F'.length := by
-    induction F' with
-    | nil => simp [F'_set]
-    | cons c F' ih =>
-      simp [F'_set, List.toFinset_cons] at ih ⊢
-      have : (insert c F'.toFinset).card ≤ F'.toFinset.card + 1 := card_insert_le
-      omega
-  have h_main : 2 ^ (n - 1) ≤ F'.length := by
-    calc 2 ^ (n - 1) = S.card := hS.symm
-      _ ≤ (F'_set.biUnion falsified).card := h₁
-      _ ≤ F'_set.sum (fun c => (falsified c).card) := h₂
-      _ ≤ F'_set.sum (fun _ => (1 : ℕ)) := h₃
-      _ = F'_set.card := h₄
-      _ ≤ F'.length := h₅
-  omega
-
-theorem enonce (n : ℕ) (hn : 0 < n) (F : List (Clause n))
-    (h_equiv : ∀ a : Assignment n, satCNF a F ↔ parity a) :
-    F.length ≥ 2 ^ (n - 1) := by
-  have h_half : (univ.filter (fun a : Assignment n => parity a)).card = 2 ^ (n - 1) :=
-    count_parity_true hn
-  exact cnf_lower_bound n hn F parity h_half
-    (fun a i => parity_flip a i) h_equiv
-
-/-! # Partie DNF (symétrique) -/
-
-lemma negateTerm_sat (a : Assignment n) (t : Clause n) :
-    satClause a (negateTerm t) ↔ ¬satTerm a t := by
+theorem enonce {n : ℕ} (hn : 0 < n) :
+    (∀ F : List (Clause n), (∀ a, satCNF a F ↔ parity a) → 2^(n-1) ≤ F.length) ∧
+    (∀ D : List (Clause n), (∀ a, satDNF a D ↔ parity a) → 2^(n-1) ≤ D.length) := by
   constructor
-  · intro h
-    intro ht
-    obtain ⟨l, hl, hls⟩ := h
-    rw [Finset.mem_image] at hl
-    obtain ⟨l', hl', rfl⟩ := hl
-    have hcontra := ht l' hl'
-    cases l' with | mk j b =>
-    cases b
-    · simp [satLit, negateLit] at hls hcontra
-      exact hcontra hls
-    · simp [satLit, negateLit] at hls hcontra
-      exact hls hcontra
-  · intro h
-    have hex : ∃ l ∈ t, ¬satLit a l := by
-      simpa [satTerm] using h
-    obtain ⟨l, hl, hnl⟩ := hex
-    use negateLit l
-    constructor
-    · rw [negateTerm, Finset.mem_image]
-      exact ⟨l, hl, rfl⟩
-    · cases l with | mk j b =>
-      cases b
-      · simp [satLit, negateLit] at hnl ⊢
-        exact hnl
-      · simp [satLit, negateLit] at hnl ⊢
-        exact hnl
-
-theorem enonce_dnf (n : ℕ) (hn : 0 < n) (D : List (Clause n))
-    (h_equiv : ∀ a : Assignment n, satDNF a D ↔ parity a) :
-    D.length ≥ 2 ^ (n - 1) := by
-  let F := D.map negateTerm
-  have h_equiv_F : ∀ a, satCNF a F ↔ ¬parity a := by
-    intro a
-    constructor
-    · intro h
-      by_contra hp
-      have hD : satDNF a D := (h_equiv a).mpr hp
-      obtain ⟨t, ht, hts⟩ := hD
-      have hmem : negateTerm t ∈ F := by
-        simp [F]; exact List.mem_map.mpr ⟨t, ht, rfl⟩
-      have hF := h _ hmem
-      have : ¬satTerm a t := (negateTerm_sat a t).mp hF
-      exact this hts
-    · intro h c hc
-      rw [List.mem_map] at hc
-      obtain ⟨x, hx, rfl⟩ := hc
-      rw [negateTerm_sat]
-      intro hst
-      have hD : satDNF a D := ⟨x, hx, hst⟩
-      have hp : parity a := (h_equiv a).mp hD
-      exact h hp
-  have h_half : (univ.filter (fun a : Assignment n => ¬parity a)).card = 2 ^ (n - 1) :=
-    count_parity_false hn
-  have h_flip : ∀ (a : Assignment n) (i : Fin n), (¬parity (flip a i)) ↔ ¬(¬parity a) := by
-    intro a i; rw [parity_flip]; simp
-  have h_len : F.length = D.length := by simp [F]
-  have := cnf_lower_bound n hn F (fun a => ¬parity a) h_half h_flip h_equiv_F
-  rwa [h_len] at this
+  · intro F h_rep
+    classical
+    have h_cov : ∀ a, ¬parity a → ∃ c, c ∈ F ∧ ¬satClause a c := by
+      intro a h
+      have hnc : ¬satCNF a F := mt (h_rep a).mp h
+      unfold satCNF at hnc
+      push_neg at hnc
+      exact hnc
+    noncomputable def covFun (a : Assignment n) : Clause n :=
+      if h : ¬parity a then Classical.choose (h_cov a h) else ∅
+    have covMem (a) (h : ¬parity a) : covFun a ∈ F := by
+      dsimp only [covFun]
+      rw [dite_eq_left h]
+      exact (Classical.choose_spec (h_cov a h)).1
+    have covFal (a) (h : ¬parity a) : ¬satClause a (covFun a) := by
+      dsimp only [covFun]
+      rw [dite_eq_left h]
+      exact (Classical.choose_spec (h_cov a h)).2
+    have covNT (a) (h : ¬parity a) : ¬isTautology (covFun a) := fun ht => covFal a h (ht a)
+    have covMen (a) (h : ¬parity a) (i : Fin n) : mentions (covFun a) i := by
+      have hs : ∀ b, parity b → satClause b (covFun a) := by
+        intro b hb; exact (h_rep b).mpr hb (covFun a) (covMem a h)
+      exact clause_men_all (covFun a) hs (covNT a h) i
+    let img := (evenAssignments n).image covFun
+    have imgSub : img ⊆ F.toFinset := by
+      intro c hc; rcases mem_image.mp hc with ⟨a, ha, rfl⟩
+      have ha' : ¬parity a := by simpa [evenAssignments] using ha
+      exact List.mem_toFinset.mpr (covMem a ha')
+    have injOn : ∀ a₁ ∈ evenAssignments n, ∀ a₂ ∈ evenAssignments n, covFun a₁ = covFun a₂ → a₁ = a₂ := by
+      intro a₁ ha₁ a₂ ha₂ heq
+      have h₁ : ¬parity a₁ := by simpa [evenAssignments] using ha₁
+      have h₂ : ¬parity a₂ := by simpa [evenAssignments] using ha₂
+      exact unique_falsifier (covFun a₁) (covMen a₁ h₁) (covNT a₁ h₁) a₁ a₂
+        (covFal a₁ h₁) (by rw [heq]; exact covFal a₂ h₂)
+    have imgCard : img.card = (evenAssignments n).card := by
+      unfold img; rw [card_image_of_injOn]; exact injOn
+    calc
+      2^(n-1) = (evenAssignments n).card := (even_card hn).symm
+      _ = img.card := imgCard.symm
+      _ ≤ F.toFinset.card := card_le_of_subset imgSub
+      _ ≤ F.length := List.toFinset_card_le F
+  · intro D h_rep
+    classical
+    have h_cov : ∀ a, parity a → ∃ t, t ∈ D ∧ satTerm a t := by
+      intro a h; simpa [satDNF] using (h_rep a).mpr h
+    noncomputable def covFun (a : Assignment n) : Clause n :=
+      if h : parity a then Classical.choose (h_cov a h) else ∅
+    have covMem (a) (h : parity a) : covFun a ∈ D := by
+      dsimp only [covFun]
+      rw [dite_eq_left h]
+      exact (Classical.choose_spec (h_cov a h)).1
+    have covSat (a) (h : parity a) : satTerm a (covFun a) := by
+      dsimp only [covFun]
+      rw [dite_eq_left h]
+      exact (Classical.choose_spec (h_cov a h)).2
+    have covNC (a) (h : parity a) : ¬isTermContradiction (covFun a) := by
+      intro hc; obtain ⟨i, hi₁, hi₂⟩ := hc
+      have hs := covSat a h
+      have h₁ : a i = true := by simpa [satLit] using hs (i, true) hi₁
+      have h₂ : a i = false := by simpa [satLit] using hs (i, false) hi₂
+      rw [h₁] at h₂; contradiction
+    have covMen (a) (h : parity a) (i : Fin n) : mentions (covFun a) i := by
+      have hs : ∀ b, satTerm b (covFun a) → parity b := by
+        intro b hb; exact (h_rep b).mp ⟨covFun a, covMem a h, hb⟩
+      exact term_men_all (covFun a) hs (covNC a h) i
+    let img := (oddAssignments n).image covFun
+    have imgSub : img ⊆ D.toFinset := by
+      intro c hc; rcases mem_image.mp hc with ⟨a, ha, rfl⟩
+      have ha' : parity a := by simpa [oddAssignments] using ha
+      exact List.mem_toFinset.mpr (covMem a ha')
+    have injOn : ∀ a₁ ∈ oddAssignments n, ∀ a₂ ∈ oddAssignments n, covFun a₁ = covFun a₂ → a₁ = a₂ := by
+      intro a₁ ha₁ a₂ ha₂ heq
+      have h₁ : parity a₁ := by simpa [oddAssignments] using ha₁
+      have h₂ : parity a₂ := by simpa [oddAssignments] using ha₂
+      exact unique_satisfier (covFun a₁) (covMen a₁ h₁) (covNC a₁ h₁) a₁ a₂
+        (covSat a₁ h₁) (by rw [heq]; exact covSat a₂ h₂)
+    have imgCard : img.card = (oddAssignments n).card := by
+      unfold img; rw [card_image_of_injOn]; exact injOn
+    calc
+      2^(n-1) = (oddAssignments n).card := (odd_card hn).symm
+      _ = img.card := imgCard.symm
+      _ ≤ D.toFinset.card := card_le_of_subset imgSub
+      _ ≤ D.length := List.toFinset_card_le D

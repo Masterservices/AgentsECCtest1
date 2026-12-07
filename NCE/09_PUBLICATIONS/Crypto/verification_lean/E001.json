@@ -1,0 +1,24 @@
+{
+ "id": "E001",
+ "chapitre": 3,
+ "nature": "Proposition",
+ "titre": "le fossé statistique",
+ "enonce": "Aucune fonction allongeante ne peut être statistiquement proche de l'uniforme ; seule l'indistinguabilité *calculatoire* est envisageable",
+ "statut_livre": "",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:79:2: error: No goals to be solved\nFichier.lean:89:10: error(lean.unknownIdentifier): Unknown identifier `div_le_div_iff`\nFichier.lean:111:4: error: No applicable extensionality theorem found for type\n  ℝ\n\nNote: Extensionality theorems can be registered by marking them with the `[ext]` attribute\nFichier.lean:126:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `Eq.mpr ?m.461\n  h_empty` is a proof of\n  ?m.459\nFichier.lean:128:37: error: failed to prove positivity/nonnegativity/nonzeroness\nFichier.lean:126:10: error: Application type mismatch: The argument\n  Fintype.card_eq_zero\nhas type\n  Fintype.card ?m.456 = 0\nbut is expected to have type\n  ?m.459 = ¬Nonempty { x // G x = y }\nin the application\n  Eq.mpr Fintype.card_eq_zero\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. On suppose seulement que G est une fonction déterministe de Fin(2^n) vers Fin(2^ℓ) avec n < ℓ.",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "L'énoncé Lean (statDist ≥ 1/2 si n < ℓ) est correct et fidèle à la proposition du livre. La preuve reste inachevée et échoue sur des erreurs de tactiques/lemmes (div_le_div_iff, positivity, ext, réécritures), pas sur le sens de l'énoncé.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

@@ -5,11 +5,15 @@
  "titre": ":",
  "enonce": "Un neurone à seuil dont tous les poids sont positifs ou nuls ($w_i \\ge 0$ pour tout $i$) calcule une fonction booléenne monotone",
  "statut_livre": "PROUVÉ",
- "statut_lean": "non prouvé",
- "fidele": null,
+ "statut_lean": "prouvé",
+ "fidele": true,
  "ecarts": "",
- "essais": 3,
+ "essais": 2,
  "modele": "qwen-3.7-max-thinking",
- "derniere_erreur": "Fichier.lean:9:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'\nFichier.lean:23:4: error: No goals to be solved\nFichier.lean:29:6: error: unsolved goals\ncase false\nn : ℕ\nneur : NeuroneSeuil n\nh_poids : ∀ (i : Fin n), 0 ≤ neur.w i\nx y : Fin n → Bool\nh_le : ∀ (i : Fin n), x i = true → y i = true\nhx : (if (∑ i, neur.w i * if x i = true then 1 else 0) ≥ neur.θ then true else false) = true\nh_sum_x_ge : (∑ i, neur.w i * if x i = true then 1 else 0) ≥ neur.θ\ni : Fin n\na✝ : i ∈ Finset.univ\nhx_i : x i = false\n⊢ 0 ≤ if y i = true then 1 else 0\nFichier.lean:32:10: error: Type mismatch\n  h_le i hx_i\nhas type\n  y i = true\nbut is expected to have type\n  False\nFichier.lean:39:2: error: No goals to be solved\nFichier.lean:29:14: warning: This simp argument is unused:\n  hx_i\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:33:16: warning: This simp argument is unused:\n  hx_i\n\nHint: Omit it from the simp argument list.\n  [apply] simp [hy_i]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:33:22: warning: This simp argument is unused:\n  hy_i\n\nHint: Omit it from the simp argument list.\n  [apply] simp [hx_i]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
- "hypotheses_ajoutees": "Aucune hypothèse ajoutée, modélisation fidèle."
+ "derniere_erreur": "Fichier.lean:24:4: error: No goals to be solved\nFichier.lean:47:2: error: No goals to be solved\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. L'énoncé est formalisé tel quel.",
+ "reprise": {
+  "essais": 2,
+  "ancien_statut": "non prouvé"
+ }
 }

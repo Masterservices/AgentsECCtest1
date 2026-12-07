@@ -24,8 +24,6 @@ theorem enonce {V : Type} {E : V → V → Prop} {k : ℕ}
   obtain ⟨x, hxV, hx⟩ := hp
   obtain ⟨y, hyV, hy⟩ := hr
   have hpath : Relation.ReflTransGen (EdgeIn E V_H) x y := h_conn x hxV y hyV
-  -- Énoncé généralisé : tout sommet z accessible depuis x par un chemin dans H
-  -- « voit » tout indice q compris entre les sacs extrêmes.
   suffices hgen : ∀ (z : V), Relation.ReflTransGen (EdgeIn E V_H) x z →
       ∀ (a b c : Fin k), a ≤ b → b ≤ c →
         x ∈ PD.B a → z ∈ PD.B c → ∃ v ∈ V_H, v ∈ PD.B b by
@@ -35,9 +33,7 @@ theorem enonce {V : Type} {E : V → V → Prop} {k : ℕ}
   | refl =>
     intro a b c hab hbc hx' hzc
     exact ⟨x, hxV, PD.interval_property x a b c hab hbc hx' hzc⟩
-  | tail ih hwz w =>
-    -- ih : ∀ a b c, a ≤ b → b ≤ c → x ∈ PD.B a → w ∈ PD.B c → ∃ v ∈ V_H, v ∈ PD.B b
-    -- hwz : EdgeIn E V_H w z
+  | tail w hwz =>
     intro a b c hab hbc hx' hzc
     obtain ⟨s, hsw, hsz⟩ := PD.covers_edges w z hwz.2.2
     rcases le_total b s with hbs | hsb

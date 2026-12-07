@@ -5,11 +5,15 @@
  "titre": "16.2 (accumulation additive, sous hypothèse uniforme",
  "enonce": "Supposons que $T_1$ produise $b$ avec $\\Pr_x[\\,b(x)\\neq a(x)\\,]\\le\\varepsilon_1$, et que $T_2$ vérifie, *pour tout* objet $b$ de $\\mathcal B$, $\\Pr_x[\\,T_2(b)(x)\\neq b(x)\\,]\\le\\varepsilon_2$. Alors $\\Pr_x[\\,T_2(T_1(a))(x)\\neq a(x)\\,]\\le\\varepsilon_1+\\varepsilon_2$",
  "statut_livre": "PROUVÉ",
- "statut_lean": "non prouvé",
- "fidele": null,
+ "statut_lean": "prouvé",
+ "fidele": true,
  "ecarts": "",
  "essais": 3,
  "modele": "qwen-3.7-max-thinking",
- "derniere_erreur": "Fichier.lean:19:4: warning: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [Finset.mem_filter, hq]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nFichier.lean:11:0: warning: automatically included section variable(s) unused in theorem `Pr_mono`:\n  [DecidableEq X]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq X] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nFichier.lean:37:8: error: Tactic `left` failed: target is not an inductive datatype\n\ncase inl\nX : Type u_1\ninst✝⁴ : Fintype X\ninst✝³ : Nonempty X\ninst✝² : DecidableEq X\np q : X → Prop\ninst✝¹ : DecidablePred p\ninst✝ : DecidablePred q\nx : X\nhx : x ∈ {x | p x ∨ q x}\nhp : p x\n⊢ x ∈ Finset.filter p Finset.univ ∪ Finset.filter q Finset.univ\nFichier.lean:40:8: error: Tactic `right` failed: target is not an inductive datatype\n\ncase inr\nX : Type u_1\ninst✝⁴ : Fintype X\ninst✝³ : Nonempty X\ninst✝² : DecidableEq X\np q : X → Prop\ninst✝¹ : DecidablePred p\ninst✝ : DecidablePred q\nx : X\nhx : x ∈ {x | p x ∨ q x}\nhq : q x\n⊢ x ∈ Finset.filter p Finset.univ ∪ Finset.filter q Finset.univ\nFichier.lean:54:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑(?m + ?n)\nin the target expression\n  (↑(Finset.filter p Finset.univ).card + ↑(Finset.filter q Finset.univ).card) * (↑(Fintype.card X))⁻¹ =\n    ↑(Finset.filter p Finset.univ).card * (↑(Fintype.card X))⁻¹ +\n      ↑(Finset.filter q Finset.univ).card * (↑(Fintype.card X))⁻¹\n\nX : Type u_1\ninst✝⁴ : Fintype X\ninst✝³ : Nonempty X\ninst✝² : DecidableEq X\np q : X → Prop\ninst✝¹ : DecidablePred p\ninst✝ : DecidablePred q\nhcard : {x | p x ∨ q x}.card ≤ (Finset.filter p Finset.univ).card + (Finset.filter q Finset.univ).card\nhcast : ↑{x | p x ∨ q x}.card ≤ ↑(Finset.filter p Finset.univ).card + ↑(Finset.filter q Finset.univ).card\nhinv : 0 ≤ (↑(Fintype.card X))⁻¹\nhmain :\n  ↑{x | p x ∨ q x}.card * (↑(Fintype.card X))⁻¹ ≤\n    (↑(Finset.filter p Finset.univ).card + ↑(Finset.filter q Finset.univ).card) * (↑(Fintype.card X))⁻¹\n⊢ (↑(Finset.filter p Finset.univ).card + ↑(Finset.filter q Finset.univ).card) * (↑(Fintype.card X))⁻¹ =\n    ↑(Finset.filter p Finset.univ).card * (↑(Fintype.card X))⁻¹ +\n      ↑(Finset.filter q Finset.univ).card * (↑(Fintype.card X))⁻¹\n",
- "hypotheses_ajoutees": "Espace d'entrée X fini et non vide (Fintype, Nonempty), égalité décidable sur X et sur le type de sortie α, prédicats d'erreur décidables — tous nécessaires pour définir Pr comme fréquence uniforme et raisonner dessus."
+ "derniere_erreur": "Fichier.lean:30:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Max (Finset X)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nFichier.lean:35:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidableEq X\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée, seulement correction de l'instance manquante DecidableEq X",
+ "reprise": {
+  "essais": 3,
+  "ancien_statut": "non prouvé"
+ }
 }

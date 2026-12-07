@@ -1,0 +1,24 @@
+{
+ "id": "E003",
+ "chapitre": 2,
+ "nature": "Théorème",
+ "titre": "2.8 (Lemme de substitution",
+ "enonce": "Si $\\Gamma, x{:}A \\vdash M : B$ et $\\Gamma \\vdash N : A$, alors $\\Gamma \\vdash M[x := N] : B$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:84:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (Γ.update y C).update y' C'\nin the target expression\n  HasType ((Γ✝.update y C).update y' C') P' B'\n\ncase neg\nΓ : Ctxt\nM : Tm\nA : Ty\nΓ✝ : Ctxt\ny' : Var\nC' : Ty\nP' : Tm\nB' : Ty\nhP : HasType (Γ✝.update y' C') P' B'\nih : ∀ (y : Var) (C : Ty), ¬FV P' y → HasType ((Γ✝.update y' C').update y C) P' B'\ny : Var\nC : Ty\nhy : ¬FV (Tm.abs y' C' P') y\nhy' : ¬y' = y\nh_not_fv : ¬FV P' y\n⊢ HasType ((Γ✝.update y C).update y' C') P' B'\n",
+ "hypotheses_ajoutees": "Condition de fraîcheur (Barendregt) : ∀ y, BV M y → ¬ FV N y — aucune variable liée de M n'est libre dans N, nécessaire avec une substitution naïve à variables nommées pour éviter la capture.",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "L'énoncé Lean est fidèle (les hypothèses de fraîcheur ajoutées sont la convention d'origine standard), mais l'erreur vient d'une tactique : l'`induction ... generalizing` a remplacé Γ par une variable Γ✝ inaccessible, si bien que le `rw [Ctxt.update_swap Γ ...]` cherche le motif avec le mauvais Γ et ne le trouve pas dans le but. C'est un problème de preuve (noms de variables/tactique), pas de l'énoncé ni du livre.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}
