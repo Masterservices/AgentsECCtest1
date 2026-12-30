@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier des méthodes</title>
+<meta name="claude:search" content="Application en français qui guide pas à pas sept méthodes de production assistée par IA : livre, livre à angle neuf, chansons pour Suno, paroles en derja tunisienne, leçon de langue, dictionnaire de compétences, demande relue. On remplit des champs, on lance ou copie la consigne, et des contrôles qualité vérifient la réponse. Deux autres pages classent les livres par thème et les outils du dépôt. Bandeau indigo, fond clair.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12151b);--soft:light-dark(#f1f2fc,#1c2030);--ink:light-dark(#161a22,#e8eaef);--mut:light-dark(#555d6b,#a4acba);
+--line:light-dark(#d6d9ea,#343a4c);--dia:light-dark(#4350c4,#9ca7f7);--on:light-dark(#fff,#12151b);--band:light-dark(#2f3a9e,#232a63);--cla:light-dark(#b0521f,#ee9a6c);
+--ok:light-dark(#1f7a4d,#5fc493);--bad:light-dark(#b3352f,#f08b84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}h2{font-size:32px;letter-spacing:-.015em}h3{font-size:20px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--band);color:#fff}
+header .w{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:10px}
+h1{font-size:20px;margin-inline-end:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:500}
+nav a[aria-current]{background:#fff;color:#2f3a9e}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600;cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+button.main{background:var(--dia);color:var(--on);border-color:var(--dia)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--cla);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+textarea{resize:vertical;line-height:1.5}
+label{display:grid;gap:4px;font-weight:500;align-content:start}
+a{color:var(--dia)}
+.mut{color:var(--mut)}.small{font-size:14px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}code{overflow-wrap:anywhere}
+pre{margin:0;padding:14px;background:var(--soft);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* Méthodes : liste à gauche, travail à droite */
+#v-methodes{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;padding-block:28px 64px;align-items:start}
+#rail{display:grid;gap:22px}
+#rail h3{font-size:16px;margin-bottom:6px}
+#rail ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#rail li>button,#rail li>a{width:100%;min-height:44px;border:0;background:none;text-align:start;text-decoration:none;color:inherit;padding:9px 12px;border-radius:6px;font-weight:500;display:block}
+#rail [aria-current]{background:var(--soft);color:var(--dia);font-weight:700}
+#rail small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+#travail{display:grid;gap:26px}
+#pas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#pas li{flex:1 1 140px;border-top:5px solid var(--line);padding-top:7px;font-size:14px;font-weight:500}
+#pas li.fait{border-color:var(--ok)}#pas li.revoir{border-color:var(--cla)}
+#pas small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;background:var(--soft);padding:20px;border-radius:8px}
+.champs .long{grid-column:1/-1}
+.etape{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:22px}
+.ctrl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:4px 20px;font-size:15px}
+.ctrl li{padding-inline-start:26px;position:relative;overflow-wrap:anywhere}
+.ctrl li::before{content:"✓";position:absolute;inset-inline-start:4px;color:var(--ok);font-weight:700}
+.ctrl .non{color:var(--bad)}.ctrl .non::before{content:"✕";color:var(--bad)}
+summary{cursor:pointer;font-weight:600;padding-block:10px;color:var(--dia)}
+.vue{display:grid;gap:18px}.vue article{background:var(--soft);border-radius:8px;padding:18px;display:grid;gap:8px}
+.vue p{white-space:pre-line}.trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.choix label{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:12px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;font-weight:400;cursor:pointer}
+.choix input{width:20px;height:20px;min-height:0;margin:2px 0}.choix label:has(:checked){border-color:var(--dia);background:var(--soft)}
+.bad{color:var(--bad)}
+/* Thèmes et outils */
+.page{padding-block:32px 64px;display:grid;gap:36px}
+#projets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px}
+#projets>div{border-top:5px solid var(--dia);padding-top:12px;display:grid;gap:4px;align-content:start}
+#projets b{font-size:42px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fam{display:grid;gap:4px}
+.fam button{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr) 40px;gap:12px;border:0;padding:6px 10px;text-align:start;font-weight:500;width:100%}
+.fam button[aria-pressed=true]{background:var(--soft);color:var(--dia)}
+.fam i{height:20px;background:var(--dia);border-radius:3px;display:block}
+.fam span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{border-top:1px solid var(--line);padding-block:11px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 24px}
+.liste .mut{font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:860px){#v-methodes{grid-template-columns:minmax(0,1fr);gap:24px}
+#rail ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#rail #lm small{display:none}#lm a{border:1px solid var(--line)!important}h2{font-size:28px}}
+@media(max-width:560px){.liste li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Atelier des méthodes</h1>
+<nav aria-label="Pages"><a href="#methodes">Méthodes</a><a href="#themes">Thèmes</a><a href="#outils">Outils</a><a href="../index.html" id="site" hidden>Site</a></nav></div></header>
+
+<main class="w">
+<div id="v-methodes">
+  <div id="rail">
+    <section><h3>Méthodes</h3><ul id="lm"></ul></section>
+    <section><h3>Mes dossiers</h3><ul id="ld"></ul><p class="small mut" id="etat" role="status"></p></section>
+  </div>
+  <div id="travail"></div>
+</div>
+
+<div id="v-themes" class="page" hidden>
+  <div><h2>Quatre productions, une même façon de travailler</h2></div>
+  <div id="projets"></div>
+    <section><h3 style="margin-bottom:12px">Livres par famille de thèmes</h3><div class="fam" id="fam"></div></section>
+    <section><h3 style="margin-bottom:12px">À reprendre</h3><ul class="liste" id="alertes"></ul></section>
+  <section><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 id="nl"></h3><input id="q" type="search" placeholder="Chercher un titre ou un thème" aria-label="Chercher un livre" style="max-width:340px"></div>
+  <ul class="liste" id="livres"></ul><p style="margin-top:14px"><button id="plus">Afficher la suite</button></p></section>
+</div>
+
+<div id="v-outils" class="page" hidden>
+  <div class="row" style="justify-content:space-between"><h2>Outils développés</h2><input id="qo" type="search" placeholder="Chercher un outil" aria-label="Chercher un outil" style="max-width:340px"></div>
+  <div id="outils" class="page" style="padding:0"></div>
+</div>
+</main>
+
+<script src="controles.js"></script>
+<script src="methodes.js"></script>
+<script>
+{
+const DEPOT = "https://github.com/Masterservices/AgentsECCtest1/blob/main/";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lien = (f, nom = f) => `<a href="${esc(encodeURI(DEPOT + f))}" target="_blank" rel="noopener">${esc(nom)}</a>`;
+const L = v => Array.isArray(v) ? v : [];
+$("site").hidden = !!window.claude;
+
+/* ---------- Rangement : base privée de l'artefact si elle existe, sinon ce navigateur ---------- */
+const PREFIXE = "atelier-methodes:";
+const etat = t => { $("etat").textContent = t; };
+const range = (() => {
+  let col = null; const attente = new Map(), minuteurs = new Map(), files = new Map();
+  const local = {
+    lister() { const r = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PREFIXE)) try { r[k.slice(PREFIXE.length)] = JSON.parse(localStorage.getItem(k)); } catch (e) { /* entrée illisible : ignorée */ } } return r; },
+    ecrire(id, o) { o ? localStorage.setItem(PREFIXE + id, JSON.stringify(o)) : localStorage.removeItem(PREFIXE + id); },
+  };
+  const pret = (async () => {
+    if (window.claude?.use) {
+      const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+      const moi = db && user && await user.id();
+      if (moi) col = db.collection("data/users/" + moi);
+    }
+  })().catch(() => { col = null; });
+  async function pousser(id) {
+    await pret;
+    if (!attente.has(id)) return;
+    const o = attente.get(id); attente.delete(id);
+    try {
+      if (col) await (o ? col.doc(id).set(o) : col.doc(id).delete()); else local.ecrire(id, o);
+      if (!attente.size) etat(col ? "Enregistré, visible par vous seul" : "Enregistré dans ce navigateur");
+    } catch (e) { if (!attente.has(id)) attente.set(id, o); etat("Non enregistré : copiez vos textes avant de fermer la page"); }
+  }
+  return {
+    ecrire(id, o, delai = 700) {
+      attente.set(id, o && JSON.parse(JSON.stringify(o))); etat("Enregistrement…"); clearTimeout(minuteurs.get(id));
+      minuteurs.set(id, setTimeout(() => files.set(id, (files.get(id) || Promise.resolve()).then(() => pousser(id))), delai));
+    },
+    async lister() {
+      await pret;
+      if (!col) return local.lister();
+      const r = {}; (await col.get()).docs.forEach(d => { r[d.id] = d.data(); }); return r;
+    },
+  };
+})();
+
+/* ---------- Dossiers : {id, m, nom, champs, sorties, maj} ; chaque sortie est rangée à part ---------- */
+const dossiers = new Map(); let D = null, peutLancer = null, telecharger = null, cours = null;
+const piece = {};
+const methode = c => METHODES.find(m => m.cle === c) || METHODES[0];
+const neuf = m => ({ id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), m: m.cle, nom: "", champs: Object.fromEntries(m.champs.map(c => [c.cle, c.defaut])), sorties: {}, maj: 0 });
+const cleDoc = (d, k) => d.id + "__" + k.replace(":", "-");
+const brouillons = {};
+function garder(d, k) {
+  d.maj = Date.now(); const m = methode(d.m), nouveau = !dossiers.has(d.id);
+  d.nom = String(d.champs[m.champs[0].cle] || m.nom).slice(0, 60); dossiers.set(d.id, d); delete brouillons[d.m];
+  range.ecrire(d.id, { type: "dossier", m: d.m, nom: d.nom, champs: d.champs, maj: d.maj });
+  if (k) range.ecrire(cleDoc(d, k), d.sorties[k] ? { type: "sortie", d: d.id, k, t: d.sorties[k] } : null);
+  if (nouveau || !k) rail();
+}
+async function charger() {
+  try {
+    const tout = await range.lister();
+    for (const [id, o] of Object.entries(tout)) if (o.type === "dossier" && !dossiers.has(id) && METHODES.some(m => m.cle === o.m))
+      dossiers.set(id, { id, m: o.m, nom: o.nom, champs: { ...neuf(methode(o.m)).champs, ...o.champs }, sorties: {}, maj: o.maj });
+    for (const o of Object.values(tout)) if (o.type === "sortie" && dossiers.has(o.d)) dossiers.get(o.d).sorties[o.k] ??= o.t;
+    rail(); if (dossiers.size) return;
+    etat("Un dossier s'enregistre dès votre première modification.");
+  } catch (e) { etat("Dossiers enregistrés illisibles pour le moment. Rechargez la page pour réessayer."); }
+}
+
+/* ---------- Liste de gauche ---------- */
+function rail() {
+  $("lm").innerHTML = METHODES.map(m => `<li><a href="#methode-${m.cle}" ${D?.m === m.cle ? 'aria-current="true"' : ""}>${esc(m.nom)}<small>${m.etapes.length} étapes</small></a></li>`).join("");
+  $("ld").innerHTML = [...dossiers.values()].sort((a, b) => b.maj - a.maj).map(d => `<li><button data-dos="${esc(d.id)}" ${D?.id === d.id ? 'aria-current="true"' : ""}>${esc(d.nom)}<small>${esc(methode(d.m).nom)}</small></button></li>`).join("");
+}
+$("ld").onclick = e => { const b = e.target.closest("[data-dos]"); if (b) ouvrir(dossiers.get(b.dataset.dos)); };
+function ouvrir(d) {
+  D = d; const h = "#methode-" + d.m;
+  rail(); travail();
+  if (location.hash !== h) location.hash = h.slice(1);
+}
+
+/* ---------- Espace de travail ---------- */
+const sortie = (d = D) => k => d.sorties[k] || "";
+const pieces = e => e.pieces ? L(e.pieces(sortie())) : null;
+function cle(e) {
+  const P = pieces(e); if (!P) return e.cle;
+  const k = D.id + e.cle; if (!P.some(p => p.cle === piece[k])) piece[k] = (P.find(p => !D.sorties[e.cle + ":" + p.cle]) || P[0])?.cle;
+  return e.cle + ":" + piece[k];
+}
+const num = k => k.split(":")[1];
+const pret = e => (e.pret ? e.pret(sortie()) : true) && (!e.pieces || pieces(e).length > 0) && (e.type !== "choix" || e.options(sortie()).length > 0);
+const verdict = (e, k = cle(e)) => D.sorties[k] && e.controle ? e.controle(D.sorties[k], D.champs, sortie(), num(k)) : [];
+const relu = e => { try { return JSON.parse(D.sorties[e.cle]); } catch (x) { return { coches: [], note: "", remarque: "" }; } };
+function statut(e) {
+  if (e.type === "relecture") { const n = relu(e).coches.filter(Boolean).length; return [n === e.points.length ? "fait" : n ? "revoir" : "", `${n} sur ${e.points.length} points`]; }
+  if (e.type === "choix") return D.sorties[e.cle] ? ["fait", "Choisie"] : ["", "À faire"];
+  const P = pieces(e), ks = P ? P.map(p => e.cle + ":" + p.cle) : [e.cle], faits = ks.filter(k => D.sorties[k]);
+  if (!faits.length) return ["", "À faire"];
+  const non = faits.reduce((n, k) => n + verdict(e, k).filter(x => !x.ok).length, 0);
+  return [non ? "revoir" : faits.length === ks.length ? "fait" : "", (P ? `${faits.length} sur ${ks.length}` : "Écrit") + (non ? `, ${non} à corriger` : "")];
+}
+const pas = () => { $("pas").innerHTML = methode(D.m).etapes.map(e => { const [c, t] = statut(e); return `<li class="${c}">${esc(e.nom)}<small>${esc(t)}</small></li>`; }).join(""); };
+
+function champ(c) {
+  const v = D.champs[c.cle], a = `id="c-${c.cle}" data-champ="${c.cle}"`;
+  const f = c.type === "long" ? `<textarea ${a} rows="${Math.min(8, Math.max(2, String(v).split("\n").length + 1))}">${esc(v)}</textarea>`
+    : c.type === "choix" ? `<select ${a}>${c.options.map(o => `<option ${o === v ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`
+    : c.type === "nombre" ? `<input ${a} type="number" min="${c.min}" max="${c.max}" value="${esc(v)}">` : `<input ${a} value="${esc(v)}">`;
+  return `<label class="${c.type === "long" ? "long" : ""}">${esc(c.nom)}${f}</label>`;
+}
+function travail() {
+  const m = methode(D.m), enregistre = dossiers.has(D.id);
+  $("travail").innerHTML = `<div style="display:grid;gap:8px"><h2>${esc(m.nom)}</h2><p>${esc(m.resultat)}</p><p class="mut" style="max-width:70ch">${esc(m.pourquoi)}</p></div>
+  <ol id="pas"></ol>
+  <div class="champs">${m.champs.map(champ).join("")}</div>
+  ${m.etapes.map((e, i) => `<section class="etape" id="e-${i}"></section>`).join("")}
+  <section class="etape"><h3>Emporter le résultat</h3><div class="row"><button data-a="copier-tout">Copier tout</button><button data-a="fichier" ${window.claude && !telecharger ? "hidden" : ""}>Télécharger</button>
+  <button data-a="nouveau">Nouveau dossier</button>${enregistre ? '<button data-a="supprimer">Supprimer ce dossier</button>' : ""}</div></section>
+  <section class="etape"><h3>Produire en série dans le dépôt</h3><p>${esc(m.serie.texte)}</p><pre>${esc(m.serie.commande)}</pre><div class="row"><button data-a="copier-cmd">Copier la commande</button></div>
+  <p class="small mut">Code d'origine : ${m.source.map(f => lien(f)).join(", ")}</p></section>`;
+  m.etapes.forEach((e, i) => etape(i)); pas();
+}
+function etape(i) {
+  const m = methode(D.m), e = m.etapes[i], b = $("e-" + i); if (!b) return;
+  const tete = `<div><h3>${esc(e.nom)}</h3>${e.aide ? `<p class="mut">${esc(e.aide)}</p>` : ""}</div>`;
+  if (e.type === "relecture") {
+    const r = relu(e);
+    b.innerHTML = tete + `<div class="choix">${e.points.map((p, n) => `<label><input type="checkbox" id="r-${n}" data-coche="${n}" ${r.coches[n] ? "checked" : ""}><span>${esc(p)}</span></label>`).join("")}</div>
+      <div class="champs" style="background:none;padding:0"><label>Note sur 20<input id="r-note" type="number" min="0" max="20" value="${esc(r.note)}"></label><label class="long">Remarques<textarea id="r-rem" rows="2">${esc(r.remarque)}</textarea></label></div>`;
+    return;
+  }
+  if (!pret(e)) { b.innerHTML = tete + `<p class="mut">${esc(e.attente || "Terminez d'abord l'étape précédente.")}</p>`; return; }
+  if (e.type === "choix") {
+    b.innerHTML = tete + `<div class="choix">${e.options(sortie()).map((o, n) => `<label><input type="radio" name="opt" id="o-${n}" data-opt="${esc(o.nom)}" ${D.sorties[e.cle] === o.nom ? "checked" : ""}><span><b>${esc(o.nom)}</b><br>${esc(o.detail)}<br><span class="mut small">${esc(o.note)}</span></span></label>`).join("")}</div>`;
+    return;
+  }
+  const k = cle(e), P = pieces(e), t = D.sorties[k] || "", enCours = cours && cours.d === D && cours.k === k;
+  b.innerHTML = tete + (P ? `<label>Partie à traiter<select id="p-${i}" data-piece="${i}">${P.map(p => `<option value="${esc(p.cle)}" ${p.cle === num(k) ? "selected" : ""}>${D.sorties[e.cle + ":" + p.cle] ? "✓ " : ""}${esc(p.nom)}</option>`).join("")}</select></label>` : "")
+    + `<div class="row">${peutLancer ? `<button class="main" data-lancer="${i}" ${cours ? "disabled" : ""}>${t ? "Relancer avec Claude" : "Lancer avec Claude"}</button>` : ""}
+      <button class="${peutLancer ? "" : "main"}" data-copier="${i}">Copier la consigne</button>${peutLancer && e.suite && t ? `<button data-suite="${i}" ${cours ? "disabled" : ""}>Continuer</button>` : ""}
+      ${enCours ? '<button data-a="stop">Arrêter</button>' : ""}<span class="small mut" id="msg-${i}" role="status">${enCours ? "Claude écrit…" : ""}</span></div>
+    <details><summary>Lire la consigne</summary><pre id="cs-${i}"></pre></details>
+    <div id="vue-${i}" class="vue"></div>
+    <details ${e.format === "json" && t ? "" : "open"}><summary>${e.format === "json" ? "Réponse brute (JSON)" : "Texte"}</summary>
+    <textarea id="t-${i}" data-sortie="${i}" rows="${t ? 14 : 4}" ${enCours ? "readonly" : ""} aria-label="${esc("Réponse : " + e.nom)}" placeholder="${peutLancer ? "La réponse s'affiche ici. Vous pouvez aussi coller celle d'un autre modèle." : "Collez ici la réponse du modèle."}">${esc(t)}</textarea></details>
+    <ul class="ctrl" id="ct-${i}"></ul>`;
+  consigne(i); resultat(i);
+}
+const texteConsigne = i => { const e = methode(D.m).etapes[i]; return e.prompt(D.champs, sortie(), num(cle(e))); };
+function consigne(i) { const c = $("cs-" + i); if (c) c.textContent = texteConsigne(i); }
+function resultat(i) {
+  const e = methode(D.m).etapes[i]; if (!$("ct-" + i)) return;
+  if (cours && cours.d === D && cours.k === cle(e)) { $("ct-" + i).innerHTML = ""; return; }
+  $("ct-" + i).innerHTML = verdict(e).map(x => `<li class="${x.ok ? "" : "non"}">${esc(x.texte)}</li>`).join("");
+  const j = e.format === "json" && CONTROLES.lireJSON(D.sorties[e.cle]), f = VUES[e.vue || e.cle];
+  try { $("vue-" + i).innerHTML = j && f ? f(j) : ""; } catch (x) { $("vue-" + i).innerHTML = ""; }  // JSON de forme inattendue : la réponse brute reste lisible
+}
+/* Mise en forme des réponses JSON */
+const VUES = {
+  plan: p => `<article><b>${esc(p.titre)}</b><span>${esc(p.sous_titre)}</span>${L(p.parties).map(x => `<div><b>${esc(x.titre)}</b><br>${L(x.chapitres).map(c => `${esc(c.numero)}. ${esc(c.titre)}`).join("<br>")}</div>`).join("")}</article>`,
+  chansons: d => L(d.chansons).map(c => `<article><h3>${esc(c.titre)}</h3><span class="mut">${esc([c.bpm + " BPM", c.tonalite, c.ambiance].filter(Boolean).join(", "))}</span><p class="mono" dir="ltr">${esc(c.style)}</p><p dir="auto">${esc(c.paroles)}</p></article>`).join(""),
+  derja: d => { const c = L(d.chansons)[0] || d; return `<article><h3 dir="auto">${esc(c.titre)}</h3><span class="mut">${esc(c.titre_fr)}</span><div class="trois"><p dir="rtl" lang="ar">${esc(c.paroles)}</p><p dir="ltr">${esc(c.paroles_chant)}</p><p dir="ltr">${esc(c.paroles_api)}</p></div></article>`; },
+  lecon: d => `<article><h3>${esc(d.titre?.cible)}</h3><span class="mut">${esc(d.titre?.natif)}</span>${L(d.dialogue).map(r => `<div><b>${esc(r.perso)}</b> : ${esc(r.texte)}<br><span class="mut small">${esc(r.traduction)}</span></div>`).join("")}</article>`,
+  competences: d => `<article>${L(d.skills).map(s => `<div><b>${esc(s.label?.fr)}</b> <span class="mut small">${esc([s.label?.en, s.label?.ar, s.label?.ru].join(" · "))}</span><br><span class="mono">${esc(L(s.patterns).join(", "))}</span></div>`).join("")}</article>`,
+};
+function apres(i) { methode(D.m).etapes.forEach((e, n) => { if (n > i) etape(n); }); pas(); }
+
+/* ---------- Actions ---------- */
+async function copier(t, b) {
+  const avant = b.textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = "Copié"; } catch (e) { b.textContent = "Copie refusée"; }
+  setTimeout(() => { b.textContent = avant; }, 1600);
+}
+const SUITE = "Continue exactement là où tu t'es arrêté, sans répéter ce qui précède, jusqu'à la fin. Ta réponse contient EXCLUSIVEMENT la suite du texte. Aucun message, aucune question.";
+const ERREURS = { rate_limited: "Trop de demandes pour le moment. Réessayez dans quelques minutes.", not_granted: "Claude n'est pas autorisé ici. Copiez la consigne à la place." };
+async function lancer(i, suite) {
+  if (cours || !peutLancer) return;
+  const e = methode(D.m).etapes[i], k = cle(e), d = D, avant = d.sorties[k] || "", stop = new AbortController(), p = texteConsigne(i);
+  const entree = suite ? [{ role: "user", content: p }, { role: "assistant", content: avant.trimEnd() }, { role: "user", content: SUITE }] : p;
+  const base = suite ? avant.trimEnd() + "\n\n" : ""; let msg = "", recu = "";
+  cours = { d, k, stop }; travail();
+  const ici = () => D === d && cle(e) === k;
+  try {
+    const r = await peutLancer(entree, { signal: stop.signal, cache: false, onText: ({ text }) => { recu = text; if (ici()) { const z = $("t-" + i); if (z) { z.value = base + text; z.scrollTop = z.scrollHeight; } } } });
+    d.sorties[k] = base + r.text; if (r.truncated) msg = e.suite ? "Réponse coupée : cliquez sur « Continuer »." : "Réponse coupée : demandez moins d'éléments à la fois.";
+  } catch (x) {
+    const partiel = x?.text || recu; if (partiel && (suite || !avant)) d.sorties[k] = base + partiel;
+    msg = stop.signal.aborted ? "Arrêté." : ERREURS[x?.code] || "La demande a échoué. Réessayez, ou copiez la consigne.";
+  }
+  cours = null; if (d.sorties[k] !== avant) garder(d, k);
+  if (D === d) { travail(); const z = $("msg-" + i); if (z) z.textContent = msg; }
+}
+function assembler() {
+  const m = methode(D.m), s = sortie(), P = CONTROLES.lireJSON(s("plan"));
+  if (P && Object.keys(D.sorties).some(k => k.startsWith("chapitre:"))) {
+    const ks = Object.keys(D.sorties).filter(k => k.startsWith("chapitre:")).map(num).sort();
+    return { nom: "livre.md", t: `# ${P.titre}\n\n${P.sous_titre}\n\n` + ks.map(n => s("rectifie:" + n) || s("chapitre:" + n)).join("\n\n") };
+  }
+  if (D.m === "lecon" && s("a")) return { nom: "lecon.json", t: JSON.stringify({ ...CONTROLES.lireJSON(s("a")), ...CONTROLES.lireJSON(s("b")) }, null, 1) };
+  const der = m.etapes.filter(e => e.prompt && s(e.cle)).pop();
+  return der ? { nom: der.format === "json" ? m.cle + ".json" : m.cle + ".md", t: der.format === "json" ? JSON.stringify(CONTROLES.lireJSON(s(der.cle)) ?? s(der.cle), null, 1) : s(der.cle) } : null;
+}
+$("travail").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return; const x = b.dataset;
+  if (x.lancer) return lancer(+x.lancer);
+  if (x.suite) return lancer(+x.suite, true);
+  if (x.copier) return copier(texteConsigne(+x.copier), b);
+  if (x.a === "stop") return cours?.stop.abort();
+  if (x.a === "copier-cmd") return copier(methode(D.m).serie.commande, b);
+  if (x.a === "nouveau") { D = brouillons[D.m] = neuf(methode(D.m)); rail(); travail(); scrollTo(0, 0); return; }
+  if (x.a === "supprimer") {
+    if (!x.sur) { x.sur = 1; b.textContent = "Confirmer la suppression"; b.classList.add("bad"); return; }
+    if (cours?.d === D) cours.stop.abort();
+    Object.keys(D.sorties).forEach(k => range.ecrire(cleDoc(D, k), null, 0)); range.ecrire(D.id, null, 0);
+    dossiers.delete(D.id); D = neuf(methode(D.m)); rail(); travail(); return;
+  }
+  const r = assembler(); if (!r) { b.textContent = "Rien à emporter pour l'instant"; return; }
+  if (x.a === "copier-tout") return copier(r.t, b);
+  if (x.a === "fichier") {
+    if (telecharger) { try { await telecharger.save({ filename: r.nom, data: r.t }); } catch (e) { b.textContent = "Téléchargement refusé"; } return; }
+    const u = URL.createObjectURL(new Blob([r.t], { type: "text/plain" })), a = Object.assign(document.createElement("a"), { href: u, download: r.nom });
+    a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+  }
+});
+$("travail").addEventListener("input", ev => {
+  const z = ev.target, x = z.dataset, E = methode(D.m).etapes, iR = E.findIndex(e => e.type === "relecture");
+  if (x.champ) { D.champs[x.champ] = z.value; garder(D); E.forEach((e, i) => { consigne(i); resultat(i); }); pas(); }
+  else if (x.sortie) { const k = cle(E[+x.sortie]); D.sorties[k] = z.value; garder(D, k); resultat(+x.sortie); apres(+x.sortie); }
+  else if (x.piece) { piece[D.id + E[+x.piece].cle] = z.value; etape(+x.piece); }
+  else if (x.opt) { D.sorties.choix = x.opt; garder(D, "choix"); apres(E.findIndex(e => e.type === "choix")); }
+  else if (x.coche || z.id === "r-note" || z.id === "r-rem") {
+    const r = relu(E[iR]); if (x.coche) r.coches[+x.coche] = z.checked; else r[z.id === "r-note" ? "note" : "remarque"] = z.value;
+    r.coches = Array.from({ length: E[iR].points.length }, (_, n) => !!r.coches[n]);
+    D.sorties[E[iR].cle] = JSON.stringify(r); garder(D, E[iR].cle); pas();
+  }
+});
+
+/* ---------- Thèmes et outils ---------- */
+let INV = null, fam = "", vus = 20;
+function livres() {
+  const q = $("q").value.trim().toLowerCase(), l = INV.livres.filter(b => (!fam || b.famille === fam) && (!q || (b.titre + " " + b.theme).toLowerCase().includes(q)));
+  $("nl").textContent = `${l.length} livre${l.length > 1 ? "s" : ""}${fam ? " : " + fam : ""}`;
+  $("livres").innerHTML = l.slice(0, vus).map(b => `<li><span>${lien(b.pdf, b.titre)}</span><span class="mut">${esc(b.theme)}, ${esc(b.pages)} pages${b.innovation ? ", Innovation Engine" : ""}</span></li>`).join("") || "<li>Aucun livre ne correspond.</li>";
+  $("plus").hidden = l.length <= vus;
+}
+function familles() {
+  const n = INV.familles.map(f => [f, INV.livres.filter(b => b.famille === f).length]).sort((a, b) => b[1] - a[1]);
+  $("fam").innerHTML = n.map(([f, c]) => `<button aria-pressed="${f === fam}" data-f="${esc(f)}"><span>${esc(f)}</span><i style="width:${c / n[0][1] * 100}%"></i><span>${c}</span></button>`).join("");
+}
+function outils() {
+  const q = $("qo").value.trim().toLowerCase(), l = INV.outils.filter(o => (o.chemin + " " + o.role + " " + o.groupe).toLowerCase().includes(q));
+  $("outils").innerHTML = [...new Set(l.map(o => o.groupe))].map(g => `<section><h3 style="margin-bottom:10px">${esc(g)}</h3><ul class="liste">${l.filter(o => o.groupe === g).map(o => `<li><span>${lien(o.chemin)}${o.etat === "historique" ? ' <span class="mut">(première version, gardée pour mémoire)</span>' : ""}</span><span class="mut">${esc(o.role)}</span></li>`).join("")}</ul></section>`).join("") || "<p>Aucun outil ne correspond.</p>";
+}
+async function inventaire() {
+  try { const r = await fetch("inventaire.json"); if (!r.ok) throw r.status; INV = await r.json(); }
+  catch (e) { $("projets").textContent = $("outils").textContent = "L'inventaire n'a pas pu être chargé. Rechargez la page."; return; }
+  $("projets").innerHTML = INV.projets.map(p => `<div><b>${Number(p.nombre).toLocaleString("fr-FR")}</b><span>${esc(p.unite)}</span><h3 style="margin-top:8px">${esc(p.nom)}</h3><p class="mut">${esc(p.detail)}</p><a href="#methode-${esc(p.methode)}">Ouvrir la méthode</a></div>`).join("");
+  $("alertes").innerHTML = INV.alertes.map(a => `<li><span>${esc(a.titre)}</span><code class="mut">${esc(a.action)}</code></li>`).join("") || "<li>Rien à reprendre.</li>";
+  familles(); livres(); outils();
+}
+$("fam").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { fam = fam === b.dataset.f ? "" : b.dataset.f; vus = 20; familles(); livres(); } };
+$("q").oninput = () => { if (INV) { vus = 20; livres(); } };
+$("qo").oninput = () => INV && outils();
+$("plus").onclick = () => { vus += 40; livres(); };
+
+/* ---------- Navigation et démarrage ---------- */
+function route() {
+  const h = location.hash.slice(1), v = ["themes", "outils"].includes(h) ? h : "methodes";
+  for (const n of ["methodes", "themes", "outils"]) $("v-" + n).hidden = n !== v;
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + v));
+  if (v === "methodes") {
+    const m = methode(h.startsWith("methode-") ? h.slice(8) : D?.m);
+    if (D?.m !== m.cle) D = brouillons[m.cle] ??= neuf(m);
+    rail(); travail();
+  }
+}
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+function demarrer(etatAvant) {
+  const a = etatAvant?.D; if (a && METHODES.some(m => m.cle === a.m)) { D = a; if (etatAvant.garde) dossiers.set(a.id, a); else brouillons[a.m] = a; }
+  route(); charger(); inventaire();
+}
+const chaud = window.claude?.hot;
+chaud?.snapshot?.(() => ({ D, garde: !!D && dossiers.has(D.id) }));
+if (chaud?.ready) chaud.ready(demarrer); else demarrer(chaud?.data);
+if (window.claude?.use) {
+  claude.use("sample").then(s => { if (s) { peutLancer = s; const f = document.activeElement?.id; if (!$("v-methodes").hidden && !f) travail(); else methode(D.m).etapes.forEach((e, i) => { if (!$("e-" + i)?.contains(document.activeElement)) etape(i); }); } }).catch(() => {});
+  claude.use("downloads").then(x => { telecharger = x; const b = document.querySelector('[data-a="fichier"]'); if (b) b.hidden = !x; }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
