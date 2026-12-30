@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Déroulement de la machine par nom",
+   "corrige": "**Analyse préalable**\n\nLe terme donné est $(\\lambda x.\\lambda y.x)\\,a\\,b$. En lambda-calcul, l'application est associative à gauche. Ce terme est donc le sucre syntaxique pour $((\\lambda x.\\lambda y.x) a) b$.\n\nL'évaluation commence dans l'état initial avec un environnement $e_0$ (l'environnement initial, supposé vide ou ne contenant que des variables libres globales) et une pile vide.\nÉtat initial : $(((\\lambda x.\\lambda y.x) a) b, e_0, [])$\n\n---\n\n**Étape 1 : Première transition (Push)**\n\nLe terme courant est une application de la forme $t_1 t_2$ avec $t_1 = (\\lambda x.\\lambda y.x) a$ et $t_2 = b$.\nOn applique la règle **Push (Application)** : $(t_1 t_2, e, \\pi) \\to (t_1, e, (t_2, e) :: \\pi)$.\nLa machine garde la fonction $t_1$ comme terme courant et empile l'argument $t_2$ capturé dans son environnement $e_0$.\n*État 1* : $((\\lambda x.\\lambda y.x) a, e_0, [(b, e_0)])$\n\n---\n\n**Étape 2 : Deuxième transition (Push)**\n\nLe terme courant est à nouveau une application, cette fois avec $t_1 = \\lambda x.\\lambda y.x$ et $t_2 = a$.\nOn applique à nouveau la règle **Push**. L'argument $a$ est empilé au sommet de la pile, devant $(b, e_0)$.\n*État 2* : $(\\lambda x.\\lambda y.x, e_0, [(a, e_0), (b, e_0)])$\n\n*Note pédagogique* : Remarquez que ni $a$ ni $b$ n'ont été évalués. Ils sont simplement emballés dans des fermetures et mis en attente sur la pile. C'est le principe de l'évaluation par nom.\n\n---\n\n**Étape 3 : Troisième transition (Grab)**\n\nLe terme courant est maintenant une abstraction $\\lambda x.t'$ où $t' = \\lambda y.x$. La pile n'est pas vide, son sommet est la fermeture $c = (a, e_0)$.\nOn applique la règle **Grab (Abstraction)** : $(\\lambda x.t, e, c :: \\pi) \\to (t, e[x \\mapsto c], \\pi)$.\nLa machine attrape l'argument au sommet de la pile, dépouille le lambda, et entre dans le corps de la fonction en étendant l'environnement $e_0$ avec la liaison $x \\mapsto (a, e_0)$. On note ce nouvel environnement $e_1 = e_0[x \\mapsto (a, e_0)]$.\n*État 3* : $(\\lambda y.x, e_1, [(b, e_0)])$\n\n---\n\n**Étape 4 : Quatrième transition (Grab)**\n\nLe terme courant est une nouvelle abstraction $\\lambda y.x$. La pile contient encore un argument, la fermeture $(b, e_0)$.\nOn applique la règle **Grab** une seconde fois. L'environnement $e_1$ est étendu avec la liaison $y \\mapsto (b, e_0)$. On note ce nouvel environnement $e_2 = e_1[y \\mapsto (b, e_0)]$.\n*État 4* : $(x, e_2, [])$\n\n*Note pédagogique* : La pile est maintenant vide. L'environnement $e_2$ contient à la fois la définition de $x$ et celle de $y$.\n\n---\n\n**Étape 5 : Cinquième transition (Lookup)**\n\nLe terme courant est la variable $x$.\nOn applique la règle **Lookup (Variable)** : $(x, e, \\pi) \\to (u, e', \\pi)$ si $e(x) = (u, e')$.\nLa machine consulte l'environnement courant $e_2$ pour y chercher la valeur de $x$. Par construction à l'étape 3, $e_2(x) = (a, e_0)$.\nLa machine remplace donc le terme courant par $a$ et l'environnement par $e_0$.\n*État 5* : $(a, e_0, [])$\n\n---\n\n**Arrêt de la machine et fermeture finale**\n\nLa machine s'arrête car le terme courant $a$ est une variable (ou une constante) et la pile $\\pi$ est vide. Aucune règle n'est plus applicable.\nLa **fermeture finale produite** est $(a, e_0)$. Si $a$ est une variable libre ou une constante, sa reconstitution donne simplement $a$.\n\n---\n\n**Pourquoi le terme $b$ n'a-t-il jamais été évalué ni substitué ?**\n\nC'est l'illustration parfaite de l'évaluation paresseuse (ou par nom) implémentée par la machine de Krivine :\n1. **Empilement sans évaluation** : Dès le début, $b$ a été empilé sous forme de fermeture $(b, e_0)$ sans aucun calcul préalable (Étape 1).\n2. **Liaison inutilisée** : À l'Étape 4, cette fermeture a été associée à la variable $y$ dans l'environnement $e_2$.\n3. **Abandon** : Le corps de la fonction finale étant simplement $x$, la variable $y$ n'y apparaît jamais. Lors du Lookup de l'Étape 5, la machine n'a besoin que de la valeur de $x$. La fermeture $(b, e_0)$ reste dans l'environnement $e_2$ mais n'est jamais consultée. Elle sera ultimement ignorée.\n\nLe coût de traitement de $b$ est donc strictement nul en temps de calcul effectif : $b$ n'est ni évalué, ni dupliqué, ni substitué. Si $b$ avait été un terme divergent (comme $\\Omega$), la machine aurait tout de même terminé et retourné $a$, prouvant que la machine par nom peut terminer là où l'appel par valeur bouclerait.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2+2+1",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "1+5",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "2+0",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "0+0+1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  }
+ ]
+}

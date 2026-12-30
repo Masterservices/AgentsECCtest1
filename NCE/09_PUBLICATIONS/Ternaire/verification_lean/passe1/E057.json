@@ -1,0 +1,15 @@
+{
+ "id": "E057",
+ "chapitre": 14,
+ "nature": "Lemme",
+ "titre": "L-T2",
+ "enonce": "Pour tout circuit ternaire $C_3$ de taille $s$, profondeur $d$ et largeur $w$, il existe un circuit binaire $C_2$ calculant la même fonction, de taille $O(s)$, profondeur $O(d)$ et largeur $O(w)$. Les constantes implicites dans les $O(\\cdot)$ sont indépendantes de $s$, $d$ et $w$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:86:28: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead\n\nHint: Replace the deprecated name:\n  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nFichier.lean:86:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nFichier.lean:87:4: error: No goals to be solved\nFichier.lean:88:28: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead\n\nHint: Replace the deprecated name:\n  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nFichier.lean:88:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nFichier.lean:89:4: error: Tactic `rfl` failed: The left-hand side\n  if (2 * ↑i + 1) % 2 = 0 then (doubleRailEncode (v ⟨↑i, ⋯⟩)).1 else (doubleRailEncode (v ⟨↑i, ⋯⟩)).2\nis not definitionally equal to the right-hand side\n  (doubleRailEncode (v i)).2\n\ncase refine_2\nn : ℕ\nv : Fin n → Trit\ni : Fin n\nhi : ↑i < n\nh0 : 2 * ↑i < 2 * n\nh1 : 2 * ↑i + 1 < 2 * n\nhm0 : 2 * ↑i % 2 = 0\nhm1 : (2 * ↑i + 1) % 2 = 1\nhd0 : 2 * ↑i / 2 = ↑i\nhd1 : (2 * ↑i + 1) / 2 = ↑i\n⊢ (if (2 * ↑i + 1) % 2 = 0 then (doubleRailEncode (v ⟨↑i, ⋯⟩)).1 else (doubleRailEncode (v ⟨↑i, ⋯⟩)).2) =\n    (doubleRailEncode (v i)).2\nFichier.lean:88:40: warning: This simp argument is unused:\n  if_pos hm1\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [encodeTrits, dif_pos h1, hd1]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:146:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (mkBinary ?c3).eval ?bin\nin the target expression\n  doubleRailDecode\n      (encodeTrits (c3.eval (decodeTrits (encodeTrits input_trits))) (2 * ↑j),\n        encodeTrits (c3.eval (decodeTrits (encodeTrits input_trits))) (2 * ↑j + 1)) =\n    some (c3.eval input_trits j)\n\nc3 : TernaryCircuit\ninput_trits : Fin c3.inputs → Trit\nj : Fin c3.outputs\n⊢ doubleRailDecode\n      (encodeTrits (c3.eval (decodeTrits (encodeTrits input_trits))) (2 * ↑j),\n        encodeTrits (c3.eval (decodeTrits (encodeTrits input_trits))) (2 * ↑j + 1)) =\n    some (c3.eval input_trits j)\nFichier.lean:167:4: error: No goals to be solved\nFichier.lean:169:4: error: No goals to be solved\nFichier.lean:171:4: error: No goals to be solved\n",
+ "hypotheses_ajoutees": ""
+}

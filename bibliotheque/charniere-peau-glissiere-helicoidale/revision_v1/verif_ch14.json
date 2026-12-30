@@ -1,0 +1,26 @@
+[
+ {
+  "accepte": true,
+  "raison": "Calcul vérifié : $r\\theta = 40\\times\\pi/2 \\approx 62,8\\ \\text{mm}$, d'où $\\approx 63\\ \\text{mm}$, arrondi correct. La formule est cohérente avec l'ancre ($\\Delta L \\approx r\\theta$) et la section « Figure à tracer » existe déjà dans le plan du chapitre. Retouche ciblée, même voix, aucune référence nouvelle, aucune marque ni nom réel, notation et unités conformes.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit un exemple chiffré avec $r\\theta = 63$ mm, ce qui contredit directement la phrase suivante du texte original qui utilise les valeurs de l'exemple du livre ($\\Delta L = 52{,}8$ mm, soit $\\varepsilon = 52{,}8/300$). Cette incohérence numérique casse la continuité du calcul.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est cohérente avec le corps du passage (cotes et états portés directement sur le tracé) et n'apporte ni référence ni marque. En revanche, telle qu'elle est formulée, elle contredit la phrase immédiatement précédente qui prescrit de rédiger la légende « Figure 14.1 — … » : dire que la figure est lisible « sans légende externe » annule ce qu'on vient d'écrire. Une reformulation minime suffit : la figure doit être lisible en elle-même grâce aux annotations, la légende restant le titre de figure.",
+  "texte_corrige": "Je vérifie enfin que la figure associée est lisible en elle-même, puisque toutes les cotes, angles et états (repos et torsion) sont annotés directement sur le tracé.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche anticipe la formule $\\Delta L \\approx r\\theta$ alors qu'elle n'est établie que plus bas dans le texte, ce qui rompt la progression pédagogique du calcul. De plus, la précision selon laquelle la relation est géométrique et non matérielle est déjà développée dans le paragraphe précédent, qui distingue explicitement le cisaillement de la peau, la traction du ruban et l'allongement de la génératrice.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "accepte": false,
+  "raison": "vérification impossible : JSON illisible",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "L'exemple 15/100=0,15 est exact et la retouche reste ciblée, mais deux ajpts sont fautifs : « suppose de petites déformations » est inexact (ε=ΔL/L0 est une définition valable quelle que soit l'amplitude, le chapitre traite ε=0,28 sans linéariser, et (1+ε)(1−εc)≈1 vient de la conservation de volume, pas d'une hypothèse de petit déplacement) ; la mention « Figure à tracer » de la Fiche 05 est une référence interne inventée. De plus, « n'est pas une loi physique du matériau » fait doublon avec la phrase qui suit immédiatement (« lecture géométrique, pas une propriété du matériau »). Correction ciblée suffisante : conserver l'exemple et reformuler la remarque de limite, supprimer la fausse hypothèse, la redondance et le renvoi inventé.",
+  "texte_corrige": "J’écris :\n\n$$\n\\varepsilon=\\frac{\\Delta L}{L_0}\n$$\noù $L_0$ est la longueur initiale de la fibre de référence sur le développement, et $\\Delta L$ sa variation. Quand $\\varepsilon\\to 0$, on a $\\Delta L\\to 0$. Si $L_0=100$ mm et $\\Delta L=15$ mm, alors $\\varepsilon=0,15$. Si $\\varepsilon=0,28$, la fibre a gagné 28 % de longueur. Si $\\varepsilon=-0,12$, elle a perdu 12 %.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche invente une cross-référence (« Figure à tracer » de la Fiche 05) sans certitude qu'elle existe dans le livre, ajoute un second exemple numérique redondant (t₀=10 mm, δ=1,5 mm) qui donne le même εc=0,15 que l'exemple déjà posé, et casse légèrement la voix en passant à « Dans notre cas ». En revanche, la clarification εc→0 quand δ→0 est mathématiquement juste et cohérente avec la lecture géométrique du chapitre : une petite suppression suffit.",
+  "texte_corrige": "De l’autre côté de la coupe, j’écris :\n\n$$\n\\varepsilon_c=\\frac{\\delta}{t_0}\n$$\n\noù $t_0$ est l’épaisseur initiale du rembourrage et $\\delta$ l’enfoncement local mesuré au sommet du pli ou à l’endroit où deux faces se serrent. Il s’agit d’une lecture géométrique, non d’une loi de compression physique : si $\\delta \\to 0$, alors $\\varepsilon_c \\to 0$. Si $t_0=1,2$ mm et $\\delta=0,18$ mm, alors $\\varepsilon_c=0,15$ : le rembourrage a perdu 15 % de son épaisseur à cet endroit.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La précision « (avec $\\theta$ en radians) » est mathématiquement exacte (la longueur d'arc $r\\theta$ suppose $\\theta$ en radians), l'hypothèse d'addition linéaire des marges est cohérent avec les cotes du chapitre, et la correction de la coquille $L_{\\text{p patron}}$ en $L_{\\text{patron}}$ est opportune. En revanche, le renvoi « (voir Fiche 04) » invente une référence interne : le contexte ne mentionne que la « fiche à neuf champs », sans aucun numéro, et il est interdit d'inventer la moindre référence. Une petite correction suffit : retirer ce renvoi tout en gardant l'hypothèse énoncée, et normaliser l'apostrophe typographique du livre.",
+  "texte_corrige": "Je découpe ensuite la surface en éléments développables : bandes cylindriques, secteurs coniques, trapèzes plans, secteurs de spirale. Pour chacun, je calcule une longueur utile $L_{\\text{utile}}$. Puis j’ajoute la longueur consacrée aux plis $L_{\\text{pli}}$, obtenue par $r\\theta$ (avec $\\theta$ en radians) ou par la somme des arcs. Enfin j’ajoute les marges : marge de couture $m_c$, marge de retour $m_r$, marge de tolérance $m_t$. J’écris, en supposant que les marges s’ajoutent linéairement sans déformation :\n\n$$\nL_{\\text{patron}} = L_{\\text{utile}} + L_{\\text{pli}} + m_c + m_r + m_t\n$$",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "L'idée d'autosuffisance de la figure est recevable, mais la phrase ajoutée impose à tort les symboles $r$ et $\theta$ sur le tracé des quatre trapèzes : ils n'entrent ni dans le tableau de cotes de ce patron ni dans la figure (bases, hauteur 30 mm, obliques $g_1\\approx38,4$ mm, angle $\\alpha$), et ne relèvent que des exercices 1 et 2 — développement du pli rectangulaire et contrôle de $\\Delta L \\approx r\\theta$ avec $r=15$ mm, $\\theta=1,2$ rad. Les porter « directement sur le tracé » des coins mélangerait deux opérations distinctes et laisserait entendre une grandeur non mesurée ici. $\\varepsilon$ et $\\varepsilon_c$ sont en revanche bien posés dans le tableau ($0,28$ et $0,15$) et peuvent être reportés sur la figure. Correction mineure : retirer $r$ et $\theta$, conserver les deux ratios en marge et en trait distinct des marges.",
+  "texte_corrige": "**Figure à tracer**  \n> Tracer quatre trapèzes isocèles sur une feuille. Les deux premiers ont pour bases 80 mm et 32 mm ; les deux suivants ont pour bases 60 mm et 12 mm. Tous portent une hauteur de 30 mm. Leur quatrième côté, commun à l’assemblage des coins, mesure environ 38,4 mm. Reporter l’angle $\\alpha\\approx38,7^\\circ$ sur chaque oblique. Ajouter 6 mm sur les grandes bases pour la couture et 4 mm sur les obliques pour le retour. Relier les milieux des bases : la ligne médiane totale doit mesurer 184 mm. Annoter $g_0=30$ mm, $p_0=18$ mm, $a=24$ mm. Ne pas tracer les marges comme si elles faisaient partie du calcul : les dessiner en trait séparé, d’une autre couleur. Porter en outre sur le tracé, en marge et en trait distinct des marges, les grandeurs sans dimension du tableau, $\\varepsilon=0,28$ et $\\varepsilon_c=0,15$, afin que la figure reste lisible sans légende externe.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche ajoute des renvois précis (« Fiche 04 » et « Fiche 05 ») qui ne sont pas attestés dans le passage fourni ni vérifiables ailleurs : or la règle interdit d'inventer toute référence, y compris les renvois internes. Le libellé « voir Fiche 04 et voir Fiche 05 » est en outre redondant. Mieux vaut conserver la formulation d'origine, suffisamment vague et fidèle à la voix du chapitre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

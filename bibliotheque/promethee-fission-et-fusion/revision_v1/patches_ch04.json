@@ -1,0 +1,69 @@
+{
+ "retouches": [
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "la capacité à fonctionner à pleine puissance 8 000 ou 9 000 heures par an en est une autre.",
+   "texte": "la capacité à fonctionner à pleine puissance un très grand nombre d'heures par an — de l'ordre de 7 500 à 8 000 heures, soit un facteur de charge voisin de 85 à 90 % — en est une autre.",
+   "justification": "Correction d'une valeur impossible : une année civile ne comporte que 8 760 heures ; on explicite l'unité, l'hypothèse de facteur de charge et l'ordre de grandeur établi pour le parc de base."
+  },
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "La température de sortie du cœur se situe alors autour de 320 à 330 °C.",
+   "texte": "La température de sortie du cœur se situe alors autour de 320 à 330 °C — valeurs usuelles établies pour les réacteurs à eau sous pression en service, et non limites absolues de la physique.",
+   "justification": "Distinction entre ordre de grandeur établi (parc en service) et énoncé de limite physique ; unités déjà posées (°C) conservées."
+  },
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "Cette différence, souvent de l'ordre de 10 à 30 K dans un générateur de vapeur, est une irréversibilité : elle détruit de l'exergie sans produire de travail.",
+   "texte": "Cette différence, souvent de l'ordre de 10 à 30 K dans un générateur de vapeur d'un réacteur à eau sous pression — ordre de grandeur typique du parc en service —, est une irréversibilité : elle détruit de l'exergie sans produire de travail.",
+   "justification": "Hypothèse de contexte (type d'équipement) et statut d'ordre de grandeur établi explicités pour un écart de température en kelvins."
+  },
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "Dans un réacteur à eau sous pression, les pompes primaires peuvent absorber plusieurs dizaines de mégawatts électriques. Ce n'est pas négligeable.",
+   "texte": "Dans un réacteur à eau sous pression de plusieurs milliers de mégawatts thermiques, les pompes primaires peuvent absorber plusieurs dizaines de mégawatts électriques — un ordre de grandeur, pas un chiffre de conception. Ce n'est pas négligeable.",
+   "justification": "Unités (MW électriques vs thermiques) et statut d'ordre de grandeur clarifiés sans changer le propos ni le chiffre."
+  },
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "Le rendement isentropique d'une turbine moderne est élevé — souvent supérieur à 85 % — mais il n'est jamais 100 %.",
+   "texte": "Le rendement isentropique d'une turbine à vapeur moderne est élevé — souvent supérieur à 85 % pour les machines de puissance en service —, mais il n'est jamais 100 % : c'est un ordre de grandeur établi, pas une constante.",
+   "justification": "Hypothèse (turbine à vapeur de puissance) et distinction ordre de grandeur établis / valeur absolue explicitées."
+  },
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "Mis bout à bout, ces effets font qu'un cycle réel atteint typiquement 60 à 80 % du rendement de Carnot correspondant. Le reste est perdu dans les irréversibilités.",
+   "texte": "Mis bout à bout, ces effets font qu'un cycle réel atteint typiquement 60 à 80 % du rendement de Carnot correspondant — fourchette empirique de repère pour des cycles thermiques classiques bien conçus, non une loi. Le reste est perdu dans les irréversibilités.",
+   "justification": "Statut du chiffre précisé : ordre de grandeur empirique établi, distinct d'un énoncé de scénario ou d'une relation exacte."
+  },
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "Pour un réacteur à eau sous pression, avec une température de source autour de 580 K et un puits froid autour de 305 K, le rendement de Carnot est d'environ 47 %. Le rendement réel du cycle, en tenant compte de toutes les irréversibilités, se situe dans une fourchette de 32 à 36 %.",
+   "texte": "Pour un réacteur à eau sous pression, en prenant une température de source moyenne effective de l'ordre de 580 K — plutôt que le pic de sortie de cœur — et un puits froid autour de 305 K (soit 32 °C), le rendement de Carnot est d'environ 47 % : c'est un calcul, pas une mesure. Le rendement réel du cycle, en tenant compte de toutes les irréversibilités, se situe dans une fourchette de 32 à 36 % — ordre de grandeur établi pour les réacteurs à eau sous pression en service. Vérification : $1 - 305/580 \\approx 0{,}47$.",
+   "justification": "Hypothèses (température de source moyenne effective, puits à 305 K), conversion d'unités et distinction calcul théorique / valeur de parc établie explicitées ; le rapport $305/580$ est vérifié."
+  },
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "Le rendement réel pourrait atteindre 40 à 45 %, peut-être un peu plus avec un cycle à hélium en détente directe.",
+   "texte": "Le rendement réel pourrait atteindre 40 à 45 %, peut-être un peu plus avec un cycle à hélium en détente directe — énoncé de scénario pour une filière encore en démonstration, non un chiffre établi au niveau industriel.",
+   "justification": "Le chapitre indique lui-même que la filière n'est pas encore déployée massivement : le rendement visé est donc marqué comme scénario, conformément à R5."
+  },
+  {
+   "id": "R5",
+   "type": "remplacer",
+   "ancre": "Là encore, la fourchette est large et dépend des choix de conception du cycle secondaire.",
+   "texte": "Là encore, la fourchette est large et dépend des choix de conception du cycle secondaire ; elle relève de l'énoncé de scénario plus que d'un bilan de parc établi.",
+   "justification": "Distinction ordres de grandeur établis / énoncés de scénario pour le rendement réel visé des réacteurs à sodium."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

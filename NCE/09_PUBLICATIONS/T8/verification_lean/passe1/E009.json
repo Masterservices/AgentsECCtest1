@@ -1,0 +1,15 @@
+{
+ "id": "E009",
+ "chapitre": 7,
+ "nature": "Lemme",
+ "titre": "d'accès",
+ "enonce": "Si $e\\models E$ et $k<|E|$, la procédure $\\mathrm{LIRE}(e,k)$ — suivre $k$ fois le champ $p$, puis lire les deux champs de valeur — rend exactement la $k$-ième valeur de $E$, en $k$ sauts de pointeur et $k+1$ lectures de cellule",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:72:13: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided\nFichier.lean:73:6: error: No goals to be solved\nFichier.lean:87:6: error: Tactic `constructor` failed: no applicable constructor found\n\ncase succ.cons\nm : Addr → Cell\ne : Addr\nE : List Value\nk : ℕ\nhmod : Models m e E\nhk : k < E.length\nn' : ℕ\nih :\n  ∀ (a : Addr) (L : List Value) (j r : ℕ),\n    Models m a L → ∀ (hl : n' < L.length), go m a n' j r = (L[n'], j + n', r + n' + 1)\na : Addr\nj r v1 v2 : ℕ\nL' : List Value\nh1 : (m a).v1 = v1\nh2 : (m a).v2 = v2\nhm' : Models m (m a).p L'\nhl : n' + 1 < ((v1, v2) :: L').length\nhl' : n' < L'.length\nhrec : go m (m a).p n' (j + 1) (r + 1) = (L'[n'], j + 1 + n', r + 1 + n' + 1)\n⊢ (L'[n'], j + 1 + n', r + 1 + n' + 1) = (L'[n'], j + (n' + 1), r + (n' + 1) + 1)\n",
+ "hypotheses_ajoutees": ""
+}

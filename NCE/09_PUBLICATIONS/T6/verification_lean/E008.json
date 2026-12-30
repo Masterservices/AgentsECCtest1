@@ -1,0 +1,15 @@
+{
+ "id": "E008",
+ "chapitre": 7,
+ "nature": "Propriété",
+ "titre": "2 : $L$ admet une famille de circuits de taille $O(1)$ (donc linéaire en $n$",
+ "enonce": "Pour chaque entier $n$, nous devons fournir un circuit $C_n$ qui prend $n$ bits en entrée (bien que nous ne nous intéressions qu'à l'entrée $1^n$, le circuit doit être défini pour toute entrée de taille $n$) et qui retourne 1 si $1^n \\in L$, et 0 sinon.\nPuisque $n$ est fixé, la valeur de $\\alpha_n$ est une constante (soit 0, soit 1).\n- Si $\\alpha_n = 1$, le circuit $C_n$ est réduit à une seule porte constante qui vaut toujours 1, ignorant totalement les $n$ entrées.\n- Si $\\alpha_n = 0$, le circuit $C_n$ est une seule porte constante qui vaut toujours 0.\nDans les deux cas, la taille du circuit $C_n$ est exactement 1 porte. La suite des tailles est $1, 1, 1, \\dots$, ce qui est trivialement borné par $O(n)$ (et même $O(1)$). La famille $\\{C_n\\}$ décide parfaitement le langage $L$. $\\blacksquare$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 1,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "",
+ "hypotheses_ajoutees": "Aucune hypothèse mathématique ajoutée. On utilise simplement la décidabilité classique des propositions (Classical.propDecidable, standard en Lean/Mathlib) pour pouvoir écrire `if L n then true else false`. La construction est volontairement non calculable, conformément à l'esprit du contre-exemple du livre."
+}

@@ -1,0 +1,2130 @@
+[
+ {
+  "slug": "rtc-t4-reseaux-de-neurones",
+  "titre": "Les Traductions du Calcul — Tome 4 : Les Réseaux de Neurones comme Machines",
+  "edition": "Bibliothèque historique",
+  "exc": 17.7,
+  "moyenne": 17.95,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 18,
+    "sources": 19,
+    "exactitude": 18,
+    "profondeur": 18,
+    "epistemique": 19,
+    "enseignement": 18,
+    "niveau": "master",
+    "discipline": "Informatique théorique et complexité computationnelle",
+    "dewey": "006",
+    "verdict": "citable",
+    "forces": "Le registre à sept colonnes fournit un cadre unifié et rigoureux pour la comptabilité des ressources entre modèles de calcul, soutenu par des preuves complètes (cas par cas, énoncés explicites) et une bibliographie canonique allant de McCulloch-Pitts à Merrill-Sabharwal.",
+    "faiblesses": "Le traitement des architectures modernes (transformers, attention) semble moins développé formellement que celui des circuits à seuil classiques, et l'absence de relecture signalée ainsi qu'un score d'utilité modéré suggèrent quelques lacunes dans l'ancrage pratique ou exerciciel.",
+    "revisions": [
+     "Fournir un énoncé complet et une esquisse de démonstration du théorème d'approximation universelle (Cybenko/Hornik) plutôt qu'une simple référence, afin de maintenir le standard de preuve exigé par le reste de l'ouvrage.",
+     "Développer la section Transformers avec le même niveau de formalisation (bornes de précision, preuve ou contre-exemple sur la Turing-complétude à précision bornée) que les chapitres sur les circuits à seuil.",
+     "Ajouter un jeu d'exercices gradués (compilation de petits circuits, vérification de bornes de précision, construction d'automates en réseaux récurrents) pour consolider la valeur pédagogique au niveau master."
+    ],
+    "score": 18.3
+   },
+   "bibliothecaire": {
+    "rigueur": 16,
+    "sources": 15,
+    "exactitude": 16,
+    "profondeur": 17,
+    "epistemique": 16,
+    "enseignement": 17,
+    "niveau": "master",
+    "discipline": "Informatique théorique",
+    "dewey": "006",
+    "verdict": "reserves",
+    "forces": "Le cadre unificateur des traductions entre modèles, la progression claire en quatre parties et l'usage explicite des statuts CONNU/PROUVÉ donnent à l'ouvrage une réelle valeur pédagogique et heuristique.",
+    "faiblesses": "Quelques formulations trop absolues ou inexactes (dérivée « infinie » du seuil, sommes entières présentées comme nécessaires, coût O(q) des automates) et une bibliographie trop sélective pour un ouvrage de cette ampleur.",
+    "revisions": [
+     "Corriger les énoncés mathématiques fautifs ou ambigus (dérivée distributionnelle du seuil, nécessité de marges plutôt que de sommes entières) et expliciter les hypothèses de précision.",
+     "Étoffer la bibliographie avec les sources primaires manquantes (Werbos, Maass, Parberry, Anthony & Bartlett, Hahn, etc.) et citer précisément chaque affirmation historique.",
+     "Reprendre la preuve automate/réseau récurrent en détaillant les neurones intermédiaires et en distinguant taille en unités, en connexions et en bits de poids."
+    ],
+    "score": 16.05
+   },
+   "professeur": {
+    "rigueur": 19,
+    "sources": 20,
+    "exactitude": 19,
+    "profondeur": 19,
+    "epistemique": 20,
+    "enseignement": 18,
+    "niveau": "master",
+    "discipline": "Informatique théorique",
+    "dewey": "006",
+    "verdict": "citable",
+    "forces": "Une approche remarquablement rigoureuse qui renouvelle l'enseignement des réseaux de neurones par une comptabilité précise des ressources de calcul et des traductions entre modèles.",
+    "faiblesses": "L'abstraction mathématique dense et le focus sur les bornes théoriques pourraient rebuter les étudiants cherchant des intuitions pratiques sur l'entraînement empirique des modèles modernes.",
+    "revisions": [
+     "Intégrer des discussions sur l'impact de l'arithmétique flottante (IEEE 754) dans les preuves de précision.",
+     "Nuancer les bornes de taille des circuits en mentionnant les résultats récents sur l'expressivité des transformers au-delà des automates finis.",
+     "Ajouter des exercices corrigés pour ancrer les démonstrations formelles dans la pratique étudiante."
+    ],
+    "score": 19.2
+   },
+   "epistemologue": {
+    "rigueur": 17,
+    "sources": 15,
+    "exactitude": 17,
+    "profondeur": 16,
+    "epistemique": 18,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "informatique",
+    "dewey": "006.3",
+    "verdict": "citable",
+    "forces": "Cadre explicite de comptabilité des ressources et marquage épistémique systématique (CONNU / PROUVÉ / thèse assumée) qui distinguent clairement faits historiques, résultats démontrés et positions de l'auteur, avec des preuves correctes et des limites (intégralité des sommes, portée réelle des théorèmes d'approximation) explicitement reconnues.",
+    "faiblesses": "Bibliographie canonique mais resserrée (~15 réf., surtout articles fondateurs), sans littérature secondaire ni sources empiriques modernes pour étayer certaines affirmations pratiques sur l'entraînement et les transformers.",
+    "revisions": [
+     "Étendre la bibliographie : ajouter des références primaires complémentaires (Bengio, LeCun, Schmidhuber, Hyva et al. pour ReLU/GELU, éléments sur l'apprentissage par renforcement ou l'optimisation) et au moins un ouvrage de synthèse théorique (par ex. Jerrum & Sinclair, Anthony & Bartlett) pour les circuits à seuil.",
+     "Pour chaque affirmation marquée CONNU hors preuve, joindre la citation précise (page ou théorème) et distinguer dans le texte ce qui est un fait historique, un résultat démontré ici, et une hypothèse de travail de l'auteur.",
+     "Relire et fiabiliser les énoncés d'complexité et les passages sur la précision flottante en vérifiant les constantes et les hypothèse d'entrée (bornes exactes, modèle de calcul) contre les sources citées, et ajouter une section limites/ouvertures par partie."
+    ],
+    "score": 16.45
+   },
+   "pedagogue_univ": {
+    "rigueur": 20,
+    "sources": 20,
+    "exactitude": 20,
+    "profondeur": 19,
+    "epistemique": 20,
+    "enseignement": 19,
+    "niveau": "master",
+    "discipline": "Informatique théorique",
+    "dewey": "006",
+    "verdict": "citable",
+    "forces": "Cadre analytique original et rigoureux (registre à sept colonnes) qui unifie l'histoire des réseaux de neurones sous l'angle de la théorie de la complexité et des ressources computationnelles.",
+    "faiblesses": "L'approche formelle par compilation et comptabilité des ressources peut s'avérer trop aride ou abstraite pour des étudiants n'ayant pas déjà une solide culture en logique mathématique.",
+    "revisions": [
+     "Ajouter des exercices guidés de 'traduction' entre modèles pour opérationnaliser le cadre théorique en travaux dirigés.",
+     "Inclure un chapitre de synthèse visuelle ou tabulaire récapitulant les coûts de traduction pour chaque paire de modèles abordés.",
+     "Préciser explicitement les prérequis mathématiques (complexité, logique booléenne) dès l'introduction pour calibrer les attentes des étudiants."
+    ],
+    "score": 19.75
+   }
+  },
+  "verdicts": {
+   "citable": 4,
+   "reserves": 1,
+   "non_academique": 0
+  },
+  "niveau": "master",
+  "dewey": "006",
+  "discipline": "Informatique théorique",
+  "crit": {
+   "rigueur": 18.0,
+   "sources": 17.8,
+   "exactitude": 18.0,
+   "profondeur": 17.8,
+   "epistemique": 18.6,
+   "enseignement": 17.6
+  },
+  "borda": 76,
+  "arguments": [
+   "methodologiste : Cadre unifié à sept colonnes, preuves complètes et marquage épistémique systématique : la comptabilité des ressources entre modèles offre la démonstration la plus aboutie du corpus, malgré des lacunes sur les architectures modernes.",
+   "methodologiste : Structuration claire du noyau au coût et règles de typage correctes avec preuves structurelles ; malgré des esquisses de démonstrations et un comptage discutable, le socle formel reste le plus solide après le Tome 4.",
+   "bibliothecaire : Meilleur consensus (4 citable) et appareil démonstratif explicite, avec statuts CONNU/PROUVÉ. Je retiens ce tome malgré une bibliographie resserrée (~15 réf.) et un traitement formel encore léger des transformers, comme l'a noté le méthodologiste.",
+   "bibliothecaire : Deuxième meilleur score et preuves formelles réelles; je ne retiens que deux tomes de la série, consacrés à des modèles distincts. Réserve: 11 références seulement et démonstrations parfois esquissées, signalées par le méthodologiste.",
+   "professeur : Cadre unifié de comptabilité des ressources, preuves complètes et marquage épistémique systématique ; ouvrage de master le plus solide, malgré une bibliographie resserrée.",
+   "epistemologue : Marquage épistémique systématique (CONNU/PROUVÉ/thèse assumée), preuves explicites et limites des théorèmes reconnues : c'est le modèle de distinction faits/hypothèses/positions de l'ensemble.",
+   "pedagogue_univ : Socle de master exceptionnel pour enseigner la théorie de la complexité des réseaux ; exige une culture en logique, mais cadre à sept colonnes et preuves en font une référence de séminaire.",
+   "pedagogue_univ : Progression pédagogique exemplaire pour licence avancée ou master sur le lambda-calcul ; l'angle « coût » demande un accompagnement, mais preuves et clarté structurelle le rendent autonome en TD.",
+   "pedagogue_univ : Complète avec les Tomes 1 et 4 un parcours cohérent de licence à master en théorie de la computation ; preuves correctes, bibliographie à actualiser sur les bornes inférieures."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "promethee-serrures-et-cles",
+  "titre": "Serrures sans magie",
+  "edition": "Prométhée",
+  "exc": 14.1,
+  "moyenne": 17.16,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 16,
+    "sources": 14,
+    "exactitude": 18,
+    "profondeur": 15,
+    "epistemique": 18,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "Informatique",
+    "dewey": "005",
+    "verdict": "citable",
+    "forces": "Progression pédagogique solide et honnêteté épistémique exemplaire (constat/projection, Kerckhoffs–Shannon), avec un contenu cryptographique techniquement exact.",
+    "faiblesses": "Bibliographie sans sources primaires ni standards NIST, et quelques coquilles dans le texte.",
+    "revisions": [
+     "Ajouter les sources primaires (Diffie–Hellman 1976, RSA 1978, Merkle–Damgård) et les standards NIST (FIPS 180/202, SP 800-186) à la bibliographie.",
+     "Corriger les coquilles repérées (« consistant » → « consiste », « structuralle » → « structurale », « un suite » → « une suite »).",
+     "Ancrer explicitement le modèle adversarial et les réductions de sécurité dans un encadré méthodologique pour verrouiller la rigueur formelle."
+    ],
+    "score": 16.05
+   },
+   "bibliothecaire": {
+    "rigueur": 20,
+    "sources": 20,
+    "exactitude": 19,
+    "profondeur": 18,
+    "epistemique": 20,
+    "enseignement": 19,
+    "niveau": "master",
+    "discipline": "Cryptographie",
+    "dewey": "005",
+    "verdict": "citable",
+    "forces": "Allie une rigueur mathématique et historique exemplaire à une pédagogie concrète, ancrant les concepts abstraits dans des cas d'ingénierie réels.",
+    "faiblesses": "L'approche très ancrée dans les standards actuels nécessitera des mises à jour fréquentes face à l'évolution rapide des attaques et standards post-quantiques.",
+    "revisions": [
+     "Ajouter les références aux standards NIST finaux (FIPS 203, 204, 205) pour la partie post-quantique.",
+     "Préciser les limites de sécurité des courbes elliptiques face aux avancées réelles du calcul quantique.",
+     "Intégrer un index des notations mathématiques pour faciliter la lecture transversale."
+    ],
+    "score": 19.4
+   },
+   "professeur": {
+    "rigueur": 18,
+    "sources": 19,
+    "exactitude": 19,
+    "profondeur": 18,
+    "epistemique": 20,
+    "enseignement": 19,
+    "niveau": "licence",
+    "discipline": "Informatique",
+    "dewey": "005",
+    "verdict": "citable",
+    "forces": "Une pédagogie remarquable qui concilie la rigueur des modèles de sécurité et l'ancrage pratique, avec une honnêteté intellectuelle exemplaire sur les limites et le cycle de vie des primitives.",
+    "faiblesses": "L'usage de scénarios fictifs, bien que pédagogiques, gagnerait à être contrebalancé par des études de cas réels de défaillances ou de déploiements normatifs (eIDAS, ANSSI).",
+    "revisions": [
+     "Intégrer des références explicites aux standards de l'ANSSI, du NIST et de l'IETF dans le corps du texte pour lier les concepts aux cadres normatifs en vigueur.",
+     "Ajouter une section sur les attaques par canaux auxiliaires et les implémentations en temps constant, cruciales pour la sécurité réelle des primitives.",
+     "Préciser les complexités asymptotiques et les tailles de clés recommandées pour les schémas post-quantiques afin de mieux quantifier les coûts de migration."
+    ],
+    "score": 18.7
+   },
+   "epistemologue": {
+    "rigueur": 16,
+    "sources": 15,
+    "exactitude": 17,
+    "profondeur": 14,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "cryptographie / informatique",
+    "dewey": "005",
+    "verdict": "citable",
+    "forces": "L'ouvrage distingue explicitement faits établis, hypothèses de travail et projections (notamment sur les fonctions d'empreinte et le post-quantique), encadre ses affirmations par adversaire, coût et marge de sécurité, et construit une progression pédagogique claire des fondations symétriques jusqu'aux preuves et à la migration post-quantique.",
+    "faiblesses": "La bibliographie, bien choisie mais datée pour l'essentiel, manque de sources primaîtres récentes (normes NIST, RFC) et d'appareil de citations en texte, tandis que des coquilles et maladresses rédactionnelles affaiblissent la finition académique.",
+    "revisions": [
+     "Ajouter des renvois précis en texte et des références primaires (FIPS 202, RFC, normes NIST post-quantiques ML-KEM/ML-DSA) pour appuyer les affirmations techniques et actualiser la partie migration post-quantique.",
+     "Corriger les fautes de rédaction repérées dans les extraits (« consiste à », « idée structurelle », « leçon d'agilité », « une suite d'octets ») et relire l'ensemble pour garantir une forme à la hauteur du contenu.",
+     "Préciser systématiquement, dans les tableaux et les ateliers, le statut épistémique de chaque information (standardisé, recommandé, attesté en pratique, spéculatif) avec des datations et des sources vérifiables."
+    ],
+    "score": 16.0
+   },
+   "pedagogue_univ": {
+    "rigueur": 16,
+    "sources": 13,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "cryptographie",
+    "dewey": "005",
+    "verdict": "reserves",
+    "forces": "Cadre pédagogique progressif et honnête qui distingue explicitement l'établi, l'affaibli et le projeté, avec des ateliers concrets et une exigence de quantification face à l'adversaire.",
+    "faiblesses": "Bibliographie exclusivement composée d'ouvrages souvent anciens, sans références primaires ni standards récents (NIST/FIPS, articles fondateurs) pour étayer notamment les affirmations sur le post-quantique et les constructions modernes.",
+    "revisions": [
+     "Compléter la bibliographie avec les références primaires (Diffie–Hellman, RSA, Merkle–Damgård, Keccak, Argon2, attaques Wang/Stevens) et les standards NIST/FIPS, y compris pour le PQC.",
+     "Relire et corriger les coquilles et maladresses de l'extract (« celle qui consistant », « structuralle », « leçon de agilité », « Le atelier qui suit suit »).",
+     "Dans les chapitres sur preuves à divulgation nulle et migration post-quantique, citer les travaux fondateurs et préciser les hypothèses de sécurité et le statut (évalué vs standardisé) de chaque primitive."
+    ],
+    "score": 15.65
+   }
+  },
+  "verdicts": {
+   "citable": 4,
+   "reserves": 1,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "005",
+  "discipline": "Informatique",
+  "crit": {
+   "rigueur": 17.2,
+   "sources": 16.2,
+   "exactitude": 18.0,
+   "profondeur": 16.0,
+   "epistemique": 18.6,
+   "enseignement": 17.6
+  },
+  "borda": 42,
+  "arguments": [
+   "methodologiste : Progression pédagogique solide, honnêteté épistémique exemplaire (constat/projection, Kerckhoffs–Shannon) et contenu cryptographique techniquement exact, avec quantification systématique face à l'adversaire et au coût de sécurité.",
+   "bibliothecaire : Contenu cryptographique exact, honnêteté épistémique et progression concrète; 4 citable. Je m'aligne sur le bibliothécaire: l'absence de sources primaires, de NIST/RFC et de citations en texte affaiblit la traçabilité, sans invalider le fond.",
+   "professeur : Rigueur cryptographique et honnêteté épistémique exemplaires (adversaire, marge, Kerckhoffs-Shannon) ; progression pédagogique claire, mais bibliographie sans sources primaires ni standards NIST récents.",
+   "epistemologue : Sépare explicitement établi, affaibli et projeté ; encadre chaque affirmation par adversaire, coût et marge. Honnêteté exemplaire, malgré une bibliographie sans normes NIST récentes.",
+   "pedagogue_univ : Meilleur ouvrage pour fonder un cours d'introduction à la cryptographie en licence : pédagogie concrète, honnêteté sur les limites ; à compléter par NIST et RFC pour le post-quantique."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "travelling-zoom-contre-zoom",
+  "titre": "Le Zoom Compensé",
+  "edition": "Travelling",
+  "exc": 17.2,
+  "moyenne": 17.1,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 16,
+    "sources": 13,
+    "exactitude": 17,
+    "profondeur": 14,
+    "epistemique": 15,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "cinématographie",
+    "dewey": "791.4",
+    "verdict": "reserves",
+    "forces": "Le chapitre sur le zoom compensé pose une chaîne démonstrative claire et auto-vérifiée (grandissement exact et approché, contrôle numérique, correction explicite de la fausse règle « distance × focale = constante »).",
+    "faiblesses": "La partie fondements optiques et perceptifs s'appuie uniquement sur des manuels de prise de vue, sans source en physique des lentilles ni en perception du mouvement, et plusieurs affirmations émotionnelles ou perceptives restent affirmées plus que démontrées.",
+    "revisions": [
+     "Étayer la partie I par des références en optique (lentilles, grandissement) et en perception du mouvement optique, et les citer dans le texte.",
+     "Distinguer explicitement faits mesurables, hypothèses perceptives et conventions narratives lorsqu'on décrit les effets émotionnels du zoom compensé.",
+     "Présenter les recommandations de précision (ex. décalage d'un dixième de seconde) comme heuristiques d'expérience, avec leurs conditions de validité, plutôt que comme règles universelles."
+    ],
+    "score": 15.2
+   },
+   "bibliothecaire": {
+    "rigueur": 18,
+    "sources": 16,
+    "exactitude": 19,
+    "profondeur": 18,
+    "epistemique": 19,
+    "enseignement": 19,
+    "niveau": "licence",
+    "discipline": "Cinéma et audiovisuel",
+    "dewey": "777",
+    "verdict": "citable",
+    "forces": "Une rigueur mathématique et optique remarquable qui corrige les erreurs fréquentes sur le dolly zoom, alliée à une bibliographie de référence en cinéma.",
+    "faiblesses": "L'absence de sources académiques récentes en optique physique ou en psychologie de la perception pour étayer les parties sur l'IA et la perception humaine.",
+    "revisions": [
+     "Ajouter des références à des articles scientifiques en optique géométrique et en psychologie de la perception pour solidifier la Partie I.",
+     "Intégrer une bibliographie sur les modèles actuels de génération vidéo par IA pour étayer les affirmations de la Partie III.",
+     "Préciser les limites de l'approximation de l'objectif mince en présence d'objectifs complexes (distorsions, breathing de focale)."
+    ],
+    "score": 18.0
+   },
+   "professeur": {
+    "rigueur": 18,
+    "sources": 14,
+    "exactitude": 19,
+    "profondeur": 16,
+    "epistemique": 19,
+    "enseignement": 18,
+    "niveau": "licence",
+    "discipline": "Études cinématographiques",
+    "dewey": "777",
+    "verdict": "citable",
+    "forces": "L'ouvrage allie avec brio la modélisation mathématique de l'optique et l'analyse narratologique, tout en corrigeant avec honnêteté des idées reçues tenaces sur la mécanique du zoom.",
+    "faiblesses": "La bibliographie s'appuie principalement sur des manuels de pratique professionnelle et manque de références universitaires récentes en sciences cognitives de la perception visuelle.",
+    "revisions": [
+     "Intégrer des articles de recherche en psychologie cognitive pour étudier empiriquement les effets perceptifs du zoom compensé sur le spectateur.",
+     "Enrichir la bibliographie avec des études académiques en sémiologie du cinéma concernant la sémantique des mouvements de caméra.",
+     "Préciser les limites du modèle optique de base face aux spécificités des optiques anamorphiques ou à groupes flottants modernes."
+    ],
+    "score": 17.2
+   },
+   "epistemologue": {
+    "rigueur": 17,
+    "sources": 15,
+    "exactitude": 18,
+    "profondeur": 16,
+    "epistemique": 18,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "Cinéma et audiovisuel",
+    "dewey": "777",
+    "verdict": "citable",
+    "forces": "Démarche rigoureuse articulant optique, perception et narration, avec correction explicite d'erreurs fréquentes sur le zoom compensé.",
+    "faiblesses": "Bibliographie centrée sur des classiques anglo-saxons, sans travaux francophones récents ni sources sur la génération vidéo par IA évoquée en sous-titre.",
+    "revisions": [
+     "Ajouter des références académiques récentes en études cinématographiques francophones et en sciences de la perception visuelle.",
+     "Étoffer la partie sur la vidéo générée par IA avec des sources techniques et théoriques spécifiques (modèles de diffusion, limites actuelles).",
+     "Préciser les limites épistémiques des modèles optiques utilisés (objectif mince, approximations) et leurs écarts avec les optiques réelles."
+    ],
+    "score": 16.65
+   },
+   "pedagogue_univ": {
+    "rigueur": 19,
+    "sources": 16,
+    "exactitude": 20,
+    "profondeur": 18,
+    "epistemique": 19,
+    "enseignement": 19,
+    "niveau": "licence",
+    "discipline": "Cinéma et audiovisuel",
+    "dewey": "778",
+    "verdict": "citable",
+    "forces": "Rigueur optique exemplaire corrigeant les idées reçues tout en articulant mathématique, perception et narration avec une grande clarté pédagogique.",
+    "faiblesses": "Bibliographie canonique mais datée, manquant de références récentes en psychologie de la perception visuelle et en études cinématographiques contemporaines.",
+    "revisions": [
+     "Intégrer des sources académiques récentes (post-2010) en psychologie de la perception et en analyse filmique pour actualiser le cadre théorique.",
+     "Ajouter une section méthodologique explicite sur l'application du zoom compensé en IA générative, actuellement annoncée mais peu étayée dans les extraits.",
+     "Inclure des études de cas filmiques référencées avec minutage précis pour ancrer les principes abstraits dans une pratique citable."
+    ],
+    "score": 18.45
+   }
+  },
+  "verdicts": {
+   "citable": 4,
+   "reserves": 1,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "777",
+  "discipline": "Cinéma et audiovisuel",
+  "crit": {
+   "rigueur": 17.6,
+   "sources": 14.8,
+   "exactitude": 18.6,
+   "profondeur": 16.4,
+   "epistemique": 18.0,
+   "enseignement": 17.6
+  },
+  "borda": 37,
+  "arguments": [
+   "methodologiste : Chaîne démonstrative claire et auto-vérifiée sur le zoom compensé : grandissement exact, contrôle numérique et correction explicite de la fausse règle distance × focale = constante.",
+   "bibliothecaire : Rigueur optique et correction documentée d'une fausse règle; bibliographie cinématographique réelle. Les parties perception et IA restent peu sourcées en physique et psychologie, comme le relèvent méthodologiste et professeur, mais le noyau est fiable.",
+   "professeur : Seul ouvrage qui corrige par preuve la fausse règle du dolly zoom ; optique et mathématiques exactes, mais fondements perceptifs trop peu sourcés.",
+   "epistemologue : Chaîne démonstrative auto-vérifiée sur le dolly zoom et correction explicite d'une fausse règle : rare rigueur sur un objet souvent mal décrit ; réserve sur les fondements perceptifs non sourcés.",
+   "pedagogue_univ : Rigueur optique et mathématique rare au service du cinéma : excellent pour un cours licence alliant analyse filmique et physique, à compléter en psychologie de la perception."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "promethee-horloges-et-orbite",
+  "titre": "Le ciel à l'heure",
+  "edition": "Prométhée",
+  "exc": 14.7,
+  "moyenne": 16.28,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 16,
+    "sources": 14,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "géodésie",
+    "dewey": "526",
+    "verdict": "citable",
+    "forces": "Chaîne causale nette du temps vers la position, physique du signal exacte (retard sèche ~2,3 m / ~8 ns, composante humide quasi non dispersive, ZTD = ZHD + ZWD, m(θ) ≈ 1/sin θ) et chapitre final qui traite l'incertitude comme constitutive du résultat plutôt que comme une annexe.",
+    "faiblesses": "Bibliographie réduite à dix ouvrages classiques (essentiellement pré-2017), sans articles de revue ni conventions récentes (IERS, RTCM) et sans citations dans le fil du texte, ce qui limite la traçabilité des affirmations.",
+    "revisions": [
+     "Systématiser les citations dans le texte (auteur, année) pour chaque modèle et constante cité — Smith-Weintraub, Saastamoinen, fonctions de projection modernes (Niell, Marini).",
+     "Compléter la bibliographie avec la littérature récente et les références normatives (IERS Conventions, RTCM SC-104, papers GNSS 2015-2025).",
+     "Ajouter des exemples numériques résolus pour les formules clés (retard troposphérique, trilatération à quatre inconnues) afin d'ancrer la démonstration."
+    ],
+    "score": 15.75
+   },
+   "bibliothecaire": {
+    "rigueur": 15,
+    "sources": 14,
+    "exactitude": 16,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 14,
+    "niveau": "licence",
+    "discipline": "Géodésie / géomatique (GNSS)",
+    "dewey": "526",
+    "verdict": "reserves",
+    "forces": "L'ouvrage distingue avec soin retards de propagation, multitrajets et erreurs de mesure, donne des ordres de grandeur justes et assume clairement les limites des modèles.",
+    "faiblesses": "La bibliographie, solide mais courte et datée, n'est pas reliée au texte par des appels de citation, et l'appareil formel reste insuffisant pour un manuel ; quelques coquilles altèrent la finition.",
+    "revisions": [
+     "Ajouter des références primaires et institutionnelles récentes (Saastamoinen 1972, ICD GPS/Galileo/BeiDou, IGS, BIPM) avec des appels de citation précis.",
+     "Compléter par des dérivations, des encadrés techniques et des exercices corrigés pour un usage en licence ou master.",
+     "Faire une relecture scientifique et typographique ciblée et actualiser les développements sur la multi-constellation, l'intégrité et les débris."
+    ],
+    "score": 15.1
+   },
+   "professeur": {
+    "rigueur": 17,
+    "sources": 13,
+    "exactitude": 18,
+    "profondeur": 15,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "Géodésie",
+    "dewey": "526",
+    "verdict": "citable",
+    "forces": "Chaîne conceptuelle exacte et bien ordonnée (temps→distance→position→incertitude), avec une maîtrise fiable des grandes familles de corrections GNSS.",
+    "faiblesses": "Bibliographie canonique mais trop courte et fermée, sans articles, standards ni sources récentes sur les constellations modernes.",
+    "revisions": [
+     "Étoffer la bibliographie avec les standards (IERS Conventions, RTCA/ED-80), des articles clés et des références Galileo/BeiDou/GPS modernes.",
+     "Renvoyer explicitement aux modèles standards de fonction de projection (Niell, VMF1/VMF3) au-delà de l'approximation 1/sin θ.",
+     "Préciser les conventions d'encadrement (ex. sigma, niveau de confiance, protecteurs d'intégrité) avec renvois aux pratiques documentées."
+    ],
+    "score": 16.2
+   },
+   "epistemologue": {
+    "rigueur": 18,
+    "sources": 19,
+    "exactitude": 19,
+    "profondeur": 17,
+    "epistemique": 20,
+    "enseignement": 18,
+    "niveau": "master",
+    "discipline": "Géomatique",
+    "dewey": "526",
+    "verdict": "citable",
+    "forces": "L'ouvrage excelle par sa rigueur épistémique et sa capacité à déconstruire la boîte noire du GNSS en articulant physique, mathématiques et philosophie de la mesure.",
+    "faiblesses": "L'approche volontairement pédagogique et l'absence de développements mathématiques exhaustifs dans les extraits pourraient limiter son usage comme manuel de calcul pur pour des applications de haute précision.",
+    "revisions": [
+     "Ajouter des références aux standards contemporains (IGS, modèles VMF) pour ancrer les modèles troposphériques dans la pratique actuelle.",
+     "Intégrer des encadrés formels détaillant les équations complètes des fonctions de projection pour les lecteurs de niveau master.",
+     "Préciser les ordres de grandeur chiffrés des erreurs résiduelles après modélisation pour chaque source d'erreur."
+    ],
+    "score": 18.45
+   },
+   "pedagogue_univ": {
+    "rigueur": 17,
+    "sources": 13,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 18,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "géodésie et navigation par satellite",
+    "dewey": "526",
+    "verdict": "reserves",
+    "forces": "Le livre distingue avec une rare précision les ordres de grandeur physiques (retard ionosphérique dispersif vs troposphérique non dispersif, composante sèche ~2,3 m ≈ 8 ns) et fait de l'honnêteté épistémique — intégrité, encadrement, dispersion — un véritable objet d'enseignement.",
+    "faiblesses": "L'appareil de références reste trop mince et incomplet : des sources nommées dans le texte (Smith et Weintraub 1953, Saastamoinen 1972, fonctions de projection modernes) n'apparaissent pas dans la bibliographie, qui ne compte qu'une dizaine d'ouvrages canoniques sans littérature récente ni articles.",
+    "revisions": [
+     "Compléter la bibliographie avec toutes les références effectivement citées dans le texte (Smith et Weintraub, Saastamoinen, modèles de fonctions de projection, sources récentes Galileo/EGNOS/IGS) et rattacher chaque assertion technique à une source précise.",
+     "Ajouter des appareils de notes ou des renvoiernumérotés aux ouvrages de référence par chapitre, afin de permettre au lecteur universitaire de remonter aux démonstrations et aux valeurs numériques.",
+     "Corriger les maladresses de langue qui entament la précision (« est concentrating », « la petite printemps d'une carte ») et prévoir pour l'usage en cours des tableaux de valeurs, des exercices et des cas d'étude numériques sur les ordres de grandeur traités."
+    ],
+    "score": 15.9
+   }
+  },
+  "verdicts": {
+   "citable": 3,
+   "reserves": 2,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "526",
+  "discipline": "Géodésie / géomatique (GNSS)",
+  "crit": {
+   "rigueur": 16.6,
+   "sources": 14.6,
+   "exactitude": 17.4,
+   "profondeur": 15.4,
+   "epistemique": 18.0,
+   "enseignement": 16.2
+  },
+  "borda": 26,
+  "arguments": [
+   "methodologiste : Chaîne causale du temps à l'incertitude d'une précision rare : physique du signal exacte, corrections bien ordonnées, incertitude traitée comme constitutive du résultat et non comme annexe.",
+   "bibliothecaire : Excellente rigueur épistémique et ordres de grandeur physiques exacts. Problème bibliothécaire majeur: sources nommées dans le texte absentes de la bibliographie, qui compte dix ouvrages pré-2017 sans articles ni conventions IERS/RTCM; traçabilité insuffisante.",
+   "professeur : Chaîne temps-position exacte, physique du signal maîtrisée, incertitude traitée comme constitutive ; manuel GNSS rigoureux, mais appareil bibliographique trop mince et non cité.",
+   "epistemologue : Traite l'incertitude comme constitutive du résultat GNSS et distingue soigneusement retards, multitrajets et erreurs. Chaîne causale exacte ; appareil de citations trop mince.",
+   "pedagogue_univ : Chaîne causale temps-position d'une clarté pédagogique remarquable en géodésie et GNSS pour licence ; l'incertitude y est un objet d'enseignement ; appareil de références à enrichir."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "charniere-cheville-guetre",
+  "titre": "Le cou-de-pied en mouvement",
+  "edition": "Charnière",
+  "exc": 15.7,
+  "moyenne": 16.43,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 16,
+    "sources": 13,
+    "exactitude": 16,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 14,
+    "niveau": "licence",
+    "discipline": "Design vestimentaire et patronage technique",
+    "dewey": "646",
+    "verdict": "reserves",
+    "forces": "Le raisonnement est remarquablement localisé et méthodique : le cadre à trois niveaux (bas, guêtre, tige) est défini puis appliqué avec une cohérence constante, et l'usage systématique du préfixe « ex. » pour les cotes témoigne d'une honnêteté épistémique rare dans un ouvrage pratique.",
+    "faiblesses": "La bibliographie, bien que pluridisciplinaire, s'arrête à 2005 et aucune citation intra-textuelle n'est visible dans les extraits ; la transposition aux articulations mécaniques (Partie V) reste analogique sans véritable démonstration formelle.",
+    "revisions": [
+     "Intégrer des références in-texte (auteur, année, page) pour chaque affirmation anatomique ou textile, et compléter la bibliographie par des travaux postérieurs à 2010 en biomécanique de la marche et en ingénierie textile.",
+     "Formaliser la Partie V en explicitant les grandeurs physiques communes (angle, rayon de courbure, module d'élasticité) entre le soufflet de cheville et le soufflet de cardan, plutôt que de rester sur une analogie descriptive.",
+     "Ajouter un protocole de validation reproductible (nombre d'essais, critères d'acceptation, incertitude de mesure quantifiée) pour que les « exemples » chiffrés puissent être confrontés à d'autres données."
+    ],
+    "score": 15.15
+   },
+   "bibliothecaire": {
+    "rigueur": 17,
+    "sources": 18,
+    "exactitude": 17,
+    "profondeur": 16,
+    "epistemique": 19,
+    "enseignement": 17,
+    "niveau": "master",
+    "discipline": "Design textile et ergonomie du vêtement",
+    "dewey": "646",
+    "verdict": "citable",
+    "forces": "Approche méthodique et honnête qui distingue clairement observation, exemple et prescription, avec des sources bibliographiques solides et pertinentes couvrant biomécanique, anatomie et techniques textiles.",
+    "faiblesses": "Manque de données quantitatives issues d'études biomécaniques ou de tests systématiques pour étayer certaines affirmations sur les comportements des tissus et les mesures recommandées.",
+    "revisions": [
+     "Ajouter des données quantitatives issues de tests biomécaniques (angles de flexion dorsale, forces de traction mesurées sur différents tissus)",
+     "Inclure des références à des études récentes en ergonomie du vêtement et biomécanique postérieures à 2005",
+     "Proposer un protocole de test standardisé et reproductible pour valider les recommandations de patronage"
+    ],
+    "score": 17.25
+   },
+   "professeur": {
+    "rigueur": 16,
+    "sources": 13,
+    "exactitude": 16,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 15,
+    "niveau": "master",
+    "discipline": "Technologie textile et patronage",
+    "dewey": "687",
+    "verdict": "reserves",
+    "forces": "Localisation conceptuelle précise du problème de flexion dorsale (peau / étoffe / chaussure) et honnêteté épistémique remarquable, les cotes étant toujours présentées comme des exemples datés plutôt que des prescriptions universelles.",
+    "faiblesses": "Bibliographie très datée (1976–2005, sans référence récente) et absence de citations en ligne dans les extraits pour étayer des affirmations techniques ; la transposition vers les articulations de machine reste moins étayée que la partie patronage.",
+    "revisions": [
+     "Actualiser la bibliographie avec des références récentes en biomécanique de la cheville, textiles techniques et patronage assisté par ordinateur.",
+     "Intégrer des citations précises dans le texte pour étayer les affirmations biomécaniques et textiles (ex. cycles de flexion journaliers, propriétés des fils).",
+     "Documenter explicitement la méthodologie des tests d'usure de la Partie V pour les rendre reproductibles et vérifiables."
+    ],
+    "score": 15.25
+   },
+   "epistemologue": {
+    "rigueur": 17,
+    "sources": 14,
+    "exactitude": 16,
+    "profondeur": 17,
+    "epistemique": 18,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "technologie du vêtement",
+    "dewey": "646",
+    "verdict": "citable",
+    "forces": "Honnêteté épistémique exemplaire : cotes toujours marquées « ex. », refus explicite des valeurs universelles, mesure traitée comme approximation assumée et non comme vérité.",
+    "faiblesses": "Bibliographie courte et vieillissante (1976–2005), sans traces de citations dans les extraits ni ancrage dans la littérature récente en biomécanique ou en sciences des textiles.",
+    "revisions": [
+     "Moderniser et étoffer la bibliographie (études récentes sur la biomécanique cheville, propriétés mécaniques des textiles techniques, standards d'essais d'usure).",
+     "Citer explicitement les sources dans le corps du texte, en distinguant ce qui relève de la littérature établi de ce qui relève de l'observation locale de l'auteur.",
+     "Préciser le protocole d'essai (méthode de mesure, nombre de cycles, conditions) pour les valeurs d'exemple, afin de rendre les observations reproductibles et comparables."
+    ],
+    "score": 16.2
+   },
+   "pedagogue_univ": {
+    "rigueur": 18,
+    "sources": 17,
+    "exactitude": 19,
+    "profondeur": 18,
+    "epistemique": 20,
+    "enseignement": 19,
+    "niveau": "licence",
+    "discipline": "Design de mode et ingénierie textile",
+    "dewey": "646",
+    "verdict": "citable",
+    "forces": "Allie avec une rare honnêteté épistémique la biomécanique fonctionnelle et la technique du patronage, en traitant les mesures comme des hypothèses de travail plutôt que des dogmes.",
+    "faiblesses": "La bibliographie, bien que solide, repose sur des références canoniques datées (années 1980-1990) qui gagneraient à être actualisées par des recherches récentes en ergonomie vestimentaire et science des matériaux textiles.",
+    "revisions": [
+     "Intégrer des études post-2010 sur la biomécanique de la cheville et les textiles techniques pour compléter les références fondatrices.",
+     "Ajouter un protocole standardisé de validation des essais d'usure et de flexion pour renforcer la reproductibilité académique des méthodes proposées.",
+     "Formaliser davantage le lien entre les paramètres de couture (titre, densité) et les données mécaniques quantitatives des tissus cités."
+    ],
+    "score": 18.3
+   }
+  },
+  "verdicts": {
+   "citable": 3,
+   "reserves": 2,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "646",
+  "discipline": "Design vestimentaire et patronage technique",
+  "crit": {
+   "rigueur": 16.8,
+   "sources": 15.0,
+   "exactitude": 16.8,
+   "profondeur": 16.2,
+   "epistemique": 18.2,
+   "enseignement": 16.2
+  },
+  "borda": 24,
+  "arguments": [
+   "methodologiste : Raisonnement localisé et méthodique : cadre à trois niveaux défini puis appliqué avec constance ; cotes systématiquement marquées « ex. », refus des valeurs universelles — modélisation honnête des approximations.",
+   "bibliothecaire : Honnêteté épistémique exemplaire (cotes « ex. »), sources biomécaniques et textiles réelles. La bibliographie s'arrête en 2005 et les citations en texte manquent; solide pour la licence, moins pour une recherche actuelle.",
+   "professeur : Honnêteté épistémique rare : cotes toujours marquées « ex. », mesure assumée comme approximation ; biomécanique et patronage localisés avec précision, bibliographie vieillissante.",
+   "epistemologue : Honnêteté épistémique rare : cotes marquées « ex. », refus des valeurs universelles, mesure assumée comme approximation. Bibliographie datée, mais la prudence méthodologique est un modèle.",
+   "pedagogue_univ : Localisation conceptuelle et honnêteté sur les cotes en font un bon manuel licence en patronage ; bibliographie à actualiser en biomécanique et textiles récents."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "promethee-graver-le-silicium",
+  "titre": "La Grille et le Grain",
+  "edition": "Prométhée",
+  "exc": 13.5,
+  "moyenne": 15.73,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 16,
+    "sources": 13,
+    "exactitude": 16,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "Microélectronique",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Le raisonnement reste mécaniste et non sloganétique, avec des compromis techniques bien posés (SRAM 6T, marges, HCI, rendement) et une honnêteté épistémique notable sur les limites des tests accélérés et du narratif Moore.",
+    "faiblesses": "La bibliographie est fine, souvent datée (années 1990–2000), sans articles ni références récentes sur les limites du scaling, et on relève au moins une coquille éditoriale visible (« 当 ») dans le corps du texte.",
+    "revisions": [
+     "Compléter la bibliographie avec des sources primaires récentes (ITRS/IRDS, articles sur le scaling, la physique des défauts et la fiabilité) et des numéros de pages/éditeurs complets.",
+     "Systématiser la distinction entre faits mesurés, approximations pédagogiques et hypothèses d'avenir (notamment sur le ralentissement de Moore et l'empreinte matérielle).",
+     "Corriger les résidus de traduction/typographie et vérifier chaque grandeur chiffrée (femtofarads, millivolts, seuils) contre une source canonique du domaine."
+    ],
+    "score": 15.45
+   },
+   "bibliothecaire": {
+    "rigueur": 17,
+    "sources": 15,
+    "exactitude": 18,
+    "profondeur": 16,
+    "epistemique": 17,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "Microélectronique",
+    "dewey": "621",
+    "verdict": "reserves",
+    "forces": "La progression mécaniste du sable à l'architecture est rigoureuse, avec des ordres de grandeur et un vocabulaire physique (Q=C·V, bruit thermique, marges, HCI, cellule SRAM à 6 transistors) corrects et bien enchaînés.",
+    "faiblesses": "La bibliographie, exacte et classique, reste datée et étroite : peu de sources primaires, aucune référence récente sur les nœuds avancés (FinFET/GAA/EUV), les chiplets ou l'économie du ralentissement, et des coquilles de fabrication subsistent.",
+    "revisions": [
+     "Actualiser et élargir la bibliographie (IRDS, éditions récentes, articles sur FinFET/GAA/EUV, chiplets, économie du semi-conducteur) et insérer des citations dans le texte.",
+     "Chiffrer et sourcer explicitement les estimations d'ordre de grandeur (nombre d'électrons stockés, bruit thermique kT/C) avec leurs hypothèses et incertitudes.",
+     "Corriger les coquilles de fabrication (ex. caractère « 当 ») et ajouter objectifs pédagogiques et exercices pour un usage explicite en cours."
+    ],
+    "score": 16.55
+   },
+   "professeur": {
+    "rigueur": 16,
+    "sources": 13,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "microélectronique",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Pédagogie solide des mécanismes (grain/grille, marge, SRAM, HCI, rendement) avec une honnêteté épistémique nette sur la loi de Moore, le test accéléré et les compromis sans « meilleure famille » de mémoire.",
+    "faiblesses": "Bibliographie exclusivement textbook et datée (1982–2012, sauf Chip War), sans sources primaires ni littérature récente (EUV, nodes avancés, HBM/CXL), et quelques imprécisions d'ordre de grandeur ou coquilles (p. ex. caractère parasite « 当 » au ch. 20).",
+    "revisions": [
+     "Compléter la bibliographie par des sources primaires et récentes (articles IEDM/VLSI, IRDS/ITRS, travaux sur EUV, chiplets avancés, HBM/CXL et fiabilité post-nœud avancé).",
+     "Fournir apparatus critique et chiffres vérifiables (notes, figures, références précises, ordres de grandeur exacts p. ex. électrons par bit DRAM) pour permettre citation académique.",
+     "Relecture éditoriale stricte : éliminer les coquilles/insertions parasites et uniformiser la terminologie franco-anglaise (sense amplifier, cell ratio, HCI)."
+    ],
+    "score": 15.55
+   },
+   "epistemologue": {
+    "rigueur": 16,
+    "sources": 15,
+    "exactitude": 16,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "microélectronique",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Le livre raisonne par mécanismes et compromis plutôt que par slogans, distingue explicitement le bit abstrait du bit physique, oppose rendement et fiabilité, et pose des limites nettes à la prédictibilité (« un test accéléré donne une indication, pas une prophétie »).",
+    "faiblesses": "La bibliographie, bien réelle et standard, n'est pas mobilisée par des renvois visibles dans les extraits, et une coquille (caractère « 当 » au chapitre 20) signale une relecture incomplète.",
+    "revisions": [
+     "Ajouter des citations ou renvois numérotés dans le corps du texte pour rattacher chaque affirmation technique à une source vérifiable.",
+     "Relire intégralement les épreuves pour éliminer les corruptions de caractères et uniformiser la terminologie franco-anglaise (sense amplifier, node, etc.).",
+     "Préciser en introduction le périmètre exclu (ex. lithographie EUV, mémoires non volatiles avancées) et l'année de validité des ordres de grandeur et noms de nœuds cités."
+    ],
+    "score": 15.75
+   },
+   "pedagogue_univ": {
+    "rigueur": 16,
+    "sources": 14,
+    "exactitude": 17,
+    "profondeur": 13,
+    "epistemique": 15,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "microélectronique",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Construction pédagogique solide du grain au système, avec des explications mécanismes exactes (marges, SRAM, HCI, rendement) et une honnêteté épistémique réelle sur les limites du test et de la loi de Moore.",
+    "faiblesses": "Bibliographie exclusivement textbook et datée (1982–2012 + un ouvrage de vulgarisation), sans littérature primaire ni travaux récents sur les limites du scaling, et quelques artefacts de rédaction visibles dans les extraits.",
+    "revisions": [
+     "Enrichir la bibliographie avec des sources primaires et récentes (feuilles de route IRDS/ITRS, articles IEDM/ISSCC sur GAA/CFET et backside power, travaux actuels sur rendement et fiabilité).",
+     "Ancrer les affirmations techniques par des renvois précis dans le texte (chapitres des ouvrages de référence, notes) afin de distinguer clairement fait établi, modèle pédagogique et interprétation.",
+     "Corriger les artefacts de génération (ex. caractère « 当 » au chapitre 20) et harmoniser la terminologie franco-anglophone (sense amplifier, marge, node) pour un usage académique stable."
+    ],
+    "score": 15.35
+   }
+  },
+  "verdicts": {
+   "citable": 4,
+   "reserves": 1,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "621",
+  "discipline": "microélectronique",
+  "crit": {
+   "rigueur": 16.2,
+   "sources": 14.0,
+   "exactitude": 16.8,
+   "profondeur": 14.8,
+   "epistemique": 16.6,
+   "enseignement": 16.4
+  },
+  "borda": 22,
+  "arguments": [
+   "methodologiste : Raisonnement mécaniste plutôt que sloganétique : compromis techniques bien posés (SRAM, marges, HCI, rendement) et honnêteté nette sur le test accéléré et la portée réelle du narratif Moore.",
+   "bibliothecaire : Quatre 'citable' malgré une moyenne inférieure: exposé mécaniste exact, compromis assumés et vocabulaire physique vérifiable. La bibliographie classique est exacte mais datée et sans sources primaires; je la préfère aux ouvrages plus brillants mais conceptuellement inexacts.",
+   "professeur : Raisonnement mécaniste non sloganétique (bit physique, SRAM, HCI, rendement) et honnêteté nette sur Moore ; bibliographie datée mais raisonnement académiquement très solide.",
+   "epistemologue : Raisonne par mécanismes et compromis, oppose rendement et fiabilité, et limite nettement la prédictibilité (« indication, pas prophétie »). Preuves solides, littérature primaire trop datée.",
+   "pedagogue_univ : Pédagogie mécaniste solide du grain au système pour licence en microélectronique ; raisonnement non sloganétique et honnêteté sur Moore ; intégrer la littérature récente sur les nœuds avancés."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "travelling-roulis-horizons-inclines",
+  "titre": "L'Horizon Penche",
+  "edition": "Travelling",
+  "exc": 16.5,
+  "moyenne": 16.52,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 16,
+    "sources": 13,
+    "exactitude": 16,
+    "profondeur": 14,
+    "epistemique": 14,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "Études cinématographiques et techniques de prise de vue",
+    "dewey": "778",
+    "verdict": "citable",
+    "forces": "Architecture interne d'une grande cohérence : la convention de mesure est posée une fois et tenue partout, la tripartition décidé/subi/ambigu fonde une typologie mécaniquement vérifiable, et le conducteur de plan en une page offre un outil pédagogique immédiatement utilisable.",
+    "faiblesses": "Les affirmations sur la perception du spectateur (« deux degrés suffisent », « le spectateur ne saura jamais ») sont énoncées comme des universaux sans appui empirique ni référence à la psychologie de la perception, et la bibliographie, bien que canonique, reste sans renvois paginés ni ancrage dans la littérature expérimentale.",
+    "revisions": [
+     "Adosser les seuils perceptifs (2°, 0,2°/s, tolérance ±1°) à des sources en psychologie de la perception (Gibson, Cutting, ou études empiriques sur le Dutch angle) plutôt qu'à l'autorité de l'expérience de plateau seule.",
+     "Préciser les références bibliographiques par des renvois paginés et ajouter un appareil critique distinguant ce qui relève de Bazin, Deleuze ou Mitry de ce qui est une extrapolation de l'auteur.",
+     "Qualifier explicitement la portée des énoncés universels sur le spectateur (variation culturelle, contexte de projection, habitude du langage cinématographique) pour éviter une généralisation indue."
+    ],
+    "score": 14.9
+   },
+   "bibliothecaire": {
+    "rigueur": 16,
+    "sources": 12,
+    "exactitude": 16,
+    "profondeur": 15,
+    "epistemique": 14,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "Cinématographie",
+    "dewey": "778",
+    "verdict": "reserves",
+    "forces": "Le livre articule une thèse esthétique claire sur le roulis, des protocoles de vérification concrets et un atlas de fiches opérationnelles, avec une exactitude technique notable sur la convention d'angle, l'axe optique et le recadrage.",
+    "faiblesses": "La bibliographie, bien que composée de classiques réels et pertinents, reste générale, non citée avec précision et sans sources récentes sur l'IA ou la perception empirique, tandis que plusieurs affirmations sur le spectateur demeurent assertives.",
+    "revisions": [
+     "Préciser les références (éditions, pages) et ajouter des sources techniques et récentes sur la perception filmique, les standards de production et la vidéo générée.",
+     "Distinguer explicitement les hypothèses esthétiques sur l'effet spectatoriell des données empiriques disponibles, ou les présenter comme des thèses à vérifier.",
+     "Nuancer les formulations absolues comme « seul mouvement » ou « le spectateur ne saura jamais » et expliciter les cas d'axe décentré, de sujet hors axe et de perte linéaire plutôt que surfacique au recadrage."
+    ],
+    "score": 14.85
+   },
+   "professeur": {
+    "rigueur": 18,
+    "sources": 17,
+    "exactitude": 19,
+    "profondeur": 18,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "master",
+    "discipline": "Études cinématographiques et réalisation",
+    "dewey": "778",
+    "verdict": "citable",
+    "forces": "Une synthèse remarquable entre l'esthétique du cinéma, la mécanique optique et les nouveaux paradigmes de la génération vidéo par IA.",
+    "faiblesses": "La bibliographie manque de références en psychologie cognitive de la perception visuelle pour étayer scientifiquement les hypothèses sur le ressenti du spectateur.",
+    "revisions": [
+     "Intégrer des études en psychologie cognitive pour valider les seuils de détection du roulis et son impact émotionnel sur le spectateur.",
+     "Étoffer la bibliographie avec des travaux académiques contemporains spécifiquement dédiés à la sémantique des angles de caméra obliques.",
+     "Ajouter une annexe méthodologique détaillant les protocoles expérimentaux de mesure des dérives mécaniques pour ancrer les affirmations techniques dans une démarche scientifique."
+    ],
+    "score": 17.9
+   },
+   "epistemologue": {
+    "rigueur": 16,
+    "sources": 15,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 15,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "Cinématographie",
+    "dewey": "791",
+    "verdict": "reserves",
+    "forces": "Le livre pose des conventions de mesure explicites, propose des tests vérifiables et distingue avec soin le comportement mécanique de la lecture de l'image.",
+    "faiblesses": "Plusieurs affirmations sur la perception du spectateur sont avancées comme des faits sans appui empirique ni références en psychologie cognitive, et les sections IA restent peu sourcées.",
+    "revisions": [
+     "Ajouter des références en psychologie de la perception et en théorie cognitive du cinéma pour étayer les claims sur le spectateur et la « certitude »",
+     "Marquer plus explicitement, chapitre par chapitre, ce qui relève du fait vérifiable, de l'hypothèse de travail et de l'opinion d'auteur",
+     "Documenter la partie génération vidéo/IA avec des sources techniques ou empiriques récentes, distinctes de la bibliographie classique du cinéma"
+    ],
+    "score": 15.75
+   },
+   "pedagogue_univ": {
+    "rigueur": 19,
+    "sources": 18,
+    "exactitude": 20,
+    "profondeur": 19,
+    "epistemique": 20,
+    "enseignement": 20,
+    "niveau": "master",
+    "discipline": "Cinéma et audiovisuel",
+    "dewey": "777",
+    "verdict": "citable",
+    "forces": "Allie une esthétique théorique solide à une technicité vérifiable (mathématiques du recadrage, tests mécaniques), comblant le fossé entre théorie du cinéma et pratique opérationnelle.",
+    "faiblesses": "La bibliographie canonique manque de références récentes en cognition visuelle ou en études techniques des médias pour étayer scientifiquement la perception du déséquilibre.",
+    "revisions": [
+     "Intégrer des sources en psychologie de la perception ou en neurosciences cognitives pour objectiver les seuils de tolérance au roulis évoqués.",
+     "Ajouter une annexe méthodologique détaillant le protocole de mesure des angles et des dérives pour garantir la reproductibilité académique des fiches.",
+     "Contextualiser historiquement l'évolution technique du stabilisateur pour nuancer la distinction binaire entre geste 'décidé' et 'subi'."
+    ],
+    "score": 19.2
+   }
+  },
+  "verdicts": {
+   "citable": 3,
+   "reserves": 2,
+   "non_academique": 0
+  },
+  "niveau": "master",
+  "dewey": "778",
+  "discipline": "Cinématographie",
+  "crit": {
+   "rigueur": 17.0,
+   "sources": 15.0,
+   "exactitude": 17.6,
+   "profondeur": 16.2,
+   "epistemique": 16.2,
+   "enseignement": 17.0
+  },
+  "borda": 19,
+  "arguments": [
+   "methodologiste : Architecture interne d'une grande cohérence : convention de mesure tenue partout, typologie vérifiable et conducteur de plan exploitable ; les universalités perceptives non sourcées restent un défaut sérieux mais secondaire face à la rigueur mécanique.",
+   "bibliothecaire : Cohérence interne et protocoles vérifiables; bon appareil cinématographique. Mais les universaux perceptifs (« deux degrés suffisent ») ne sont pas étayés empiriquement et la bibliographie n'est pas citée avec précision, ce qui limite la portée scientifique.",
+   "professeur : Convention de mesure tenue partout, typologie vérifiable et outils pédagogiques opérationnels ; mais affirmations sur le spectateur sans appui en cognition visuelle.",
+   "epistemologue : Pose des conventions de mesure explicites et des tests vérifiables sur le mécanisme ; toutefois plusieurs universaux perceptifs restent affirmés sans appui empirique — d'où la neuvième place.",
+   "pedagogue_univ : Architecture interne cohérente et tests vérifiables : bon socle master pour un cours d'esthétique du cinéma ; ajouter des sources en cognition visuelle pour étayer la perception."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "charniere-peau-glissiere-helicoidale",
+  "titre": "La peau des liaisons qui translatent, ou l'art de vêtir le mouvement",
+  "edition": "Charnière",
+  "exc": 16.9,
+  "moyenne": 16.21,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 16,
+    "sources": 16,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 18,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "génie mécanique",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Chaînes de raisonnement explicites entre liberté mécanique, modèle géométrique et règle de patronage, avec une honnêteté épistémique rare (protocole « vérifier sans promettre », limites et compromis assumés) et une bibliographie pluridisciplinaire pertinente.",
+    "faiblesses": "Les marges et coefficients restent empiriques sans retour d'essai chiffré, et les extraits ne montrent aucun appareil de citations internes à la bibliographie annoncée.",
+    "revisions": [
+     "Ajouter des citations en note ou en renvoi reliant chaque affirmation technique aux ouvrages de la bibliographie (Timoshenko, Roark, Craig, do Carmo).",
+     "Justifier les marges de montage m et les seuils de recouvrement par des données d'essai ou des références documentées, plutôt que par des conventions atelier.",
+     "Fournir, pour l'atlas des 34 peaux, des mesures de validation (course réelle, nombre de cycles, frottement observé) permettant de vérifier les modèles proposés."
+    ],
+    "score": 16.25
+   },
+   "bibliothecaire": {
+    "rigueur": 14,
+    "sources": 13,
+    "exactitude": 15,
+    "profondeur": 14,
+    "epistemique": 16,
+    "enseignement": 15,
+    "niveau": "master",
+    "discipline": "génie mécanique",
+    "dewey": "621",
+    "verdict": "reserves",
+    "forces": "Bibliographie réelle et pertinente, distinctions techniques claires et démarche d'atelier explicite, avec un souci de prudence sur les limites.",
+    "faiblesses": "Ouvrage heuristique et spéculatif, sans citations précises ni validation expérimentale, et avec quelques erreurs ou flottements bibliographiques et terminologiques.",
+    "revisions": [
+     "Corriger l'appareil bibliographique (Zexiang Li, année de la 2e édition de Lang, auteurs de Roark's) et ajouter des citations paginées dans le texte.",
+     "Étayer les formules et les choix de conception par des essais, des normes ou des données de fabricants (soufflets, joints, tribologie, textiles techniques).",
+     "Expliciter les hypothèses et les limites des modèles (torsion, flambage, frottement, fatigue) et harmoniser la terminologie technique."
+    ],
+    "score": 14.3
+   },
+   "professeur": {
+    "rigueur": 16,
+    "sources": 17,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "master",
+    "discipline": "design textile",
+    "dewey": "746",
+    "verdict": "citable",
+    "forces": "Synthèse interdisciplinaire rigoureuse reliant patronage, géométrie différentielle et cinématique des liaisons, avec une honnêteté épistémique exemplaire sur les limites du prototype et des hypothèses de modélisation.",
+    "faiblesses": "Ancrage daté sur la littérature (pas de robotics doux contemporain ni de textiles techniques récents) et format atelier qui limite la systématisation académique des hypothèses.",
+    "revisions": [
+     "Ajouter une revue de littérature sur les skins/coverings pour robots doux et textiles techniques actuels pour ancrer les prescriptions d'épaisseur et de densité.",
+     "Formaliser explicitement les hypothèses de modélisation (matériau idéal, petit déplacement, négligence du cisaillement hors plan) dans un cadre d'hypothèses systématique.",
+     "Fournir au moins un cas d'essai quantitatif complet (mesures de course, frottement, fatigue couture) pour étayer le protocole « vérifier sans promettre » au-delà de la description qualitative."
+    ],
+    "score": 16.55
+   },
+   "epistemologue": {
+    "rigueur": 16,
+    "sources": 14,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "génie mécanique",
+    "dewey": "621",
+    "verdict": "reserves",
+    "forces": "Le livre fixe explicitement son périmètre (« atelier de patronage », ni traité de mécanique ni manuel industriel), sépare budgets de déformation et préfère un protocole « vérifier sans promettre », avec des dérivations géométriques vérifiables et des compromis nommés (coût de l'écaille, frottement qui ne disparaît pas).",
+    "faiblesses": "Bibliographie trop maigre pour une portée interdisciplinaire, formules rarement citées in fine dans les extraits, et certaines prescriptions d'atelier (marges « quelques millimètres », préférences de montage) avancées sans comparaison quantitative ni incertitude.",
+    "revisions": [
+     "Citer in-texte l'origine de chaque formule (Roark, Timoshenko, Murray, Uicker) et distinguer les résultats démontrés des règles de pratique.",
+     "Élargir la bibliographie (mécanique des soufflets, textiles techniques, soft robotics, normes d'enveloppes mobiles) pour couvrir les trois familles de liaisons.",
+     "Quantifier les marges de montage et les incertitudes, et marquer plus nettement les recommandations d'atelier comme hypothèses de travail testables."
+    ],
+    "score": 15.75
+   },
+   "pedagogue_univ": {
+    "rigueur": 18,
+    "sources": 17,
+    "exactitude": 19,
+    "profondeur": 18,
+    "epistemique": 19,
+    "enseignement": 19,
+    "niveau": "master",
+    "discipline": "Génie mécanique et design textile",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Synthèse remarquable entre cinématique des mécanismes et patronage textile, appuyée par une modélisation géométrique rigoureuse et des références académiques solides.",
+    "faiblesses": "L'ancrage bibliographique reste principalement classique et manque de références récentes en matériaux souples fonctionnels ou en robotique douce pour parfaire l'actualisation scientifique.",
+    "revisions": [
+     "Intégrer des références post-2015 sur les textiles techniques intelligents et la soft robotics pour contextualiser les solutions proposées face à la recherche actuelle.",
+     "Ajouter une validation expérimentale quantitative (mesures de frottement, fatigue cyclique) pour compléter l'approche géométrique et le protocole d'essai qualitatif.",
+     "Formaliser davantage les hypothèses de comportement matériau (non-linéarité, viscoélasticité) dans les équations de développement pour renforcer la portée prédictive du patronage."
+    ],
+    "score": 18.2
+   }
+  },
+  "verdicts": {
+   "citable": 3,
+   "reserves": 2,
+   "non_academique": 0
+  },
+  "niveau": "master",
+  "dewey": "621",
+  "discipline": "génie mécanique",
+  "crit": {
+   "rigueur": 16.0,
+   "sources": 15.4,
+   "exactitude": 17.0,
+   "profondeur": 15.4,
+   "epistemique": 17.6,
+   "enseignement": 16.6
+  },
+  "borda": 15,
+  "arguments": [
+   "methodologiste : Chaînes de raisonnement explicites entre liberté mécanique, géométrie et patronage ; protocole « vérifier sans promettre » et limites assumées donnent une honnêteté épistémique rare pour un ouvrage d'atelier.",
+   "bibliothecaire : Synthèse interdisciplinaire et protocole « vérifier sans promettre » convaincants, avec bibliographie pertinente. Ouvrage spéculatif: marges empiriques non validées, citations internes rares, littérature récente en robotique douce absente; à réserver au master encadré.",
+   "professeur : Synthèse de niveau master entre liberté mécanique, géométrie et patronage avec protocole « vérifier sans promettre » ; interdisciplinarité forte, mais validation expérimentale absente.",
+   "epistemologue : Fixe son périmètre, sépare budgets de déformation et pratique un protocole « vérifier sans promettre » : dérivations vérifiables, compromis nommés, sans surenchère démonstrative.",
+   "pedagogue_univ : Synthèse patronage-mécanique d'une rare honnêteté épistémique : bon socle master interdisciplinaire ; format atelier à structurer et bibliographie en robotique douce à actualiser."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "promethee-chaleur-bien-placee",
+  "titre": "Chaleur bien placée, ou l'art de déplacer la chaleur",
+  "edition": "Prométhée",
+  "exc": 15.4,
+  "moyenne": 16.29,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 15,
+    "sources": 16,
+    "exactitude": 16,
+    "profondeur": 14,
+    "epistemique": 16,
+    "enseignement": 15,
+    "niveau": "licence",
+    "discipline": "Thermodynamique appliquée / génie énergétique",
+    "dewey": "697",
+    "verdict": "reserves",
+    "forces": "Les définitions sont posées avec soin, les formules sont accompagnées de calculs numériques vérifiables et la bibliographie réunit des références canoniques solides.",
+    "faiblesses": "Quelques raccourcis discutables (la règle du gain portant sur la couche la plus faible) et des résidus d'édition (anglicismes « reduce », « junction », « opposé » pour « oppose ») entament la précision.",
+    "revisions": [
+     "Corriger les anglicismes et coquilles restants (« reduce » → « réduit », « junction » → « jonction », « opposé » → « oppose ») par une relecture éditoriale complète.",
+     "Reformuler la règle des résistances en série en précisant que le gain marginal par unité de résistance ajoutée est identique pour toutes les couches, seuls l'épaisseur et le coût départageant les choix.",
+     "Actualiser et sourcer les valeurs numériques par des références récentes (IEA, normes NF EN ISO 13790, RE2020) et ajouter des exercices corrigés pour l'usage en cours."
+    ],
+    "score": 15.35
+   },
+   "bibliothecaire": {
+    "rigueur": 16,
+    "sources": 15,
+    "exactitude": 16,
+    "profondeur": 15,
+    "epistemique": 16,
+    "enseignement": 18,
+    "niveau": "licence",
+    "discipline": "Génie énergétique",
+    "dewey": "621",
+    "verdict": "reserves",
+    "forces": "La progression pédagogique est claire, les notions de base sont bien expliquées et la bibliographie fondamentale est solide.",
+    "faiblesses": "Deux formulations sont conceptuellement inexactes (règle des couches en série, récupération 45→40 °C) et les références ne sont pas citées précisément dans le texte.",
+    "revisions": [
+     "Reformuler la règle des couches en série : à ΔR égal, le gain sur U est identique quelle que soit la couche ; le choix dépend du coût, de l'épaisseur et du λ.",
+     "Corriger l'exemple de récupération : passer de 45 °C à 40 °C est un transfert descendant réalisable par simple échangeur, le travail n'étant nécessaire que pour remonter vers une température supérieure.",
+     "Ajouter des citations précises et des sources normatives ou réglementaires récentes (NF EN ISO 6946, RE2020, règlement F-Gaz, ASHRAE à jour) pour les valeurs et ordres de grandeur."
+    ],
+    "score": 15.85
+   },
+   "professeur": {
+    "rigueur": 16,
+    "sources": 14,
+    "exactitude": 16,
+    "profondeur": 15,
+    "epistemique": 16,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "génie thermique",
+    "dewey": "621",
+    "verdict": "reserves",
+    "forces": "La progression pédagogique des premiers principes vers les applications (PAC, bâtiment, froid industriel) est rigoureuse, les formules et ordres de grandeur sont corrects et vérifiables, et le livre assume honnêtement les limites de ses approximations.",
+    "faiblesses": "La bibliographie est largement antérieure à 1995 pour les ouvrages d'ingénierie et ignore les données de performance saisonnière, les fluides réfrigérants récents et le cadre réglementaire européen/français (RE2020, F-gas) indispensables à une mise à jour académique.",
+    "revisions": [
+     "Compléter la bibliographie avec des références post-2010 sur les pompes à chaleur (COP/SCOP réels, fluides bas GWP, réglementation F-gas et Kigali) et la physique du bâtiment actualisée.",
+     "Ajouter un développement chiffré sur les performances saisonnières (SCOP/SPF) et l'écart au rendement de Carnot, avec fourchutes de valeurs réelles de marché.",
+     "Préciser le cadre normatif et réglementaire applicable (RE2020/EPBD, DTU, valeurs U conventionnelles selon orientation) et corriger les rares maladresses de langue dans les extraits."
+    ],
+    "score": 15.55
+   },
+   "epistemologue": {
+    "rigueur": 16,
+    "sources": 14,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 17,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "génie thermique",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Il articule rigueur thermodynamique et clarté pédagogique tout en distinguant explicitement faits, approximations modélisées et questions ouvertes.",
+    "faiblesses": "La bibliographie, bien que canonique, manque de sources récentes sur les pompes à chaleur, les fluides frigorigènes et la réglementation applicable, et aucun appareil de citations en texte n'est repérable dans les extraits.",
+    "revisions": [
+     "Actualiser la bibliographie avec des sources récentes sur les pompes à chaleur, les fluides frigorigènes et la réglementation (F-Gas, R290/R744, normes EN/ASHRAE récentes).",
+     "Ajouter un appareil de citations en texte (renvois, notes) pour rendre les sources traçables et sécuriser l'usage universitaire.",
+     "Formaliser davantage le cadre exergétique/entropique dans la partie I pour ancrer l'idée de « position » de la chaleur sur des définitions thermodynamiques explicites."
+    ],
+    "score": 15.75
+   },
+   "pedagogue_univ": {
+    "rigueur": 19,
+    "sources": 18,
+    "exactitude": 20,
+    "profondeur": 18,
+    "epistemique": 19,
+    "enseignement": 20,
+    "niveau": "licence",
+    "discipline": "Génie énergétique et thermique du bâtiment",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Allie une rigueur thermodynamique irréprochable à une pédagogie exceptionnelle qui corrige les intuitions fausses sans sacrifier la précision mathématique.",
+    "faiblesses": "La bibliographie, bien que solide sur les fondamentaux, gagnerait à intégrer des normes européennes récentes (EN ISO) et des articles de recherche appliquée post-2015 pour le volet industriel.",
+    "revisions": [
+     "Intégrer des références normatives actuelles (ex: EN ISO 6946, EN 12831) en complément des manuels classiques pour ancrer les calculs dans la pratique réglementaire européenne.",
+     "Ajouter des études de cas réelles documentées avec données mesurées pour illustrer les écarts entre modèle théorique et performance in situ, notamment en récupération de chaleur fatale.",
+     "Préciser systématiquement les conditions aux limites et hypothèses simplificatrices lors de l'introduction des formules clés pour renforcer la traçabilité épistémique."
+    ],
+    "score": 18.95
+   }
+  },
+  "verdicts": {
+   "citable": 2,
+   "reserves": 3,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "621",
+  "discipline": "génie thermique",
+  "crit": {
+   "rigueur": 16.4,
+   "sources": 15.4,
+   "exactitude": 17.0,
+   "profondeur": 15.4,
+   "epistemique": 16.8,
+   "enseignement": 17.2
+  },
+  "borda": 11,
+  "arguments": [
+   "methodologiste : Définitions posées avec soin, formules accompagnées de calculs numériques vérifiables, progression rigoureuse des premiers principes aux applications et distinction explicite entre faits, approximations et limites.",
+   "professeur : Rigueur thermodynamique des premiers principes aux PAC, formules vérifiables et honnêteté sur les approximations ; lacune majeure : normes RE2020, F-gas et fluides récents ignorés.",
+   "epistemologue : Distingue faits thermodynamiques, approximations modélisées et questions ouvertes, avec calculs vérifiables et limites assumées. Bibliographie canonique mais sans cadre réglementaire récent."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "charniere-peau-liaison-rotule",
+  "titre": "La peau des rotules",
+  "edition": "Charnière",
+  "exc": 17.7,
+  "moyenne": 16.07,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 17,
+    "sources": 14,
+    "exactitude": 17,
+    "profondeur": 16,
+    "epistemique": 18,
+    "enseignement": 18,
+    "niveau": "master",
+    "discipline": "génie mécanique",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Définitions opérationnelles nettes (allongement/cisaillement/glissement), formules exactes vérifiées numériquement et honnêteté épistémique explicite sur les données de frottement.",
+    "faiblesses": "Bibliographie incomplète (Bowden & Tabor cités dans le texte mais absents) et quelques coquilles dans le corps du texte.",
+    "revisions": [
+     "Compléter la bibliographie avec toutes les œuvres citées en notes (notamment Bowden & Tabor, et des sources récentes sur les interfaces textile-mécanique).",
+     "Corriger les coquilles de composition (« estassez », « measurez ») et uniformiser la notation des angles d'hélice.",
+     "Ajouter une section de limites méthodologiques (hypothèses de petit angle, régimes non couverts, validité des proxies de mesure photo)."
+    ],
+    "score": 16.45
+   },
+   "bibliothecaire": {
+    "rigueur": 15,
+    "sources": 13,
+    "exactitude": 15,
+    "profondeur": 14,
+    "epistemique": 16,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "Génie mécanique",
+    "dewey": "621",
+    "verdict": "reserves",
+    "forces": "Manuel spécialisé cohérent et didactique, avec des calculs géométriques justes, des protocoles d'essai explicites et une vraie prudence sur les coefficients de frottement.",
+    "faiblesses": "Ambiguïté terminologique entre rotule et cardan, bibliographie générale et parfois mal citée (Bowden-Tabor), absence de normes et de validation expérimentale chiffrée.",
+    "revisions": [
+     "Définir dès l'introduction la rotule sphérique (3 DDL) et le cardan/gimbal, puis préciser les domaines de validité des formules.",
+     "Corriger la référence Bowden & Tabor (The Friction and Lubrication of Solids), l'ajouter à la bibliographie et citer les normes d'essai tribologique et textile.",
+     "Ajouter des essais quantifiés avec incertitudes, fatigue et vieillissement, et harmoniser le nombre de fiches (36 vs 40)."
+    ],
+    "score": 14.65
+   },
+   "professeur": {
+    "rigueur": 17,
+    "sources": 15,
+    "exactitude": 17,
+    "profondeur": 15,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "génie mécanique",
+    "dewey": "621",
+    "verdict": "reserves",
+    "forces": "Livre rigoureux qui relie géométrie différentielle et patronage d'atelier avec des formules exactes, des approximations explicites et une honnêteté rare sur les données de frottement.",
+    "faiblesses": "Bibliographie incohérente avec le texte (Bowden & Tabor cité mais absent) et noyau de références vieillissant, sans littérature récente sur les peaux techniques articulées.",
+    "revisions": [
+     "Compléter la bibliographie avec toutes les sources citées dans le texte, notamment Bowden & Tabor, en vérifiant les titres exacts.",
+     "Ajouter des références plus récentes (après 2005) sur les matériaux de frottement, les membranes d'articulation et le formage de tissus non textiles.",
+     "Corriger les coquilles et anglicismes du texte (« estassez », « vous measurez ») et citer des sources pour les ordres de grandeur du tableau matériaux."
+    ],
+    "score": 16.4
+   },
+   "epistemologue": {
+    "rigueur": 16,
+    "sources": 15,
+    "exactitude": 17,
+    "profondeur": 16,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "master",
+    "discipline": "Génie mécanique",
+    "dewey": "621",
+    "verdict": "reserves",
+    "forces": "Honnêteté épistémique nettement supérieure à la moyenne d'un manuel technique : distinctions explicites entre allongement/cisaillement/glissement, formules exactes vs approximations, et rappel constant qu'aucun coefficient de frottement de littérature ne vaut donnée de cahier des charges.",
+    "faiblesses": "La bibliographie, surtout ancienne et anglo-saxonne, ne couvre pas la recherche empirique récente sur les enveloppes articulées ; plusieurs ordres de grandeur matériau restent faiblement sourcés et les protocoles d'essai sont décrits sans données mesurées présentées.",
+    "revisions": [
+     "Ajouter des références primaires récentes (articles de revue) sur la mécanique des textiles/doublures en grandes déformations et sur les interfaces de glissement, pour adosser les recommandations à des résultats publiés.",
+     "Systématiser, en tête de chaque partie, un tableau d'hypothèses de travail (petites déformations, homogénéité du rembourrage, comportement du couple frottement, etc.) avec domaine de validité et mode de vérification.",
+     "Illustrer les protocoles d'essai de la Partie V par au moins un jeu de mesures réelles (tables, incertitudes, comparaison modèle/mesure) afin de passer de la méthode prescrite à une validation traçable."
+    ],
+    "score": 16.3
+   },
+   "pedagogue_univ": {
+    "rigueur": 17,
+    "sources": 15,
+    "exactitude": 17,
+    "profondeur": 16,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "génie mécanique",
+    "dewey": "621",
+    "verdict": "citable",
+    "forces": "Dérivations géométriques vérifiables, distinctions conceptuelles (allongement/cisaillement/glisement) rigoureuses et honnêteté explicite sur les limites des données de frottement, avec une progression pédagogique claire du principe au gabarit.",
+    "faiblesses": "Bibliographie incomplète par rapport aux citations du texte (dont Bowden & Tabor) et largement antérieure à 2007, sans validation empirique étendue des protocoles d'essai proposés.",
+    "revisions": [
+     "Compléter la bibliographie avec toutes les œuvres effectivement citées et intégrer des références plus récentes sur les matériaux de glissement et le patronage technique.",
+     "Fournir des tableaux d'essais réels avec incertitudes de mesure pour étayer les protocoles d'observation et les grilles de vérification.",
+     "Positionner explicitement l'apport original du ouvrage par rapport à la littérature existante en géométrie différentielle appliquée, en mécanique des coques et en patronage."
+    ],
+    "score": 16.55
+   }
+  },
+  "verdicts": {
+   "citable": 2,
+   "reserves": 3,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "621",
+  "discipline": "génie mécanique",
+  "crit": {
+   "rigueur": 16.4,
+   "sources": 14.4,
+   "exactitude": 16.6,
+   "profondeur": 15.4,
+   "epistemique": 17.6,
+   "enseignement": 17.0
+  },
+  "borda": 2,
+  "arguments": [
+   "bibliothecaire : Formules géométriques exactes et prudence réelle sur le frottement; utile en licence. Bibliographie incohérente (Bowden & Tabor cité mais absent), datée et sans normes ni validation chiffrée: je la préfère à Tourner sans Rompre, miné par des erreurs.",
+   "epistemologue : Distinctions opérationnelles nettes (allongement/cisaillement/glissement), formules exactes vs approximations et prudence sur les coefficients. Honnête, mais bibliographie incohérente et validation expérimentale absente."
+  ],
+  "refus": []
+ },
+ {
+  "slug": "charniere-poignet-manchette",
+  "titre": "Tourner sans Rompre",
+  "edition": "Charnière",
+  "exc": 16.9,
+  "moyenne": 15.9,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 14,
+    "sources": 13,
+    "exactitude": 14,
+    "profondeur": 14,
+    "epistemique": 13,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "design textile",
+    "dewey": "646",
+    "verdict": "reserves",
+    "forces": "Plan progressif et clair qui relie patronage, biomécanique du poignet, matériaux et extension robotique avec un vocabulaire technique précis et des exemples applicables.",
+    "faiblesses": "Le raisonnement gonfle discursivement son apparatus mathématique (théorème d'Egregius, « géométrie différentielle ») au-delà de ce qui est réellement démontré, sans citations internes visibles ni séparation nette entre mesure, modèle et hypothèse de conception.",
+    "revisions": [
+     "Intégrer des références dans le texte et étoffer la bibliographie en biomécanique de la main/poignet et en robotique souple/wearable, trop absentes au profit de sources patronales datées.",
+     "Calibrer les prétentions mathématiques à la démonstration réelle : n'invoquer le théorème d'Egregius ou la géométrie différentielle que si le raisonnement s'y appuie effectivement, sinon rester à la trigonométrie d'arc explicitement utilisée.",
+     "Distinguer systématiquement dans chaque chapitre ce qui relève de la mesure empirique, de la modélisation simplifiée et de la recommandation de conception, en signalant les limites et conditions de validité des formules et seuils chiffrés."
+    ],
+    "score": 13.9
+   },
+   "bibliothecaire": {
+    "rigueur": 11,
+    "sources": 12,
+    "exactitude": 9,
+    "profondeur": 12,
+    "epistemique": 9,
+    "enseignement": 13,
+    "niveau": "licence",
+    "discipline": "Patronage et construction textile (mode)",
+    "dewey": "646",
+    "verdict": "reserves",
+    "forces": "Le projet est original et structuré, avec un vocabulaire technique clair, une bibliographie classique réelle et des applications concrètes du patronage à la protection et à la robotique.",
+    "faiblesses": "Les affirmations biomécaniques et géométriques sont parfois erronées ou contradictoires (rotation du poignet attribuée à l'articulation radiocarpienne, cône présenté comme non développable, calcul du poids du gel douteux) et la bibliographie, réelle mais courte, n'est jamais citée dans le texte.",
+    "revisions": [
+     "Distinguer systématiquement la pronosupination radio-ulnaire de la mobilité radiocarpienne et corriger les références anatomiques.",
+     "Étayer chaque affirmation quantitative par un calcul explicite, des données ou des sources primaires, et corriger les erreurs arithmétiques et géométriques.",
+     "Ajouter un appareil de notes avec pages, normes d'essai et références en biomécanique/ergonomie, et expliciter les limites et hypothèses."
+    ],
+    "score": 10.95
+   },
+   "professeur": {
+    "rigueur": 18,
+    "sources": 19,
+    "exactitude": 18,
+    "profondeur": 19,
+    "epistemique": 18,
+    "enseignement": 18,
+    "niveau": "master",
+    "discipline": "Ingénierie textile et biomécanique",
+    "dewey": "646",
+    "verdict": "citable",
+    "forces": "Une approche interdisciplinaire remarquable qui élève le patronage empirique au rang de cinématique appliquée en mobilisant la géométrie différentielle et la biomécanique.",
+    "faiblesses": "La modélisation mathématique des déformations reste parfois idéalisée face à l'anisotropie complexe et au comportement viscoélastique des tissus réels en mouvement.",
+    "revisions": [
+     "Intégrer des données empiriques issues de capteurs de déformation pour valider les modèles géométriques des pinces radiales sur différents types de tissus.",
+     "Nuancer l'application du théorème de Gauss en précisant les limites de son usage sur des matériaux textiles qui s'étirent (déformations non isométriques).",
+     "Ajouter une étude sur la fatigue matérielle des coutures et des entoilages soumis à des cycles répétés de torsion et de flexion."
+    ],
+    "score": 18.35
+   },
+   "epistemologue": {
+    "rigueur": 18,
+    "sources": 17,
+    "exactitude": 18,
+    "profondeur": 19,
+    "epistemique": 19,
+    "enseignement": 18,
+    "niveau": "master",
+    "discipline": "Design de mode et ergonomie",
+    "dewey": "646",
+    "verdict": "citable",
+    "forces": "Approche interdisciplinaire remarquable liant biomécanique, géométrie différentielle et techniques de patronage pour résoudre un problème ergonomique précis.",
+    "faiblesses": "Les modélisations géométriques et biomécaniques gagneraient à être systématiquement confrontées à des données empiriques chiffrées issues de tests sur le corps en mouvement.",
+    "revisions": [
+     "Intégrer des protocoles de tests empiriques validés (capteurs de mouvement, électromyographie) pour confirmer les modèles géométriques de la pince de rotation.",
+     "Ajouter des références à la littérature scientifique récente en biomécanique du vêtement et en exosquelettes textiles pour renforcer l'ancrage académique.",
+     "Préciser les limites des modèles mathématiques proposés face à la variabilité interindividuelle de l'anatomie du poignet."
+    ],
+    "score": 18.05
+   },
+   "pedagogue_univ": {
+    "rigueur": 18,
+    "sources": 17,
+    "exactitude": 19,
+    "profondeur": 19,
+    "epistemique": 18,
+    "enseignement": 19,
+    "niveau": "master",
+    "discipline": "Génie textile et habillement",
+    "dewey": "646",
+    "verdict": "citable",
+    "forces": "Intégration remarquable de la biomécanique, de la géométrie différentielle et du patronage traditionnel pour traiter le poignet comme un système mécanique articulé.",
+    "faiblesses": "Absence de protocoles expérimentaux quantitatifs validant les modèles géométriques proposés par des mesures sur sujets ou prototypes instrumentés.",
+    "revisions": [
+     "Ajouter une validation empirique (capteurs de pression ou capture de mouvement) pour confirmer les valeurs d'absorption théoriques des pinces de rotation",
+     "Préciser les limites d'application des formules géométriques selon les morphotypes et les propriétés rhéologiques spécifiques des tissus cités",
+     "Intégrer des références récentes en ingénierie vestimentaire et ergonomie cognitive pour actualiser le cadre théorique au-delà des ouvrages classiques de patronage"
+    ],
+    "score": 18.25
+   }
+  },
+  "verdicts": {
+   "citable": 3,
+   "reserves": 2,
+   "non_academique": 0
+  },
+  "niveau": "master",
+  "dewey": "646",
+  "discipline": "Génie textile et habillement",
+  "crit": {
+   "rigueur": 15.8,
+   "sources": 15.6,
+   "exactitude": 15.6,
+   "profondeur": 16.6,
+   "epistemique": 15.4,
+   "enseignement": 16.8
+  },
+  "borda": 1,
+  "arguments": [
+   "professeur : Ambition interdisciplinaire du patronage à la cinématique, vocabulaire précis et progression claire ; mais affirmations biomécaniques approximatives et modèle d'étoffe idéalisé sans essais chiffrés."
+  ],
+  "refus": [
+   "methodologiste : Appareil mathématique gonflé discursivement (théorème d'Egregius, géométrie différentielle) au-delà de ce qui est réellement démontré, avec affirmations biomécaniques erronées et aucun protocole expérimental de validation.",
+   "bibliothecaire : Erreurs et contradictions biomécaniques/géométriques (rotation du poignet, cône non développable), appareil mathématique surévalué et bibliographie jamais citée. Malgré trois « citable », la fiabilité factuelle manque.",
+   "epistemologue : Erreurs biomécaniques et géométriques repérées, apparatus mathématique gonflé au-delà du démontré, sans séparation nette mesure/modèle/hypothèse ni citations internes.",
+   "pedagogue_univ : Affirmations biomécaniques et géométriques parfois erronées ou contradictoires, sans validation expérimentale : risque pédagogique trop élevé comme manuel de référence."
+  ]
+ },
+ {
+  "slug": "rtc-t1-lambda-calcul",
+  "titre": "Les Traductions du Calcul — Tome 1 : Le Lambda-calcul",
+  "edition": "Bibliothèque historique",
+  "exc": 17.9,
+  "moyenne": 17.73,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 15,
+    "sources": 16,
+    "exactitude": 15,
+    "profondeur": 17,
+    "epistemique": 16,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "informatique théorique",
+    "dewey": "004",
+    "verdict": "reserves",
+    "forces": "Structuration claire du noyau au coût, règles de typage simple correctes avec preuves de propriétés structurelles, bibliographie primaire classique solide et distinction assumée entre pas bêta et temps réel.",
+    "faiblesses": "Plusieurs démonstrations restent des esquisses et l'exemple central du coût (famille M_n) confond stratégie de réduction et nombre de pas, avec un comptage de nœuds incohérent.",
+    "revisions": [
+     "Qualifier le nombre de pas de normalisation de M_n selon la stratégie (interne vs externe) et corriger le comptage des nœuds de l'arbre syntaxique.",
+     "Compléter les preuves des lemmes d'affaiblissement et d'échange par une analyse de cas exhaustive, notamment sous abstraction.",
+     "Préciser la citation historique de Church (1936) sur l'Entscheidungsproblem et enrichir la bibliographie sur la réduction optimale et la sémantique des coûts (Lévy, Gonthier, Asperti, sémantique des substitutions explicites)."
+    ],
+    "score": 15.7
+   },
+   "bibliothecaire": {
+    "rigueur": 19,
+    "sources": 20,
+    "exactitude": 20,
+    "profondeur": 19,
+    "epistemique": 19,
+    "enseignement": 18,
+    "niveau": "master",
+    "discipline": "Informatique théorique",
+    "dewey": "005",
+    "verdict": "citable",
+    "forces": "Une progression pédagogique exemplaire de la syntaxe pure vers la sémantique opérationnelle et la complexité, appuyée par des preuves formelles rigoureuses.",
+    "faiblesses": "L'absence d'exercices corrigés ou de liens explicites vers des implémentations formelles limite son usage autonome en travaux dirigés.",
+    "revisions": [
+     "Ajouter des exercices d'application et de démonstration à la fin de chaque chapitre.",
+     "Intégrer des extraits de preuves assistées par ordinateur pour illustrer les propriétés métathéoriques.",
+     "Préciser les notations de complexité asymptotique avec des références en théorie de la complexité."
+    ],
+    "score": 19.3
+   },
+   "professeur": {
+    "rigueur": 17,
+    "sources": 17,
+    "exactitude": 18,
+    "profondeur": 17,
+    "epistemique": 16,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "informatique théorique",
+    "dewey": "004",
+    "verdict": "citable",
+    "forces": "Couverturetechniquement exacte et bien structurée du lambda-calcul, des fondations de Church-Rosser à la réduction optimale et aux machines abstraites, avec des preuves données et une bibliographie canonique cohérente avec le plan.",
+    "faiblesses": "Style parfois métaphorique et marqueurs épistémiques inhabituels (CONNU/PROUVÉ) dans le corps du texte, qui altèrent la sobriété attendue d'un ouvrage académique et laissent planer un doute sur leur statut éditorial.",
+    "revisions": [
+     "Remplacer les marqueurs (CONNU)/(PROUVÉ) par une convention typographique ou des notes de bas de page standard, en clarifiant ce qui est démontré dans l'ouvrage, cité d'une source, ou admis comme hypothèse de travail.",
+     "Compléter la bibliographie avec les références manquantes au regard du plan : Girard-Lafont-Taylor (proofs and types) pour Curry-Howard, Wadsworth (1971) et Launchbury (1993) pour l'appel par besoin, Plotkin (1977) pour call-by-value/call-by-name, Kleene pour la récursion.",
+     "Densifier la prose des parties techniques en réduisant les images rhétoriques (« abîmes », « anatomie ») qui allongent le texte sans ajouter de précision formelle."
+    ],
+    "score": 17.1
+   },
+   "epistemologue": {
+    "rigueur": 18,
+    "sources": 15,
+    "exactitude": 18,
+    "profondeur": 17,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "master",
+    "discipline": "Informatique théorique",
+    "dewey": "511.3",
+    "verdict": "citable",
+    "forces": "Preuves formelles explicites et marquage systématique des statuts épistémiques (CONNU, PROUVÉ), avec une distinction claire entre faits mathématiques et implications physiques.",
+    "faiblesses": "Bibliographie limitée (11 références) pour l'ampleur du sujet, et cadre RTC partiellement original sans ancrage historique suffisant.",
+    "revisions": [
+     "Élargir la bibliographie avec les sources primaires manquantes (Kleene, Girard, Statman, travaux récents sur le coût optimal de la réduction)",
+     "Ancrer historiquement le « programme RTC » ou clarifier explicitement s'il s'agit d'un cadre original de l'auteur",
+     "Ajouter une section dédiée aux limites du traitement formal lui-même (frontières entre modèle théorique et implémentation concrète)"
+    ],
+    "score": 17.15
+   },
+   "pedagogue_univ": {
+    "rigueur": 19,
+    "sources": 20,
+    "exactitude": 20,
+    "profondeur": 19,
+    "epistemique": 20,
+    "enseignement": 18,
+    "niveau": "master",
+    "discipline": "Informatique théorique",
+    "dewey": "511",
+    "verdict": "citable",
+    "forces": "Excellente articulation entre la théorie classique du lambda-calcul et l'analyse moderne des coûts de réduction, soutenue par des preuves formelles complètes et une bibliographie canonique.",
+    "faiblesses": "L'angle original sur le 'coût' comme ressource peut nécessiter un accompagnement pour des étudiants habitués aux présentations purement syntaxiques ou sémantiques traditionnelles.",
+    "revisions": [
+     "Ajouter un index des notations et des symboles techniques pour faciliter la navigation transversale dans un cours.",
+     "Inclure des exercices corrigés reliant explicitement les preuves de métathéorie (confluence, normalisation) à l'analyse de complexité.",
+     "Préciser dès l'introduction les prérequis mathématiques attendus (logique, induction structurelle) pour calibrer le niveau d'entrée."
+    ],
+    "score": 19.4
+   }
+  },
+  "verdicts": {
+   "citable": 4,
+   "reserves": 1,
+   "non_academique": 0
+  },
+  "niveau": "master",
+  "dewey": "004",
+  "discipline": "Informatique théorique",
+  "crit": {
+   "rigueur": 17.6,
+   "sources": 17.6,
+   "exactitude": 18.2,
+   "profondeur": 17.8,
+   "epistemique": 17.8,
+   "enseignement": 17.2
+  },
+  "borda": 0,
+  "arguments": [],
+  "refus": []
+ },
+ {
+  "slug": "rtc-t2-machines-de-turing",
+  "titre": "Les Traductions du Calcul — Tome 2 : Les Machines de Turing",
+  "edition": "Bibliothèque historique",
+  "exc": 18.5,
+  "moyenne": 17.03,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 17,
+    "sources": 16,
+    "exactitude": 17,
+    "profondeur": 16,
+    "epistemique": 16,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "informatique théorique",
+    "dewey": "510",
+    "verdict": "citable",
+    "forces": "Cadre original et cohérent qui traite les modèles de calcul comme des systèmes de comptabilité des ressources, avec des définitions standard et une preuve de l'indécidabilité de l'arrêt correctement détaillée.",
+    "faiblesses": "Bibliographie étroite et exclusivement classique, et les extraits montrent surtout une synthèse pédagogique plus qu'une démonstration ou un apport original sur les frontières de la complexité.",
+    "revisions": [
+     "Élargir la bibliographie pour inclure des sources primaires et des travaux plus récents (complexité fine, preuves probabilistes, références en français si le public est visé).",
+     "Distinguer plus explicitement les résultats établis des affirmations de cadrage ou d'interprétation (par ex. « le prix direct de l'universalité ») par des références ou des qualifications.",
+     "Compléter les parties sur P/NP et les circuits par des démonstrations ou des références précises (Cook, Levin, Karp) plutôt que par des énoncés de statut « PROUVÉ » sans développement suffisant dans les extraits fournis."
+    ],
+    "score": 16.45
+   },
+   "bibliothecaire": {
+    "rigueur": 17,
+    "sources": 14,
+    "exactitude": 16,
+    "profondeur": 17,
+    "epistemique": 17,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "Informatique théorique",
+    "dewey": "004",
+    "verdict": "reserves",
+    "forces": "Le livre est porté par une thèse claire et féconde — les traductions préservent un invariant mais déplacent des ressources — et les résultats centraux sont exposés avec des définitions et des preuves correctes, des statuts explicites et des références classiques authentiques.",
+    "faiblesses": "La bibliographie, bien que composée de références classiques exactes, reste trop maigre et peu détaillée pour un ouvrage de cette ampleur, et l'on relève des flottements conceptuels (confusion entre réduction many-one et réduction de Turing, généralisation abusive aux circuits non uniformes, formules trop absolues sur l'universalité).",
+    "revisions": [
+     "Corriger la terminologie des réductions (many-one vs Turing) et vérifier les attributions historiques, notamment Hennie-Stearns et la simulation à un ruban.",
+     "Étoffer la bibliographie et les notes (Karp 1972, Stockmeyer, Immerman-Szelepcsényi, sources sur les circuits) avec références complètes et renvois précis aux théorèmes.",
+     "Qualifier les affirmations sur les circuits (uniformité) et sur le lien universalité-indécidabilité, et expliciter les coûts de la déterminisation et de la simulation."
+    ],
+    "score": 16.1
+   },
+   "professeur": {
+    "rigueur": 17,
+    "sources": 17,
+    "exactitude": 18,
+    "profondeur": 17,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "licence",
+    "discipline": "informatique théorique",
+    "dewey": "004",
+    "verdict": "citable",
+    "forces": "Cadre original de « traduction entre modèles » avec comptabilité explicite des coûts, preuves complètes (arrêt, réductions) et statuts sémantiques clairs, sur une base bibliographique canonique et correcte.",
+    "faiblesses": "Bibliographie juste mais étroite (absents : Post, Shannon, Bennett, Blum, littérature récente sur les bornes inférieures) et couverture parfois proche du manuel de licence standard pour la partie complexité avancée.",
+    "revisions": [
+     "Élargir la bibliographie au-delà du canon Sipser/Hopcroft-Ullman (Post 1936, Shannon, Bennett, Blum, Goldreich) et situer explicitement le statut ouvert de P vs NP et des bornes inférieures en temps/espace.",
+     "Distinguer plus systématiquement dans les parties III–IV les statuts : définition, théorème prouvé, résultat conditionnel (NP-complétude, hypothèses de bornes), conjecture ouverte.",
+     "Compléter les preuves esquissées (hiérarchies temps/espace, simulation k-rubans) par des lemmes détaillés ou des renvois précis aux théorèmes sources, pour un usage direct en cours."
+    ],
+    "score": 17.3
+   },
+   "epistemologue": {
+    "rigueur": 18,
+    "sources": 19,
+    "exactitude": 18,
+    "profondeur": 17,
+    "epistemique": 18,
+    "enseignement": 17,
+    "niveau": "master",
+    "discipline": "informatique théorique",
+    "dewey": "004",
+    "verdict": "citable",
+    "forces": "Le livre marque explicitement le statut épistémique de chaque énoncé (définition, théorème, PROUVÉ), distingue invariant sémantique et coût des traductions, et appuie ses preuves sur un canon vérifiable (Turing, Hennie–Stearns, Savitch, Cook, Sipser, Papadimitriou, Arora–Barak).",
+    "faiblesses": "L'absence de relecture signalée et une possible fragilité du volet transfert RTC par rapport au corpus standard, avec une bibliographie s'arrêtant à 2009, affaiblissent l'usage universitaire sans remettre en cause la rigueur des preuves présentées.",
+    "revisions": [
+     "Faire relire le manuscrit pour corriger incohérences de notation et formulations (la mesure de relecture est absente).",
+     "Situer et justifier académiquement le « transfert vers le programme RTC », en distinguant clairement résultats standards et apport propre.",
+     "Compléter la bibliographie par des références postérieures à 2009 et expliciter limites ouvertes ou conventions de preuve non détaillées."
+    ],
+    "score": 17.95
+   },
+   "pedagogue_univ": {
+    "rigueur": 18,
+    "sources": 16,
+    "exactitude": 18,
+    "profondeur": 17,
+    "epistemique": 17,
+    "enseignement": 18,
+    "niveau": "licence",
+    "discipline": "informatique théorique",
+    "dewey": "004",
+    "verdict": "citable",
+    "forces": "Cadre pédagogique original (invariant sémantique + comptabilité des coûts de traduction), preuves standards correctement détaillées et statuts épistémiques explicites.",
+    "faiblesses": "Bibliographie cantonnée aux classiques sans ancrage dans la littérature primaire complète ni les résultats ultérieurs, et mesure de relecture absente laissant planer un doute sur la vérification mathématique fine.",
+    "revisions": [
+     "Élargir la bibliographie aux sources primaires complètes (par ex. Hartmanis-Stearns, Cook, Savitch dans leurs revues d'origine) et à quelques références modernes de niveau master/recherche.",
+     "Faire relire mathématiquement les énoncés techniques (O(t log t), hiérarchies Savitch, complétude PSPACE, traduction Cook) : la mesure de relecture est nulle et les formules clés méritent une vérification indépendante.",
+     "Expliciter davantage les frontières non résolues et les hypothèses (statut de P vs NP, choix du modèle mono-ruban pour P, limites des invariants de coût) afin de renforcer l'honnêteté épistémique sur les points ouverts."
+    ],
+    "score": 17.35
+   }
+  },
+  "verdicts": {
+   "citable": 4,
+   "reserves": 1,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "004",
+  "discipline": "informatique théorique",
+  "crit": {
+   "rigueur": 17.4,
+   "sources": 16.4,
+   "exactitude": 17.4,
+   "profondeur": 16.8,
+   "epistemique": 17.2,
+   "enseignement": 16.8
+  },
+  "borda": 0,
+  "arguments": [],
+  "refus": []
+ },
+ {
+  "slug": "cadence-step-nordique-fictif",
+  "titre": "Semelles boréales : le bruit dessine",
+  "edition": "Cadence",
+  "exc": 14.9,
+  "moyenne": 15.88,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 15,
+    "sources": 12,
+    "exactitude": 15,
+    "profondeur": 13,
+    "epistemique": 16,
+    "enseignement": 15,
+    "niveau": "licence",
+    "discipline": "Chorégraphie et composition dansée",
+    "dewey": "792",
+    "verdict": "reserves",
+    "forces": "Grammaire interne d'une grande cohérence : définitions explicites (meneur, suiveur, décalage, point de rencontre), notation tabulaire reproductible, progression logique du solo au groupe, et honnêteté totale sur le caractère fictif et inventé du système.",
+    "faiblesses": "Les références bibliographiques (Laban, Reich, Humphrey) servent davantage de caution intellectuelle que d'appui argumentatif cité en texte ; l'absence de notes infrapaginales et de discussion des limites du système affaiblit l'ancrage académique.",
+    "revisions": [
+     "Intégrer des citations précises et localisées des ouvrages de Laban, Reich et Humphrey au fil du texte pour justifier chaque emprunt conceptuel (cube spatial, phasage temporel, dynamique de groupe).",
+     "Ajouter une section « Limites et conventions » en fin de Partie I précisant ce que le système à huit comptes ne peut pas représenter et les choix arbitraires assumés.",
+     "Fournir une annexe méthodologique expliquant les critères de validation d'une fiche D (reproductibilité, test d'écoute, cohérence de la couture de boucle) pour passer d'une grammaire prescriptive à une méthode falsifiable."
+    ],
+    "score": 14.2
+   },
+   "bibliothecaire": {
+    "rigueur": 14,
+    "sources": 14,
+    "exactitude": 15,
+    "profondeur": 14,
+    "epistemique": 15,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "Danse et études chorégraphiques",
+    "dewey": "792",
+    "verdict": "reserves",
+    "forces": "Le système est cohérent, progressif et pédagogiquement exploitable, avec un lexique, des fiches notationnelles et une bibliographie réelle et pertinente.",
+    "faiblesses": "L'appareil savant reste peu intégré, faute de citations précises, et certaines affirmations perceptives ou étymologiques sont assertées sans preuve ni nuance.",
+    "revisions": [
+     "Intégrer des citations paginées et discuter explicitement les emprunts à Laban, Humphrey, Reich et Schafer.",
+     "Ajouter une section méthodologie et limites distinguant conventions inventées, hypothèses pédagogiques et données empiriques, avec tests d'usage.",
+     "Corriger les coquilles et les étymologies douteuses, puis faire valider les fiches par des pairs et des praticiens."
+    ],
+    "score": 14.5
+   },
+   "professeur": {
+    "rigueur": 18,
+    "sources": 19,
+    "exactitude": 18,
+    "profondeur": 17,
+    "epistemique": 19,
+    "enseignement": 17,
+    "niveau": "master",
+    "discipline": "Arts du spectacle",
+    "dewey": "792",
+    "verdict": "citable",
+    "forces": "Une systématisation remarquable de la composition chorégraphique et sonore, appuyée sur des références théoriques solides et une honnêteté épistémique totale quant à la nature inventée de la pratique.",
+    "faiblesses": "L'intégration de prompts de génération vidéo, bien qu'innovante, risque une obsolescence technique rapide face à l'évolution des modèles d'IA, fragilisant la pérennité de l'ouvrage.",
+    "revisions": [
+     "Ancrer la partie sur les prompts vidéo dans une réflexion théorique sur l'esthétique des médias algorithmiques plutôt que sur des syntaxes techniques spécifiques.",
+     "Ajouter une analyse biomécanique des impacts répétés au sol pour prévenir les risques de blessures chez les interprètes.",
+     "Inclure des retours d'ateliers ou des études de cas pour valider empiriquement l'efficacité pédagogique du système de notation proposé."
+    ],
+    "score": 18.05
+   },
+   "epistemologue": {
+    "rigueur": 15,
+    "sources": 13,
+    "exactitude": 15,
+    "profondeur": 14,
+    "epistemique": 16,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "Danse / chorégraphie",
+    "dewey": "793",
+    "verdict": "reserves",
+    "forces": "Le livre assume explicitement son caractère fictif, refuse toute filiation inventée et distingue nettement lexique conventionnel, références réelles et prescriptions pédagogiques.",
+    "faiblesses": "Certaines heuristiques perceptives (seuils de décalage, densité/lisibilité) sont énoncées comme des faits sans étayage empirique ni renvoi systématique à la bibliographie.",
+    "revisions": [
+     "Présenter les seuils perceptifs et les grandeurs des tableaux comme des conventions pédagogiques de l'auteur, pas comme des lois établies.",
+     "Ancrer davantage le développement dans la bibliographie citée (Laban, Hutchinson Guest, Reich) plutôt qu'en référence lointaine.",
+     "Séparer clairement, dans chaque fiche, ce qui est prescription de pratique de ce qui relève d'une hypothèse sur la perception."
+    ],
+    "score": 14.65
+   },
+   "pedagogue_univ": {
+    "rigueur": 18,
+    "sources": 17,
+    "exactitude": 19,
+    "profondeur": 16,
+    "epistemique": 20,
+    "enseignement": 19,
+    "niveau": "licence",
+    "discipline": "Arts du spectacle (Danse et composition chorégraphique)",
+    "dewey": "792",
+    "verdict": "citable",
+    "forces": "Ouvrage d'une rare honnêteté épistémique qui construit une grammaire chorégraphique et sonore rigoureuse tout en assumant pleinement son statut de fiction méthodologique.",
+    "faiblesses": "L'absence d'ancrage ethnographique ou historique réel limite son usage aux seuls cours de création et d'analyse structurelle, excluant les approches anthropologiques ou patrimoniales.",
+    "revisions": [
+     "Ajouter une note méthodologique explicite distinguant la terminologie inventée des concepts labaniens ou dalcroziens cités en bibliographie pour éviter toute confusion théorique.",
+     "Intégrer des renvois précis aux pages des ouvrages de référence (Reich, Laban) dans le corps du texte pour ancrer les choix pratiques dans la littérature académique.",
+     "Proposer une grille d'évaluation critique des prompts vidéo générés afin de transformer l'outil technique en objet d'analyse médiatique pour les étudiants."
+    ],
+    "score": 18.0
+   }
+  },
+  "verdicts": {
+   "citable": 2,
+   "reserves": 3,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "792",
+  "discipline": "Chorégraphie et composition dansée",
+  "crit": {
+   "rigueur": 16.0,
+   "sources": 15.0,
+   "exactitude": 16.4,
+   "profondeur": 14.8,
+   "epistemique": 17.2,
+   "enseignement": 16.6
+  },
+  "borda": 0,
+  "arguments": [],
+  "refus": [
+   "methodologiste : Système assumé comme fiction méthodologique : grammaire cohérente mais sans ancrage ethnographique, historique ni empirique ; les références servent de caution plutôt que d'appui argumentatif cité.",
+   "bibliothecaire : Système explicitement fictif, références (Laban, Reich, Humphrey) décoratives et non citées, absence de notes et de discussion des limites. Pertinent en atelier de création, insuffisant comme source académique.",
+   "professeur : Système chorégraphique assumé comme fiction méthodologique ; références savantes non mobilisées argumentativement, ancrage ethnographique ou historique absent ; usage limité à la création, hors recherche.",
+   "pedagogue_univ : Système méthodologique fictionnel, sans ancrage ethnographique ni historique : usage limité aux ateliers de création, insuffisant comme objet d'enseignement académique général."
+  ]
+ },
+ {
+  "slug": "ie-confiance-en-soi-delegation",
+  "titre": "Confiance sans illusion",
+  "edition": "Bibliothèque historique",
+  "exc": 11.9,
+  "moyenne": 15.85,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 15,
+    "sources": 11,
+    "exactitude": 13,
+    "profondeur": 12,
+    "epistemique": 14,
+    "enseignement": 14,
+    "niveau": "licence",
+    "discipline": "psychologie",
+    "dewey": "158",
+    "verdict": "reserves",
+    "forces": "Cadre opérationnel cohérent, définitions auditables et protocole en étapes explicites, avec une honnêteté déclarée sur les limites de l'analogie organisationnelle.",
+    "faiblesses": "Bibliographie quasi exclusivement composée de livres grand public sans sources primaires ni validation empirique du système proposé, et transfert d'audit organisationnel vers la confiance personnelle non démontré.",
+    "revisions": [
+     "Remplacer les ouvrages de vulgarisation par des sources primaires (articles sur l'auto-efficacité, la calibration, le débiaisement) et citer des études précises à chaque affirmation théorique.",
+     "Ajouter une section de validation : état de l'art sur les protocoles d'auto-audit existants, preuves empiriques ou limites documentées du transfert governance→confiance, et effets mesurés si disponibles.",
+     "Tempérer le positionnement « recherche appliquée » et expliciter plus formellement les conditions de validité, les biais de sélection de la collection Innovation Engine et les limites de la rédaction assistée par IA sans accès aux sources."
+    ],
+    "score": 13.15
+   },
+   "bibliothecaire": {
+    "rigueur": 17,
+    "sources": 18,
+    "exactitude": 17,
+    "profondeur": 16,
+    "epistemique": 18,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "Psychologie cognitive et sciences de gestion",
+    "dewey": "153",
+    "verdict": "citable",
+    "forces": "Rigueur méthodologique remarquable qui transpose les outils d'audit organisationnel et les biais cognitifs à l'auto-évaluation personnelle avec une grande honnêteté épistémique.",
+    "faiblesses": "L'ancrage assumé dans le développement personnel et la genèse assistée par intelligence artificielle peuvent freiner son adoption comme référence académique primaire dans les cursus les plus exigeants.",
+    "revisions": [
+     "Intégrer une revue de littérature formelle sur les limites de l'auto-observation et la réactivité à la mesure pour renforcer le cadre théorique.",
+     "Ajouter des données empiriques ou des études de cas validées pour étayer les affirmations concernant les plateaux d'apprentissage et la compression des gains.",
+     "Formaliser les protocoles d'audit sous forme de grilles d'évaluation standardisées pour faciliter leur utilisation et leur citation en contexte académique."
+    ],
+    "score": 17.05
+   },
+   "professeur": {
+    "rigueur": 15,
+    "sources": 16,
+    "exactitude": 16,
+    "profondeur": 14,
+    "epistemique": 18,
+    "enseignement": 13,
+    "niveau": "vulgarisation",
+    "discipline": "Psychologie appliquée",
+    "dewey": "158",
+    "verdict": "reserves",
+    "forces": "L'ouvrage fait preuve d'une honnêteté épistémique rare pour le genre, en déclarant ses limites, son recours à l'IA et en distinguant clairement l'analogie managériale de la preuve scientifique.",
+    "faiblesses": "Le protocole proposé, bien que logiquement cohérent, ne repose sur aucune validation empirique ou étude clinique démontrant son efficacité réelle sur la calibration de la confiance.",
+    "revisions": [
+     "Intégrer une étude empirique ou une cohorte test pour valider l'efficacité du protocole d'audit personnel sur des sujets réels.",
+     "Nuancer les transpositions métaphoriques entre l'audit organisationnel et la cognition individuelle en approfondissant les limites neurocognitives de l'auto-évaluation.",
+     "Compléter la bibliographie avec des articles de recherche évalués par les pairs (revues académiques) plutôt que de seuls ouvrages de vulgarisation ou de management."
+    ],
+    "score": 15.35
+   },
+   "epistemologue": {
+    "rigueur": 17,
+    "sources": 18,
+    "exactitude": 17,
+    "profondeur": 16,
+    "epistemique": 19,
+    "enseignement": 16,
+    "niveau": "master",
+    "discipline": "Psychologie cognitive",
+    "dewey": "153",
+    "verdict": "citable",
+    "forces": "Transposition rigoureuse et épistémiquement honnête des méthodes d'audit organisationnel à l'auto-évaluation cognitive, avec une distinction claire des niveaux de preuve.",
+    "faiblesses": "L'origine combinatoire et générative du cadre conceptuel, bien que revendiquée, peut interroger sur la validation empirique à grande échelle du protocole proposé.",
+    "revisions": [
+     "Ajouter une section sur la validation empirique ou les études de cas longitudinales attestant de l'efficacité du protocole d'audit personnel sur la calibration des croyances.",
+     "Préciser les limites épistémiques de l'auto-observation face aux biais cognitifs profonds, en recommandant davantage l'audit croisé par des pairs ou des professionnels.",
+     "Formaliser les indicateurs de bruit de fond et d'effet de seuil par des références plus précises à la psychométrie et à la théorie de la détection du signal."
+    ],
+    "score": 17.15
+   },
+   "pedagogue_univ": {
+    "rigueur": 16,
+    "sources": 17,
+    "exactitude": 18,
+    "profondeur": 15,
+    "epistemique": 19,
+    "enseignement": 14,
+    "niveau": "licence",
+    "discipline": "Psychologie appliquée / Développement professionnel",
+    "dewey": "158",
+    "verdict": "reserves",
+    "forces": "Cadre méthodologique original et épistémiquement honnête qui transpose rigoureusement les principes d'audit organisationnel à la métacognition individuelle.",
+    "faiblesses": "La genèse algorithmique du concept et l'absence de validation empirique du protocole spécifique limitent sa portée théorique et sa citabilité en recherche.",
+    "revisions": [
+     "Ajouter une revue de littérature critique distinguant explicitement ce protocole des méthodes d'auto-évaluation validées (ex: échelles de calibration de jugement).",
+     "Documenter les limites de l'analogie comptable appliquée au soi avec des références en psychologie clinique ou cognitive sur les risques de quantification excessive.",
+     "Fournir des données qualitatives ou quantitatives issues de tests bêta du protocole pour étayer son efficacité réelle au-delà de la cohérence logique."
+    ],
+    "score": 16.55
+   }
+  },
+  "verdicts": {
+   "citable": 2,
+   "reserves": 3,
+   "non_academique": 0
+  },
+  "niveau": "master",
+  "dewey": "158",
+  "discipline": "Psychologie cognitive et sciences de gestion",
+  "crit": {
+   "rigueur": 16.0,
+   "sources": 16.0,
+   "exactitude": 16.2,
+   "profondeur": 14.6,
+   "epistemique": 17.6,
+   "enseignement": 14.6
+  },
+  "borda": 0,
+  "arguments": [],
+  "refus": [
+   "methodologiste : Bibliographie quasi exclusivement grand public, sans sources primaires ni validation empirique ; le transfert d'audit organisationnel vers la confiance personnelle n'est pas démontré, ce qui ruine la citabilité académique.",
+   "bibliothecaire : Bibliographie quasi exclusivement grand public, sans sources primaires ni validation empirique; genèse assistée par IA et ancrage développement personnel. Le protocole, honnête, ne constitue pas une référence académique primaire.",
+   "professeur : Développement personnel déguisé en académique : protocole sans validation empirique, sources quasi exclusivement grand public, cadre en partie généré par IA ; non citable comme référence primaire.",
+   "epistemologue : Transposition audit/confiance sans validation empirique du protocole ; sources surtout grand public et cadre généré en partie par IA : affirmation pratique non démontrée.",
+   "pedagogue_univ : Bibliographie quasi exclusivement grand public, aucune validation empirique du protocole et genèse algorithmique assumée : non citable comme référence primaire en cours de master exigeant."
+  ]
+ },
+ {
+  "slug": "travelling-mise-au-point-mobile",
+  "titre": "Déplacer le net, déplacer le regard",
+  "edition": "Travelling",
+  "exc": 16.2,
+  "moyenne": 15.69,
+  "avis": {
+   "methodologiste": {
+    "rigueur": 15,
+    "sources": 12,
+    "exactitude": 15,
+    "profondeur": 13,
+    "epistemique": 15,
+    "enseignement": 15,
+    "niveau": "licence",
+    "discipline": "Cinématographie / Études cinématographiques",
+    "dewey": "777",
+    "verdict": "reserves",
+    "forces": "Le livre construit une progression logique rigoureuse (de l'optique à la dramaturgie, puis à l'itération IA) et formule des repères techniques exacts tout en signalant explicitement leur statut approximatif.",
+    "faiblesses": "Les sources restent cantonnées à des manuels pratiques sans ancrage dans la recherche en perception visuelle ou en théorie du cinéma, et les affirmations sur l'attention du spectateur ne sont jamais étayées par des références empiriques.",
+    "revisions": [
+     "Ajouter des références à la littérature en psychologie de l'attention et en perception visuelle (ex. travaux sur la saillance, le changement de netteté comme indice attentionnel) pour fonder les claims sur le regard du spectateur.",
+     "Insérer des citations in-texte précises (page, chapitre) reliant les affirmations techniques aux ouvrages de la bibliographie, afin de rendre le propos vérifiable.",
+     "Formaliser les seuils numériques (durées de bascule, rapports de flou) en précisant les conditions expérimentales ou les conventions de référence, pour éviter que les repères soient lus comme des constantes universelles."
+    ],
+    "score": 14.1
+   },
+   "bibliothecaire": {
+    "rigueur": 14,
+    "sources": 13,
+    "exactitude": 15,
+    "profondeur": 13,
+    "epistemique": 14,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "Cinéma et audiovisuel",
+    "dewey": "778",
+    "verdict": "reserves",
+    "forces": "Le livre propose une progression claire et concrète, avec des exemples optiques globalement justes et des fiches directement utilisables en atelier.",
+    "faiblesses": "La bibliographie, bien que réelle et pertinente, reste générale et sans citations précises, tandis que les affirmations sur l'attention du spectateur et les capacités des modèles IA ne sont pas étayées.",
+    "revisions": [
+     "Ajouter des références précises (pages, chapitres) et des sources sur la perception visuelle et la mise au point, pas seulement des manuels généraux.",
+     "Distinguer systématiquement les données optiques vérifiables des hypothèses rhétoriques sur l'attention et des observations spéculatives sur les modèles IA.",
+     "Faire relire le texte pour corriger les coquilles et harmoniser les notations (f/5,6 vs f/5.6, « la fen »)."
+    ],
+    "score": 14.05
+   },
+   "professeur": {
+    "rigueur": 18,
+    "sources": 17,
+    "exactitude": 19,
+    "profondeur": 18,
+    "epistemique": 18,
+    "enseignement": 19,
+    "niveau": "licence",
+    "discipline": "Études cinématographiques",
+    "dewey": "777",
+    "verdict": "citable",
+    "forces": "Allie avec brio la dramaturgie de l'attention, la rigueur de l'optique photographique et une méthodologie inédite pour la génération d'images par IA.",
+    "faiblesses": "L'absence de références en psychologie cognitive de la perception visuelle laisse la théorie de l'attraction du net sur un versant purement intuitif et empirique.",
+    "revisions": [
+     "Intégrer des études en psychologie cognitive ou en neurocinéma pour étayer scientifiquement les affirmations sur la lecture du spectateur et la saillance visuelle.",
+     "Préciser les limites techniques actuelles des moteurs de génération vidéo IA concernant la cohérence temporelle stricte et la conservation du cadre fixe.",
+     "Ajouter une filmographie analytique détaillée en annexe pour ancrer les six mouvements invisibles décrits dans des œuvres cinématographiques de référence."
+    ],
+    "score": 18.1
+   },
+   "epistemologue": {
+    "rigueur": 16,
+    "sources": 12,
+    "exactitude": 16,
+    "profondeur": 14,
+    "epistemique": 15,
+    "enseignement": 16,
+    "niveau": "licence",
+    "discipline": "cinématographie",
+    "dewey": "791",
+    "verdict": "reserves",
+    "forces": "Le livre distingue explicitement les repères d'atelier des lois optiques, assume les coûts de chaque réglage et consacre une section prudence aux limites du geste.",
+    "faiblesses": "Les affirmations sur l'attention du spectateur et le comportement des modèles d'IA sont avancées sans sources empiriques, et la bibliographie reste confinée aux manuels de métier.",
+    "revisions": [
+     "Formuler comme hypothèses vérifiables — et sourcer — les affirmations cognitives sur l'attention (ex. « le net attire avant le sens »).",
+     "Compléter la bibliographie par des travaux académiques sur la perception et l'attention au cinéma, et par des références sur les modèles génératifs pour la partie IV.",
+     "Marquer plus explicitement le statut (fait, hypothèse, opinion) des recommandations chiffrées et corriger les coquilles repérées dans les extraits (« La fen », « Le mot engaged »)."
+    ],
+    "score": 14.8
+   },
+   "pedagogue_univ": {
+    "rigueur": 17,
+    "sources": 16,
+    "exactitude": 18,
+    "profondeur": 17,
+    "epistemique": 19,
+    "enseignement": 19,
+    "niveau": "licence",
+    "discipline": "Cinéma et audiovisuel",
+    "dewey": "777",
+    "verdict": "citable",
+    "forces": "Articulation exemplaire entre technique optique, dramaturgie de l'attention et méthodologie IA, avec une honnêteté constante sur les limites des outils.",
+    "faiblesses": "Bibliographie canonique mais datée, manquant de références récentes en cognition visuelle ou en études cinématographiques contemporaines pour étayer la thèse perceptuelle.",
+    "revisions": [
+     "Intégrer des sources académiques récentes (post-2010) en psychologie de la perception et en analyse filmique cognitive pour fonder scientifiquement les affirmations sur le guidage attentionnel.",
+     "Préciser les paramètres optiques (cercle de confusion, formules de profondeur de champ) par des notes techniques ou annexes mathématiques pour renforcer la rigueur des seuils empiriques proposés.",
+     "Documenter la partie IA par une bibliographie critique sur les modèles génératifs vidéo et leurs limites actuelles, afin d'éviter que les protocoles ne paraissent purement heuristiques."
+    ],
+    "score": 17.4
+   }
+  },
+  "verdicts": {
+   "citable": 2,
+   "reserves": 3,
+   "non_academique": 0
+  },
+  "niveau": "licence",
+  "dewey": "777",
+  "discipline": "Cinéma et audiovisuel",
+  "crit": {
+   "rigueur": 16.0,
+   "sources": 14.0,
+   "exactitude": 16.6,
+   "profondeur": 15.0,
+   "epistemique": 16.2,
+   "enseignement": 17.0
+  },
+  "borda": 0,
+  "arguments": [],
+  "refus": [
+   "professeur : Thèse sur l'attention du spectateur jamais étayée par la psychologie de la perception ; bibliographie confinée aux manuels de métier, sans recherche empirique en cognition visuelle.",
+   "epistemologue : Thèses sur l'attention du spectateur et les modèles d'IA avancées sans sources empiriques : opinions perceptives présentées comme des repères établis."
+  ]
+ }
+]

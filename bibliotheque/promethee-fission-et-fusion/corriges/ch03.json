@@ -1,0 +1,60 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Classer dix événements",
+   "corrige": "**Corrigé détaillé :**\n\nLa règle de comptabilité fixée par le chapitre est de considérer la frontière d'une génération : tout ce qui crée un neutron est un gain, tout ce qui le détruit ou le laisse s'échapper est une perte, et tout ce qui le modifie sans changer le compte est un effet neutre.\n\n1. **Gain.** La fission thermique de l'U235 crée de nouveaux neutrons (en moyenne $\\nu \\approx 2,4$), ce qui augmente le bilan.\n2. **Perte.** Bien que ce soit un investissement fertile à long terme (création de Pu239), la capture par l'U238 retire un neutron à la génération en cours sans provoquer de fission.\n3. **Effet neutre.** La diffusion élastique modifie l'énergie et la direction du neutron, mais il survit ; le nombre total de neutrons reste inchangé.\n4. **Perte.** La fuite hors du cœur et du réflecteur est une perte pure pour la réaction en chaîne.\n5. **Effet neutre.** Le neutron est renvoyé vers le combustible et survit (il évite la fuite), mais aucun nouveau neutron n'est créé lors de ce renvoi.\n6. **Perte.** Le xénon 135 est un poison neutronique ; sa capture est une perte sèche et immédiate pour la génération.\n7. **Gain.** La fission rapide de l'U238 (liée au facteur $\\varepsilon$) produit de nouveaux neutrons qui s'ajoutent au bilan.\n8. **Effet neutre.** Comme pour toute diffusion, le neutron survit avec moins d'énergie ; c'est un changement de coordonnées, pas une disparition.\n9. **Gain.** L'émission d'un neutron retardé ajoute un neutron à la population, participant au surplus de la fission (fraction $\\beta$).\n10. **Perte.** Les barres de contrôle sont des absorbeurs intentionnels destinés à retirer des neutrons du bilan pour le piloter.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3+4+3",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Un bilan simplifié à quatre termes",
+   "corrige": "**Exercice 2 — Un bilan simplifié à quatre termes**\n\n**1. Calcul de $k$ et état du cœur**\nLa formule du facteur de multiplication dans ce modèle simplifié est :\n$$k = \\eta \\cdot f \\cdot p \\cdot P$$\nEn remplaçant par les valeurs numériques fournies :\n$$k = 2{,}07 \\times 0{,}65 \\times 0{,}78 \\times 0{,}93$$\nCalculons étape par étape pour éviter toute erreur d'arrondi :\n- $2{,}07 \\times 0{,}65 = 1{,}3455$\n- $1{,}3455 \\times 0{,}78 = 1{,}04949$\n- $1{,}04949 \\times 0{,}93 = 0{,}9760257$\nOn arrondit généralement à trois décimales, soit $k \\approx 0{,}976$.\n**Conclusion :** Puisque $k < 1$, la population de neutrons diminue d'une génération à l'autre. Le cœur est donc **sous-critique**.\n\n**2. Augmentation de $f$ pour atteindre la criticalité**\nOn cherche la valeur cible $f_{\\text{cible}}$ pour que $k = 1$, les autres paramètres restant inchangés. L'équation devient :\n$$1 = \\eta \\cdot f_{\\text{cible}} \\cdot p \\cdot P \\implies f_{\\text{cible}} = \\frac{1}{\\eta \\cdot p \\cdot P}$$\nCalculons d'abord le produit des trois autres termes :\n$$\\eta \\cdot p \\cdot P = 2{,}07 \\times 0{,}78 \\times 0{,}93 = 1{,}501578$$\nOn en déduit $f_{\\text{cible}}$ :\n$$f_{\\text{cible}} = \\frac{1}{1{,}501578} \\approx 0{,}6660$$\nL'augmentation absolue requise (exprimée en points de pourcentage, $f$ étant une fraction sans dimension) est :\n$$\\Delta f = f_{\\text{cible}} - f = 0{,}6660 - 0{,}65 = 0{,}0160$$\nIl faut donc augmenter $f$ de **0,0160** (soit 1,60 points de pourcentage). En valeur relative, cela représente une hausse d'environ $\\frac{0{,}0160}{0{,}65} \\approx 2{,}5\\,\\%$.\n\n**3. Signification physique d'un changement de $P$**\nLe paramètre $P$ regroupe les probabilités de non-fuite rapide et thermique ($P = P_{\\mathrm{FNL}} \\times P_{\\mathrm{TNL}}$). Passer de $0{,}93$ à $0{,}96$ signifie que l'on réduit la proportion de neutrons qui s'échappent du cœur.\n**Paramètres physiques modifiés :** Pour améliorer cette probabilité de non-fuite sans changer la composition isotopique du milieu, on peut agir sur :\n- **La géométrie du cœur** : en augmentant son volume par rapport à sa surface (par exemple en l'agrandissant ou en optimisant sa forme pour la rapprocher d'une sphère), on diminue le rapport surface/volume, ce qui réduit statistiquement les chances pour un neutron d'atteindre une paroi.\n- **L'ajout ou l'amélioration d'un réflecteur** : une couche de matériau peu absorbant autour du cœur renvoie une partie des neutrons fuyards vers le combustible, augmentant ainsi la probabilité globale qu'ils participent à la génération suivante.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2.07*0.65*0.78*0.93",
+     "valeur": "0.9760257",
+     "ok": true,
+     "calcule": "0.976026"
+    },
+    {
+     "expression": "2.07*0.65",
+     "valeur": "1.3455",
+     "ok": true,
+     "calcule": "1.3455"
+    },
+    {
+     "expression": "2.07*0.78*0.93",
+     "valeur": "1.501578",
+     "ok": true,
+     "calcule": "1.50158"
+    },
+    {
+     "expression": "1/1.501578",
+     "valeur": "0.6660",
+     "ok": true,
+     "calcule": "0.665966"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Bon modérateur, mauvais absorbeur",
+   "corrige": "**Exercice 3 — Bon modérateur, mauvais absorbeur**\n\n**Critères d'une bonne réponse :**\nUne réponse complète doit mobiliser les grandeurs $\\xi$ (incrément logarithmique moyen d'énergie), $\\Sigma_s$ (section efficace macroscopique de diffusion) et $\\Sigma_a$ (section efficace macroscopique d'absorption). Elle doit introduire la figure de mérite du modérateur, le **rapport de modération** $\\frac{\\xi \\Sigma_s}{\\Sigma_a}$, et expliquer le compromis entre le nombre de chocs nécessaires et la probabilité de survie du neutron.\n\n**Exemple de réponse modèle :**\n\nLe rôle d'un modérateur est de ralentir les neutrons rapides jusqu'au domaine thermique sans les absorber. Cette double exigence se résume par le **rapport de modération**, défini comme $\\frac{\\xi \\Sigma_s}{\\Sigma_a}$. Un bon modérateur doit avoir un rapport élevé, ce qui signifie qu'il offre beaucoup de ralentissement ($\\xi$ et $\\Sigma_s$ grands) pour très peu d'absorption ($\\Sigma_a$ faible).\n\n1. **Le cas du graphite :** Le graphite possède un $\\xi$ très faible ($\\approx 0{,}16$). Il cède donc peu d'énergie par collision, ce qui oblige le neutron à subir un très grand nombre de chocs (une longue marche aléatoire) pour se thermaliser. Cependant, son $\\Sigma_a$ est extrêmement faible. Les neutrons survivent donc à ce long parcours sans être capturés, ce qui en fait un excellent modérateur.\n\n2. **Le cas de l'eau lourde ($D_2O$) :** Contrairement à une idée reçue, le deutérium ne possède pas un $\\xi$ « faible » au sens du graphite ; son $\\xi$ est tout à fait respectable ($\\approx 0{,}7$), permettant une perte d'énergie moyenne significative à chaque choc. L'excellence de l'eau lourde réside dans son $\\Sigma_a$ extraordinairement faible, bien inférieur à celui de l'eau légère. Son rapport de modération est ainsi exceptionnel, permettant de thermaliser les neutrons très efficacement et presque sans aucune perte par capture.\n\n3. **Le cas de l'eau légère ($H_2O$) et la nécessité de l'enrichissement :** L'hydrogène léger est le champion du ralentissement par choc, avec $\\xi \\approx 1$. Il faut donc très peu de collisions pour thermaliser un neutron. En revanche, l'eau légère possède un $\\Sigma_a$ nettement plus élevé que l'eau lourde ou le graphite. Par conséquent, le modérateur lui-même absorbe (capture) une part non négligeable des neutrons au cours de leur ralentissement.\nDans la comptabilité du réacteur, cette absorption parasite fait chuter le **facteur d'utilisation thermique $f$** (la fraction des absorptions thermiques ayant lieu dans le combustible). Pour compenser cette perte et maintenir le facteur de multiplication $k \\ge 1$, il faut augmenter la probabilité de fission dans le combustible. C'est pourquoi un réacteur à eau légère exige un **combustible enrichi** en isotope fissile (uranium 235), tandis que l'eau lourde ou le graphite permettent d'utiliser de l'uranium naturel.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

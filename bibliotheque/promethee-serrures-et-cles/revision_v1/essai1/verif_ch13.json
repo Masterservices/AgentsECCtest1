@@ -1,0 +1,62 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée : correction de la coquille « structuralle » en « structurale ». Elle ne modifie ni le sens, ni la voix, ni le plan du chapitre, ni la table, ni les notations. Aucune référence inventée, aucun élément nouveau.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Correction grammaticale ciblée et correcte : « leçon de agilité » doit s'élider en « leçon d'agilité ». La retouche ne touche qu'un détail typographique, préserve la voix, le plan, la numérotation et n'introduit ni référence ni contredite.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est minime et justifiée : « usage » est un nom masculin commençant par une voyelle, donc la forme démonstrative correcte est « cet usage » et non « ce usage ». Elle corrige ainsi une petite faute d'accord sans modifier le sens, la voix, les personnages, la numérotation ni aucune autre partie du chapitre ; la comparaison de la serrure de coffre et du cadenas de randonnée et l'ancre bibliographique sur Argon2id (2016) restent intactes, et aucune référence n'est ajoutée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche ne corrige qu'une coquille (« lesCompression » → « la compression »), sans rien modifier d'autre du passage : voix, plan, notations (SHA-2, SHA-3, Keccak) et personnage restent identiques, aucune référence n'est ajoutée ni altérée, et la phrase demeure cohérente avec le reste du chapitre sur la diversité structurelle des familles de hachage.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une faute d'orthographe (« derivation » → « dérivation ») sans modifier le sens, la structure ou la voix du texte. Elle respecte toutes les règles énoncées : pas de nouvelle référence, pas de marque, cohérence conservée, aucune formule LaTeX affectée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche ajoute deux colonnes (« Statut » et « Date ») au tableau, ce qui modifie la structure visuelle et le plan du chapitre, contrevenant à la règle absolue de ne pas bouleverser le livre. De plus, la redondance dans la ligne SHA-3 (« standardisé | 2015 » dans les nouvelles colonnes et « standardisé en 2015 (FIPS 202) » dans la colonne existante) alourdit inutilement la lecture. Enfin, le terme « attesté en pratique » est ambigu pour des fonctions dépréciées comme MD4/MD5 ou SHA-0 ; il risque d'être mal interprété comme une recommandation d'usage actuel plutôt que comme un constat historique de déploiement passé.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Correction purement grammaticale : « le defense » (faute d'accord et d'orthographe) devient « la défense », ce qui rétablit le nom féminin correct dans la phrase. La retouche est ciblée, n'altère ni la voix, ni le plan, ni la numérotation, ni les personnages ; elle ne contredit aucun autre chapitre, n'ajoute aucune référence et ne touche à aucune formule LaTeX. Le reste du passage (distinguisher, préimage/collision, questions en six points, événements documentés) est préservé à l'identique.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une coquille évidente (« questions.-premier » → « questions. Première : ») sans altérer le fond, la voix ou la structure du chapitre. Elle respecte toutes les règles : pas de nouvelle référence, pas de marque, pas de bouleversement, et la terminologie cryptographique reste exacte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige deux fautes d'accord et de lexique évidentes (« falsité » remplacé par le terme correct « fausseté », et « fatal » accordé correctement au féminin « fatale » pour s'accorder avec « attaque »). Elle respecte la voix, le contexte et n'introduit aucune référence ni modification structurelle.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige uniquement une coquille typographique (espace manquante et majuscule indue dans « lesCorrectifs ») sans altérer le fond, la voix ou la structure. La formule $2^{80}$ comme racine carrée de $2^{160}$ est exacte et cohérente avec la notion de marge de sécurité contre les collisions (paradoxe des anniversaires). Aucune référence inventée, aucun bouleversement du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

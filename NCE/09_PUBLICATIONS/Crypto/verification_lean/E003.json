@@ -1,0 +1,19 @@
+{
+ "id": "E003",
+ "chapitre": 3,
+ "nature": "Proposition",
+ "titre": "étirement $+1$",
+ "enonce": "On concatène l'image et le bit caché $$G_1(s)=f(s)\\,\\|\\,b(s),\\qquad n\\ \\longmapsto\\ n+1.$$",
+ "statut_livre": "",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 1,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "L'énoncé du livre est computationnel : « b prédicat difficile pour f » signifie qu'aucun algorithme efficace ne prédit b(s) à partir de f(s) avec avantage non négligeable, et « G₁ générateur pseudo-aléatoire sûr » signifie que tout distingueur efficace a un avantage négligeable contre l'uniforme (via la réduction de Yao, qui doit préserver l'efficacité). Les formaliser fidèlement exige un modèle de calcul efficace (circuits booléens bornés en taille ou machines de Turing temps polynomial), les fonctions négligeables et l'indistinguabilité computationnelle, c'est-à-dire reconstruire une théorie entière de la complexité algorithmique — Mathlib ne fournit pas cette théorie. La lecture information-theoretique (toutes les fonctions comme prédicteurs, tous les distingueurs) n'est pas fidèle : dès que f est une permutation, le prédicteur P = b ∘ f⁻¹ prédit b parfaitement depuis f(s) (théorème obstruction ci-joint), donc l'hypothèse de difficulté serait insatisfaisable et l'énoncé vide ; remplacer « difficile » par « équilibrée » donnerait un vrai lemme (f bijective + b équilibrée ⟺ G₁ uniforme) mais changerait le sens du livre, qui porte sur la difficulté de calcul de b.",
+ "hypotheses_ajoutees": "",
+ "reprise": {
+  "essais": 1,
+  "ancien_statut": "non prouvé"
+ }
+}

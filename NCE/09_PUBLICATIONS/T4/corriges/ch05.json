@@ -1,0 +1,80 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Normalisation et coût en bits",
+   "corrige": "**1. Normalisation du neurone**\nLes poids et le seuil sont des fractions : $w_1 = 1/3$, $w_2 = -1/4$, $w_3 = 5/6$, et $\\theta = 1/2$.\nLes dénominateurs sont $q_1=3$, $q_2=4$, $q_3=6$, $q_\\theta=2$.\nLe plus petit commun multiple (PPCM) de ces dénominateurs est $Q = 12$.\nEn multipliant l'inégalité de seuil $\\sum w_i x_i \\ge \\theta$ par $Q=12$, on obtient les nouveaux paramètres entiers :\n- $W_1 = 1/3 \\times 12 = 4$\n- $W_2 = -1/4 \\times 12 = -3$\n- $W_3 = 5/6 \\times 12 = 10$\n- $\\Theta = 1/2 \\times 12 = 6$\nL'équation normalisée est : $4x_1 - 3x_2 + 10x_3 \\ge 6$.\n\n**2. Bits minimum pour les paramètres originaux**\nPour un encodage simple et uniforme de tous les paramètres du neurone, il faut pouvoir représenter le pire cas.\n- Valeur absolue maximale des numérateurs : $|p_{max}| = 5$. Il faut 3 bits pour la valeur ($2^3 = 8 > 5$) + 1 bit de signe = 4 bits.\n- Valeur maximale des dénominateurs : $q_{max} = 6$. Il faut 3 bits ($2^3 = 8 > 6$).\nTotal par paramètre = 4 (numérateur signé) + 3 (dénominateur) = **7 bits**.\n\n**3. Bits minimum pour les nouveaux paramètres entiers**\nLes nouvelles valeurs sont $4, -3, 10, 6$.\n- Valeur absolue maximale : $|W_{max}| = 10$.\n- Il faut 4 bits pour la valeur ($2^4 = 16 > 10$) + 1 bit de signe = **5 bits** par paramètre.\n*Note pédagogique :* La borne théorique du théorème donne $b(k+2)$ bits pour la valeur absolue. Ici, $b=3$ (car $2^3 \\ge 6$) et $k=3$, ce qui donnerait une borne supérieure de $3 \\times 5 = 15$ bits (soit 16 bits avec le signe). Cependant, pour *ces valeurs spécifiques*, le PPCM réel (12) est bien inférieur au produit des dénominateurs, d'où un coût réel de seulement 5 bits.\n\n**4. Conclusion sur le coût de la normalisation**\nSur cet exemple précis, la précision passe de 7 bits à 5 bits : on gagne de la place car le PPCM est petit. Cependant, la ressource « Précision » est le pivot de cette traduction : dans le pire cas (si les dénominateurs étaient premiers entre eux), le coût en bits exploserait linéairement avec le fan-in $k$. La normalisation déplace la complexité de l'arithmétique fractionnaire vers la taille des registres entiers.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3*4",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "5/6*12",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "4+3",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "3*5",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Composition de circuits (PROUVÉ)",
+   "corrige": "**1. Évolution de la profondeur**\nLa profondeur d'un circuit correspond au temps de calcul séquentiel, c'est-à-dire la longueur du chemin critique dans le graphe orienté acyclique (DAG). Lorsqu'on branche les sorties de $C_1$ sur les entrées de $C_2$, le signal doit traverser intégralement $C_1$ (profondeur $d_1$) puis intégralement $C_2$ (profondeur $d_2$). La profondeur du circuit composé $C_{comp}$ est donc exactement $d_1 + d_2$ (ou $d_1 + d_2 + 1$ si l'on insère une couche de nœuds de recopie explicites pour respecter une contrainte de fan-out strict, d'où la « constante près »).\n\n**2. Ce qui n'est pas conservé : Largeur et Partage**\n- **Largeur :** Si les sorties de $C_1$ ont un fort fan-out vers les entrées de $C_2$, et que l'on doit « dérouler » ce fan-out en insérant des neurones de recopie pour respecter une contrainte architecturale (ex: fan-out de 1), la largeur de la couche de jonction peut exploser. De plus, la largeur globale de $C_{comp}$ devient le maximum des largeurs de $C_1$, $C_2$ et de la jonction.\n- **Partage :** Si $C_1$ et $C_2$ calculent indépendamment la même sous-fonction sur les entrées globales avant la composition, la composition naïve (traiter $C_1$ et $C_2$ comme des boîtes noires) duplique ces sous-graphes. Le partage global du circuit résultant diminue drastiquement par rapport à un circuit optimisé qui aurait fusionné ces sous-calculs communs.\n\n**3. Preuve formelle de la conservation de la profondeur**\nSoient $G_1 = (V_1, E_1)$ et $G_2 = (V_2, E_2)$ les DAG de $C_1$ et $C_2$. La profondeur est la longueur du plus long chemin orienté.\nSoit $P_1$ un chemin de longueur $d_1$ dans $G_1$ se terminant sur un nœud de sortie $s \\in V_1$.\nSoit $P_2$ un chemin de longueur $d_2$ dans $G_2$ partant d'un nœud d'entrée $e \\in V_2$.\nDans $C_{comp}$, on ajoute l'arête $(s, e)$ (ou on identifie $s$ et $e$). Le chemin concaténé $P_1 \\cup \\{(s,e)\\} \\cup P_2$ est de longueur $d_1 + d_2$ (ou $d_1 + d_2 + 1$).\nPuisque $G_1$ et $G_2$ sont acycliques et que toutes les nouvelles arêtes vont strictement de $V_1$ vers $V_2$, aucun cycle n'est créé. Aucun chemin ne peut traverser $G_2$ puis $G_1$. Ainsi, tout chemin dans $C_{comp}$ est soit inclus dans $G_1$ (longueur $\\le d_1$), soit inclus dans $G_2$ (longueur $\\le d_2$), soit traverse de $G_1$ à $G_2$ (longueur maximale $d_1 + d_2 + c$). La profondeur est donc bien la somme des profondeurs, à une constante $c \\in \\{0, 1\\}$ près.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 3,
+   "titre": "L'illusion de la largeur",
+   "corrige": "**1. Première mise en couches (Convention du tome)**\n- **Couche 1 :** Contient le neurone $A$. Selon la convention du livre, $A$ calcule l'identité (fan-in 1, poids 1, seuil 1). C'est un nœud de recopie, pas un neurone de calcul. La largeur de calcul de la couche 1 est donc **0**.\n- **Couche 2 :** Contient les 10 neurones $B_1, \\dots, B_{10}$ qui calculent des fonctions non triviales. La largeur de calcul de la couche 2 est **10**.\n\n**2. Seconde mise en couches (Mauvaise application de la convention)**\nPour respecter un fan-out maximum de 1, on insère 9 neurones de recopie de $A$ dans une couche intermédiaire (disons la couche 2, les $B_i$ passant en couche 3).\nSi l'on applique mal la convention en comptant ces recopies comme du calcul, la largeur de cette couche intermédiaire serait de **9** (ou 10 si on y inclut également $A$). C'est une illusion, car aucune nouvelle information n'est calculée ; le réseau ne fait que dupliquer un signal existant.\n\n**3. Conclusion**\nNe pas déclarer rigoureusement la convention de largeur permet de masquer artificiellement la complexité réelle d'un réseau en gonflant ses métriques avec de simples opérations de recopie, rendant ainsi toute comparaison entre architectures (compilées vs apprises) fondamentalement malhonnête.",
+   "valide": true,
+   "erreurs": "Réponse principale correcte (largeurs 0, 10 puis 9). Ambiguïté mineure : la mention « ou 10 si on y inclut également A » est contradictoire, A étant déclaré en couche 1 ; la couche intermédiaire ne contient que les 9 recopies.",
+   "controles": [
+    {
+     "expression": "10-1",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    },
+    {
+     "expression": "2*5",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "10-10",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Le registre des traductions",
+   "corrige": "Voici le détail des sept colonnes pour la traduction **« Rationnels vers Entiers (Normalisation) »**, justifié par la preuve de la section 2 :\n\n1. **Taille : Conservée.** La normalisation multiplie les poids et seuils par une constante (le PPCM) pour chaque neurone, ce qui ne change ni le nombre de neurones ni la topologie globale du graphe.\n2. **Temps/Prof. : Conservé.** L'opération de seuil $\\sum W_i x_i \\ge \\Theta$ s'exécute en une seule étape de calcul par neurone, exactement comme l'opération originale avec des nombres rationnels.\n3. **Mémoire : Augmente.** Le stockage des nouveaux poids entiers nécessite plus de bits (jusqu'à $b(k+2)$ bits par poids), ce qui alourdit l'empreinte mémoire globale nécessaire pour stocker les paramètres du circuit.\n4. **Profondeur : Conservée.** La structure en couches et la longueur du chemin critique restent strictement identiques puisqu'aucun neurone n'est ajouté ou supprimé lors de la mise à l'échelle des paramètres.\n5. **Largeur : Conservée.** Le nombre de neurones de calcul par couche ne change pas, la normalisation étant une transformation purement paramétrique et non topologique.\n6. **Précision : Augmente (coût en bits).** C'est la ressource qui absorbe le coût de la transformation : le nombre de bits nécessaires pour représenter les paramètres croît linéairement avec le fan-in $k$ pour garantir l'exactitude arithmétique sans erreur d'arrondi.\n7. **Partage : Conservé.** Les connexions entre les nœuds et la réutilisation des sous-graphes (le DAG) ne sont aucunement affectées par la modification des valeurs numériques des poids et seuils.",
+   "valide": true,
+   "erreurs": "Libellé mineur : la colonne 2 est notée « Temps/Prof. » alors que le registre sépare Temps (colonne 2) et Profondeur (colonne 4), déjà traitée en 4. Justifications par ailleurs cohérentes avec la preuve (coût en bits b(k+2), topologie inchangée).",
+   "controles": []
+  }
+ ]
+}

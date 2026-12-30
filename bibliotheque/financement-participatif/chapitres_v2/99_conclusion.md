@@ -28,7 +28,7 @@ Troisièmement : la transparence est votre premier critère de sélection, avant
 
 Quatrièmement : pour le porteur de projet, lever des fonds via le crowdfunding n'est pas un pis-aller parce que les banques ont dit non. C'est un choix stratégique qui engage votre responsabilité envers des dizaines, des centaines, parfois des milliers de personnes qui vous ont fait confiance avec leur épargne. Cette responsabilité doit imprégner chaque décision, chaque communication, chaque reporting.
 
-Cinqui��mement : la régulation évolue, et c'est une bonne chose. Le cadre européen, les exigences de transparence, les obligations d'information protègent l'écosystème contre ses propres excès. Mais la régulation ne remplace jamais votre jugement. Le régulateur autorise ; c'est vous qui décidez.
+Cinquièmement : la régulation évolue, et c'est une bonne chose. Le cadre européen, les exigences de transparence, les obligations d'information protègent l'écosystème contre ses propres excès. Mais la régulation ne remplace jamais votre jugement. Le régulateur autorise ; c'est vous qui décidez.
 
 ### Le monde qui vient : perspectives et mutations
 

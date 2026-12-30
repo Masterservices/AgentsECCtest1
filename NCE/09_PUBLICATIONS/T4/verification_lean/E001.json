@@ -1,0 +1,19 @@
+{
+ "id": "E001",
+ "chapitre": 1,
+ "nature": "Proposition",
+ "titre": "",
+ "enonce": "Soit $D$ un domaine fini, $f : D \\to \\{0,1\\}$, et $N : D \\to \\mathbb{R}$ tel que $|N(x) - f(x)| \\le \\varepsilon < 1/2$ pour tout $x$. Alors $\\tilde N(x) = [N(x) \\ge 1/2]$ vaut $f(x)$ partout",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Lean accepte la preuve, mais un relecteur juge la formalisation infidèle au livre : D est un type arbitraire dans le Lean, alors que l'énoncé du livre suppose D fini. Le théorème Lean est donc plus général (plus fort) ; la finitude est effectivement inutile pour la preuve ponctuelle, mais son omission reste un écart formel. Le reste (codage Bool/{0,1} via toBit, seuil 1/2, hypothèse |N x - toBit(f x)| ≤ ε < 1/2) est fidèle.\nRéécris l'énoncé pour qu'il dise exactement ce que dit le livre, sans supposer la conclusion.",
+ "hypotheses_ajoutees": "Ajout de [Fintype D] pour refléter fidèlement l'hypothèse du livre « D un domaine fini ». Cette finitude n'est pas utilisée dans la preuve (qui est ponctuelle en x), mais elle fait partie de l'énoncé littéral du livre et doit donc figurer dans le contexte Lean.",
+ "reprise": {
+  "essais": 3,
+  "ancien_statut": "non prouvé"
+ }
+}

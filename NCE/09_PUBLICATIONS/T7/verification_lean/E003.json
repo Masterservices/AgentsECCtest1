@@ -1,0 +1,15 @@
+{
+ "id": "E003",
+ "chapitre": 11,
+ "nature": "Proposition",
+ "titre": "11.2 (non-optimalité de l'élagage glouton par magnitude",
+ "enonce": "Il existe un réseau à seuil à une couche cachée, calculant exactement une fonction $f$, pour lequel l'élagage glouton par magnitude — même dans sa variante qui *saute* les suppressions refusées et essaie le candidat suivant — termine avec trois neurones, alors qu'un sous-réseau à un seul neurone calcule $f$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "La preuve contient sorry, admit ou axiom, ce qui est interdit.",
+ "hypotheses_ajoutees": "Poids modélisés en ℚ au lieu de ℝ (sans conséquence car tous les poids du contre-exemple sont entiers). Tri par insertion utilisé à la place de mergeSort pour la simplicité computationnelle (le résultat est identique car les magnitudes sont distinctes et la liste est déjà triée)."
+}

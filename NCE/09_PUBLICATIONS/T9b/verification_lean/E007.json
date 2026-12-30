@@ -1,0 +1,15 @@
+{
+ "id": "E007",
+ "chapitre": 2,
+ "nature": "Lemme",
+ "titre": "2.17 (neutralité de l'$\\alpha$-renommage",
+ "enonce": "Si $M \\equiv_\\alpha M'$ alors $|M|_t = |M'|_t$, $\\|M\\| = \\|M'\\|$, $\\mathrm{prof}(M) = \\mathrm{prof}(M')$ et $\\mathrm{lar}(M) = \\mathrm{lar}(M')$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:66:13: warning: Variable name `M` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _M\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFichier.lean:66:15: warning: Variable name `N` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _N\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFichier.lean:68:15: warning: Variable name `M` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _M\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFichier.lean:102:15: warning: Variable name `M` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _M\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFichier.lean:102:17: warning: Variable name `N` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _N\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFichier.lean:104:15: warning: Variable name `M` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _M\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFichier.lean:197:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun acc d => max acc (f d)) z a\nin the target expression\n  List.foldl (fun acc d => max acc (f d)) (max z (f a)) l = List.foldl (fun acc d => max acc (g d)) (max z (g a)) l\n\ncase cons\nf g : ℕ → ℕ\na : ℕ\nl : List ℕ\nih :\n  ∀ (z : ℕ),\n    (∀ d ∈ l, f d = g d) → List.foldl (fun acc d => max acc (f d)) z l = List.foldl (fun acc d => max acc (g d)) z l\nz : ℕ\nh : ∀ d ∈ a :: l, f d = g d\nha : f a = g a\nhseed : (fun acc d => max acc (f d)) z a = (fun acc d => max acc (g d)) z a\n⊢ List.foldl (fun acc d => max acc (f d)) (max z (f a)) l = List.foldl (fun acc d => max acc (g d)) (max z (g a)) l\n",
+ "hypotheses_ajoutees": ""
+}

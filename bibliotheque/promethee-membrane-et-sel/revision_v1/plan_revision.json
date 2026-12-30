@@ -1,0 +1,264 @@
+{
+ "decisions": [
+  {
+   "id": "R1-1",
+   "decision": "appliquer",
+   "chapitres": [
+    13
+   ],
+   "consigne": "Chapitre 13, section 2 (nettoyages acides) : garder la recette 0,5–1 % massique de HCl et corriger le pH annoncé. Avec $c = \\rho\\,w / M_{\\mathrm{HCl}}$ ($\\rho \\approx 1000$ g/L, $M_{\\mathrm{HCl}} = 36{,}46$ g/mol, $w$ fraction massique sans dimension), 0,5–1 % donne $c \\approx 0{,}14$–$0{,}27$ mol/L, soit un pH calculé de 0,6–0,9 et, en tenant compte de l'activité, de 0,7–1,0 : remplacer « pH 1,5–2,5 » par « pH voisin de 1 ». Ajouter une phrase : un pH de 1,5–2,5 correspondrait à environ 0,01–0,12 % massique (0,1–1,2 g/L), trop dilué pour dissoudre un tartre carbonate. Répercuter la même valeur dans les rappels de la section 4 (séquençage) ; ne rien changer d'autre au protocole, aux notations ni à la numérotation.",
+   "raison": "Erreur numérique locale, corrigée par un calcul vérifiable, sans recherche ni source nouvelle.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1-2",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Le sourçage des chiffres et la vérification d'approximations dispersées (structure de l'eau, énergie spécifique, perte au feu) exigent une recherche bibliographique nouvelle et touchent bien plus de deux chapitres ; le jury ne nomme aucune référence (auteur + année), donc aucune source ne peut être ajoutée en v1. Seule la correction numérique immédiatement vérifiable est faite (voir R1-1) ; les hypothèses de calcul sont explicitées par R16-6.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1-3",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Une « passe de réécriture grand public » changerait la voix et le lectorat du livre, ce qui sort du cadre d'une v1 à plan et voix constants. La part typographique et anglicismes est traitée par R1-4.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1-4",
+   "decision": "appliquer",
+   "chapitres": [
+    4,
+    11
+   ],
+   "consigne": "Passe strictement mécanique sur les fragments signalés, sans réécriture. Chapitre 4, sections 4 et 5 : « grandeurhydraulique » → « grandeur hydraulique », « perturberles » → « perturber les », « polarization » → « polarisation » (terme français déjà employé pour la polarisation de concentration). Chapitre 11, section 2 : « barium » → « baryum », conforme à la nomenclature des autres chapitres. Supprimer les points et espaces parasites du type « une.frontière », les capitales intempestives du type « Structures » en milieu de phrase et les sauts de paragraphe orphelins. Ne modifier ni les notations, ni les sigles, ni les formules, ni la numérotation.",
+   "raison": "Corrections de forme ciblées, sans effet sur le fond ni sur la voix.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1-5",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de sourçage des ordres de grandeur et d'actualisation bibliographique : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R1-6",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Trancher ou repositionner le lectorat est un arbitrage éditorial qui change le public du livre, hors périmètre d'une v1 ; la demande est de plus contradictoire entre l'orientation grand public (R1-3, R1-11) et l'orientation professionnels/étudiants (R1-13). L'aération par encadrés est traitée localement par R1-12.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1-7",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même liste de coquilles et d'espaces fautifs : voir R1-4.",
+   "doublon_de": "R1-4"
+  },
+  {
+   "id": "R1-8",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Un encadré de synthèse pour chaque procédé, un glossaire et des schémas de principe constituent un dispositif nouveau et systématique couvrant tous les chapitres de procédés et une annexe supplémentaire : nouvelle rédaction, nouvelle maquette, nouveau lectorat, bien au-delà de deux chapitres.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1-9",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même couche d'accès pour non-spécialistes (glossaire, schémas, encadrés) : voir R1-8.",
+   "doublon_de": "R1-8"
+  },
+  {
+   "id": "R1-10",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Mêmes coquilles et espaces manqués, même harmonisation de forme : voir R1-4.",
+   "doublon_de": "R1-4"
+  },
+  {
+   "id": "R1-11",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de couche d'accès grand public (récits, cas, schémas en ouverture de partie) : voir R1-8.",
+   "doublon_de": "R1-8"
+  },
+  {
+   "id": "R1-12",
+   "decision": "appliquer",
+   "chapitres": [
+    13,
+    14
+   ],
+   "consigne": "Chapitre 13, sections 2 à 4, et chapitre 14, section 2 : déplacer tels quels les détails les plus opératoires (pas à pas des nettoyages acide puis basique, définitions et emploi du facteur de correction thermique et de la pression nette motrice) dans un encadré placé en fin de section, en laissant dans le corps du texte la phrase de résultat déjà écrite. Aucun contenu supprimé, aucune phrase réécrite, aucune section renumérotée, aucun sigle nouveau : conserver les notations existantes et les renvois internes.",
+   "raison": "Simple relocation de texte existant dans deux chapitres : le fil de lecture s'allège sans changement de plan ni de voix.",
+   "doublon_de": null
+  },
+  {
+   "id": "R1-13",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même arbitrage de lectorat cible et de promesse : voir R1-6.",
+   "doublon_de": "R1-6"
+  },
+  {
+   "id": "R1-14",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même mise à jour bibliographique : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R1-15",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Mêmes coquilles et espacements signalés : voir R1-4.",
+   "doublon_de": "R1-4"
+  },
+  {
+   "id": "R16-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande d'enrichissement bibliographique et de traçabilité chiffrée : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R16-2",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Ajouter les dérivations complètes de la pression osmotique, du facteur de correction thermique, de la pression nette motrice et de l'énergie spécifique réécrit la partie fondamentale sur au moins quatre chapitres et alourdit la voix. La part utile et locale est couverte par R16-6 (hypothèses, domaines de validité) et R16-9 (équations de transport).",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-3",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Des études de cas avec bilans matière et énergie complets exigent des données de projet nouvelles, et les exercices ajoutent un dispositif pédagogique et un lectorat différents : nouvelle rédaction hors v1.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-4",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de références primaires, normes et citations au fil du texte : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R16-5",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "La plage HCl/pH est corrigée par R1-1 ; coquilles et nomenclature chimique relèvent de la même passe que R1-4.",
+   "doublon_de": "R1-1"
+  },
+  {
+   "id": "R16-6",
+   "decision": "appliquer",
+   "chapitres": [
+    14,
+    21
+   ],
+   "consigne": "Chapitre 14, section 2 : ajouter trois à cinq phrases explicitant les hypothèses de la normalisation déjà employée (température de référence 25 °C, état de propreté initial, pression nette motrice et salinité de référence fixées) et son domaine de validité ; vérifier les cas limites : facteur de correction thermique égal à 1 à 25 °C, et $J_w = A\\,(\\Delta P - \\Delta \\Pi)$ qui s'annule quand $\\Delta P \\to \\Delta \\Pi$ puis change de signe si $\\Delta P < \\Delta \\Pi$. Contrôler que le sigle du facteur de correction thermique ne se confond pas avec TFC (membrane composite, chapitre 3). Chapitre 21, section 3 : encadré de deux phrases donnant les hypothèses du coût nivelé (taux d'actualisation $r$, durée de vie, facteur de charge, périmètre des coûts) avec $\\mathrm{LCOW} = \\dfrac{\\sum_t (I_t + O_t)(1+r)^{-t}}{\\sum_t Q_t (1+r)^{-t}}$, en €/m³ ($I_t$ et $O_t$ en €, $Q_t$ en m³), et présenter les fourchettes comme des ordres de grandeur incertains. Aucune source ni valeur chiffrée nouvelle.",
+   "raison": "Explicitation d'hypothèses et vérification de formules déjà présentes : retouche locale, sans recherche ; la part « relier à des sources » est reportée (R1-2).",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-7",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de sources primaires récentes et de renvois systématiques : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R16-8",
+   "decision": "appliquer",
+   "chapitres": [
+    16,
+    20
+   ],
+   "consigne": "Chapitre 16, section 3, et chapitre 20, sections 1 et 2 : qualifier chaque valeur déjà présente par une mention brève entre parenthèses — « ordre de grandeur typique », « hypothèse de projet » ou « limite constructeur à confirmer » — en particulier pour la consommation spécifique (2 à 4 kWh/m³) et les rampes de pression admissibles au démarrage et à l'arrêt. Ne rien chiffrer de nouveau, ne nommer aucun fabricant, n'ajouter aucune référence (sourçage reporté, voir R1-2) ; conserver notations, voix et numérotation.",
+   "raison": "La distinction entre nature des valeurs est une retouche locale de qualification ; seule la part « références datées » est reportée.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-9",
+   "decision": "appliquer",
+   "chapitres": [
+    3,
+    5
+   ],
+   "consigne": "Chapitre 3, sections 2 et 3 : écrire explicitement les équations déjà sous-jacentes avec les notations en place, $J_w = A\\,(\\Delta P - \\Delta \\Pi)$ et $J_s = B\\,(C_m - C_p)$, en rappelant les unités ($A$ en L·m⁻²·h⁻¹·bar⁻¹ avec $J_w$ en L·m⁻²·h⁻¹ ; $B$ en m/s avec $C$ en kg/m³ et $J_s$ en kg·m⁻²·s⁻¹) et les cas limites ($\\Delta P = \\Delta \\Pi \\Rightarrow J_w = 0$ ; $B \\to 0 \\Rightarrow J_s \\to 0$). Chapitre 5, section 1 : rappeler $R = 1 - C_p/C_f$ (sans dimension, $0 \\le R \\le 1$) et l'approximation $C_p \\approx J_s/J_w$, en signalant qu'elle diverge quand $J_w \\to 0$ et doit alors céder la place au bilan de matière. N'ajouter aucune citation : le jury nomme des auteurs sans année, donc pas de référence nouvelle.",
+   "raison": "Formules et définitions purement locales, cohérentes avec les notations A et B déjà posées ; la demande de citation est écartée faute d'année et de titre certain.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-10",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même exigence d'une source datée pour chaque chiffre et règle pratique : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R16-11",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même mise à jour et élargissement des références : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R16-12",
+   "decision": "appliquer",
+   "chapitres": [
+    9,
+    24
+   ],
+   "consigne": "Chapitre 9, section 5, et chapitre 24, section 2 : préfixer les phrases concernées par trois étiquettes courtes et récurrentes (« établi », « hypothèse de procédé », « avis d'ingénieur ») et regrouper les analogies et recommandations à la première personne déjà présentes dans un bref encadré méthodologique en fin de section. Ne pas réécrire les passages techniques, ne reclasser aucun procédé sans appui dans le texte existant, n'ajouter aucune source.",
+   "raison": "Marquage du statut des énoncés et confinement de la première personne : retouches ciblées dans les deux chapitres qui portent déjà cette distinction.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-13",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande d'articles, normes et rapports institutionnels : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R16-14",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même demande de renvois précis pour chaque chiffre : voir R1-2.",
+   "doublon_de": "R1-2"
+  },
+  {
+   "id": "R16-15",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": "",
+   "raison": "Même distinction entre valeurs constructeur, hypothèses de calcul et données de littérature : voir R16-8.",
+   "doublon_de": "R16-8"
+  }
+ ]
+}

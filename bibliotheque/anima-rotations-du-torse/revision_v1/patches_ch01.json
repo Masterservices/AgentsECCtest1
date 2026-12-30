@@ -1,0 +1,41 @@
+{
+ "retouches": [
+  {
+   "id": "R1-9",
+   "type": "remplacer",
+   "ancre": "## Chapitre 1 – Pourquoi un prompt de rotation échoue\n\nUn prompt de rotation échoue rarement parce qu'il manque de mots.",
+   "texte": "## Chapitre 1 – Pourquoi un prompt de rotation échoue\n\nDécrire une scène ou un mouvement, c'est toujours tenter de faire passer le monde par le filtre des mots. Quiconque s'y est frotté — pour écrire un roman, raconter un souvenir ou guider un collaborateur — sait que la langue et l'image ne se superposent jamais parfaitement. Ce que l'on voit dans sa tête résiste souvent à la phrase qui tente de le fixer. Cette tension entre le langage et l'espace n'est pas seulement littéraire ; elle devient concrète et technique dès que l'on confie la traduction visuelle à une machine.\n\nUn prompt de rotation échoue rarement parce qu'il manque de mots.",
+   "justification": "Élargissement de l'accroche pour montrer que le raisonnement langue/image intéresse quiconque décrit une scène, sans jargon, avant d'aborder les échecs de prompt."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Je pose ici une hypothèse simple, qui servira de socle aux vingt-quatre chapitres qui suivent et aux quarante fiches R qui les prolongent : une rotation crédible ne s'écrit pas avec un verbe vague, elle s'écrit avec des paramètres ordonnés. Le verbe « tourner » est un raccourci que notre cerveau comprend parce qu'il complète spontanément ce qui manque. Un système de génération d'images, lui, ne complète pas : il arbitre. Et son arbitrage se fait dans le sens de la moyenne, pas dans le sens de votre intention.\n\nAppelons « échec » non pas une image laide — la laideur est un autre problème — mais une image indécise. Le personnage regarde un peu à gauche, les épaules semblent parties à droite, les pieds ne savent pas où ils sont, et l'ensemble donne cette impression de mannequin retourné par une main invisible. Rien n'est faux. Rien n'est tenu. C'est ce désordre que ce chapitre veut nommer, puis démonter.\n\nLe défaut n'est donc pas dans le modèle. Il est dans le contrat que nous lui proposons. Un contrat de rotation doit préciser autour de quoi l'on tourne, de combien l'on tourne, dans quel sens, depuis quel point d'observation, et dans quel ordre le corps obéit. Sans ces précisions, nous ne demandons pas une pose : nous demandons à quelqu'un de deviner une pose. Ce livre est un outil pour cesser de laisser deviner.",
+   "texte": "Je pose ici une hypothèse simple, socle des chapitres et fiches qui suivent : une rotation crédible s'écrit avec des paramètres ordonnés plutôt qu'avec un verbe vague. Notre cerveau complète spontanément le verbe « tourner », là où le système de génération se contente d'arbitrer dans le sens de la moyenne. L'échec n'est pas une image laide, mais une image indécise : le regard et les épaules s'orientent à l'opposé, les pieds flottent, l'ensemble évoque un mannequin désarticulé. Le défaut réside dans le contrat proposé. Préciser l'axe, l'amplitude, le sens, le point d'observation et l'ordre d'obéissance du corps permet de cesser de demander à la machine de deviner une pose.",
+   "justification": "Resserrer l'entrée du chapitre en allégeant les constructions parallèles répétitives et en allant droit à la démonstration."
+  },
+  {
+   "id": "R1-7",
+   "type": "remplacer",
+   "ancre": "Un modèle ne lit pas des muscles. Il lit des suites de signes. Cela ne veut pas dire qu'il ignore le corps — il a vu d'innombrables descriptions de corps — mais il les a vues sous forme de textes, avec les ambiguïtés que le langage impose. Notre travail consiste à retirer ces ambiguïtés avant de les confier.",
+   "texte": "Un modèle ne lit pas des muscles. Il lit des suites de signes. Cela ne veut pas dire qu'il ignore le corps — il a vu d'innombrables descriptions de corps — mais il les a vues sous forme de textes, avec les ambiguïtés que le langage impose. Il faut toutefois nuancer : ces observations de travail ne sont pas des lois universelles. La manière dont un système interprète un verbe ou un angle dépend étroitement de l'outil utilisé et de sa version, certaines architectures récentes gérant mieux les repères spatiaux que d'autres. Notre travail consiste donc à retirer ces ambiguïtés avant de les confier, en gardant à l'esprit que chaque moteur a ses propres biais.",
+   "justification": "Formuler les affirmations sur la lecture comme des observations nuancées dépendant de l'outil et de sa version, et non comme des lois universelles."
+  },
+  {
+   "id": "R1-7",
+   "type": "remplacer",
+   "ancre": "Il faut aussi dire un mot de la tendance à la moyenne. Quand une consigne laisse plusieurs lectures possibles, le résultat se loge souvent entre elles. Demandez « un peu de trois quarts » et vous obtenez parfois un visage à 25° : ni face, ni trois quarts, mais un entre-deux mou. Ce n'est pas une erreur de calcul, c'est une réponse raisonnable à une question imprécise. La moyenne est le comportement normal d'un système qui cherche à satisfaire toutes les interprétations à la fois. Notre métier de rédacteur de prompts consiste à rendre la moyenne inutile en ne laissant qu'une interprétation.",
+   "texte": "Il faut aussi dire un mot de la tendance à la moyenne, en rappelant qu'elle s'observe surtout sur certaines versions d'outils et n'est pas une fatalité absolue. Quand une consigne laisse plusieurs lectures possibles, le résultat se loge souvent entre elles. Demandez « un peu de trois quarts » et vous obtenez parfois un visage à 25° : ni face, ni trois quarts, mais un entre-deux mou. Ce n'est pas une erreur de calcul, c'est une réponse fréquente d'un système qui cherche à satisfaire plusieurs interprétations à la fois. Cette recherche de moyenne est un comportement courant, bien que variable selon l'outil et sa version. Notre métier de rédacteur de prompts consiste à rendre cette tendance inutile en ne laissant qu'une interprétation.",
+   "justification": "Nuancer l'affirmation sur la tendance à la moyenne en rappelant la dépendance à l'outil et à sa version."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "L'axe est une ligne imaginaire. Dans la grande majorité des cas traités ici, c'est l'axe vertical qui traverse le corps du bassin au sommet du crâne. C'est le mât. Le corps peut tourner autour de ce mât sans que le mât bouge. C'est cette immobilité du mât qui rend la torsion lisible : si l'axe lui-même s'incline, on ne voit plus une rotation, on voit une chute ou une courbure. D'où la première clause de mon contrat : « axe vertical maintenu, sans inclinaison », sauf décision contraire explicitement écrite. Il existe d'autres axes — l'axe horizontal pour le hochement de tête, l'axe antéropostérieur pour l'inclinaison latérale — mais je ne les introduirai que plus loin, et toujours en les nommant. Par défaut, dans ces pages, « axe » signifie axe vertical.",
+   "texte": "L'axe est une ligne imaginaire, le plus souvent verticale, traversant le corps du bassin au sommet du crâne. Tel un mât immobile, il rend la torsion lisible : s'il s'incline, la rotation se mue en chute ou en courbure. D'où la première clause du contrat : « axe vertical maintenu, sans inclinaison », sauf décision contraire. Les autres axes — horizontal ou antéropostérieur — seront introduits plus loin et toujours nommés. Par défaut, « axe » désigne ici l'axe vertical.",
+   "justification": "Réduire la digression théorique et les répétitions sur la métaphore du mât au strict nécessaire pour servir la démonstration."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

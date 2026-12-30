@@ -1,0 +1,15 @@
+{
+ "id": "E026",
+ "chapitre": 8,
+ "nature": "Théorème",
+ "titre": "Explosion de la distribution naïve",
+ "enonce": "La distribution naïve de la famille $\\varphi_n = \\bigvee_{i=1}^{n}(p_i \\wedge q_i)$ produit une CNF contenant exactement $2^n$ clauses",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:87:8: warning: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp at hj\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nFichier.lean:89:48: error: Application type mismatch: The argument\n  h_var\nhas type\n  Var.q ↑j = Var.p ↑i\nbut is expected to have type\n  Var.p ↑j = Var.q ↑i\nin the application\n  var_p_neq_q (↑j) (↑i) h_var\n",
+ "hypotheses_ajoutees": "Aucune. Les objets (Var, Literal, Clause, CNF, choiceToClause, naiveCNF) sont des définitions directes de l'énoncé."
+}

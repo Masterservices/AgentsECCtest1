@@ -1,0 +1,52 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Équivalent-distance d'une dérive relativiste",
+   "corrige": "**Question 1 : Erreur de pseudo-distance après une journée**\n\nL'erreur de pseudo-distance $\\Delta \\rho$ correspond à la distance parcourue par la lumière (le signal) pendant la durée de la dérive temporelle accumulée $\\Delta t$.\nLa formule est :\n$$ \\Delta \\rho = c \\times \\Delta t $$\nAvec les valeurs fournies :\n- $c \\simeq 3 \\times 10^8$ m/s\n- $\\Delta t = 38\\ \\mu\\text{s} = 38 \\times 10^{-6}$ s\n\nLe calcul donne :\n$$ \\Delta \\rho = 3 \\times 10^8 \\times 38 \\times 10^{-6} = 114 \\times 10^2 = 11\\,400 \\text{ m} $$\n**Résultat :** L'erreur de pseudo-distance est d'environ **$11,4$ km** (soit $1,1 \\times 10^4$ m). On retrouve l'ordre de grandeur de $10$ km mentionné dans le chapitre.\n\n**Question 2 : Dérive en mètres par seconde et en mètres par minute**\n\nLa dérive spatiale par seconde s'obtient en répartissant l'erreur totale d'une journée sur le nombre de secondes que compte cette journée.\nUne journée compte $86\\,400$ s. La dérive en distance par seconde ($v_{\\text{dérive}}$) est donc :\n$$ v_{\\text{dérive}} = \\frac{\\Delta \\rho}{\\Delta t_{\\text{jour}}} = \\frac{11\\,400 \\text{ m}}{86\\,400 \\text{ s}} \\approx 0,132 \\text{ m/s} $$\n*(Note : On peut aussi passer par la dérive temporelle relative $\\frac{38 \\times 10^{-6}}{86\\,400} \\approx 4,4 \\times 10^{-10}$ s/s, puis multiplier par $c$, ce qui donne $3 \\times 10^8 \\times 4,4 \\times 10^{-10} = 0,132$ m/s).*\n\nPour obtenir la dérive en mètres par minute, on multiplie par $60$ :\n$$ v_{\\text{dérive/min}} = 0,132 \\times 60 \\approx 7,9 \\text{ m/min} $$\n**Résultat :** La dérive est d'environ **$0,13$ m/s**, ce qui correspond à près de **$8$ mètres par minute**.\n\n**Question 3 : Temps nécessaire pour dépasser 100 m d'erreur**\n\nOn cherche le temps $t_{100}$ au bout duquel l'erreur cumulée atteint $100$ m. En supposant une dérive linéaire (ce qui est le cas sur une courte durée), on utilise la vitesse de dérive calculée précédemment :\n$$ t_{100} = \\frac{100 \\text{ m}}{v_{\\text{dérive}}} = \\frac{100}{0,132} \\approx 758 \\text{ s} $$\nConvertissons ce temps en minutes :\n$$ t_{100} = \\frac{758}{60} \\approx 12,6 \\text{ minutes} $$\n**Résultat :** Il faut environ **$12$ à $13$ minutes** pour que l'erreur de position dépasse la barre des $100$ mètres. Cela illustre la rapidité avec laquelle l'effet relativiste devient opérationnellement critique s'il n'est pas corrigé.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3*10^8 * 38*10^-6",
+     "valeur": "11400",
+     "ok": true,
+     "calcule": "11400"
+    },
+    {
+     "expression": "11400 / 86400",
+     "valeur": "0.132",
+     "ok": true,
+     "calcule": "0.131944"
+    },
+    {
+     "expression": "11400 / 86400 * 60",
+     "valeur": "7.9",
+     "ok": true,
+     "calcule": "7.91667"
+    },
+    {
+     "expression": "100 / (11400 / 86400)",
+     "valeur": "758",
+     "ok": true,
+     "calcule": "757.895"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Deux courbes à tracer qualitativement",
+   "corrige": "**Objectif de l'exercice**\nIl s'agit de comprendre comment les deux composantes de la correction relativiste (gravitationnelle et cinématique) varient au cours d'une révolution sur une orbite elliptique, et pourquoi leurs modulations s'additionnent au lieu de se compenser.\n\n**Description de l'axe horizontal**\nL'axe horizontal représente le temps sur une révolution complète (un peu moins de 12 heures pour un satellite de navigation). On y place deux points clés :\n- Le **périapside** (le point le plus bas et le plus proche de la Terre).\n- L'**apoapside** (le point le plus haut et le plus éloigné), situé à mi-révolution.\n\n**1. Courbe de la contribution gravitationnelle**\n- **Valeur moyenne :** Environ $+46\\ \\mu\\text{s/jour}$. L'horloge en altitude avance plus vite que celle au sol car le potentiel gravitationnel est moins profond (moins négatif).\n- **Variation :** Au **périapside**, le satellite est au plus bas (potentiel plus profond), l'avance est donc *minimale* (la courbe descend légèrement). À l'**apoapside**, le satellite est au plus haut (potentiel moins profond), l'avance est *maximale* (la courbe monte légèrement).\n- **Amplitude :** La modulation est de l'ordre de quelques dixièmes de microseconde par jour.\n\n**2. Courbe de la contribution cinématique**\n- **Valeur moyenne :** Environ $-7\\ \\mu\\text{s/jour}$. L'horloge en mouvement retarde par rapport à celle au sol (dilatation du temps).\n- **Variation :** D'après les lois de Kepler, le satellite va plus vite au **périapside** et moins vite à l'**apoapside**. Ainsi, au périapside, le ralentissement cinématique est *maximal* (la courbe descend vers des valeurs plus négatives). À l'apoapside, le ralentissement est *minimal* (la courbe remonte vers des valeurs moins négatives).\n- **Amplitude :** Également de l'ordre de quelques dixièmes de microseconde par jour.\n\n**3. Courbe de la somme (Correction totale)**\n- **Valeur moyenne :** La somme des moyennes donne $+46 - 7 = +39\\ \\mu\\text{s/jour}$ (l'arrondi à $+38\\ \\mu\\text{s/jour}$ ou $+38,5\\ \\mu\\text{s/jour}$ est retenu dans le chapitre selon la précision des constantes).\n- **Variation et signe :** C'est ici que réside la subtilité fondamentale du chapitre. Contrairement aux valeurs moyennes qui se combattent, les *variations* s'additionnent.\n  - À l'**apoapside** : la gravité fait avancer l'horloge au maximum ($+$) ET la vitesse la fait ralentir au minimum ($-$). Les deux effets poussent la somme vers le **haut** (avance maximale).\n  - Au **périapside** : la gravité fait avancer l'horloge au minimum ($+$) ET la vitesse la fait ralentir au maximum ($-$). Les deux effets poussent la somme vers le **bas** (avance minimale).\n- **Résultat graphique :** La courbe somme oscille autour de $+38\\ \\mu\\text{s/jour}$ avec une amplitude de modulation qui est la *somme* des amplitudes des deux autres courbes. Elle atteint son maximum à l'apoapside et son minimum au périapside.\n\n**Ce qu'il faut retenir (Critères d'une bonne réponse)**\nUne réponse complète doit absolument faire apparaître que :\n1. Les ordres de grandeur moyens sont respectés ($+46$, $-7$, $+38\\ \\mu\\text{s/jour}$).\n2. Les phases des oscillations sont correctement identifiées par rapport au périapside et à l'apoapside.\n3. L'étudiant a bien compris que si les effets moyens s'opposent (l'un est positif, l'autre négatif), leurs variations orbitales vont dans le *même sens* et s'amplifient mutuellement, créant le terme périodique de la correction (le terme en $e \\cos E$ ou $e \\sin E$ selon la forme intégrée).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "46 - 7",
+     "valeur": "39",
+     "ok": true,
+     "calcule": "39"
+    }
+   ]
+  }
+ ]
+}

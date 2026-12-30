@@ -1,0 +1,157 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Arithmétique de l'inhibition dans le XOR",
+   "corrige": "**Vérification de la table de vérité :**\\n\\n| $a$ | $b$ | $h = \\mathrm{ET}(a,b)$ | $a + b - 2h$ | $\\ge 1$ | Sortie |\\n|:---:|:---:|:---:|:---:|:---:|:---:|\\n| 0 | 0 | 0 | 0 | Faux | 0 |\\n| 0 | 1 | 0 | 1 | Vrai | 1 |\\n| 1 | 0 | 0 | 1 | Vrai | 1 |\\n| 1 | 1 | 1 | 0 | Faux | 0 |\\n\\n**Rôle du terme $-2h$ :**\\nLe terme $-2h$ agit comme une **inhibition latérale arithmétique**. Logiquement, il détecte le cas où les deux entrées sont vraies simultanément et soustrait exactement la somme accumulée pour forcer la désactivation du neurone.\\n\\n**Pourquoi $-2$ est la seule valeur :**\\nLorsque $a=1$ et $b=1$, la somme des entrées brutes est $a+b=2$. Pour que le neurone XOR produise $0$, la somme pondérée doit être strictement inférieure au seuil $\\theta=1$. On doit donc avoir $2 + w_h \\times 1 < 1$, ce qui impose $w_h < -1$. Puisque les poids sont des entiers, on doit avoir $w_h \\le -2$. Dans le cadre restrictif du lemme L-03 où les poids appartiennent à $\\{-2, -1, 1, 2\\}$, la valeur $-2$ est la seule qui satisfait cette inégalité tout en restant minimale en valeur absolue. Si $w_h = -1$, la somme serait $1 \\ge 1$, ce qui activerait le neurone par erreur.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0+0-2*0",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "0+1-2*0",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "1+0-2*0",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "1+1-2*1",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Compilation et comptabilité de $f(a,b,c) = (a \\wedge b) \\vee \\neg c$",
+   "corrige": "**Compilation de la fonction :**\\n\\n1. **Calcul de $(a \\wedge b)$ :** Neurone $N_1$ avec la règle ET : $[a + b \\ge 2]$. (Poids : $w_a=1, w_b=1$, seuil $\\theta=2$).\\n2. **Calcul de $\\neg c$ :** Neurone $N_2$ avec la règle NON : $[-c \\ge 0]$. (Poids : $w_c=-1$, seuil $\\theta=0$).\\n3. **Calcul du OU final :** Neurone $N_3$ avec la règle OU : $[N_1 + N_2 \\ge 1]$. (Poids : $w_{N_1}=1, w_{N_2}=1$, seuil $\\theta=1$).\\n\\n**Dessin du réseau :**\\n- Couche 1 : $N_1$ reçoit $a$ et $b$ ; $N_2$ reçoit $c$.\\n- Couche 2 : $N_3$ reçoit les sorties de $N_1$ et $N_2$.\\n\\n**Comptabilité exacte :**\\n- **Nombre total de neurones :** 3 neurones ($N_1, N_2, N_3$).\\n- **Profondeur du réseau :** 2 couches.\\n- **Poids maximal (en valeur absolue) :** 1 (les poids synaptiques utilisés sont $1$ et $-1$).\\n- **Seuils utilisés :** $\\{0, 1, 2\\}$ (respectivement pour $N_2, N_3, N_1$).\\n- **Fan-out (recopies) :** 1 pour chaque variable d'entrée ($a, b, c$) et pour chaque neurone intermédiaire ($N_1, N_2$). Aucun signal n'est partagé ou dupliqué.",
+   "valide": true,
+   "erreurs": "Léger : le fan-out du neurone de sortie N3 n'est pas précisé (0 avec la convention « sortie hors réseau ») ; tout le reste (3 neurones, profondeur 2, poids max 1, seuils {0,1,2}) est exact et conforme à L-03.",
+   "controles": [
+    {
+     "expression": "1+1+1",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "abs(-1)",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Preuve de l'impossibilité du XOR avec un neurone unique",
+   "corrige": "**Démonstration :**\\n\\nSupposons par l'absurde qu'il existe un neurone à seuil unique de poids $w_a, w_b$ et de seuil $\\theta$ capable de calculer la fonction XOR. La table de vérité du XOR impose les quatre inégalités suivantes :\\n\\n1. Pour $(a,b) = (0,0) \\to 0$ : $0 \\cdot w_a + 0 \\cdot w_b < \\theta \\implies 0 < \\theta$\\n2. Pour $(a,b) = (1,0) \\to 1$ : $1 \\cdot w_a + 0 \\cdot w_b \\ge \\theta \\implies w_a \\ge \\theta$\\n3. Pour $(a,b) = (0,1) \\to 1$ : $0 \\cdot w_a + 1 \\cdot w_b \\ge \\theta \\implies w_b \\ge \\theta$\\n4. Pour $(a,b) = (1,1) \\to 0$ : $1 \\cdot w_a + 1 \\cdot w_b < \\theta \\implies w_a + w_b < \\theta$\\n\\nAdditionnons les inégalités (2) et (3) :\\n$$w_a + w_b \\ge 2\\theta$$\\n\\nOr, l'inégalité (4) impose que $w_a + w_b < \\theta$.\\nEn combinant ces deux résultats, nous obtenons :\\n$$2\\theta \\le w_a + w_b < \\theta \\implies 2\\theta < \\theta \\implies \\theta < 0$$\\n\\nCeci contredit frontalement l'inégalité (1) qui exige $\\theta > 0$. La contradiction est absolue.\\n\\n**Conclusion :** Il est mathématiquement impossible de séparer linéairement les points $(0,0)$ et $(1,1)$ des points $(1,0)$ et $(0,1)$ avec un seul hyperplan. Le gadget à deux neurones proposé dans le lemme L-03 est donc minimal en nombre de neurones pour cette fonction.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0+0",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "1+0",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "0+1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Dépliage de l'arbre de Fibonacci et coût du partage",
+   "corrige": "**Dépliage de l'arbre pour $n=6$ :**\\n\\nRappelons la récurrence : $g_1 = x_1$, $g_2 = x_2$, et pour $i \\ge 3$, $g_i = g_{i-1} \\mathrm{OU} g_{i-2}$.\\nEn dépliant le graphe pour éviter tout partage (fan-out strict de 1), on obtient le nombre de feuilles suivant :\\n- $g_1$ : 1 feuille ($x_1$)\\n- $g_2$ : 1 feuille ($x_2$)\\n- $g_3 = g_2 \\mathrm{OU} g_1$ : $1 + 1 = 2$ feuilles\\n- $g_4 = g_3 \\mathrm{OU} g_2$ : $2 + 1 = 3$ feuilles\\n- $g_5 = g_4 \\mathrm{OU} g_3$ : $3 + 2 = 5$ feuilles\\n- $g_6 = g_5 \\mathrm{OU} g_4$ : $5 + 3 = 8$ feuilles\\n\\nPour $n=6$, l'arbre déplié possède exactement $F_6 = 8$ feuilles.\\n\\n**Taille de l'arbre et croissance :**\\nUn arbre binaire strict (où chaque nœud interne a exactement 2 enfants) avec $F_n$ feuilles possède exactement $F_n - 1$ nœuds internes (les portes OU). La taille totale de l'arbre (nœuds internes + feuilles) est donc $2F_n - 1$. Pour $n=6$, la taille est de $2(8) - 1 = 15$ nœuds.\\nDe manière générale, la taille de l'arbre croît exponentiellement en $O(\\phi^n)$, où $\\phi \\approx 1,618$ est le nombre d'or.\\n\\n**Ressource topologique perdue :**\\nLa ressource perdue lors de cette traduction est la **mémoire topologique** (ou le **partage**). En interdisant le fan-out supérieur à 1, on force la machine à recalculer de manière redondante les mêmes sous-expressions. On échange ainsi de l'espace (une explosion de la taille du réseau) contre une contrainte structurelle forte (la forme d'arbre).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2+1",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "3+2",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "5+3",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "2*8-1",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "titre": "Majorité sur 8 bits et limite du fan-in borné",
+   "corrige": "**Impossibilité avec un seul neurone (fan-in de 2) :**\\n\\nLa fonction Majorité sur 8 bits dépend symétriquement et strictement de ses 8 variables d'entrée : elle vaut 1 si et seulement si au moins 5 bits sont à 1.\\nSi l'on impose un fan-in strict de 2, un neurone unique ne peut physiquement recevoir que 2 entrées. Il lui est donc impossible de « voir » ou d'agréger l'information des 6 autres bits. Même avec des poids maximaux de 2, la somme pondérée maximale qu'il peut calculer est $2 \\times 2 = 4$, mais surtout, sa sortie sera totalement indépendante de l'état des 6 variables non connectées. Il ne peut donc pas trancher correctement pour l'ensemble des $2^8$ configurations possibles. Il faut strictement plus d'un neurone (un arbre de réduction est nécessaire).\\n\\n**Ce que cela révèle sur l'échange de ressources :**\\nCela illustre une loi fondamentale de la comptabilité des réseaux de neurones : **borner le fan-in** (la largeur locale d'un nœud de calcul) oblige inévitablement à augmenter la **taille globale** du circuit (nombre total de neurones) et sa **profondeur** (temps de calcul). L'information doit voyager à travers plusieurs couches successives de neurones pour être rassemblée et agrégée, ce qui transforme une opération qui pourrait être instantanée (avec un fan-in de 8) en un processus séquentiel plus lent et plus volumineux.",
+   "valide": true,
+   "erreurs": "Mineur : la borne 2×2=4 sur la somme pondérée est secondaire (l'obstacle réel est l'indépendance de la sortie vis-à-vis des 6 entrées non connectées, déjà invoquée) ; la conclusion (strictement plus d'un neurone) est correcte.",
+   "controles": [
+    {
+     "expression": "2*2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "8-2",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "2^8",
+     "valeur": "256",
+     "ok": true,
+     "calcule": "256"
+    }
+   ]
+  }
+ ]
+}

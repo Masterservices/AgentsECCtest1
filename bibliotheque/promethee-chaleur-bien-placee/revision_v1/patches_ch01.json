@@ -1,0 +1,27 @@
+{
+ "retouches": [
+  {
+   "id": "R1-6",
+   "type": "inserer_apres",
+   "ancre": "## Chapitre 1 — Trois questions avant toute machine",
+   "texte": "Ce livre n'a pas vocation à remplacer un guide d'achat de pompe à chaleur ni à vous dicter le modèle précis qu'il vous faut. Son ambition est plutôt de vous armer des concepts fondamentaux pour lire n'importe quel guide avec esprit critique, poser les bonnes questions à votre installateur et vérifier par vous-même les ordres de grandeur. En somme, il s'agit de vous offrir la boussole thermodynamique indispensable avant de vous lancer dans la jungle des brochures commerciales. Vous ne subirez plus le jargon technique : vous le traduirez.",
+   "justification": "Ajout du paragraphe de positionnement du livre (4 phrases) juste après le titre du chapitre, conformément à la consigne R1-6, en gardant la voix de l'auteur."
+  },
+  {
+   "id": "R1-9",
+   "type": "remplacer",
+   "ancre": "Venons-en à l'équation. Elle tient effectivement sur une serviette, et c'est sa force.\n\n$$\\Delta U = Q - W$$",
+   "texte": "Venons-en à l'équation. Elle tient effectivement sur une serviette, et c'est sa force. En langage courant, cela signifie que l'énergie stockée par un système varie exactement de ce qu'il reçoit moins ce qu'il cède, à la manière d'un réservoir d'eau dont le niveau monte ou descend selon les débits entrants et sortants.\n\n$$\\Delta U = Q - W$$",
+   "justification": "Ajout d'une phrase d'interprétation et d'une analogie (réservoir d'eau) avant la formule principale, conformément à R1-9."
+  },
+  {
+   "id": "R1-9",
+   "type": "remplacer",
+   "ancre": "En régime permanent, $\\Delta U = 0$, donc $Q_{\\text{source}} + Q_{\\text{puits}} - W = 0$, soit $|Q_{\\text{puits}}| = Q_{\\text{source}} + |W|$. La chaleur livrée au puits est la somme de la chaleur prélevée à la source et du travail consommé.",
+   "texte": "En régime permanent, $\\Delta U = 0$, donc $Q_{\\text{source}} + Q_{\\text{puits}} - W = 0$. Intuitivement, l'énergie totale restituée est l'addition de l'énergie gratuite captée et de l'énergie payante injectée, comme lorsque vous cumulez l'eau de pluie récupérée et l'eau du réseau pour remplir une citerne. On obtient ainsi $|Q_{\\text{puits}}| = Q_{\\text{source}} + |W|$. La chaleur livrée au puits est la somme de la chaleur prélevée à la source et du travail consommé.",
+   "justification": "Ajout d'une intuition et d'une analogie (citerne d'eau) avant la formule dérivée du bilan de la PAC, pour respecter l'esprit de R1-9 sur les formules clés sans alourdir les simples applications algébriques qui suivent."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

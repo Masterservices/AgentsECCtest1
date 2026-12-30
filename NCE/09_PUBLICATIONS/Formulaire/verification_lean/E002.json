@@ -1,0 +1,15 @@
+{
+ "id": "E002",
+ "chapitre": 3,
+ "nature": "Théorème",
+ "titre": "de préservation du type (réduction du sujet",
+ "enonce": "Si $\\Gamma \\vdash t : \\tau$ et $t \\to_\\beta t'$, alors $\\Gamma \\vdash t' : \\tau$",
+ "statut_livre": "",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:76:4: error: `simp` made no progress\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    Γ (i - 1)\nFichier.lean:88:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 1\nwhere\n a := ↑i\nFichier.lean:91:33: error: unsolved goals\nτ : Ty\nΓ : Ctxt\ni : ℕ\n⊢ (if i < 0 then if i = 0 then some τ else Γ (i - 1) else if i + 1 = 0 then some τ else Γ (i + 1 - 1)) = Γ i\nFichier.lean:122:4: error: Tactic `apply` failed: could not unify the conclusion of `@HasType.var`\n  HasType ?Γ (Tm.var ?i) ?τ\nwith the goal\n  HasType (Ctxt.insertAt k τ Γ) (if i < k then Tm.var i else Tm.var (i + 1)) σ\n\nNote: The full type of `@HasType.var` is\n  ∀ {Γ : Ctxt} {i : ℕ} {τ : Ty}, Γ i = some τ → HasType Γ (Tm.var i) τ\n\ncase var\nΓ✝ : Ctxt\nt : Tm\nσ✝ : Ty\nΓ : Ctxt\ni : ℕ\nσ : Ty\nhget : Γ i = some σ\nk : ℕ\nτ : Ty\n⊢ HasType (Ctxt.insertAt k τ Γ) (if i < k then Tm.var i else Tm.var (i + 1)) σ\nFichier.lean:159:71: error: Application type mismatch: The argument\n  h_gt\nhas type\n  k < i\nbut is expected to have type\n  1 < i\nin the application\n  Nat.le_of_lt h_gt\nFichier.lean:160:33: warning: This simp argument is unused:\n  h_lt\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Ctxt.removeAt_apply, h_not_lt, h_add]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée, formalisation standard du lambda-calcul simplement typé."
+}

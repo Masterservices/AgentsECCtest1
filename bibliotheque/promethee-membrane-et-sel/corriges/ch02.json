@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calculer deux pressions osmotiques théoriques",
+   "corrige": "**Objectif de l'exercice**\n\nCet exercice vise à appliquer la loi de Van 't Hoff pour estimer la pression osmotique de deux solutions typiques rencontrées en traitement des eaux : une eau saumâtre et une eau de mer. Il permet également de comprendre les limites de ce modèle idéal.\n\n**Données et notations**\n- Constante des gaz parfaits : $R = 0{,}08314\\ \\mathrm{L\\,bar\\,mol^{-1}\\,K^{-1}}$\n- Température : $T = 298\\ \\mathrm{K}$\n- Facteur $RT \\approx 24{,}8\\ \\mathrm{L\\,bar\\,mol^{-1}}$\n- Masse molaire du chlorure de sodium : $M_{\\mathrm{NaCl}} = 58{,}44\\ \\mathrm{g\\,mol^{-1}}$\n- Facteur de van 't Hoff (dissociation idéale) : $i = 2$\n- Formule de la pression osmotique idéale : $\\Pi \\approx iCRT$\n\n---\n\n### Question a) Eau saumâtre à 3 g/L\n\n**Étape 1 : Calcul de la concentration molaire $C$**\nLa concentration massique est de $3\\ \\mathrm{g/L}$. On la convertit en concentration molaire en divisant par la masse molaire du soluté :\n$$C = \\frac{3}{58{,}44} \\approx 0{,}0513\\ \\mathrm{mol\\,L^{-1}}$$\n\n**Étape 2 : Calcul de la concentration en particules osmotiques**\nLe sel se dissocie en deux ions (Na⁺ et Cl⁻), d'où $i = 2$. La concentration effective de particules est :\n$$iC \\approx 2 \\times 0{,}0513 = 0{,}1026\\ \\mathrm{mol\\,L^{-1}}$$\n*(Note : avec les valeurs non arrondies, $iC \\approx 0{,}1027\\ \\mathrm{mol\\,L^{-1}}$)*\n\n**Étape 3 : Calcul de la pression osmotique $\\Pi$**\nOn applique la loi de Van 't Hoff :\n$$\\Pi \\approx iCRT = 0{,}1027 \\times 24{,}8 \\approx 2{,}55\\ \\mathrm{bar}$$\n\n**Discussion sur l'idéalité**\nDans la réalité, les interactions ioniques réduisent légèrement l'efficacité osmotique. Avec un coefficient osmotique $\\phi \\approx 0{,}93$, la pression réelle serait plutôt de $2{,}55 \\times 0{,}93 \\approx 2{,}4\\ \\mathrm{bar}$. L'écart est faible car la solution est très diluée.\n\n---\n\n### Question b) Eau de mer à 35 g/L\n\n**Étape 1 : Calcul de la concentration molaire $C$**\n$$C = \\frac{35}{58{,}44} \\approx 0{,}599\\ \\mathrm{mol\\,L^{-1}}$$\n\n**Étape 2 : Calcul de la concentration en particules osmotiques**\n$$iC \\approx 2 \\times 0{,}599 = 1{,}198\\ \\mathrm{mol\\,L^{-1}}$$\n\n**Étape 3 : Calcul de la pression osmotique $\\Pi$**\n$$\\Pi \\approx 1{,}198 \\times 24{,}8 \\approx 29{,}7\\ \\mathrm{bar}$$\n\n**Discussion sur l'écart au modèle réel**\nL'eau de mer n'est pas une simple solution de NaCl. Elle contient d'autres ions (Mg²⁺, SO₄²⁻, Ca²⁺, etc.). Le calcul idéal donne 29,7 bar. En utilisant la composition ionique réelle, on obtient environ 28 bar. Enfin, en intégrant les coefficients osmotiques (modèles de type Pitzer), la valeur admise est de 26 à 28 bar. \n\n**Conclusion de l'exercice** : La loi de Van 't Hoff est excellente pour ordonner les idées et faire des estimations rapides, mais elle surestime systématiquement la pression osmotique des solutions concentrées comme l'eau de mer. L'écart entre 29,7 bar et 27 bar illustre la nécessité d'utiliser des modèles thermodynamiques plus poussés pour le dimensionnement industriel.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3/58.44",
+     "valeur": "0.0513",
+     "ok": true,
+     "calcule": "0.0513347"
+    },
+    {
+     "expression": "0.1027*24.8",
+     "valeur": "2.55",
+     "ok": true,
+     "calcule": "2.54696"
+    },
+    {
+     "expression": "35/58.44",
+     "valeur": "0.599",
+     "ok": true,
+     "calcule": "0.598905"
+    },
+    {
+     "expression": "1.198*24.8",
+     "valeur": "29.7",
+     "ok": true,
+     "calcule": "29.7104"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Tracer $\\Pi$ du rétentat en fonction du taux de conversion",
+   "corrige": "**Objectif de l'exercice**\n\nComprendre comment la pression osmotique évolue au cours de la concentration d'une solution par osmose inverse, et pourquoi les derniers pourcents de récupération d'eau sont si coûteux énergétiquement.\n\n**Données et hypothèses**\n- Taux de conversion volumique : $y = \\frac{Q_p}{Q_f}$\n- Débit de rétentat : $Q_r = Q_f(1-y)$\n- Rejection du sel : $R \\approx 1$ (tout le sel reste dans le rétentat)\n- Masse volumique constante et pas de précipitation.\n- Pression osmotique initiale (eau de mer) : $\\Pi_f \\approx 29{,}7\\ \\mathrm{bar}$.\n\n---\n\n### Étape 1 : Établir le bilan de matière sur le sel\n\nPuisque la membrane retient tout le sel ($R=1$), la quantité de sel qui entre dans le module est égale à celle qui sort par le rétentat. Le perméat est supposé pur en sel.\n$$Q_f C_f = Q_r C_r$$\nEn remplaçant $Q_r$ par son expression en fonction du taux de conversion :\n$$Q_f C_f = Q_f(1-y) C_r$$\nEn simplifiant par $Q_f$, on isole la concentration du rétentat :\n$$C_r(y) = \\frac{C_f}{1-y}$$\n\n### Étape 2 : Exprimer la pression osmotique du rétentat\n\nDans l'approximation de Van 't Hoff, la pression osmotique est strictement proportionnelle à la concentration ($\\Pi \\propto C$). On peut donc écrire :\n$$\\frac{\\Pi_r(y)}{\\Pi_f} = \\frac{C_r(y)}{C_f} = \\frac{1}{1-y}$$\nCe qui donne la relation fondamentale :\n$$\\boxed{\\Pi_r(y) = \\frac{\\Pi_f}{1-y}}$$\n\n### Étape 3 : Calculer les valeurs et analyser le tableau\n\nAvec $\\Pi_f = 29{,}7\\ \\mathrm{bar}$ et $C_f = 35\\ \\mathrm{g/L}$, on remplit le tableau :\n\n| Conversion $y$ | $C_r$ (g/L) | $\\Pi_r$ idéal (bar) |\n|---:|---:|---:|\n| 0,00 | 35 | 29,7 |\n| 0,25 | 46,7 | 39,6 |\n| 0,50 | 70 | 59,4 |\n| 0,75 | 140 | 118,8 |\n| 0,90 | 350 | 297 |\n\n**Observation** : La courbe représentative est une hyperbole. Elle est convexe et tend vers l'infini lorsque $y \\to 1$. \n\n### Étape 4 : Analyser la pente (le coût de la récupération)\n\nLa dérivée de la pression osmotique par rapport au taux de conversion est :\n$$\\frac{d\\Pi_r}{dy} = \\frac{\\Pi_f}{(1-y)^2}$$\n**Interprétation physique** : Cette dérivée est toujours positive et croissante. Cela signifie que chaque nouveau pourcent d'eau récupérée coûte plus cher en pression (et donc en énergie de pompage) que le précédent. C'est la barrière thermodynamique qui « monte sous les pieds » de l'ingénieur.\n\n---\n\n### Étape 5 : Cas d'une rejection imparfaite ($R < 1$)\n\nSi la membrane laisse passer une petite fraction de sel, le bilan de matière devient :\n$$Q_f C_f = Q_p C_p + Q_r C_r$$\nSachant que la rejection est définie par $R = 1 - \\frac{C_p}{C_r}$, on a $C_p = (1-R)C_r$. Le bilan s'écrit alors :\n$$Q_f C_f = Q_p(1-R)C_r + Q_r C_r$$\nEn factorisant $C_r$ et en divisant par $Q_f$ :\n$$C_f = C_r \\left[ \\frac{Q_p}{Q_f}(1-R) + \\frac{Q_r}{Q_f} \\right] = C_r \\left[ y(1-R) + (1-y) \\right] = C_r (1 - Ry)$$\nD'où les nouvelles expressions :\n$$C_r(y) = \\frac{C_f}{1-Ry} \\qquad \\text{et} \\qquad \\Pi_r(y) = \\frac{\\Pi_f}{1-Ry}$$\n\n**Application numérique** : Pour $R = 0{,}99$ et $y = 0{,}75$ :\nLe dénominateur vaut $1 - (0{,}99 \\times 0{,}75) = 1 - 0{,}7425 = 0{,}2575$.\n$$C_r = \\frac{35}{0{,}2575} \\approx 136\\ \\mathrm{g/L}$$\n$$\\Pi_r = \\frac{29{,}7}{0{,}2575} \\approx 115\\ \\mathrm{bar}$$\nLa valeur est très proche du cas idéal ($118{,}8\\ \\mathrm{bar}$), mais légèrement inférieure car une infime partie du sel a traversé la membrane.\n\n---\n\n### Étape 6 : Limites du modèle et réalité industrielle\n\nSur un module réel, plusieurs phénomènes viennent corriger ce modèle théorique :\n1. **Le coefficient osmotique $\\phi$** : À 140 g/L ou 350 g/L, l'approximation de Van 't Hoff n'est plus valable. Il faut utiliser des modèles comme celui de Pitzer.\n2. **La polarisation de concentration** : La concentration à la paroi de la membrane est supérieure à la concentration moyenne du rétentat, ce qui augmente la pression osmotique locale ressentie.\n3. **La précipitation** : Avant d'atteindre $y=0{,}90$ (350 g/L), des sels peu solubles (comme le sulfate de calcium ou le carbonate de calcium) vont précipiter. La courbe théorique cesse alors de décrire le liquide réel, et le tartre menace l'installation.\n\n**Critère d'une bonne réponse** : Un étudiant doit non seulement retrouver la formule $\\Pi_f/(1-y)$, mais surtout comprendre que l'hyperbole traduit une limite thermodynamique et pratique infranchissable sans prétraitements ou changements de technologie.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "35/0.75",
+     "valeur": "46.7",
+     "ok": true,
+     "calcule": "46.6667"
+    },
+    {
+     "expression": "29.7/0.75",
+     "valeur": "39.6",
+     "ok": true,
+     "calcule": "39.6"
+    },
+    {
+     "expression": "29.7/0.25",
+     "valeur": "118.8",
+     "ok": true,
+     "calcule": "118.8"
+    },
+    {
+     "expression": "29.7/(1-0.99*0.75)",
+     "valeur": "115",
+     "ok": true,
+     "calcule": "115.34"
+    }
+   ]
+  }
+ ]
+}

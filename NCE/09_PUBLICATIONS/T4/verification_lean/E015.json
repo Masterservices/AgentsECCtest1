@@ -1,0 +1,15 @@
+{
+ "id": "E015",
+ "chapitre": 10,
+ "nature": "Proposition",
+ "titre": "Passage par arrondi avec marge explicite",
+ "enonce": "Soit $f: \\{0,1\\}^n \\to \\{0,1\\}$ une fonction booléenne. S'il existe un réseau continu $N(x)$ et une marge $\\gamma > 0$ tels que pour tout $x \\in \\{0,1\\}^n$, $|N(x) - f(x)| \\le \\frac{1}{2} - \\gamma$, alors la fonction composée $H(N(x))$, où $H$ est la fonction de Heaviside (seuil à $1/2$), calcule $f$ exactement sur $\\{0,1\\}^n$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "Seule différence : N est pris comme une fonction arbitraire (Fin n → ℝ) → ℝ au lieu d'être explicitement supposé continu. C'est une généralisation bénigne : tout réseau continu est une telle fonction, et la continuité n'intervient ni dans la condition de marge ni dans la conclusion.",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:52:6: error: Type mismatch\n  Eq.symm hx\nhas type\n  false = f x\nbut is expected to have type\n  false = false\nFichier.lean:69:6: error: Type mismatch\n  Eq.symm hx\nhas type\n  true = f x\nbut is expected to have type\n  true = true\n",
+ "hypotheses_ajoutees": "Aucune. Le réseau N est modélisé comme une fonction arbitraire (Fin n → ℝ) → ℝ, ce qui est plus général que nécessaire (tout réseau continu est une telle fonction). La marge γ > 0 et la condition d'approximation sont fidèlement transcrites."
+}

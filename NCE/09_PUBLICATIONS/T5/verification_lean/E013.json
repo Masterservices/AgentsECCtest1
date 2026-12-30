@@ -1,0 +1,15 @@
+{
+ "id": "E013",
+ "chapitre": 11,
+ "nature": "Lemme",
+ "titre": "effacement",
+ "enonce": "$(\\lambda x.\\, z)\\,N \\to_\\beta z$ détruit $|N|$ nœuds en un pas. *Preuve.* $x$ n'a aucune occurrence. $\\square$ ici.)",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:52:8: warning: This simp argument is unused:\n  Nat.beq_refl\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:76:4: error: Tactic `split_ifs` failed: no if-then-else conditions to split\n\ncase var\nk c : ℕ\nh : (var k).isClosed c\nhk : k < c\n⊢ k < c\nFichier.lean:111:12: error: Type mismatch\n  h₂\nhas type\n  BetaWeakN k₂ M✝ M₃\nbut is expected to have type\n  BetaWeakN (0 + k₂) M✝ M₃\nFichier.lean:157:27: error: No goals to be solved\nFichier.lean:161:2: error: No goals to be solved\nFichier.lean:174:23: error(lean.invalidField): Invalid field `isClosed_mono`: The environment does not contain `And.isClosed_mono`, so it is not possible to project the field `isClosed_mono` from an expression\n  p_closed\nof type\n  ((Term.var 0).app (Term.var 2)).isClosed (0 + 1 + 1 + 1) ∧ (Term.var 1).isClosed (0 + 1 + 1 + 1)\nFichier.lean:175:6: error: No goals to be solved\nFichier.lean:176:6: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\nFichier.lean:177:4: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\nFichier.lean:184:4: error: Tactic `constructor` failed: target is not an inductive datatype\n\ncase succ\nn : ℕ\nih : (v n).isClosed\n⊢ (v n).isClosed 1\nFichier.lean:190:31: warning: Variable name `hN` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hN\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFichier.lean:268:27: error: unsolved goals\nk : ℕ\nih : 2 ^ (k + 5) > (k + 5) * (k + 5)\n⊢ 2 ^ (k + 5) * 2 = 2 * 2 ^ (k + 5)\nFichier.lean:270:41: error: numerals are data in Lean, but the expected type is a proposition\n  (k + 5) * (k + 5) < 2 ^ (k + 5) : Prop\nFichier.lean:278:38: error: No goals to be solved\nFichier.lean:281:30: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  20*a - b ≤ -1\nwhere\n a := ↑C\n b := ↑k\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. On modélise fidèlement le lambda-calcul avec substitution de Bruijn, la réduction β faible, et on formalise la construction du livre."
+}

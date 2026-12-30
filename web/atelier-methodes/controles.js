@@ -153,6 +153,136 @@ const CONTROLES = (() => {
     ];
   }
 
+  // outils-video/supercut.py (phrases.txt : une phrase par ligne)
+  const ECRITURE = { russe: /[Ѐ-ӿ]/, arabe: /[؀-ۿ]/ };
+  function phrases(t, { langue = "", nombre = 0 } = {}) {
+    const L = lignes(t), re = ECRITURE[langue] || /[A-Za-zÀ-ÿ]/, longues = L.filter(l => mots(l) > 6), hors = L.filter(l => !re.test(l));
+    const puce = L.filter(l => /^([-*•]|\d+[.)])\s/.test(l)), simple = L.map(l => l.toLowerCase().normalize("NFD").replace(/[^\p{L}\s]/gu, ""));
+    return [
+      c(L.length && L.length >= nombre, `${pl(L.length, "phrase")}${nombre ? ` (${nombre} au moins)` : ""}`),
+      c(L.length && !longues.length, longues.length ? `Trop longues pour être retrouvées dans des sous-titres : ${longues.slice(0, 3).join(" / ")}` : "6 mots au plus par phrase"),
+      c(!hors.length, hors.length ? `Pas dans l'écriture attendue : ${hors.slice(0, 3).join(" / ")}` : "Écriture de la langue choisie"),
+      c(!puce.length, "Une phrase par ligne, sans puce ni numéro"),
+      c(new Set(simple).size === simple.length, "Aucune phrase en double"),
+    ];
+  }
+
+  // web/atelier.json (projet « Faire une video pro »)
+  function storyboard(t, { duree = 10 } = {}) {
+    const S = liste(lireJSON(t)?.scenes);
+    if (!S.length) return illisible();
+    const suite = S.every((x, i) => Math.abs(+x.start - (i ? +S[i - 1].end : 0)) < .01 && +x.end > +x.start) && Math.abs(+S.at(-1).end - duree) < .01;
+    const charge = S.filter(x => liste(x.texte).length > 2 || liste(x.texte).some(l => mots(l) > 5));
+    return [
+      c(suite, suite ? `Les scènes couvrent 0 à ${duree} s sans trou` : `Trou ou chevauchement entre les scènes (0 à ${duree} s attendu)`),
+      c(S.length >= 3 && S.length <= 8, `${pl(S.length, "scène")} (3 à 8)`),
+      c(!charge.length, charge.length ? `Trop de texte à lire : scène ${charge.map(x => S.indexOf(x) + 1).join(", ")}` : "2 lignes de 5 mots au plus par scène"),
+      c(S.every(x => x.visuel), "Chaque scène décrit ses formes et leur mouvement"),
+    ];
+  }
+  function lireHTML(t) {
+    const m = /<!doctype html[\s\S]*<\/html>/i.exec(String(t || ""));
+    return m ? m[0] : "";
+  }
+  function animation(t) {
+    const h = lireHTML(t);
+    if (!h) return [c(false, "Le fichier HTML n'est pas complet : il est coupé, utilisez « Continuer »")];
+    return [
+      c(/<canvas/i.test(h) && /renderAt\s*=|function\s+renderAt/.test(h), "Un canvas et une fonction renderAt(t)"),
+      c(!/(src|href)\s*=\s*["']?(https?:)?\/\/|\bfetch\s*\(|\bimport\s*\(/i.test(h), "Aucune ressource externe"),
+      c(!/Math\.random|requestAnimationFrame|setInterval|Date\.now|performance\.now/.test(h), "Chaque image dépend seulement de t (ni hasard, ni boucle, ni horloge)"),
+    ];
+  }
+
+  // bibliotheque/outils/complete_fiches.py (valide)
+  const MARQUES = /\b(Nike|Adidas|Apple|Gucci|Prada|Chanel|Disney|Pixar|Marvel|Ghibli|Zara|Uniqlo|Rolex|Midjourney)\b/i;
+  function fiches(t, { nombre = 0, humain = false } = {}) {
+    const F = liste(lireJSON(t)?.fiches);
+    if (!F.length) return illisible();
+    const noms = f => F.filter(f).map(x => x.code || x.titre || "?").join(", ");
+    const long = noms(x => { const n = mots(x.prompt); return n < 40 || n > 90; }), marque = noms(x => MARQUES.test(JSON.stringify(x))),
+      adulte = noms(x => !/^adult\b/i.test(String(x.prompt || "").trim())), mineur = noms(x => !/child/i.test(x.negatif || "") || !/minor/i.test(x.negatif || "")),
+      logo = noms(x => !/logo/i.test(x.negatif || "") || !/watermark/i.test(x.negatif || "")), vide = noms(x => !x.titre || !x.description);
+    return [
+      c(F.length >= nombre, `${pl(F.length, "fiche")}${nombre ? ` sur ${nombre}` : ""}`),
+      c(!vide, vide ? `Titre ou description manquants : ${vide}` : "Titre et description présents"),
+      c(!long, long ? `Prompt hors de 40 à 90 mots : ${long}` : "Prompts de 40 à 90 mots"),
+      ...(humain ? [c(!adulte, adulte ? `Le prompt doit commencer par « adult » : ${adulte}` : "Personnages adultes, dit dès le premier mot")] : []),
+      c(!mineur, mineur ? `Prompt négatif sans « child » et « minor » : ${mineur}` : "Mineurs exclus par le prompt négatif"),
+      c(!logo, logo ? `Prompt négatif sans « logo » et « watermark » : ${logo}` : "Logos et filigranes exclus"),
+      c(!marque, marque ? `Marque ou studio cité : ${marque}` : "Aucune marque connue repérée"),
+    ];
+  }
+
+  // lexique/ru/generer.py et lexique/fr/generer.py (controler), sans l'analyse grammaticale de pymorphy3
+  const nu = t => String(t || "").replace(/\u0301/g, "").replace(/ё/g, "е").trim().toLowerCase();
+  function lexique(t, { russe = true, demandes = [] } = {}) {
+    const E = liste(lireJSON(t)?.entrees);
+    if (!E.length) return illisible();
+    const noms = f => E.filter(f).map(x => x.mot || x.lemme || "?").join(", "), langue = russe ? "ru" : "fr";
+    const manque = demandes.filter(m => !E.some(e => nu(e.lemme) === nu(m) || nu(e.mot) === nu(m)));
+    const sens = noms(e => !liste(e.sens).length || e.sens.some(s => !liste(s.equivalents).length || !liste(s.exemples).length || s.exemples.some(x => !x.ru || !x.fr)));
+    const accent = noms(e => (nu(e.mot).match(/[аеиоуыэюя]/g) || []).length > 1 && !/\u0301|ё/.test(e.mot || ""));
+    const api = noms(e => !/^\[.+\]$/.test(String(e.api || "").trim())), piege = noms(e => !liste(e.pieges).length), cjk = noms(e => /[\u3040-\u9fff\uac00-\ud7af]/.test(JSON.stringify(e)));
+    return [
+      c(!manque.length, manque.length ? `Mots oubliés : ${manque.join(", ")}` : `${pl(E.length, "mot")}, aucun oubli`),
+      c(!sens, sens ? `Sens sans équivalent ou sans exemple traduit : ${sens}` : "Chaque sens a ses équivalents et ses exemples traduits"),
+      ...(langue === "ru" ? [c(!accent, accent ? `Accent tonique manquant : ${accent}` : "Accents toniques marqués")] : []),
+      c(!api, api ? `Transcription API absente ou sans crochets : ${api}` : "Transcription API entre crochets"),
+      c(!piege, piege ? `Aucun piège signalé : ${piege}` : "Au moins un piège par mot"),
+      c(!cjk, cjk ? `Caractères chinois, japonais ou coréens : ${cjk}` : "Aucun caractère étranger aux deux langues"),
+    ];
+  }
+
+  // bibliotheque/outils/jury/jury.py et academique.py
+  function notation(t, { criteres = [], verdicts = [] } = {}) {
+    const d = lireJSON(t);
+    if (!d) return illisible();
+    const faux = criteres.filter(([k]) => d[k] === null || d[k] === "" || !(+d[k] >= 0 && +d[k] <= 20)), R = liste(d.revisions);
+    return [
+      c(!faux.length, faux.length ? `Note absente ou hors de 0 à 20 : ${faux.map(x => x[1]).join(", ")}` : "Tous les critères notés sur 20"),
+      c(verdicts.includes(d.verdict), verdicts.includes(d.verdict) ? `Verdict : ${d.verdict}` : `Verdict attendu : ${verdicts.join(", ")}`),
+      c(d.forces && d.faiblesses, "Forces et faiblesses données"),
+      c(R.length >= 1 && R.length <= 3, `${pl(R.length, "révision")} (1 à 3)`),
+    ];
+  }
+  const score = (d, criteres) => criteres.reduce((n, [k, , poids]) => n + (+d[k] || 0) * poids, 0);
+
+  // bibliotheque/outils/jury/revision.py (planifier, appliquer, BUDGET)
+  function decisions(t, { nombre = 0 } = {}) {
+    const D = liste(lireJSON(t)?.decisions);
+    if (!D.length) return illisible();
+    const oubli = Array.from({ length: nombre }, (_, i) => "R" + (i + 1)).filter(r => !D.some(d => d.id === r));
+    const creux = D.filter(d => d.decision === "appliquer" ? !d.consigne : d.decision === "doublon" ? !d.doublon_de : d.decision !== "reporter" || !d.raison).map(d => d.id);
+    return [
+      c(!oubli.length, oubli.length ? `Remarques sans décision : ${oubli.join(", ")}` : "Chaque remarque a sa décision"),
+      c(!creux.length, creux.length ? `Décision sans consigne ni raison : ${creux.join(", ")}` : "Chaque décision est justifiée"),
+      c(D.some(d => d.decision === "appliquer"), `${pl(D.filter(d => d.decision === "appliquer").length, "remarque")} à appliquer`),
+    ];
+  }
+  /* Applique les retouches dont l'ancre est exacte et unique. */
+  function appliquer(texte, retouches) {
+    const ok = [], refus = []; let t = String(texte || "");
+    for (const p of liste(retouches)) {
+      const a = String(p.ancre || ""), n = String(p.texte ?? "");
+      if (!a || t.split(a).length !== 2) { refus.push(p); continue; }
+      t = t.replace(a, () => p.type === "inserer_apres" ? a + "\n\n" + n.trim() : n); ok.push(p);
+    }
+    return { texte: t, ok, refus };
+  }
+  const BUDGET = .15;
+  function retouches(t, { origine = "" } = {}) {
+    const d = lireJSON(t);
+    if (!d || !Array.isArray(d.retouches)) return illisible();
+    const r = appliquer(origine, d.retouches), n = d.retouches.length;
+    const vol = r.ok.reduce((s, p) => s + (p.type === "inserer_apres" ? p.texte.length : Math.max(p.texte.length, p.ancre.length)), 0) / Math.max(origine.length, 1);
+    return [
+      c(n && !r.refus.length, r.refus.length ? `Passage introuvable ou présent plusieurs fois : ${r.refus.map(p => p.id || "?").join(", ")} (retouche ignorée)` : `${pl(n, "retouche")}, toutes placées`),
+      c(vol <= BUDGET, `${Math.round(vol * 100)} % du texte touché (15 % au plus)`),
+      c(d.retouches.every(p => ["remplacer", "inserer_apres"].includes(p.type) && p.justification), "Chaque retouche a un type et une justification"),
+    ];
+  }
+
   function idees(t) {
     const L = liste(lireJSON(t)?.idees);
     if (!L.length) return illisible();
@@ -167,6 +297,7 @@ const CONTROLES = (() => {
     return [c(n > 0 && (!max || n <= max * 1.15), `${n.toLocaleString("fr-FR")} mots${max ? ` (${max.toLocaleString("fr-FR")} visés au plus)` : ""}`),
       c(!f, f ? `Message adressé au commanditaire : « ${f[0]} »` : "Aucun message adressé au commanditaire")];
   }
-  return { lireJSON, mots, plan, chapitre, rectification, chansons, derja, lecon, competences, idees, texte };
+  return { lireJSON, lireHTML, mots, score, appliquer, plan, chapitre, rectification, chansons, derja, lecon, competences, idees, texte,
+    phrases, storyboard, animation, fiches, lexique, notation, decisions, retouches };
 })();
 if (typeof module !== "undefined") module.exports = CONTROLES;

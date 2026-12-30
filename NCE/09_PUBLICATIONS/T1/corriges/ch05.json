@@ -1,0 +1,111 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Divergence et terminaison",
+   "corrige": "**1. Écriture explicite du terme**\n\nSoit $K' = \\lambda x. \\lambda y. y$ (une variante de $K$ qui jette son premier argument et retourne le second). Soit $\\Omega = (\\lambda w. w w)(\\lambda w. w w)$ le terme qui diverge. Soit $I = \\lambda z. z$ l'identité.\nNous posons le terme $M = K' \\Omega I$, qui s'écrit avec les parenthèses explicites : $M = ((\\lambda x. \\lambda y. y) \\Omega) I$.\n\n**2. Séquence de réduction par ordre normal (gauche-extérieur)**\n\nL'ordre normal cherche le redex le plus à gauche et le plus externe.\n- **Étape 1 :** Le redex le plus externe est $(\\lambda x. \\lambda y. y) \\Omega$. On l'applique. La variable $x$ n'apparaissant pas dans le corps $\\lambda y. y$, l'argument $\\Omega$ est purement et simplement jeté.\n$$((\\lambda x. \\lambda y. y) \\Omega) I \\to (\\lambda y. y) I$$\n- **Étape 2 :** Le nouveau redex externe est $(\\lambda y. y) I$. On l'applique.\n$$(\\lambda y. y) I \\to I$$\nLe terme $I$ (soit $\\lambda z. z$) est une abstraction sans redex interne. C'est la forme normale. L'ordre normal termine en exactement 2 pas.\n\n**3. Divergence de l'ordre applicatif (gauche-intérieur)**\n\nL'ordre applicatif exige d'évaluer les arguments d'une application avant d'appliquer la fonction. Le terme est $((\\lambda x. \\lambda y. y) \\Omega) I$. Pour évaluer cette application principale, il faut d'abord évaluer la partie fonction, soit $(\\lambda x. \\lambda y. y) \\Omega$.\nPour évaluer $(\\lambda x. \\lambda y. y) \\Omega$, l'ordre applicatif exige d'évaluer l'argument $\\Omega$ avant de faire la substitution.\nOr, $\\Omega = (\\lambda w. w w)(\\lambda w. w w)$. Son évaluation donne :\n$$\\Omega \\to (\\lambda w. w w)(\\lambda w. w w) \\to \\dots$$\nL'évaluateur entre dans une boucle infinie en tentant de réduire $\\Omega$ à une forme normale (qui n'existe pas). L'application de $K'$ n'a jamais lieu. L'ordre applicatif diverge.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2+0",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "0+2",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "2*1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Déterminisme et formes normales de tête",
+   "corrige": "**1. Vérification de la preuve de l'Énoncé A (Déterminisme)**\n\nLa preuve repose sur l'unicité de la décomposition de tête. Tout terme $M$ s'écrit de manière unique $\\lambda x_1 \\dots x_n. H M_1 \\dots M_k$.\n- Si $H$ est une variable $y$, la tête est bloquée par une variable. Il n'y a aucun redex de tête. La réduction de tête faible ($\\to_{wh}$) ne peut s'appliquer. Le déterminisme est trivialement vérifié (zéro choix possible).\n- Si $H$ est une abstraction $(\\lambda x. P)$, alors le terme est de la forme $\\lambda x_1 \\dots x_n. (\\lambda x. P) M_1 M_2 \\dots M_k$. Le sous-terme $(\\lambda x. P) M_1$ est l'unique redex de tête, car il est le plus externe et n'est protégé par aucune autre abstraction que celles de la racine. Sa contraction produit un unique terme : $\\lambda x_1 \\dots x_n. P[x := M_1] M_2 \\dots M_k$. L'unicité du résultat garantit le déterminisme.\n\n**2. Exhiber un terme en forme normale de tête mais pas en forme normale complète**\n\nConsidérons le terme $M = \\lambda x. x ((\\lambda y. y) z)$.\n- **Forme normale de tête :** Le terme commence par une abstraction $\\lambda x$. La réduction de tête faible ne pénètre jamais sous les abstractions. De plus, le corps est $x ((\\lambda y. y) z)$, dont la tête est la variable $x$. Il n'y a donc pas de redex de tête. La réduction de tête faible s'arrête immédiatement : $M$ est en forme normale de tête.\n- **Pas en forme normale complète :** Le sous-terme $(\\lambda y. y) z$ est un redex (une application d'une abstraction à un argument). $M$ n'est donc pas en forme normale complète.\n\n**3. Identification et explication des redexes ignorés**\n\nLe redex restant est $(\\lambda y. y) z$. Il se trouve à l'intérieur du corps d'une abstraction ($\\lambda x. \\dots$) et en position d'argument de la variable de tête $x$.\nLa réduction de tête faible les ignore pour deux raisons cumulatives définies par son contrat :\n1. Elle ne réduit jamais sous les abstractions (elle s'arrête dès qu'elle rencontre un $\\lambda$ en position externe).\n2. Même si elle pénétrait dans le corps, elle ne réduit pas les arguments d'une variable de tête (ici $x$), car ces arguments ne peuvent pas interagir avec la tête pour créer un nouveau redex de tête. C'est la limite de précision de l'appel par nom : on obtient une enveloppe stable, mais le contenu reste non évalué.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "10-0",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "2+3",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "5*1",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "6-1",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Protocole expérimental",
+   "corrige": "**Protocole expérimental attendu (Démarche et analyse)**\n\n*Note : Cet exercice est expérimental. Aucune mesure chiffrée n'est inventée ici. Le corrigé décrit la démarche rigoureuse attendue, les observations théoriques et les pièges à éviter.*\n\n**1. Implémentation des stratégies**\n- **Ordre normal pur et ordre applicatif pur :** Utiliser une représentation arborescente (AST). La substitution se fait par copie physique des sous-arbres.\n- **Appel par nécessité :** Introduire des nœuds de type \"thunk\" (pointeurs). Lors de la première évaluation d'un thunk, son résultat remplace le nœud pointé (mutation/mémoïsation) pour éviter les réévaluations.\n\n**2. Familles de termes à définir**\n1. $K I \\Omega$ (ou $(\\lambda x. \\lambda y. y) \\Omega I$) : test de terminaison face à un argument divergent.\n2. $(\\lambda x. x x x) (\\lambda y. y)$ : test d'explosion de la taille (duplication).\n3. Addition d'entiers de Church (ex: $\\text{plus } \\overline{2} \\overline{3}$) : test de calcul utile et itératif.\n4. $Y (\\lambda f. \\lambda x. f x)$ : test de divergence contrôlée (génération infinie de couches).\n5. $K I P$ où $P$ est un terme lourd (ex: $\\overline{100}$) : test de coût de substitution inutile.\n\n**3. Mesures et observations théoriques attendues**\n- **Nombre de pas :** L'ordre normal et l'appel par nécessité auront un nombre de pas très proche (et minimal sur les familles 1 et 5). L'ordre applicatif divergera sur les familles 1 et 4 (nombre de pas infini).\n- **Taille maximale du terme :** L'ordre normal pur subira une explosion exponentielle de la taille de l'AST sur la famille 2 (à cause de la copie de $P$ lors de $(\\lambda x. x x x) P \\to P P P$). L'appel par nécessité maintiendra une taille de graphe quasi constante grâce au partage.\n- **Mémoire allouée :** L'ordre applicatif aura une empreinte mémoire faible tant qu'il ne diverge pas. L'appel par nécessité allouera de la mémoire pour les thunks, mais restera linéaire par rapport à la taille du terme initial.\n\n**4. Analyse des compromis et erreurs fréquentes**\n- **Erreur fréquente 1 :** Compter la substitution en ordre normal comme une opération $O(1)$. En réalité, copier un AST de taille $N$ prend un temps $O(N)$. Le nombre de pas bêta n'est pas le temps réel.\n- **Erreur fréquente 2 :** Oublier de mettre à jour les thunks (mémoïsation) dans l'implémentation de l'appel par nécessité, ce qui le dégrade en un simple appel par nom avec explosion du nombre de pas.\n- **Erreur fréquente 3 :** Ne pas détecter les boucles infinies dans l'ordre applicatif (familles 1 et 4), ce qui fait planter l'interpréteur par épuisement de la pile d'appel au lieu de mesurer une divergence propre.\n\n**Conclusion du protocole :** L'expérience confirme que le choix de la stratégie est un compromis économique. L'ordre normal achète la terminaison au prix de la mémoire (taille). L'ordre applicatif achète la prédictibilité de la substitution au prix de la terminaison. L'appel par nécessité utilise la mémoire (pointeurs) pour acheter du temps et préserver la terminaison.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "5-2",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "4*1",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "3+1",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "10/5",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "L'idée de la normalisation gauche (CONNU)",
+   "corrige": "## Corrigé — Exercice 4 : L'idée de la normalisation gauche (CONNU)\n\n**Statut de l'énoncé : CONNU (Barendregt 1984).**\n\n**Théorème visé :** si un terme $M$ possède une forme normale, alors la stratégie de l'ordre normal (gauche-extérieur) termine et produit cette forme normale. Autrement dit, l'ordre normal est une stratégie normalisante : si une réponse existe, il la trouve.\n\n### Réponse modèle — exactement dix lignes\n\n1. Le théorème de normalisation gauche a pour statut CONNU (Barendregt 1984).\n2. Son idée de preuve consiste à décomposer toute réduction en deux phases : la réduction de tête et la réduction interne.\n3. La réduction de tête ne traite que le redex de tête ; elle stabilise la « colonne vertébrale » du terme sans pénétrer sous les abstractions ni dans les arguments.\n4. On montre d'abord que si une forme normale existe, cette réduction de tête termine nécessairement (théorème de normalisation de tête).\n5. Vient ensuite le théorème de standardisation : toute séquence de pas bêta $M \\to^* N$ peut être réordonnée en une séquence standard, de gauche à droite et de l'extérieur vers l'intérieur.\n6. On peut donc toujours réorganiser le calcul pour effectuer toutes les réductions de tête avant toutes les réductions internes.\n7. Or l'ordre normal suit exactement cette discipline gauche-extérieur : il sature la tête avant de plonger dans les arguments.\n8. Par conséquent, si une forme normale existe, la stratégie de l'ordre normal ne peut pas la manquer : elle termine et la produit.\n9. Il s'agit ici d'une idée de preuve et non d'une preuve formelle complète.\n10. La démonstration rigoureuse exige une combinatoire complexe des résidus de réduction pour garantir que les permutations de pas terminent toujours et ne créent pas de nouvelles divergences (Barendregt 1984).\n\n### Lecture pédagogique des dix lignes\n\n- **Lignes 1–2 :** on annonce le statut et le plan (décomposition en deux phases). Rien n'est encore démontré, on expose l'architecture de l'argument.\n- **Lignes 3–4 :** première phase. La réduction de tête (unique et déterministe, cf. Énoncé A) ne regarde que le redex de tête $(\\lambda x. P) Q$ de la forme $\\lambda x_1 \\dots x_n. (\\lambda x. P) Q M_1 \\dots M_k$. L'hypothèse « si une forme normale existe » est essentielle : sans elle, la réduction de tête peut diverger (ex. $\\Omega$).\n- **Lignes 5–8 :** seconde phase. Le théorème de standardisation (statut CONNU) permet de réordonner n'importe quelle séquence aboutissant à la forme normale en une séquence standard ; l'ordre normal est précisément cette discipline. D'où la conclusion : $M \\to_{\\text{normal}}^* N$ où $N$ est la forme normale de $M$.\n- **Lignes 9–10 :** éthique de la transmission : on distingue nettement l'idée (accessible) de la preuve formelle (complexe, non donnée ici).\n\n### Critères d'une bonne réponse\n\n1. **Exactement dix lignes** (ni plus, ni moins), lisibles par un informaticien non spécialiste : pas de jargon non expliqué (résidus, permutation de pas) sans glose.\n2. **Présence explicite** d'une phrase du type : il s'agit d'une *idée* de preuve et non d'une preuve formelle complète.\n3. **Citation du statut** : CONNU, avec la référence Barendregt 1984.\n4. **Les deux phases** apparaissent clairement : réduction de tête (stabilisation de la racine) puis réduction interne (arguments).\n5. **Le rôle du théorème de standardisation** est mentionné : réordonner toute séquence menant à la forme normale en une séquence standard.\n6. **L'hypothèse de départ est conservée** : « si une forme normale existe » (on ne prouve pas que tout terme termine).\n7. **La conclusion est correcte** : l'ordre normal termine et produit la forme normale ; il ne « trouve pas » une forme normale qui n'existe pas.\n8. **Cohérence avec le chapitre** : pas d'invention de référence, pas de prétention à une démonstration complète.\n\n### Erreurs fréquentes\n\n- Écrire 9 ou 11 lignes (compter les sauts de ligne, pas les paragraphes).\n- Omettre la phrase « idée de preuve et non preuve formelle » ou citer un autre statut que CONNU (Barendregt 1984).\n- Confondre le théorème avec la confluence de Church-Rosser : la confluence dit que tous les chemins mènent au même résultat *si le calcul termine* ; la normalisation gauche dit que l'ordre normal *termine* dès qu'une forme normale existe.\n- Affirmer que l'ordre normal termine sur *tout* terme : faux ($\\Omega$ diverge en ordre normal) ; l'hypothèse « si une forme normale existe » est indispensable.\n- Présenter l'idée comme une démonstration complète, ou affirmer que la preuve formelle est donnée dans le chapitre (elle ne l'est pas : elle exige la combinatoire des résidus).\n- Utiliser un vocabulaire de spécialiste sans le rendre accessible (c'est explicitement exigé dans l'énoncé).\n\n**Résultat final :** la réponse modèle ci-dessus (10 lignes exactement) respecte le cahier des charges : statut CONNU (Barendregt 1984), idée de preuve en deux phases + standardisation, mention explicite que ce n'est pas une preuve formelle complète.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

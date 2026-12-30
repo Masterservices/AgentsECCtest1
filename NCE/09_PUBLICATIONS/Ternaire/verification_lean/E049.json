@@ -1,0 +1,15 @@
+{
+ "id": "E049",
+ "chapitre": 9,
+ "nature": "Proposition",
+ "titre": "9.3 (Porte NON,",
+ "enonce": "La fonction $\\text{NON}(x) = \\neg x$ est réalisable par un neurone à seuil avec $w_1 = -1$ et $\\theta = 0$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "Modélisation honnête : les booléens sont encodés par {0,1} ⊂ ℕ (d'où l'hypothèse x ≤ 1), et le neurone suit la convention standard « sortie 1 si w·x ≥ θ sinon 0 ». Avec w=-1, θ=0 on obtient bien 1 pour x=0 et 0 pour x=1, soit ¬x. Aucune hypothèse ne contient la conclusion et le cas n'est pas un cas particulier déguisé : c'est exactement l'énoncé du livre sur son domaine booléen.",
+ "essais": 1,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "",
+ "hypotheses_ajoutees": "Aucune. La contrainte x ≤ 1 formalise simplement le fait que x est une entrée booléenne (x ∈ {0, 1}), ce qui est implicite dans l'énoncé du livre et explicite dans sa preuve."
+}

@@ -1,0 +1,15 @@
+{
+ "id": "E036",
+ "chapitre": 4,
+ "nature": "Théorème",
+ "titre": "A",
+ "enonce": "$\\{+_3, \\times, 1\\}$ est complète. Preuve. Dans $\\mathbb{F}_3$, tout élément non nul a un carré égal à $1$, donc",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:49:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nFichier.lean:59:6: error(lean.unknownIdentifier): Unknown constant `Finset.sum_ite_eq_univ`\nFichier.lean:30:64: error: unsolved goals\nn : ℕ\nf : (Fin n → ZMod 3) → ZMod 3\nδ : (Fin n → ZMod 3) → MvPolynomial (Fin n) (ZMod 3) := fun a => ∏ i, (1 - (X i - C (a i)) ^ 2)\np : MvPolynomial (Fin n) (ZMod 3) := ∑ a, C (f a) * δ a\nx : Fin n → ZMod 3\nhδ : ∀ (a : Fin n → ZMod 3), (eval x) (δ a) = if a = x then 1 else 0\n⊢ (∑ x_1, if x_1 = x then f x_1 else 0) = f x\nFichier.lean:93:19: error: unsolved goals\nh : ∀ (x y : ZMod 3), trit_min x y = 2 * (x + y - (x - y) ^ 2)\ne1 : trit_min 1 2 = 2\ne2 : 2 * (1 + 2 - (1 - 2) ^ 2) = 1\nh1 : 2 = 1\n⊢ ¬2 = 1\n",
+ "hypotheses_ajoutees": "aucune"
+}

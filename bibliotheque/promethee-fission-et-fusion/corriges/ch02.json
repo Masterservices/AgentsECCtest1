@@ -1,0 +1,99 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Du débit de réactions à la puissance thermique",
+   "corrige": "## Données et hypothèses\n\n- Débit de fissions : $\\dot{N} = 2{,}0 \\times 10^{19}\\ \\text{fissions\\,s}^{-1}$.\n- Énergie libérée par fission (neutrinos **non** déduits, hypothèse simplificatrice explicitement posée) : $E_{\\text{fiss}} = 200\\ \\mathrm{MeV}$.\n- Conversion : $1\\ \\mathrm{MeV} = 1{,}602 \\times 10^{-13}\\ \\mathrm{J}$.\n- Taux de change masse–énergie : $c^{2} = 8{,}99 \\times 10^{16}\\ \\mathrm{J\\,kg^{-1}}$.\n- Durée d'une journée : $\\Delta t = 24\\ \\mathrm{h} = 86\\,400\\ \\mathrm{s}$.\n- Énergie massique de l'U-235 à $200\\ \\mathrm{MeV}$ (valeur du chapitre, neutrinos inclus) : $e_{200} = 8{,}2 \\times 10^{13}\\ \\mathrm{J\\,kg^{-1}}$.\n\n---\n\n## Étape 1 — Convertir l'énergie par fission en joules\n\n$$E_{\\text{fiss}} = 200 \\times 1{,}602 \\times 10^{-13}\\ \\mathrm{J} = 3{,}204 \\times 10^{-11}\\ \\mathrm{J} \\approx 3{,}20 \\times 10^{-11}\\ \\mathrm{J}.$$\n\nOn garde trois chiffres significatifs, cohérents avec la donnée « $200\\ \\mathrm{MeV}$ ».\n\n---\n\n## Étape 2 — Puissance thermique\n\nLa puissance est un débit d'énergie :\n\n$$P_{\\text{th}} = \\dot{N} \\times E_{\\text{fiss}} = (2{,}0 \\times 10^{19})\\times (3{,}20 \\times 10^{-11})\\ \\mathrm{J\\,s^{-1}} = 6{,}4 \\times 10^{8}\\ \\mathrm{W}.$$\n\n$$\\boxed{P_{\\text{th}} \\approx 640\\ \\mathrm{MW\\ thermiques}.}$$\n\n**Vérification d'ordre de grandeur.** Le chapitre indique qu'un réacteur de $1\\ \\mathrm{GW_{th}}$ exige environ $3{,}3 \\times 10^{19}$ fissions/s. Ici, avec $2{,}0 \\times 10^{19}$ fissions/s (soit environ $60\\,\\%$ de ce débit), on s'attend à environ $60\\,\\%$ de $1\\ \\mathrm{GW}$, soit $600\\ \\mathrm{MW}$ : $640\\ \\mathrm{MW}$ est bien cohérent.\n\n---\n\n## Étape 3 — Énergie produite en vingt-quatre heures\n\n$$E_{\\text{jour}} = P_{\\text{th}} \\times \\Delta t = 6{,}4 \\times 10^{8} \\times 86\\,400\\ \\mathrm{J} = 5{,}53 \\times 10^{13}\\ \\mathrm{J}.$$\n\nEn unités de réseau : $\\displaystyle \\frac{5{,}53 \\times 10^{13}}{3{,}6 \\times 10^{12}} \\approx 15{,}4\\ \\mathrm{GWh_{th}}$.\n\n---\n\n## Étape 4 — Masse convertie en vingt-quatre heures\n\nC'est la masse au repos qui a réellement « changé de porte », obtenue par $E = mc^{2}$ :\n\n$$m_{\\text{conv}} = \\frac{E_{\\text{jour}}}{c^{2}} = \\frac{5{,}53 \\times 10^{13}}{8{,}99 \\times 10^{16}}\\ \\mathrm{kg} \\approx 6{,}15 \\times 10^{-4}\\ \\mathrm{kg}.$$\n\n$$\\boxed{m_{\\text{conv}} \\approx 0{,}61\\ \\mathrm{g}.}$$\n\n---\n\n## Étape 5 — Masse d'uranium 235 fissionnée sur la même journée\n\nPuisque l'hypothèse est ici $200\\ \\mathrm{MeV}$ par fission (neutrinos non déduits), il faut utiliser l'énergie massique correspondante, $e_{200} = 8{,}2 \\times 10^{13}\\ \\mathrm{J\\,kg^{-1}}$, et **non** $7{,}8 \\times 10^{13}\\ \\mathrm{J\\,kg^{-1}}$ qui correspond à $190\\ \\mathrm{MeV}$ déposés.\n\n$$m_{\\text{U}} = \\frac{E_{\\text{jour}}}{e_{200}} = \\frac{5{,}53 \\times 10^{13}}{8{,}2 \\times 10^{13}}\\ \\mathrm{kg} \\approx 0{,}674\\ \\mathrm{kg}.$$\n\n$$\\boxed{m_{\\text{U}} \\approx 0{,}67\\ \\mathrm{kg\\ d'U\\text{-}235\\ fissionn\\acute{e}s\\ en\\ 24\\ h}.}$$\n\n---\n\n## Étape 6 — Contrôle croisé (fermeture du bilan)\n\nLa fraction de masse convertie à $200\\ \\mathrm{MeV}$ par fission d'un noyau d'environ $219\\,000\\ \\mathrm{MeV}/c^{2}$ vaut :\n\n$$f = \\frac{200}{219\\,000} \\approx 9{,}13 \\times 10^{-4}.$$\n\nOn vérifie :\n\n$$m_{\\text{U}} \\times f = 0{,}674\\ \\mathrm{kg} \\times 9{,}13 \\times 10^{-4} \\approx 6{,}15 \\times 10^{-4}\\ \\mathrm{kg} = 0{,}61\\ \\mathrm{g},$$\n\nce qui retombe exactement sur la masse convertie de l'étape 4. **Le bilan se ferme** : deux routes de calcul indépendantes donnent le même résultat, c'est le critère comptable du chapitre.\n\n---\n\n## Résultat final synthétique\n\n| Grandeur | Valeur |\n|---|---|\n| Puissance thermique | $640\\ \\mathrm{MW_{th}}$ |\n| Énergie sur 24 h | $5{,}5 \\times 10^{13}\\ \\mathrm{J} \\approx 15{,}4\\ \\mathrm{GWh_{th}}$ |\n| Masse convertie (défaut) | $\\approx 0{,}61\\ \\mathrm{g}$ |\n| Masse d'U-235 fissionnée | $\\approx 0{,}67\\ \\mathrm{kg}$ |\n\n**Remarque de méthode.** On retient bien la distinction : le *kilogramme* est du côté du combustible fissionné, le *gramme* du côté de la masse convertie. Confondre les deux (piège n°6 du chapitre) introduirait une erreur d'un facteur mille.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2.0e19*3.20e-11",
+     "valeur": "6.4e8",
+     "ok": true,
+     "calcule": "6.4e+08"
+    },
+    {
+     "expression": "6.4e8*86400",
+     "valeur": "5.53e13",
+     "ok": true,
+     "calcule": "5.5296e+13"
+    },
+    {
+     "expression": "5.53e13/8.99e16",
+     "valeur": "6.15e-4",
+     "ok": true,
+     "calcule": "0.000615128"
+    },
+    {
+     "expression": "5.53e13/8.2e13",
+     "valeur": "0.674",
+     "ok": true,
+     "calcule": "0.67439"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Ordre de grandeur de la masse convertie",
+   "corrige": "## Données et hypothèses\n\n- Besoin thermique saisonnier : $E_{\\text{th}} = 10\\ \\mathrm{GWh}$.\n- Conversion : $1\\ \\mathrm{GWh} = 3{,}6 \\times 10^{12}\\ \\mathrm{J}$, donc $10\\ \\mathrm{GWh} = 3{,}6 \\times 10^{13}\\ \\mathrm{J}$.\n- Taux de change : $c^{2} = 8{,}99 \\times 10^{16}\\ \\mathrm{J\\,kg^{-1}}$.\n- Énergie massique de l'U-235 (chaleur déposée, $190\\ \\mathrm{MeV}$) : $e_{190} = 7{,}8 \\times 10^{13}\\ \\mathrm{J\\,kg^{-1}}$.\n- Rendement thermique de conversion chaleur → électricité : $\\eta = 1/3$.\n\nOn traite successivement les deux cas demandés.\n\n---\n\n# Partie A — $10\\ \\mathrm{GWh}$ de **chaleur**\n\n### A.1 — Masse de matière convertie\n\nLa masse convertie ne dépend que de l'énergie totale, via $E = mc^{2}$, et non du type de réaction :\n\n$$m_{\\text{conv}} = \\frac{E_{\\text{th}}}{c^{2}} = \\frac{3{,}6 \\times 10^{13}}{8{,}99 \\times 10^{16}}\\ \\mathrm{kg} \\approx 4{,}00 \\times 10^{-4}\\ \\mathrm{kg}.$$\n\n$$\\boxed{m_{\\text{conv}} \\approx 0{,}40\\ \\mathrm{g}.}$$\n\n### A.2 — Masse d'U-235 fissionnée\n\nOn divise l'énergie demandée par l'énergie massique du combustible (chaleur déposée, $190\\ \\mathrm{MeV}$) :\n\n$$m_{\\text{U}} = \\frac{E_{\\text{th}}}{e_{190}} = \\frac{3{,}6 \\times 10^{13}}{7{,}8 \\times 10^{13}}\\ \\mathrm{kg} \\approx 0{,}462\\ \\mathrm{kg}.$$\n\n$$\\boxed{m_{\\text{U}} \\approx 0{,}46\\ \\mathrm{kg}.}$$\n\n### A.3 — Contrôle de cohérence\n\nLa fraction convertie en fission (chaleur déposée) vaut $f = 8{,}7 \\times 10^{-4}$. On vérifie :\n\n$$0{,}462\\ \\mathrm{kg} \\times 8{,}7 \\times 10^{-4} \\approx 4{,}02 \\times 10^{-4}\\ \\mathrm{kg} = 0{,}40\\ \\mathrm{g}.$$\n\nLe bilan se ferme.\n\n---\n\n# Partie B — $10\\ \\mathrm{GWh}$ d'**électricité**\n\n### B.1 — Chaleur qu'il faut produire en amont de la turbine\n\nLe rendement thermique lie chaleur fournie $Q$ et travail électrique $W$ par $W = \\eta\\,Q$, donc :\n\n$$Q = \\frac{W}{\\eta} = \\frac{10\\ \\mathrm{GWh}}{1/3} = 30\\ \\mathrm{GWh}.$$\n\nEn joules : $30 \\times 3{,}6 \\times 10^{12} = 1{,}08 \\times 10^{14}\\ \\mathrm{J}$.\n\n> **Point pédagogique clé.** C'est ici que se joue la différence entre « énergie électrique » et « énergie thermique ». La multiplication par trois n'est pas un artifice : elle traduit la contrainte thermodynamique (plafond de Carnot + pertes de la turbine) rappelée dans le chapitre : « environ deux tiers de la chaleur restent sous forme de chaleur ».\n\n### B.2 — Masse convertie\n\n$$m_{\\text{conv}} = \\frac{Q}{c^{2}} = \\frac{1{,}08 \\times 10^{14}}{8{,}99 \\times 10^{16}}\\ \\mathrm{kg} \\approx 1{,}20 \\times 10^{-3}\\ \\mathrm{kg}.$$\n\n$$\\boxed{m_{\\text{conv}} \\approx 1{,}2\\ \\mathrm{g}.}$$\n\n### B.3 — Masse d'U-235 fissionnée\n\n$$m_{\\text{U}} = \\frac{Q}{e_{190}} = \\frac{1{,}08 \\times 10^{14}}{7{,}8 \\times 10^{13}}\\ \\mathrm{kg} \\approx 1{,}38\\ \\mathrm{kg}.$$\n\n$$\\boxed{m_{\\text{U}} \\approx 1{,}4\\ \\mathrm{kg}.}$$\n\n### B.4 — Contrôle\n\n$$1{,}38\\ \\mathrm{kg} \\times 8{,}7 \\times 10^{-4} \\approx 1{,}20 \\times 10^{-3}\\ \\mathrm{kg} = 1{,}2\\ \\mathrm{g}. \\quad \\checkmark$$\n\n---\n\n## Résultat final synthétique\n\n| Cas | Chaleur à produire | Masse convertie | U-235 fissionné |\n|---|---|---|---|\n| $10\\ \\mathrm{GWh_{th}}$ | $10\\ \\mathrm{GWh}$ | $0{,}40\\ \\mathrm{g}$ | $0{,}46\\ \\mathrm{kg}$ |\n| $10\\ \\mathrm{GWh_{e}}$ ($\\eta = 1/3$) | $30\\ \\mathrm{GWh}$ | $1{,}2\\ \\mathrm{g}$ | $1{,}4\\ \\mathrm{kg}$ |\n\n**Leçon de l'exercice.** Passer d'un besoin thermique à un besoin électrique multiplie les quantités de combustible et de défaut de masse par $1/\\eta \\approx 3$. Ce facteur trois est **le rendement**, pas une fantaisie d'arrondi : c'est la traduction chiffrée du piège n°2 du chapitre (« passer du mégawattheure thermique au mégawattheure électrique sans multiplier par le rendement »).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "10*3.6e12/8.99e16",
+     "valeur": "4.00e-4",
+     "ok": true,
+     "calcule": "0.000400445"
+    },
+    {
+     "expression": "10*3.6e12/7.8e13",
+     "valeur": "0.462",
+     "ok": true,
+     "calcule": "0.461538"
+    },
+    {
+     "expression": "30*3.6e12/8.99e16",
+     "valeur": "1.20e-3",
+     "ok": true,
+     "calcule": "0.00120133"
+    },
+    {
+     "expression": "30*3.6e12/7.8e13",
+     "valeur": "1.38",
+     "ok": true,
+     "calcule": "1.38462"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Le mot « énergie » et ses déguisements.",
+   "corrige": "**Corrigé détaillé.**\n\nLe texte proposé contient plusieurs glissements sémantiques autour du mot « énergie » et des confusions entre les grandeurs (masse, énergie, puissance). Voici l'analyse des quatre erreurs principales, en cohérence avec les « pièges » identifiés dans le chapitre :\n\n1. **« L'énergie du noyau est colossale : un kilogramme représenterait vingt-cinq gigawattheures. »** \n   Ici, le texte confond la masse de combustible et la masse convertie, et se trompe d'ordre de grandeur pour cette dernière. D'après le chapitre, **un gramme** de masse intégralement convertie ($E=mc^2$) équivaut à $25 \\mathrm{GWh}$. Par conséquent, **un kilogramme** de masse convertie équivaut à $25 \\mathrm{TWh}$ (térawattheures), et non $25 \\mathrm{GWh}$ (erreur d'un facteur $1000$). Si l'auteur pensait à un kilogramme de *combustible* (uranium 235), celui-ci libère environ $22 \\mathrm{GWh}$ de chaleur déposée : le chiffre de $25 \\mathrm{GWh}$ est alors à peu près correct pour le combustible (facteur $\\approx 1,1$), mais la formulation reste ambiguë et reproduit une erreur d'unité sur la masse convertie (Piège n°1).\n\n2. **« Notre réacteur fournit une énergie d'un gigawatt en régime stable »** \n   Le gigawatt ($\\mathrm{GW}$) est une **puissance** (un débit d'énergie), et non une énergie. L'énergie produite pendant une heure à ce régime serait d'un gigawattheure ($\\mathrm{GWh}$). Confondre le débit et le solde est une erreur classique de comptabilité (Piège n°3).\n\n3. **« et cette énergie électrique alimente le réseau »** \n   Le texte passe silencieusement de la puissance thermique à la puissance électrique. La chaleur déposée dans le cœur ne devient pas intégralement de l'électricité : elle doit subir une conversion thermodynamique dont le rendement est d'environ un tiers (le reste étant rejeté à la source froide). Annoncer l'électricité sans mentionner ce rendement est un saut conceptuel injustifié (Piège n°2 et rappel du chapitre 4 sur le plafond de Carnot).\n\n4. **« une partie de l'énergie s'échappe avec les neutrinos, et que l'énergie restante doit encore passer par la turbine. »** \n   Le premier mot « énergie » désigne l'énergie totale *libérée* par la réaction nucléaire (environ $200 \\mathrm{MeV}$ par fission), dont les $\\approx 10 \\mathrm{MeV}$ des antineutrinos s'échappent sans chauffer le cœur. Le second mot « énergie » désigne la **chaleur déposée** (environ $190 \\mathrm{MeV}$), qui est une énergie thermique. Cette chaleur devra en effet passer par la turbine pour être transformée en travail mécanique, puis en électricité, avec les pertes associées (Piège n°4 et n°5).\n\n**Exemple de reformulation rigoureuse :**\n> « L'équivalence masse-énergie est colossale : un gramme de masse convertie représente vingt-cinq gigawattheures (soit vingt-cinq térawattheures pour un kilogramme). Notre réacteur fissionne environ un kilogramme d'uranium 235 par jour pour délivrer une *puissance thermique* d'un gigawatt. Après déduction de l'énergie emportée par les antineutrinos, la chaleur déposée est convertie en électricité avec un rendement d'environ un tiers, pour finalement alimenter le réseau. »\n\n**Critères d'une bonne réponse :**\n- Identifier explicitement la confusion entre masse convertie ($1 \\mathrm{g} \\to 25 \\mathrm{GWh}$) et masse de combustible ($1 \\mathrm{kg} \\to \\approx 22 \\mathrm{GWh}$).\n- Corriger l'erreur d'unité sur la masse convertie ($1 \\mathrm{kg} \\to 25 \\mathrm{TWh}$, et non $\\mathrm{GWh}$).\n- Distinguer puissance ($\\mathrm{GW}$) et énergie ($\\mathrm{GWh}$).\n- Mentionner le rendement thermodynamique (environ $1/3$) lors du passage du thermique à l'électrique.\n- Distinguer l'énergie nucléaire libérée ($200 \\mathrm{MeV}$), la chaleur déposée ($190 \\mathrm{MeV}$) et le travail électrique.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "8.99e13/3.6e12",
+     "valeur": "24.97 ≈ 25 GWh (1 g converti)",
+     "ok": null
+    },
+    {
+     "expression": "8.99e16/3.6e15",
+     "valeur": "24.97 ≈ 25 TWh (1 kg converti)",
+     "ok": null
+    },
+    {
+     "expression": "7.8e13/3.6e12",
+     "valeur": "21.67 ≈ 22 GWh (1 kg U-235)",
+     "ok": null
+    },
+    {
+     "expression": "1e9*86400/7.8e13",
+     "valeur": "1.11 ≈ 1 kg/jour",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

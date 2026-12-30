@@ -1,0 +1,81 @@
+{
+ "retouches": [
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "Nous attribuerons ce résultat majeur à ses découvreurs (CONNU, Church et Rosser 1936), tout en délimitant",
+   "texte": "Nous attribuerons ce résultat majeur à ses découvreurs, Church et Rosser (1936), tout en délimitant",
+   "justification": "Uniformisation du format des mentions historiques en « Auteur (année) » dans le corps du texte."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "L'idée, que l'on doit à Tait et Martin-Löf (et magistralement exposée par Barendregt 1984 et Hindley et Seldin 2008), est d'autoriser",
+   "texte": "L'idée, que l'on doit à Tait et Martin-Löf (et magistralement exposée par Barendregt (1984) et Hindley et Seldin (2008)), est d'autoriser",
+   "justification": "Uniformisation du format des mentions historiques en « Auteur (année) »."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "Cette définition capture l'idée de « réduire autant de redexes que l'on veut, en une seule étape globale ». Pour prouver que $\\Rightarrow$ possède la propriété du diamant, nous avons d'abord besoin d'un lemme technique crucial concernant la substitution.",
+   "texte": "Cette définition capture l'intuition de « réduire autant de redexes que l'on veut, en une seule étape globale ». Afin de faire le pont entre cette intuition et la preuve formelle que $\\Rightarrow$ possède la propriété du diamant, nous établissons d'abord un lemme technique crucial concernant la substitution.",
+   "justification": "Harmonisation de la transition pour éviter la rupture de registre entre l'intuition et l'énoncé formel."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "ce qui reste OUVERT ou relève de l'étude des ressources (Lamping 1990 ; Accattoli et Dal Lago 2016).",
+   "texte": "ce qui reste OUVERT ou relève de l'étude des ressources, comme l'ont exploré Lamping (1990) ainsi qu'Accattoli et Dal Lago (2016).",
+   "justification": "Uniformisation du format des mentions historiques et intégration fluide dans la phrase."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "**Théorème de Church-Rosser (CONNU, Church et Rosser 1936).** *La relation",
+   "texte": "**Théorème de Church-Rosser (Church et Rosser (1936)).** *La relation",
+   "justification": "Uniformisation du format de la mention historique dans l'énoncé du théorème."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "a été prouvé pour la première fois par Church et Rosser en 1936. C'est ce théorème",
+   "texte": "a été prouvé pour la première fois par Church et Rosser (1936). C'est ce théorème",
+   "justification": "Uniformisation du format de la mention historique."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "Par le théorème de Church-Rosser (CONNU, Church et Rosser 1936), l'égalité bêta implique",
+   "texte": "Par le théorème de Church-Rosser (Church et Rosser (1936)), l'égalité bêta implique",
+   "justification": "Uniformisation du format de la mention historique dans les corrigés."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "Grâce au théorème de Church-Rosser (CONNU, Church et Rosser 1936), nous savons que",
+   "texte": "Grâce au théorème de Church-Rosser (Church et Rosser (1936)), nous savons que",
+   "justification": "Uniformisation du format de la mention historique dans la synthèse."
+  },
+  {
+   "id": "R1.9",
+   "type": "remplacer",
+   "ancre": "Chaque traduction conserve la puissance de calcul (Church 1936 ; Turing 1937), mais déplace le coût.",
+   "texte": "Chaque traduction conserve la puissance de calcul, établie par Church (1936) et Turing (1937), mais déplace le coût.",
+   "justification": "Uniformisation du format des mentions historiques et fluidification de la phrase."
+  },
+  {
+   "id": "R16.4",
+   "type": "inserer_apres",
+   "ancre": "**Exercice 5 : Pouvoir de la réduction parallèle (PROUVÉ)**\nMontrez que la réduction parallèle $\\Rightarrow$ peut faire en un seul pas ce que $\\twoheadrightarrow_\\beta$ fait en plusieurs pas. Plus précisément, prouvez que si $M \\Rightarrow M'$, alors le nombre de pas bêta séquentiels ($\\to_\\beta$) nécessaires pour aller de $M$ à $M'$ est borné. Donnez une borne supérieure explicite en fonction de la taille du terme $M$ ou du nombre de ses redexes initiaux. (Statut de la borne : PROUVÉ).",
+   "texte": "\n\n**Exercice 6 : Chemins distincts et diagramme de rejoint**\nExhibez deux chemins de réduction distincts pour le terme $M = (\\lambda x. x\\, x) ((\\lambda y. y) z)$ et vérifiez la confluence en construisant le diagramme de rejoint.\n*Indication de correction :* La réduction externe donne $((\\lambda y. y) z) ((\\lambda y. y) z)$ qui rejoint $z\\, z$ en deux pas, tandis que la réduction interne donne $(\\lambda x. x\\, x) z$ qui rejoint $z\\, z$ en un pas.\n\n**Exercice 7 : Absence de forme normale**\nMontrez que le terme $M' = (\\lambda x. x\\, x) (\\lambda x. x\\, x) \\, z$ n'a pas de forme normale.\n*Indication de correction :* Le sous-terme $\\Omega = (\\lambda x. x\\, x) (\\lambda x. x\\, x)$ se réduit à lui-même indéfiniment, créant une boucle infinie qui empêche toute atteinte d'une forme normale.",
+   "justification": "Ajout des deux exercices demandés pour le chapitre 4 avec leurs indications de correction, conformément à la consigne R16.4."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.4",
+   "raison": "La consigne demande également d'ajouter deux exercices en fin de chapitre 9, mais seul le texte du chapitre 4 a été fourni. Cette partie de la consigne ne peut donc pas être appliquée ici."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

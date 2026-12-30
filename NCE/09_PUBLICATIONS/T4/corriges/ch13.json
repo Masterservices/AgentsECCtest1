@@ -1,0 +1,202 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "L'automate de parité",
+   "corrige": "## Objectif\n\nConstruire un réseau récurrent à seuil (états dans $\\{0,1\\}$, mise à jour synchronisée) qui maintient la parité du nombre de $1$ lus depuis le début de la séquence. L'alphabet est $\\Sigma = \\{0,1\\}$, avec un unique neurone d'entrée $e(t) \\in \\{0,1\\}$. On impose deux neurones d'état $S_0$ (parité paire) et $S_1$ (parité impaire), avec l'invariant $S_0(t)+S_1(t)=1$.\n\n## 1. État initial\n\nAvant toute lecture, zéro symbole a été lu, et $0$ est pair. On pose donc :\n$$S_0(0) = 1, \\qquad S_1(0) = 0.$$\n\n## 2. Logique de transition\n\nÀ l'instant $t+1$, la parité est paire si et seulement si :\n- soit la parité était paire à l'instant $t$ **et** le symbole lu est $0$ (on reste pair),\n- soit la parité était impaire à l'instant $t$ **et** le symbole lu est $1$ (impair + $1$ → pair).\n\nAutrement dit :\n$$S_0(t+1) = \\bigl(S_0(t) \\land \\neg e(t)\\bigr) \\;\\lor\\; \\bigl(S_1(t) \\land e(t)\\bigr).$$\n\nPar symétrie :\n$$S_1(t+1) = \\bigl(S_0(t) \\land e(t)\\bigr) \\;\\lor\\; \\bigl(S_1(t) \\land \\neg e(t)\\bigr).$$\n\nComme un seul neurone à seuil ne peut pas calculer un XOR (limite classique rappelée dans le chapitre à propos du perceptron simple), on introduit **quatre neurones cachés** $H_1, H_2, H_3, H_4$, chacun calculant une conjonction, puis deux portes OU pour agréger.\n\n## 3. Construction des neurones cachés (portes ET)\n\nOn rappelle la règle : $x(t+1)=1$ ssi la somme pondérée $\\ge \\theta$. Les variables sont dans $\\{0,1\\}$.\n\n| Neurone | Fonction calculée | Poids depuis $S_0$ | Poids depuis $S_1$ | Poids depuis $e$ | Seuil $\\theta$ |\n|:-------:|:-----------------:|:------------------:|:------------------:|:----------------:|:--------------:|\n| $H_1$ | $S_0 \\land \\neg e$ | $+1$ | $0$ | $-1$ | $1$ |\n| $H_2$ | $S_1 \\land e$ | $0$ | $+1$ | $+1$ | $2$ |\n| $H_3$ | $S_0 \\land e$ | $+1$ | $0$ | $+1$ | $2$ |\n| $H_4$ | $S_1 \\land \\neg e$ | $0$ | $+1$ | $-1$ | $1$ |\n\n**Vérification de $H_1$ (les trois autres sont analogues) :**\n- $S_0=1, e=0$ : somme $= +1\\cdot 1 + (-1)\\cdot 0 = 1 \\ge 1 \\Rightarrow H_1=1$. ✓\n- $S_0=1, e=1$ : somme $= +1 - 1 = 0 < 1 \\Rightarrow H_1=0$. ✓\n- $S_0=0, e=0$ : somme $= 0 < 1 \\Rightarrow H_1=0$. ✓\n- $S_0=0, e=1$ : somme $= -1 < 1 \\Rightarrow H_1=0$. ✓\n\n## 4. Construction des neurones d'état (portes OU)\n\n| Neurone | Poids depuis $H_1$ | Poids depuis $H_2$ | Poids depuis $H_3$ | Poids depuis $H_4$ | Seuil $\\theta$ |\n|:-------:|:------------------:|:------------------:|:------------------:|:------------------:|:--------------:|\n| $S_0(t+1)$ | $+1$ | $+1$ | $0$ | $0$ | $1$ |\n| $S_1(t+1)$ | $0$ | $0$ | $+1$ | $+1$ | $1$ |\n\nUn OU binaire à seuil s'obtient avec des poids $+1$ et un seuil $1$ : la somme atteint $1$ dès qu'au moins une entrée vaut $1$, et vaut $0$ sinon.\n\n## 5. Matrice des poids récurrents\n\nLes poids récurrents relient les neurones d'état à l'instant $t$ aux neurones (cachés et d'état) à l'instant $t+1$. En rangeant les neurones dans l'ordre $(S_0, S_1, H_1, H_2, H_3, H_4)$ et en notant $W_{ab}$ le poids de $a(t)$ vers $b(t+1)$, la matrice $W \\in \\mathbb{Z}^{6\\times 6}$ (ligne = source à l'instant $t$, colonne = cible à l'instant $t+1$) est :\n\n$$\nW = \\begin{pmatrix}\n0 & 0 & +1 & 0 & +1 & 0 \\\\\n0 & 0 & 0 & +1 & 0 & +1 \\\\\n0 & 0 & 0 & 0 & 0 & 0 \\\\\n+1 & 0 & 0 & 0 & 0 & 0 \\\\\n0 & +1 & 0 & 0 & 0 & 0 \\\\\n0 & 0 & 0 & 0 & 0 & 0\n\\end{pmatrix}\n$$\n\n(Les lignes $H_i$ sont nulles car les neurones cachés ne sont pas réinjectés : ils sont recalculés à chaque pas à partir des $S$.)\n\nOn lit plus lisiblement les **8 poids récurrents non nuls** :\n- $S_0(t) \\to H_1(t+1) : +1$, $\\quad S_0(t) \\to H_3(t+1) : +1$\n- $S_1(t) \\to H_2(t+1) : +1$, $\\quad S_1(t) \\to H_4(t+1) : +1$\n- $H_1(t+1) \\to S_0(t+1) : +1$, $\\quad H_2(t+1) \\to S_0(t+1) : +1$\n- $H_3(t+1) \\to S_1(t+1) : +1$, $\\quad H_4(t+1) \\to S_1(t+1) : +1$\n\n## 6. Poids d'entrée et seuils\n\n**Poids d'entrée** (depuis $e(t)$ vers les neurones cachés) — **4 poids non nuls** :\n$$u_{H_1, e} = -1, \\quad u_{H_2, e} = +1, \\quad u_{H_3, e} = +1, \\quad u_{H_4, e} = -1.$$\n\n**Seuils** — $6$ valeurs :\n$$\\theta_{H_1}=1,\\; \\theta_{H_2}=2,\\; \\theta_{H_3}=2,\\; \\theta_{H_4}=1,\\; \\theta_{S_0}=1,\\; \\theta_{S_1}=1.$$\n\n## 7. Valeur absolue minimale\n\nTous les poids appartiennent à $\\{-1, 0, +1\\}$ sauf les seuils $\\theta_{H_2}=\\theta_{H_3}=2$ (qui ne sont pas des poids). La **valeur absolue maximale des poids** (récurrents et d'entrée) est donc :\n$$\\max |w| = 1.$$\n\nOn ne peut pas faire mieux : un ET logique binaire à seuil sur entrées $\\{0,1\\}$ exige que la somme des deux poids actifs soit $\\ge \\theta$ et que chaque poids isolé soit $<\\theta$, ce qui impose $|w|\\ge 1$ pour des entiers. Notre construction est donc optimale en valeur absolue.\n\n## 8. Vérification sur un mot\n\nPrenons le mot $110$ lu aux instants $t=1,2,3$.\n\n| $t$ | $e(t)$ | $S_0(t)$ | $S_1(t)$ | $H_1$ | $H_2$ | $H_3$ | $H_4$ | $S_0(t{+}1)$ | $S_1(t{+}1)$ | Parité lue |\n|:---:|:------:|:--------:|:--------:|:-----:|:-----:|:-----:|:-----:|:------------:|:------------:|:----------:|\n| 0 | — | 1 | 0 | — | — | — | — | — | — | 0 (paire) |\n| 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 1 (impaire) |\n| 2 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 2 (paire) |\n| 3 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 2 (paire) |\n\nÀ $t=3$, deux $1$ ont été lus : $S_0=1$ (pair). Le réseau fonctionne comme attendu.",
+   "valide": false,
+   "erreurs": "La logique de transition, les tables des H_i et des S_j, les seuils, la vérification du mot 110 et l'optimalité max|w|=1 sont justes, mais la matrice W est erronée et incohérente avec le texte : (a) la note « les lignes H_i sont nulles » contredit les lignes 4 et 5 qui portent +1 (H2→S0, H3→S1) ; (b) les lignes 3 et 6 (H1, H4) sont nulles alors que la liste des poids annonce H1→S0 : +1 et H4→S1 : +1. La matrice affiche donc 6 poids non nuls au lieu des 8 annoncés. Il faut corriger la ligne 3 en ( +1,0,0,0,0,0 ) et la ligne 6 en ( 0,+1,0,0,0,0 ), ou bien, si W ne relie que t→t+1, mettre toutes les lignes H à zéro et sortir les 4 connexions H→S du matrice (couples intra-étape, couche 2).",
+   "controles": [
+    {
+     "expression": "1*1+(-1)*0",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "1*1+1*1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "4+4",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "1+1+0",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Énergie et asymétrie",
+   "corrige": "### Corrigé détaillé\n\n**1. Décroissance de l'énergie et cas $h_k = 0$**\nLa variation d'énergie lors de la mise à jour du neurone $k$ est $\\Delta E = - h_k \\Delta x_k$, où $h_k = \\sum_{j \\neq k} w_{kj} x_j$ est le champ local.\n- Si $h_k \\neq 0$, le neurone prend l'état $x_k^{\\text{nouveau}} = \\text{sgn}(h_k)$. S'il change d'état, $\\Delta x_k$ a le même signe que $h_k$, donc $h_k \\Delta x_k > 0$ et $\\Delta E < 0$.\n- **Cas $h_k = 0$** : Le champ local est nul. Par convention (et nécessité physique pour éviter des basculements aléatoires infinis), on convient que le neurone ne change pas d'état. Ainsi, $\\Delta x_k = 0$, ce qui donne $\\Delta E = 0$. L'énergie ne décroît pas strictement, mais elle reste constante. La propriété fondamentale $\\Delta E \\le 0$ est maintenue.\n\n**2. Contre-exemple avec 3 neurones et cycle limite**\nConsidérons 3 neurones avec les poids asymétriques $w_{12} = 1$ et $w_{21} = -1$ (tous les autres poids, y compris $w_{13}, w_{31}, w_{23}, w_{32}$, sont nuls).\nPartons de l'état initial $(x_1, x_2, x_3) = (1, 1, 1)$ et appliquons une dynamique asynchrone en mettant à jour $x_1$ puis $x_2$ de façon alternée ($x_3$ reste constant car $h_3 = 0$) :\n- **Micro-pas 1** : Mise à jour de $x_1$. $h_1 = w_{12}x_2 = (1)(1) = 1 \\implies x_1 = 1$. État : $(1, 1, 1)$.\n- **Micro-pas 2** : Mise à jour de $x_2$. $h_2 = w_{21}x_1 = (-1)(1) = -1 \\implies x_2 = -1$. État : $(1, -1, 1)$.\n- **Micro-pas 3** : Mise à jour de $x_1$. $h_1 = (1)(-1) = -1 \\implies x_1 = -1$. État : $(-1, -1, 1)$.\n- **Micro-pas 4** : Mise à jour de $x_2$. $h_2 = (-1)(-1) = 1 \\implies x_2 = 1$. État : $(-1, 1, 1)$.\n- **Micro-pas 5** : Mise à jour de $x_1$. $h_1 = (1)(1) = 1 \\implies x_1 = 1$. Retour à l'état $(1, 1, 1)$.\n\n**Conclusion** : Le réseau est piégé dans un cycle limite de longueur 4. Si l'on calcule la fonction d'énergie $E = -\\frac{1}{2}(w_{12}x_1x_2 + w_{21}x_2x_1) = -\\frac{1}{2}(1 - 1)x_1x_2 = 0$, on constate qu'elle reste bloquée à $0$ et ne décroît jamais vers un minimum. L'asymétrie brise la fonction de Lyapunov et interdit la convergence.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1*1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "-1*1",
+     "valeur": "-1",
+     "ok": true,
+     "calcule": "-1"
+    },
+    {
+     "expression": "-1*(-1)",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "-0.5*(1-1)",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Déroulement et comptabilité",
+   "corrige": "## Objectif\n\nDérouler le réseau de parité de l'exercice 1 sur $T=5$ pas de temps et tenir la comptabilité des ressources (taille, profondeur, largeur, nombre de paramètres), avec et sans partage des poids.\n\n## 1. Rappel de la structure par pas de temps\n\nLe réseau de l'exercice 1 comprend, **à chaque pas de temps** :\n- $1$ neurone d'entrée $e$,\n- $4$ neurones cachés $H_1, H_2, H_3, H_4$ (portes ET),\n- $2$ neurones d'état $S_0, S_1$ (portes OU).\n\nSoit $1 + 4 + 2 = 7$ neurones par tranche temporelle.\n\nChaque pas de temps comporte **deux couches** combinatoires :\n- couche 1 : calcul des $H_i$ à partir des $S(t)$ et de $e(t)$,\n- couche 2 : calcul des $S(t{+}1)$ à partir des $H_i$.\n\n## 2. Déroulement sur $T=5$\n\nOn crée $5$ copies du réseau, indexées par $t \\in \\{1,2,3,4,5\\}$. Les connexions récurrentes $S(t) \\to H(t{+}1)$ deviennent des connexions acycliques entre la couche d'état de la tranche $t$ et la couche cachée de la tranche $t{+}1$. L'entrée $e(t)$ est connectée à la tranche $t$.\n\n### Taille totale\n$$\\text{Taille} = 7 \\times 5 = 35 \\text{ neurones}.$$\n\n### Profondeur du circuit acyclique\nChaque pas de temps ajoute $2$ couches. Sur $T=5$ pas :\n$$\\text{Profondeur} = 2 \\times 5 = 10 \\text{ couches}.$$\n\n### Largeur maximale\nLa largeur est le nombre maximal de neurones dans une tranche, soit :\n$$\\text{Largeur} = 7.$$\n\n## 3. Comptage des paramètres\n\n### Paramètres par pas de temps (dans le réseau récurrent)\n\nOn distingue les **poids** (coefficients multiplicateurs sur les arêtes) et les **seuils** (un par neurone à seuil).\n\n**Poids non nuls, par pas :**\n- Poids récurrents $S \\to H$ : $4$ (un par neurone caché, depuis l'état pertinent).\n- Poids récurrents $H \\to S$ : $4$ (deux par neurone d'état, depuis ses deux $H$ entrants).\n- Poids d'entrée $e \\to H$ : $4$ (un par neurone caché).\n- Total des poids non nuls : $4 + 4 + 4 = 12$.\n\n**Seuils, par pas :**\n- $4$ seuils pour les $H_i$ ($\\theta_{H_1}=1, \\theta_{H_2}=2, \\theta_{H_3}=2, \\theta_{H_4}=1$).\n- $2$ seuils pour les $S_j$ ($\\theta_{S_0}=1, \\theta_{S_1}=1$).\n- Le neurone d'entrée $e$ n'est pas un neurone à seuil (il reçoit l'entrée externe), il n'a pas de seuil.\n- Total des seuils : $6$.\n\n**Total de paramètres par pas :**\n$$12 \\text{ (poids)} + 6 \\text{ (seuils)} = 18 \\text{ paramètres}.$$\n\n### Sans partage des poids\n\nSi le circuit déroulé est vu comme un circuit acyclique standard où chaque porte est une entité physique distincte, chaque tranche possède ses propres paramètres. Sur $T=5$ :\n$$\\boxed{\\text{Paramètres indépendants (sans partage)} = 18 \\times 5 = 90.}$$\n\nDont $12 \\times 5 = 60$ poids et $6 \\times 5 = 30$ seuils.\n\n### Avec partage des poids\n\nSi la contrainte de partage est conservée (les mêmes poids et seuils sont réutilisés d'un pas à l'autre, comme dans le réseau récurrent d'origine), le nombre de paramètres indépendants ne dépend plus de $T$ :\n$$\\boxed{\\text{Paramètres indépendants (avec partage)} = 18.}$$\n\nDont $12$ poids et $6$ seuils.\n\n### Facteur de compression\nLe partage divise le nombre de paramètres par $T=5$ :\n$$\\frac{90}{18} = 5 = T.$$\n\nC'est exactement la colonne *partage* du registre à sept colonnes du chapitre : la boucle permet de traiter des séquences de longueur arbitraire sans augmenter le nombre de paramètres à stocker ni à apprendre. Rompre ce partage (par exemple en entraînant le circuit déroulé sans contrainte d'égalité entre les copies) détruirait la capacité de généralisation temporelle du réseau.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "7*5",
+     "valeur": "35",
+     "ok": true,
+     "calcule": "35"
+    },
+    {
+     "expression": "2*5",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "4+4+4+6",
+     "valeur": "18",
+     "ok": true,
+     "calcule": "18"
+    },
+    {
+     "expression": "18*5",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Statuts et hypothèses",
+   "corrige": "## Principe de l'exercice\n\nChaque énoncé doit recevoir **un seul** statut parmi **PROUVÉ**, **CONNU**, **RÉFUTÉ**, **OUVERT**, en précisant les hypothèses qui rendent ce statut valide dans le cadre du registre à sept colonnes du chapitre (réseau récurrent à seuil, états dans $\\{0,1\\}$, mise à jour synchronisée pour l'automate, asynchrone pour Hopfield).\n\n---\n\n### Énoncé 1 — « Les réseaux récurrents à seuil peuvent tout calculer. »\n\n**Statut : RÉFUTÉ.**\n\n**Hypothèses et justification.**\nDans le modèle du chapitre, les neurones prennent des valeurs dans $\\{0,1\\}$ et les poids sont des constantes (entières, rationnelles ou réelles, peu importe). Un réseau de $s$ neurones binaires ne peut occuper à chaque instant que l'une des $2^s$ configurations d'état possibles. Comme la mise à jour est déterministe et que l'espace des états est fini, la machine est **strictement équivalente à un automate fini** : elle ne peut reconnaître que des langages réguliers.\n\nElle est donc incapable de calculer « tout » — par exemple, elle ne peut pas reconnaître le langage des mots bien parenthésés de profondeur arbitraire, ni compter sans borne. La limitation vient du caractère **binaire des états**, pas de la précision des poids : même avec des poids réels de précision arbitraire, un état sur $s$ bits ne code que $s$ bits d'information.\n\n*Remarque.* Des résultats de Turing-complétude existent dans la littérature (Siegelmann et Sontag, 1995), mais ils s'appliquent à des réseaux à **activations réelles** (état dans $[0,1]$ continu), et non au modèle à seuil binaire $\\{0,1\\}$ défini au chapitre 13. Dans notre registre, l'énoncé est donc réfuté.\n\n---\n\n### Énoncé 2 — « Un réseau de neurones avec des boucles converge toujours vers un état stable. »\n\n**Statut : RÉFUTÉ.**\n\n**Hypothèses et justification.**\nLa convergence n'est garantie que sous les **trois** hypothèses cumulatives du théorème de Hopfield 1982 :\n1. symétrie des poids ($w_{ij}=w_{ji}$),\n2. absence d'auto-boucle ($w_{ii}=0$),\n3. mise à jour **asynchrone** (un seul neurone à la fois).\n\nDès que l'une de ces hypothèses tombe, la convergence peut être violée :\n- **Asymétrie** : l'exercice 2 du chapitre exhibe un cycle limite de longueur $4$ avec $w_{12}=+1, w_{21}=-1$.\n- **Dynamique synchrone**, même avec poids symétriques : des oscillations de période $2$ entre deux états sont possibles (la fonction d'énergie peut rester constante tout en changeant d'état à chaque pas).\n\nL'énoncé, formulé sans hypothèse, est donc faux.\n\n---\n\n### Énoncé 3 — « Le déroulement d'un réseau récurrent multiplie sa profondeur par le nombre de pas de temps. »\n\n**Statut : PROUVÉ.**\n\n**Hypothèses et justification.**\nC'est une conséquence directe de la définition topologique du déroulement donnée dans le chapitre (section « PROUVÉ — Déroulement : du temps vers l'espace »). Si chaque pas de temps du réseau récurrent a une profondeur combinatoire $d$ (par exemple $d=2$ pour la construction ET puis OU de l'automate), alors le circuit acyclique obtenu après déroulement sur $T$ pas a pour profondeur $d \\cdot T$, donc $O(T)$. Le temps séquentiel est traduit en profondeur spatiale. L'énoncé est démontré dans le chapitre.\n\n---\n\n### Énoncé 4 — « La capacité de stockage d'une mémoire associative de Hopfield est infinie si l'on utilise des poids réels de précision arbitraire. »\n\n**Statut : RÉFUTÉ.**\n\n**Hypothèses et justification.**\nUn réseau de Hopfield de $s$ neurones à états dans $\\{-1,+1\\}$ possède un espace d'états de taille $2^s$, **fini**. Un motif mémorisé comme attracteur est l'un de ces $2^s$ états (ou un sous-ensemble). Le nombre d'attracteurs (minima locaux de l'énergie) est donc borné supérieurement par $2^s$, **quelle que soit la précision des poids**.\n\nLa précision des poids (réelle, arbitraire) peut augmenter la finesse du paysage énergétique et le nombre de minima locaux effectivement réalisés par la règle de Hebb, mais elle ne peut pas faire dépasser la borne combinatoire $2^s$. En pratique, la capacité utile (motifs aléatoires avec bassin d'attraction viable) est même bien plus faible, de l'ordre de $0{,}138\\, s$ (valeur **CONNUE** par la physique statistique, rappelée dans le chapitre).\n\nL'énoncé est donc faux, et la capacité n'est jamais infinie pour un $s$ fixé.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2*2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "138/1000",
+     "valeur": "0.138",
+     "ok": true,
+     "calcule": "0.138"
+    },
+    {
+     "expression": "1+1+1",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "90/18",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "titre": "L'automate « se terminant par 01 »",
+   "corrige": "### Corrigé détaillé\n\n**1. Table des portes ET et OU**\nL'automate possède 3 états ($S_1, S_2, S_3$) et 2 symboles d'entrée ($E_0, E_1$). Nous construisons 6 portes ET ($H_{i,\\sigma}$) avec un seuil de $2$ et des poids de $+1$ depuis $S_i$ et $E_\\sigma$. Les portes OU ($S_j$) ont un seuil de $1$ et des poids de $+1$ depuis les portes ET entrantes.\n\n| Porte ET | Sources | Cible OU | Porte OU | Sources (ET) |\n|---|---|---|---|---|\n| $H_{1,0}$ | $S_1, E_0$ | $S_2$ | $S_1$ | $H_{1,1}, H_{3,1}$ |\n| $H_{1,1}$ | $S_1, E_1$ | $S_1$ | $S_2$ | $H_{1,0}, H_{2,0}, H_{3,0}$ |\n| $H_{2,0}$ | $S_2, E_0$ | $S_2$ | $S_3$ | $H_{2,1}$ |\n| $H_{2,1}$ | $S_2, E_1$ | $S_3$ | | |\n| $H_{3,0}$ | $S_3, E_0$ | $S_2$ | | |\n| $H_{3,1}$ | $S_3, E_1$ | $S_1$ | | |\n\n**2. Vérification sur le mot $0101$**\nÉtat initial : $S_1(0)=1, S_2(0)=0, S_3(0)=0$.\n- **$t=0$, entrée '0'** ($E_0=1, E_1=0$) : Seule $H_{1,0} = S_1 \\land E_0 = 1 \\land 1 = 1$. Les autres $H$ valent $0$. À $t=1$, $S_2$ reçoit $1$, donc $S_2(1)=1$. État : $(0, 1, 0)$.\n- **$t=1$, entrée '1'** ($E_0=0, E_1=1$) : Seule $H_{2,1} = S_2 \\land E_1 = 1 \\land 1 = 1$. À $t=2$, $S_3$ reçoit $1$, donc $S_3(2)=1$. État : $(0, 0, 1)$.\n- **$t=2$, entrée '0'** ($E_0=1, E_1=0$) : Seule $H_{3,0} = S_3 \\land E_0 = 1 \\land 1 = 1$. À $t=3$, $S_2$ reçoit $1$, donc $S_2(3)=1$. État : $(0, 1, 0)$.\n- **$t=3$, entrée '1'** ($E_0=0, E_1=1$) : Seule $H_{2,1} = S_2 \\land E_1 = 1 \\land 1 = 1$. À $t=4$, $S_3$ reçoit $1$, donc $S_3(4)=1$. État : $(0, 0, 1)$.\n\n**Conclusion** : Après le quatrième symbole (à l'instant $t=4$), le neurone $S_3$ est bien actif. L'automate reconnaît correctement le motif.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3*2",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "2-1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "2*2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "titre": "Déroulement de l'automate « 01 »",
+   "corrige": "### Corrigé détaillé\n\n**1. Comptage des neurones et topologie sur $T=4$**\nPour chaque pas de temps, le réseau comprend :\n- $3$ neurones d'état (portes OU : $S_1, S_2, S_3$)\n- $6$ neurones cachés (portes ET : $H_{1,0}, H_{1,1}, H_{2,0}, H_{2,1}, H_{3,0}, H_{3,1}$)\n- $2$ neurones d'entrée ($E_0, E_1$)\nSoit un total de $11$ neurones par tranche temporelle.\n\nSur $T=4$ pas de temps :\n- **Taille totale** : $11 \\times 4 = 44$ neurones.\n- **Profondeur** : Chaque pas de temps comprend 2 couches (ET puis OU). La profondeur du circuit acyclique déroulé est de $2 \\times 4 = 8$ couches.\n- **Largeur maximale** : $11$ neurones (la taille d'une tranche).\n\n**2. Comptabilité des poids indépendants (hors seuils)**\nAnalysons les connexions synaptiques non nulles par pas de temps :\n- **Portes ET** : $6$ portes, chacune recevant $2$ poids ($+1$ depuis l'état, $+1$ depuis l'entrée). Total = $12$ poids.\n- **Portes OU** : \n  - $S_1$ reçoit de $H_{1,1}$ et $H_{3,1}$ ($2$ poids).\n  - $S_2$ reçoit de $H_{1,0}, H_{2,0}, H_{3,0}$ ($3$ poids).\n  - $S_3$ reçoit de $H_{2,1}$ ($1$ poids).\n  Total pour les portes OU = $6$ poids.\n- **Total par tranche** : $12 + 6 = 18$ poids indépendants.\n\n**Comparaison avec et sans partage** :\n- **Avec partage des poids** : Les mêmes paramètres sont réutilisés à chaque pas. Le réseau possède exactement **$18$** paramètres indépendants.\n- **Sans partage des poids** : Chaque tranche est physiquement distincte. Le réseau possède $18 \\times 4 =$ **$72$** paramètres indépendants.\n\n**Conclusion** : Le partage divise par 4 le nombre de paramètres à stocker et à ajuster, confirmant que la récurrence est un mécanisme de compression spatiale des paramètres.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3+6+2",
+     "valeur": "11",
+     "ok": true,
+     "calcule": "11"
+    },
+    {
+     "expression": "11*4",
+     "valeur": "44",
+     "ok": true,
+     "calcule": "44"
+    },
+    {
+     "expression": "2*4",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "18*4",
+     "valeur": "72",
+     "ok": true,
+     "calcule": "72"
+    }
+   ]
+  }
+ ]
+}

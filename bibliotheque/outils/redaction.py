@@ -75,11 +75,21 @@ def call_api(messages: list[dict]) -> tuple[str, dict]:
 
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         buffer = ""
+        # Décodeur incrémental : un caractère accentué coupé entre deux blocs de 4096 octets reste entier
+        decodeur = __import__("codecs").getincrementaldecoder("utf-8")(errors="replace")
         while True:
-            raw = resp.read(4096)
+            try:
+                raw = resp.read(4096)
+            except (OSError, __import__("http.client").client.IncompleteRead) as exc:
+                # Connexion coupée en plein flux : on garde le texte déjà reçu s'il est substantiel,
+                # la continuation reprendra le chapitre là où il s'est arrêté
+                if len("".join(chunks).split()) >= 200:
+                    print(f"    ⚠ flux coupé ({exc}) : {len(''.join(chunks).split())} mots gardés, reprise par continuation")
+                    return "".join(chunks), usage
+                raise
             if not raw:
                 break
-            buffer += raw.decode("utf-8", errors="replace")
+            buffer += decodeur.decode(raw)
             while "\n" in buffer:
                 line, buffer = buffer.split("\n", 1)
                 line = line.strip().replace("\r", "")
@@ -210,6 +220,15 @@ def build_system_prompt(
 
 def build_plan_summary(plan: dict) -> str:
     lines: list[str] = []
+    # Livres de référence : la thèse et le cadre conceptuel unifient tous les chapitres
+    if plan.get("these"):
+        lines.append(f"Thèse du livre : {plan['these']}")
+    cadre = plan.get("cadre") or {}
+    if cadre.get("nom"):
+        lines.append(f"Cadre conceptuel propre au livre, à employer et faire vivre dans chaque chapitre : "
+                     f"{cadre['nom']} — {cadre.get('description', '')}")
+    if plan.get("reference"):
+        lines.append(plan["reference"])
     for partie in plan.get("parties", []):
         lines.append(f"Partie – {partie.get('titre', '')}")
         for chap in partie.get("chapitres", []):
@@ -298,7 +317,12 @@ def generate_chapter(
         f"Objectif : {ch_objective}\n\n"
         f"Sections à développer :\n{sections_text}\n\n"
         f"Exercices à proposer en fin de chapitre :\n{exercises_text}\n\n"
-        f"Rédige maintenant le chapitre complet (~{target_words} mots) en Markdown. "
+        + (f"Ce chapitre est illustré par la Figure {ch_num} « {chap['figure'].get('titre', '')} » "
+           f"(schéma de type {chap['figure'].get('type', '')}, éléments : "
+           f"{json.dumps(chap['figure'].get('elements', []), ensure_ascii=False)[:400]}). "
+           f"Fais-y référence dans le texte (« voir Figure {ch_num} ») et explique-la.\n\n"
+           if isinstance(chap.get("figure"), dict) else "")
+        + f"Rédige maintenant le chapitre complet (~{target_words} mots) en Markdown. "
         f"Ta réponse contient uniquement le texte du chapitre, rien d'autre."
     )
 

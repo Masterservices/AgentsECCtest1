@@ -1,0 +1,93 @@
+## Introduction
+
+### Un objet modeste, une exigence réelle
+
+Ce livre parle d'un objet modeste : un cours en différé, court, vendu à prix modeste, qui ne promet pas de transformer une vie mais promet de changer un geste. Je l'écris avec une conviction simple, que je répète depuis le premier chapitre jusqu'au dernier : dans un mini-cours, la valeur ne vient pas de la quantité de vidéos. Elle vient du parcours d'exercices que la personne accomplit, à son rythme, sans que je sois assis à côté d'elle.
+
+Il y a une tentation très forte, quand on fabrique une formation, de la remplir. On ajoute une vidéo « pour être complet », puis une autre « pour rassurer », puis un module bonus « pour justifier le prix ». Le résultat est un catalogue correct, propre, bien monté, et souvent inefficace. L'acheteur regarde beaucoup, prend quelques notes, se dit « c'est très clair », et ne fait rien. Trois semaines plus tard, il ne se souvient plus du geste précis qu'il devait essayer. Ce n'est pas sa faute. C'est la forme du cours qui l'a invité à consommer au lieu de l'inviter à agir.
+
+Je propose donc l'inverse. Moins de vidéo, plus de pratique. Une promesse étroite, un comportement observable, une suite de fiches d'exercices d'une page, des corrigés qui ne nécessitent pas de formateur, et quelques vidéos courtes placées exactement là où le geste a besoin d'être montré. Le reste — le prix, la durée d'accès, la vitrine, les trois heures de questions par semaine, la collection — découle de ce choix. Ce n'est pas une stratégie de marketing d'abord. C'est un choix de conception, qui devient ensuite une stratégie commerciale cohérente.
+
+Le titre que j'ai donné à ce livre, *Le mini-cours qui fait agir*, n'est donc pas une formule d'accroche. C'est le critère. Un mini-cours qui ne fait pas agir est un mini-cours raté, même s'il est joli, même s'il est bien enregistré, même s'il se vend. Je préfère un cours de quarante minutes qui donne lieu à douze exercices réalisés qu'un cours de six heures qui donne lieu à un sentiment de culture générale. Le sous-titre le dit autrement : *Créer et vendre à prix modeste une formation en différé où la valeur vient du parcours d'exercices*. Méthode en vingt-quatre chapitres, collection Sésame.
+
+### Ce que ce livre n'est pas
+
+Avant d'annoncer le plan, je préfère poser les limites. Elles sont aussi instructives que le reste.
+
+Ce livre n'est pas un manuel pour « gagner de l'argent en dormant ». Je ne crois pas aux rendements garantis, je ne crois pas aux succès assurés, et je ne donne pas de chiffres de revenus à reproduire. Je parle de prix, de budget-temps, d'hypothèses chiffrées, mais toujours comme d'outils de décision, jamais comme de promesses. Les montants et les durées que vous rencontrerez sont des hypothèses de travail à adapter à votre sujet, à votre public et à votre situation. Ils ne constituent pas un conseil financier personnalisé, ni une garantie de résultat.
+
+Ce n'est pas non plus un catalogue de logiciels. Je mentionne un poste d'enregistrement simple, une manière de capturer un écran, un assemblage et une mise en accessibilité, mais je ne fais pas de publicité pour une marque et je ne complique pas la chaîne technique. Un micro correct, une voix posée, une capture lisible et un fichier accessible suffisent largement pour un mini-cours de ce type. Le matériel ne doit jamais devenir l'excuse qui retarde la conception des exercices.
+
+Ce n'est pas enfin un traité de pédagogie générale. Je n'ai pas la prétention de résumer toutes les théories de l'apprentissage. Je prends ce qui sert à notre objet précis : faire accomplir un geste par une personne seule, devant son écran, avec un corrigé sous les yeux. Si une idée ne sert pas ce geste, je la laisse de côté. Cette discipline est le vrai luxe d'un mini-cours : on peut se permettre de ne pas tout dire.
+
+Je n'inventerai pas non plus d'anecdotes vérifiables à votre sujet ni au mien. Les exemples que vous lirez sont des cas hypothétiques, choisis pour rendre une règle sensible. Remplacez-les par les vôtres. Un exemple qui ne résiste pas à votre réalité ne mérite pas d'être gardé.
+
+### La promesse : un comportement observable, pas un catalogue
+
+Le premier chantier est donc la promesse. Elle tient en une phrase, et cette phrase doit décrire quelque chose que l'on peut observer. « Comprendre la photographie » n'est pas observable. « Régler son appareil en mode manuel pour obtenir une exposition correcte sans retouche » est observable. « Mieux gérer son temps » n'est pas observable. « Construire une semaine type avec trois blocs protégés et un inventaire des interruptions » est observable.
+
+Cette exigence change tout. Une promesse observable oblige à se demander : qu'est-ce que la personne fera, exactement, à la fin, qu'elle ne faisait pas au début ? Quel fichier existera sur son ordinateur ? Quelle décision prendra-t-elle plus vite ? Quelle phrase saura-t-elle écrire ? Quel geste saura-t-elle répéter sans moi ? S'il n'y a pas de réponse concrète, il n'y a pas encore de mini-cours. Il y a une envie de mini-cours, ce qui est très différent.
+
+Je me méfie des promesses larges parce qu'elles attirent les mauvais acheteurs. Une promesse large donne une bonne impression et crée une mauvaise relation : la personne achète avec une attente floue, puis reproche au cours de ne pas combler un vide qu'elle n'avait pas su nommer. Une promesse étroite, elle, attire moins de monde mais attire les bonnes personnes. Elle crée une relation honnête dès la page de vente. On sait ce que l'on achète, on sait ce que l'on va faire, on sait ce que l'on n'aura pas.
+
+C'est pourquoi je commence par le comportement, pas par le sommaire. Je le formule, je le vérifie, je le simplifie, puis seulement après je découpe en modules. Le chapitre 2 de ce livre est entièrement consacré à cet exercice, et le chapitre 4 propose de concevoir à l'envers : d'abord la preuve, ensuite les exercices, enfin les vidéos. C'est l'inverse de l'ordre dans lequel on fabrique habituellement. C'est aussi l'inverse de l'ordre dans lequel on raconte habituellement un cours. Et c'est, je crois, le seul ordre qui tienne quand on vend à prix modeste : on ne peut pas se permettre de produire six heures de vidéo pour découvrir à la fin que le geste visé n'était pas le bon.
+
+### La démarche en cinq temps
+
+Le livre suit un chemin en cinq parties et vingt-quatre chapitres. Je l'ai ordonné selon le travail réel, pas selon les élégances de la théorie. Vous pouvez le lire d'une traite, ou ouvrir directement la partie dont vous avez besoin. Je crois pourtant qu'une première lecture complète est utile, parce que les parties se répondent : le prix découle de la promesse, la vitrine découle des exercices, le support découle de la difficulté, la collection découle de la répétition.
+
+**La première partie — La promesse : un comportement observable, pas un catalogue** — pose les fondations. Le chapitre 1 présente le pari du mini-cours : moins de vidéo, plus de pratique, et explique pourquoi ce pari est économiquement raisonnable quand on travaille seul. Le chapitre 2 donne une méthode pour formuler un changement de comportement observable et pour rejeter les formulations qui ne se voient pas. Le chapitre 3 s'occupe du public réel : ses contraintes, ses prérequis, sa motivation, et la différence entre le public que l'on imagine et le public qui achète. Le chapitre 4 inverse la chaîne : preuve, exercices, puis vidéos. Le chapitre 5 ferme la partie avec les hypothèses chiffrées et le budget-temps du producteur, c'est-à-dire le nombre d'heures que vous acceptez réellement d'investir avant de publier.
+
+**La deuxième partie — Le parcours d'exercices, cœur de la valeur** — est le cœur du livre, comme son titre l'indique. Le chapitre 6 découpe la matière en modules très courts. Le chapitre 7 définit la fiche d'exercice : une page, une consigne, un matériau. Le chapitre 8 montre comment donner des corrigés, des grilles et des rétroactions sans formateur présent. Le chapitre 9 règle la progression, la difficulté et la répétition — car un exercice unique ne crée pas de geste, une suite d'exercicses bien ordonnée, si. Le chapitre 10 transforme le travail en preuves, traces et attestation de participation interne : non pas un diplôme prestigieux, mais la satisfaction visible d'avoir complété un parcours.
+
+**La troisième partie — Écrire le script, puis enregistrer avec un matériel simple** — intervient volontairement après les exercices. Le chapitre 11 rédige le script avant la captation, phrase par phrase, en pensant au geste à montrer. Le chapitre 12 décrit un poste d'enregistrement simple et suffisant. Le chapitre 13 travaille la voix : débit, prises, réparation — parce qu'une voix claire vaut mieux qu'un son parfait. Le chapitre 14 capture l'écran et démontre le geste, avec les pièges classiques : curseur invisible, zoom excessif, manipulations trop rapides. Le chapitre 15 assemble, rend accessible et publie, en rappelant qu'une transcription et un bon découpage rendent le cours utilisable par plus de monde.
+
+**La quatrième partie — Prix modeste, accès cadré, vitrine sans budget publicitaire** — passe de l'objet à sa circulation. Le chapitre 16 fixe un prix modeste, assumé et lisible, et explique pourquoi la lisibilité du prix fait partie de la promesse. Le chapitre 17 cadre la durée d'accès, le rythme et les règles du jeu : un accès court peut être un service rendu, pas une punition. Le chapitre 18 construit la vitrine avec un extrait et des exercices visibles — montrer le parcours, pas seulement la vidéo. Le chapitre 19 attire sans budget publicitaire par la démonstration, c'est-à-dire en montrant le geste là où les gens cherchent déjà. Le chapitre 20 organise les partenariats et le bouche-à-oreille, qui ne sont pas de la chance mais une relation à préparer.
+
+**La cinquième partie — Support, mises à jour, collection et tremplin vers l'atelier** — traite de la vie du cours après la vente. Le chapitre 21 propose trois heures de questions par semaine, pas une de plus : une limite annoncée, tenue, et qui protège le producteur comme l'acheteur. Le chapitre 22 mesure, corrige et met à jour à partir de traces réelles. Le chapitre 23 fait passer le mini-cours du produit isolé à la collection : gabarits, charte, chemins entre cours. Le chapitre 24 décrit le tremplin vers l'atelier en direct, sans transformer le mini-cours enunnel d'upsell mal assumé.
+
+À la fin, vous ne devriez pas avoir seulement « des idées ». Vous devriez avoir un dossier : une promesse écrite, un public décrit avec ses contraintes, un budget-temps chiffré, une liste de modules, des fiches d'exercices, des corrigés, des scripts, un plan de captation, un prix, une vitrine, un calendrier de support, un journal de mises à jour et une charte de collection. C'est ce dossier que je vous aide à construire.
+
+### Le public visé : qui peut utiliser ce livre
+
+J'écris pour une personne précise, même si elle porte plusieurs noms.
+
+C'est quelqu'un qui possède une compétence pratique et qui a déjà été utile autour de lui : un professionnel indépendant, un enseignant, un consultant, un artisan, un bénévole associatif, un responsable dans une organisation, un créateur qui travaille seul. Cette personne sait faire quelque chose. Elle l'a déjà expliqué, peut-être en réunion, peut-être à un collègue, peut-être sur un forum. Elle n'a pas besoin d'apprendre son sujet ; elle a besoin de le transmettre sous une forme qui tienne toute seule.
+
+C'est quelqu'un qui dispose de peu de temps. Pas « pas de temps » — ce serait faux, car fabriquer un mini-cours demande du temps — mais un temps compté,Fragmenté, à protéger. Elle ne peut pas passer trois mois sur une vidéo de douze minutes. Elle peut en revanche consacrer deux heures par semaine, pendant cinq semaines, à avancer sur un dossier concret. Le chapitre 5 l'aide à chiffrer cela avant de commencer, pour que l'envie ne se transforme pas en abandon à la troisième semaine.
+
+C'est quelqu'un qui accepte un prix modeste. Non par résignation, mais par cohérence : un cours court, en différé, avec un support borné, ne se vend pas comme une formation longue accompagnée. Elle préfère un prix lisible, accessible, répétable, à un prix élevé justifié par des promesses qu'elle ne veut pas tenir. Elle comprend qu'un prix modeste est un choix de positionnement, pas un aveu de faiblesse.
+
+C'est quelqu'un qui n'a pas de studio, pas de budget publicitaire et pas besoin d'une grande audience pour commencer. Elle peut se passer de lumière professionnelle, de montage léché et de campagne d'acquisition. Elle ne peut pas se passer d'exercices clairs. C'est là que je lui demande de concentrer ses efforts.
+
+Les prérequis sont volontairement modestes : savoir écrire une consigne en une phrase, savoir lire un corrigé avec attention, pouvoir enregistrer sa voix, pouvoir déplacer un fichier d'un dossier à un autre. Si vous savez remplir un tableau et relire une phrase, vous avez le minimum. Le reste s'apprend en chemin, et le livre vous le donne dans l'ordre.
+
+Je précise aussi qui n'est pas le public visé, car cela évite des déceptions. Ce livre ne convient pas à quelqu'un qui cherche à vendre de la motivation en flacon, ni à quelqu'un qui veut déléguer toute la pédagogie à un outil automatique, ni à quelqu'un qui attend un public sans jamais montrer de geste concret. Il ne convient pas davantage à une organisation qui veut « une formation corporate » avec un catalogue de cent vidéos : ce n'est pas le même objet, et je ne prétends pas le traiter. En revanche, il convient très bien à une petite structure qui veut un cours interne, à une association qui veut former dix bénévoles, à un professionnel qui veut proposer une première porte d'entrée avant un accompagnement plus long. Le mini-cours peut être interne ou externe, payant ou offert, grand public ou réservé à un groupe. La méthode reste la même.
+
+### Comment lire ce livre
+
+Je recommande une lecture avec un carnet à côté. Pas parce que le livre est dense, mais parce qu'il pose des questions qui méritent une réponse écrite avant de passer à la suite. Quand je demande « quel geste observable ? », écrivez votre réponse. Quand je demande « qu'est-ce que la personne aura sur son écran à la fin ? », écrivez le nom du fichier. Les réponses courtes sont souvent les meilleures.
+
+Vous pouvez lire les chapitres dans l'ordre, en cochant au fur et à mesure. Vous pouvez aussi commencer par le chapitre 7 si vous avez déjà une promesse claire, ou par le chapitre 16 si votre cours existe déjà et que vous hésitez sur le prix. Le livre est fait pour être consulté, pas seulement parcouru. Je répète volontairement certaines idées d'une partie à l'autre, car un mini-cours se fabrique en allant plusieurs fois d'une extrémité à l'autre : on ajuste la promesse après avoir écrit les exercices, on ajuste le prix après avoir vu le support, on ajuste la vitrine après avoir compris la difficulté réelle.
+
+Un conseil : ne sautez pas le chapitre 5. C'est le chapitre que l'on saute quand on a envie de fabriquer, et celui que l'on regrette d'avoir sauté quand on s'arrête. Chiffrer son budget-temps n'est pas une formalité administrative ; c'est une promesse que l'on se fait à soi-même, aussi sérieuse que celle que l'on fait à l'acheteur.
+
+### Le fil rouge : la fiche d'exercice
+
+Si ce livre avait un seul personnage principal, ce serait la fiche d'exercice. Elle est petite, modeste, presque banale : une page, une consigne, un matériau. Une page, pour ne pas décourager. Une consigne, pour ne pas disperser. Un matériau, pour que la personne ait quelque chose à manipuler — un tableau à remplir, un texte à corriger, une capture à annoter, une liste à classer, une décision à prendre.
+
+C'est cette fiche qui crée la valeur. Pas la vidéo qui la précède, pas la jolie page de vente qui l'annonce. La vidéo sert à montrer le geste ; la fiche sert à le faire. Et c'est parce qu'il y a une fiche que le corrigé peut être court, que la rétroaction peut être automatique, que la difficulté peut progresser, que la preuve de participation peut exister, que la vitrine peut montrer quelque chose de réel, et que le prix peut rester modeste sans devenir un suspect. Tout le reste du livre est une manière de protéger cette fiche et de la mettre au bon endroit.
+
+Dieter Rams disait, en peu de mots, qu'un bon design est aussi peu de design que possible — « Good design is as little design as possible ». Je lis cette phrase comme une règle pour notre objet : retirer ce qui ne sert pas le geste, garder ce qui le rend possible. Un mini-cours réussi n'est pas un cours qui en fait beaucoup. C'est un cours qui ne fait pas faire à la personne autre chose que ce qu'elle est venue faire.
+
+### Une exigence de modesté, jusqu'au bout
+
+Cette exigence se poursuit après la vente. Trois heures de questions par semaine, pas une de plus : non pas parce que je n'aime pas les questions, mais parce qu'une disponibilité illimitée détruit le rythme du producteur et rend le service illisible pour l'acheteur. Une limite annoncée clairement est un service. Une limite implicite est un malentendu. De même, une durée d'accès cadrée, des mises à jour journalisées, une charte de collection et un passage vers l'atelier en direct expliqué sans insistance font partie du même geste : respecter le temps de chacun.
+
+Je ne dirai pas que ce livre vous rendra célèbre, ni qu'il vous procurerait un revenu automatique. Je dirai qu'il vous donne une méthode pour fabriquer quelque chose de vrai, avec les moyens que vous avez déjà, et pour le proposer à un prix que vous assumez. Le reste dépend du sujet, du public, de la régularité et du hasard. Je préfère de loin une promesse modeste tenue à une promesse brillante abandonnée.
+
+Alors, commençons par le commencement : pas par la caméra, pas par la page de vente, pas même par le sommaire. Par une phrase qui dit ce que quelqu'un saura faire après vous avoir lu, et qu'il ne savait pas faire avant. Le mini-cours qui fait agir commence là. Tout le reste est au service de cette phrase.
+
+---
+
+**Note sur les chiffres et exemples.** Les montants, durées, volumes d'exercices et scénarios mentionnés dans ce livre sont des hypothèses de travail destinées à rendre les décisions concrètes. Ils ne constituent pas un conseil financier personnalisé, une garantie de rendement ou une promesse de succès. À vous de les remplacer par vos propres contraintes, votre public et vos observations. C'est précisément ce que la méthode vous demande de faire.

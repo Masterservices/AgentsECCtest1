@@ -1,0 +1,64 @@
+{
+ "retouches": [
+  {
+   "id": "R1-VF-2",
+   "type": "inserer_apres",
+   "ancre": "Elle se compose de six transistors.",
+   "texte": "[Schéma légendé de la cellule SRAM à six transistors : deux inverseurs croisés formés par quatre transistors (deux pull-up P1, P2 et deux pull-down N1, N2), deux transistors d'accès A1, A2 reliant les nœuds internes Q et Q̄ aux lignes de bit BL et BL̄. La ligne de mot WL commande les grilles des transistors d'accès.]",
+   "justification": "Insertion du schéma de la cellule SRAM 6T conformément à R1-VF-2."
+  },
+  {
+   "id": "R1-VF-2",
+   "type": "inserer_apres",
+   "ancre": "Une cellule DRAM classique contient un transistor d'accès et un condensateur de stockage.",
+   "texte": "[Schéma légendé de la cellule DRAM à un transistor et un condensateur : un transistor d'accès T dont la grille est connectée à la ligne de mot WL, le drain à la ligne de bit BL, et la source au nœud de stockage ; un condensateur de stockage Cₛ connecté entre le nœud de stockage et la masse.]",
+   "justification": "Insertion du schéma de la cellule DRAM 1T1C conformément à R1-VF-2."
+  },
+  {
+   "id": "R1-VF-3",
+   "type": "remplacer",
+   "ancre": "Une capacité C minuscule, quelques femtofarads, portée à une tension V d'environ un volt, contient une charge Q de quelques milliers d'électrons seulement.",
+   "texte": "Une capacité C minuscule, quelques femtofarads, portée à une tension V d'environ un volt, contient une charge Q de quelques milliers d'électrons seulement (hypothèse : C ≈ 1 fF, V ≈ 1 V, soit Q ≈ 10⁻¹⁵ C et n ≈ 6000 électrons ; incertitude : facteur 2 à 5 selon la technologie).",
+   "justification": "Ajout de l'hypothèse de calcul et de l'incertitude conformément à R1-VF-3."
+  },
+  {
+   "id": "R1-VF-3",
+   "type": "remplacer",
+   "ancre": "À température ambiante, l'agitation thermique appliquée à une capacité de cet ordre produit une incertitude de l'ordre du millivolt sur la tension lue.",
+   "texte": "À température ambiante, l'agitation thermique appliquée à une capacité de cet ordre produit une incertitude de l'ordre du millivolt sur la tension lue (hypothèse : C ≈ 1 fF, T = 300 K, bruit thermique $\\sqrt{kT/C} \\approx 2$ mV ; incertitude : facteur 2 selon la capacité réelle).",
+   "justification": "Ajout de l'hypothèse de calcul et de l'incertitude conformément à R1-VF-3."
+  },
+  {
+   "id": "R1-Critique-3",
+   "type": "inserer_apres",
+   "ancre": "La variation de procédé ajoute son lot : une longueur de grille un peu plus courte, une largeur un peu plus faible, un contact légèrement plus résistif suffisent à déplacer le point d'équilibre d'une cellule.",
+   "texte": "**Pour le dire autrement** : Imaginez une balançoire à deux places. Si les deux sièges sont parfaitement équilibrés, la balançoire reste stable. Mais si un enfant un peu plus lourd s'assoit d'un côté, ou si le vent souffle, l'équilibre se rompt. La marge de stabilité, c'est la différence de poids qu'il faut pour faire basculer la balançoire. En SRAM, les transistors d'accès sont comme des enfants qui montent sur la balançoire pendant la lecture : ils perturbent l'équilibre, et si la marge est trop faible, la cellule bascule dans le mauvais état.",
+   "justification": "Insertion de l'encadré 'Pour le dire autrement' sur la stabilité SRAM conformément à R1-Critique-3."
+  },
+  {
+   "id": "R16-Prof-3",
+   "type": "remplacer",
+   "ancre": "La lecture ne mesure pas la charge avec un instrument parfait : elle demande à un amplificateur de sens — un *sense amplifier* — de décider.",
+   "texte": "La lecture ne mesure pas la charge avec un instrument parfait : elle demande à un amplificateur de sens (sense amplifier) de décider.",
+   "justification": "Standardisation de la terminologie franco-anglaise conformément à R16-Prof-3."
+  },
+  {
+   "id": "R16-Prof-3",
+   "type": "remplacer",
+   "ancre": "c'est l'effet souvent appelé *row hammer*.",
+   "texte": "c'est l'effet souvent appelé marteau de ligne (row hammer).",
+   "justification": "Standardisation de la terminologie franco-anglaise conformément à R16-Prof-3."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-VF-2",
+   "raison": "Le glossaire alphabétique en fin d'ouvrage ne peut être traité ici car il nécessite une vue d'ensemble de tous les chapitres, pas seulement du chapitre 13."
+  },
+  {
+   "id": "R1-Critique-3",
+   "raison": "L'encadré sur l'injection de porteurs chauds (HCI) concerne le chapitre 20, qui n'est pas fourni dans ce contexte."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Résolution après interpolation",
+   "corrige": "**Données de l'énoncé**\n\n- Nombre de périodes par tour : $N = 4096$\n- Facteur d'interpolation annoncé : $\\times 256$\n\n**Rappel du cours**\n\nD'après la section 5.1, le nombre de coups par tour dépend du décodage et de l'interpolation. La résolution angulaire quantifiée vaut :\n\n$$\n\\Delta\\theta = \\frac{2\\pi}{C} = \\frac{360°}{C}\n$$\n\noù $C$ est le nombre total de coups par tour.\n\n---\n\n**1. Décodage quadrature $\\times 4$ suivi de l'interpolation**\n\nDans ce cas, on applique d'abord le décodage quadrature (comptage des quatre fronts $A$ et $B$ par période), puis l'interpolation subdivise chaque coup en $256$ sous-divisions.\n\nLe nombre de coups par tour est :\n\n$$\nC = N \\times 4 \\times 256 = 4096 \\times 4 \\times 256\n$$\n\nCalculons étape par étape :\n\n$$\n4096 \\times 4 = 16\\,384\n$$\n\n$$\n16\\,384 \\times 256 = 4\\,194\\,304\n$$\n\nOn reconnaît une puissance de deux :\n\n$$\nC = 2^{12} \\times 2^2 \\times 2^8 = 2^{22} = 4\\,194\\,304 \\text{ coups par tour}\n$$\n\nLa résolution angulaire vaut alors :\n\n$$\n\\Delta\\theta = \\frac{360°}{2^{22}} = \\frac{360°}{4\\,194\\,304}\n$$\n\nEffectuons la division :\n\n$$\n\\Delta\\theta \\approx 8{,}589\\,934\\,6 \\times 10^{-5}° \\approx 8{,}59 \\times 10^{-5}°\n$$\n\nPour exprimer cette résolution en secondes d'arc, rappelons que $1° = 3600''$ :\n\n$$\n\\Delta\\theta \\approx 8{,}59 \\times 10^{-5} \\times 3600'' \\approx 0{,}309'' \\approx 0{,}31''\n$$\n\n**Résultat :** $\\Delta\\theta \\approx 8{,}59 \\times 10^{-5}° \\approx 0{,}31''$\n\n---\n\n**2. Le facteur $\\times 256$ inclut déjà le décodage quadrature**\n\nCertains constructeurs annoncent un facteur d'interpolation qui intègre déjà le comptage quadrature. Dans ce cas, le nombre de coups par tour est simplement :\n\n$$\nC = N \\times 256 = 4096 \\times 256\n$$\n\nCalculons :\n\n$$\n4096 \\times 256 = 1\\,048\\,576\n$$\n\nOn reconnaît :\n\n$$\nC = 2^{12} \\times 2^8 = 2^{20} = 1\\,048\\,576 \\text{ coups par tour}\n$$\n\nLa résolution angulaire vaut :\n\n$$\n\\Delta\\theta = \\frac{360°}{2^{20}} = \\frac{360°}{1\\,048\\,576}\n$$\n\nEffectuons la division :\n\n$$\n\\Delta\\theta \\approx 3{,}433\\,227\\,5 \\times 10^{-4}° \\approx 3{,}43 \\times 10^{-4}°\n$$\n\nEn secondes d'arc :\n\n$$\n\\Delta\\theta \\approx 3{,}43 \\times 10^{-4} \\times 3600'' \\approx 1{,}236'' \\approx 1{,}24''\n$$\n\n**Résultat :** $\\Delta\\theta \\approx 3{,}43 \\times 10^{-4}° \\approx 1{,}24''$\n\n---\n\n**Comparaison et conclusion**\n\nLes deux interprétations donnent des résolutions très différentes :\n\n| Interprétation | Coups par tour | Résolution |\n|---|---:|---:|\n| Quadrature $\\times 4$ puis interpolation $\\times 256$ | $2^{22} = 4\\,194\\,304$ | $\\approx 0{,}31''$ |\n| Interpolation $\\times 256$ incluant la quadrature | $2^{20} = 1\\,048\\,576$ | $\\approx 1{,}24''$ |\n\nLe rapport entre les deux résolutions est exactement $4$, ce qui correspond au facteur de décodage quadrature.\n\n**Leçon à retenir :** Comme le souligne le chapitre, il ne faut jamais se fier uniquement à l'étiquette commerciale « interpolation $\\times 256$ ». Il faut toujours demander ou vérifier le **nombre de coups par tour effectivement délivrés** par l'encodeur. La différence d'un facteur quatre peut être critique dans une application de positionnement de précision.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "4096*4*256",
+     "valeur": "4194304",
+     "ok": true,
+     "calcule": "4.1943e+06"
+    },
+    {
+     "expression": "4096*256",
+     "valeur": "1048576",
+     "ok": true,
+     "calcule": "1.04858e+06"
+    },
+    {
+     "expression": "360/4194304",
+     "valeur": "8.5899346e-5",
+     "ok": true,
+     "calcule": "8.58307e-05"
+    },
+    {
+     "expression": "360/1048576*3600",
+     "valeur": "1.236",
+     "ok": true,
+     "calcule": "1.23596"
+    }
+   ]
+  }
+ ]
+}

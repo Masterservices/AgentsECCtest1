@@ -1,0 +1,29 @@
+{
+ "retouches": [
+  {
+   "id": "R1-VF-2",
+   "type": "inserer_apres",
+   "ancre": "Le transistor « hors tension » n’est pas un fil interrompu mécaniquement ; c’est une configuration électrostatique qui interdit aux porteurs de trouver un chemin continu.",
+   "texte": "Pour fixer les notations, je reprends la coupe avec les trois bornes repérées.\n\n```\n             G (grille)\n                  │\n        ┌─────────┴─────────┐\n        │       oxyde       │   isolant : E ≠ 0, J_G ≈ 0\n        ├───────────────────┤\n  n+    │       canal       │    n+\n  S ────┘                   └──── D\n        substrat p (corps, B)\n```\n\nG : grille, borne de commande ; S : source ; D : drain ; B : substrat p ou corps, indiqué à part. Le canal est la zone d’inversion n formée sous l’oxyde entre les deux zones n+ ; les trois bornes du schéma simplifié sont G, S et D.",
+   "justification": "Insère au chapitre 5 le schéma légendé demandé, avec les trois bornes G, S et D, sans modifier le corps du texte ni les notations déjà posées. Les schémas du chapitre 13 et le glossaire de fin d’ouvrage ne peuvent pas être insérés ici, faute du texte de ces emplacements."
+  },
+  {
+   "id": "R1-Pédagogue-2",
+   "type": "inserer_apres",
+   "ancre": "Elle se garde de promettre une précision que la formule ne peut pas fournir.",
+   "texte": "**Ce que vous pouvez désormais dire ou vérifier.** Vous pouvez expliquer pourquoi une grille isolée commande le canal par champ sans courant de grille notable en régime statique idéal, tout en rappelant que la charge de sa capacité coûte de l’énergie à chaque commutation. Vous pouvez aussi vérifier qu’un « seuil » n’est pas un interrupteur parfait : sa valeur dépend de la convention de mesure, et la pente sous le seuil ne descend pas sous environ 60 mV/décade à température ambiante dans un MOS conventionnel. Enfin, vous pouvez situer la loi quadratique : elle vaut pour un canal long en saturation, et elle surestime la croissance du courant quand le canal devient court.",
+   "justification": "Ajoute en fin de chapitre 5 le paragraphe bref demandé, avec trois acquis concrets mobilisables à l’oral ou à la lecture. Le paragraphe de fin de chapitre 21 ne peut pas être ajouté ici, faute du texte de ce chapitre."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-VF-2",
+   "raison": "Les schémas SRAM/DRAM du chapitre 13 et le glossaire alphabétique de fin d’ouvrage ne peuvent pas être insérés dans cette réponse : seul le chapitre 5 est fourni. La partie concernant le chapitre 5 est traitée ci-dessus."
+  },
+  {
+   "id": "R1-Pédagogue-2",
+   "raison": "Le paragraphe de fin de chapitre 21 ne peut pas être ajouté : seul le chapitre 5 est fourni. La partie concernant la fin du chapitre 5 est traitée ci-dessus."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

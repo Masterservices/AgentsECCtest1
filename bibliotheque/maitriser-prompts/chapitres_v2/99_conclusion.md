@@ -54,7 +54,7 @@ Ne perdez jamais de vue que la valeur de ce que vous créez avec l'intelligence 
 
 Mon conseil ultime est le suivant : restez farouchement humains. Utilisez ces outils pour vous libérer des tâches répétitives, pour explorer des idées à une échelle autrefois impossible, pour amplifier votre créativité et votre esprit d'analyse. Mais ne leur déléguez jamais votre jugement critique, votre sens moral ou votre responsabilité. La perfection d'une invite ne se mesure pas à la complexité de sa syntaxe, mais à la justesse de l'intention humaine qui la porte.
 
-Je vous remercie d'avoir parcouru ce chemin à mes côt��s. Que vos futures invites soient claires, que vos architectures soient robustes, et que la collaboration que vous nouerez avec ces intelligences artificielles vous permette de repousser les frontières de ce que vous croyiez possible. Le clavier est à vous, l'espace latent attend vos instructions. À vous, maintenant, de formuler le monde que vous souhaitez voir émerger.
+Je vous remercie d'avoir parcouru ce chemin à mes côtés. Que vos futures invites soient claires, que vos architectures soient robustes, et que la collaboration que vous nouerez avec ces intelligences artificielles vous permette de repousser les frontières de ce que vous croyiez possible. Le clavier est à vous, l'espace latent attend vos instructions. À vous, maintenant, de formuler le monde que vous souhaitez voir émerger.
 
 *Oussama Ghorbel*
 

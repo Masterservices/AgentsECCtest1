@@ -1,0 +1,49 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte et cohérente : la construction du texte (neurones d'état, d'entrée et un neurone caché $H_{i,\\sigma}$ par paire $(i,\\sigma)$) porte bien la taille à $O(q|\\Sigma|)$, égal à $O(q)$ puisque l'alphabet est de taille fixe ; la mise à jour $S_j(t+1)$ est bien un ET puis un OU, donc deux couches combinatoires par pas d'horloge, notation déjà employée dans le chapitre. Elle ne change ni le statut PROUVÉ, ni la numérotation, ni la voix, n'ajoute aucune référence et ne contredit aucun autre passage.",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et exacte : elle annonce correctement la structure de la preuve qui suit (sélection des couples état/symbole par les portes ET cachées $H_{i,\\sigma}$, puis agrégation des transitions arrivant sur $j$ par le neurone $S_j$), sans modifier la numérotation, les notations ($q$, $S_j$, $\\delta$, $\\{1, \\dots, q\\}$) ni la voix du chapitre. Aucune référence ajoutée, aucune formule altérée, aucune contradiction avec le reste du livre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche n'est pas une simple retouche ciblée : elle remplace l'itération sur $T_j$ par $Q \\times \\Sigma$ et fait porter l'affirmation de cardinalité $q|\\Sigma|$ portes, ce qui change le contenu mathématique (transitions réelles vs produit cartésien états × symboles) et peut contredire la notation des transitions déjà posée. L'ancre étant introuvable, la cohérence avec le contexte et le reste du chapitre ne peut pas être établie. En outre, « elle sélectionne la transition issue de $i$ et déclenchée par $\\sigma$ » suppose que $\\delta(i,\\sigma)$ est définie pour tout $(i,\\sigma) \\in Q \\times \\Sigma$, ce qui n'est pas garanti. Le seuil $\\theta = 2$, les poids $+1$ et la condition ET sont justes, mais l'ensemble de la retouche reste inacceptable en l'état.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle précise la fonction logique (porte OU) sans altérer la structure, les notations ni la voix du livre. Elle reste cohérente avec le contexte (portes ET en couche cachée, seuil à 1 pour le OU), n'introduit aucune référence inventée et respecte les contraintes formelles.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une incohérence technique majeure avec le corps du chapitre. Le texte principal construit explicitement les neurones cachés comme des portes ET (seuil θ=2) et le neurone de sortie comme une somme de ces portes ET (réalisant un OU de ET). Or, l'exemple ajouté affirme que « les trois portes OU donnent la table de vérité », ce qui contredit directement l'architecture décrite juste avant (ce sont des portes ET en couche cachée, pas des portes OU). De plus, la phrase « les six portes ET correspondent aux six couples » arrive après cette affirmation erronée, créant une contradiction interne dans le paragraphe inséré lui-même. Enfin, la notation E_0+E_1=1 est ambiguë dans un contexte de neurones à seuil (suggère une somme arithmétique plutôt qu'une contrainte un-parmi-n déjà établie par l'encodage).",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte, cohérente avec la construction décrite (couche ET puis OU) et respecte la voix du livre. Elle précise utilement la profondeur (2 couches) et illustre par un exemple numérique sans inventer de référence ni bouleverser le plan. La notation O(q|Σ|)=O(q) pour Σ fixe est correcte dans ce contexte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable. Elle respecte la voix, le plan et les conventions du livre (exercices numérotés à la suite, personnages adultes fictifs absents mais registre conservé). Les consignes sont traitées sans invention de référence ni mention d'outil ou de marque. La construction de l'automate « se terminant par 01 » est cohérente avec la preuve évoquée dans le contexte (3 états, transitions correctes) et la méthode de compilation en portes ET/OU correspond au lemme L-03 déjà cité. Le déroulement sur T=4 est bien spécifié et la comptabilité des paramètres (avec et sans partage) s'inscrit dans la thématique du chapitre. Aucune formule erronée ni contradiction avec les exercices précédents.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une incohérence majeure avec le contexte immédiat et le reste du chapitre. Elle est insérée après la phrase « Notre registre s'en tient aux machines dont la comptabilité est vérifiable », qui conclut la section 4 de la synthèse en sept colonnes. Or, la retouche propose des corrections d'exercices (5 et 6) qui devraient logiquement figurer dans une section dédiée aux exercices ou en annexe, et non au milieu de la synthèse théorique du chapitre. De plus, la notation des portes ET ($H_{i,j}$) et des états ($S_k$) n'est pas définie dans le passage fourni ni visiblement cohérente avec les notations standards du livre (qui utilise typiquement $x$, $w$, $\theta$), risquant de créer une rupture de notation. Enfin, la trace d'exécution « Sur 0101 depuis S1 : 0→S2... » est ambiguë : elle mélange l'entrée courante et l'état suivant sans préciser si la transition est synchrone ou asynchrone, ce qui contredit potentiellement la distinction rigoureuse établie plus haut entre automate synchronisé et Hopfield asynchrone. La retouche bouleverse donc la structure du chapitre et introduit des éléments non contextualisés.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche ne fait que corriger la coquille évidente « levolume » → « le volume », sans bouleverser le chapitre : même voix, même plan, mêmes notations (0 dB, −6 dB, bloc A / bloc C, renvoi chapitre 15), aucune référence ajoutée, aucun marqueur ni outil d'IA. La correction est ciblée et suffisante.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Correction typographique ciblée : « ce qui.change » → « ce qui change » (point remplacé par un espace). La retouche ne modifie ni le sens, ni la voix, ni le plan du chapitre, ni la numérotation ; elle ne touche à aucune référence, formule ou unité et reste cohérent avec le reste du livre. Aucune autre altération du passage.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Correction orthographique minimale et exacte : « artificialle » n'existe pas, « artificielle » est la forme correcte. La retouche ne change ni le sens, ni la voix, ni le plan, ni la numérotation ; elle reste dans la phrase d'origine, sans ajout de référence, de marque ou de formule. Aucune contradiction avec le reste du chapitre (débit travaillé avant l'enregistrement, place laissée à l'action).",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche se limite à insérer l'espace manquant après le point entre les deux phrases : correction purement typographique, sans effet sur le sens, la voix, la numérotation ni le plan. Les valeurs de pause (trois dixièmes de seconde entre deux idées, huit dixièmes entre deux modules) restent cohérentes avec le reste du chapitre. Aucune référence, marque ou outil ajouté, aucune formule concernée.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Correction purement typographique et grammaticale : « le état » → « l'état » (élision obligatoire devant voyelle). La retouche touche une seule phrase, ne change ni le sens, ni la voix, ni le plan, ni la numérotation ; aucune référence, marque ou outil ajouté ; rien n'est contredit ailleurs dans le livre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et justifiée : elle ne corrige que l'anglicisme « sound » dans le retour d'écoute, sans toucher à la structure du paragraphe, à la numération de la check-list en sept points, aux personnages ni à la voix du chapitre. Aucune référence, marque ou outil ajouté ; la causalité (latence -> ralentissement puis accélération puis perte de rythme) et le conseil de régler la latence ou d'écouter sans monitoring restent intacts. Seule nuance d'idiomaticité : « retour son » est un calque un peu sec du registre du livre, qui emploie un français soigné ; « retour sonore » est le terme exact.",
+  "texte_corrige": "Une quatrième tentation mérite d'être citée, même si elle ne figure pas dans la liste : corriger en direct en écoutant le retour sonore avec latence.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est plus juste techniquement (perte d’information définitive au plafond, 0 dBFS explicite, restauration seulement partielle), sans référence inventée ni rupture de voix. En revanche, la dernière phrase sur la distinction crête/niveau de publication/SNR casse le contraste avec la suite (« Alors qu’un niveau un peu bas se rattrape… ») et reprend déjà ce qui est dit plus loin sur le volume final : une petite correction suffit.",
+  "texte_corrige": "Parce que la correction d’un pic écrêté entraîne une perte d’information définitive. Quand le signal touche le plafond numérique (0 dBFS), le haut de la forme d’onde est coupé net ; certains outils de restauration permettent une reconstruction partielle, mais le résultat reste dégradé.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est techniquement exacte (l'écrêtage détruit l'information du pic, une restauration de clipping peut laisser des artefacts, abaisser le niveau après coup n'efface pas la forme d'onde aplatie), reste dans la voix du chapitre, ne change ni le plan ni les personnages, n'ajoute aucune référence et ne contredit aucun autre chapitre (débit du ch. 11, crête à −6 dB de la check-list, intacts).",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche est ciblée, dans la voix du livre, sans marque, sans outil ni référence inventée, et les trois premiers repères (15 à 20 cm légèrement hors axe, filtre anti-souffle à une dizaine de centimètres, crête à −6 dBFS avec marge jusqu'à −3 dBFS) reprennent exactement le texte, avec signes et unités corrects. En revanche, l'encadré présente comme « repères du chapitre 13 » des éléments qui n'y sont pas posés et qui relèvent du montage — le chapitre renvoie explicitement le montage au chapitre 15 : filtre passe-haut 80 Hz (jusqu'à 100 Hz), creux d'égalisation de 2 à 3 dB en 200–350 Hz, soutien de 1 à 2 dB en 3–5 kHz, fondus de coupe de 10 à 30 ms, baisse des respirations de −6 à −10 dB. Cela méconnaît le plan du livre (capture dans le chapitre 13, traitement dans le chapitre 15) et introduit des notations non établies dans le passage ni rattachées à leur vrai chapitre. Placé entre l'annonce de la marge et la question « Pourquoi cette marge ? », l'encadré coupe aussi le lien direct de la question-réponse (secondaire). Corriger supprimerait ou réattribuerait la moitié des puces : ce n'est pas une petite retouche.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "L'encadré reprend fidèlement le budget des 25 minutes (3 + 17 + 2 + 3 = 25), les blocs de 5 min, les pauses de 0,3 s et 0,8 s et le seuil de réparation de 3 min, dans la voix du chapitre. En revanche, la ligne « Silence de repère : 2 s avant et après le repère verbal » n'a aucun ancrage dans le texte (ni durée de 2 s, ni repère verbal) : elle invente une règle. Il suffit de la retirer.",
+  "texte_corrige": "**Encadré — Budget-temps d'une séance de production (25 min)**\n- **Installation et test** : 3 min.\n- **Dictée** : 17 min (par blocs de 5 min).\n- **Reprises signalées** : 2 min.\n- **Journal et écoute** : 3 min.\n- **Pauses de script** : 0,3 s entre deux idées ; 0,8 s entre deux modules.\n- **Seuil de réparation** : 3 min maximum, sinon réenregistrer la phrase.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

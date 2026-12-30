@@ -1,0 +1,113 @@
+{
+ "retouches": [
+  {
+   "id": "R1-3",
+   "type": "remplacer",
+   "ancre": "Le processus d'ingestion des données est une étape critique où se joue 80 % de la performance finale de votre système.",
+   "texte": "Le processus d'ingestion des données est une étape critique : la qualité de la préparation documentaire pèse lourd dans le résultat final, sans qu'une part précise puisse être avancée.",
+   "justification": "Suppression du chiffre de 80 % au profit d'une formulation qualitative non chiffrée."
+  },
+  {
+   "id": "R1-3",
+   "type": "remplacer",
+   "ancre": "Un modèle d'embedding analyse chaque chunk et le convertit en un vecteur, c'est-à-dire une longue suite de nombres (souvent plus de 1500 dimensions).",
+   "texte": "Un modèle d'embedding analyse chaque chunk et le convertit en un vecteur, c'est-à-dire une longue suite de nombres (la dimension du vecteur est fixée par le modèle d'encodage, à relever dans sa documentation).",
+   "justification": "Remplacement de la valeur chiffrée par un renvoi à la documentation du modèle."
+  },
+  {
+   "id": "R1-3",
+   "type": "remplacer",
+   "ancre": "Une bonne pratique consiste à inclure un « chevauchement » (overlap) de 10 à 15 % entre les chunks pour éviter de perdre le contexte aux frontières des fragments.",
+   "texte": "Ces tailles et un éventuel « chevauchement » (overlap) de 10 à 15 % entre les chunks constituent des points de départ à régler sur votre propre corpus, et non des valeurs universellement recommandées.",
+   "justification": "Présentation de la taille et du recouvrement comme des points de départ à régler sur le corpus."
+  },
+  {
+   "id": "R1-3",
+   "type": "remplacer",
+   "ancre": "C'est pourquoi la **recherche hybride** est aujourd'hui la norme dans les systèmes RAG robustes.",
+   "texte": "C'est pourquoi la **recherche hybride** est aujourd'hui une pratique courante, à valider sur son corpus, dans les systèmes RAG robustes.",
+   "justification": "Remplacement du statut de norme par celui de pratique courante à valider."
+  },
+  {
+   "id": "R1-3",
+   "type": "remplacer",
+   "ancre": "Le RAG permet de contourner le problème de l'obsolescence des données et de garantir la confidentialité, puisque vos données sensibles n'ont pas besoin d'être utilisées pour entraîner le modèle ; elles sont simplement lues au moment de l'inférence.",
+   "texte": "Le RAG permet de contourner le problème de l'obsolescence des données et limite la quantité de texte transmis ; toutefois, les passages retrouvés quittent le périmètre local et la confidentialité dépend in fine de l'hébergement et des journaux (voir sections 6.1 et 4.4).",
+   "justification": "Nuance explicite sur la confidentialité avec renvoi aux sections 6.1 et 4.4."
+  },
+  {
+   "id": "R1-3",
+   "type": "inserer_apres",
+   "ancre": "Le RAG est un cycle d'amélioration continue où le prompt est le chef d'orchestre d'une symphonie de données.",
+   "texte": "Il faut néanmoins garder à l'esprit les limites inhérentes au RAG : une récupération manquée, des passages contradictoires ou un contexte noyé sous le bruit peuvent toujours faire échouer la génération.",
+   "justification": "Ajout d'une phrase sur les limites du RAG en 13.6."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "*Note importante : si votre base documentaire contient des données financières, des rapports de marchés ou des analyses d'investissement, gardez à l'esprit que le RAG ne transforme pas le modèle en conseiller agréé. Ce contenu et les réponses générées restent purement informatifs et ne constituent en aucun cas un conseil financier personnalisé.*",
+   "texte": "Notez que si votre base contient des données financières, l'exemple de synthèse de reporting illustre une technique de récupération documentaire, non une recommandation d'investissement (voir la règle des interdits en section 6.3).",
+   "justification": "Réduction de l'encart financier à une seule phrase fondue dans le texte avec renvoi à 6.3."
+  },
+  {
+   "id": "R1-6",
+   "type": "remplacer",
+   "ancre": "La deuxième étape est la création des **embeddings** (plongements lexicaux).",
+   "texte": "La deuxième étape est la création des **embeddings** (plongements lexicaux). C'est une suite de nombres qui place les passages proches par le sens dans un même voisinage. Cette disposition permet de chercher par ressemblance de sens et non par mot exact.",
+   "justification": "Glose du terme embedding en deux phrases lors de sa première occurrence."
+  },
+  {
+   "id": "R1-6",
+   "type": "remplacer",
+   "ancre": "On fait alors appel à un modèle de *Cross-encoder*, beaucoup plus lourd et lent, qui va lire attentivement ces 100 chunks, les comparer un par un avec la question de l'utilisateur, et les reclasser pour n'en garder que les 5 meilleurs.",
+   "texte": "On fait alors appel à un *cross-encoder*. C'est un second modèle qui relit ensemble la requête et chaque passage pour les classer plus finement. Ce travail s'effectue au prix d'un calcul plus lourd.",
+   "justification": "Glose du terme cross-encoder en deux phrases lors de sa première occurrence."
+  },
+  {
+   "id": "R16-6",
+   "type": "remplacer",
+   "ancre": "C'est ici qu'intervient l'une des avancées les plus structurantes de l'ingénierie des prompts moderne : la Génération Augmentée par Récupération, plus connue sous son acronyme anglais RAG (Retrieval-Augmented Generation).",
+   "texte": "C'est ici qu'intervient l'une des avancées les plus structurantes de l'ingénierie des prompts moderne : la Génération Augmentée par Récupération, plus connue sous son acronyme anglais RAG (Retrieval-Augmented Generation), formalisée par Lewis et al. (2020).",
+   "justification": "Ajout de l'appel court de la référence Lewis et al., 2020 à la première présentation du RAG."
+  },
+  {
+   "id": "R16-6",
+   "type": "inserer_apres",
+   "ancre": "Bienvenue dans le monde des agents.",
+   "texte": "\n\n### Bibliographie\n\nLewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Chen, S., Kiela, D. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *Advances in Neural Information Processing Systems*.",
+   "justification": "Ajout de l'entrée bibliographique complète et exacte en fin d'ouvrage pour Lewis et al., 2020, sans DOI ni pagination inventés."
+  },
+  {
+   "id": "Règle absolue",
+   "type": "remplacer",
+   "ancre": "Ces vecteurs sont ensuite stockés dans une base de données vectorielle (comme Pinecone, Milvus, Qdrant ou Chroma).",
+   "texte": "Ces vecteurs sont ensuite stockés dans une base de données vectorielle.",
+   "justification": "Suppression des noms de marques et d'outils commerciaux pour respecter la règle absolue."
+  },
+  {
+   "id": "Règle absolue",
+   "type": "remplacer",
+   "ancre": "Utilisez un notebook Python avec une bibliothèque comme `ChromaDB` ou `FAISS` et un modèle d'embedding open-source (ex: `all-MiniLM-L6-v2`).",
+   "texte": "Utilisez un notebook Python avec une bibliothèque vectorielle open-source et un modèle d'encodage libre.",
+   "justification": "Suppression des noms d'outils et de modèles spécifiques pour respecter la règle absolue."
+  },
+  {
+   "id": "Règle absolue",
+   "type": "remplacer",
+   "ancre": "la communauté s'appuie aujourd'hui sur des frameworks comme RAGAS ou TruLens, qui utilisent",
+   "texte": "la communauté s'appuie aujourd'hui sur des frameworks d'évaluation qui utilisent",
+   "justification": "Suppression des noms de frameworks spécifiques pour respecter la règle absolue."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-3",
+   "raison": "La consigne demande de remplacer la garantie de confidentialité en 13.4, mais cette section ne contient aucune mention de confidentialité ou de garantie associée à remplacer. La retouche n'a donc été appliquée qu'en 13.1."
+  },
+  {
+   "id": "R16-6",
+   "raison": "La consigne demande d'ajouter la référence de Brown et al. (2020) en section 9.1 pour le few-shot. Or, le texte fourni et le périmètre de cette tâche se limitent strictement au chapitre 13. La modification du chapitre 9 est impossible ici."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

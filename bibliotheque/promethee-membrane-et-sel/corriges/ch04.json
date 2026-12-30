@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Surface active d'un élément spirale de 8 pouces",
+   "corrige": "**Exercice 1 — Surface active d'un élément spirale de 8 pouces**\n\nDonnées : $D_{\\text{ext}} = 203{,}2\\ \\text{mm}$ donc $R = 101{,}6\\ \\text{mm}$ ; $d_{\\text{tube}} = 38{,}1\\ \\text{mm}$ donc $r_0 = 19{,}05\\ \\text{mm}$ ; $L_{\\text{tot}} = 1016\\ \\text{mm}$ ; $L_{\\text{active}} = 1000\\ \\text{mm} = 1{,}000\\ \\text{m}$ ; $N = 20$ feuilles ; largeur développée avant scellage $W = 950\\ \\text{mm}$ ; bandes de colle de 15 mm de chaque côté.\n\n---\n\n**1. Surface membranaire active**\n\nLa largeur réellement active d'une feuille est diminuée des deux bandes de colle latérales :\n$$\nb = W - 2\\times 15 = 950 - 30 = 920\\ \\text{mm} = 0{,}920\\ \\text{m}.\n$$\n\nChaque feuille est un sandwich à **deux faces actives** (rappel du §1 : « la surface utile est deux fois la surface géométrique de la feuille »). La surface totale s'écrit donc :\n$$\nA = 2 \\times N \\times b \\times L_{\\text{active}}\n   = 2 \\times 20 \\times 0{,}920 \\times 1{,}000\n   = 36{,}8\\ \\text{m}^2.\n$$\n\nConversion en pieds carrés ($1\\ \\text{m}^2 = 10{,}764\\ \\text{ft}^2$) :\n$$\nA = 36{,}8 \\times 10{,}764 \\approx 396\\ \\text{ft}^2.\n$$\n\n> **Résultat :** $A = 36{,}8\\ \\text{m}^2 \\approx 396\\ \\text{ft}^2$, ce qui correspond à la dénomination commerciale « 400 ft² » courante pour un 8 pouces.\n>\n> **Cohérence avec le chapitre :** le tableau du §1 indique pour un élément 8 pouces une surface typique de 35–40 m² obtenue avec 18–25 feuilles. Notre valeur de 36,8 m² pour 20 feuilles tombe exactement dans cette fourchette, ce qui valide le calcul.\n\n---\n\n**2. Pas radial $p$ du sandwich**\n\nLa section annulaire disponible entre le tube central et l'extérieur du rouleau vaut :\n$$\nS_{\\text{ann}} = \\pi\\left(R^2 - r_0^2\\right)\n             = \\pi\\left(101{,}6^2 - 19{,}05^2\\right)\n             = \\pi\\left(10\\,322{,}56 - 362{,}90\\right)\n             = \\pi \\times 9\\,959{,}66\n             \\approx 31\\,289\\ \\text{mm}^2.\n$$\n\nLa longueur développée totale de l'ensemble des feuilles est :\n$$\n\\sum W_i = N \\times W = 20 \\times 950 = 19\\,000\\ \\text{mm}.\n$$\n\nPar identification avec la formule du chapitre $\\sum W_i \\approx \\pi(R^2-r_0^2)/p$, le pas radial vaut :\n$$\np = \\frac{S_{\\text{ann}}}{\\sum W_i} = \\frac{31\\,289}{19\\,000} \\approx 1{,}647\\ \\text{mm} \\approx 1{,}65\\ \\text{mm}.\n$$\n\nSomme des épaisseurs physiques d'un sandwich (espaceur + membrane + tricot + membrane + colle/recouvrement) :\n$$\ne_{\\text{tot}} = 0{,}70 + 0{,}15 + 0{,}30 + 0{,}15 + 0{,}35 = 1{,}65\\ \\text{mm}.\n$$\n\n> **Résultat :** $p \\approx 1{,}65\\ \\text{mm}$, en accord parfait avec la somme des épaisseurs. La géométrie globale du rouleau et l'empilement local des couches donnent le même pas : c'est une excellente méthode de vérification lors de la lecture d'une fiche technique.\n\n---\n\n**3. Densité de surface rapportée au volume cylindrique**\n\nLe volume extérieur de l'élément (enveloppe cylindrique) :\n$$\nV = \\pi R^2 L_{\\text{tot}} = \\pi \\times (0{,}1016)^2 \\times 1{,}016\n  = \\pi \\times 0{,}01032 \\times 1{,}016\n  \\approx 0{,}0329\\ \\text{m}^3 = 32{,}9\\ \\text{L}.\n$$\n\nLa densité de surface spécifique :\n$$\n\\frac{A}{V} = \\frac{36{,}8}{0{,}0329} \\approx 1\\,118\\ \\text{m}^2/\\text{m}^3 \\approx 1\\,120\\ \\text{m}^2/\\text{m}^3.\n$$\n\n> **Résultat :** environ $1\\,120\\ \\text{m}^2/\\text{m}^3$. Cette valeur confirme l'ordre de grandeur donné au §2 : « un module spirale équivalent dépasse 1000 m²/m³ », soit environ dix fois la densité d'un module tubulaire (~95 m²/m³ pour l'exemple du texte).\n\n---\n\n**4. Vérification par la formule directe et rôle du nombre de feuilles**\n\nLa formule du chapitre s'écrit :\n$$\nA \\approx 2\\,L\\,\\eta\\,\\frac{\\pi(R^2-r_0^2)}{p},\n$$\navec $\\eta = b/W = 920/950 = 0{,}9684$ la fraction de largeur active. En utilisant $p = 1{,}647\\ \\text{mm} = 0{,}001647\\ \\text{m}$ :\n$$\nA \\approx 2 \\times 1{,}000 \\times 0{,}9684 \\times \\frac{0{,}031289}{0{,}001647}\n    = 2 \\times 0{,}9684 \\times 19{,}00\n    \\approx 36{,}8\\ \\text{m}^2.\n$$\n\nOn retrouve exactement le même résultat, ce qui est logique puisque $p$ a été déduit de $N \\times W$.\n\n**Pourquoi le nombre de feuilles ne change pas fondamentalement le résultat :** dans la formule $A = 2 L \\eta \\pi(R^2-r_0^2)/p$, la surface dépend du rayon extérieur $R$, du rayon du tube $r_0$, de la longueur active $L$, du pas $p$ et de la fraction active $\\eta$. Le nombre de feuilles $N$ n'y apparaît pas directement. Si, à pas $p$ fixé, on choisissait par exemple $N = 25$ feuilles au lieu de 20, la longueur développée $W$ de chaque feuille devrait diminuer (feuilles plus étroites) pour que le produit $N \\times W$ reste imposé par $\\pi(R^2-r_0^2)/p$. La longueur active $L$, elle, resterait inchangée. Le nombre de feuilles **répartit** la surface entre plus ou moins de plis, mais il ne la **crée** pas : ce qui crée la surface, c'est le volume annulaire disponible et la finesse du sandwich.\n\n> **Résultat :** $A \\approx 36{,}8\\ \\text{m}^2$ par la formule directe, identique au calcul feuille par feuille. $N$ est un choix de fabrication (maniabilité, largeur de la bande de polymère), pas un levier de surface.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2*20*0.92*1",
+     "valeur": "36.8",
+     "ok": true,
+     "calcule": "36.8"
+    },
+    {
+     "expression": "36.8*10.764",
+     "valeur": "396",
+     "ok": true,
+     "calcule": "396.115"
+    },
+    {
+     "expression": "3.14159*(101.6^2-19.05^2)/19000",
+     "valeur": "1.65",
+     "ok": true,
+     "calcule": "1.6468"
+    },
+    {
+     "expression": "36.8/0.0329",
+     "valeur": "1118",
+     "ok": true,
+     "calcule": "1118.54"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Couche limite et polarisation dans un canal à espaceurs",
+   "corrige": "**Exercice 2 — Couche limite et polarisation dans un canal à espaceurs**\n\nDonnées : hauteur de canal $h = 0{,}7\\ \\text{mm}$ ; $D_h = 1{,}3\\ \\text{mm} = 1{,}3\\times10^{-3}\\ \\text{m}$ ; $u = 0{,}15\\ \\text{m/s}$ ; $\\nu = 1{,}0\\times10^{-6}\\ \\text{m}^2/\\text{s}$ ; $D = 1{,}5\\times10^{-9}\\ \\text{m}^2/\\text{s}$ ; corrélation $Sh = 0{,}2\\,Re^{0{,}6}\\,Sc^{0{,}33}$ ; $J_w = 25\\ \\text{LMH}$ ; $\\pi_b = 27\\ \\text{bars}$ ; $c_p \\ll c_b$.\n\n---\n\n**1. Nombres adimensionnels $Re$, $Sc$ et $Sh$**\n\nReynolds :\n$$\nRe = \\frac{u\\,D_h}{\\nu} = \\frac{0{,}15 \\times 1{,}3\\times10^{-3}}{1{,}0\\times10^{-6}} = 195.\n$$\n\nSchmidt :\n$$\nSc = \\frac{\\nu}{D} = \\frac{1{,}0\\times10^{-6}}{1{,}5\\times10^{-9}} \\approx 667.\n$$\n\nCalcul soigneux des puissances fractionnaires (attention à ne pas confondre $Sc^{0{,}33}$ avec $Sc^{1/3}$) :\n$$\nRe^{0{,}6} = 195^{0{,}6} = \\exp(0{,}6\\,\\ln 195) = \\exp(0{,}6 \\times 5{,}273) \\approx 23{,}7,\n$$\n$$\nSc^{0{,}33} = 667^{0{,}33} = \\exp(0{,}33\\,\\ln 667) = \\exp(0{,}33 \\times 6{,}503) \\approx 8{,}55.\n$$\n\nD'où :\n$$\nSh = 0{,}2 \\times 23{,}7 \\times 8{,}55 \\approx 40{,}5.\n$$\n\n> **Résultat :** $Re \\approx 195$, $Sc \\approx 667$, $Sh \\approx 40{,}5$. Le régime est laminaire au sens du Reynolds, mais la grille d'espaceur provoque une transition précoce et un transfert de matière nettement accru par rapport à une fente lisse.\n\n---\n\n**2. Coefficient de transfert $k$ et épaisseur de couche limite $\\delta$**\n\nPar définition $Sh = k\\,D_h/D$, donc :\n$$\nk = \\frac{Sh\\,D}{D_h} = \\frac{40{,}5 \\times 1{,}5\\times10^{-9}}{1{,}3\\times10^{-3}}\n  \\approx 4{,}67\\times10^{-5}\\ \\text{m/s}.\n$$\n\nÉpaisseur de couche limite équivalente (modèle de film) :\n$$\n\\delta = \\frac{D}{k} = \\frac{1{,}5\\times10^{-9}}{4{,}67\\times10^{-5}}\n      \\approx 3{,}2\\times10^{-5}\\ \\text{m} = 32\\ \\mu\\text{m}.\n$$\n\n> **Résultat :** $k \\approx 4{,}7\\times10^{-5}\\ \\text{m/s}$ et $\\delta \\approx 32\\ \\mu\\text{m}$. Cette épaisseur, de l'ordre de quelques dizaines de micromètres, est typique d'un canal muni d'espaceurs ; sans grille, la couche limite serait nettement plus épaisse et le transfert beaucoup moins efficace.\n\n---\n\n**3. Facteur de polarisation et pression osmotique à la paroi**\n\nConversion du flux en m/s :\n$$\nJ_w = \\frac{25\\ \\text{L}\\cdot\\text{m}^{-2}\\cdot\\text{h}^{-1}}{3600\\ \\text{s/h} \\times 1000\\ \\text{L/m}^3}\n    = 6{,}94\\times10^{-6}\\ \\text{m/s}.\n$$\n\nAvec un rejet élevé ($c_p \\ll c_b$), le modèle de film donne :\n$$\n\\beta = \\exp\\!\\left(\\frac{J_w}{k}\\right) = \\exp\\!\\left(\\frac{6{,}94\\times10^{-6}}{4{,}67\\times10^{-5}}\\right)\n      = \\exp(0{,}149) \\approx 1{,}16.\n$$\n\nLa pression osmotique à la paroi (la concentration $c_w = \\beta\\,c_b$ et $\\pi$ est approximativement proportionnelle à $c$) :\n$$\n\\pi_w \\approx \\beta\\,\\pi_b = 1{,}16 \\times 27 \\approx 31{,}3\\ \\text{bars}.\n$$\n\n> **Résultat :** $\\beta \\approx 1{,}16$ et $\\pi_w \\approx 31{,}3\\ \\text{bars}$. L'hydrodynamique seule ajoute donc environ **4,3 bars** de « fausse pression osmotique » que la pompe doit vaincre sans produire d'eau supplémentaire. C'est une pénalité invisible sur un schéma, mais très réelle sur la facture énergétique.\n\n---\n\n**4. Sensibilité à la vitesse et au flux**\n\n**Cas A — Vitesse réduite à $u = 0{,}05\\ \\text{m/s}$** (flux inchangé à 25 LMH) :\n$$\nRe = \\frac{0{,}05 \\times 1{,}3\\times10^{-3}}{10^{-6}} = 65,\n$$\n$$\nRe^{0{,}6} = 65^{0{,}6} \\approx 12{,}2,\\qquad Sh = 0{,}2 \\times 12{,}2 \\times 8{,}55 \\approx 20{,}9,\n$$\n$$\nk = \\frac{20{,}9 \\times 1{,}5\\times10^{-9}}{1{,}3\\times10^{-3}} \\approx 2{,}41\\times10^{-5}\\ \\text{m/s},\n$$\n$$\n\\delta = \\frac{1{,}5\\times10^{-9}}{2{,}41\\times10^{-5}} \\approx 62\\ \\mu\\text{m},\n$$\n$$\n\\frac{J_w}{k} = \\frac{6{,}94\\times10^{-6}}{2{,}41\\times10^{-5}} \\approx 0{,}288,\\qquad\n\\beta = e^{0{,}288} \\approx 1{,}33,\\qquad \\pi_w \\approx 1{,}33 \\times 27 \\approx 36{,}0\\ \\text{bars}.\n$$\n\n**Cas B — Flux doublé à 50 LMH** (vitesse inchangée à 0,15 m/s) :\n$$\nJ_w = \\frac{50}{3600\\times1000} = 1{,}39\\times10^{-5}\\ \\text{m/s},\n$$\n$$\n\\frac{J_w}{k} = \\frac{1{,}39\\times10^{-5}}{4{,}67\\times10^{-5}} \\approx 0{,}297,\\qquad\n\\beta = e^{0{,}297} \\approx 1{,}35,\\qquad \\pi_w \\approx 1{,}35 \\times 27 \\approx 36{,}3\\ \\text{bars}.\n$$\n\n**Commentaire et synthèse**\n\n| Cas | $u$ (m/s) | $J_w$ (LMH) | $\\delta$ (µm) | $\\beta$ | $\\pi_w$ (bars) | Pénalité $\\pi_w - \\pi_b$ |\n|---|---|---|---|---|---|---|\n| Référence | 0,15 | 25 | 32 | 1,16 | 31,3 | +4,3 |\n| A : vitesse ÷ 3 | 0,05 | 25 | 62 | 1,33 | 36,0 | +9,0 |\n| B : flux × 2 | 0,15 | 50 | 32 | 1,35 | 36,3 | +9,3 |\n\nDiviser la vitesse par trois et doubler le flux produisent presque la même aggravation de la polarisation : la pénalité osmotique passe d'environ 4 bars à environ 9 bars. Cela illustre le message central du chapitre : **le module n'est pas un simple contenant, il fixe l'hydrodynamique qui, à son tour, fixe la pression osmotique réelle que la membrane doit vaincre**.\n\n**Impact sur le flux (à titre illustratif).** L'énoncé ne précise pas la pression appliquée. Si l'on se place, comme le fait l'exemple du §5, autour de 60 bars appliqués sur de l'eau de mer, la force motrice nette (en négligeant la perte côté perméat) passe de $60 - 31{,}3 \\approx 28{,}7$ bars à $60 - 36{,}0 \\approx 24{,}0$ bars dans le cas A, soit une **chute de flux d'environ 16 %** à perméabilité constante. Cette hypothèse de 60 bars doit être déclarée comme telle ; elle sert uniquement à convertir la pénalité osmotique en perte de production.\n\n**Trois leviers pour limiter $\\beta$** (conformément au §5) :\n- augmenter $u$ (donc $Re$ et $k$) : efficace mais coûteux en énergie de pompage et en perte de charge ;\n- réduire $J_w$ : efficace mais coûteux en surface membranaire installée ;\n- modifier l'espaceur pour accroître le brassage : efficace mais alourdit la perte de charge et réduit la densité d'empilement.\n\nIl n'y a pas d'optimisation gratuite : seulement un compromis entre énergie, surface et perte de charge, que le concepteur doit arbitrer en fonction de la salinité, de la viscosité et du coût de l'électricité.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.15*0.0013/1e-6",
+     "valeur": "195",
+     "ok": true,
+     "calcule": "195"
+    },
+    {
+     "expression": "1e-6/1.5e-9",
+     "valeur": "667",
+     "ok": true,
+     "calcule": "666.667"
+    },
+    {
+     "expression": "0.2*195^0.6*667^0.33",
+     "valeur": "40.5",
+     "ok": true,
+     "calcule": "40.4587"
+    },
+    {
+     "expression": "exp(25/3600000/(40.5*1.5e-9/0.0013))*27",
+     "valeur": "31.3",
+     "ok": true,
+     "calcule": "31.3258"
+    }
+   ]
+  }
+ ]
+}

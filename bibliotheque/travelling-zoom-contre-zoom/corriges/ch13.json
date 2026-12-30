@@ -1,0 +1,97 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calculer les distances pour un zoom compensé 35 → 70 → 140 mm",
+   "corrige": "**Objectif de l'exercice.** Appliquer la règle fondamentale du zoom compensé — le rapport $D/f$ reste constant — à une série de focales concrètes, puis comprendre ce qui se passe lorsque l'on change le point de départ sans changer le geste.\n\n---\n\n### Partie A — Point de départ : 35 mm à 1,75 m\n\n**Étape 1 : calculer le rapport initial (la « signature » du plan).**\n\nOn convertit d'abord toutes les grandeurs dans la même unité, ici le millimètre :\n\n$$D_1 = 1{,}75 \\text{ m} = 1750 \\text{ mm}, \\quad f_1 = 35 \\text{ mm}$$\n\nLe rapport qui doit rester constant est :\n\n$$k = \\frac{D_1}{f_1} = \\frac{1750}{35} = 50$$\n\nCe nombre sans dimension, $k = 50$, est la signature du plan. Il suffit à lui seul à reconstruire toutes les positions intermédiaires.\n\n**Étape 2 : calculer les distances pour 70 mm et 140 mm.**\n\nLa règle du chapitre s'écrit $D = k \\times f$, ou, de façon équivalente, $D_2 = D_1 \\times \\dfrac{f_2}{f_1}$. Appliquons les deux formulations pour vérifier la cohérence.\n\n- Pour $f_2 = 70$ mm :\n  $$D_2 = k \\times f_2 = 50 \\times 70 = 3500 \\text{ mm} = 3{,}50 \\text{ m}$$\n  (vérification : $1{,}75 \\times \\dfrac{70}{35} = 1{,}75 \\times 2 = 3{,}50$ m ✓)\n\n- Pour $f_3 = 140$ mm :\n  $$D_3 = k \\times f_3 = 50 \\times 140 = 7000 \\text{ mm} = 7{,}00 \\text{ m}$$\n  (vérification : $1{,}75 \\times \\dfrac{140}{35} = 1{,}75 \\times 4 = 7{,}00$ m ✓)\n\nOn constate que chaque doublement de la focale impose un doublement de la distance : 1,75 m → 3,50 m → 7,00 m. Le trajet total de la caméra est de $7{,}00 - 1{,}75 = 5{,}25$ m.\n\n**Étape 3 : vérifier que le grandissement reste identique.**\n\nOn utilise la formule exacte du chapitre : $m = \\dfrac{f}{D - f}$.\n\n- Étape 1 : $m_1 = \\dfrac{35}{1750 - 35} = \\dfrac{35}{1715} \\approx 0{,}02041$\n- Étape 2 : $m_2 = \\dfrac{70}{3500 - 70} = \\dfrac{70}{3430} \\approx 0{,}02041$\n- Étape 3 : $m_3 = \\dfrac{140}{7000 - 140} = \\dfrac{140}{6860} \\approx 0{,}02041$\n\nLes trois valeurs sont identiques aux arrondis près : le verrou est bien tenu.\n\nPour un sujet de hauteur réelle $H = 50$ cm $= 500$ mm, la hauteur sur le capteur vaut :\n\n$$h = m \\times H \\approx 0{,}02041 \\times 500 \\approx 10{,}2 \\text{ mm}$$\n\nCette valeur de 10,2 mm doit rester constante pendant tout le mouvement : c'est le « verrou » du plan.\n\n---\n\n### Partie B — Point de départ modifié : 35 mm à 2,00 m\n\n**Étape 4 : recalculer la signature du plan.**\n\n$$k' = \\frac{2000}{35} \\approx 57{,}14$$\n\nLe coefficient a changé : on n'est plus dans le même plan.\n\n**Étape 5 : recalculer les distances.**\n\nLa proportion entre étapes reste dictée par les rapports de focales (×2, ×4), donc :\n\n- $D_1 = 2{,}00$ m\n- $D_2 = 2{,}00 \\times 2 = 4{,}00$ m\n- $D_3 = 2{,}00 \\times 4 = 8{,}00$ m\n\n**Étape 6 : recalculer le grandissement.**\n\n$$m_1 = \\frac{35}{2000 - 35} = \\frac{35}{1965} \\approx 0{,}01781$$\n\nPour un sujet de 50 cm : $h \\approx 0{,}01781 \\times 500 \\approx 8{,}9$ mm sur le capteur, contre 10,2 mm dans la partie A.\n\n---\n\n### Conclusion — Ce qui change et ce qui ne change pas\n\n| Grandeur | Partie A ($k = 50$) | Partie B ($k \\approx 57{,}14$) |\n|---|---|---|\n| Proportion entre étapes | ×2 puis ×4 | ×2 puis ×4 |\n| Distances successives | 1,75 m → 3,50 m → 7,00 m | 2,00 m → 4,00 m → 8,00 m |\n| Grandissement | $\\approx 0{,}0204$ | $\\approx 0{,}0178$ |\n| Taille du sujet (50 cm) sur capteur | 10,2 mm | 8,9 mm |\n\n**À retenir.** La *proportion* entre les étapes (le « geste ») est toujours la même : doubler la focale impose de doubler la distance, quelle que soit la situation initiale. En revanche, le *coefficient* $k = D/f$ fixe le cadrage effectif : changer $k$, c'est changer de plan (plus serré ou plus large) sans changer de mécanique. Sur le terrain, on choisit $k$ en fonction de la taille du sujet et du capteur, puis on déroule le mouvement avec la même règle de proportionnalité.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1750/35",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "35/1715",
+     "valeur": "0.02041",
+     "ok": true,
+     "calcule": "0.0204082"
+    },
+    {
+     "expression": "0.02041*500",
+     "valeur": "10.2",
+     "ok": true,
+     "calcule": "10.205"
+    },
+    {
+     "expression": "35/1965",
+     "valeur": "0.01781",
+     "ok": true,
+     "calcule": "0.0178117"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Tourner un zoom compensé manuel sur rails et mesurer l'erreur de taille",
+   "corrige": "**Nature de l'exercice.** Il s'agit d'un exercice pratique de tournage et de mesure. Aucune mesure n'est fournie ici : c'est à vous de les produire en réalisant le plan. Le corrigé décrit la démarche attendue, les valeurs théoriques que vous devez pouvoir calculer *avant* de tourner, ce que vous devez observer, et les erreurs fréquentes à diagnostiquer.\n\n---\n\n### 1. Préparation — Ce qu'il faut faire avant de tourner\n\n**Choisir un sujet stable et mesurable.** Une personne assise, une chaise, une bouteille sur un pied : l'essentiel est que le sujet ne bouge pas pendant les prises et qu'il présente un repère vertical net (sommet de la tête / bord de l'épaule, haut / bas de la bouteille). Un sujet debout est à éviter pour une première tentative : le moindre balancement du corps se traduira par une variation de taille apparente qui parasitera votre mesure.\n\n**Choisir les focales et calculer les distances théoriques.** Avant même de poser la caméra, appliquez l'exercice 1 avec votre propre matériel. Par exemple, si vous partez de $f_1 = 35$ mm à $D_1 = 2{,}00$ m, le rapport est $k = 2000/35 \\approx 57{,}14$, et les positions théoriques pour 50 mm et 70 mm seront $D_2 \\approx 2{,}86$ m et $D_3 \\approx 4{,}00$ m. Notez ces valeurs sur une feuille de route.\n\n**Matérialiser les repères.**\n\n- Au sol : un repère à la distance de départ, un repère à la distance d'arrivée, mesurés au ruban depuis le plan du sujet (et non depuis la caméra, qui a une épaisseur).\n- Sur la bague de zoom : une bande de ruban adhésif sur laquelle vous tracez trois traits correspondant aux trois focales choisies. Ces traits sont votre « partition » : ils vous permettent de vérifier visuellement, pendant le mouvement, que la bague est bien à la bonne position.\n\n**Régler et verrouiller la mise au point.** Faites la mise au point sur le sujet à la distance de départ, puis, si votre objectif le permet, verrouillez-la. Si vous ne verrouillez pas, la mise au point devra être suivie pendant le mouvement, ce qui ajoute une difficulté : l'erreur de suivi de point se confondra alors avec l'erreur de compensation.\n\n---\n\n### 2. Tournage — Ce qu'il faut observer pendant le geste\n\n**Le geste.** Une main pousse le chariot, l'autre tourne la bague. Le mouvement doit être continu et régulier, sans à-coups. La difficulté centrale n'est pas mathématique (la règle est simple) mais motrice : synchroniser deux gestes de vitesses différentes.\n\n**Ce que l'on doit observer à l'œil pendant la prise.**\n\n- Le sujet doit rester *visuellement* à la même taille dans le viseur. C'est votre indicateur en temps réel.\n- L'arrière-plan doit changer d'échelle (se comprimer si vous reculez et zoomez, se dilater si vous avancez et dézoomez).\n- Un premier plan (pied de lumière, branche, cadre de porte) doit défiler rapidement, signalant le déplacement physique de la caméra.\n\nSi le sujet « gonfle » ou « maigrit » à l'œil pendant le mouvement, la compensation est ratée : arrêtez et recommencez.\n\n**Nombre de prises.** Répétez au moins trois fois. La variabilité entre les prises est une information : si les trois prises donnent des erreurs différentes, la cause est la régularité du geste ; si les trois donnent la même erreur dans le même sens, la cause est probablement un biais systématique (mauvais alignement du rail, mauvaise mesure initiale).\n\n---\n\n### 3. Mesure — Ce qu'il faut faire après le tournage\n\n**Extraire trois images** (début, milieu, fin) et mesurer la hauteur du sujet en pixels, toujours entre les mêmes repères anatomiques ou géométriques.\n\n**Remplir le tableau** fourni dans l'énoncé. L'écart en pourcentage se calcule ainsi :\n\n$$\\text{Écart (\\%)} = 100 \\times \\frac{h_{\\text{image}} - h_{\\text{début}}}{h_{\\text{début}}}$$\n\n**Valeurs théoriques calculables.** Si la compensation est parfaite, les trois hauteurs mesurées doivent être identiques aux arrondis de mesure près. L'écart théorique est donc **0 %** aux trois étapes. Toute valeur non nulle est une erreur, dont il faut chercher la cause.\n\n**Seuils d'interprétation** donnés par le chapitre :\n\n- $\\pm 2$ % : bon résultat pour un tournage manuel. L'erreur est à peine visible à l'œil.\n- Au-delà de $\\pm 5$ % : l'erreur devient visible, le sujet « respire ». Il faut diagnostiquer.\n\n---\n\n### 4. Diagnostic — Les erreurs fréquentes, dans l'ordre de probabilité\n\nLe chapitre fournit une liste ordonnée. Suivez-la strictement, en ne corrigeant **qu'une seule cause à la fois** entre deux prises :\n\n1. **Rail mal aligné sur le sujet.** Si le rail n'est pas exactement dans l'axe caméra–sujet, la distance réelle parcourue diffère de la distance théorique. Vérifiez au cordeau ou au laser que le rail pointe vers le sujet.\n2. **Bague de zoom tournée à une mauvaise vitesse par rapport au chariot.** C'est l'erreur la plus fréquente en début d'apprentissage. Le remède est la répétition : le geste s'apprend comme un instrument.\n3. **Sujet qui a bougé.** Même un léger balancement d'une personne debout modifie sa taille apparente. Refaites la prise avec un sujet inanimé pour isoler cette cause.\n4. **Mise au point qui « respire ».** Certains objectifs modifient légèrement le cadrage lorsqu'on tourne la bague de mise au point. Si votre objectif présente ce défaut, travaillez à mise au point fixe (verrouillée) et ne la retouchez pas pendant le mouvement.\n5. **Vibrations de la caméra.** Un chariot mal serré, un pied instable, un vent latéral : tout ce qui fait trembler l'image rend la mesure de pixels imprécise, même si la compensation est correcte.\n\n---\n\n### 5. Ce que l'exercice doit vous apprendre\n\nLa formule du zoom compensé est triviale ; le geste ne l'est pas. L'exercice vous fait toucher du doigt la différence entre *savoir* que $D/f$ doit rester constant et *tenir* cette relation en temps réel, avec deux mains qui font deux choses différentes. C'est cette différence qui sépare un dolly zoom réussi d'un dolly zoom « à peu près » : l'œil tolère mal l'à-peu-près sur le seul élément qui devait rester stable.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2000/35",
+     "valeur": "57.14",
+     "ok": true,
+     "calcule": "57.1429"
+    },
+    {
+     "expression": "2000/35*50/1000",
+     "valeur": "2.86",
+     "ok": true,
+     "calcule": "2.85714"
+    },
+    {
+     "expression": "2000/35*70/1000",
+     "valeur": "4.00",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "100*(105-100)/100",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Générer une vidéo IA avec le prompt « dolly zoom » et analyser la stabilité du sujet",
+   "corrige": "**Nature de l'exercice.** Exercice ouvert d'analyse critique. Il ne s'agit pas d'obtenir un « beau plan » mais de *mesurer* ce que l'outil a réellement produit, en confrontant le résultat à la définition mathématique du zoom compensé donnée au chapitre 13. Le corrigé ci-dessous propose une démarche modèle et les critères d'une bonne réponse.\n\n---\n\n### 1. Démarche attendue\n\n**Produire trois vidéos selon le protocole de l'énoncé.**\n\n- **Version A** : prompt descriptif explicite, sans terme technique. Exemple : *« caméra qui recule en ligne droite pendant que la focale augmente ; le visage du sujet garde exactement la même taille dans le cadre ; l'arrière-plan se comprime et les lignes deviennent plus parallèles ; mouvement continu, sans coupure »*. Fixer la graine aléatoire et une intensité de mouvement basse pour limiter les déformations.\n- **Version B** : prompt réduit au seul terme *« dolly zoom »*, sans précision.\n- **Version C** : sens inverse (caméra qui avance, focale qui baisse, arrière-plan qui se dilate).\n\nSi l'outil permet de fournir une image de départ, utilisez la même pour les trois versions afin de pouvoir comparer.\n\n---\n\n### 2. Grille d'analyse — Exemple de réponse modèle\n\nPour chaque version, remplir le tableau suivant en extrayant trois images (début, milieu, fin) et en mesurant la hauteur du sujet en pixels.\n\n| Critère | Version A (prompt descriptif) | Version B (« dolly zoom » seul) | Version C (sens inverse) |\n|---|---|---|---|\n| Hauteur sujet début (px) | *à mesurer* | *à mesurer* | *à mesurer* |\n| Hauteur sujet milieu (px) | *à mesurer* | *à mesurer* | *à mesurer* |\n| Hauteur sujet fin (px) | *à mesurer* | *à mesurer* | *à mesurer* |\n| Écart de taille du sujet | *%* | *%* | *%* |\n| Évolution de l'arrière-plan | *se comprime / stable / se dilate / autre* | | |\n| Défilement d'un premier plan | *oui / non* | | |\n| Artefacts observés | *visage qui change, membres surnuméraires, fond qui fond, perspective contradictoire…* | | |\n| Diagnostic | *vrai dolly zoom / simple zoom / simple travelling / morphing* | | |\n\n---\n\n### 3. Critères d'une bonne réponse\n\nUne analyse est jugée satisfaisante si elle remplit **tous** les critères suivants :\n\n**(a) La mesure prime sur l'impression.** L'étudiant a effectivement compté les pixels, et ne s'est pas contenté d'une impression visuelle. Le chapitre le rappelle : *« Votre mesure de la hauteur du sujet en pixels tranchera plus sûrement que l'impression visuelle. »* Un écart de $\\pm 2$ % est tolérable ; au-delà de 5 %, le verrou n'est pas tenu.\n\n**(b) Le diagnostic est tranché.** L'étudiant identifie, pour chaque version, lequel des quatre cas suivants s'est produit :\n\n- **Vrai dolly zoom** : sujet stable, arrière-plan qui change d'échelle, défilement d'un premier plan visible, perspective cohérente.\n- **Simple zoom** : le sujet et l'arrière-plan grandissent (ou rapetissent) ensemble, dans la même proportion. L'effet disparaît.\n- **Simple travelling** : la caméra recule (ou avance) sans compensation de focale, le sujet change de taille à l'image.\n- **Morphing** : le sujet lui-même se déforme au fil du temps (visage qui se recompose, proportions qui dérivent). Ce n'est plus un effet optique, c'est une transformation de l'identité.\n\n**(c) Les artefacts sont nommés précisément.** Au lieu d'écrire *« la vidéo est bizarre »*, l'étudiant décrit : *« le visage change de forme entre le début et la fin »*, *« un membre surnuméraire apparaît à 2 s »*, *« les lignes de fuite de l'arrière-plan ne convergent pas vers le même point de fuite que le sujet »*. Cette précision montre qu'il a compris la distinction du chapitre entre le sujet (qui doit rester identique à lui-même) et l'espace autour (qui, lui, a le droit de se transformer).\n\n**(d) La leçon du chapitre est formulée.** La conclusion doit reprendre l'idée centrale : *« un dolly zoom n'est pas un mot que l'on donne à une machine, c'est une relation que l'on tient entre deux nombres »*. Si l'outil échoue avec le terme technique (version B), l'étudiant doit expliquer pourquoi : le terme est polysémique dans les données d'entraînement et souvent associé à de simples zooms ou à des effets de style sans rigueur géométrique. Si la version A (prompt descriptif) réussit mieux, c'est parce qu'elle décrit séparément les deux mouvements (recul + augmentation de focale) au lieu de s'en remettre à une étiquette.\n\n---\n\n### 4. Exemple de conclusion modèle\n\n> « Sur les trois versions testées, seule la version A (prompt descriptif) approche un vrai zoom compensé : la hauteur du sujet varie de moins de 3 % entre le début et la fin, et l'arrière-plan se comprime visiblement. La version B, générée avec le seul mot *dolly zoom*, se réduit à un simple zoom numérique : sujet et fond grandissent ensemble, l'effet est absent. La version C (sens inverse) présente un morphing du visage : le sujet n'est plus identique à lui-même, ce qui viole la condition fondamentale du procédé. La leçon est celle du chapitre : la compensation est une relation mathématique entre distance et focale, pas un mot-clé. Pour l'obtenir d'un outil génératif, il faut décrire les deux mouvements séparément et vérifier le résultat au pixel près, comme on le ferait sur un tournage réel. »\n\n---\n\n### 5. Ce qui disqualifie une réponse\n\n- Absence de mesure en pixels (analyse purement subjective).\n- Confusion entre « zoom » et « dolly zoom » dans le diagnostic.\n- Attribution de l'effet à un « style » ou à une « ambiance » sans référence à la relation $D/f = \\text{constante}$.\n- Invention de noms d'outils, de marques ou de modèles qui ne figurent pas dans l'énoncé.\n- Copie d'un plan de film comme référence esthétique (le chapitre 13 explique explicitement pourquoi cette démarche est stérile).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "100*2/100",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "100*5/100",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "100*3/100",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    }
+   ]
+  }
+ ]
+}

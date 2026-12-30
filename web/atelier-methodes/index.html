@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier des méthodes</title>
-<meta name="claude:search" content="Application en français qui guide pas à pas sept méthodes de production assistée par IA : livre, livre à angle neuf, chansons pour Suno, paroles en derja tunisienne, leçon de langue, dictionnaire de compétences, demande relue. On remplit des champs, on lance ou copie la consigne, et des contrôles qualité vérifient la réponse. Deux autres pages classent les livres par thème et les outils du dépôt. Bandeau indigo, fond clair.">
+<meta name="claude:search" content="Application en français qui guide pas à pas douze méthodes de production assistée par IA : livre, livre à angle neuf, chansons pour Suno, paroles en derja tunisienne, leçon de langue, dictionnaire de compétences, mots expliqués, montage de prononciations, vidéo animée, fiches pour image et vidéo IA, jury et révision, demande relue. On remplit des champs, on lance ou copie la consigne, et des contrôles qualité vérifient la réponse. Deux autres pages classent les livres par thème et par note du jury, et les outils du dépôt. Bandeau indigo, fond clair.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
 <style>
@@ -42,6 +42,7 @@ pre{margin:0;padding:14px;background:var(--soft);border-radius:6px;white-space:p
 #rail ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 #rail li>button,#rail li>a{width:100%;min-height:44px;border:0;background:none;text-align:start;text-decoration:none;color:inherit;padding:9px 12px;border-radius:6px;font-weight:500;display:block}
 #rail [aria-current]{background:var(--soft);color:var(--dia);font-weight:700}
+#rail .gr{font-size:14px;color:var(--mut);padding:10px 12px 0}#rail .gr:first-child{padding-top:0}
 #rail small{display:block;font-weight:400;color:var(--mut);font-size:14px}
 #travail{display:grid;gap:26px}
 #pas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -76,7 +77,7 @@ summary{cursor:pointer;font-weight:600;padding-block:10px;color:var(--dia)}
 .liste .mut{font-size:15px}
 [hidden]{display:none!important}
 @media(max-width:860px){#v-methodes{grid-template-columns:minmax(0,1fr);gap:24px}
-#rail ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#rail #lm small{display:none}#lm a{border:1px solid var(--line)!important}h2{font-size:28px}}
+#rail ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#rail .gr{grid-column:1/-1;padding-inline:0}#lm a{border:1px solid var(--line)!important}h2{font-size:28px}}
 @media(max-width:560px){.liste li{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -94,11 +95,12 @@ summary{cursor:pointer;font-weight:600;padding-block:10px;color:var(--dia)}
 </div>
 
 <div id="v-themes" class="page" hidden>
-  <div><h2>Quatre productions, une même façon de travailler</h2></div>
+  <div><h2>Sept productions, une même façon de travailler</h2></div>
   <div id="projets"></div>
     <section><h3 style="margin-bottom:12px">Livres par famille de thèmes</h3><div class="fam" id="fam"></div></section>
+    <section><h3 style="margin-bottom:12px">Éditions</h3><ul class="liste" id="editions"></ul></section>
     <section><h3 style="margin-bottom:12px">À reprendre</h3><ul class="liste" id="alertes"></ul></section>
-  <section><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 id="nl"></h3><input id="q" type="search" placeholder="Chercher un titre ou un thème" aria-label="Chercher un livre" style="max-width:340px"></div>
+  <section><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 id="nl"></h3><span class="row" style="flex:0 1 auto"><select id="qe" aria-label="Édition" style="width:auto"></select><select id="qt" aria-label="Trier" style="width:auto;max-width:100%"><option value="titre">Par titre</option><option value="jury">Par note du jury</option><option value="acad">Par note académique</option><option value="priorite">Par projet le plus prometteur</option></select><input id="q" type="search" placeholder="Chercher un titre ou un thème" aria-label="Chercher un livre" style="width:260px;max-width:100%"></span></div>
   <ul class="liste" id="livres"></ul><p style="margin-top:14px"><button id="plus">Afficher la suite</button></p></section>
 </div>
 
@@ -112,7 +114,7 @@ summary{cursor:pointer;font-weight:600;padding-block:10px;color:var(--dia)}
 <script src="methodes.js"></script>
 <script>
 {
-const DEPOT = "https://github.com/Masterservices/AgentsECCtest1/blob/main/";
+const DEPOT = "https://github.com/Masterservices/AgentsECCtest1/blob/claude/project-organization-workflows-b1ll7n/";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const lien = (f, nom = f) => `<a href="${esc(encodeURI(DEPOT + f))}" target="_blank" rel="noopener">${esc(nom)}</a>`;
@@ -184,7 +186,7 @@ async function charger() {
 
 /* ---------- Liste de gauche ---------- */
 function rail() {
-  $("lm").innerHTML = METHODES.map(m => `<li><a href="#methode-${m.cle}" ${D?.m === m.cle ? 'aria-current="true"' : ""}>${esc(m.nom)}<small>${m.etapes.length} étapes</small></a></li>`).join("");
+  $("lm").innerHTML = [...new Set(METHODES.map(m => m.groupe))].map(g => `<li class="gr">${esc(g)}</li>` + METHODES.filter(m => m.groupe === g).map(m => `<li><a href="#methode-${m.cle}" ${D?.m === m.cle ? 'aria-current="true"' : ""}>${esc(m.nom)}</a></li>`).join("")).join("");
   $("ld").innerHTML = [...dossiers.values()].sort((a, b) => b.maj - a.maj).map(d => `<li><button data-dos="${esc(d.id)}" ${D?.id === d.id ? 'aria-current="true"' : ""}>${esc(d.nom)}<small>${esc(methode(d.m).nom)}</small></button></li>`).join("");
 }
 $("ld").onclick = e => { const b = e.target.closest("[data-dos]"); if (b) ouvrir(dossiers.get(b.dataset.dos)); };
@@ -196,18 +198,19 @@ function ouvrir(d) {
 
 /* ---------- Espace de travail ---------- */
 const sortie = (d = D) => k => d.sorties[k] || "";
-const pieces = e => e.pieces ? L(e.pieces(sortie())) : null;
+const pieces = e => e.pieces ? L(e.pieces(sortie(), D.champs)) : null;
 function cle(e) {
   const P = pieces(e); if (!P) return e.cle;
   const k = D.id + e.cle; if (!P.some(p => p.cle === piece[k])) piece[k] = (P.find(p => !D.sorties[e.cle + ":" + p.cle]) || P[0])?.cle;
   return e.cle + ":" + piece[k];
 }
 const num = k => k.split(":")[1];
-const pret = e => (e.pret ? e.pret(sortie()) : true) && (!e.pieces || pieces(e).length > 0) && (e.type !== "choix" || e.options(sortie()).length > 0);
+const pret = e => (e.pret ? e.pret(sortie(), D.champs) : true) && (!e.pieces || pieces(e).length > 0) && (e.type !== "choix" || e.options(sortie()).length > 0);
 const verdict = (e, k = cle(e)) => D.sorties[k] && e.controle ? e.controle(D.sorties[k], D.champs, sortie(), num(k)) : [];
 const relu = e => { try { return JSON.parse(D.sorties[e.cle]); } catch (x) { return { coches: [], note: "", remarque: "" }; } };
 function statut(e) {
   if (e.type === "relecture") { const n = relu(e).coches.filter(Boolean).length; return [n === e.points.length ? "fait" : n ? "revoir" : "", `${n} sur ${e.points.length} points`]; }
+  if (e.type === "calcul") return pret(e) ? ["fait", "Prêt"] : ["", "À faire"];
   if (e.type === "choix") return D.sorties[e.cle] ? ["fait", "Choisie"] : ["", "À faire"];
   const P = pieces(e), ks = P ? P.map(p => e.cle + ":" + p.cle) : [e.cle], faits = ks.filter(k => D.sorties[k]);
   if (!faits.length) return ["", "À faire"];
@@ -223,6 +226,7 @@ function champ(c) {
     : c.type === "nombre" ? `<input ${a} type="number" min="${c.min}" max="${c.max}" value="${esc(v)}">` : `<input ${a} value="${esc(v)}">`;
   return `<label class="${c.type === "long" ? "long" : ""}">${esc(c.nom)}${f}</label>`;
 }
+const commande = () => { const c = methode(D.m).serie.commande; return typeof c === "function" ? c(D.champs) : c; };
 function travail() {
   const m = methode(D.m), enregistre = dossiers.has(D.id);
   $("travail").innerHTML = `<div style="display:grid;gap:8px"><h2>${esc(m.nom)}</h2><p>${esc(m.resultat)}</p><p class="mut" style="max-width:70ch">${esc(m.pourquoi)}</p></div>
@@ -231,7 +235,7 @@ function travail() {
   ${m.etapes.map((e, i) => `<section class="etape" id="e-${i}"></section>`).join("")}
   <section class="etape"><h3>Emporter le résultat</h3><div class="row"><button data-a="copier-tout">Copier tout</button><button data-a="fichier" ${window.claude && !telecharger ? "hidden" : ""}>Télécharger</button>
   <button data-a="nouveau">Nouveau dossier</button>${enregistre ? '<button data-a="supprimer">Supprimer ce dossier</button>' : ""}</div></section>
-  <section class="etape"><h3>Produire en série dans le dépôt</h3><p>${esc(m.serie.texte)}</p><pre>${esc(m.serie.commande)}</pre><div class="row"><button data-a="copier-cmd">Copier la commande</button></div>
+  <section class="etape"><h3>Produire en série dans le dépôt</h3><p>${esc(m.serie.texte)}</p><pre id="cmd">${esc(commande())}</pre><div class="row"><button data-a="copier-cmd">Copier la commande</button></div>
   <p class="small mut">Code d'origine : ${m.source.map(f => lien(f)).join(", ")}</p></section>`;
   m.etapes.forEach((e, i) => etape(i)); pas();
 }
@@ -245,6 +249,7 @@ function etape(i) {
     return;
   }
   if (!pret(e)) { b.innerHTML = tete + `<p class="mut">${esc(e.attente || "Terminez d'abord l'étape précédente.")}</p>`; return; }
+  if (e.type === "calcul") { b.innerHTML = tete + `<pre dir="auto">${esc(e.texte(D.champs, sortie()))}</pre>`; return; }
   if (e.type === "choix") {
     b.innerHTML = tete + `<div class="choix">${e.options(sortie()).map((o, n) => `<label><input type="radio" name="opt" id="o-${n}" data-opt="${esc(o.nom)}" ${D.sorties[e.cle] === o.nom ? "checked" : ""}><span><b>${esc(o.nom)}</b><br>${esc(o.detail)}<br><span class="mut small">${esc(o.note)}</span></span></label>`).join("")}</div>`;
     return;
@@ -267,15 +272,38 @@ function resultat(i) {
   const e = methode(D.m).etapes[i]; if (!$("ct-" + i)) return;
   if (cours && cours.d === D && cours.k === cle(e)) { $("ct-" + i).innerHTML = ""; return; }
   $("ct-" + i).innerHTML = verdict(e).map(x => `<li class="${x.ok ? "" : "non"}">${esc(x.texte)}</li>`).join("");
-  const j = e.format === "json" && CONTROLES.lireJSON(D.sorties[e.cle]), f = VUES[e.vue || e.cle];
+  if (e.apercu) return apercu(i);
+  const j = e.format === "json" && CONTROLES.lireJSON(D.sorties[cle(e)]), f = VUES[e.vue || e.cle];
   try { $("vue-" + i).innerHTML = j && f ? f(j) : ""; } catch (x) { $("vue-" + i).innerHTML = ""; }  // JSON de forme inattendue : la réponse brute reste lisible
 }
+/* Aperçu d'une animation : la page générée tourne dans un cadre isolé, sans accès à cette page ni à vos dossiers */
+function apercu(i) {
+  const h = CONTROLES.lireHTML(D.sorties[cle(methode(D.m).etapes[i])]), z = $("vue-" + i);
+  if (!h) { z.innerHTML = ""; return; }
+  if (z.dataset.h === h && z.firstChild) return;
+  z.dataset.h = h;
+  const [l, t] = D.champs.format.match(/\d+/g), duree = +D.champs.duree || 10;
+  z.innerHTML = `<iframe sandbox="allow-scripts" title="Aperçu de l'animation" style="aspect-ratio:${l}/${t};width:min(100%,${l > t ? 720 : l === t ? 480 : 340}px);border:0;border-radius:8px;background:#000"></iframe><p class="small mut" id="ap-${i}" role="status"></p>`;
+  const joueur = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(D.champs.police)}:wght@400;700&display=swap"><script>{const d=${duree},o=performance.now(),dire=m=>parent.postMessage({apercu:${i},m},"*");let mort=0;onerror=m=>{mort=1;dire(String(m))};
+if(typeof renderAt!=="function")dire("La fonction renderAt est absente.");else{const f=n=>{try{renderAt(((n-o)/1000%d+d)%d)}catch(e){return dire(e.message)}mort||requestAnimationFrame(f)};requestAnimationFrame(f)}}<\/script>`;
+  z.firstChild.srcdoc = h.replace(/<\/html>\s*$/i, () => joueur + "</html>");
+}
+addEventListener("message", e => {
+  const i = e.data?.apercu, z = Number.isInteger(i) && $("ap-" + i);
+  if (z && e.source === $("vue-" + i).firstChild.contentWindow) { z.textContent = "Erreur dans l'animation : " + String(e.data.m).slice(0, 200); z.classList.add("bad"); }
+});
 /* Mise en forme des réponses JSON */
 const VUES = {
   plan: p => `<article><b>${esc(p.titre)}</b><span>${esc(p.sous_titre)}</span>${L(p.parties).map(x => `<div><b>${esc(x.titre)}</b><br>${L(x.chapitres).map(c => `${esc(c.numero)}. ${esc(c.titre)}`).join("<br>")}</div>`).join("")}</article>`,
   chansons: d => L(d.chansons).map(c => `<article><h3>${esc(c.titre)}</h3><span class="mut">${esc([c.bpm + " BPM", c.tonalite, c.ambiance].filter(Boolean).join(", "))}</span><p class="mono" dir="ltr">${esc(c.style)}</p><p dir="auto">${esc(c.paroles)}</p></article>`).join(""),
   derja: d => { const c = L(d.chansons)[0] || d; return `<article><h3 dir="auto">${esc(c.titre)}</h3><span class="mut">${esc(c.titre_fr)}</span><div class="trois"><p dir="rtl" lang="ar">${esc(c.paroles)}</p><p dir="ltr">${esc(c.paroles_chant)}</p><p dir="ltr">${esc(c.paroles_api)}</p></div></article>`; },
   lecon: d => `<article><h3>${esc(d.titre?.cible)}</h3><span class="mut">${esc(d.titre?.natif)}</span>${L(d.dialogue).map(r => `<div><b>${esc(r.perso)}</b> : ${esc(r.texte)}<br><span class="mut small">${esc(r.traduction)}</span></div>`).join("")}</article>`,
+  storyboard: d => `<article>${L(d.scenes).map(x => `<div><b>${esc(x.start)} à ${esc(x.end)} s : ${esc(L(x.texte).join(" / "))}</b><br><span class="mut">${esc(x.visuel)}</span></div>`).join("")}</article>`,
+  fiches: d => L(d.fiches).map(f => `<article><h3>${esc(f.code)} ${esc(f.titre)}</h3><p>${esc(f.description)}</p><p class="mut">${esc(L(f.reperes).join(", "))}</p><p class="mono">${esc(f.prompt)}</p><p class="mono mut">${esc(f.negatif)}</p></article>`).join(""),
+  entrees: d => L(d.entrees).map(e => `<article><h3>${esc(e.mot)} <span class="mut" style="font-weight:400">${esc([e.api, e.nature, e.niveau].filter(Boolean).join(", "))}</span></h3>${L(e.sens).map(s => `<div><b>${esc(L(s.equivalents).join(", "))}</b> : ${esc(s.sens)}${L(s.exemples).map(x => `<br>${esc(x.ru)}<br><span class="mut small">${esc(x.fr)}</span>`).join("")}</div>`).join("")}<p class="mut">${esc(L(e.pieges).join("\n"))}</p></article>`).join(""),
+  notation: d => `<article><b>${esc(METHODES.VERDICTS[d.verdict] || d.verdict)}</b><span>${esc(d.forces)}</span><span>${esc(d.faiblesses)}</span>${L(d.revisions).map(x => `<span class="mut">${esc(x)}</span>`).join("")}</article>`,
+  decisions: d => `<article>${L(d.decisions).map(x => `<div><b>${esc(x.id)}, ${esc(x.decision)}</b> ${esc(x.decision === "appliquer" ? x.consigne : x.doublon_de || x.raison)}</div>`).join("")}</article>`,
+  retouches: d => L(d.retouches).map(x => `<article><b>${esc(x.id)}, ${x.type === "inserer_apres" ? "ajout après" : "remplacement"}</b><p class="mut">${esc(x.ancre)}</p><p>${esc(x.texte)}</p></article>`).join(""),
   competences: d => `<article>${L(d.skills).map(s => `<div><b>${esc(s.label?.fr)}</b> <span class="mut small">${esc([s.label?.en, s.label?.ar, s.label?.ru].join(" · "))}</span><br><span class="mono">${esc(L(s.patterns).join(", "))}</span></div>`).join("")}</article>`,
 };
 function apres(i) { methode(D.m).etapes.forEach((e, n) => { if (n > i) etape(n); }); pas(); }
@@ -312,6 +340,7 @@ function assembler() {
     return { nom: "livre.md", t: `# ${P.titre}\n\n${P.sous_titre}\n\n` + ks.map(n => s("rectifie:" + n) || s("chapitre:" + n)).join("\n\n") };
   }
   if (D.m === "lecon" && s("a")) return { nom: "lecon.json", t: JSON.stringify({ ...CONTROLES.lireJSON(s("a")), ...CONTROLES.lireJSON(s("b")) }, null, 1) };
+  if (m.fichier) return m.fichier(D.champs, s) || null;
   const der = m.etapes.filter(e => e.prompt && s(e.cle)).pop();
   return der ? { nom: der.format === "json" ? m.cle + ".json" : m.cle + ".md", t: der.format === "json" ? JSON.stringify(CONTROLES.lireJSON(s(der.cle)) ?? s(der.cle), null, 1) : s(der.cle) } : null;
 }
@@ -321,7 +350,7 @@ $("travail").addEventListener("click", async ev => {
   if (x.suite) return lancer(+x.suite, true);
   if (x.copier) return copier(texteConsigne(+x.copier), b);
   if (x.a === "stop") return cours?.stop.abort();
-  if (x.a === "copier-cmd") return copier(methode(D.m).serie.commande, b);
+  if (x.a === "copier-cmd") return copier(commande(), b);
   if (x.a === "nouveau") { D = brouillons[D.m] = neuf(methode(D.m)); rail(); travail(); scrollTo(0, 0); return; }
   if (x.a === "supprimer") {
     if (!x.sur) { x.sur = 1; b.textContent = "Confirmer la suppression"; b.classList.add("bad"); return; }
@@ -339,7 +368,8 @@ $("travail").addEventListener("click", async ev => {
 });
 $("travail").addEventListener("input", ev => {
   const z = ev.target, x = z.dataset, E = methode(D.m).etapes, iR = E.findIndex(e => e.type === "relecture");
-  if (x.champ) { D.champs[x.champ] = z.value; garder(D); E.forEach((e, i) => { consigne(i); resultat(i); }); pas(); }
+  if (x.champ) { D.champs[x.champ] = z.value; garder(D); $("cmd").textContent = commande();
+    E.forEach((e, i) => e.type === "calcul" || (e.pieces && !$("t-" + i)) || (e.pret && !pret(e)) ? etape(i) : (consigne(i), resultat(i))); pas(); }
   else if (x.sortie) { const k = cle(E[+x.sortie]); D.sorties[k] = z.value; garder(D, k); resultat(+x.sortie); apres(+x.sortie); }
   else if (x.piece) { piece[D.id + E[+x.piece].cle] = z.value; etape(+x.piece); }
   else if (x.opt) { D.sorties.choix = x.opt; garder(D, "choix"); apres(E.findIndex(e => e.type === "choix")); }
@@ -352,10 +382,17 @@ $("travail").addEventListener("input", ev => {
 
 /* ---------- Thèmes et outils ---------- */
 let INV = null, fam = "", vus = 20;
+const sansAccent = t => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const fr = n => String(n).replace(".", ",");
 function livres() {
-  const q = $("q").value.trim().toLowerCase(), l = INV.livres.filter(b => (!fam || b.famille === fam) && (!q || (b.titre + " " + b.theme).toLowerCase().includes(q)));
+  const q = sansAccent($("q").value.trim()), ed = $("qe").value, tri = $("qt").value;
+  const l = INV.livres.filter(b => (!fam || b.famille === fam) && (!ed || b.edition === ed) && (!q || sansAccent(b.titre + " " + b.theme + " " + b.projet).includes(q)))
+    .sort((a, b) => tri === "titre" ? a.titre.localeCompare(b.titre, "fr") : (b[tri] ?? -1) - (a[tri] ?? -1));
   $("nl").textContent = `${l.length} livre${l.length > 1 ? "s" : ""}${fam ? " : " + fam : ""}`;
-  $("livres").innerHTML = l.slice(0, vus).map(b => `<li><span>${lien(b.pdf, b.titre)}</span><span class="mut">${esc(b.theme)}, ${esc(b.pages)} pages${b.innovation ? ", Innovation Engine" : ""}</span></li>`).join("") || "<li>Aucun livre ne correspond.</li>";
+  $("livres").innerHTML = l.slice(0, vus).map(b => {
+    const infos = [b.edition, b.theme, b.pages && b.pages + " pages", b.jury !== null && `jury ${fr(b.jury)}/20`, b.acad !== null && `académique ${fr(b.acad)}/20`, b.revise && "révisé"].filter(Boolean).join(", ");
+    return `<li><span>${lien(b.pdf, b.titre)}<br><span class="mut">${esc(infos)}</span></span><span class="mut">${tri === "priorite" ? `<b>${fr(b.priorite)}/10</b> ` : ""}${esc(b.projet)}</span></li>`;
+  }).join("") || "<li>Aucun livre ne correspond.</li>";
   $("plus").hidden = l.length <= vus;
 }
 function familles() {
@@ -371,10 +408,13 @@ async function inventaire() {
   catch (e) { $("projets").textContent = $("outils").textContent = "L'inventaire n'a pas pu être chargé. Rechargez la page."; return; }
   $("projets").innerHTML = INV.projets.map(p => `<div><b>${Number(p.nombre).toLocaleString("fr-FR")}</b><span>${esc(p.unite)}</span><h3 style="margin-top:8px">${esc(p.nom)}</h3><p class="mut">${esc(p.detail)}</p><a href="#methode-${esc(p.methode)}">Ouvrir la méthode</a></div>`).join("");
   $("alertes").innerHTML = INV.alertes.map(a => `<li><span>${esc(a.titre)}</span><code class="mut">${esc(a.action)}</code></li>`).join("") || "<li>Rien à reprendre.</li>";
+  const compte = n => INV.livres.filter(b => b.edition === n).length;
+  $("editions").innerHTML = INV.editions.map(e => `<li><span><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nom)}</a> <span class="mut">${compte(e.nom)} livres</span></span><span class="mut">${esc(e.objectif)}</span></li>`).join("");
+  $("qe").innerHTML = '<option value="">Toutes les éditions</option>' + [...new Set(INV.livres.map(b => b.edition))].sort((a, b) => a.localeCompare(b, "fr")).map(n => `<option>${esc(n)}</option>`).join("");
   familles(); livres(); outils();
 }
 $("fam").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { fam = fam === b.dataset.f ? "" : b.dataset.f; vus = 20; familles(); livres(); } };
-$("q").oninput = () => { if (INV) { vus = 20; livres(); } };
+$("q").oninput = $("qe").onchange = $("qt").onchange = () => { if (INV) { vus = 20; livres(); } };
 $("qo").oninput = () => INV && outils();
 $("plus").onclick = () => { vus += 40; livres(); };
 

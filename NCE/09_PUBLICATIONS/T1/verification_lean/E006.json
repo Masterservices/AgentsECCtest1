@@ -1,0 +1,24 @@
+{
+ "id": "E006",
+ "chapitre": 4,
+ "nature": "Propriété",
+ "titre": "du diamant pour $\\Rightarrow$",
+ "enonce": "Si $M \\Rightarrow M_1$ et $M \\Rightarrow M_2$, alors il existe $M_3$ tel que $M_1 \\Rightarrow M_3$ et $M_2 \\Rightarrow M_3$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:28:38: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:65:13: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nFichier.lean:65:13: warning: Unused tactic linter: `contradiction` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:74:2: error: Alternative `var` is not needed\nFichier.lean:75:2: error: Alternative `app` is not needed\nFichier.lean:76:2: error: Alternative `beta` is not needed\nFichier.lean:92:33: error(lean.unknownIdentifier): Unknown identifier `hP`\nFichier.lean:105:11: error: Tactic `contradiction` failed\n\ncase app.beta\nP' Q' R : Term\nx : String\nM₂ M₁' M₂' : Term\nz : String\nN : Term\nh₂ : subst_rel M₂ z N M₂'\nih₂ : ∀ {P_cd Q_cd : Term}, par M₂ P_cd → par N Q_cd → par M₂' (subst P_cd z Q_cd)\nP_cd Q_cd : Term\nhQ : par N Q_cd\nx✝ : String\nP✝ P'✝ Q'✝ : Term\na✝² : par P✝ P'✝\nh₁ : subst_rel (Term.abs x✝ P✝) z N M₁'\nih₁ : ∀ {P_cd Q_cd : Term}, par (Term.abs x✝ P✝) P_cd → par N Q_cd → par M₁' (subst P_cd z Q_cd)\na✝¹ : par M₂ Q'✝\na✝ : subst_rel P'✝ x✝ Q'✝ P_cd\n⊢ par (M₁'.app M₂') (subst P_cd z Q_cd)\nFichier.lean:118:12: error(lean.unknownIdentifier): Unknown identifier `hP`\nFichier.lean:118:6: error: Tactic `cases` failed: major premise type is not an inductive type\n  ?m.114\n\nExplanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\n\ncase app.abs\nM M' Q✝ Q'✝ : Term\nhQ : par Q✝ Q'✝\nihQ : par Q'✝ (cd Q✝)\nx : String\nP✝ P'✝ : Term\nhP_body : par P✝ P'✝\nihP : par (Term.abs x P'✝) (cd (Term.abs x P✝))\nx✝ : ?m.114\n⊢ par ((Term.abs x P'✝).app Q'✝) (subst (cd P✝) x (cd Q✝))\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. On utilise la définition standard des termes du lambda-calcul avec des variables représentées par des chaînes de caractères (String), et une substitution naive (sans capture-avoidance explicite autre que le test d'égalité des chaînes, ce qui est cohérent avec le premier essai et suffisant pour prouver la propriété structurelle du diamant sur cette représentation).",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "L'énoncé Lean est fidèle : ce sont les lemmes standard (réduction parallèle `par`, substitution, développement complet `cd`) qui servent à démontrer la propriété du diamant. Tous les messages d'erreur sont des erreurs de tactique — `subst h` supprime la variable `x`, `cases` avec des alternatives superflues, et surtout le cas `beta` non traité où `contradiction` échoue — donc la preuve n'a tout simplement pas abouti.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "E014",
+ "chapitre": 2,
+ "nature": "Corollaire",
+ "titre": "2.12 (test de débordement",
+ "enonce": "Avec $c_0=0$, on a $A+B \\notin \\mathcal{B}_n$ si et seulement si $c_n \\ne 0$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:22:4: error: No goals to be solved\nFichier.lean:25:6: error: No goals to be solved\nFichier.lean:27:6: error: No goals to be solved\nFichier.lean:89:19: error: Application type mismatch: The argument\n  hc0\nhas type\n  IsTrit c0\nbut is expected to have type\n  ∀ i < n, IsTrit (a i)\nin the application\n  ih hc0\nFichier.lean:161:19: error: Application type mismatch: The argument\n  hc0\nhas type\n  IsTrit c0\nbut is expected to have type\n  ∀ i < n, IsTrit (a i)\nin the application\n  ih hc0\nFichier.lean:189:4: error: linarith failed to find a contradiction\ncase h.h1\nn : ℕ\nh : ∑ i ∈ Finset.range n, 3 ^ i = (3 ^ n - 1) / 2\na✝ : 3 ^ n - 1 < 2 * ∑ i ∈ Finset.range n, 3 ^ i\n⊢ False\nfailed\nFichier.lean:201:4: error: No goals to be solved\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. On formalise exactement l'énoncé du livre."
+}

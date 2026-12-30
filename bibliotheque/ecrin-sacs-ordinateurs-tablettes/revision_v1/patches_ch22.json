@@ -1,0 +1,20 @@
+{
+ "retouches": [
+  {
+   "id": "R1-14",
+   "type": "remplacer",
+   "ancre": "Je ne l'applique ni à l'emballage ni à l'outillage, pour ne pas faire payer deux fois la même chose.",
+   "texte": "Je l'applique à la somme « matières + emballage + main-d'œuvre », car l'emballage consomme de l'espace et du temps de gestion, mais je l'exclus de l'outillage, pour ne pas amortir deux fois la même machine.",
+   "justification": "Correction de cohérence interne (R1-14) : les tableaux de coûts (ex. E-001 30 pièces) incluent systématiquement l'emballage dans l'assiette des 10 % de frais généraux pour aboutir aux totaux affichés (1,60 € et non 1,52 €). Le texte est aligné sur la méthode de calcul effective."
+  },
+  {
+   "id": "R1-12",
+   "type": "remplacer",
+   "ancre": "La borne basse est le plancher de viabilité du canal : en dessous, la pièce ne finance pas son propre passage. La borne haute est le plafond que le positionnement de la collection peut supporter : au-dessus, le geste, la matière et la fiche visuelle ne suffisent plus à justifier l'écart.",
+   "texte": "La borne basse relève d'un seuil universel, défini par la formule $P_{min} = C_{revient} \\times (1 + M_{canal})$ : en dessous, la pièce ne finance pas son propre passage. La borne haute est paramétrable au format et à la série : c'est le plafond que le positionnement de la collection peut supporter, au-dessus duquel le geste, la matière et la fiche visuelle ne suffisent plus à justifier l'écart.",
+   "justification": "Application de la consigne R1-12 : distinction explicite entre le seuil universel (plancher mathématique de viabilité) et les paramètres configurables (plafond lié au positionnement), avec formalisation de la formule du plancher."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

@@ -1,0 +1,39 @@
+{
+ "retouches": [
+  {
+   "id": "R16.2",
+   "type": "remplacer",
+   "ancre": "- Cas (Abs) : $M = \\lambda y.M_1$. On a $\\Gamma, y:\\rho \\vdash M_1 : \\sigma_2$. Par hypothèse d'induction (et en utilisant le lemme d'échange ci-dessous si nécessaire pour réordonner les variables), on obtient $\\Gamma, x:\\tau, y:\\rho \\vdash M_1 : \\sigma_2$. La règle (Abs) conclut. $\\blacksquare$",
+   "texte": "- Cas (Abs) : $M = \\lambda y.M_1$. La prémisse est $\\Gamma, y:\\rho \\vdash M_1 : \\sigma_2$ avec $\\sigma = \\rho \\to \\sigma_2$. On veut montrer $\\Gamma, x:\\tau, y:\\rho \\vdash M_1 : \\sigma_2$.\n  - Si $y \\neq x$ (variable liée fraîche par rapport à la variable ajoutée), par hypothèse d'induction $\\Gamma, x:\\tau, y:\\rho \\vdash M_1 : \\sigma_2$. La règle (Abs) donne $\\Gamma, x:\\tau \\vdash \\lambda y.M_1 : \\rho \\to \\sigma_2$.\n  - Si $y = x$ (interaction entre la variable liée et la variable ajoutée), le contexte $\\Gamma, x:\\tau, x:\\rho$ serait mal formé (déclaration dupliquée de $x$). Par la convention de Barendregt, on renomme $y$ en une variable fraîche $y'$ distincte de $x$ (à $\\equiv_\\alpha$ près), ce qui ramène au sous-cas précédent. $\\blacksquare$",
+   "justification": "R16.2 : détailler le cas sous abstraction en distinguant les sous-cas ($y$ frais, $y$ lié, interaction avec la variable ajoutée) et en invoquant $\\equiv_\\alpha$"
+  },
+  {
+   "id": "R16.2",
+   "type": "remplacer",
+   "ancre": "*Preuve :* La preuve est une induction directe sur la dérivation, reposant sur le fait que la règle (Var) ne dépend que de la présence de la variable dans le contexte, et non de sa position absolue dans la liste. $\\blacksquare$",
+   "texte": "*Preuve :* Par induction sur la dérivation de $\\Gamma_1, x:\\sigma, y:\\tau, \\Gamma_2 \\vdash M : \\rho$.\n- Cas (Var) : $M = z$ avec $z:\\rho$ dans le contexte.\n  - Si $z = x$, alors $\\rho = \\sigma$ et $x:\\sigma$ appartient à $\\Gamma_1, y:\\tau, x:\\sigma, \\Gamma_2$. La règle (Var) s'applique.\n  - Si $z = y$, alors $\\rho = \\tau$ et $y:\\tau$ appartient à $\\Gamma_1, y:\\tau, x:\\sigma, \\Gamma_2$. La règle (Var) s'applique.\n  - Si $z \\neq x$ et $z \\neq y$, alors $z:\\rho$ appartient à $\\Gamma_1$ ou $\\Gamma_2$, donc à $\\Gamma_1, y:\\tau, x:\\sigma, \\Gamma_2$. La règle (Var) s'applique.\n- Cas (App) : $M = M_1\\,M_2$. Les prémisses sont $\\Gamma_1, x:\\sigma, y:\\tau, \\Gamma_2 \\vdash M_1 : \\alpha \\to \\rho$ et $\\Gamma_1, x:\\sigma, y:\\tau, \\Gamma_2 \\vdash M_2 : \\alpha$. Par hypothèse d'induction, ces jugements restent valides avec le contexte permuté. La règle (App) conclut.\n- Cas (Abs) : $M = \\lambda z.M_1$. La prémisse est $\\Gamma_1, x:\\sigma, y:\\tau, \\Gamma_2, z:\\alpha \\vdash M_1 : \\beta$ avec $\\rho = \\alpha \\to \\beta$.\n  - Si $z \\neq x$ et $z \\neq y$ (variable liée fraîche), par hypothèse d'induction $\\Gamma_1, y:\\tau, x:\\sigma, \\Gamma_2, z:\\alpha \\vdash M_1 : \\beta$. La règle (Abs) conclut.\n  - Si $z = x$ ou $z = y$ (interaction avec une variable permutée), par la convention de Barendregt, on renomme $z$ en une variable fraîche $z'$ distincte de $x$ et $y$ (à $\\equiv_\\alpha$ près), ce qui ramène au sous-cas précédent. $\\blacksquare$",
+   "justification": "R16.2 : détailler le cas sous abstraction en distinguant les sous-cas ($z$ frais, $z$ lié, interaction avec les variables permutées) et en invoquant $\\equiv_\\alpha$ pour une analyse exhaustive"
+  },
+  {
+   "id": "R1.5",
+   "type": "remplacer",
+   "ancre": "Pour éviter les problèmes de capture de variables, nous adoptons la convention de Barendregt (Barendregt 1984 ; Hindley et Seldin 2008) : les variables liées dans $M$ sont choisies de manière à être distinctes des variables libres de $N$ et de celles de $\\Gamma$.",
+   "texte": "Pour éviter les problèmes de capture de variables, nous adoptons la convention de Barendregt (Barendregt 1984 ; Hindley et Seldin 2008) : les variables liées dans $M$ sont choisies de manière à être distinctes des variables libres de $N$ (notées $FV(N)$, conformément au chapitre 2) et de celles de $\\Gamma$, à $\\equiv_\\alpha$ près.",
+   "justification": "R1.5 : réutiliser à l'identique les notations $FV(N)$ et $\\equiv_\\alpha$ introduites au chapitre 2"
+  },
+  {
+   "id": "R16.4",
+   "type": "inserer_apres",
+   "ancre": "2. Concluez en expliquant ce que cet exemple révèle sur la nature du typage simple : que rejette-t-il exactement ? Quelle est la différence fondamentale entre la typabilité d'un terme et la typabilité de sa forme normale ? Discutez de l'implication de ce phénomène pour les stratégies d'évaluation (appel par nom contre appel par valeur) dans un langage typé.",
+   "texte": "\n\n**Exercice 5 : Typage d'un terme combiné**\nConsidérez le terme $M = \\lambda x.\\lambda y. x\\,y$.\n1. Construisez l'arbre de dérivation pour typer $M$ dans $\\emptyset$, en explicitant chaque règle (Var, Abs, App) à chaque nœud.\n2. Quel est le type de $M$ ?\n\n*Indication de correction :* Avec $x : \\alpha \\to \\beta$ et $y : \\alpha$, on a $x\\,y : \\beta$ par (App). Le type de $M$ est $(\\alpha \\to \\beta) \\to \\alpha \\to \\beta$ par deux applications de (Abs).\n\n**Exercice 6 : Non-typabilité par contrainte**\nConsidérez le terme $M = \\lambda x. x\\,x\\,x$.\n1. Montrez que $M$ n'est pas typable dans le lambda-calcul simplement typé en analysant les contraintes sur les types.\n2. Quelles équations obtenez-vous et pourquoi n'ont-elles pas de solution dans l'algèbre des types simples ?\n\n*Indication de correction :* Typer $x\\,x$ exige $x : \\sigma \\to \\tau$ et $x : \\sigma$, donc $\\sigma = \\sigma \\to \\tau$. Cette équation n'a pas de solution car la taille de $\\sigma \\to \\tau$ est strictement supérieure à celle de $\\sigma$ (les types sont des arbres finis).",
+   "justification": "R16.4 : ajouter deux exercices (typage avec explicitation des règles, non-typabilité par contrainte) avec indications de correction en deux ou trois lignes"
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.4",
+   "raison": "La consigne demande d'ajouter deux exercices en fin de chapitre 4 (chemins de réduction distincts et terme sans forme normale). Le contenu du chapitre 4 n'étant pas fourni, seule la partie relative au chapitre 9 a pu être traitée."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

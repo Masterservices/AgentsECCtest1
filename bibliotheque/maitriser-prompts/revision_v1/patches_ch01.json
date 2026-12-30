@@ -1,0 +1,50 @@
+{
+ "retouches": [
+  {
+   "id": "R1-8",
+   "type": "remplacer",
+   "ancre": "Pour maîtriser l'art de la formulation, il faut d'abord abandonner une illusion tenace : celle qui consiste à prêter à la machine une conscience, une intention ou une compréhension du monde semblable à la nôtre. Lorsque vous tapez une requête dans une interface de discussion, il est extraordinairement facile de s'imaginer que l'on s'adresse à un érudit patient, assis de l'autre côté de l'écran, en train de lire vos mots, d'en peser le sens, et de rédiger une réponse réfléchie.\n\nCette anthropomorphisation est le plus grand ennemi du prompteur.\n\nEn tant qu'observateur de ces systèmes, j'ai très vite compris que pour obtenir des résultats optimaux, il ne fallait pas parler à la machine comme on parle à un humain, mais comme on interagit avec une entité radicalement différente. Un grand modèle de langage (LLM) n'est ni un cerveau, ni une base de données, ni un moteur de recherche. C'est une architecture statistique d'une complexité vertigineuse, un moteur de probabilités qui manipule des symboles mathématiques.\n\nCe chapitre a pour vocation de démonter le capot. Avant d'apprendre les techniques avancées de persuasion, de guidage ou d'orchestration qui peupleront les pages de ce livre, vous devez acquérir une intuition juste, presque viscérale, de ce qu'un modèle « entend » vraiment lorsqu'il reçoit votre texte. C'est en alignant votre modélisation mentale sur la réalité algorithmique de la machine que vous passerez du statut d'utilisateur frustré à celui d'architecte de prompts.",
+   "texte": "Pour maîtriser l'art de la formulation, observons un cas ordinaire : préparer le compte rendu d'une réunion d'association. Si vous soumettez l'invite floue « Fais-moi un compte rendu de la réunion d'hier », la sortie sera décevante : le modèle inventera un ordre du jour générique ou des participants fictifs, car il comble le vide par des probabilités statistiques. Si vous corrigez l'invite en précisant « Rédige le compte rendu de la réunion du bureau de l'association du 4 décembre 2026. Voici les notes brutes : [notes]. Structure attendue : présents, excusés, décisions, tâches à faire. Ton : formel. », le résultat devient immédiatement utilisable, car vous avez contraint l'espace des probabilités. Ce chapitre a pour vocation de démonter le capot pour expliquer ce mécanisme. Ce livre expose une méthode structurée pour formuler vos requêtes, fondée sur le fonctionnement réel des modèles, sans recourir à des promesses commerciales.",
+   "justification": "R1-8 : Remplace les paragraphes lyriques par une démonstration en trois temps sur un cas francophone ordinaire et conclut sobrement sur la méthode du livre."
+  },
+  {
+   "id": "R16-7",
+   "type": "remplacer",
+   "ancre": "La réponse réside dans le mécanisme d'attention, le cœur battant de l'architecture Transformer introduite en 2017.",
+   "texte": "La réponse réside dans le mécanisme d'attention, le cœur battant de l'architecture Transformer (Vaswani et al., 2017).",
+   "justification": "R16-7 : Ajout de la citation de Vaswani et al., 2017 à l'endroit où l'attention est présentée."
+  },
+  {
+   "id": "R16-3",
+   "type": "remplacer",
+   "ancre": "Il est vital de comprendre que le modèle ne « sait » pas qu'il ment. Le concept même de vérité lui est étranger. Il ne cherche pas à décrire la réalité ; il cherche à générer une séquence de tokens qui *ressemble* à une réponse plausible dans le contexte donné.",
+   "texte": "Il est vital de comprendre qu'une hallucination est un énoncé plausible mais non fondé sur les données disponibles, sans qu'aucune intention de mentir ne puisse être prêtée au modèle. Le concept même de vérité lui est étranger ; il cherche uniquement à générer une séquence de tokens qui *ressemble* à une réponse statistiquement cohérente dans le contexte donné.",
+   "justification": "R16-3 : Redéfinit l'hallucination comme un énoncé plausible mais non fondé, sans prêter d'intention au modèle."
+  },
+  {
+   "id": "R1-2",
+   "type": "remplacer",
+   "ancre": "Au terme de cette exploration sous le capot, une vérité s'impose : le *prompt engineering* n'est pas une discipline informatique au sens traditionnel du terme. Ce n'est pas de la programmation, où une syntaxe erronée génère une erreur de compilation. C'est une discipline à la croisée de la linguistique, de la psychologie cognitive et des statistiques.\n\nCertains chercheurs, comme ceux de l'Université de Washington, ont proposé le terme de « psychologie des machines » pour décrire notre interaction avec les LLM. J'aime cette expression. Formuler une invite parfaite, c'est faire preuve d'empathie envers une entité non-humaine. C'est se demander : « Comment ce réseau de neurones va-t-il interpréter la séquence de symboles que je m'apprête à lui soumettre ? Quelles associations statistiques vais-je activer ? Quel chemin probabiliste suis-je en train de tracer ? »\n\nSi vous abordez le modèle avec votre propre logique humaine, vous serez frustré. Vous lui direz « C'est pourtant évident, je lui ai dit de faire attention aux chiffres ! », alors que le modèle, lui, a simplement suivi la pente statistique la plus forte, aveugle à votre intention sous-jacente.\n\nLa bonne modélisation mentale consiste à voir votre prompt non pas comme une lettre envoyée à un collègue, mais comme le code source d'un environnement sémantique.",
+   "texte": "Au terme de cette exploration sous le capot, une vérité s'impose : le *prompt engineering* n'est pas une discipline informatique au sens traditionnel du terme. Ce n'est pas de la programmation, où une syntaxe erronée génère une erreur de compilation. C'est une discipline à la croisée de la linguistique, de la psychologie cognitive et des statistiques.\n\n> **Note sur le vocabulaire** : Tout au long de ce livre, nous employons le terme « invite » comme équivalent français de *prompt*, conformément au titre de l'ouvrage. Cette convention vise à ancrer la pratique dans notre langue, tout en conservant « prompt » uniquement dans les expressions techniques consacrées, les balises et les extraits de code. Elle permet d'éviter l'écueil d'un jargon superflu tout en maintenant la rigueur nécessaire à l'ingénierie des modèles.\n\nUne invite se définit opératoirement comme l'ensemble des séquences de tokens soumises au modèle pour conditionner sa génération autorégressive. Reprenons notre compte rendu de réunion : la bonne modélisation mentale consiste à voir votre invite non pas comme une lettre envoyée à un collègue, mais comme le code source d'un environnement sémantique. Les analogies avec la compréhension ou l'esprit humain sont de simples images pédagogiques pour visualiser comment le réseau de neurones interprète les symboles, et non des preuves d'une conscience sous-jacente. Si vous abordez le modèle avec votre propre logique humaine en pensant qu'il « comprend » l'importance des chiffres, vous serez frustré ; il a simplement suivi la pente statistique la plus forte, aveugle à votre intention.",
+   "justification": "R1-2, R1-8, R16-3 : Ajout de l'encart justifiant invite=prompt, définition opératoire de l'invite, réutilisation du cas de la réunion pour la modélisation mentale, et mise au point sur les analogies pédagogiques."
+  },
+  {
+   "id": "R16-7",
+   "type": "inserer_apres",
+   "ancre": "Vous apprendrez ainsi à toujours séparer le \"fond\" de la \"forme\" dans vos requêtes.",
+   "texte": "\n\n### Bibliographie\n\nVaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention Is All You Need. *Advances in Neural Information Processing Systems*, 30.",
+   "justification": "R16-7 : Ajout de l'entrée bibliographique complète pour Vaswani et al., 2017 en fin de chapitre, au format harmonisé."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-2",
+   "raison": "La consigne demande de rappeler la convention en 2.1 et de l'appliquer aux légendes, mais la section 2.1 n'appartient pas au chapitre 1 fourni."
+  },
+  {
+   "id": "R16-3",
+   "raison": "La consigne demande de modifier la section 10.1 sur la théorie de l'esprit, mais la section 10.1 n'appartient pas au chapitre 1 fourni."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

@@ -1,0 +1,52 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Tester la parafocalité d'un objectif en zoomant sur une mire",
+   "corrige": "## Corrigé détaillé\n\n### 1. Démarche attendue et protocole\nL'objectif est de vérifier si le plan de netteté reste fixe lorsque la focale change. La démarche imposée par le protocole est rigoureuse :\n- **Préparation** : Trépied indispensable pour isoler le mouvement interne de l'objectif. Mire à 2 m pour se placer dans une condition de tournage courante.\n- **Mise au point initiale** : Elle se fait à la **focale la plus longue** (télé). Comme le souligne le chapitre, c'est là que la profondeur de champ est la plus faible et où « l'erreur se voit le plus ».\n- **Verrouillage** : Le ruban adhésif empêche tout mouvement accidentel de la bague.\n- **Aller-retour** : Zoomer vers le grand angle, puis revenir au télé. Ce retour est crucial pour vérifier l'absence de **backlash** (ce « petit espace mort » mécanique mentionné dans le chapitre). Si l'image n'est plus nette au retour, c'est la bague qui a bougé, pas la came interne.\n\n### 2. Ce qu'on doit observer\nLe critère de jugement n'est pas une impression globale de netteté, mais l'analyse des **transitions à fort contraste** (bords des traits noirs et blancs de la mire). \n- **Objectif parfocal** : Les transitions restent aussi franches et contrastées au grand angle qu'au télé.\n- **Objectif varifocal** : Les transitions deviennent douces ou « molles » au grand angle, indiquant que le meilleur foyer s'est déplacé de quelques dizaines de microns.\n\n### 3. Valeurs théoriques et interprétation\nLe chapitre explique que la compensation mécanique maintient le *plan paraxial*, mais que les **aberrations résiduelles (en particulier l'aberration sphérique)** font évoluer le « meilleur foyer » avec l'espacement des groupes. C'est ce déplacement infime qui rend l'image molle à pleine ouverture.\n- **Si le point est mou partout** (au télé comme au grand angle), le défaut n'est pas la parafocalité mais le **calage de flange** (la distance entre le montage et le capteur). Le chapitre insiste sur cette nuance pour éviter un mauvais diagnostic.\n- **Le test à f/5,6** : En fermant le diaphragme, on augmente la profondeur de champ. Si le défaut disparaît, c'est que la dérive de la came était inférieure à la nouvelle tolérance de netteté. Le chapitre note que « la profondeur de champ masque facilement un léger défaut à f/8 ».\n\n### 4. Erreurs fréquentes\n- **Confondre varifocalité et mauvais calage** : Accuser la came alors que l'objectif est mal monté sur la caméra.\n- **Négliger le backlash** : Changer de sens de rotation sans précaution et attribuer le flou à l'optique plutôt qu'au jeu mécanique.\n- **Tester uniquement à l'infini** : Un objectif peut être parfocal à l'infini mais varifocal à 2 m. Il faut tester dans les conditions réelles du plan.",
+   "valide": false,
+   "erreurs": "Plusieurs références au chapitre inventées : le backlash/espace mort, le « plan paraxial » et l'aberration sphérique, la citation « la profondeur de champ masque facilement un léger défaut à f/8 », et l'« insistance » du chapitre sur le calage de flange ne figurent pas dans l'extrait. Raisonnement protocolaire globalement correct, aucune mesure inventée, mais pédagogie entachée par ces attributions fausses.",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Mesurer la variation d'exposition d'un zoom à ouverture variable",
+   "corrige": "## Corrigé détaillé\n\n### 1. Démarche attendue et protocole\nL'exercice vise à matérialiser la formule du nombre d'ouverture : $N = \\frac{f}{D}$. \n- **Exposition manuelle stricte** : Vitesse, ISO et éclairage verrouillés pour que toute variation de l'histogramme ne soit due qu'à l'objectif.\n- **Cadrage constant de la mire** : La surface neutre doit occuper *tout* le champ. Si on zoome sur un sujet plus petit que le cadre, on mesure un changement de lumière environnementale, et non la transmission de l'objectif.\n\n### 2. Calculs et valeurs théoriques\nPrenons l'exemple d'un zoom 18–55 mm f/3,5–5,6 :\n- À 18 mm (grand angle) : $D = \\frac{18}{3,5} \\approx 5,1$ mm.\n- À 55 mm (télé) : $D = \\frac{55}{5,6} \\approx 9,8$ mm.\nLa pupille d'entrée a presque doublé ($\\frac{9,8}{5,1} \\approx 1,9$), mais la focale a triplé ($\\frac{55}{18} \\approx 3,06$). Le rapport $N$ a donc augmenté.\n\nCalculons la perte de lumière en stops :\n$$ \\text{Perte} = 2 \\times \\log_2\\left(\\frac{5,6}{3,5}\\right) = 2 \\times \\log_2(1,6) \\approx 1,36 \\text{ stop} $$\n**Note sur les arrondis** : La valeur exacte est d'environ 1,36 stop. Le chapitre l'arrondit à $\\approx 1,4$ stop (par excès, pour prévoir une marge de sécurité), tandis que l'énoncé de l'exercice l'arrondit à 1,3 stop (par défaut). L'ordre de grandeur retenu est bien « un peu plus d'un stop ».\n\nPour un zoom à ouverture constante (ex. 24–70 mm f/2,8), le chapitre indique que la pupille doit passer d'environ 8,6 mm ($\\frac{24}{2,8}$) à 25 mm ($\\frac{70}{2,8}$), ce qui explique son encombrement et son prix.\n\n### 3. Ce qu'on doit observer\n- **En photo/manuel** : Le pic de l'histogramme se décale vers la gauche (sous-exposition) au fur et à mesure du zoom.\n- **En vidéo/auto-exposition** : Le gain (ISO) monte automatiquement pour compenser, créant un « pumping » du bruit numérique.\n\n### 4. Application au zoom compensé et erreurs fréquentes\nLe chapitre est formel concernant la préparation d'un zoom compensé (dolly zoom) : pour éviter qu'une dérive d'exposition non voulue ne se lise comme une erreur de lumière, il recommande de privilégier **« une focale constante et une exposition verrouillée manuellement »**.\n- **Erreur fréquente** : Penser qu'un zoom à ouverture variable est inutilisable en vidéo. Il est utilisable, à condition de verrouiller l'exposition manuellement et d'accepter une légère dérive ou de la corriger au montage.\n- **Erreur de mesure** : Ne pas remplir le cadre avec la mire neutre, ce qui fausse complètement la lecture du posemètre.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "18/3.5",
+     "valeur": "5.1",
+     "ok": true,
+     "calcule": "5.14286"
+    },
+    {
+     "expression": "55/5.6",
+     "valeur": "9.8",
+     "ok": true,
+     "calcule": "9.82143"
+    },
+    {
+     "expression": "2*log2(5.6/3.5)",
+     "valeur": "1.36",
+     "ok": null
+    },
+    {
+     "expression": "70/2.8",
+     "valeur": "25",
+     "ok": true,
+     "calcule": "25"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Identifier la respiration optique sur trois objectifs différents",
+   "corrige": "## Corrigé détaillé\n\n### 1. Démarche attendue et protocole\nLa respiration optique (*focus breathing*) est la variation de l'angle de champ lors d'un changement de distance de mise au point. \n- **Mise en place** : Caméra fixe sur trépied, focale fixe (ex. 50 mm). Deux repères sur le même axe, l'un à 1 m, l'autre à 4 m.\n- **Action** : Réaliser un *focus pull* du repère proche (1 m) vers le repère lointain (4 m).\n- **Observation** : Il ne faut pas regarder le sujet qui devient net, mais **celui qui devient flou** (le premier repère) et les bords du cadre. Le diamètre apparent du premier cercle change-t-il ? Le cadre englobe-t-il plus ou moins de scène ?\n\n### 2. Ce qu'on doit observer et valeurs théoriques\n- **Focale fixe à mise au point interne** : Le déplacement du groupe focus modifie la focale effective. La respiration sera nette à 1 m, mais le chapitre précise qu'elle sera « à peine [visible] à dix mètres ». À 4 m (notre deuxième repère), elle sera donc très atténuée par rapport au plan proche.\n- **Zoom photo** : On observera une combinaison de respiration et de léger décalage de focale effective, très visible lors du *focus pull*.\n- **Zoom de cinéma** : Conçu pour minimiser ce défaut, le cadre restera extrêmement stable. C'est, comme le dit le chapitre, « précisément ce que son prix paie ».\n\n### 3. Interprétation et conséquences sur le zoom compensé\nLe chapitre distingue fondamentalement la respiration de la parafocalité : la respiration concerne le **cadrage**, pas la netteté. \n- **Le piège du diaphragme** : Contrairement à un défaut de parafocalité qui peut être masqué par la profondeur de champ à f/8, la respiration est un changement géométrique de grossissement. Fermer le diaphragme ne réduira pas la variation de taille du sujet, même si le chapitre note que la respiration est plus forte « aux grandes ouvertures » (probablement en raison du déplacement du meilleur foyer lié aux aberrations).\n- **Conséquence pour le dolly zoom** : Le chapitre avertit que si l'acteur se déplace et que l'on corrige le point en cours de route, la respiration vient contrecarrer la compensation. On se retrouve face à une situation où « deux mécanismes aussi raisonnables, l'un pour garder le point, l'autre pour garder la taille, se confrontent dans le même plan ». C'est pourquoi le déplacement de l'acteur doit être préparé et figé avant la prise.\n\n### 4. Erreurs fréquentes\n- **Confondre respiration et parafocalité** : Penser que l'image « respire » parce qu'elle perd le point, alors que la respiration est un changement d'échelle du sujet net.\n- **Bouger la caméra** : Le moindre déplacement du trépied lors de la manipulation de la bague de mise au point fausse l'observation des bords du cadre.\n- **Incohérence des distances** : Tester uniquement à l'infini ou à 10 m masquerait le défaut. Le protocole impose un test à 1 m car le chapitre rappelle que « la respiration est plus forte aux courtes distances de mise au point ».",
+   "valide": false,
+   "erreurs": "Citations attribuées au chapitre absentes de l'extrait (respiration « à peine visible à dix mètres », « précisément ce que son prix paie » hors contexte, « deux mécanismes aussi raisonnables… », respiration plus forte « aux grandes ouvertures » et « aux courtes distances »). Incohérence interne : la respiration est un phénomène géométrique quasi indépendant de N, le corrigé le reconnaît puis invoque quand même une citation sur les grandes ouvertures. Aucune mesure inventée.",
+   "controles": []
+  }
+ ]
+}

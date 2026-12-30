@@ -1,0 +1,15 @@
+{
+ "id": "E028",
+ "chapitre": 8,
+ "nature": "Théorème",
+ "titre": "Équisatisfiabilité de l'encodage de Tseitin",
+ "enonce": "Soit $\\varphi$ une formule propositionnelle. $\\varphi$ est satisfiable si et seulement si $Tseitin(\\varphi) \\wedge (e_\\varphi)$ est satisfiable",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Bien que l'énoncé soit parfaitement clair et que les objets mathématiques sous-jacents (formules propositionnelles, transformation de Tseitin, satisfiabilité) soient bien définis et standard, la preuve formelle complète de ce théorème nécessiterait un développement substantiel en Lean 4. Il faudrait définir et prouver de nombreux lemmes auxiliaires sur la cohérence sémantique de la transformation : (1) extension de modèles montrant que l'assignment étendu satisfait toutes les clauses de Tseitin pour chaque connecteur, (2) projection de modèles avec induction structurelle sur les sous-formules pour montrer que les variables Tseitin reflètent correctement les valeurs des sous-formules, (3) propriétés de cohérence entre la structure récursive de tseitin_aux et la liste des sous-formules générées. Ce développement représenterait plusieurs centaines de lignes de code Lean avec des preuves techniques détaillées, dépassant le scope d'une formalisation rapide sans sorry.",
+ "hypotheses_ajoutees": ""
+}

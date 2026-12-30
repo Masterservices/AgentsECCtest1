@@ -1,0 +1,69 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "D'une dérive à une distance",
+   "corrige": "**Question 1 — Convertir la dérive en nanosecondes par jour**\n\nD'après le chapitre, l'écart de temps accumulé $\\Delta t$ sur une durée $\\Delta T$ pour une dérive fractionnaire constante $y$ s'obtient par la relation :\n$$\\Delta t = y \\times \\Delta T$$\n\nUne journée contient $\\Delta T = 24 \\times 3600 = 86\\,400\\ \\mathrm{s}$.\nEn appliquant la valeur $y = 10^{-13}$ :\n$$\\Delta t = 10^{-13} \\times 86\\,400\\ \\mathrm{s} = 8{,}64 \\times 10^{-9}\\ \\mathrm{s}$$\n\nSachant qu'une nanoseconde vaut $10^{-9}\\ \\mathrm{s}$, on obtient :\n$$\\Delta t = 8{,}64\\ \\mathrm{ns}$$\n\n**Question 2 — Convertir l'écart de temps en mètres équivalents**\n\nLa distance équivalente parcourue par la lumière pendant cet écart de temps est donnée par $d = c \\times \\Delta t$.\nAvec $c \\approx 299\\,792\\,458\\ \\mathrm{m\\,s^{-1}}$ :\n$$d = 299\\,792\\,458 \\times 8{,}64 \\times 10^{-9} \\approx 2{,}5902\\ \\mathrm{m}$$\n\nEn gardant trois chiffres significatifs (cohérent avec l'ordre de grandeur de la dérive), on arrondit à :\n$$d \\approx 2{,}59\\ \\mathrm{m}$$\n\n**Question 3 — Refaire le calcul pour $10^{-15}$ par jour**\n\nUne dérive de $10^{-15}$ est exactement 100 fois plus faible que $10^{-13}$. Il suffit donc de diviser les résultats précédents par 100.\n\n- Écart de temps : $\\Delta t = \\frac{8{,}64\\ \\mathrm{ns}}{100} = 0{,}0864\\ \\mathrm{ns}$.\n  Pour l'exprimer en picosecondes ($1\\ \\mathrm{ps} = 10^{-12}\\ \\mathrm{s}$), on multiplie par $10^3$ : $\\Delta t = 86{,}4\\ \\mathrm{ps}$.\n- Distance équivalente : $d = \\frac{2{,}59\\ \\mathrm{m}}{100} = 0{,}0259\\ \\mathrm{m}$, soit $2{,}59\\ \\mathrm{cm}$.\n\n**Question 4 — Pourquoi ne pas en déduire directement une erreur de position de $2{,}59\\ \\mathrm{m}$ ?**\n\nLe calcul précédent fournit l'équivalent en distance d'une *dérive d'horloge* sur 24 h. Ce n'est pas une erreur de position directe pour plusieurs raisons fondamentales rappelées dans le cours :\n1. **Le décalage initial** : L'horloge peut démarrer avec un décalage $\\Delta t(t_0)$ bien supérieur à la dérive quotidienne (par exemple $1\\ \\mu\\mathrm{s}$, soit $300\\ \\mathrm{m}$ en équivalent lumière).\n2. **La géométrie et le cadre de mesure** : La position finale dépend de la constellation des satellites, des retards de propagation dans l'atmosphère et du traitement du récepteur.\n3. **La modélisation** : Une dérive (qui est une pente) peut être estimée et compensée par un modèle mathématique. L'erreur résiduelle sera alors bien inférieure à $2{,}59\\ \\mathrm{m}$.\n\n*Conclusion* : $2{,}59\\ \\mathrm{m}$ est l'échelle lumière de la dette de temps accumulée en un jour, pas une garantie d'erreur géométrique finale.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "24*3600",
+     "valeur": "86400",
+     "ok": true,
+     "calcule": "86400"
+    },
+    {
+     "expression": "1e-13*86400",
+     "valeur": "8.64e-9",
+     "ok": true,
+     "calcule": "8.64e-09"
+    },
+    {
+     "expression": "299792458*8.64e-9",
+     "valeur": "2.590206837",
+     "ok": true,
+     "calcule": "2.59021"
+    },
+    {
+     "expression": "1e-15*86400*1e12",
+     "valeur": "86.4",
+     "ok": true,
+     "calcule": "86.4"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Choisir une référence, sans palmarès",
+   "corrige": "**Question 1 — Choix de la référence**\n\nPour mesurer la dérive quotidienne d'une horloge sur trois jours, la référence doit posséder une dérive propre nettement inférieure à celle de l'horloge sous test, afin que la pente mesurée reflète le comportement du rubidium et non les défauts de la référence.\n\nComparons les deux fiches sur les critères de long terme et d'environnement :\n*   **Fiche A (Maser)** : Sa dérive résiduelle est de $3 \\times 10^{-14}$ par jour. De plus, la salle subit des variations de température de $\\pm 0{,}5\\ ^\\circ\\mathrm{C}$. Avec une sensibilité thermique de $3 \\times 10^{-14}\\ /\\ ^\\circ\\mathrm{C}$, les fluctuations ambiantes induisent une variation de fréquence de l'ordre de :\n    $$ \\delta y_{\\mathrm{therm}} \\approx 3 \\times 10^{-14} \\times 0{,}5 = 1{,}5 \\times 10^{-14} $$\n    Cette instabilité thermique ($1{,}5 \\times 10^{-14}$) est du même ordre de grandeur que la dérive intrinsèque de la Fiche A. Elle introduirait un bruit ou un biais variable qui rendrait la mesure de la pente du rubidium imprécise et difficile à interpréter.\n*   **Fiche B (Fontaine)** : Sa dérive systématique est estimée $< 1 \\times 10^{-15}$ par jour. Elle est donc intrinsèquement environ 30 fois plus stable en dérive que la Fiche A ($3 \\times 10^{-14} / 10^{-15} = 30$). De plus, son raccordement à la seconde SI est documenté.\n\n**Conclusion :** On choisit la **Fiche B**. Elle offre un « plancher » de dérive négligeable devant les ordres de grandeur usuels et ne souffre pas de la sensibilité thermique qui pénalise la Fiche A dans cet environnement.\n\n---\n\n**Question 2 — Rôle du décalage initial**\n\n**Non, ce n'est pas le critère décisif.**\n\nDans le modèle linéaire d'erreur de temps $\\Delta t(t) = a + b \\cdot t$, le décalage initial de $+12\\ \\mu\\mathrm{s}$ correspond au terme constant $a$ (l'ordonnée à l'origine), tandis que la dérive correspond à la pente $b$.\n\nLorsqu'on cherche à mesurer une dérive, on observe l'évolution de l'écart de temps sur la durée (la pente). Un décalage constant, même important ($12\\ \\mu\\mathrm{s}$ équivalent à environ $3{,}6\\ \\mathrm{km}$ en distance lumière), ne modifie pas la pente de la courbe ; il la translate simplement verticalement. Ce biais peut être estimé et retiré par ajustement, ou ignoré si l'on ne s'intéresse qu'à la stabilité de fréquence relative. Il est critique pour la synchronisation absolue (connaître l'heure exacte), mais il ne gêne pas la caractérisation de la dérive (connaître la régularité du tic-tac).\n\n---\n\n**Question 3 — Changement de fenêtre temporelle**\n\n**Le classement s'inverse.**\n\nPour un test de tenue à très court terme ($\\tau = 1\\ \\mathrm{s}$), par exemple pour maintenir le temps pendant une coupure de signal (*holdover*), le critère pertinent devient la stabilité d'Allan à une seconde, $\\sigma_y(1\\ \\mathrm{s})$. Elle caractérise la pureté spectrale immédiate et le bruit de phase.\n\n*   Fiche A : $\\sigma_y(1\\ \\mathrm{s}) = 1 \\times 10^{-13}$.\n*   Fiche B : $\\sigma_y(1\\ \\mathrm{s}) = 5 \\times 10^{-12}$.\n\nLa Fiche A est ici **50 fois plus stable** que la Fiche B ($5 \\times 10^{-12} / 10^{-13} = 50$). Le maser, excellent oscillateur libre à court terme, serait donc le meilleur choix pour cette tâche spécifique. Cela illustre la règle du chapitre : il n'existe pas de palmarès absolu, mais des horloges adaptées à des fenêtres d'observation différentes.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3e-14*0.5",
+     "valeur": "1.5e-14",
+     "ok": true,
+     "calcule": "1.5e-14"
+    },
+    {
+     "expression": "3e-14/1e-15",
+     "valeur": "30",
+     "ok": true,
+     "calcule": "30"
+    },
+    {
+     "expression": "5e-12/1e-13",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "3e8*12e-6",
+     "valeur": "3600 (soit 3.6 km)",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

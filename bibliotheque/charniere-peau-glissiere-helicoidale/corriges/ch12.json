@@ -1,0 +1,120 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Exercice 1 — Développement et trajectoire",
+   "corrige": "### Exercice 1 — Développement et trajectoire\n\n**1. Dessin du cylindre déplié et graduations**\nLe cylindre est déplié sur sa surface neutre, de rayon moyen $R_m = 21$ mm. \n- **Axe horizontal (circonférence développée)** : la largeur du rectangle correspond strictement à la circonférence $2\\pi R_m \\approx 132$ mm. On y reporte la double graduation demandée :\n  - en millimètres : $0, 33, 66, 99, 132$ ;\n  - en degrés : $0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ, 360^\\circ$.\n- **Axe vertical (cote axiale)** : il représente le déplacement le long de l'axe $e$. Puisque l'exercice impose la convention « course mesurée depuis le repos », l'origine $s = 0$ est placée en bas du tracé, et la graduation monte jusqu'à $s = 60$ mm.\n*(Note : on ne trace pas ici le recouvrement de 8 mm ni la zone d'ancrage de 12 mm, qui relèvent de la construction du patron complet avec plis, et non du simple développement géométrique du cylindre demandé dans cet exercice).*\n\n**2. Placement du repère et trajectoire**\n- Le repère $M$ est placé à l'origine du développé, soit aux coordonnées $(0, 0)$.\n- La rotation de $\\theta = 90^\\circ$ correspond à un déplacement horizontal de $33$ mm.\n- La course de $s = 60$ mm correspond à un déplacement vertical de $60$ mm.\n- La trajectoire simultanée et linéaire reliant ces deux états est un segment de droite allant de $(0, 0)$ à $(33, 60)$.\n\n**3. Coordonnées du point d'arrivée**\nDans la convention « course mesurée depuis le repos », le point d'arrivée a pour coordonnées :\n$$ (x, y) = (33 \\text{ mm}, 60 \\text{ mm}) $$\n\n**4. Longueur du tracé**\nSur le cylindre déplié, l'hélice devient un segment de droite dont la longueur $\\ell$ se calcule par le théorème de Pythagore :\n$$ \\ell = \\sqrt{33^2 + 60^2} = \\sqrt{1089 + 3600} = \\sqrt{4689} \\approx 68,5 \\text{ mm} $$\n*(Le repère de l'exercice arrondit à $68$ mm).*\n\n**5. Angle $\\alpha$ du développé et résolution de l'apparente contradiction**\nL'angle d'inclinaison $\\alpha$ du tracé par rapport à la génératrice (l'axe vertical) est donné par :\n$$ \\alpha = \\arctan\\left(\\frac{\\text{arc}}{\\text{course}}\\right) = \\arctan\\left(\\frac{33}{60}\\right) \\approx 28,8^\\circ $$\n\n**Pourquoi ce calcul diffère-t-il de la valeur de $14^\\circ$ donnée dans le chapitre ?**\nIl n'y a pas de contradiction, mais un changement de convention d'origine :\n- **Dans le chapitre (convention « cote absolue »)** : la longueur du fil est mesurée depuis le collet fixe. La hauteur totale est $L_0 + s = 70 + 60 = 130$ mm. L'angle est alors $\\alpha_{\\text{chapitre}} = \\arctan(33 / 130) \\approx 14^\\circ$.\n- **Dans cet exercice (convention « course depuis le repos »)** : on ne s'intéresse qu'au déplacement relatif $\\Delta s = 60$ mm depuis la position de repos. Le dénominateur est donc $60$ et non $130$, ce qui donne bien $28,8^\\circ$.\n\n**6. Vérification avec la convention « cote absolue »**\nSi l'on avait choisi de tracer le développé en cote absolue $z$ depuis le collet fixe :\n- Le point de départ serait à $z = L_0 = 70$ mm.\n- Le point d'arrivée serait aux coordonnées $(33 \\text{ mm}, 130 \\text{ mm})$.\n- La longueur depuis le collet fixe serait $\\ell = \\sqrt{33^2 + 130^2} \\approx 134$ mm.\n- L'angle serait $\\alpha = \\arctan(33/130) \\approx 14^\\circ$.\n\nLes deux démarches sont parfaitement correctes, à la condition expresse que **l'origine choisie soit explicitement écrite sur le dessin**, car une amplitude sans origine est inutilisable.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2*3.141592653589793*21",
+     "valeur": "131.95 ≈ 132",
+     "ok": null
+    },
+    {
+     "expression": "21*3.141592653589793/2",
+     "valeur": "32.99 ≈ 33",
+     "ok": null
+    },
+    {
+     "expression": "sqrt(33^2+60^2)",
+     "valeur": "68.48 ≈ 68.5",
+     "ok": null
+    },
+    {
+     "expression": "sqrt(33^2+130^2)",
+     "valeur": "134.12 ≈ 134",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Amplitudes de la fiche 17",
+   "corrige": "## Corrigé détaillé — Exercice 2\n\n### 1. Les deux degrés de liberté\n\nRappel du chapitre : un degré de liberté est un paramètre cinématique indépendant nécessaire pour définir la configuration du système. Pour le pivot glissant, l'axe commun est $e$, orienté de bas en haut ; le guide est fixe, le mobile porte l'outil. La configuration relative est entièrement donnée par le couple $(\\theta, s)$ :\n\n- $\\theta$ : **rotation autour de l'axe $e$**, comptée depuis une position de référence ;\n- $s$ : **translation le long de l'axe $e$**, comptée depuis la même origine.\n\n**Mobilité : 2.** Ces deux coordonnées généralisées sont **indépendantes** : il n'existe aucune relation imposée du type $s = k\\theta$ (pas de filet, pas de came, pas de rainure hélicoïdale).\n\n### 2. Amplitudes choisies (fiche 17)\n\n$$\\theta : 0 \\to +90^\\circ \\qquad \\text{et} \\qquad s : 0 \\to 60\\ \\mathrm{mm}.$$\n\nGéométrie associée : $R_m = 21\\ \\mathrm{mm}$, $L_0 = 70\\ \\mathrm{mm}$, $L_{max} = 130\\ \\mathrm{mm}$, $e = 2{,}5\\ \\mathrm{mm}$, axe $\\varnothing 40\\ \\mathrm{mm}$.\n\n### 3. Les quatre coins du domaine\n\nLe domaine n'est **pas une courbe mais un rectangle** dans le plan $(\\theta, s)$. En notant les coins $(\\theta\\ ;\\ s)$, avec $\\theta$ en degrés et $s$ en millimètres :\n\n$$\\boxed{(0;0),\\quad (0;60),\\quad (90;0),\\quad (90;60)}$$\n\nLeur signification physique :\n\n| Coin | Situation | Ce que voit la peau |\n|---|---|---|\n| $(0;0)$ | repos | manchon droit, plis fermés |\n| $(0;60)$ | extension seule | génératrice pure, plis ouverts, aucun cisaillement |\n| $(90;0)$ | visée seule | arc pur de 33 mm, hauteur inchangée |\n| $(90;60)$ | diagonale | coin supérieur droit, les deux libertés à fond |\n\nLes deux coins $(90;0)$ et $(0;60)$ sont souvent les plus usés, car ils sollicitent **une seule famille de plis à la fois**. Dimensionner pour la diagonale seule revient à oublier ces coins.\n\n### 4. Ordre de montage recommandé et justification\n\n**Réponse attendue :** on monte **la rotation puis la translation**.\n\n**Justification en deux temps :**\n\n1. **Pose finale identique :** pour le solide rigide, rotation autour de $e$ et translation le long de $e$ **commutent**, car elles partagent le même axe :\n\n$$T(\\theta, s) = R_\\theta \\circ D_s = D_s \\circ R_\\theta.$$\n\nL'ordre ne change donc aucune grandeur géométrique mesurable à l'arrivée.\n\n2. **Mais l'étoffe, elle, garde le chemin :** tourner puis coulisser présente les plis **dans le sens où ils ont été formés**, alors que coulisser puis tourner les sollicite dans l'autre sens. Frottement contre la bague, étirement du biais, sens de repli des anneaux dépendent de l'histoire, même si le point d'arrivée est identique. D'où la règle du chapitre : on conserve **deux dessins** — la pose finale et le chemin choisi.\n\n### 5. Erreurs fréquentes\n\n- Écrire les coins avec les axes inversés, par exemple $(0;0)$, $(60;0)$, $(0;90)$, $(60;90)$ : les coordonnées doivent être $(\\theta ; s)$.\n- Ne donner que la diagonale $(0;0) \\to (90;60)$ en « domaine » : le domaine est l'intégralité du rectangle.\n- Répondre « l'ordre n'a aucune importance » : c'est faux pour l'étoffe, même si la pose finale est la même. Il faut nuancer.\n- Confondre le **montage** (ordre de mise en service) et la **mesure** (origine de la course) : ce sont deux conventions distinctes à écrire sur le patron.\n- Oublier d'indiquer les unités (degrés pour $\\theta$, millimètres pour $s$).\n\n### Réponse finale récapitulative\n\nDeux degrés de liberté indépendants $\\theta$ (rotation autour de $e$) et $s$ (translation le long de $e$) ; amplitudes $0 \\to +90^\\circ$ et $0 \\to 60\\ \\mathrm{mm}$ ; domaine rectangle à quatre coins $(0;0)$, $(0;60)$, $(90;0)$, $(90;60)$ ; montage **rotation puis translation**, pour présenter les plis dans leur sens de formation — la pose finale restant inchangée puisque $R_\\theta$ et $D_s$ commutent autour d'un axe commun.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "70+60",
+     "valeur": "130",
+     "ok": true,
+     "calcule": "130"
+    },
+    {
+     "expression": "21*pi/2",
+     "valeur": "33",
+     "ok": true,
+     "calcule": "32.9867"
+    },
+    {
+     "expression": "2*pi*21",
+     "valeur": "132",
+     "ok": true,
+     "calcule": "131.947"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Trois phrases pour distinguer les liaisons",
+   "corrige": "## Corrigé détaillé — Exercice 3\n\n### 1. Ce que l'énoncé exige, phrase par phrase\n\nL'énoncé impose une **structure en trois phrases**, chacune portant un contenu précis et dans l'ordre imposé :\n\n1. phrase 1 : le **nombre de degrés de liberté** ;\n2. phrase 2 : la **relation entre course et angle** ;\n3. phrase 3 : la **conséquence sur le patron**.\n\n### 2. Réponse modèle\n\n> **1.** Le pivot glissant possède **deux degrés de liberté indépendants**, la rotation $\\theta$ autour de l'axe $e$ et la translation $s$ le long de cet axe, alors que la vis-écrou n'en possède qu'**un seul**.\n>\n> **2.** Dans le pivot glissant, $s$ et $\\theta$ peuvent varier dans n'importe quel ordre et dans n'importe quelle proportion — il n'existe aucune relation imposée —, tandis que la vis-écrou impose une loi unique $s = \\dfrac{p}{2\\pi}\\,\\theta$, où $p$ est le pas constant du filet.\n>\n> **3.** Le patron du pivot glissant doit couvrir tout un **rectangle** et ses quatre coins $(0;0)$, $(0;60)$, $(90;0)$, $(90;60)$, alors que celui de la vis-écrou n'a à suivre qu'**une seule hélice à pas constant** : dimensionner sur la diagonale seule revient à sous-dimensionner les deux coins où une liberté est à zéro pendant que l'autre est à fond.\n\n### 3. Vérification de la relation de la vis\n\nPour une vis de pas $p$, un tour complet ($\\theta = 2\\pi$) produit une avance $s = p$ :\n\n$$s = \\frac{p}{2\\pi}\\,\\theta.$$\n\nOn retrouve la pente du tracé $\\lambda = \\mathrm{d}s/\\mathrm{d}\\theta = p/(2\\pi)$ et donc $p = 2\\pi\\lambda$, ce qui est cohérent avec la définition $p_{inst} = 2\\pi\\lambda$ du chapitre.\n\nAttention à **ne pas écrire** « le pivot glissant a un pas de 240 mm » : avec les chiffres de la fiche, $\\lambda = \\dfrac{60}{\\pi/2} \\approx 38{,}2\\ \\mathrm{mm/rad}$ et $p_{inst} = 2\\pi\\lambda \\approx 240\\ \\mathrm{mm/tour}$, mais cette valeur n'est qu'une **pente de trajectoire choisie**, jamais une constante de fabrication. C'est précisément le premier piège du chapitre : *l'hélice du pivot glissant est une trace, pas un filet*.\n\n### 4. Critères d'une bonne réponse\n\n- exactement **trois phrases**, dans l'ordre imposé ;\n- la phrase 1 cite explicitement « deux degrés de liberté » pour l'un et « un seul » pour l'autre ;\n- la phrase 2 contient la formule $s = \\dfrac{p}{2\\pi}\\theta$ avec $p$ et $2\\pi$ corrects, et le mot d'indépendance (ou son équivalent : n'importe quel ordre, n'importe quelle proportion) ;\n- la phrase 3 cite le **rectangle / les quatre coins** pour le pivot glissant et **l'hélice unique à pas constant** pour la vis ;\n- aucune phrase ne présente l'hélice tracée sur la peau comme une loi cinématique ;\n- la rédaction reste en français correct, sans référence extérieure.\n\n### 5. Erreurs fréquentes\n\n- Inverser les deux premières phrases (l'ordre est imposé par l'énoncé).\n- Donner le nombre de degrés de liberté mais pas la formule, ou donner la formule avec $p/\\theta$ au lieu de $p/(2\\pi)$.\n- Confondre $p$ (pas, en mm par tour) et $\\lambda$ (pente, en mm par radian) : $p = 2\\pi\\lambda$.\n- Affirmer que « le pivot glissant est une vis à pas variable » : la liaison n'a pas de pas du tout, elle a un domaine.\n- Oublier la conséquence sur le patron, qui est la troisième exigence et souvent celle qui coûte des points.\n- Ajouter une quatrième phrase : l'énoncé limite à trois, chaque phrase devant rester identifiable.\n\n### Réponse finale (trois phrases)\n\n**Le pivot glissant possède deux degrés de liberté indépendants ($\\theta$ et $s$), la vis-écrou n'en possède qu'un. Dans le pivot glissant, course et angle peuvent varier dans n'importe quel ordre et proportion, alors que la vis impose $s = \\dfrac{p}{2\\pi}\\theta$. Le patron du premier couvre un rectangle et ses quatre coins, celui de la seconde suit une seule hélice à pas constant.**",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "60/(pi/2)",
+     "valeur": "38.2",
+     "ok": true,
+     "calcule": "38.1972"
+    },
+    {
+     "expression": "2*pi*60/(pi/2)",
+     "valeur": "240",
+     "ok": true,
+     "calcule": "240"
+    },
+    {
+     "expression": "240/(2*pi)*(pi/2)",
+     "valeur": "60",
+     "ok": true,
+     "calcule": "60"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Prompt d'image de la fiche 17",
+   "corrige": "## Corrigé détaillé — Exercice 4\n\n### 1. Ce que le prompt doit contenir (cahier des charges de l'énoncé)\n\nL'énoncé impose **sept éléments obligatoires** et **une interdiction** :\n\n1. le **cylindre** (l'axe et la peau qui l'enveloppe) ;\n2. les **deux collets** (A fixe, B mobile) ;\n3. les **deux flèches de mouvement** (rotation et translation) ;\n4. le **repère de peau** $M$ ;\n5. les **plis annulaires** ;\n6. la **fente avec recouvrement** ;\n7. **aucune suggestion de filetage ni de vis.**\n\nOn ne doit **aucune mesure inventée** : toutes les valeurs proviennent de la fiche 17.\n\n### 2. Réponse modèle — prompt rédigé\n\n> **« Coupe technique annotée, vue de face, d'un manchon de robot tournant-coulissant : manchon textile gris perle de 2,5 mm d'épaisseur, enroulé autour d'un axe métallique vertical de 40 mm de diamètre, axe en trait mixte. Collet inférieur fixe haché à la cote 0 mm ; collet supérieur mobile en trait plein à 130 mm, avec la position de repos à 70 mm en pointillé. Quatre plis annulaires partiellement ouverts, avec un jeu visible au creux des plis. Deux flèches bien distinctes : une flèche courbe autour du cylindre étiquetée « 90° », et une flèche droite verticale le long de l'axe étiquetée « 60 mm ». Point de repère noir nommé M placé sur la génératrice de face, au collet mobile. Fente longitudinale avec un recouvrement de 8 mm, doublée d'une bande de biais. Lumière d'atelier diffuse, fond neutre, style de coupe technique annotée avec cotes et légende numérotée. Aucune vis, aucun pas de filet visible, aucune hélice gravée dans la matière. »**\n\n**Valeurs reprises telles quelles de la fiche 17 :** $e = 2{,}5\\ \\mathrm{mm}$, axe $\\varnothing 40\\ \\mathrm{mm}$, collets à $0$, $70$ et $130\\ \\mathrm{mm}$, quatre plis, $\\theta = 90^\\circ$, $s = 60\\ \\mathrm{mm}$, recouvrement $8\\ \\mathrm{mm}$.\n\n### 3. Pourquoi chaque élément est demandé\n\n- **Le cylindre et l'axe en trait mixte** : rappellent que la liaison est un pivot glissant autour de $e$, pas une pièce pleine.\n- **Deux collets distincts** (haché pour le fixe, trait plein pour le mobile, pointillé pour la fin de course) : c'est la convention de dessin du chapitre et c'est ce qui rend $L_0 = 70$ mm et $L_{max} = 130$ mm lisibles.\n- **Deux flèches distinctes, courbe et droite** : elles matérialisent les deux libertés $\\theta$ et $s$ **séparément**, ce qui est le message central du chapitre. Une seule flèche ferait croire à un degré de liberté unique.\n- **Le repère $M$ sur la génératrice de face** : c'est lui qui, en se déplaçant, écrit l'histoire du mouvement ; sans lui, la vue est une photo statique.\n- **Les plis annulaires ouverts** : ils montrent où passe la course (64 mm de matière supplémentaire demandés, couverts par la réserve des plis), et non l'étirement du matériau.\n- **La fente et les 8 mm de recouvrement** : c'est ce qui distingue une peau d'un joint, et la raison pour laquelle on ne promet pas d'étanchéité (piège n° 7).\n- **La mention explicite « aucune vis, aucun pas de filet visible »** : c'est la protection contre le premier piège du chapitre — l'hélice dessinée n'est pas un filetage.\n\n### 4. Critères d'une bonne réponse\n\n- les sept éléments obligatoires sont tous présents et **nommés** ;\n- les deux flèches sont **visuellement différentes** (courbe/droite) et **étiquetées** avec leurs valeurs ;\n- toutes les dimensions sont cohérentes avec la fiche 17 et **aucune mesure n'est inventée** ;\n- le repère $M$ est placé sur le collet mobile, génératrice de face, conformément à la convention de la fiche ;\n- aucune occurrence de « vis », « filet », « pas de vis », « écrou » autres que la mention d'interdiction ;\n- style demandé : coupe technique annotée, lumière d'atelier diffuse ;\n- aucune marque, aucun auteur, aucun outil nommé dans le prompt.\n\n### 5. Erreurs fréquentes\n\n- **Laisser deviner un filetage** : décrire « l'hélice qui remonte le cylindre » comme une rainure gravée, ou employer le mot « pas ». L'hélice du pivot glissant est une **trace**, pas un filet.\n- **Une seule flèche**, ou deux flèches identiques : on perd la démonstration des deux libertés.\n- **Oublier la fente** ou son recouvrement : la vue devient un manchon fermé, ce qui change le comportement (cisaillement interne plutôt que recouvrement).\n- **Confondre les rayons** : l'axe fait $\\varnothing 40$ mm ($R = 20$ mm), la peau se développe à $R_m = 21$ mm ; ces deux grandeurs ne se substituent pas.\n- **Inventer des mesures** (autre épaisseur, autre diamètre, autre course) : toute valeur doit être lisible sur la fiche 17.\n- **Écrire les collets au mauvais endroit** (par exemple le mobile à 70 mm « en fin de course ») : 70 mm est la cote de repos, 130 mm la cote de fin de course.\n- **Négliger le repère $M$** : sans lui, on ne peut pas parler de trajectoire ni relier la figure au calcul $\\ell \\approx 134$ mm et $\\alpha \\approx 14^\\circ$.\n\n### Réponse finale\n\nUn prompt satisfaisant décrit : un manchon textile gris perle de $2{,}5$ mm d'épaisseur autour d'un axe métallique vertical de $40$ mm de diamètre ; quatre plis annulaires partiellement ouverts ; un collet inférieur fixe haché et un collet supérieur mobile à $130$ mm ; une flèche courbe de $90^\\circ$ et une flèche droite de $60$ mm ; un point de repère noir $M$ sur la génératrice de face ; une fente longitudinale avec recouvrement de $8$ mm ; lumière d'atelier diffuse ; style coupe technique annotée ; et la mention explicite **« aucune vis, aucun pas de filet visible »**.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "70+60",
+     "valeur": "130",
+     "ok": true,
+     "calcule": "130"
+    },
+    {
+     "expression": "4*7*2.5",
+     "valeur": "70",
+     "ok": true,
+     "calcule": "70"
+    },
+    {
+     "expression": "sqrt(130^2+33^2)",
+     "valeur": "134",
+     "ok": true,
+     "calcule": "134.123"
+    },
+    {
+     "expression": "21*pi/2",
+     "valeur": "33",
+     "ok": true,
+     "calcule": "32.9867"
+    }
+   ]
+  }
+ ]
+}

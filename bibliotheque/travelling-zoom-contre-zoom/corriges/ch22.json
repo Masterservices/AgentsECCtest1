@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "La Triade Temporelle",
+   "corrige": "### 1. Démarche attendue et valeurs théoriques\nL'objectif est de créer une ellipse temporelle ou spatiale fluide en utilisant le sujet comme point d'ancrage immuable.\n- **Plan 1 (Zoom in)** : La focale passe de $f = 35$ mm à $f = 85$ mm. Le sujet doit être parfaitement centré. À la dernière image, le sujet occupe une proportion $p$ du cadre.\n- **Plan 2 (Statique)** : Tourné à $f = 85$ mm. Le sujet doit occuper exactement la même proportion $p$ du cadre, dans un nouvel environnement.\n- **Plan 3 (Zoom out)** : La focale repasse de $f = 85$ mm à $f = 35$ mm. La première image doit avoir le sujet occupant la proportion $p$.\n\n**Condition de raccord (Continuité optique)** :\nSoit $S$ la taille du sujet à l'écran. Au moment du cut 1 (fin du Plan 1, début du Plan 2), on doit avoir $S_{Plan1}(t_{fin}) = S_{Plan2}(t_{debut})$.\nAu moment du cut 2 (fin du Plan 2, début du Plan 3), on doit avoir $S_{Plan2}(t_{fin}) = S_{Plan3}(t_{debut})$.\nPuisque le Plan 2 est statique à 85 mm, $S_{Plan2}$ est constant. Le cerveau accepte l'ellipse car le sujet central ne subit aucune friction géométrique.\n\n### 2. Analyse perceptive et sonore\n- **Avec nappe sonore continue** : Le son agit comme une amorce (L-cut ou J-cut) ou un liant. Il maintient la continuité psychologique pendant que l'espace visuel se fracture. Le cerveau « colle » les deux réalités grâce à l'ancrage du sujet et la persistance du son.\n- **Rupture de symétrie** : Si vous coupez le zoom out du Plan 3 trop tôt (par exemple à $f = 60$ mm au lieu de revenir à $35$ mm), l'énergie optique accumulée par le zoom in initial n'est pas « remboursée ». Le spectateur ressent une frustration, une sensation d'inachèvement ou d'étouffement, car le mouvement de respiration (inspiration/expiration) est amputé.\n\n### 3. Erreurs fréquentes\n- **Mauvais calibrage de la taille du sujet** : Si le sujet est 10 % plus gros sur le Plan 2 que sur la fin du Plan 1, le cut créera un saut (jump cut) involontaire qui brise l'illusion de l'ellipse.\n- **Oubli de l'audio** : Sans pont sonore, le cut pur à 85 mm peut sembler abrupt et confus, transformant l'ellipse poétique en simple erreur de raccord.\n- **Sujet décentré** : Si le sujet n'est pas verrouillé au centre exact du cadre, le glissement de l'arrière-plan semblera déséquilibré et l'effet d'entonnoir attentionnel sera perdu.",
+   "valide": true,
+   "erreurs": "Aucune erreur de fond : les focales (35→85→35 mm, plan 2 figé à 85 mm) reprennent exactement l'énoncé, les conditions de raccord S(t_fin)=S(t_début) sont justes, la coupure anticipée à 60 mm est explicitement présentée comme un exemple et l'analyse perceptive (entonnoir attentionnel, respiration inspir/expiration, L-cut/J-cut) est cohérente avec le chapitre. Pedagogie suffisante (démarche, perception, erreurs fréquentes).",
+   "controles": [
+    {
+     "expression": "85-35",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "60-35",
+     "valeur": "25",
+     "ok": true,
+     "calcule": "25"
+    },
+    {
+     "expression": "100*10/100",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "85/35",
+     "valeur": "2.4286",
+     "ok": true,
+     "calcule": "2.42857"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Le Portail Vertige",
+   "corrige": "### 1. Démarche attendue et physique du mouvement\nCet exercice repose sur le zoom compensé (dolly zoom) utilisé comme transition élastique entre deux espaces mentaux.\n- **Lieu A (Compression)** : La caméra recule (Dolly out) tandis que la focale s'allonge (Zoom in). Le sujet garde une taille constante ($S_{locked}$), mais l'arrière-plan (le couloir) subit une compression des perspectives. Les murs semblent se rapprocher et s'aplatir.\n- **Lieu B (Dilatation)** : La caméra avance (Dolly in) tandis que la focale raccourcit (Zoom out). L'arrière-plan (la plage ou le désert) part d'un état compressé et se « déplie » pour retrouver sa profondeur naturelle.\n\n### 2. Le point de Cut (L'Apex du Vertige)\nLe montage doit s'opérer sur le point de déformation maximale.\n- **Théorie du raccord** : Si l'arrière-plan du Lieu A atteint une compression perçue de 40 % de sa profondeur réelle à l'image $N$, le Lieu B doit commencer à l'image $N+1$ avec un degré de compression géométrique équivalent, même si les textures et les couleurs sont radicalement différentes. C'est la géométrie de l'arrière-plan qui assure le raccord, et non le sujet.\n- **Observation** : Le spectateur doit avoir l'impression que l'espace du Lieu B « naît » de l'écrasement du Lieu A, comme un élastique qui se détend.\n\n### 3. Finition et étalonnage\n- **Saignement des couleurs (Color bleed)** : En post-production, l'étalonnage doit permettre aux teintes dominantes du Lieu A (ex: tons froids, verdâtres du couloir) de persister ou de « baver » légèrement sur les 10 à 15 premières images du Lieu B. Cela renforce l'idée que le second lieu est une extension psychologique du premier.\n- **Erreurs fréquentes** :\n  - Couper avant l'apex de la distorsion : la transition ressemble alors à un simple cut géographique raté.\n  - Ne pas verrouiller la taille du sujet ($S_{locked}$) : si le sujet grossit ou rétrécit pendant le dolly zoom, l'effet de vertige spatial est annulé par un effet de zoom classique.\n  - Utiliser un fondu enchaîné trop long : cela détruit l'impact de la géométrie. Le texte recommande un cross-dissolve très court (10 à 15 images) calé sur le pic de distorsion pour masquer le changement de texture tout en conservant la géométrie.",
+   "valide": true,
+   "erreurs": "Aucune erreur de fond : dolly out + zoom in (compression) et dolly in + zoom out (dilatation) sont inversés correctement, l'apex à 40 % de compression reprend le chapitre, le cut calé sur N/N+1 est cohérent. Réserve mineure : les « 10 à 15 premières images » attribuées au color bleed reprennent le chiffre du cross-dissolve IA du chapitre, transposé ici à l'étalonnage sans justification dans l'énoncé (numéro repris tel quel ailleurs dans le corrigé, donc non contredit).",
+   "controles": [
+    {
+     "expression": "100-40",
+     "valeur": "60",
+     "ok": true,
+     "calcule": "60"
+    },
+    {
+     "expression": "40/100",
+     "valeur": "0.4",
+     "ok": true,
+     "calcule": "0.4"
+    },
+    {
+     "expression": "15-10",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "10+15",
+     "valeur": "25",
+     "ok": true,
+     "calcule": "25"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Le Métronome Optique",
+   "corrige": "### 1. Analyse et modélisation du rythme\nL'objectif est de cartographier la relation entre la durée du plan et la vitesse du zoom.\n- **Démarche** : Sur la timeline, relevez la durée $t_i$ de chaque plan et estimez la vitesse du zoom $v_i$ (par exemple en mm/s ou sur une échelle qualitative de 1 à 10).\n- **Représentation graphique** : L'axe X représente le temps cumulatif de la séquence, l'axe Y représente la vitesse du zoom. Une scène d'action avec des snap zooms montrera des pics étroits et très hauts, tandis qu'une scène contemplative montrera des plateaux bas et étirés.\n\n### 2. Recréation de la « Vague Rythmique »\nVous devez monter 5 plans avec les durées suivantes :\n- $t_1 = 10$ s (Zoom très lent, contemplation)\n- $t_2 = 4$ s (Zoom moyen, accélération)\n- $t_3 = 0,5$ s (Snap zoom, percussion/impact)\n- $t_4 = 4$ s (Zoom moyen, récupération)\n- $t_5 = 10$ s (Zoom très lent, retour au calme)\n\n**Durée totale de la séquence** : $T = 10 + 4 + 0,5 + 4 + 10 = 28,5$ secondes.\n\n### 3. Montage et observation perceptive\n- **Le Snap Zoom comme climax** : Le Plan 3 (0,5 s) agit comme un coup de poing optique. Le cut doit intervenir exactement sur la fin du mouvement (l'impact) ou une image avant pour garder une énergie non résolue.\n- **La nécessité de la récupération** : Le cut après le snap zoom (Plan 3) exige un plan de « récupération » (Plan 4, 4 s). Si vous enchaîniez directement un autre snap zoom, vous créeriez une fatigue oculaire et un effet stroboscopique qui épuiserait le spectateur. Le cerveau a besoin de ce temps intermédiaire pour recalibrer sa perception spatiale.\n- **Critères d'une bonne réponse / d'un montage réussi** :\n  - Le spectateur doit ressentir physiquement l'accélération du rythme cardiaque jusqu'au Plan 3, suivie d'une expiration progressive.\n  - Les cuts doivent être calés sur la dynamique interne du zoom (soit à l'apogée, soit en rupture assumée).\n- **Erreurs fréquentes** :\n  - Couper le Plan 1 (10 s) trop tôt (ex: à 4 s) sous prétexte que « c'est trop long », ce qui tue l'effet de tension sourde et de contemplation.\n  - Ne pas marquer de contraste suffisant entre le Plan 2 et le Plan 3 : si le Plan 2 est déjà très rapide, le snap zoom du Plan 3 perd son effet de surprise et de percussion. Le contrepoint est essentiel.",
+   "valide": true,
+   "erreurs": "Aucune erreur : la somme 10+4+0,5+4+10 = 28,5 s est exacte, les durées correspondent à l'énoncé, la montée puis la descente du rythme et la nécessité d'un plan de récupération après le snap zoom sont conformes au chapitre. Pédagogie correcte (graphique vitesse/temps, critères de réussite, pièges).",
+   "controles": [
+    {
+     "expression": "10+4+0.5+4+10",
+     "valeur": "28.5",
+     "ok": true,
+     "calcule": "28.5"
+    },
+    {
+     "expression": "10*2+4*2+0.5",
+     "valeur": "28.5",
+     "ok": true,
+     "calcule": "28.5"
+    },
+    {
+     "expression": "10+4+0.5",
+     "valeur": "14.5",
+     "ok": true,
+     "calcule": "14.5"
+    },
+    {
+     "expression": "10-0.5",
+     "valeur": "9.5",
+     "ok": true,
+     "calcule": "9.5"
+    }
+   ]
+  }
+ ]
+}

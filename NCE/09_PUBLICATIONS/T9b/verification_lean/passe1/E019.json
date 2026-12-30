@@ -1,0 +1,15 @@
+{
+ "id": "E019",
+ "chapitre": 5,
+ "nature": "Théorème",
+ "titre": "de Préservation (Réduction du sujet",
+ "enonce": "Si $\\Gamma \\vdash t : A$ et $t \\to t'$, alors $\\Gamma \\vdash t' : A$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:84:2: error: Too many variable names provided at alternative `var`: 2 provided, but 1 expected\nFichier.lean:86:6: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.split.failure true` to display additional diagnostic information\n\ncase var\nΓ : Ctxt\nt : Term\nA : Ty\nΓ✝ : Ctxt\ni✝ : ℕ\nA✝ : Ty\ni : Γ✝[i✝]? = some A✝\nB : Ty\n⊢ HasType (B :: Γ✝) (Term.var (i✝ + 1)) A✝\nFichier.lean:94:2: error: Too many variable names provided at alternative `lam`: 3 provided, but 2 expected\nFichier.lean:99:20: error(lean.unknownIdentifier): Unknown identifier `ih`\nFichier.lean:110:2: error: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)\n  A :: Γ\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée par rapport à l'énoncé du livre. La modélisation utilise des indices de De Bruijn et une substitution parallèle standard (substAt) avec décalage correct des variables, ce qui est un choix de représentation fidèle au lambda-calcul."
+}

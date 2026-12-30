@@ -1,0 +1,53 @@
+{
+ "retouches": [
+  {
+   "id": "R16-3",
+   "type": "remplacer",
+   "ancre": "Ce n'est pas, le plus souvent, un défaut de vocabulaire : c'est un défaut d'ordre.",
+   "texte": "Ce n'est pas, le plus souvent, un défaut de vocabulaire : c'est, selon mon hypothèse de travail, un défaut d'ordre.",
+   "justification": "Introduction du marqueur de statut « hypothèse de travail » pour qualifier le régime de l'énoncé sur la cause des erreurs de prompt."
+  },
+  {
+   "id": "R16-3",
+   "type": "remplacer",
+   "ancre": "Je donne à ces cinq fonctions un ordre fixe : **main, prise, objet, lumière, caméra**.",
+   "texte": "Je donne à ces cinq fonctions un ordre fixe, qui relève d'une convention de description de l'auteur : **main, prise, objet, lumière, caméra**.",
+   "justification": "Introduction du marqueur « convention de description de l'auteur » pour préciser le statut de la hiérarchie des blocs."
+  },
+  {
+   "id": "R16-3",
+   "type": "remplacer",
+   "ancre": "Le chapitre 1 m'a appris qu'une main compte vingt-sept os ;",
+   "texte": "Le chapitre 1 m'a rappelé cette observation anatomique établie : une main compte vingt-sept os ;",
+   "justification": "Introduction du marqueur « observation anatomique établie » pour ancrer le fait scientifique."
+  },
+  {
+   "id": "R16-8",
+   "type": "remplacer",
+   "ancre": "une main à six doigts n'est pas une fantaisie acceptable, c'est une main qui n'a pas été lue.",
+   "texte": "une main à six doigts relève de limites documentées du modèle, mais l'hypothèse interprétative que j'en tire est qu'il s'agit d'une structure que le prompt n'a pas su contraindre.",
+   "justification": "Remplacement de l'affirmation causale absolue par une distinction entre limites du modèle, hypothèse interprétative et rôle du prompt, sans nommer d'outil."
+  },
+  {
+   "id": "R16-8",
+   "type": "remplacer",
+   "ancre": "L'articulation inversée est plus insidieuse : elle garde le bon nombre de doigts mais casse la direction des charnières étudiées au chapitre 2. Je l'exclus donc explicitement.",
+   "texte": "L'articulation inversée est plus insidieuse : elle garde le bon nombre de doigts mais casse la direction des charnières étudiées au chapitre 2. Plutôt que d'y voir une simple fatalité, j'y lis une limite documentée que le rôle du prompting est d'exclure explicitement.",
+   "justification": "Nuance apportée sur la cause des articulations inversées en distinguant limite du modèle et action correctrice du prompt."
+  },
+  {
+   "id": "R16-8",
+   "type": "remplacer",
+   "ancre": "Une image peut être anatomiquement juste et interactivement fausse ; c'est souvent là que le geste se perd.",
+   "texte": "Une image peut être anatomiquement juste et interactivement fausse ; mon hypothèse interprétative est que c'est souvent là que le geste se perd, face aux limites documentées de la gestion des contacts.",
+   "justification": "Nuance de l'affirmation sur la perte du geste en introduisant l'hypothèse interprétative et les limites du modèle."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-1",
+   "raison": "Les coquilles signalées (« La image », « creuve », « hypothenar ») ne figurent pas dans le texte du chapitre 19 fourni ; aucune correction orthographique de ce type n'est donc applicable dans ce chapitre."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

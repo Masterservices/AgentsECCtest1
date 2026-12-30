@@ -1,0 +1,24 @@
+{
+ "id": "E001",
+ "chapitre": 3,
+ "nature": "Théorème",
+ "titre": "de la borne inférieure pour la parité",
+ "enonce": "Toute CNF représentant exactement la fonction parité sur $n$ variables contient au moins $2^{n-1}$ clauses. Symétriquement, toute DNF représentant la parité contient au moins $2^{n-1}$ termes",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "false else true\nk : Fin n\nhl : (k, true) ∈ t\n⊢ satLit a (k, true)\nFichier.lean:137:8: error: No goals to be solved\nFichier.lean:146:5: warning: Variable name `h_nc` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h_nc\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFichier.lean:153:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'propDecidable', which is 'noncomputable'\nFichier.lean:154:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'propDecidable', which is 'noncomputable'\nFichier.lean:159:73: error: Application type mismatch: The argument\n  x\nhas type\n  Assignment n\nbut is expected to have type\n  Fin n → Fin n → Bool\nin the application\n  flip x\nFichier.lean:170:80: error: Application type mismatch: The argument\n  h₁\nhas type\n  a ⊆ {a | ¬parity a}\nbut is expected to have type\n  ?m.90 ∈ a\nin the application\n  h₂ h₁\nFichier.lean:180:47: error: unsolved goals\nn : ℕ\nhn : 0 < n\nj : Fin n := ⟨0, hn⟩\nh_bij : #(evenAssignments n) = #(oddAssignments n)\nh_sum : #(oddAssignments n) + #(oddAssignments n) = 2 ^ n\n⊢ #(evenAssignments n) + #(evenAssignments n) = #(oddAssignments n) + #(oddAssignments n)\nFichier.lean:182:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  n - 0 + 0\nin the target expression\n  2 ^ (n - 1 + 1) = 2 ^ n\n\nn : ℕ\nhn : 0 < n\nj : Fin n := ⟨0, hn⟩\nh_bij : #(evenAssignments n) = #(oddAssignments n)\nh_sum : #(oddAssignments n) + #(oddAssignments n) = 2 ^ n\nthis : 2 * #(evenAssignments n) = 2 ^ n\n⊢ 2 ^ (n - 1 + 1) = 2 ^ n\nFichier.lean:189:72: error: Application type mismatch: The argument\n  x\nhas type\n  Assignment n\nbut is expected to have type\n  Fin n → Fin n → Bool\nin the application\n  flip x\nFichier.lean:210:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nFichier.lean:204:2: error: unsolved goals\ncase left\nn : ℕ\nhn : 0 < n\nF : List (Clause n)\nh_rep : ∀ (a : Assignment n), satCNF a F ↔ parity a\nh_cov : ∀ (a : Assignment n), ¬parity a → ∃ c ∈ F, ¬satClause a c\n⊢ 2 ^ (n - 1) ≤ F.length\nFichier.lean:202:82: error: unsolved goals\ncase right\nn : ℕ\nhn : 0 < n\n⊢ ∀ (D : List (Clause n)), (∀ (a : Assignment n), satDNF a D ↔ parity a) → 2 ^ (n - 1) ≤ D.length\nFichier.lean:213:46: error(lean.unknownIdentifier): Unknown identifier `h_cov`\nFichier.lean:214:4: error: unexpected token 'have'; expected command\nFichier.lean:249:22: error: `covFun` has already been declared\nFichier.lean:251:4: error: unexpected token 'have'; expected command\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. La formalisation suit fidèlement l'énoncé du livre.",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "Les définitions Lean (CNF, DNF, parité, somme modulo 2) sont fidèles au livre et le théorème est classique et vrai ; l'échec vient des scripts de preuve : buts triviaux non clos (#even+#even = #odd+#odd), tactiques rewrite/congr qui échouent, hypothèses perdues (but satLit a (k, true) sans l'hypothèse satTerm) et applications mal typées. Les erreurs noncomputable ne sont qu'une simple annotation manquante sur des définitions auxiliaires.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

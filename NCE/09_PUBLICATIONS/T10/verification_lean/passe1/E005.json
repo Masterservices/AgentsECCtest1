@@ -1,0 +1,15 @@
+{
+ "id": "E005",
+ "chapitre": 7,
+ "nature": "Lemme",
+ "titre": "d'intervalle",
+ "enonce": "Si $H$ est un sous-graphe connexe de $G$, les sacs rencontrant $H$ forment un intervalle. *Preuve.* Soient $p<q<r$ avec $x\\in B_p\\cap H$, $y\\in B_r\\cap H$. Un chemin $x=z_0,\\dots,z_\\ell=y$ dans $H$ a chaque arête c par un sac ; les intervalles $I_{z_k}$ et $I_{z_{k+1}}$ se rencontrent, donc leur union est un intervalle contenant $p$ et $r$, donc $q$. Un $z_k$ est dans $B_q$. $\\square$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:42:44: error: Application type mismatch: The argument\n  w\nhas type\n  ∀ (a b c : Fin k), a ≤ b → b ≤ c → x ∈ PD.B a → b✝ ∈ PD.B c → ∃ v ∈ V_H, v ∈ PD.B b\nof sort `Prop` but is expected to have type\n  V\nof sort `Type` in the application\n  PD.covers_edges w\nFichier.lean:44:30: error: Function expected at\n  ih\nbut this term has type\n  Relation.ReflTransGen (EdgeIn E V_H) x b✝\n\nNote: Expected a function because this term is being applied to the argument\n  a\nFichier.lean:44:13: error: Tactic `rcases` failed: `x✝ : ?m.204` is not an inductive datatype\nFichier.lean:46:72: error: Application type mismatch: The argument\n  hzc\nhas type\n  c✝ ∈ PD.B c\nbut is expected to have type\n  z ∈ PD.B c\nin the application\n  PD.interval_property z s b c hsb hbc hsz hzc\nFichier.lean:47:16: error: Application type mismatch: The argument\n  hwz.right.left\nhas type\n  c✝ ∈ V_H\nbut is expected to have type\n  z ∈ V_H\nin the application\n  And.intro hwz.right.left\n",
+ "hypotheses_ajoutees": ""
+}

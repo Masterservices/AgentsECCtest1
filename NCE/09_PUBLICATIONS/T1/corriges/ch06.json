@@ -1,0 +1,93 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Divergence et normalisation",
+   "corrige": "**1. Divergence de $\\Omega$**\n\nLe terme est défini par $\\Omega = (\\lambda x. x \\, x)(\\lambda x. x \\, x)$.\n\n- **Recherche des redexes :** L'unique redex de ce terme est le terme lui-même, car il s'agit d'une application dont l'opérateur est une abstraction $\\lambda x. x \\, x$.\n- **Réduction :** En appliquant la règle de bêta-réduction, on substitue l'argument $(\\lambda x. x \\, x)$ à la variable $x$ dans le corps $x \\, x$. On obtient :\n$$ \\Omega \\to_\\beta (\\lambda x. x \\, x)(\\lambda x. x \\, x) = \\Omega $$\n- **Conclusion :** La seule suite de réduction possible est $\\Omega \\to_\\beta \\Omega \\to_\\beta \\Omega \\dots$, qui est infinie. Le terme ne peut jamais être réduit en un terme ne contenant aucun redex. Par définition, $\\Omega$ n'admet donc aucune forme normale. $\\blacksquare$\n\n**2. Terme faiblement normalisant mais non fortement normalisant**\n\nConsidérons le terme $T = (\\lambda x. y) \\, \\Omega$, où $y$ est une variable libre.\n\n- **Normalisation faible (WN) :** Il existe au moins une suite de réduction finie menant à une forme normale. Si nous réduisons le redex de tête (l'application principale), nous obtenons :\n$$ T = (\\lambda x. y) \\, \\Omega \\to_\\beta y $$\nLe terme $y$ est une variable, il ne contient aucun redex : c'est une forme normale. Puisqu'il existe une suite finie aboutissant à une forme normale, $T$ est faiblement normalisant.\n\n- **Absence de normalisation forte (non-SN) :** Pour qu'un terme soit fortement normalisant, *toutes* les suites de réduction doivent être finies. Or, nous pouvons choisir de réduire le redex interne $\\Omega$ au lieu du redex de tête :\n$$ T = (\\lambda x. y) \\, \\Omega \\to_\\beta (\\lambda x. y) \\, \\Omega \\to_\\beta (\\lambda x. y) \\, \\Omega \\dots $$\nCette suite de réduction est infinie. Puisqu'il existe au moins une suite de réduction infinie, $T$ n'est pas fortement normalisant. $\\blacksquare$",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Famille d'explosion de taille",
+   "corrige": "**1. Résolution de la récurrence et preuve de la borne**\n\nLa taille de la forme normale $y_n$ est régie par la récurrence : $|y_0| = 1$ et $|y_k| = 1 + 2|y_{k-1}|$ pour $k \\ge 1$.\n\n- **Point fixe :** On cherche le point fixe de l'application $f(X) = 1 + 2X$. En résolvant $X = 1 + 2X$, on trouve $X = -1$.\n- **Suite auxiliaire :** Posons $u_k = |y_k| - (-1) = |y_k| + 1$. \nCalculons $u_k$ :\n$$ u_k = |y_k| + 1 = (1 + 2|y_{k-1}|) + 1 = 2(|y_{k-1}| + 1) = 2u_{k-1} $$\nLa suite $u_k$ est donc une suite géométrique de raison $2$.\n- **Condition initiale :** $u_0 = |y_0| + 1 = 1 + 1 = 2$.\n- **Terme général :** $u_k = u_0 \\times 2^k = 2 \\times 2^k = 2^{k+1}$.\n- **Conclusion pour $|y_k|$ :** $|y_k| = u_k - 1 = 2^{k+1} - 1$.\n\nPour le terme $t_n = M_n \\, y$, la réduction gauche-extérieur s'effectue en exactement $n$ pas et aboutit à la forme normale $y_n$. Sa taille est $|y_n| = 2^{n+1} - 1$.\nPuisque $2^{n+1} - 1 = 2 \\cdot 2^n - 1$, on a bien une croissance de la forme $2^{\\Theta(n)}$ (avec $c_1 = c_2 = 1$ pour la définition asymptotique). $\\blacksquare$\n\n**2. Vérification numérique et démarche expérimentale**\n\n- **Démarche attendue :** L'implémentation nécessite de définir un type algébrique pour l'arbre syntaxique (AST) du lambda-calcul (variables, abstractions, applications). La réduction gauche-extérieur (stratégie normale) doit être programmée avec une fonction de substitution prenant garde à la capture de variables (via renommage ou indices de De Bruijn). À chaque pas, on compte les nœuds de l'AST résultant.\n- **Valeurs théoriques observables :** Pour $n$ allant de 1 à 12, le nombre de pas de réduction est exactement $n$, et la taille de la forme normale (en nombre de nœuds) suit la suite $2^{n+1}-1$ :\n  - $n=1 : 3$ nœuds\n  - $n=2 : 7$ nœuds\n  - $n=3 : 15$ nœuds\n  - $n=4 : 31$ nœuds\n  - $n=5 : 63$ nœuds\n  - $n=6 : 127$ nœuds\n  - $n=7 : 255$ nœuds\n  - $n=8 : 511$ nœuds\n  - $n=9 : 1023$ nœuds\n  - $n=10 : 2047$ nœuds\n  - $n=11 : 4095$ nœuds\n  - $n=12 : 8191$ nœuds\n- **Ce qu'on doit observer et pourquoi :** Le nombre de pas croît linéairement ($O(n)$), tandis que l'occupation mémoire de l'AST croît exponentiellement. Pour $n \\le 12$, la taille maximale (8191 nœuds) reste tout à fait gérable pour un allocateur mémoire moderne, l'expérience se termine donc instantanément.\n- **Erreurs fréquentes et limites :** \n  1. *Capture de variable :* Si la substitution n'est pas hygiénique, les variables libres peuvent être capturées, faussant l'AST.\n  2. *Explosion mémoire (saturation) :* Si l'étudiant tente de pousser l'expérience vers $n = 30$, la taille théorique $2^{31}-1 \\approx 2 \\times 10^9$ nœuds provoquera un dépassement de mémoire (OOM) ou un temps de calcul prohibitif. Cela illustre physiquement le coût de la substitution pure sans mécanisme de partage (graphes de réduction). $\\blacksquare$",
+   "valide": true,
+   "erreurs": "Légère imprécision dans la conclusion asymptotique : avec la définition du chapitre (2^{c1 n} ≤ h(n) ≤ 2^{c2 n}), c1 = c2 = 1 ne vérifie pas la borne supérieure car 2^n < 2^{n+1}-1 ; il faut c2 > 1 (p. ex. c2 = 2) ou écrire simplement 2^{n+1}-1 = Θ(2^n). Le résultat 2^{Θ(n)} et la fermeture |y_n| = 2^{n+1}-1 sont corrects.",
+   "controles": [
+    {
+     "expression": "2^(1+1)-1",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "2^(12+1)-1",
+     "valeur": "8191",
+     "ok": true,
+     "calcule": "8191"
+    },
+    {
+     "expression": "2^31-1",
+     "valeur": "≈2×10^9",
+     "ok": null
+    },
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Non-définissabilité interne",
+   "corrige": "**Preuve de la non-définissabilité interne de la terminaison**\n\n**Hypothèse :** Supposons par l'absurde qu'il existe un terme clos $H$ tel que pour tout terme clos $M$ :\n- Si $M$ admet une forme normale, alors $H \\, M \\to^* \\text{true}$.\n- Si $M$ n'admet pas de forme normale, alors $H \\, M \\to^* \\text{false}$.\n(où $\\text{true} = \\lambda t. \\lambda f. t$ et $\\text{false} = \\lambda t. \\lambda f. f$).\n\n**Construction du terme diagonal $D$ :**\nLe lambda-calcul pur ne permet pas l'auto-référence directe. Nous utilisons donc le combinateur de point fixe de Curry : \n$$ Y = \\lambda f. (\\lambda x. f \\, (x \\, x)) \\, (\\lambda x. f \\, (x \\, x)) $$\nDéfinissons la fonctionnelle $F$ qui attend un terme $d$ et interroge $H$ sur ce terme :\n$$ F = \\lambda d. (H \\, d) \\, \\Omega \\, I $$\noù $\\Omega$ est le terme divergent et $I = \\lambda x. x$ est l'identité.\nPosons $D = Y \\, F$. Par la propriété fondamentale du combinateur $Y$, on a $Y \\, F =_\\beta F \\, (Y \\, F)$, ce qui donne :\n$$ D =_\\beta F \\, D = (\\lambda d. (H \\, d) \\, \\Omega \\, I) \\, D \\to_\\beta (H \\, D) \\, \\Omega \\, I $$\n\n**Analyse des cas et contradiction :**\nLa propriété « admettre une forme normale » est close par la relation d'équivalence $=_\\beta$ (issue du théorème de Church-Rosser et de la confluence). Ainsi, $D$ admet une forme normale si et seulement si $(H \\, D) \\, \\Omega \\, I$ en admet une.\n\n- **Cas 1 : $D$ admet une forme normale.**\n  Par hypothèse sur $H$, on a $H \\, D \\to^* \\text{true}$.\n  En substituant dans l'expression de $D$, on obtient :\n  $$ D \\to^* (H \\, D) \\, \\Omega \\, I \\to^* \\text{true} \\, \\Omega \\, I $$\n  Par définition des booléens de Church, $\\text{true} \\, \\Omega \\, I = (\\lambda t. \\lambda f. t) \\, \\Omega \\, I \\to^* \\Omega$.\n  Donc $D \\to^* \\Omega$. Puisque $D$ admet une forme normale, par confluence, tous ses réduits (dont $\\Omega$) doivent admettre cette même forme normale. Or, $\\Omega$ diverge et n'a pas de forme normale. **Contradiction.**\n\n- **Cas 2 : $D$ n'admet pas de forme normale.**\n  Par hypothèse sur $H$, on a $H \\, D \\to^* \\text{false}$.\n  En substituant, on obtient :\n  $$ D \\to^* (H \\, D) \\, \\Omega \\, I \\to^* \\text{false} \\, \\Omega \\, I $$\n  Par définition, $\\text{false} \\, \\Omega \\, I = (\\lambda t. \\lambda f. f) \\, \\Omega \\, I \\to^* I$.\n  Donc $D \\to^* I$. Le terme $I = \\lambda x. x$ est une forme normale. Puisque $D$ se réduit en $I$, $D$ admet donc une forme normale. **Contradiction.**\n\n**Conclusion :**\nDans les deux cas, l'hypothèse de l'existence de $H$ mène à une absurdité. Aucun terme clos ne peut décider de l'existence d'une forme normale pour tout terme clos. $\\blacksquare$",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 4,
+   "titre": "De l'interne à l'externe",
+   "corrige": "**De la non-définissabilité interne à l'indécidabilité externe**\n\n**1. La limite de la preuve interne**\nL'exercice 3 prouve qu'il n'existe aucun *terme lambda* $H$ capable de décider si un *terme lambda* $M$ possède une forme normale. C'est un résultat de **non-définissabilité interne** : le prédicat de terminaison n'est pas représentable au sein même du langage.\nCependant, cela ne prouve pas encore que le problème de l'arrêt est **indécidable** au sens de la théorie de la calculabilité (c'est-à-dire qu'aucune machine de Turing ou fonction récursive ne peut le résoudre).\n\n**2. L'étape manquante : l'encodage formel**\nPour franchir le pas vers l'indécidabilité externe (théorème de Church-Turing), il manque une étape cruciale : la construction d'un **encodage effectif et calculable** des modèles de calcul externes vers le lambda-calcul.\nPlus précisément, il faut démontrer qu'il existe une fonction récursive (ou calculable par une machine de Turing) qui, étant donnée la description d'une machine de Turing $\\mathcal{M}$ et d'une entrée $w$, produit un terme lambda clos $\\ulcorner \\mathcal{M}, w \\urcorner$ tel que :\n- $\\mathcal{M}$ s'arrête sur $w$ $\\iff$ le terme $\\ulcorner \\mathcal{M}, w \\urcorner$ admet une forme normale.\n\n**3. Pourquoi cet encodage est-il nécessaire ?**\nSi cet encodage n'existe pas ou n'est pas calculable, on ne peut pas relier le comportement du terme lambda à celui de la machine de Turing. \nUne fois cet encodage établi (ce qu'ont fait Church avec les fonctions récursives et Turing avec ses machines en 1936-1937), le raisonnement par l'absurde fonctionne ainsi :\n- Supposons que le problème de l'arrêt soit décidable. Il existe alors une machine de Turing (ou un programme) qui décide l'arrêt.\n- Par la thèse de Church-Turing et l'encodage, cette machine pourrait être traduite en un terme lambda $H$ qui déciderait la terminaison des termes lambda encodés.\n- Cela contredirait directement la preuve de non-définissabilité interne (Exercice 3).\n\n**En résumé :** La preuve interne montre que le lambda-calcul ne peut pas « s'auto-diagnostiquer ». Les travaux de Church et Turing fournissent le pont (l'encodage des rubans, des états et des transitions) permettant de traduire le problème de l'arrêt des machines de Turing en un problème de normalisation de termes lambda, prouvant ainsi que ces deux problèmes sont une seule et même limite fondamentale du calcul. $\\blacksquare$",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 5,
+   "titre": "Taille et réduction",
+   "corrige": "**Réfutation de l'énoncé naïf sur la décroissance de la taille**\n\nL'énoncé « un pas de bêta-réduction fait toujours décroître la taille du terme » est faux. La taille syntaxique (nombre de nœuds de l'arbre) peut augmenter lors de la substitution, car celle-ci duplique l'argument pour chaque occurrence de la variable liée. Rappelons la définition de la taille : $|x| = 1$, $|\\lambda x. M| = 1 + |M|$, et $|M \\, N| = 1 + |M| + |N|$.\n\n**Contre-exemple 1 : Duplication d'un argument de grande taille**\n\nSoit $\\Delta = \\lambda x. x \\, x$. Considérons le terme $T_1 = (\\lambda z. z \\, z) \\, A$, où l'argument est $A = \\Delta \\, \\Delta \\, \\Delta$.\n\n- **Calcul de la taille de l'argument $A$ :**\n  - $|\\Delta| = |\\lambda x. x \\, x| = 1 + (1 + 1 + 1) = 4$.\n  - $|\\Delta \\, \\Delta| = 1 + |\\Delta| + |\\Delta| = 1 + 4 + 4 = 9$.\n  - $|A| = |(\\Delta \\, \\Delta) \\, \\Delta| = 1 + 9 + 4 = 14$.\n- **Taille du terme initial $T_1$ :**\n  - Le corps de l'abstraction est $z \\, z$, de taille $1 + 1 + 1 = 3$.\n  - $|\\lambda z. z \\, z| = 1 + 3 = 4$.\n  - $|T_1| = 1 + |\\lambda z. z \\, z| + |A| = 1 + 4 + 14 = 19$.\n- **Réduction et taille finale :**\n  En réduisant le redex de tête, on substitue $A$ aux deux occurrences de $z$ :\n  $$ T_1 \\to_\\beta A \\, A $$\n  La taille du terme résultant est $|A \\, A| = 1 + |A| + |A| = 1 + 14 + 14 = 29$.\n- **Conclusion :** La taille est passée de 19 à 29 en un seul pas. La substitution a créé de la matière syntaxique en dupliquant un argument massif. $\\blacksquare$\n\n**Contre-exemple 2 : Substitution multiple d'un argument composé**\n\nConsidérons le terme $T_2 = (\\lambda x. x \\, x \\, x) \\, B$, avec un argument de petite taille $B = y \\, y$.\n\n- **Calcul des tailles initiales :**\n  - $|B| = |y \\, y| = 1 + 1 + 1 = 3$.\n  - Le corps $x \\, x \\, x$ s'écrit $(x \\, x) \\, x$. Sa taille est $1 + (1 + 1 + 1) + 1 = 5$.\n  - $|\\lambda x. x \\, x \\, x| = 1 + 5 = 6$.\n  - $|T_2| = 1 + |\\lambda x. x \\, x \\, x| + |B| = 1 + 6 + 3 = 10$.\n- **Réduction et taille finale :**\n  En réduisant, on substitue $B$ aux trois occurrences de $x$ :\n  $$ T_2 \\to_\\beta (y \\, y) \\, (y \\, y) \\, (y \\, y) $$\n  Ce terme est une chaîne de deux applications : $((B \\, B) \\, B)$.\n  - $|B \\, B| = 1 + 3 + 3 = 7$.\n  - $|(B \\, B) \\, B| = 1 + 7 + 3 = 11$.\n  (On peut aussi calculer directement : 2 nœuds d'application + 3 copies de $B$, soit $2 + 3 \\times 3 = 11$).\n- **Conclusion :** La taille est passée de 10 à 11. Bien que l'explosion soit modeste ici, elle prouve que la dérivée de la taille par rapport au nombre de pas n'est pas strictement négative. En augmentant le nombre d'occurrences de $x$ (par exemple $\\lambda x. x \\, x \\, x \\, x \\, x$), on peut obtenir des croissances arbitrairement grandes en un seul pas, ce qui préfigure l'explosion exponentielle de la famille $t_n$. $\\blacksquare$",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1+4+14",
+     "valeur": "19",
+     "ok": true,
+     "calcule": "19"
+    },
+    {
+     "expression": "1+14+14",
+     "valeur": "29",
+     "ok": true,
+     "calcule": "29"
+    },
+    {
+     "expression": "1+6+3",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "1+7+3",
+     "valeur": "11",
+     "ok": true,
+     "calcule": "11"
+    }
+   ]
+  }
+ ]
+}

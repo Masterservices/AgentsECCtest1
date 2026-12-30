@@ -32,7 +32,7 @@ Vous êtes un professionnel salarié, un fonctionnaire, un enseignant, un ingén
 
 Vous êtes un étudiant en gestion, en économie ou en ingénierie, et vous sentez que les cours magistraux ne vous préparent pas à la réalité du terrain. Vous cherchez un pont entre la théorie académique et la pratique quotidienne.
 
-Quel que soit votre profil, ce livre suppose une chose de vous : vous êtes prêt à faire. Pas à r��ver, pas à collectionner les certifications, pas à attendre le moment parfait. À faire. Avec les moyens qui sont les vôtres aujourd'hui.
+Quel que soit votre profil, ce livre suppose une chose de vous : vous êtes prêt à faire. Pas à rêver, pas à collectionner les certifications, pas à attendre le moment parfait. À faire. Avec les moyens qui sont les vôtres aujourd'hui.
 
 ### Ce que ce livre n'est pas
 

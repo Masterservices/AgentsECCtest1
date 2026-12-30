@@ -1,0 +1,15 @@
+{
+ "id": "E010",
+ "chapitre": 2,
+ "nature": "Lemme",
+ "titre": "2.20",
+ "enonce": "$\\mathrm{prof}(P[x := Q]) \\le \\mathrm{prof}(P) + \\mathrm{prof}(Q)$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:31:20: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 1\nwhere\n a := ↑(prof (Term.var y))\n b := ↑(prof Q)\nFichier.lean:35:8: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b - c ≥ 2\nwhere\n a := ↑(prof (Term.abs y R))\n b := ↑(prof R)\n c := ↑(prof Q)\nFichier.lean:37:8: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a + b - c ≥ 0\n  a + b - d ≤ -2\nwhere\n a := ↑(prof R)\n b := ↑(prof Q)\n c := ↑(prof (subst x Q R))\n d := ↑(prof (Term.abs y (subst x Q R)))\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. Les définitions de Term, prof et subst sont standards et fidèles au livre."
+}

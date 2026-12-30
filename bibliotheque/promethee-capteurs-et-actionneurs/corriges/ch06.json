@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Résolution d'un radar FMCW",
+   "corrige": "**Exercice 6.1 — Résolution d'un radar FMCW**\n\n**Données et formules de référence (issues du chapitre 6) :**\n- Célérité de la lumière dans le vide (et approximativement dans l'air) : $c \\approx 3\\times10^8\\ \\mathrm{m\\,s^{-1}}$.\n- Résolution en distance : $\\Delta d = \\frac{c}{2B}$.\n- Pente de la rampe de fréquence : $S = \\frac{B}{T_c}$.\n- Délai aller-retour : $\\tau = \\frac{2d}{c}$.\n- Fréquence de battement (en négligeant l'effet Doppler) : $f_b \\simeq S\\tau = \\frac{2Sd}{c}$, ce qui donne $d = \\frac{c\\,f_b}{2S}$.\n\n---\n\n### 1. Résolution en distance $\\Delta d$\n\nOn applique directement la formule de la résolution en distance avec $B = 500\\ \\mathrm{MHz} = 5\\times10^8\\ \\mathrm{Hz}$ :\n\n$$\n\\Delta d = \\frac{c}{2B} = \\frac{3\\times10^8}{2 \\times 5\\times10^8} = \\frac{3}{10} = 0,30\\ \\mathrm{m}.\n$$\n\n**Résultat :** La résolution en distance est de **$0,30\\ \\mathrm{m}$** (soit $30\\ \\mathrm{cm}$). Cela signifie que deux cibles séparées de moins de $30\\ \\mathrm{cm}$ en distance ne pourront pas être distinguées par le radar avec cette bande passante.\n\n---\n\n### 2. Pente $S$ et distance de la cible\n\n**Calcul de la pente $S$ :**\nLa durée de la rampe est $T_c = 50\\ \\mu\\mathrm{s} = 50\\times10^{-6}\\ \\mathrm{s}$.\n\n$$\nS = \\frac{B}{T_c} = \\frac{5\\times10^8}{50\\times10^{-6}} = 10^{13}\\ \\mathrm{Hz\\,s^{-1}}.\n$$\n\n**Calcul de la distance $d$ :**\nOn nous donne $f_b = 15\\ \\mathrm{kHz} = 15\\times10^3\\ \\mathrm{Hz}$. En isolant $d$ dans la relation $f_b = S\\tau = S\\frac{2d}{c}$, on obtient :\n\n$$\nd = \\frac{c\\,f_b}{2S} = \\frac{3\\times10^8 \\times 15\\times10^3}{2 \\times 10^{13}} = \\frac{45\\times10^{11}}{2\\times10^{13}} = \\frac{45}{200} = 0,225\\ \\mathrm{m}.\n$$\n\n*Méthode alternative (via le délai $\\tau$) :*\n$$\n\\tau = \\frac{f_b}{S} = \\frac{15\\times10^3}{10^{13}} = 1,5\\times10^{-9}\\ \\mathrm{s} = 1,5\\ \\mathrm{ns}.\n$$\n$$\nd = \\frac{c\\,\\tau}{2} = \\frac{3\\times10^8 \\times 1,5\\times10^{-9}}{2} = 0,225\\ \\mathrm{m}.\n$$\n\n**Résultat :** La pente est de **$10^{13}\\ \\mathrm{Hz\\,s^{-1}}$** et la cible se situe à **$0,225\\ \\mathrm{m}$** (soit $22,5\\ \\mathrm{cm}$).\n\n---\n\n### 3. Nouveau calcul avec $B = 4\\ \\mathrm{GHz}$\n\nOn conserve la même durée de rampe $T_c = 50\\ \\mu\\mathrm{s}$, mais la bande passante augmente : $B = 4\\ \\mathrm{GHz} = 4\\times10^9\\ \\mathrm{Hz}$.\n\n**Nouvelle résolution en distance :**\n$$\n\\Delta d = \\frac{c}{2B} = \\frac{3\\times10^8}{2 \\times 4\\times10^9} = \\frac{3}{80} = 0,0375\\ \\mathrm{m}.\n$$\nLa résolution passe à **$3,75\\ \\mathrm{cm}$**. Augmenter la bande passante affine considérablement la capacité à séparer des cibles proches.\n\n**Nouvelle pente $S$ :**\n$$\nS = \\frac{B}{T_c} = \\frac{4\\times10^9}{50\\times10^{-6}} = 8\\times10^{13}\\ \\mathrm{Hz\\,s^{-1}}.\n$$\n\n**Battement pour une cible à $d = 30\\ \\mathrm{m}$ :**\nLe délai aller-retour vaut :\n$$\n\\tau = \\frac{2d}{c} = \\frac{2 \\times 30}{3\\times10^8} = \\frac{60}{3\\times10^8} = 2\\times10^{-7}\\ \\mathrm{s} = 200\\ \\mathrm{ns}.\n$$\nLa fréquence de battement correspondante est :\n$$\nf_b = S\\tau = 8\\times10^{13} \\times 2\\times10^{-7} = 16\\times10^6\\ \\mathrm{Hz} = 16\\ \\mathrm{MHz}.\n$$\n\n**Résultat :** La résolution est de **$3,75\\ \\mathrm{cm}$** et le battement produit par une cible à $30\\ \\mathrm{m}$ est de **$16\\ \\mathrm{MHz}$**.\n\n---\n\n### 4. Fréquence d'échantillonnage minimale pour $d_{\\max} = 100\\ \\mathrm{m}$\n\nOn cherche la fréquence de battement maximale $f_{b,\\max}$ correspondant à la portée maximale $d_{\\max} = 100\\ \\mathrm{m}$, avec la pente $S = 8\\times10^{13}\\ \\mathrm{Hz\\,s^{-1}}$ calculée précédemment.\n\n**Délai maximal :**\n$$\n\\tau_{\\max} = \\frac{2d_{\\max}}{c} = \\frac{2 \\times 100}{3\\times10^8} \\approx 6,67\\times10^{-7}\\ \\mathrm{s} \\approx 667\\ \\mathrm{ns}.\n$$\n\n**Fréquence de battement maximale :**\n$$\nf_{b,\\max} = S\\,\\tau_{\\max} = 8\\times10^{13} \\times \\frac{200}{3\\times10^8} = \\frac{1600}{3}\\times10^5 \\approx 53,33\\times10^6\\ \\mathrm{Hz} \\approx 53,3\\ \\mathrm{MHz}.\n$$\n\n**Application du théorème de Nyquist-Shannon :**\nPour numériser ce signal sans repliement spectral, la fréquence d'échantillonnage $f_e$ doit être strictement supérieure au double de la fréquence maximale contenue dans le signal :\n$$\nf_e > 2 \\times f_{b,\\max} \\approx 2 \\times 53,33\\ \\mathrm{MHz} \\approx 106,7\\ \\mathrm{MHz}.\n$$\n\n**Résultat et considérations pratiques :**\nThéoriquement, il faut prévoir une fréquence d'échantillonnage d'au moins **$107\\ \\mathrm{MHz}$** (souvent notée $f_e \\gtrsim 106\\ \\mathrm{MHz}$). \nCependant, en pratique, on prévoit une marge (par exemple **$120$ à $150\\ \\mathrm{MHz}$**) pour deux raisons fondamentales :\n1. **L'effet Doppler ($f_D$)** : si la cible se déplace, la fréquence de battement est décalée ($f_b \\simeq S\\tau \\pm f_D$). Une cible s'approchant rapidement augmentera la fréquence maximale observée.\n2. **Les filtres anti-repliement** : les filtres analogiques passe-bas n'ont pas une coupure infiniment raide. Il faut une bande de transition pour atténuer les fréquences supérieures à $f_e/2$ avant la numérisation.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3e8/(2*5e8)",
+     "valeur": "0.30",
+     "ok": true,
+     "calcule": "0.3"
+    },
+    {
+     "expression": "5e8/50e-6",
+     "valeur": "1e13",
+     "ok": true,
+     "calcule": "1e+13"
+    },
+    {
+     "expression": "3e8*15e3/(2*1e13)",
+     "valeur": "0.225",
+     "ok": true,
+     "calcule": "0.225"
+    },
+    {
+     "expression": "2*(8e13*200/3e8)",
+     "valeur": "1.067e8",
+     "ok": true,
+     "calcule": "1.06667e+08"
+    }
+   ]
+  }
+ ]
+}

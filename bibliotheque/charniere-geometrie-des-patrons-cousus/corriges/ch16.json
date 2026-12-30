@@ -1,0 +1,106 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Exercice 1 — Calculer les deux longueurs d'arc",
+   "corrige": "### Exercice 1 — Calculer les deux longueurs d'arc\n\n**Données et formules :**\nL'angle est $\\alpha = 120° = \\frac{2\\pi}{3}\\,\\text{rad}$.\nLes formules à utiliser sont :\n- $L_i = R_i \\cdot \\alpha$\n- $L_e = R_e \\cdot \\alpha$\n- $\\Delta L = L_e - L_i$\n- Vérification : $\\Delta L = L \\cdot \\alpha$, avec $L = R_e - R_i$.\n\n**Cas (a) :** $R_i = 60\\,\\text{mm}$, $R_e = 120\\,\\text{mm}$\n- Largeur : $L = 120 - 60 = 60\\,\\text{mm}$\n- $L_i = 60 \\times \\frac{2\\pi}{3} = 40\\pi \\approx 125,7\\,\\text{mm}$\n- $L_e = 120 \\times \\frac{2\\pi}{3} = 80\\pi \\approx 251,3\\,\\text{mm}$\n- $\\Delta L = 80\\pi - 40\\pi = 40\\pi \\approx 125,7\\,\\text{mm}$\n- *Vérification :* $L \\cdot \\alpha = 60 \\times \\frac{2\\pi}{3} = 40\\pi \\approx 125,7\\,\\text{mm}$. C'est cohérent.\n- Rapport $L/R_i = 60 / 60 = 1,0$.\n\n**Cas (b) :** $R_i = 100\\,\\text{mm}$, $R_e = 160\\,\\text{mm}$\n- Largeur : $L = 160 - 100 = 60\\,\\text{mm}$\n- $L_i = 100 \\times \\frac{2\\pi}{3} = \\frac{200\\pi}{3} \\approx 209,4\\,\\text{mm}$\n- $L_e = 160 \\times \\frac{2\\pi}{3} = \\frac{320\\pi}{3} \\approx 335,1\\,\\text{mm}$\n- $\\Delta L = \\frac{320\\pi}{3} - \\frac{200\\pi}{3} = \\frac{120\\pi}{3} = 40\\pi \\approx 125,7\\,\\text{mm}$\n- *Vérification :* $L \\cdot \\alpha = 60 \\times \\frac{2\\pi}{3} = 40\\pi \\approx 125,7\\,\\text{mm}$. C'est cohérent.\n- Rapport $L/R_i = 60 / 100 = 0,6$.\n\n**Cas (c) :** $R_i = 40\\,\\text{mm}$, $R_e = 140\\,\\text{mm}$\n- Largeur : $L = 140 - 40 = 100\\,\\text{mm}$\n- $L_i = 40 \\times \\frac{2\\pi}{3} = \\frac{80\\pi}{3} \\approx 83,8\\,\\text{mm}$\n- $L_e = 140 \\times \\frac{2\\pi}{3} = \\frac{280\\pi}{3} \\approx 293,2\\,\\text{mm}$\n- $\\Delta L = \\frac{280\\pi}{3} - \\frac{80\\pi}{3} = \\frac{200\\pi}{3} \\approx 209,4\\,\\text{mm}$\n- *Vérification :* $L \\cdot \\alpha = 100 \\times \\frac{2\\pi}{3} = \\frac{200\\pi}{3} \\approx 209,4\\,\\text{mm}$. C'est cohérent.\n- Rapport $L/R_i = 100 / 40 = 2,5$.\n\n**Commentaire :**\nLe cas **(c)** présente le rapport $L/R_i$ le plus élevé, avec une valeur de $2,5$. \nD'après le chapitre, le rapport $L/R_i$ est le bon indicateur du comportement du bord intérieur. Dans l'expérience 32, un rapport de $1,2$ ($60/50$) conduit à un bord intérieur acculé, où la compression se concentre et forme de vrais plis. Avec un rapport de $2,5$, le cas (c) laisse présager une compression encore bien plus forte : le bord intérieur sera extrêmement acculé, la matière n'aura pas la place de se répartir et formera des plis très marqués (festons), nécessitant des précautions particulières lors du rembourrage pour éviter un pli drastique. À l'inverse, le cas (b) avec un rapport de $0,6$ aura une compression visible mais modérée, et le cas (a) avec $1,0$ sera à la limite où la compression exige d'être gouvernée avec soin.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "60*2*pi/3",
+     "valeur": "125.7",
+     "ok": true,
+     "calcule": "125.664"
+    },
+    {
+     "expression": "120*2*pi/3",
+     "valeur": "251.3",
+     "ok": true,
+     "calcule": "251.327"
+    },
+    {
+     "expression": "100*2*pi/3",
+     "valeur": "209.4",
+     "ok": true,
+     "calcule": "209.44"
+    },
+    {
+     "expression": "140*2*pi/3",
+     "valeur": "293.2",
+     "ok": true,
+     "calcule": "293.215"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Une bande dont l'intérieur est 15 mm plus court",
+   "corrige": "**Données de la bande.** Largeur $L = 40\\,\\text{mm}$, angle $\\alpha = 90° = \\pi/2\\,\\text{rad}$. L'écart théorique entre les deux bords vaut $\\Delta L = L\\,\\alpha = 40 \\times \\pi/2 = 20\\pi \\approx 62{,}8\\,\\text{mm}$. On introduit en plus un **défaut volontaire de $15\\,\\text{mm}$ sur la couture intérieure** : la longueur effective du bord intérieur après couture est donc $L_i^{\\text{coutu}} = L_i - 15\\,\\text{mm}$, ce qui revient à concentrer encore davantage la compression sur ce bord.\n\n**Réponse modèle (en dix lignes environ).**\n\n(i) *Le pli obtenu.* Un pli net, localisé, se forme sur le bord intérieur, de préférence vers le milieu de l'arc — là où la couture intérieure a été la plus sollicitée et où la fenêtre de rembourrage se serait trouvée. Sa forme est celle d'une **cassure en V ou d'un feston unique** plutôt que d'une série de micro-plis : les $15\\,\\text{mm}$ manquants ne peuvent pas se répartir en ondulation douce, ils se concentrent en un nœud. Le pli est dirigé vers l'intérieur du coude, perpendiculairement à l'axe du manchon.\n\n(ii) *Influence sur la section apparente.* La section en U ou en C du manchon se referme localement au niveau du pli : les deux lèvres du bord intérieur se touchent, voire se chevauchent, sur quelques millimètres. La section, ailleurs ouverte, présente à cet endroit une **quasi-fermeture** qui rompt la continuité du C. Le reste de la bande garde sa courbure régulière, mais le pli crée un point dur autour duquel la section pivote légèrement.\n\n(iii) *Repassage à plat.* Si l'on tente de repasser le pli à plat, on constate qu'il **résiste** : le tissu a été forcé en compression pendant la couture, et la mémoire du pli persiste. Un repassage appuyé aplatit localement la bande mais fait apparaître, en contrepartie, une tension sur la couture extérieure et un léger bâillement aux extrémités. Le pli marqué à chaud risque de devenir définitif et de fragiliser les fibres sur l'arête. La bonne pratique est de ne pas chercher à l'effacer, mais de le **gouverner** — par exemple en le rembourrant pour l'immobiliser, ou en l'acceptant comme effet voulu.\n\n**Critères d'une bonne réponse.** L'étudiant doit : (1) localiser le pli plutôt que le décrire de façon abstraite ; (2) relier la taille du défaut ($15\\,\\text{mm}$, non négligeable devant $L_i$) à la nature *localisée* du pli (et non à une ondulation répartie) ; (3) mentionner la quasi-fermeture de la section au droit du pli ; (4) expliquer pourquoi le repassage ne supprime pas le pli sans créer un autre désordre.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "40*3.14159265/2",
+     "valeur": "62.8",
+     "ok": true,
+     "calcule": "62.8319"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Exercice 3 — Rédiger la fiche de simulation",
+   "corrige": "### Exercice 3 — Rédiger la fiche de simulation\n\n**Données de l'expérience 30 :**\n- $R_i = 80\\,\\text{mm}$, $R_e = 140\\,\\text{mm}$, $L = 60\\,\\text{mm}$\n- $\\alpha = 90° = \\frac{\\pi}{2}\\,\\text{rad}$\n\n**Calculs préalables :**\n- $\\Delta L = L \\cdot \\alpha = 60 \\times \\frac{\\pi}{2} = 30\\pi \\approx 94,2\\,\\text{mm}$.\n- Rapport $L/R_i = 60 / 80 = 0,75$.\n- Rayon moyen de l'axe du manchon : $(80 + 140) / 2 = 110\\,\\text{mm}$.\n- Longueurs d'arc : $L_i = 80 \\times \\frac{\\pi}{2} = 40\\pi \\approx 125,7\\,\\text{mm}$ et $L_e = 140 \\times \\frac{\\pi}{2} = 70\\pi \\approx 219,9\\,\\text{mm}$.\n\n**Fiche de simulation (réponse modèle) :**\n\n- **Gravité :** La pièce posée à plat sur l'établi voit son centre de masse se décaler vers l'extérieur du coude, car la matière du bord extérieur ($L_e \\approx 219,9\\,\\text{mm}$) est bien plus abondante que celle du bord intérieur ($L_i \\approx 125,7\\,\\text{mm}$). Du fait de l'amplitude de $90°$, la courbure est vive et le banneau a tendance à se redresser davantage sur la table, cherchant un appui stable sur ses extrémités plutôt que de s'allonger comme un croissant.\n- **Liaison :** Hélicoïdale. L'axe du manchon est courbe (rayon moyen de $110\\,\\text{mm}$). Une tige enfilée peut tourner et coulisser, mais la courbure prononcée du quart de tore impose une contrainte de frottement et de guidage nette dans le coude. (La liaison linéaire annulaire est exclue ici, car elle nécessite une amplitude proche de $360°$ pour former un anneau fermé).\n- **Position d'appui :** Le banneau de $90°$ se redresse : il prend appui sur ses deux extrémités (qui forment un angle droit) et sur la partie centrale du coude. La zone supérieure du manchon se décolle de l'établi, créant une position de repos en arc-bouté.\n- **Forme au repos :** Banneau formant un quart de tore. La section apparente est en U ou C. Le rapport $L/R_i = 0,75$ indique que la compression du bord intérieur est visible mais reste modérée et répartie (contrairement à l'expérience 32 où le bord est acculé). L'écart $\\Delta L \\approx 94,2\\,\\text{mm}$ est résorbé par la courbure du manchon et de légers micro-plis sur l'arc intérieur, sans pli drastique majeur une fois la mousse en place.\n\n**Critères d'une bonne réponse :**\n1. **Cohérence géométrique :** Les valeurs de $\\Delta L$ et $L/R_i$ sont correctes et explicitement liées aux observations (ex. $L/R_i = 0,75$ explique une compression modérée, $\\alpha = 90°$ explique le redressement).\n2. **Respect du vocabulaire du chapitre :** Utilisation des termes *banneau*, *liaison hélicoïdale*, *section apparente*, *compression du bord intérieur*.\n3. **Absence de confusion sur la liaison :** Ne pas attribuer une liaison linéaire annulaire (réservée aux angles proches de $360°$) ou une liaison \"presque linéaire\" (qui concernerait des rayons très grands et des amplitudes fortes comme l'expérience 31, mais pas un angle de $90°$).\n4. **Observation physique juste :** Comprendre que la gravité et la position d'appui changent entre une pièce de $150°$ (qui s'allonge) et une pièce de $90°$ (qui se redresse).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "60*pi/2",
+     "valeur": "94.2",
+     "ok": true,
+     "calcule": "94.2478"
+    },
+    {
+     "expression": "80*pi/2",
+     "valeur": "125.7",
+     "ok": true,
+     "calcule": "125.664"
+    },
+    {
+     "expression": "140*pi/2",
+     "valeur": "219.9",
+     "ok": true,
+     "calcule": "219.911"
+    },
+    {
+     "expression": "(80+140)/2",
+     "valeur": "110",
+     "ok": true,
+     "calcule": "110"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Rédiger le prompt de la forme au repos (expérience 32)",
+   "corrige": "**Objectif du prompt.** Obtenir d'un modèle ou d'un confrère une description structurée, vérifiable à l'œil, de la forme au repos de la pièce de l'expérience 32 ($R_i = 50\\,\\text{mm}$, $R_e = 110\\,\\text{mm}$, $L = 60\\,\\text{mm}$, $\\alpha = 120°$), sans recourir à des qualificatifs subjectifs.\n\n---\n\n**Exemple de prompt modèle (une dizaine de lignes).**\n\n> Décris la forme au repos de la pièce textile suivante, posée librement sur un établi horizontal, sans être tenue ni contrainte. La pièce est un banneau obtenu par l'assemblage de deux bandes en arc identiques cousues face à face, puis rembourré de mousse souple. Données géométriques : rayon intérieur $R_i = 50\\,\\text{mm}$, rayon extérieur $R_e = 110\\,\\text{mm}$, largeur de bande $L = 60\\,\\text{mm}$, angle d'ouverture $\\alpha = 120°$, différence de longueur entre bords $\\Delta L = L\\,\\alpha \\approx 125{,}7\\,\\text{mm}$, rapport $L/R_i = 1{,}2$.\n>\n> Ta réponse doit comporter quatre paragraphes numérotés :\n>\n> 1. **Section apparente** : décris la forme de la coupe transversale visible (U, C, O presque fermé, etc.), son degré d'ouverture ou de fermeture chiffré ou comparé à une lettre, et la façon dont la largeur $L$ se courbe pour former cette section.\n>\n> 2. **Position des extrémités par rapport à l'appui** : indique combien de zones de la pièce touchent l'établi (une, deux ou trois), lesquelles (extrémité basse, partie centrale du coude, extrémité haute), et si l'extrémité haute est décollée — si oui, de quel ordre de grandeur.\n>\n> 3. **Pli(s) à l'intérieur du coude** : indique s'il y a un pli ou plusieurs, leur position le long de l'arc (plutôt au centre, plutôt vers les extrémités), leur nature (micro-plis répartis, festons, pli drastique localisé) et la raison géométrique liée au rapport $L/R_i$.\n>\n> 4. **Liaison** : si une tige droite était enfilée dans le manchon, quelle liaison mécanique observerait-on (type, axe courbe ou droit, degré de contrainte au passage dans le coude) ?\n>\n> Interdis-toi les termes « joli », « organique », « poétique », « intéressant » ou tout autre qualificatif non vérifiable. Chaque affirmation doit pouvoir être confirmée ou contredite par une observation directe de la pièce posée sur l'établi.\n\n---\n\n**Critères d'une bonne réponse à l'exercice.**\n\nLe prompt rédigé par l'étudiant est jugé bon s'il remplit les conditions suivantes :\n\n1. **Contraintes géométriques fournies.** Le prompt rappelle au destinataire au moins $R_i$, $R_e$, $L$, $\\alpha$ et, idéalement, $\\Delta L$ et $L/R_i$, afin que la description demandée soit ancrée dans les valeurs du chapitre.\n2. **Quatre catégories explicitement exigées.** Section apparente, position des extrémités par rapport à l'appui, plis du bord intérieur, nature de la liaison — chacune nommée, chacune attendue dans un paragraphe distinct.\n3. **Observations vérifiables.** Le prompt demande des formes nommées (U, C, O), des comptages (une, deux ou trois zones d'appui), des localisations (centre, extrémités) et non des impressions.\n4. **Exclusion du vocabulaire vague.** Au moins une consigne explicite interdisant les termes « joli », « organique » ou équivalents.\n5. **Longueur raisonnable.** Environ huit à douze lignes, suffisamment précises pour guider sans imposer la réponse.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "60*2*3.14159265/3",
+     "valeur": "125.7",
+     "ok": true,
+     "calcule": "125.664"
+    },
+    {
+     "expression": "60/50",
+     "valeur": "1.2",
+     "ok": true,
+     "calcule": "1.2"
+    }
+   ]
+  }
+ ]
+}

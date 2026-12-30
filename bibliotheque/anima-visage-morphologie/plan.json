@@ -1,0 +1,625 @@
+{
+ "titre": "Le Visage en mille mots",
+ "sous_titre": "Décrire trait par trait pour qu'une IA le génère de façon cohérente — Proportions, lexique, prompts et 40 fiches de personnages",
+ "bibliographie": [
+  {
+   "auteur": "Andrew Loomis",
+   "titre": "Drawing the Head and Hands",
+   "annee": "1943",
+   "idee": "Décompose le crâne en sphère et plans ; établit la méthode des tiers verticaux et de la ligne médiane pour placer chaque trait du visage.",
+   "apport": "Notre livre reprendra la grille des proportions en l'adaptant au vocabulaire textuel : chaque rapport de mesure devient un adjectif ou un syntagme promptable."
+  },
+  {
+   "auteur": "George Bridgman",
+   "titre": "Constructive Anatomy",
+   "annee": "1920",
+   "idee": "Enseigne la construction du corps par volumes imbriqués (coin, cale, cylindre) ; le visage est traité comme un assemblage de masses.",
+   "apport": "Nous transposerons la logique volumétrique en descripteurs géométriques exploitables par un modèle génératif (trapézoïdal, cylindrique, en biseau)."
+  },
+  {
+   "auteur": "Gottfried Bammes",
+   "titre": "Der nackte Mensch (The Artist's Guide to Human Anatomy)",
+   "annee": "1964",
+   "idee": "Cartographie exhaustive des muscles faciaux et de leur effet sur le relief cutané ; schémas de coupe par plans.",
+   "apport": "Nous retiendrons la nomenclature des zones musculaires pour nommer les micro-reliefs (sillon nasogénien, bosse canine, etc.) dans les prompts."
+  },
+  {
+   "auteur": "Gary Faigin",
+   "titre": "The Artist's Complete Guide to Facial Expression",
+   "annee": "1990",
+   "idee": "Analyse chaque émotion primaire par la combinaison de mouvements de sourcils, paupières, narines et lèvres ; schémas vectoriels.",
+   "apport": "Les variantes d'expression des fiches P s'appuieront sur cette taxonomie pour formuler des états faciaux en phrases descriptives."
+  },
+  {
+   "auteur": "Valerie L. Winslow",
+   "titre": "Classic Human Anatomy",
+   "annee": "2008",
+   "idee": "Relie l'anatomie osseuse et musculaire à la morphologie visible ; insiste sur les différences de structure selon l'âge et le sexe.",
+   "apport": "Nous reprendrons la distinction structure visible / structure sous-jacente pour enrichir le vocabulaire descriptif par strate."
+  },
+  {
+   "auteur": "Michel Lauricella",
+   "titre": "Morpho : Anatomy for Artists",
+   "annee": "2018",
+   "idee": "Petit format de poche ; croquis rapides classés par région ; approche pragmatique du dessin d'observation.",
+   "apport": "L'esprit de condensation visuelle nous inspire pour créer un lexique compact : un mot juste plutôt qu'une longue périphrase."
+  },
+  {
+   "auteur": "Tom Bancroft",
+   "titre": "Creating Characters with Personality",
+   "annee": "2006",
+   "idee": "Montre comment exagérer ou simplifier les traits pour créer des personnages mémorables ; silhouettes faciales types.",
+   "apport": "Nous adapterons la notion de silhouette faciale dominante (shape language) en catégorie promptable pour les fiches P."
+  },
+  {
+   "auteur": "James Gurney",
+   "titre": "Imaginative Realism",
+   "annee": "2009",
+   "idee": "Méthode de construction d'images réalistes à partir de références ; gestion de la lumière sur les formes du visage.",
+   "apport": "Nous retiendrons la logique lumière-forme pour formuler des descripteurs d'éclairage intégrés au prompt (rim light, butterfly, split)."
+  },
+  {
+   "auteur": "Paul Ekman",
+   "titre": "Emotions Revealed",
+   "annee": "2003",
+   "idee": "Système FACS (Facial Action Coding System) : 44 unités d'action musculaire codifiant toute expression humaine.",
+   "apport": "Nous emprunterons la logique de codage combinatoire pour décomposer une expression en 3 à 5 descripteurs textuels superposables."
+  },
+  {
+   "auteur": "Frank H. Netter",
+   "titre": "Atlas of Human Anatomy",
+   "annee": "1989",
+   "idee": "Planches anatomiques de référence ; nomenclature latine et anglaise des structures faciales.",
+   "apport": "La précision terminologique (os zygomatique, muscle orbiculaire) nourrira un glossaire technique en annexe de chaque chapitre."
+  },
+  {
+   "auteur": "Burne Hogarth",
+   "titre": "Dynamic Anatomy",
+   "annee": "1958",
+   "idee": "Exagération dynamique des formes ; le visage vu sous angles extrêmes (plongée, contre-plongée, trois-quarts serré).",
+   "apport": "Le chapitre sur les angles de vue s'appuiera sur cette dramatisation pour formuler des descripteurs de perspective promptables."
+  },
+  {
+   "auteur": "Joseph Sheppard",
+   "titre": "Drawing the Human Figure",
+   "annee": "1987",
+   "idee": "Approche tonale : le visage est d'abord une répartition de valeurs (ombres, demi-teintes, lumières).",
+   "apport": "Nous intégrerons un vocabulaire de valeurs (mat, satiné, poreux, diaphane) pour la peau et les textures dans les prompts."
+  },
+  {
+   "auteur": "John Vanderpoel",
+   "titre": "The Human Figure",
+   "annee": "1907",
+   "idee": "Étude des proportions idéales à partir de l'antique ; canon des 7,5 têtes ; symétrie faciale.",
+   "apport": "Le chapitre proportions reprendra la notion de canon pour la reformuler en ratios numériques exploitables par l'IA."
+  },
+  {
+   "auteur": "Scott Robertson",
+   "titre": "How to Draw",
+   "annee": "2013",
+   "idee": "Construction perspective rigoureuse de tout objet ; méthode des boîtes englobantes et des lignes de fuite.",
+   "apport": "Nous transposerons la méthode des boîtes englobantes pour décrire l'enveloppe crânienne en termes de volume 3D textuel."
+  },
+  {
+   "auteur": "Preston Blair",
+   "titre": "Cartoon Animation",
+   "annee": "1994",
+   "idee": "Simplification des visages en formes de base (cercle, poire, losange) ; expressivité maximale par minima de traits.",
+   "apport": "La notion de forme dominante simplifiée servira de premier niveau de description dans chaque fiche P avant le détail trait par trait."
+  },
+  {
+   "auteur": "Betty Edwards",
+   "titre": "Drawing on the Right Side of the Brain",
+   "annee": "1979",
+   "idee": "Apprendre à voir les contours, espaces négatifs et relations plutôt que les symboles mentaux.",
+   "apport": "Nous retiendrons la discipline d'observation des espaces négatifs pour décrire les intervalles entre traits (écart inter-sourcilier, espace philtrum-lèvre)."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Les Fondations : mesurer, cadrer, orienter le visage",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Proportions et repères canoniques du visage",
+     "objectif": "Établir le système de mesures (tiers, quinconce, médiane) qui permet de situer chaque trait et de traduire ces rapports en mots promptables.",
+     "sections": [
+      "1.1 — Le canon des tiers verticaux : ligne des cheveux, sourcils, base du nez, menton",
+      "1.2 — La règle des cinquièmes horizontaux et l'écart interoculaire",
+      "1.3 — La ligne médiane, l'axe de symétrie et ses écarts naturels",
+      "1.4 — Les points de repère nommés : trichion, glabelle, nasion, subnasale, gnathion, tragus",
+      "1.5 — Traduire un ratio en adjectif : 'front haut', 'étage moyen court', 'menton fuyant'",
+      "1.6 — Variations ethniques et individuelles : sortir du canon unique",
+      "1.7 — Erreurs fréquentes de proportion dans les générations IA et comment les corriger par le texte"
+     ],
+     "exercices": [
+      "Mesurer un portrait photographique libre de droits et noter les ratios en phrases descriptives.",
+      "Rédiger trois descriptions du même visage en variant uniquement les termes de proportion.",
+      "Tester un prompt avec et sans indication de ratio ; comparer les résultats.",
+      "Créer une grille vierge de repères et la remplir avec du vocabulaire personnel."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Les sept formes du visage et leurs hybridations",
+     "objectif": "Définir un lexique clos de formes faciales (ovale, carré, rond, oblong, cœur, losange, poire) et leurs combinaisons, pour ancrer la première instruction d'un prompt.",
+     "sections": [
+      "2.1 — Historique rapide des typologies faciales en art et en physiognomonie descriptive",
+      "2.2 — Les sept archétypes : définition géométrique et silhouette",
+      "2.3 — Les hybridations : 'carré adouci', 'ovale allongé', 'cœur inversé'",
+      "2.4 — Le shape language appliqué au visage : ce que la forme dominante communique visuellement",
+      "2.5 — Vocabulaire de contour : anguleux, adouci, convexe, concave, bombé, creusé",
+      "2.6 — Forme et perception : l'impression visuelle comme choix artistique, jamais comme jugement",
+      "2.7 — Formuler la forme en un syntagme promptable de 3 à 7 mots"
+     ],
+     "exercices": [
+      "Dessiner la silhouette des 7 formes et rédiger pour chacune une phrase descriptive.",
+      "Choisir deux formes et écrire la description d'un hybride crédible.",
+      "Générer un visage IA à partir de la seule indication de forme ; évaluer la fidélité.",
+      "Constituer un tableau croisé forme × adjectif de contour (35 cases minimum)."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "L'architecture invisible : os, muscles et volumes sous la peau",
+     "objectif": "Comprendre la structure sous-jacente pour décrire les reliefs et creux avec précision, sans jargon médical inutile, en vocabulaire promptable.",
+     "sections": [
+      "3.1 — Le crâne en cinq masses : voûte, arcade sourcilière, pommettes, maxillaire, mandibule",
+      "3.2 — Les muscles faciaux essentiels : orbiculaire, frontal, zygomatiques, masséter",
+      "3.3 — Reliefs nommés : bosse canine, éminence zygomatique, protubérance mentonnière",
+      "3.4 — Creux et sillons : sillon nasogénien, vallée lacrymale, creux temporal",
+      "3.5 — Du relief anatomique au descripteur textuel : 'pommettes saillantes', 'arcade proéminente'",
+      "3.6 — L'épaisseur des tissus mous : quand la structure s'estompe sous la peau",
+      "3.7 — Vocabulaire de volume : plat, galbé, creusé, bombé, en saillie, en retrait"
+     ],
+     "exercices": [
+      "Superposer mentalement un schéma osseux à un portrait et lister 5 reliefs visibles.",
+      "Rédiger un paragraphe descriptif qui mentionne 4 structures sous-jacentes sans nommer l'anatomie.",
+      "Tester un prompt avec et sans mention de structure osseuse ; observer la différence.",
+      "Créer un mini-glossaire personnel de 20 termes de volume facial."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Angles de vue et perspective faciale",
+     "objectif": "Maîtriser la description du visage selon l'angle (face, trois-quarts, profil, plongée, contre-plongée) pour contrôler la composition dans le prompt.",
+     "sections": [
+      "4.1 — Les cinq angles fondamentaux : face, trois-quarts gauche/droit, profil, dos",
+      "4.2 — Plongée et contre-plongée : effets sur les proportions perçues",
+      "4.3 — Le trois-quarts dynamique : rotation et inclinaison combinées",
+      "4.4 — Ce qui change selon l'angle : occlusion du nez, asymétrie visible, raccourci du menton",
+      "4.5 — Vocabulaire directionnel : 'vu de trois-quarts gauche, légère contre-plongée'",
+      "4.6 — L'angle comme narratif : ce que le choix de vue implique dans une image de personnage",
+      "4.7 — Erreurs de perspective courantes en génération IA et correctifs textuels"
+     ],
+     "exercices": [
+      "Décrire un même visage fictif depuis 5 angles différents en 3 phrases chacun.",
+      "Rédiger un prompt imposant une plongée à 30° avec contre-jour ; vérifier la sortie.",
+      "Lister les éléments visibles/cachés pour chaque angle dans un tableau.",
+      "Écrire une séquence de 3 prompts racontant un mouvement de rotation du visage."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Les Traits, un par un : lexique et description",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Le front : surface, hauteur et modelé",
+     "objectif": "Décrire le front avec précision (hauteur, largeur, bombement, ligne de transition vers les sourcils) en vocabulaire exploitable par l'IA.",
+     "sections": [
+      "5.1 — Anatomie descriptive : os frontal, muscle frontal, peau du front",
+      "5.2 — Hauteur du front : bas, moyen, haut, très haut ; ratios par rapport à l'étage moyen",
+      "5.3 — Largeur et bombement : plat, légèrement convexe, bombé, fuyant vers l'arrière",
+      "5.4 — La ligne de transition front-sourcils : nette, fondue, marquée par une arcade",
+      "5.5 — Texture spécifique : ridules horizontales, brillance, matité",
+      "5.6 — Le front dans les angles de vue : ce qui disparaît en plongée",
+      "5.7 — Syntagmes promptables : 12 formulations types classées par effet"
+     ],
+     "exercices": [
+      "Décrire 4 fronts différents en 2 phrases chacun, sans répéter d'adjectif.",
+      "Intégrer la description du front dans un prompt complet ; évaluer la cohérence.",
+      "Varier un même prompt en changeant uniquement le descripteur du front (5 itérations).",
+      "Créer une échelle de 5 niveaux de bombement avec un mot-clé par niveau."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Les sourcils : forme, densité et expressivité",
+     "objectif": "Construire un vocabulaire complet pour la forme, l'épaisseur, la couleur et la position des sourcils, premier vecteur d'expression du visage.",
+     "sections": [
+      "6.1 — Morphologie : tête, corps, queue ; point culminant",
+      "6.2 — Formes types : droit, arqué, en accent circonflexe, en S, tombant, ascendant",
+      "6.3 — Densité et texture : fourni, clairsemé, broussailleux, épilé, duveteux",
+      "6.4 — Position par rapport à l'œil : proche, distant, asymétrique",
+      "6.5 — Couleur et contraste : ton sur ton, décoloré, charbon, roux, grisonnant",
+      "6.6 — Le sourcil comme expression : froncé, relevé, interrogateur, sévère",
+      "6.7 — Syntagmes promptables et combinaisons avec l'expression globale"
+     ],
+     "exercices": [
+      "Décrire 5 paires de sourcils radicalement différentes en une phrase chacune.",
+      "Modifier uniquement le sourcil dans un prompt et observer l'impact sur l'expression.",
+      "Rédiger une description de sourcil qui implique une émotion sans nommer cette émotion.",
+      "Créer un tableau croisé forme × densité (30 cases) avec un adjectif par case."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Les yeux : forme, couleur, regard et lumière",
+     "objectif": "Décrire l'œil dans toutes ses dimensions (forme de l'ouverture, iris, sclère, paupières, cils, regard) avec la précision nécessaire à une génération cohérente.",
+     "sections": [
+      "7.1 — L'ouverture palpébrale : amande, ronde, en amande tombante, bridée, tombante",
+      "7.2 — L'iris et la pupille : couleur, motif (strié, moucheté, annelé), taille apparente",
+      "7.3 — La sclère : blancheur, vascularisation, teinte (jaunâtre, bleutée)",
+      "7.4 — Les paupières : simple, double, capuchonnée, tombante ; épaisseur",
+      "7.5 — Les cils : longs, courts, fournis, clairsemés, recourbés, droits",
+      "7.6 — Le regard et la direction : fixe, fuyant, de biais, vers le haut, caméra",
+      "7.7 — Syntagmes promptables : du descripteur anatomique à l'effet visuel"
+     ],
+     "exercices": [
+      "Décrire 6 paires d'yeux fictifs en variant forme + couleur + regard.",
+      "Rédiger un prompt où la couleur des yeux est le seul élément chromatique précisé.",
+      "Tester la génération avec 'deep-set eyes' vs 'prominent eyes' ; documenter.",
+      "Écrire une description d'yeux qui suggère la fatigue sans utiliser le mot 'fatigué'."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Le nez : profil, largeur et caractère",
+     "objectif": "Fournir le vocabulaire le plus complet possible pour le nez, trait central du visage et source fréquente d'incohérence en génération IA.",
+     "sections": [
+      "8.1 — Structure : racine, dorsum, pointe, narines, columelle, ailes",
+      "8.2 — Profil du dorsum : droit, concave, convexe, bosselé, en S",
+      "8.3 — Largeur et forme : fin, moyen, large, épaté, pincé, bulbeux",
+      "8.4 — La pointe : relevée, tombante, ronde, pointue, bifide",
+      "8.5 — Les narines : visibles, pincées, arrondies, asymétriques",
+      "8.6 — Le nez selon l'angle : ce qu'on voit de face, de trois-quarts, de profil",
+      "8.7 — Syntagmes promptables et gestion de la cohérence inter-générations"
+     ],
+     "exercices": [
+      "Décrire 5 nez fictifs en combinant profil + largeur + pointe (aucun identique).",
+      "Générer un même personnage avec 3 descripteurs de nez différents ; comparer.",
+      "Rédiger une description de nez qui fonctionne aussi bien de face que de profil.",
+      "Créer un arbre de décision textuel : 4 questions → 16 nez distincts."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Les pommettes et le milieu du visage",
+     "objectif": "Décrire la zone médio-faciale (pommettes, joues, sillon nasogénien) qui donne le relief et la maturité au visage.",
+     "sections": [
+      "9.1 — L'éminence zygomatique : saillie, discrète, plate, asymétrique",
+      "9.2 — La joue : pleine, creusée, tombante, rebondie, sèche",
+      "9.3 — Le sillon nasogénien : absent, léger, marqué, profond",
+      "9.4 — La vallée lacrymale et le cerne : coloration, creux, bouffissure",
+      "9.5 — La transition pommette-joue : nette, fondue, anguleuse, arrondie",
+      "9.6 — Le milieu du visage selon l'âge apparent : plein à 20 ans, structuré à 50 ans",
+      "9.7 — Syntagmes promptables pour le relief médio-facial"
+     ],
+     "exercices": [
+      "Décrire la même face à 25, 45 et 65 ans en modifiant uniquement la zone médio-faciale.",
+      "Rédiger 3 descriptions de pommettes avec des mots totalement différents.",
+      "Tester un prompt avec 'high cheekbones' vs 'flat midface' ; documenter l'écart.",
+      "Écrire un paragraphe descriptif du milieu du visage pour un personnage de 40 ans."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "La bouche et les lèvres : forme, volume et expression",
+     "objectif": "Décrire la région buccale (lèvres, commissures, philtrum, dentition visible) avec un vocabulaire riche et promptable.",
+     "sections": [
+      "10.1 — Les lèvres : volume (fines, moyennes, charnues), symétrie, ourlet",
+      "10.2 — La forme de la bouche : large, étroite, en cœur, tombante, relevée",
+      "10.3 — Le philtrum : court, long, marqué, lisse",
+      "10.4 — Les commissures : relevées, tombantes, neutres, crispées",
+      "10.5 — La dentition visible : sourire ouvert, lèvres closes, dents serrées",
+      "10.6 — Couleur et texture des lèvres : rosées, pâles, gercées, satinées, mates",
+      "10.7 — La bouche dans l'expression : du neutre au rire ; syntagmes promptables"
+     ],
+     "exercices": [
+      "Décrire 4 bouches fictives en variant volume + forme + expression.",
+      "Rédiger un prompt de portrait où la bouche est le seul élément expressif.",
+      "Tester la génération d'un sourire avec et sans mention des dents ; comparer.",
+      "Écrire une description de lèvres qui évoque la douceur sans utiliser le mot 'doux'."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Le menton et la mâchoire : assise du visage",
+     "objectif": "Décrire la mandibule, le menton et l'angle de la mâchoire pour asseoir la structure du visage dans le prompt.",
+     "sections": [
+      "11.1 — Le menton : pointu, carré, rond, fuyant, saillant, avec fossette",
+      "11.2 — La ligne mandibulaire : anguleuse, douce, large, étroite, asymétrique",
+      "11.3 — L'angle gonial : ouvert (obtus), fermé (aigu), marqué, fondu",
+      "11.4 — Le sillon labio-mentonnier et la zone péri-buccale inférieure",
+      "11.5 — La masse musculaire du masséter : visible, discret, hypertrophié",
+      "11.6 — Menton et mâchoire selon l'âge : définition qui s'estompe, relâchement",
+      "11.7 — Syntagmes promptables : 'strong jawline', 'soft chin', etc."
+     ],
+     "exercices": [
+      "Décrire 3 mâchoires et 3 mentons fictifs en une phrase chacun.",
+      "Modifier uniquement le descripteur mandibulaire dans un prompt ; observer.",
+      "Rédiger une description combinée menton + mâchoire pour un personnage de 30 ans.",
+      "Créer un gradient textuel de 5 niveaux : de 'mâchoire très anguleuse' à 'menton fuyant'."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Les oreilles : forme, taille et visibilité",
+     "objectif": "Intégrer la description des oreilles, souvent négligée mais essentielle pour la cohérence des vues de trois-quarts et de profil.",
+     "sections": [
+      "12.1 — Morphologie : hélix, anti-hélix, tragus, lobule ; forme globale",
+      "12.2 — Taille et proportion par rapport au visage : petites, moyennes, grandes",
+      "12.3 — Décollement : plaquées, légèrement décollées, très décollées",
+      "12.4 — Le lobule : attaché, libre, allongé, épais",
+      "12.5 — Visibilité selon l'angle et la coiffure : visible, partiellement cachée, masquée",
+      "12.6 — L'oreille dans les générations IA : erreurs fréquentes et correctifs",
+      "12.7 — Syntagmes promptables et niveau de détail nécessaire selon l'angle"
+     ],
+     "exercices": [
+      "Décrire 3 paires d'oreilles fictives avec un vocabulaire varié.",
+      "Rédiger un prompt de profil où l'oreille est le point focal.",
+      "Lister les erreurs d'oreille les plus courantes en génération IA et proposer un correctif textuel.",
+      "Écrire une description d'oreille en 5 mots maximum, efficace pour le prompt."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Enveloppe, couronne et lumière",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "La peau : teinte, texture et matière",
+     "objectif": "Construire un vocabulaire complet pour la peau (couleur, grain, brillance, imperfections) afin de contrôler le rendu de surface dans les générations.",
+     "sections": [
+      "13.1 — Teinte et sous-ton : clair, moyen, foncé, olive, doré, cendré, rosé",
+      "13.2 — Texture : lisse, granuleuse, poreuse, satinée, veloutée, parcheminée",
+      "13.3 — Brillance et matité : zones séborrhéiques, effet dewy, mat poudré",
+      "13.4 — Marques et particularités : taches de rousseur, grains de beauté, cicatrices, vitiligo",
+      "13.5 — L'âge de la peau : fermeté, rides, taches solaires, transparence veineuse",
+      "13.6 — Vocabulaire de matière pour le prompt : 'pores visibles', 'peau de porcelaine', 'grain de peau naturel'",
+      "13.7 — Éviter les biais : décrire la diversité des peaux sans stéréotype"
+     ],
+     "exercices": [
+      "Décrire 5 peaux fictives en variant teinte + texture + une particularité.",
+      "Tester un prompt avec 'flawless skin' vs 'natural skin texture' ; comparer.",
+      "Rédiger une description de peau pour un personnage de 60 ans sans connotation négative.",
+      "Créer un nuancier textuel de 10 teintes de peau avec adjectifs et sous-tons."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Les cheveux et les lignes d'implantation",
+     "objectif": "Décrire la chevelure (couleur, longueur, texture, densité) et la ligne d'implantation pour encadrer le visage de façon cohérente.",
+     "sections": [
+      "14.1 — La ligne d'implantation : basse, haute, en pointe (widow's peak), dégarnie, irrégulière",
+      "14.2 — Texture du cheveu : raide, ondulé, bouclé, crépu, filasse, soyeux",
+      "14.3 — Couleur et reflets : uni, méché, poivre et sel, blanc, auburn, cendré",
+      "14.4 — Volume et coiffure : plaqué, volumineux, en brosse, long, rasé, asymétrique",
+      "14.5 — Densité : épais, fins, clairsemés, dégarnis sur les tempes",
+      "14.6 — L'interaction cheveux-visage : mèches sur le front, cheveux derrière l'oreille, frange",
+      "14.7 — Syntagmes promptables et gestion de la cohérence capillaire entre générations"
+     ],
+     "exercices": [
+      "Décrire 4 coiffures fictives en 2 phrases chacune, sans référence à une œuvre existante.",
+      "Modifier uniquement la ligne d'implantation dans un prompt ; observer l'impact.",
+      "Rédiger une description capillaire pour un personnage de 70 ans.",
+      "Tester 3 textures de cheveux dans un même prompt de visage ; documenter."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Les marques du temps : vieillir un visage avec précision",
+     "objectif": "Décrire les effets de l'âge apparent sur chaque trait du visage avec un vocabulaire neutre et précis, sans connotation péjorative.",
+     "sections": [
+      "15.1 — La chronologie visuelle : ce qui change à 25, 40, 55, 70 ans",
+      "15.2 — Les rides : frontales, pattes d'oie, sillons, rides du lion, code-barres",
+      "15.3 — Le relâchement : bajoues, paupières tombantes, perte de volume des joues",
+      "15.4 — La peau vieillie : amincissement, taches, transparence, sécheresse",
+      "15.5 — Les cheveux et le temps : grisonnement, perte de densité, changement de texture",
+      "15.6 — Le regard et l'âge : cerne, sclère, éclat ; décrire sans juger",
+      "15.7 — Syntagmes promptables pour chaque décennie ; neutralité du langage"
+     ],
+     "exercices": [
+      "Décrire le même personnage fictif à 25, 45 et 65 ans en 5 phrases par âge.",
+      "Rédiger une description de rides qui soit purement géométrique (direction, profondeur).",
+      "Tester un prompt avec 'aged gracefully' vs 'deep wrinkles' ; comparer les sorties.",
+      "Écrire un paragraphe de vieillissement pour un personnage de 80 ans, respectueux et précis."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "La lumière et son effet sur la perception du visage",
+     "objectif": "Intégrer la description de l'éclairage dans le prompt pour contrôler le modelé, les ombres et l'ambiance du visage généré.",
+     "sections": [
+      "16.1 — Les schémas d'éclairage classiques : Rembrandt, butterfly, split, loop, broad, short",
+      "16.2 — Lumière dure vs lumière douce : impact sur les textures et les rides",
+      "16.3 — Direction : frontale, latérale, contre-jour, zénithale, rasante",
+      "16.4 — Température de couleur : chaude, froide, mixte ; effet sur la teinte de peau",
+      "16.5 — Les ombres portées sur le visage : sous le nez, sous les sourcils, sous le menton",
+      "16.6 — Vocabulaire promptable : 'soft diffused lighting', 'harsh sidelight', 'golden hour glow'",
+      "16.7 — L'éclairage comme choix créatif : dramatiser, adoucir, révéler"
+     ],
+     "exercices": [
+      "Décrire un même visage sous 3 éclairages différents en 2 phrases chacun.",
+      "Tester un prompt avec 'Rembrandt lighting' vs 'flat lighting' ; documenter.",
+      "Rédiger une description d'éclairage qui met en valeur les pommettes.",
+      "Créer un tableau lumière dure/douce × 5 directions = 10 syntagmes promptables."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Le Langage du prompt : du vocabulaire à l'instruction",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Construire un lexique descriptif personnel et cohérent",
+     "objectif": "Méthodologie pour assembler un vocabulaire personnel de description faciale, hiérarchisé et réutilisable d'un prompt à l'autre.",
+     "sections": [
+      "17.1 — Du mot à l'image : comment un modèle génératif interprète un adjectif facial",
+      "17.2 — Hiérarchie des descripteurs : forme > proportions > traits > texture > expression",
+      "17.3 — Le principe de spécificité : un adjectif précis vaut mieux que trois vagues",
+      "17.4 — Les listes ordonnées vs les phrases narratives : avantages et limites",
+      "17.5 — Cohérence lexicale : utiliser les mêmes termes pour le même personnage",
+      "17.6 — Construire sa 'bibliothèque de mots' : 200 termes classés par région",
+      "17.7 — Tester, itérer, affiner : la boucle description-génération-correction"
+     ],
+     "exercices": [
+      "Créer une liste personnelle de 50 adjectifs faciaux classés par région.",
+      "Réécrire une description de 100 mots en une liste ordonnée de 15 termes.",
+      "Générer un visage à partir d'une phrase narrative puis d'une liste ; comparer.",
+      "Tenir un journal de 10 itérations : décrire, générer, corriger le vocabulaire."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Structurer un prompt facial complet pour l'IA",
+     "objectif": "Fournir une architecture de prompt reproductible qui garantit la cohérence du visage généré, de la forme globale au détail de texture.",
+     "sections": [
+      "18.1 — L'architecture en blocs : sujet > forme > traits > peau > cheveux > lumière > style",
+      "18.2 — Le poids des mots : ordre, répétition, syntaxe (virgules vs phrases)",
+      "18.3 — Les paramètres techniques intégrés : ratio, résolution, modèle visé",
+      "18.4 — Le niveau de détail adapté : quand trop de mots brouillent la génération",
+      "18.5 — L'ancrage stylistique : photoréaliste, illustration, peinture, 3D render",
+      "18.6 — Le prompt complet : exemple commenté de 80 à 120 mots",
+      "18.7 — Adapter la structure selon le modèle (diffusion, GAN, etc.)"
+     ],
+     "exercices": [
+      "Rédiger 3 prompts complets de 100 mots chacun pour 3 visages fictifs distincts.",
+      "Décomposer un prompt existant en 7 blocs et identifier le rôle de chaque bloc.",
+      "Tester un prompt avec et sans le bloc 'lumière' ; évaluer l'impact.",
+      "Créer un template de prompt à trous (fill-in-the-blank) réutilisable."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Le prompt négatif et les variantes d'expression",
+     "objectif": "Maîtriser le prompt négatif pour exclure les artefacts et formuler les variantes d'expression (neutre, joie, tristesse, colère, surprise) sans altérer les traits.",
+     "sections": [
+      "19.1 — Le prompt négatif : à quoi il sert, ce qu'il faut exclure, les erreurs courantes",
+      "19.2 — Liste de négatifs faciaux : 'asymétrie involontaire, yeux croisés, doigts, oreilles fusionnées'",
+      "19.3 — Les expressions de base : neutre, sourire léger, rire, tristesse, colère, surprise, dégoût, peur",
+      "19.4 — Formuler une expression sans changer la structure : 'same face, slight frown'",
+      "19.5 — Intensité de l'expression : du micro-sourire au rire franc",
+      "19.6 — Combiner expression et angle de vue dans un même prompt",
+      "19.7 — Le prompt négatif comme garde-fou créatif : ce qu'il protège sans contraindre"
+     ],
+     "exercices": [
+      "Rédiger un prompt négatif de 30 mots adapté à un visage réaliste.",
+      "Générer 5 expressions du même personnage fictif en changeant uniquement le bloc expression.",
+      "Tester un prompt avec 'smiling' vs 'slight smirk' vs 'open-mouth laugh' ; comparer.",
+      "Écrire un prompt négatif qui préserve la diversité (ne pas exclure de traits ethniques)."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Cohérence et itération : maintenir un visage à travers plusieurs générations",
+     "objectif": "Méthodes pour garantir qu'un même personnage fictif reste reconnaissable d'une image à l'autre, en variant expression, angle et éclairage.",
+     "sections": [
+      "20.1 — Le concept de 'character sheet textuel' : décrire une fois, réutiliser toujours",
+      "20.2 — Les ancres de cohérence : 5 à 7 descripteurs invariants par personnage",
+      "20.3 — Ce qui peut varier (expression, angle, lumière) et ce qui doit rester fixe",
+      "20.4 — Le seed et les paramètres de génération : outils de stabilisation",
+      "20.5 — Itération corrective : repérer la dérive et corriger par le texte",
+      "20.6 — Le tableau de suivi de personnage : format et utilisation",
+      "20.7 — Passer d'une image unique à une séquence narrative cohérente"
+     ],
+     "exercices": [
+      "Créer la 'carte d'identité textuelle' d'un personnage fictif (7 ancres).",
+      "Générer 4 images du même personnage (face, profil, sourire, colère) ; vérifier la cohérence.",
+      "Rédiger un prompt de correction pour un visage qui a 'dérivé' entre deux générations.",
+      "Construire un tableau de suivi pour 3 personnages avec 5 colonnes."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — L'Atelier des Fiches : 40 visages de personnages fictifs",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Méthodologie des fiches P et premières créations (P-001 à P-010)",
+     "objectif": "Présenter le format de fiche P, les règles de conception (personnage fictif adulte, impression comme choix créatif), et livrer les 10 premières fiches complètes.",
+     "sections": [
+      "21.1 — Le format de la fiche P : structure type et conventions de rédaction",
+      "21.2 — Règles de conception : adulte, fictif, original ; impression = choix artistique",
+      "21.3 — P-001 à P-003 : descriptions trait par trait, âge apparent, impression visée",
+      "21.4 — P-004 à P-006 : prompts prêts à copier et prompts négatifs associés",
+      "21.5 — P-007 à P-010 : variantes d'expression et notes de cohérence",
+      "21.6 — Lecture croisée des 10 fiches : diversité de formes, d'âges, d'impressions",
+      "21.7 — Comment adapter une fiche à un autre style (réaliste, illustration, 3D)"
+     ],
+     "exercices": [
+      "Recopier la fiche P-001 et la modifier pour créer un nouveau personnage P-011.",
+      "Générer P-003 dans 3 expressions différentes ; vérifier la cohérence.",
+      "Rédiger une fiche P complète en 30 minutes chrono en suivant le template.",
+      "Comparer deux fiches et lister 10 descripteurs qui les distinguent."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Fiches P-011 à P-020 : explorer la diversité des formes et des âges",
+     "objectif": "Livrer 10 nouvelles fiches couvrant une plus grande variété de formes faciales, d'âges apparents (20 à 75 ans) et d'impressions artistiques.",
+     "sections": [
+      "22.1 — P-011 à P-013 : visages anguleux et structures marquées",
+      "22.2 — P-014 à P-016 : visages ronds, doux et juvéniles",
+      "22.3 — P-017 à P-018 : visages matures, 55-75 ans, textures riches",
+      "22.4 — P-019 à P-020 : visages atypiques, asymétries assumées, caractères forts",
+      "22.5 — Prompts et prompts négatifs pour chaque fiche",
+      "22.6 — Variantes d'expression : 3 expressions par fiche, formulées et testables",
+      "22.7 — Notes de style : adapter ces 10 fiches à un rendu peinture ou 3D"
+     ],
+     "exercices": [
+      "Choisir 2 fiches de ce chapitre et les croiser pour créer un hybride fictif.",
+      "Générer P-015 en éclairage Rembrandt et en éclairage plat ; comparer.",
+      "Rédiger un prompt négatif spécifique pour un visage très ridé (P-017).",
+      "Écrire une micro-narration de 3 lignes pour P-019 (contexte, pas jugement)."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Fiches P-021 à P-030 : expressivité, ethnicité et caractères visuels",
+     "objectif": "Livrer 10 fiches mettant l'accent sur la diversité des teintes de peau, des textures capillaires et des impressions visuelles variées.",
+     "sections": [
+      "23.1 — P-021 à P-023 : teintes de peau variées, sous-tons dorés, cendrés, ébène",
+      "23.2 — P-024 à P-026 : textures capillaires diverses, lignes d'implantation distinctes",
+      "23.3 — P-027 à P-028 : visages avec particularités (cicatrice fictive, taches de rousseur, vitiligo)",
+      "23.4 — P-029 à P-030 : impressions contrastées (lumineux vs ombragé, calme vs intense)",
+      "23.5 — Prompts, prompts négatifs et notes de cohérence pour chaque fiche",
+      "23.6 — Variantes d'expression : du neutre au rire, en passant par la contemplation",
+      "23.7 — Respect et représentation : décrire sans stéréotype, sans exotisation"
+     ],
+     "exercices": [
+      "Générer P-022 en 3 angles (face, trois-quarts, profil) ; vérifier la cohérence.",
+      "Modifier la teinte de peau dans un prompt tout en gardant les traits ; observer.",
+      "Rédiger une fiche P complète pour un personnage avec vitiligo, avec précision et respect.",
+      "Tester P-029 en style photoréaliste et en style illustration ; adapter le prompt."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Fiches P-031 à P-040 et synthèse : vers une pratique autonome",
+     "objectif": "Livrer les 10 dernières fiches, puis proposer une synthèse méthodologique pour que le lecteur crée ses propres personnages de façon autonome et cohérente.",
+     "sections": [
+      "24.1 — P-031 à P-033 : visages androgynes et limites de la binarité descriptive",
+      "24.2 — P-034 à P-036 : visages très typés, caractères visuels affirmés",
+      "24.3 — P-037 à P-040 : visages 'de foule', mémorables par un seul trait dominant",
+      "24.4 — Prompts, prompts négatifs et variantes pour les 10 fiches",
+      "24.5 — Synthèse des 40 fiches : cartographie des formes, âges, impressions couverts",
+      "24.6 — Méthode autonome : créer une fiche P de zéro en 7 étapes",
+      "24.7 — Ouverture : intégrer le visage dans un corps, une scène, un récit visuel"
+     ],
+     "exercices": [
+      "Créer une fiche P-041 originale en suivant la méthode en 7 étapes.",
+      "Générer les 40 visages en grille 8×5 ; évaluer la diversité et la cohérence.",
+      "Rédiger un prompt combinant deux fiches (deux personnages dans une même image).",
+      "Écrire une réflexion de 200 mots : ce que la description textuelle change dans le rapport au visage."
+     ]
+    }
+   ]
+  }
+ ]
+}

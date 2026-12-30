@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Observabilité et synthèse de Luenberger",
+   "corrige": "### Question 1 : Matrice d'observabilité\n\nPour un système linéaire d'ordre $n=2$, la matrice d'observabilité est définie par :\n$$\n\\mathcal{O} = \\begin{bmatrix} C \\\\ CA \\end{bmatrix}\n$$\n\nCalculons d'abord le produit $CA$ :\n$$\nCA = \\begin{bmatrix}1&0\\end{bmatrix} \\begin{bmatrix}0&1\\\\-2&-3\\end{bmatrix} = \\begin{bmatrix}0&1\\end{bmatrix}\n$$\n\nOn forme alors la matrice $\\mathcal{O}$ :\n$$\n\\mathcal{O} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\n$$\n\nSon déterminant est $\\det(\\mathcal{O}) = 1 \\neq 0$. La matrice est de rang plein ($\\operatorname{rang}\\mathcal{O} = 2 = n$). \n**Conclusion :** Le système est complètement observable. L'état initial peut être reconstruit de manière unique à partir de la mesure de $y$ et de ses dérivées.\n\n---\n\n### Question 2 : Synthèse de l'observateur de Luenberger\n\nL'erreur d'estimation $e = x - \\hat{x}$ évolue selon la dynamique $\\dot{e} = (A-LC)e$. Il faut choisir le gain $L = \\begin{bmatrix}\\ell_1\\\\\\ell_2\\end{bmatrix}$ pour que les valeurs propres de $(A-LC)$ soient $-6$ et $-7$.\n\nCalculons la matrice $A-LC$ :\n$$\nA-LC = \\begin{bmatrix}0&1\\\\-2&-3\\end{bmatrix} - \\begin{bmatrix}\\ell_1\\\\\\ell_2\\end{bmatrix}\\begin{bmatrix}1&0\\end{bmatrix} = \\begin{bmatrix}0&1\\\\-2&-3\\end{bmatrix} - \\begin{bmatrix}\\ell_1&0\\\\\\ell_2&0\\end{bmatrix} = \\begin{bmatrix}-\\ell_1&1\\\\-2-\\ell_2&-3\\end{bmatrix}\n$$\n\nLe polynôme caractéristique de cette matrice est :\n$$\n\\det(sI - (A-LC)) = \\det\\begin{bmatrix}s+\\ell_1&-1\\\\2+\\ell_2&s+3\\end{bmatrix} = (s+\\ell_1)(s+3) + (2+\\ell_2)\n$$\n$$\n= s^2 + (3+\\ell_1)s + (3\\ell_1 + \\ell_2 + 2)\n$$\n\nLe polynôme caractéristique souhaité, ayant pour racines $-6$ et $-7$, est :\n$$\nP_{des}(s) = (s+6)(s+7) = s^2 + 13s + 42\n$$\n\nPar identification des coefficients, on obtient le système d'équations suivant :\n1. $3 + \\ell_1 = 13 \\implies \\ell_1 = 10$\n2. $3\\ell_1 + \\ell_2 + 2 = 42 \\implies 3(10) + \\ell_2 + 2 = 42 \\implies 32 + \\ell_2 = 42 \\implies \\ell_2 = 10$\n\n**Résultat :** Le gain de l'observateur est $L = \\begin{bmatrix}10\\\\10\\end{bmatrix}$.\n\n---\n\n### Question 3 : Vérification\n\nReprenons le calcul du déterminant avec les valeurs trouvées $\\ell_1 = 10$ et $\\ell_2 = 10$ :\n$$\nA-LC = \\begin{bmatrix}-10&1\\\\-12&-3\\end{bmatrix}\n$$\n$$\n\\det(sI - (A-LC)) = \\det\\begin{bmatrix}s+10&-1\\\\12&s+3\\end{bmatrix} = (s+10)(s+3) - (-1)(12)\n$$\n$$\n= s^2 + 13s + 30 + 12 = s^2 + 13s + 42 = (s+6)(s+7)\n$$\n\nLes racines sont bien $s_1 = -6$ et $s_2 = -7$. Le placement de pôles est correct et l'erreur d'estimation convergera exponentiellement vers zéro avec ces dynamiques.\n\n---\n\n### Question 4 : Perte d'observabilité et mode invisible\n\nSi l'on remplace $C$ par $C' = \\begin{bmatrix}1&1\\end{bmatrix}$, la nouvelle matrice d'observabilité est :\n$$\nC'A = \\begin{bmatrix}1&1\\end{bmatrix} \\begin{bmatrix}0&1\\\\-2&-3\\end{bmatrix} = \\begin{bmatrix}-2&-2\\end{bmatrix}\n$$\n$$\n\\mathcal{O}' = \\begin{bmatrix} 1 & 1 \\\\ -2 & -2 \\end{bmatrix}\n$$\n\nOn constate que la deuxième ligne est $-2$ fois la première. Le déterminant est nul ($\\det(\\mathcal{O}') = -2 - (-2) = 0$) et $\\operatorname{rang}\\mathcal{O}' = 1 < 2$. **Le système n'est plus observable.**\n\nPour identifier le mode invisible, cherchons les valeurs et vecteurs propres de $A$. Le polynôme caractéristique de $A$ est :\n$$\n\\det(sI-A) = s(s+3) + 2 = s^2 + 3s + 2 = (s+1)(s+2)\n$$\nLes valeurs propres sont $\\lambda_1 = -1$ et $\\lambda_2 = -2$.\n\n- Pour $\\lambda_1 = -1$ :\n$$\n(A - \\lambda_1 I)v_1 = \\begin{bmatrix}1&1\\\\-2&-2\\end{bmatrix}\\begin{bmatrix}v_{11}\\\\v_{12}\\end{bmatrix} = \\begin{bmatrix}0\\\\0\\end{bmatrix} \\implies v_1 = \\begin{bmatrix}1\\\\-1\\end{bmatrix}\n$$\nTestons l'observabilité de ce mode avec la nouvelle sortie : $C'v_1 = \\begin{bmatrix}1&1\\end{bmatrix}\\begin{bmatrix}1\\\\-1\\end{bmatrix} = 1 - 1 = 0$.\n\n- Pour $\\lambda_2 = -2$ :\n$$\n(A - \\lambda_2 I)v_2 = \\begin{bmatrix}2&1\\\\-2&-1\\end{bmatrix}\\begin{bmatrix}v_{21}\\\\v_{22}\\end{bmatrix} = \\begin{bmatrix}0\\\\0\\end{bmatrix} \\implies v_2 = \\begin{bmatrix}1\\\\-2\\end{bmatrix}\n$$\nTestons ce mode : $C'v_2 = \\begin{bmatrix}1&1\\end{bmatrix}\\begin{bmatrix}1\\\\-2\\end{bmatrix} = 1 - 2 = -1 \\neq 0$.\n\n**Conclusion :** Le vecteur propre invisible est $v_1 = \\begin{bmatrix}1\\\\-1\\end{bmatrix}$ (ou tout multiple colinéaire), et la valeur propre associée est $\\lambda_1 = -1$. \n\n*Interprétation :* Comme expliqué au paragraphe 17.1 du cours, ce mode propre évolue librement sans laisser la moindre trace sur la sortie $y = x_1 + x_2$. Si l'état initial possède une composante selon $v_1$, celle-ci décroîtra exponentiellement (car $\\lambda_1 = -1 < 0$, le système reste donc *détectable*), mais l'observateur sera incapable de la reconstruire ou de corriger une erreur initiale sur cette direction précise.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1*1-0*0",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "3*10+10+2",
+     "valeur": "42",
+     "ok": true,
+     "calcule": "42"
+    },
+    {
+     "expression": "10*3+12",
+     "valeur": "42",
+     "ok": true,
+     "calcule": "42"
+    },
+    {
+     "expression": "1*1+1*(-1)",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    }
+   ]
+  }
+ ]
+}

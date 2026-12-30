@@ -145,7 +145,7 @@ Bowlby a démontré que la qualité de ce premier lien forge ce qu'il a appelé 
 
 Ce qui est crucial pour notre propos, c'est que ce système d'attachement ne s'éteint pas lorsque nous grandissons. Il se transfère. L'enfant s'attache à ses parents ; l'adolescent s'attache à sa bande de pairs ; l'adulte s'attache à son partenaire, à son entreprise, à sa nation, à son parti politique ou à sa communauté en ligne. Le groupe devient la « base de sécurité » à partir de laquelle nous osons explorer le monde.
 
-Lorsqu'une idéologie, une marque ou un mouvement politique parvient à activer nos circuits d'attachement primaires, il obtient de nous une loyauté qui défie toute logique rationnelle. C'est ainsi que des individus en viennent à défendre bec et ongles des groupes, des leaders ou des dogmes qui leur sont objectivement nuisibles. Attaquer leur groupe, c'est perçu par leur cerveau limbique avec la même intensité qu'une menace pesant sur leur propre m��re ou sur leur enfant. La raison n'a plus aucune prise, car on ne négocie pas avec son instinct de survie affective.
+Lorsqu'une idéologie, une marque ou un mouvement politique parvient à activer nos circuits d'attachement primaires, il obtient de nous une loyauté qui défie toute logique rationnelle. C'est ainsi que des individus en viennent à défendre bec et ongles des groupes, des leaders ou des dogmes qui leur sont objectivement nuisibles. Attaquer leur groupe, c'est perçu par leur cerveau limbique avec la même intensité qu'une menace pesant sur leur propre mère ou sur leur enfant. La raison n'a plus aucune prise, car on ne négocie pas avec son instinct de survie affective.
 
 ### Le prix du ticket d'entrée
 

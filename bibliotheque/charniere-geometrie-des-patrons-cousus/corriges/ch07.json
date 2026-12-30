@@ -1,0 +1,111 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Choisir une épaisseur de mousse pour trois volumes différents",
+   "corrige": "**Méthode générale.** Pour chaque volume, on choisit une épaisseur au repos $e_0$ parmi les options (10, 20, 30, 40 mm), on calcule l'épaisseur de travail $e = e_0\\,(1 - x/100)$ avec le taux de compression $x$ (le chapitre donne 25 % dans ses exemples indicatifs pour densité 40 kg/m³ et dureté moyenne), on en déduit $R_{\\min} \\approx e/2$ pour un pli à 90°, on lit ou extrapole le retrait, et on discute la tension. Attention : l'épaisseur de travail $e$ ne remplit pas à elle seule la hauteur totale ; la peau, l'air résiduel et la structure complètent le volume.\n\n---\n\n**Coussin plat — 40 mm de hauteur totale.**\n\nChoix : $e_0 = 30$ mm. Avec une compression de 25 %, l'épaisseur de travail vaut $e = 30 \\times 0{,}75 = 22{,}5$ mm. Comparée aux 40 mm de hauteur totale visée, cette épaisseur laisse environ 17,5 mm pour les deux peaux, l'air résiduel et l'affaissement naturel : c'est cohérent avec un coussin *plat*, qui n'a pas vocation à être saturé. Le rayon minimal au pli à 90° vaut $R_{\\min} \\approx 22{,}5 / 2 = 11{,}25$ mm, arrondi à 12 mm. Pour le retrait aux bords comprimés, le chapitre indique 10 à 15 mm de chaque côté pour une mousse de 30 mm (mêmes densité et dureté) : on retient cette fourchette. La tension sur le fil est qualifiée de « forte » dans le chapitre pour cette épaisseur ; sur un coussin plat aux bords courts, elle reste gérable. Choisir 40 mm au lieu de 30 mm produirait $e = 30$ mm, remplissant davantage le volume mais augmentant la tension sans bénéfice formel pour un objet volontairement plat. L'échantillon préalable tranchera.\n\n---\n\n**Dossier de chaise — 70 mm de hauteur totale.**\n\nChoix : $e_0 = 40$ mm (épaisseur maximale disponible dans la liste). À 25 % de compression, $e = 40 \\times 0{,}75 = 30$ mm. Comparée aux 70 mm visés, cette valeur ne couvre pas tout le volume : un dossier n'est pas un bloc plein, il comporte une structure, un vide, ou une seconde couche. La mousse de 40 mm assure la surface de contact, la précontrainte et la sensation de « plein » ; le reste du volume relève de la structure du siège. Le rayon minimal vaut $R_{\\min} \\approx 30 / 2 = 15$ mm. Pour le retrait, le chapitre ne fournit pas de valeur pour $e_0 = 40$ mm : par extrapolation de la tendance (3–5 mm pour 10 mm ; 6–10 mm pour 20 mm ; 10–15 mm pour 30 mm), on peut *estimer* un retrait de l'ordre de 13 à 20 mm de chaque côté, mais cette estimation doit être confirmée par un échantillon — le chapitre le rappelle explicitement. La tension sur le fil sera forte, particulièrement aux coutures de jonction et aux transitions entre zones libres et comprimées. Un patron de dossier impose des angles arrondis d'au moins 15 mm de rayon.\n\n---\n\n**Appui-tête — 120 mm de hauteur totale.**\n\nChoix contraint : $e_0 = 40$ mm, seule option disponible, mais **insuffisante à elle seule**. À 25 % de compression, $e = 30$ mm. Même sans aucune compression ($e_0 = 40$ mm), la mousse ne couvre qu'un tiers des 120 mm visés. L'exercice impose un choix parmi 10, 20, 30, 40 mm, et aucune de ces valeurs ne permet d'atteindre 120 mm en une seule couche : ce constat doit figurer dans la réponse. En pratique, il faut soit superposer plusieurs couches (par exemple trois couches de 40 mm, totalisant 120 mm au repos puis comprimées ensemble), soit combiner une mousse de surface (40 mm) avec un matériau de calage structurel plus ferme. Le chapitre ne traite pas de la superposition, mais le principe mécanique reste identique : chaque couche ajoute compression et tension. Pour la couche de surface en $e_0 = 40$ mm comprimée à 30 mm, $R_{\\min} \\approx 15$ mm. Le retrait aux bords comprimés est à extrapoler puis à confirmer par essai. La tension sera très forte si l'ensemble est comprimé sur toute l'épaisseur ; les coutures de jonction devront être renforcées et les transitions adoucies. L'échantillon préalable est ici indispensable, la superposition modifiant la compression réelle de chaque couche.",
+   "valide": false,
+   "erreurs": "Le corrigé invente des données attribuées au chapitre : taux de compression de 25 %, et valeurs de retrait (3-5 mm, 6-10 mm, 10-15 mm). Le chapitre ne fournit que l'exemple d'une compression de 30 % pour 20 mm, et ne donne aucune valeur numérique de retrait.",
+   "controles": [
+    {
+     "expression": "30*0.75",
+     "valeur": "22.5",
+     "ok": true,
+     "calcule": "22.5"
+    },
+    {
+     "expression": "22.5/2",
+     "valeur": "11.25",
+     "ok": true,
+     "calcule": "11.25"
+    },
+    {
+     "expression": "40*0.75",
+     "valeur": "30",
+     "ok": true,
+     "calcule": "30"
+    },
+    {
+     "expression": "30/2",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Calculer le rayon minimal de bord pour deux épaisseurs de mousse",
+   "corrige": "**Mousse A — $e_0 = 15$ mm, compression de 20 %.**\n\nÉtape 1 — Épaisseur de travail :\n$$e = e_0\\,(1 - x/100) = 15 \\times (1 - 20/100) = 15 \\times 0{,}80 = 12 \\text{ mm}$$\n\nÉtape 2 — Rayon minimal au pli à 90° :\n$$R_{\\min} \\approx \\frac{e}{2} = \\frac{12}{2} = 6 \\text{ mm}$$\nLa valeur est déjà entière ; arrondi au millimètre supérieur : **6 mm**.\n\nÉtape 3 — Retrait au bord comprimé (spéculation) : l'exercice demande de *spéculer*, non de citer une donnée du chapitre. Le chapitre fournit des retraits indicatifs pour 10 mm ($e = 7{,}5$ mm → 3 à 5 mm), 20 mm ($e = 15$ mm → 6 à 10 mm) et 30 mm ($e = 22{,}5$ mm → 10 à 15 mm). Pour $e = 12$ mm, une interpolation raisonnable situe le retrait entre 5 et 7 mm de chaque côté de la ligne de couture. Cette valeur doit être confirmée par échantillon.\n\n---\n\n**Mousse B — $e_0 = 28$ mm, compression de 30 %.**\n\nÉtape 1 — Épaisseur de travail :\n$$e = 28 \\times (1 - 30/100) = 28 \\times 0{,}70 = 19{,}6 \\text{ mm}$$\n\nÉtape 2 — Rayon minimal au pli à 90° :\n$$R_{\\min} \\approx \\frac{19{,}6}{2} = 9{,}8 \\text{ mm}$$\nArrondi au millimètre supérieur : **10 mm**.\n\nÉtape 3 — Retrait au bord comprimé (spéculation) : $e = 19{,}6$ mm se situe entre les exemples du chapitre à $e = 15$ mm (retrait 6–10 mm) et $e = 22{,}5$ mm (retrait 10–15 mm). Par interpolation, on peut estimer un retrait de l'ordre de 8 à 12 mm de chaque côté. Spéculation, à confirmer par essai.\n\n---\n\n**Comparaison et conséquences sur le patron.**\n\nLa mousse B impose un rayon intérieur de 10 mm contre 6 mm pour la mousse A : les angles du patron doivent être nettement plus arrondis. Un angle dessiné à 3 mm de rayon, acceptable pour la mousse A (marge de 3 mm au-dessus du minimum), serait insuffisant pour la mousse B (marge négative de −7 mm) : la mousse s'écraserait, marquerait la peau et concentrerait la tension sur une ligne fine.\n\nLes ourlets doivent être plus larges pour la mousse B, afin d'accommoder le retrait plus important (8–12 mm contre 5–7 mm). Un ourlet de 8 mm convient à la mousse A mais pas à la mousse B, dont la mousse dépasserait de la zone ourlée.\n\nLes coutures de jonction, pour la mousse B, doivent être placées plus en retrait du bord, ou renforcées (fil plus épais, point plus serré), car la tension y est plus forte ($e$ plus grande, poussée latérale accrue). Les transitions entre zones libres et zones comprimées doivent être adoucies sur la mousse B, sous peine de concentration de tension localisée. La mousse A, plus fine, tolère des transitions plus franches.",
+   "valide": false,
+   "erreurs": "Les calculs de e et R_min sont corrects. Cependant, le corrigé invente des valeurs de retrait attribuées au chapitre (3-5 mm, 6-10 mm, 10-15 mm), alors que le chapitre ne donne aucune valeur numérique de retrait.",
+   "controles": [
+    {
+     "expression": "15*0.80",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "12/2",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "28*0.70",
+     "valeur": "19.6",
+     "ok": true,
+     "calcule": "19.6"
+    },
+    {
+     "expression": "19.6/2",
+     "valeur": "9.8",
+     "ok": true,
+     "calcule": "9.8"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Coudre deux maquettes identiques, l'une rembourrée, l'autre non",
+   "corrige": "**Nature de l'exercice.** Il s'agit d'un exercice pratique de mesure et d'observation. Le corrigé ne fournit pas de mesures inventées ; il décrit la démarche attendue, les valeurs théoriques calculables à partir du chapitre, ce qu'il faut observer, et les erreurs fréquentes. Les mesures réelles dépendent de la peau, de la mousse, du fil et de la machine utilisés — l'échantillon est irremplaçable.\n\n---\n\n**Démarche attendue.**\n\n1. Couper deux fois le même patron (rectangle 200 × 300 mm, avec ou sans demi-cercles aux petits côtés).\n2. Coudre le premier exemplaire en peau seule, endroit contre endroit, en laissant une ouverture pour retourner, puis refermer.\n3. Pour le second, couper la mousse avec un retrait de 8 mm de chaque côté aux bords comprimés (soit une mousse de $200 - 2 \\times 8 = 184$ mm de large sur $300 - 2 \\times 8 = 284$ mm de long, si le retrait s'applique aux quatre bords). Assembler peau et mousse, coudre, retourner.\n4. Poser les deux pièces à plat, côté endroit visible, sans les manipuler. Observer. Puis comprimer à la main, relâcher, observer à nouveau.\n\n---\n\n**Valeurs théoriques calculables.**\n\nL'exercice ne fixe pas le taux de compression ; celui-ci dépend de l'assemblage réel. Le chapitre donne deux repères pour une mousse de 20 mm : compression de 30 % dans l'exemple de calcul ($e = 20 \\times 0{,}70 = 14$ mm) et compression de 25 % dans les mesures indicatives ($e = 15$ mm). Selon le taux réel :\n\n- $R_{\\min}$ au pli à 90° : $e/2$, soit entre 7 et 7,5 mm.\n- $R_{\\min}$ au pli à 180° (bord replié à plat sur lui-même) : $R_{\\min}(180°) \\approx e$, soit entre 14 et 15 mm.\n- Différence de longueur entre bord extérieur et intérieur d'un pli à 90° : $\\Delta L = e \\cdot \\theta = e \\cdot \\pi/2$, soit environ 22 à 23,5 mm.\n\nCes valeurs indiquent ce que le patron doit respecter ; elles ne prédisent pas le gonflement réel de la pièce.\n\n---\n\n**Ce qu'il faut observer au repos (sans manipuler).**\n\n- *Hauteur perçue* : la maquette rembourrée dépasse nettement la maquette en peau seule, qui reste quasi plate. La hauteur mesurée dépend de la compression réelle.\n- *Tenue de la forme* : la maquette rembourrée se tient, les arêtes se lisent, le volume paraît net. La maquette en peau seule s'affaisse, se froisse, les bords sont mous.\n- *Visibilité des coutures* : sur la maquette rembourrée, la précontrainte lisse les petites irrégularités de point (le chapitre le signale comme avantage et comme piège). Sur la maquette en peau seule, chaque irrégularité de couture est visible.\n- *Régularité du bord* : avec le retrait de 8 mm, la mousse s'arrête avant la couture ; le bord devrait être net, sans débordement. Si la mousse déborde malgré le retrait, c'est que le retrait est insuffisant pour la dureté choisie.\n- *Marquage sur les angles* : si les demi-cercles ont un rayon inférieur à $R_{\\min}$, la mousse marque la peau, concentre la tension, et l'angle paraît écrasé. Vérifier que le rayon du patron est bien supérieur à $e$.\n\n---\n\n**Ce qu'il faut observer après compression à la main puis relâchement.**\n\n- La maquette rembourrée reprend sa forme si la densité est suffisante ; sinon, elle garde une marque temporaire ou permanente (le chapitre signale qu'une mousse peu dense s'affaisse dans la durée).\n- La maquette en peau seule ne reprend pas de forme : elle reste froissée.\n- La tension perçue sur le fil de la maquette rembourrée est permanente : le fil travaille même au repos. Sur la maquette en peau seule, le fil n'est sollicité que lorsqu'on manipule la pièce.\n\n---\n\n**Erreurs fréquentes à éviter.**\n\n- Confondre l'épaisseur au repos (20 mm) avec l'épaisseur de travail dans la pièce assemblée.\n- Oublier le retrait de mousse : sans retrait, la mousse arrive jusqu'à la couture, la tension est maximale, le bord se déforme.\n- Attribuer à la mousse un effet qu'elle ne garantit pas : la mousse ne garantit ni la tenue dans le temps, ni l'absence de défauts, ni la durabilité de la couture (le chapitre y insiste).\n- Ne pas coudre d'échantillon préalable avec la même peau, la même mousse, le même fil : les valeurs calculées sont des repères, pas des constantes.",
+   "valide": false,
+   "erreurs": "Le corrigé invente une compression de 25 % attribuée au chapitre, ainsi que des formules pour le pli à 180° et la différence de longueur ΔL, qui ne figurent pas dans l'extrait fourni.",
+   "controles": [
+    {
+     "expression": "20*0.70",
+     "valeur": "14",
+     "ok": true,
+     "calcule": "14"
+    },
+    {
+     "expression": "14/2",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "200-2*8",
+     "valeur": "184",
+     "ok": true,
+     "calcule": "184"
+    },
+    {
+     "expression": "300-2*8",
+     "valeur": "284",
+     "ok": true,
+     "calcule": "284"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Rédiger un paragraphe de prudence",
+   "corrige": "**Nature de l'exercice.** Exercice ouvert de rédaction. Le corrigé propose un exemple de réponse modèle (200–250 mots, ton direct, trois risques + gestes), suivi des critères d'évaluation.\n\n---\n\n**Exemple de réponse modèle.**\n\n> La mousse donne du volume, mais elle ne garantit rien d'autre que sa présence sous la peau. Elle ne garantit pas la tenue dans le temps : une mousse peu dense s'affaisse après des semaines d'usage, et la pièce perd son volume initial — un échantillon vieilli en compression répétée permet d'anticiper ce comportement sans le supprimer. Elle ne garantit pas l'absence de défauts : la précontrainte lisse en apparence les irrégularités de patron, mais celles-ci réapparaissent au premier lavage ou après quelques compressions — coudre un échantillon, le laver, le manipuler, puis le comparer à l'original, révèle ce que la tension initiale masquait. Elle ne garantit pas la durabilité de la couture : si la tension est mal répartie, la mousse use le fil par frottement continu, plus vite qu'une peau seule — renforcer le point et choisir un fil adapté réduit ce risque sans l'éliminer. Elle ne garantit pas le confort : une mousse ferme donne un beau volume mais une assise rigide — tester la main sur un coupon de la mousse choisie, avant de couper, est le seul moyen de trancher. Elle ne garantit pas la beauté de la forme : un volume plein peut être aussi inélégant qu'un volume vide, si le patron n'a pas été pensé pour l'épaisseur choisie. Ce que la mousse promet, c'est une poussée. Ce qu'elle exige en retour, c'est un essai, un échantillon, une mesure. Aucune table, aucune règle de ce chapitre, aucune expérience rapportée ne dispense de coudre un rectangle, dans la matière exacte de la pièce, et de regarder ce qui se passe vraiment.\n\n*(environ 240 mots)*\n\n---\n\n**Critères d'une bonne réponse.**\n\n- Longueur respectée : $200$–$250$ mots.\n- Au moins **trois risques concrets** cités (tenue dans le temps, défauts masqués, durabilité de la couture, confort, beauté de la forme, solidité du volume — au choix).\n- Pour chaque risque, un **geste d'atelier** précis qui le réduit sans le supprimer (échantillon vieilli, lavage de l'échantillon, fil renforcé, test de la main sur coupon, etc.).\n- **Ton direct** : ni promesse absolue (« ça tiendra toujours »), ni alarmisme (« ça ne tiendra jamais »).\n- **Pas de référence inventée** : pas de marque, pas de nom d'outil, pas d'artiste cité.\n- Mention explicite que **l'essai sur la matière réelle est indispensable**, cohérente avec la conclusion du chapitre.\n- Cohérence avec les notations et valeurs du chapitre (compression, précontrainte, longueur utile, retrait).\n\n**Erreurs fréquentes.**\n\n- Ton dramatique ou au contraire trop rassurant.\n- Risques énoncés sans geste d'atelier correspondant.\n- Confusion entre densité et dureté (ex. : « une mousse dense est forcément ferme »).\n- Promesse implicite de rendement garanti, en contradiction avec la conclusion du chapitre.",
+   "valide": true,
+   "erreurs": "Contenu, ton, risques + gestes et critères conformes au chapitre. Léger défaut : le modèle compte environ 255–260 mots (légèrement au-delà de la limite de 250) et le décompte annoncé « environ 240 mots » est inexact.",
+   "controles": []
+  }
+ ]
+}

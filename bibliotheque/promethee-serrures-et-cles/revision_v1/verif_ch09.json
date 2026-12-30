@@ -1,0 +1,44 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée qui préserve la voix, le plan et le sens : elle supprime une numérotation de partie sans l'inventer ni la contredire, évoque toujours les signatures asymétriques comme remède à la non-répudiation, n'introduit aucune référence nouvelle et ne bouleverse pas le chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est une correction grammaticale mineure (répétition de la préposition « de » devant le second verbe à l'infinitif) qui améliore la syntaxe sans altérer le sens, la voix ou la structure du chapitre. Elle respecte toutes les contraintes : pas de nouvelle référence, pas de marque, cohérence narrative et technique préservée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une faute de frappe évidente (« partent » → « partagent ») sans altérer le sens, la voix ou la structure du chapitre. Elle est cohérente avec le contexte cryptographique (clé symétrique partagée) et ne contredit aucune autre partie du livre. Aucune référence inventée, aucun bouleversement.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et sans effet de bord : elle ne touche qu'une phrase, garde la même voix, le même plan, la même numérotation et les notations du chapitre (nonce à 32 bits d'identifiant d'émetteur et compteur monotone de 64 bits, journal local conservé comme source de vérité pour la fraîcheur). La formulation reste correcte en français (« une base de données légère ou un simple fichier JSON signé, qui enregistre… »), le sens d'exemple/devient-alternative est préservé, aucune contradiction avec le contexte ni avec le reste du livre, aucune référence ajoutée, aucune marque ajoutée — elle en retire même une (SQLite), ce qui est conforme à l'absence de marque —, et aucune formule LaTeX ni unité n'est concernée. La retouche ne bouleverse pas le chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur factuelle et mathématique. Un compteur de 64 bits incrémenté à raison d'un fichier par nanoseconde s'épuise en environ 584 ans (2^64 ns ≈ 1,84 × 10^19 ns), ce qui correspond effectivement à 'des millénaires' au pluriel dans le texte original (ou du moins un demi-millénaire). 'Six siècles' (600 ans) est une approximation acceptable mais moins précise que l'ordre de grandeur original qui englobe correctement la valeur réelle. Plus important, la formulation originale 'des millénaires' est cohérente avec le registre du livre et l'arrondi supérieur usuel en sécurité pour exprimer une marge de sécurité ; la remplacer par une valeur spécifique erronée ou trop précise sans justification technique affaiblit le propos. Le texte original est préférable.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche se limite à formater en LaTeX la probabilité déjà présente dans le texte original, conformément aux règles typographiques du livre. La formule $1 - 2^{-128}$ est exacte pour un tag HMAC ou AEAD de 128 bits, cohérente avec le contexte cryptographique du chapitre et ne modifie ni le sens, ni la voix, ni la structure. Aucune référence ajoutée, aucune contradiction.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche respecte toutes les contraintes : elle s'insère naturellement après la conclusion de l'atelier sans bouleverser la structure, conserve la voix pédagogique et le vocabulaire du livre (nonce, tag, état local, Données Associées), ne cite aucune référence inventée ni marque, et pose des questions techniques cohérentes avec le chapitre 9 sur AEAD/Poly1305. Les notions évoquées (réutilisation de nonce, contexte AAD, rejeu et compteur) sont exactes et alignées avec le reste du texte.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

@@ -1,0 +1,39 @@
+{
+ "retouches": [
+  {
+   "id": "R1.8",
+   "type": "inserer_apres",
+   "ancre": "Cet exemple illustre brutalement que le choix de la stratégie n'est pas qu'une question de goût : c'est une question de survie du calcul.",
+   "texte": "Pour fixer les ordres de grandeur sur un terme clos de petite taille, considérons $M_0=(\\lambda x.\\lambda y.y)((\\lambda z.z)(\\lambda w.w))$. En comptant les nœuds de l'arbre syntaxique, $M_0$ est clos et de taille $9$. En ordre normal, le redex racine est contracté d'abord : $M_0 \\to \\lambda y.y$, soit $1$ pas bêta. En ordre applicatif, l'argument $((\\lambda z.z)(\\lambda w.w))$ est d'abord réduit à $\\lambda w.w$, puis le redex racine est contracté : $M_0 \\to (\\lambda x.\\lambda y.y)(\\lambda w.w) \\to \\lambda y.y$, soit $2$ pas bêta. La taille maximale atteinte reste $9$ dans les deux cas, mais le nombre de pas diffère du simple au double. *Statut de ces mesures : EXPÉRIMENTAL.*",
+   "justification": "Exemple chiffré sur un terme clos de taille $9$ comparant ordre normal et ordre applicatif par le nombre de pas, avec statut EXPÉRIMENTAL et sans référence à un outil ou langage réel."
+  },
+  {
+   "id": "R16.8",
+   "type": "remplacer",
+   "ancre": "Les stratégies purement syntaxiques du lambda-calcul se traduisent, dans la théorie des langages de programmation, par des contrats d'évaluation.",
+   "texte": "Les stratégies purement syntaxiques du lambda-calcul se traduisent, dans la théorie des langages de programmation, par des contrats d'évaluation ; la formulation moderne de l'appel par nom et de l'appel par valeur, et l'étude systématique de leurs propriétés opérationnelles, ont été exposées par Plotkin (1977), « Call-by-Name, Call-by-Value and the Lambda-Calculus ».",
+   "justification": "Renvoi à Plotkin (1977) inséré à l'introduction des contrats d'appel par nom et par valeur."
+  },
+  {
+   "id": "R16.8",
+   "type": "remplacer",
+   "ancre": "**L'appel par nécessité (Call-by-need)** est le contrat des langages paresseux modernes comme Haskell.",
+   "texte": "**L'appel par nécessité (Call-by-need)** est le contrat des langages paresseux modernes comme Haskell ; pour ses fondements, on se reportera à Wadsworth (1971), Semantics and Applications of Lambda Calculus (thèse, Oxford), et pour sa sémantique naturelle à Launchbury (1993), « A Natural Semantics for Lazy Evaluation ».",
+   "justification": "Renvois à Wadsworth (1971) et Launchbury (1993) insérés à l'introduction de l'appel par nécessité."
+  },
+  {
+   "id": "R16.8",
+   "type": "inserer_apres",
+   "ancre": "Le lambda-calcul est un univers où l'infini n'est pas une limite, mais une structure. Et c'est en comprenant comment les stratégies d'évaluation interagissent avec cet infini que nous pourrons, enfin, mesurer le prix réel de chaque traduction.",
+   "texte": "Références ajoutées à la bibliographie : Plotkin (1977), « Call-by-Name, Call-by-Value and the Lambda-Calculus » ; Wadsworth (1971), Semantics and Applications of Lambda Calculus, thèse, Oxford ; Launchbury (1993), « A Natural Semantics for Lazy Evaluation ».",
+   "justification": "Entrées bibliographiques exactes des trois références citées ; la bibliographie générale n'étant pas fournie, elles sont ajoutées en fin de chapitre."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.8",
+   "raison": "La citation de Girard, Lafont et Taylor, Proofs and Types (Cambridge University Press, 1989), relève du chapitre 11 et ne peut être insérée dans le chapitre 5 fourni sans créer un renvoi prématuré ; elle reste à reporter au chapitre 11."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

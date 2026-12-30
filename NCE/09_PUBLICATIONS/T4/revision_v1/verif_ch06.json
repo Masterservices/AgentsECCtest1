@@ -1,0 +1,20 @@
+[
+ {
+  "accepte": false,
+  "raison": "La retouche pose une hypothèse de type flottant (« mantisse de $p$ bits, exposant borné, arrondi au plus proche (au bit pair…) ») mais en conclut que $0.5$ devient $0$ : or, sous cette hypothèse, $0.5 = 1.0 \\times 2^{-1}$ est exactement représentable (tout $p \\ge 0$) et l'arrondi au plus proche le laisse inchangé — la fonction ne changerait pas par ce poids. Hypothèse et conclusion se contredisent. La formulation « mantisse/exposant » s'éloigne aussi de l'originale « 0 bits après la virgule » (virgule fixe) et risque de mal décrire (ou d'inventer) l'hypothèse réelle de la section. La petite correction ci-dessous lève la contradiction en décrivant l'arrondi à l'entier tel que le veut l'exemple, sans faux vocabulaire flottant.",
+  "texte_corrige": "Arrondissons maintenant les poids selon l'hypothèse de précision de la section, en prenant le cas le plus extrême : arrondi à l'entier le plus proche, sans bit fractionnaire. Nous n'arrondissons que les poids, le seuil restant exact, conformément à l'énoncé. Le poids $0.5$ est exactement à égale distance de $0$ et de $1$ : par arrondi au plus proche, au bit pair en cas d'égalité, il devient $0$.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée du paragraphe de définition, sans réorganisation du chapitre ni changement de voix. Les formules sont correctes : la marge absolue est inchangée, la marge relative est homogène (numérateur et dénominateur de même dimension) et bornée par l'inégalité triangulaire pour $x \\in \\{0,1\\}^n$ ; l'hypothèse virgule flottante (mantisse $p$ bits, exposant borné, arrondi au plus proche) est cohérente avec l'arrondi utilisé dans le contre-exemple qui suit et avec le registre du livre. Aucune référence bibliographique nouvelle, aucun nom propre, aucun outil : conforme aux règles. La transition vers la suite du paragraphe (« la marge mesure… ») reste lisible.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Exactitude : la formule de l'ulp, $2^{e-p+1}$, est cohérente avec l'exemple (mantisse de 4 bits $1.b_1b_2b_3$, échelle $2^0$ → $2^{-3}=0.125$) ; $1.0625=1.0001_2$ exige bien cinq bits et se situe à égale distance de $1.000_2=1$ et de $1.001_2=1.125$, d'où l'arrondi au bit pair vers 1, le seuil arrondi devenant aussi 1 ; le neurone arrondi $[x_1+x_2\\ge 1]$ renverse bien la décision sur $(1,0)$ ($1<1.0625$ donne 0, $1\\ge 1$ donne 1), et la marge $|1-1.0625|=0.0625$ est bien inférieure à l'ulp $0.125$. La phrase sur les deux entrées vaut comme affirmation générale (deux sommes s'écartant du seuil peuvent effectivement être arrondies au même nombre), l'exemple illustrant le mécanisme sur une entrée. Aucune référence, marque ou outil ; retouche ciblée, mêmes notations $[\\cdot]$, même voix, sans toucher à la numérotation ; la mise au point sur l'arithmétique exacte des preuves à poids entiers évite toute contradiction avec le Statut OUVERT et les implications pratiques qui suivent.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

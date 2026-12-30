@@ -1,0 +1,81 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Inventaire d'un atelier fictif",
+   "corrige": "Pour dresser un inventaire utile avant une migration cryptographique, il faut analyser chaque élément selon trois critères : la primitive asymétrique actuelle probable, la durée de vie du secret (ou de la signature) face à la menace « récolter maintenant, déchiffrer demain », et la difficulté technique de remplacement.\n\nVoici l'inventaire détaillé de l'atelier « Lampes & Registres » :\n\n**1. Base de données (relevés de consommation, 12 ans)**\n- *Primitive probable* : Chiffrement de la base ou de ses sauvegardes via une clé asymétrique (ex. RSA pour envelopper une clé symétrique).\n- *Durée de vie* : Longue (12 ans de rétention).\n- *Difficulté* : Moyenne (nécessite de déchiffrer et rechiffrer les archives, ou de mettre en place un système de double enveloppage).\n- *Priorité* : **Haute**. C'est la cible idéale pour un adversaire qui enregistre les flux aujourd'hui pour les déchiffrer quand une machine quantique sera disponible.\n\n**2. Signature de firmware**\n- *Primitive probable* : RSA-2048 ou ECDSA (courbes elliptiques).\n- *Durée de vie* : Longue (le firmware doit rester vérifiable tant que l'appareil est en service, souvent plus de 10 ans).\n- *Difficulté* : Élevée (nécessite la mise à jour du chargeur de démarrage / *bootloader* sur le terrain).\n- *Priorité* : **Haute**. Si la signature est cassée dans 10 ans, un firmware malveillant pourrait être injecté.\n\n**3. Registre d'intégrité des lots**\n- *Primitive probable* : Signature numérique (RSA/ECDSA) avec horodatage.\n- *Durée de vie* : Longue (traçabilité légale ou technique sur le long terme).\n- *Difficulté* : Moyenne à élevée (attention à la chaîne d'horodatage : les jetons d'horodatage eux-mêmes sont signés et devront être migrés).\n- *Priorité* : **Haute**.\n\n**4. Serveur TLS public**\n- *Primitive probable* : Échange de clés ECDHE, signature RSA ou ECDSA.\n- *Durée de vie* : Courte (éphémère, le secret de session meurt à la fin de la connexion).\n- *Difficulté* : Faible (mise à jour de la configuration du serveur et des bibliothèques).\n- *Priorité* : **Moyenne**. Le risque « récolter maintenant » existe pour le trafic TLS, mais la migration peut se faire par simple mise à jour des profils (ex. hybridation avec ML-KEM).\n\n**5. VPN pour les techniciens**\n- *Primitive probable* : IKEv2 avec échange Diffie-Hellman (groupes classiques ou courbes).\n- *Durée de vie* : Courte à moyenne (sessions de travail).\n- *Difficulté* : Moyenne (mise à jour des passerelles et des clients).\n- *Priorité* : **Moyenne**.\n\n**6. API tierce (jeton signé)**\n- *Primitive probable* : Signature de jetons JWT (souvent RS256 ou ES256).\n- *Durée de vie* : Courte (les jetons expirent en quelques minutes ou heures).\n- *Difficulté* : Faible à Moyenne (dépend de l'agilité de l'API et de la négociation des algorithmes).\n- *Priorité* : **Basse/Moyenne**.\n\n**7. Cartes à puce (accès au banc d'essai)**\n- *Primitive probable* : Cryptographie asymétrique matérielle (RSA/ECC sur puce).\n- *Durée de vie* : Moyenne (durée de vie physique de la carte).\n- *Difficulté* : **Très élevée** (nécessite le remplacement physique du matériel, mise à jour des HSM et des lecteurs).\n- *Priorité* : **Moyenne** (traitée en dernier à cause du coût matériel, sauf si les secrets d'authentification ont une valeur à long terme).\n\n**Éléments laissés en dehors du premier lot (et pourquoi) :**\n- *L'API tierce* : on la laisse de côté si l'API impose un algorithme codé en dur (ex. RS256 non négociable) et qu'on dépend du calendrier du tiers.\n- *Les cartes à puce* : le remplacement matériel est coûteux et lent ; on les traite après avoir sécurisé les données à longue durée de vie.\n- *Le serveur TLS et le VPN* pour leurs aspects purement éphémères, si aucun certificat n'est épinglé (*certificate pinning*) dans les clients.\n\n**Points d'attention supplémentaires (agilité) :**\nUn bon inventaire doit traquer les **identifiants d'algorithme codés en dur** dans le code source et les **certificats épinglés** dans les applications mobiles ou les objets connectés, car ils bloqueront toute négociation d'algorithmes post-quantiques (comme ML-KEM ou ML-DSA) lors de la coexistence.",
+   "valide": true,
+   "erreurs": "Corrigé exact et complet. L'inventaire couvre les 7 éléments demandés avec les trois critères (primitive, durée de vie, difficulté). La distinction entre confidentialité longue (base de données 12 ans), signature longue (firmware, registre) et secrets courts (TLS, VPN, API) est conforme à la piste de correction. Les éléments laissés de côté (API tierce, cartes à puce, aspects éphémères TLS/VPN) sont justifiés par leur courte durée de vie ou dépendance à un tiers. Les points d'attention sur les identifiants codés en dur et certificats épinglés sont pertinents et mentionnés dans la piste. Aucune mesure inventée, cohérence totale avec le chapitre (notamment la menace « récolter maintenant, déchiffrer demain » et la difficulté matérielle des cartes à puce).",
+   "controles": [
+    {
+     "expression": "12 (années de rétention base de données)",
+     "valeur": "12",
+     "ok": null
+    },
+    {
+     "expression": "7 (éléments inventoriés)",
+     "valeur": "7",
+     "ok": null
+    },
+    {
+     "expression": "3 (éléments laissés hors premier lot : API, cartes, TLS/VPN éphémère)",
+     "valeur": "3",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Classer trois techniques",
+   "corrige": "Le chapitre propose de classer les primitives selon trois axes d'indépendance : la **maturité de la norme**, la **maturité de l'implémentation** et la **maturité de la confiance mathématique**. Voici l'analyse demandée, datée de 2026.\n\n**(a) ML-DSA (Module-Lattice-Based Digital Signature Standard)**\n- *Classement* : **Établi**.\n- *Norme* : Publiée par le NIST (FIPS 204 en 2024).\n- *Implémentation* : Multiples bibliothèques open-source et commerciales, vecteurs de test publics, résistance aux canaux auxiliaires bien documentée.\n- *Confiance mathématique* : Cryptanalyse publique intense depuis des années, réductions au pire cas (module-LWE/SIS), bien que la structure modulaire ajoute une hypothèse par rapport aux réseaux purs.\n- *Conclusion* : C'est le standard actuel pour la signature générale post-quantique.\n\n**(b) HQC (Hamming Quasi-Cyclic)**\n- *Classement* : **En évaluation**.\n- *Norme* : Sélectionné par le NIST (2025) pour être un mécanisme d'encapsulation complémentaire, mais la normalisation finale et les profils d'usage sont encore en cours de consolidation.\n- *Implémentation* : En cours de durcissement (temps constant, gestion des erreurs). Moins d'antécédents de déploiement que les réseaux.\n- *Confiance mathématique* : Repose sur le décodage de codes correcteurs quasi-cycliques. L'hypothèse est plus jeune et moins éprouvée que celle de McEliece (codes de Goppa), bien que la famille des codes soit ancienne.\n- *Conclusion* : Excellent candidat pour diversifier les hypothèses par rapport aux réseaux, mais nécessite un suivi attentif de la cryptanalyse.\n\n**(c) Schéma d'échange fondé sur les isogénies (inspiré de SIKE)**\n- *Classement* : **Spéculatif**.\n- *Norme* : Aucune norme de déploiement (SIKE a été retiré de la standardisation).\n- *Implémentation* : Très complexe, sensible aux fautes et aux canaux auxiliaires, peu de bibliothèques de production.\n- *Confiance mathématique* : L'attaque de Castryck et Decru (2022) a détruit la confiance dans SIKE en montrant que l'élégance et la petitesse des clés ne garantissent pas la solidité. Bien que des variantes (comme CSIDH) soient étudiées, la famille reste dans l'incertitude.\n- *Conclusion* : À éviter pour tout système de production exigeant de la pérennité.\n\n**(d) Quatrième entrée : Distribution Quantique de Clés (QKD)**\n- *Classement* : **Spéculatif** (en tant que substitut aux protocoles classiques) ou **Hors catégorie** (car ce n'est pas un algorithme).\n- *Pourquoi elle ne répond pas à la même question* : Un KEM classique (comme ML-KEM) est un algorithme mathématique qui s'exécute sur du matériel standard et qui fournit à la fois l'échange de secret et l'authentification (via la chaîne de certificats). La QKD repose sur un canal matériel dédié (fibre optique spécifique, émetteurs/récepteurs photoniques) pour générer des bits aléatoires partagés. Surtout, **la QKD ne fournit pas, par elle-même, l'authentification des parties**. Sans mécanisme d'authentification classique (ou post-quantique) pour empêcher une attaque de l'homme du milieu sur le canal classique de réconciliation, la QKD est inutile. Elle ne se substitue donc pas directement à un protocole d'échange de clés authentifié, mais change la nature de l'infrastructure requise.\n\n*Note : Un classement correct n'est pas un verdict définitif : il doit toujours être daté et réévalué face aux nouvelles publications de cryptanalyse.*",
+   "valide": true,
+   "erreurs": "Corrigé exact. Le classement sur les trois axes (norme, implémentation, confiance mathématique) est rigoureux. ML-DSA est correctement classé comme établi (FIPS 204, 2024). HQC est correctement classé comme en évaluation (sélectionné par le NIST en 2025, hypothèse plus récente). Les isogénies sont correctement classées comme spéculatives (attaque Castryck-Decru 2022 sur SIKE). L'ajout de la QKD est pertinent avec l'explication correcte qu'elle ne fournit pas l'authentification et repose sur un canal matériel. Toutes les dates et faits cités sont cohérents avec le chapitre. La note finale sur le caractère daté du classement est pédagogique.",
+   "controles": [
+    {
+     "expression": "2024 (année publication FIPS 204 ML-DSA)",
+     "valeur": "2024",
+     "ok": null
+    },
+    {
+     "expression": "2025 (année sélection HQC par NIST)",
+     "valeur": "2025",
+     "ok": null
+    },
+    {
+     "expression": "2022 (année attaque Castryck-Decru sur SIKE)",
+     "valeur": "2022",
+     "ok": null
+    },
+    {
+     "expression": "3 (axes d'évaluation : norme, implémentation, confiance)",
+     "valeur": "3",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Note de clôture",
+   "corrige": "Cet exercice est un exercice ouvert de rédaction. Voici d'abord les critères d'une bonne réponse, suivis d'un exemple de réponse modèle.\n\n### Critères d'une bonne réponse\n1. **Respect des contraintes absolues** : Aucune promesse de sécurité infaillible (« quantum-proof »), aucune garantie de résultat, et la mention explicite du caractère informatif et non financier du document.\n2. **Pédagogie des trois tiroirs** : Explication claire de la différence entre *établi* (normes publiées, ex. ML-KEM, ML-DSA), *en évaluation* (ex. HQC, profils hybrides) et *spéculatif* (isogénies cassées, solutions propriétaires non publiées).\n3. **Plan d'action concret** : Demande d'un inventaire précis et d'une phase d'agilité cryptographique.\n4. **Critère de sortie de l'hybridation** : Définition d'une condition vérifiable pour abandonner la double serrure (ex. maturité des normes et stabilité de la cryptanalyse sur $X$ années), plutôt qu'une date arbitraire.\n5. **Ton** : Modeste, factuel, orienté gestion des risques et durées de vie.\n\n---\n\n### Exemple de réponse modèle\n\n**Objet :** Cadrage de notre migration cryptographique post-quantique et gestion des risques à long terme\n\n*Avertissement : Ce document est purement informatif et ne constitue ni un conseil personnalisé, ni une recommandation financière, ni une garantie de sécurité absolue. Il propose une méthode de décision fondée sur l'état de l'art à ce jour.*\n\nMesdames, Messieurs,\n\nL'avènement progressif du calcul quantique à grande échelle modifiera la nature des problèmes mathématiques sur lesquels reposent nos serrures numériques actuelles (RSA, courbes elliptiques). Notre infrastructure doit évoluer. Cependant, cette migration ne consiste pas à remplacer une magie par une autre, mais à appliquer une discipline rigoureuse d'inventaire et de gestion des risques.\n\nNous classerons nos composants selon trois degrés d'incertitude :\n1. **Établi** : Algorithmes standardisés et évalués publiquement (ex. FIPS 203, 204, 205).\n2. **En évaluation** : Mécanismes complémentaires en cours de normalisation ou de durcissement.\n3. **Spéculatif** : Concepts élégants mais dont les hypothèses n'ont pas survécu à l'épreuve de la cryptanalyse publique.\n\nNotre stratégie ne vise pas une protection absolue, mais la réduction de notre exposition en fonction des durées de vie de nos secrets. Un secret conservé dix ans est vulnérable dès aujourd'hui à la stratégie « récolter maintenant, déchiffrer demain ».\n\n**Actions immédiates demandées :**\n- **Inventaire** : Cartographier l'ensemble de nos primitives asymétriques (TLS, VPN, signatures de firmware, bases de données, HSM).\n- **Agilité** : Isoler nos appels cryptographiques et supprimer les identifiants d'algorithmes codés en dur pour permettre la coexistence et la négociation des nouveaux profils.\n\nConcernant l'**hybridation** (l'usage simultané d'un algorithme classique et post-quantique), nous la déploierons pour nos données à longue durée de vie. Toutefois, un hybride sans critère de sortie est une dette technique déguisée. Notre critère de sortie sera le suivant : *retour à un mécanisme unique lorsque la cryptanalyse publique du standard post-quantique sera restée stable pendant cinq années consécutives et que la maturité de l'écosystème (outils, HSM) sera complète.*\n\nLa confiance n'est pas une promesse, c'est une pratique d'entretien. Je vous remercie de lancer l'inventaire dès la semaine prochaine.\n\n---\n*Fin de l'exemple.*",
+   "valide": true,
+   "erreurs": "Corrigé excellent. Les critères d'une bonne réponse sont clairement énoncés et l'exemple les respecte tous. L'avertissement sur le caractère informatif et non financier est présent. Les trois tiroirs (établi, en évaluation, spéculatif) sont correctement expliqués avec des exemples (FIPS 203, 204, 205). La demande d'inventaire et d'agilité est explicite. Le critère de sortie de l'hybridation est vérifiable (stabilité de la cryptanalyse pendant 5 années consécutives + maturité écosystème) et non une date arbitraire. Aucune promesse de sécurité absolue, ton modeste et orienté gestion des risques. Pédagogie suffisante avec la phrase finale « La confiance n'est pas une promesse, c'est une pratique d'entretien ».",
+   "controles": [
+    {
+     "expression": "5 (années de stabilité cryptanalyse pour critère de sortie)",
+     "valeur": "5",
+     "ok": null
+    },
+    {
+     "expression": "3 (tiroirs : établi, en évaluation, spéculatif)",
+     "valeur": "3",
+     "ok": null
+    },
+    {
+     "expression": "203+204+205 (numéros FIPS cités)",
+     "valeur": "612",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

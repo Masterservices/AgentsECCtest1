@@ -1,0 +1,24 @@
+{
+ "id": "E005",
+ "chapitre": 8,
+ "nature": "Théorème",
+ "titre": "de reconstruction pour Tseitin",
+ "enonce": "Soit $C$ un circuit booléen sur les variables d'entrée $X$, et $\\Phi$ sa CNF de Tseitin sur $X \\cup Y$. Si $\\mathcal{M}$ est un modèle de $\\Phi$, la restriction $\\mathcal{M}_{|X}$ est un modèle de $C$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "h2 h3\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:155:42: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nFichier.lean:155:66: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nFichier.lean:155:38: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:155:42: warning: Unused tactic linter: `(try contradiction)` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:155:62: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:155:66: warning: Unused tactic linter: `(try rfl)` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:166:4: error: No goals to be solved\nFichier.lean:171:4: error: `dsimp` made no progress\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    M (tseitin_aux c₁ nv).next_var\nFichier.lean:189:4: error: `dsimp` made no progress\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    M (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var\nFichier.lean:218:4: error: `dsimp` made no progress\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    M (tseitin_aux c₂ (tseitin_aux c₁ nv).next_var).next_var\nFichier.lean:276:90: error: `simp` made no progress\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    [Literal.pos (tseitin_aux C nv).output_var]\n  has type\n    List Literal\n  but is expected to have type\n    Clause\n  in the application\n    List.cons [Literal.pos (tseitin_aux C nv).output_var]\n",
+ "hypotheses_ajoutees": "On suppose que les variables d'entrée du circuit sont toutes strictement inférieures à nv (hypothèse all_vars_lt), ce qui permet de séparer proprement variables d'entrée et variables auxiliaires de Tseitin. C'est une hypothèse naturelle et standard dans la présentation de Tseitin.",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "L'énoncé Lean est fidèle au théorème du livre (CNF de Tseitin + restriction sur X) et bien typé ; l'échec vient uniquement des tactiques des lemmeauxiliaires (dsimp sans progrès, scripts tronqués bloqués sur h2 h3).",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

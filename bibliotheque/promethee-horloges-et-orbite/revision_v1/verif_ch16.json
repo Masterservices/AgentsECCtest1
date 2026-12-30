@@ -1,0 +1,86 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche corrige uniquement la faute d'orthographe sur « différentielles » (accent manquant dans l'original). Elle respecte la voix, le contexte technique et n'introduit aucune référence ni modification structurelle.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche purement orthographique et ciblée : « développera » avec l'accent circonflexe manquant dans le verbe « développer ». Elle ne touche ni le plan, ni la numérotation, ni les personnages, ni les formules ($\\rho_i$, $\\|x-s_i\\|$, etc.), ni la voix du chapitre, et n'ajoute aucune référence. La citation du chapitre 7 reste une simple renvoi interne déjà présent, sans nom d'auteur ni d'ouvrage inventé. Aucune incohérence avec le reste du passage ni du livre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige un anglicisme de graphie (« minimize » → « minimise »), attendu en français ; elle est ciblée, ne touche ni le plan, ni la voix, ni les formules, et n'introduit aucune référence ni contredit rien d'autre du livre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche purement orthographique : « En implementation » devient « En implémentation », ce qui corrige l'accent manquant sans rien changer au contenu, ni à la voix, ni au plan du chapitre. La formule $H^{\\mathsf T}WH$ reste correcte (produit 4×4 pleine rangue, pondération $W = \\Sigma^{-1}$ déjà posée), l'usage de QR/SVD pour détecter une perte de rang est exact et cohérent avec l'esprit du passage ; aucune référence ajoutée, aucun élément nouveau, pas de contradiction avec le reste du livre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une erreur de syntaxe LaTeX dans la norme du vecteur ΔX : la barre verticale fermante manquante « | » est remplacée par le délimiteur correct « \\| ». Le texte, la voix et le contenu technique restent strictement identiques.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche ne corrige qu'une coquille : « et.il » → « et il ». Elle ne bouleverse ni le plan, ni la voix, ni la numérotation, ni les notations du chapitre. Aucun fait, formule, unité ni référence n'est touché, et le contexte (quatre mesures/quatre inconnues, redondance, renvois chapitres 2, 10, 17) reste intact. La correction suffit à rendre le passage acceptable.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige la faute d'espacement (« contraintesà ») et propose une formulation grammaticalement correcte : les ambiguïtés sont bien des inconnues contraintes à des valeurs entières, ce qui est exact en GNSS (ambiguïtés de phase entières). Le sens, la voix, le plan du chapitre et les notations sont préservés ; aucune référence ni entité nouvelle n'est introduite.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une faute de frappe évidente ('epoch' au lieu de 'époque') et adopte la terminologie française standard en géodésie et navigation par satellite, conformément au registre du livre. Elle ne modifie ni le sens, ni la structure, ni les références, et respecte toutes les contraintes énoncées.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle remplace « perte de Huber » par « fonction de coût de Huber », ce qui est techniquement plus précis (la perte de Huber désigne souvent la fonction ρ elle-même, tandis que l'estimateur minimise une fonction de coût basée sur cette perte). Le terme « valeurs aberrantes » est un synonyme standard et correct d'« outliers » en français technique. La voix, le rythme et la cohérence avec le reste du chapitre sont préservés. Aucune référence inventée, aucune contradiction, pas de bouleversement structurel.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une faute de frappe évidente (« errrent » → « n'errent ») sans altérer le sens, la voix ou la structure du chapitre. Elle respecte toutes les règles énoncées.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une faute d'orthographe évidente (« problem » → « problème ») sans modifier le sens, la voix ou la structure du chapitre. Elle respecte toutes les règles : pas de référence ajoutée, pas de bouleversement, cohérence maintenue avec le contexte SLAM évoqué.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige uniquement l'accent manquant sur « linéarisée » (graphie correcte en français) sans modifier le fond, la voix, les notations LaTeX ni la structure de l'exercice. Elle respecte toutes les règles absolues.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est purement stylistique et améliore la clarté syntaxique en remplaçant 'entre... et...' par 'soit... soit...', ce qui lève toute ambiguïté sur l'alternative méthodologique. Elle respecte scrupuleusement la voix du livre, le registre technique, et ne modifie ni le fond scientifique ni la structure du chapitre. Aucune référence n'est ajoutée, aucune formule altérée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur de signe dans la définition des vecteurs unitaires $u_i$. Le texte original et le contexte définissent implicitement ou explicitement $u_i$ comme le vecteur directeur du récepteur vers le satellite (ou l'inverse avec un signe cohérent), mais l'exemple numérique pose $u_i = (x_0 - s_i)/R$, ce qui correspond au vecteur satellite-vers-récepteur. Avec cette définition, la matrice H proposée est correcte pour $u_i=(s_i-x_0)/R$ mais fausse pour la formule écrite. De plus, les valeurs numériques des résidus sont incohérentes avec la géométrie décrite : pour un récepteur en (1,0,0) km et X0 en (0,0,0), la distance au premier satellite est d'environ 20 199,73 km, soit un résidu proche de +0,27 km (et non -0,277). Enfin, l'insertion d'un bloc aussi dense et technique juste après une phrase de transition philosophique (« Ce qui ne varie pas... ») brise le rythme narratif du chapitre et contrevient à la règle de ne pas bouleverser le livre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

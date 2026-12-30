@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Bilan de pertes simplifié pour une maison de 100 m²",
+   "corrige": "**Question 1 : Calculer la conductance de transmission $H_{\\text{tr}}$**\n\nLa conductance de transmission regroupe les pertes par les parois opaques, les vitrages et les ponts thermiques. La formule issue du chapitre est :\n$$H_{\\text{tr}} = \\sum U_i A_i + \\sum \\psi_j L_j$$\n\nCalculons d'abord la somme des produits $U \\times A$ pour chaque paroi :\n- Murs opaques : $85 \\times 0{,}25 = 21{,}25 \\text{ W/K}$\n- Vitrages : $15 \\times 1{,}30 = 19{,}50 \\text{ W/K}$\n- Toiture : $100 \\times 0{,}20 = 20{,}00 \\text{ W/K}$\n- Plancher bas : $100 \\times 0{,}25 = 25{,}00 \\text{ W/K}$\n\nLa somme des conductances surfaciques est donc : $21{,}25 + 19{,}50 + 20{,}00 + 25{,}00 = 85{,}75 \\text{ W/K}$.\n\nOn y ajoute la conductance des ponts thermiques ($\\sum \\psi L = 8 \\text{ W/K}$) :\n$$H_{\\text{tr}} = 85{,}75 + 8 = 93{,}75 \\text{ W/K}$$\n\n---\n\n**Question 2 : Calculer la conductance d'air $H_{\\text{air}}$**\n\nLe chapitre donne l'approximation pour le renouvellement d'air (avec $Q_v$ en m³/h) :\n$$H_{\\text{air}} \\approx 0{,}33 \\times Q_v$$\n$$H_{\\text{air}} = 0{,}33 \\times 100 = 33 \\text{ W/K}$$\n\n---\n\n**Question 3 : En déduire la conductance totale $H$**\n\nLa conductance globale du bâtiment est la somme de la conductance de transmission et de la conductance d'air :\n$$H = H_{\\text{tr}} + H_{\\text{air}} = 93{,}75 + 33 = 126{,}75 \\text{ W/K}$$\n\n---\n\n**Question 4 : Puissance de perte à $\\Delta T = 20 \\text{ K}$**\n\nLa puissance perdue (le flux thermique sortant) s'obtient en multipliant la conductance totale par l'écart de température :\n$$\\Phi = H \\times \\Delta T = 126{,}75 \\times 20 = 2535 \\text{ W}$$\nCela représente une perte de **2,535 kW** qu'il faut compenser par le chauffage pour maintenir la température intérieure.\n\n---\n\n**Question 5 : Énergie brute sur la période**\n\nL'énergie perdue s'obtient en intégrant la puissance sur le temps. Avec des degrés-heures $D$, la formule est $E = H \\times D$ :\n$$E = 126{,}75 \\times 50\\,000 = 6\\,337\\,500 \\text{ Wh}$$\nSoit une énergie brute de **6337,5 kWh** sur la période considérée.\n\n---\n\n**Question 6 : Nouveau scénario avec récupération de chaleur**\n\nLe chapitre précise qu'un échangeur ne supprime pas le renouvellement, mais en réduit le coût net. Le débit d'air total se divise ici en deux flux aux coûts thermiques différents :\n1. **Les infiltrations** (40 m³/h) : l'air entre directement à la température extérieure. Son coût thermique est plein : $0{,}33 \\times 40$.\n2. **La ventilation soufflante** (80 m³/h) : la chaleur est récupérée à 60 %. L'air entrant est donc préchauffé et il ne reste que 40 % de l'écart de température à compenser par le système de chauffage. Son coût thermique est : $0{,}33 \\times 80 \\times (1 - 0{,}60)$.\n\nLa nouvelle conductance d'air est :\n$$H_{\\text{air, new}} = (0{,}33 \\times 40) + (0{,}33 \\times 80 \\times 0{,}40)$$\n$$H_{\\text{air, new}} = 13{,}2 + 10{,}56 = 23{,}76 \\text{ W/K}$$\n\nLa nouvelle conductance totale devient :\n$$H_{\\text{new}} = H_{\\text{tr}} + H_{\\text{air, new}} = 93{,}75 + 23{,}76 = 117{,}51 \\text{ W/K}$$\n\n**Nouvelles pertes :**\n- Puissance : $\\Phi_{\\text{new}} = 117{,}51 \\times 20 = 2350{,}2 \\text{ W}$ (soit 2,35 kW).\n- Énergie : $E_{\\text{new}} = 117{,}51 \\times 50\\,000 = 5\\,875\\,500 \\text{ Wh}$, soit **5875,5 kWh**.\n\n*Conclusion :* Le traitement de l'étanchéité à l'air et l'ajout d'un échangeur permettent d'économiser 462 kWh sur la période, soit une baisse d'environ 7 % des déperditions totales, uniquement sur le poste air.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "85*0.25+15*1.3+100*0.2+100*0.25",
+     "valeur": "85.75",
+     "ok": true,
+     "calcule": "85.75"
+    },
+    {
+     "expression": "85.75+8+0.33*100",
+     "valeur": "126.75",
+     "ok": true,
+     "calcule": "126.75"
+    },
+    {
+     "expression": "126.75*50000",
+     "valeur": "6337500",
+     "ok": true,
+     "calcule": "6.3375e+06"
+    },
+    {
+     "expression": "0.33*40+0.33*80*0.4",
+     "valeur": "23.76",
+     "ok": true,
+     "calcule": "23.76"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Repérer un pont thermique sur une coupe de paroi schématique",
+   "corrige": "**Question 1 — Tracé mental des lignes de flux**\n\nLes lignes de flux thermiques (qui vont du chaud vers le froid, donc de l'intérieur vers l'extérieur en hiver) se concentrent et convergent vers la zone où la résistance thermique est la plus faible. Ici, elles se resserrent au niveau de la **dalle en béton** qui traverse la paroi. Le béton étant beaucoup plus conducteur que l'isolant, il offre un « chemin préférentiel » : la chaleur s'y engouffre comme de l'eau trouvant une brèche dans une digue.\n\n**Question 2 — Élément interrompant la continuité**\n\nC'est la **dalle en béton** du plancher intermédiaire. Elle s'insère physiquement dans l'épaisseur du mur et coupe la couche d'isolant, créant une discontinuité géométrique et matérielle dans l'enveloppe isolante.\n\n**Question 3 — Limites du modèle $U A \\Delta T$**\n\nLe modèle $U A \\Delta T$ repose sur l'hypothèse d'un flux **unidimensionnel**, c'est-à-dire perpendiculaire aux couches planes et parallèles de la paroi. À la jonction mur/plancher, la géométrie devient bidimensionnelle (voire tridimensionnelle) : les lignes de flux se courbent pour contourner l'isolant et rejoindre la dalle. Les isothermes ne sont plus planes. Le modèle 1D sous-estimerait donc la perte réelle, c'est pourquoi on doit lui ajouter un terme correctif linéique $\\psi L \\Delta T$.\n\n**Question 4 — Calcul de la conductance et de la perte**\n\n- **Conductance supplémentaire du pont thermique :**\n  $$H_{\\text{pont}} = \\psi \\times L = 0{,}25 \\times 12 = 3 \\text{ W/K}$$\n\n- **Perte thermique pour $\\Delta T = 20$ K :**\n  $$\\Phi_{\\text{pont}} = H_{\\text{pont}} \\times \\Delta T = 3 \\times 20 = 60 \\text{ W}$$\n\n- **Ordre de grandeur et comparaison :**\n  Une perte de 60 W correspond à la puissance dissipée par une ancienne ampoule à incandescence classique. C'est aussi l'équivalent des déperditions d'environ **15 m² d'un mur bien isolé** (pour un mur avec $U \\approx 0{,}20$ W/m²·K, on a $U \\times A = 0{,}20 \\times 15 = 3$ W/K). L'erreur fréquente serait de croire que 60 W ne représentent qu'un petit mètre carré de paroi : en réalité, ce pont thermique localisé équivaut à une très grande surface de mur ordinaire. Le pont n'est donc pas un détail négligeable.\n\n**Question 5 — Modifications de détail pour traiter le pont**\n\nL'objectif est d'augmenter la résistance locale sans toucher à la structure porteuse. Deux solutions classiques :\n\n1. **Pose d'un rupteur de pont thermique** : il s'agit d'un boîtier structurel isolant placé en about de dalle, entre le mur et le plancher. Il assure la transmission des efforts mécaniques (reprise des charges) tout en intercalant une forte résistance thermique sur le chemin du flux.\n2. **Enveloppement par l'isolation (ex. Isolation Thermique par l'Extérieur - ITE)** : au lieu d'arrêter l'isolant au niveau de la dalle, on fait passer la couche d'isolant *devant* la tranche de la dalle (en façade). L'isolant « enveloppe » ainsi la dalle et rétablit la continuité de la barrière thermique. (En isolation par l'intérieur, on peut aussi désolidariser thermiquement la dalle avec une chape isolante ou un doublage de plafond/plancher).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.25*12",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "3*20",
+     "valeur": "60",
+     "ok": true,
+     "calcule": "60"
+    },
+    {
+     "expression": "0.20*15",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "0.20*15*20",
+     "valeur": "60",
+     "ok": true,
+     "calcule": "60"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Isolation, étanchéité à l'air, ventilation",
+   "corrige": "**Nature de l'exercice :** Exercice de rédaction et de synthèse conceptuelle.\n\n**Critères d'une bonne réponse :**\n- Chaque définition doit tenir en une phrase claire et distincte.\n- **Isolation** : doit faire référence à la *résistance thermique*, aux *matériaux/parois* et au *ralentissement du flux de chaleur* (conduction/rayonnement).\n- **Étanchéité** : doit faire référence à la *maîtrise des fuites*, aux *infiltrations non choisies* et aux *défauts de l'enveloppe*.\n- **Ventilation** : doit faire référence au *renouvellement volontaire*, à la *qualité de l'air (hygiène)* et au *débit choisi*.\n- L'étudiant doit montrer qu'il a compris que l'étanchéité et la ventilation sont deux facettes du même poste (le renouvellement d'air), l'une subie, l'autre choisie.\n\n**Exemple de réponse modèle :**\n\n1. **L'isolation thermique** : C'est l'ensemble des matériaux et des techniques qui ajoutent une résistance thermique à l'enveloppe du bâtiment pour ralentir le flux de chaleur à travers les parois opaques et les vitrages.\n\n2. **L'étanchéité à l'air** : C'est le traitement des discontinuités, des fissures et des jonctions de l'enveloppe visant à supprimer les infiltrations d'air parasites et non maîtrisées.\n\n3. **La ventilation** : C'est le système qui assure de manière délibérée et dimensionnée le renouvellement de l'air intérieur pour évacuer les polluants et garantir la qualité de l'air, idéalement en récupérant la chaleur de l'air extrait.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

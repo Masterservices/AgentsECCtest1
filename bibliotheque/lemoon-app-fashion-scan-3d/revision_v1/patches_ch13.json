@@ -1,0 +1,41 @@
+{
+ "retouches": [
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Ces chiffres sont des hypothèses de travail, pas des promesses. Ils doivent être confirmés par des bancs d’essai sur les appareils cibles. Ce qui compte, c’est leur structure : chaque LOD a un budget, un usage, une erreur acceptable et une règle de transition.",
+   "texte": "Ces chiffres sont des ordres de grandeur indicatifs et des hypothèses de travail, et non des résultats mesurés ni des standards établis. Ils doivent être confirmés par des bancs d’essai sur les appareils cibles. Ce qui compte, c’est leur structure, qui relève d'un choix propre à Lemoon : chaque LOD a un budget, un usage, une erreur acceptable et une règle de transition.",
+   "justification": "R1.2 et R16.11 : Requalification explicite des budgets polygonaux en ordres de grandeur indicatifs et hypothèses de travail (non mesurés), et marquage du statut de la structure (choix propre à Lemoon)."
+  },
+  {
+   "id": "R16.11",
+   "type": "remplacer",
+   "ancre": "```text\nRègle de résidence:\n1. Toujours garder la vignette image du feed.\n2. Garder le LOD actif et un seul LOD de transition.\n3. Libérer les mips de niveau supérieur avant de changer de LOD.\n4. Annuler les requêtes en vol à la fermeture du viewer.\n5. Conserver le manifest 60 s pour un retour arrière rapide.\n```",
+   "texte": "```text\nRègle de résidence:\n1. Toujours garder la vignette image du feed. [Choix propre à Lemoon]\n2. Garder le LOD actif et un seul LOD de transition. [Standard établi]\n3. Libérer les mips de niveau supérieur avant de changer de LOD. [Standard établi]\n4. Annuler les requêtes en vol à la fermeture du viewer. [Standard établi]\n5. Conserver le manifest 60 s pour un retour arrière rapide. [Hypothèse de travail]\n```",
+   "justification": "R16.11 : Marquage explicite du statut de chaque affirmation technique dans la liste de décision (standard établi, choix propre à Lemoon, hypothèse de travail)."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Un budget de draw calls indicatif peut être suivi dans la télémétrie : par exemple moins de 25 appels sur `LOD1`, moins de 12 sur `LOD2`. Ces valeurservent de signaux d’alerte, pas de fins en soi.",
+   "texte": "Un budget de draw calls indicatif, fondé sur des ordres de grandeur indicatifs et non sur des résultats mesurés, peut être suivi dans la télémétrie : par exemple moins de 25 appels sur `LOD1`, moins de 12 sur `LOD2`. Ces valeurs servent de signaux d’alerte (hypothèse de travail), pas de fins en soi.",
+   "justification": "R1.2 et R16.11 : Requalification des seuils de draw calls en ordres de grandeur indicatifs et hypothèses de travail, tout en corrigeant la coquille 'valeurservent'."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Je définis aussi des règles d’échec._par exemple : plus de 2 % de frames au-dessus de 33 ms sur un palier A, ou un pic mémoire dépassant le budget de 20 %, déclenchent une révision avant publication.",
+   "texte": "Je définis aussi des règles d’échec, qui sont des hypothèses de travail et non des résultats mesurés : par exemple, plus de 2 % de frames au-dessus de 33 ms sur un palier A, ou un pic mémoire dépassant le budget de 20 %, déclenchent une révision avant publication.",
+   "justification": "R1.2 : Requalification des seuils d'échec en hypothèses de travail (et non résultats mesurés), avec correction de la coquille '_par'."
+  },
+  {
+   "id": "R16.11",
+   "type": "remplacer",
+   "ancre": "- FPS cible : 60 fps sur le palier A, 30 fps sur les paliers B et C ; le p95 doit rester sous le budget de frame retenu.\n- Mémoire GPU texture : 160 Mo sur le palier A, 96 Mo sur B, 64 Mo sur C, avec dégradation automatique avant dépassement.\n- Téléchargement initial : entre 0,8 Mo et 1,5 Mo selon le palier, avant première rotation interactive.\n- Téléchargement complet : entre 2,5 Mo et 6,0 Mo selon le palier et la qualité du catalogue.\n- Réseau mesuré : pas de chargement 3D complet sans accord ou geste explicite ; fallback image par défaut.\n- Catalogue éligible : seuls les articles ayant passé le banc d’essai sont marqués `viewer_ready` dans le catalogue.",
+   "texte": "- FPS cible (hypothèse de travail) : 60 fps sur le palier A, 30 fps sur les paliers B et C ; le p95 doit rester sous le budget de frame retenu.\n- Mémoire GPU texture (hypothèse de travail) : 160 Mo sur le palier A, 96 Mo sur B, 64 Mo sur C, avec dégradation automatique avant dépassement.\n- Téléchargement initial (ordre de grandeur indicatif) : entre 0,8 Mo et 1,5 Mo selon le palier, avant première rotation interactive.\n- Téléchargement complet (ordre de grandeur indicatif) : entre 2,5 Mo et 6,0 Mo selon le palier et la qualité du catalogue.\n- Réseau mesuré (choix propre à Lemoon) : pas de chargement 3D complet sans accord ou geste explicite ; fallback image par défaut.\n- Catalogue éligible (choix propre à Lemoon) : seuls les articles ayant passé le banc d’essai sont marqués `viewer_ready` dans le catalogue.",
+   "justification": "R16.11 et R1.2 : Marquage explicite du statut de chaque affirmation du tableau de décision humaine (hypothèse de travail, ordre de grandeur indicatif, choix propre à Lemoon)."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

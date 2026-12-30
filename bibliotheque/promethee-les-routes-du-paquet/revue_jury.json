@@ -1,0 +1,144 @@
+{
+ "slug": "promethee-les-routes-du-paquet",
+ "titre": "Le Paquet n'a pas de carte",
+ "edition": "Prométhée",
+ "note_jury": 15.5,
+ "verdicts": {
+  "publier": 0,
+  "reviser": 5,
+  "ecarter": 0
+ },
+ "criteres": {
+  "attrait": 14.2,
+  "ecriture": 16.4,
+  "fiabilite": 17.0,
+  "valeur": 15.4,
+  "originalite": 14.2,
+  "revision": 15.6
+ },
+ "jures": 5,
+ "avis": {
+  "Vérificateur des faits": {
+   "attrait": 16,
+   "ecriture": 16,
+   "fiabilite": 17,
+   "valeur": 16,
+   "originalite": 15,
+   "revision": 16,
+   "verdict": "reviser",
+   "forces": "Un propos limpide et concret, servi par une écriture vivante et une vraie culture des classiques du réseau.",
+   "faiblesses": "Quelques imprécisions techniques (compteurs d'interface, rendement d'un ACK), une bibliographie datée avec une notice Perlman mal datée, et des formules absolues sur le DNS.",
+   "score": 16.1
+  },
+  "Critique": {
+   "attrait": 14,
+   "ecriture": 17,
+   "fiabilite": 16,
+   "valeur": 16,
+   "originalite": 14,
+   "revision": 15,
+   "verdict": "reviser",
+   "forces": "Démonstration claire et rigoureuse du chemin emergent, avec des calculs de surcharge et de rendement exacts et une didactique qui rend accessible un sujet technique.",
+   "faiblesses": "Bibliographie entièrement antérieure à 2002 malgré des sujets contemporains (TLS, équilibre de charge), citation de Padhye 1998 absente des références, et ton parfois plus orné dans les chapitres tardifs que la sobriété des débuts.",
+   "score": 15.3
+  },
+  "Pédagogue": {
+   "attrait": 15,
+   "ecriture": 17,
+   "fiabilite": 18,
+   "valeur": 17,
+   "originalite": 14,
+   "revision": 16,
+   "verdict": "reviser",
+   "forces": "L'intuition centrale — le paquet n'a pas de carte — et la distinction en trois niveaux (capacité, débit utile, ressenti) rendent enfin tangibles pour un lecteur non spécialiste des notions habituellement opaques comme la latence ou les tests de vitesse.",
+   "faiblesses": "La densité technique des calculs d'octets et de formules (Padhye, rendement TCP) risque de perdre le grand public, et la bibliographie s'arrête à 2001 alors que le sujet évolue vite.",
+   "score": 16.25
+  },
+  "Éditeur grand public": {
+   "attrait": 14,
+   "ecriture": 16,
+   "fiabilite": 17,
+   "valeur": 15,
+   "originalite": 14,
+   "revision": 16,
+   "verdict": "reviser",
+   "forces": "L'angle d'ouverture est excellent et tenu — aucun acteur ne connaît l'itinéraire, le paquet n'a pas de carte — et la précision technique est vérifiable jusque dans les chiffres d'encapsulation Ethernet et la formule de Padhye.",
+   "faiblesses": "La densité technique (tables de niveaux de mesure, formules en LaTeX, chapitre 13) dépasse ce que le lecteur grand public enjolive, et une bibliographie entièrement anglo-saxonne datant de 1975-2001 laisse penser que l'état de l'art récent (RFC récentes, CDN, QUIC) n'est pas traité.",
+   "score": 15.35
+  },
+  "Directeur commercial": {
+   "attrait": 12,
+   "ecriture": 16,
+   "fiabilite": 17,
+   "valeur": 13,
+   "originalite": 14,
+   "revision": 15,
+   "verdict": "reviser",
+   "forces": "Écriture claire et pédagogique autour d'une métaphore forte (le paquet sans carte), avec une précision technique solide et des tableaux qui démystifient les malentendus quotidiens sur le débit.",
+   "faiblesses": "Public visé encore trop technique pour le grand public et bibliographie figée avant 2001, ce qui limite l'utilité pratique perçue et la fraîcheur du propos.",
+   "score": 14.4
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Corriger la notice Perlman (titre de 1999 daté 1992) et compléter la bibliographie (Padhye 1998, sources récentes)."
+  },
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Rectifier les passages sur les compteurs d'interface (préambules/IFG) et le rendement d'un ACK."
+  },
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Nuancer les affirmations absolues sur le DNS et corriger « Un retransmission »."
+  },
+  {
+   "juré": "Critique",
+   "texte": "Actualiser la bibliographie (RFC récentes, sources post-2001) et y intégrer Padhye 1998"
+  },
+  {
+   "juré": "Critique",
+   "texte": "Harmoniser le registre stylistique entre chapitres sobres et chapitres métaphoriques"
+  },
+  {
+   "juré": "Critique",
+   "texte": "Relire les transitions et vérifier les renvois internes entre parties"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Compléter la bibliographie avec des références post-2001 (HTTP/3, QUIC, CDN contemporains)"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Enrichir les digressions chiffrées d'encadrés pédagogiques pour le lecteur non spécialiste"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Harmoniser le style plus fleuri des chapitres finaux avec la voix directe de l'introduction"
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Moderniser et alléger la bibliographie : ajouter des références récentes et des sources primaires (RFC, mesures publiques type RIPE Atlas), et expliciter les quelques 25 ans sans ouvrage."
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Harmoniser la voix : le chapitre 20 empile les métaphores littéraires (masque, concierge, forges) là où l'introduction et le chapitre 13 restent plus nets ; réduire ces images et alléger les passages les plus denses pour le lecteur non spécialiste."
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Faciliter l'accès grand public : renvoyer les formules et les détails d'encapsulation en encadrés ou notes, et ajouter des points de repère concrets (exemples chiffrés du quotidien) en ouverture de chaque partie."
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Actualiser la bibliographie avec des sources post-2001 (CDN, QUIC, BGP moderne, cloud)."
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Renforcer les applications pratiques et les repères concrets pour élargir au lecteur non spécialiste."
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Harmoniser le registre narratif entre l'introduction, les chapitres centraux et la fin."
+  }
+ ]
+}

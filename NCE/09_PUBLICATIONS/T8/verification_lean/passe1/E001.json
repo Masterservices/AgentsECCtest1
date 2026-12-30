@@ -1,0 +1,15 @@
+{
+ "id": "E001",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.1 (Invariance des variables libres",
+ "enonce": "*Si $t_1$ et $t_2$ sont $\\alpha$-équivalents, alors $FV(t_1) = FV(t_2)$.*\n*Preuve.* La preuve procède par induction sur la dérivation de l'$\\alpha$-équivalence. Le seul cas non trivial est le renommage sous une abstraction : $(\\lambda x.\\, t) \\equiv_\\alpha (\\lambda y.\\, t[x := y])$, où $y \\notin FV(t)$. Par définition, $FV(\\lambda x.\\, t) = FV(t) \\setminus \\{x\\}$. Pour le terme renommé, $FV(\\lambda y.\\, t[x := y]) = FV(t[x := y]) \\setminus \\{y\\}$. Puisque $y$ est fraîche, le remplacement de $x$ par $y$ dans $t$ retire $x$ de l'ensemble des variables libres et y ajoute $y$. En soustrayant ensuite $\\{y\\}$ par l'abstraction, on retombe exactement sur $FV(t) \\setminus \\{x\\}$. $\\blacksquare$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:32:61: error: Application type mismatch: The argument\n  h\nhas type\n  a ≠ x ∧ (a ∈ s ∨ a ∈ t)\nbut is expected to have type\n  a ∈ s ∨ a ∈ t\nin the application\n  Or.imp (fun h' => ⟨h.left, h'⟩) (fun h' => ⟨h.left, h'⟩) h\nFichier.lean:42:89: error: unsolved goals\ncase mpr\ns : Finset ℕ\nx : ℕ\nh : x ∉ s\na : ℕ\nh' : a ∈ s\n⊢ ¬a = x\nFichier.lean:62:6: error: unsolved goals\ncase pos\nz x : ℕ\nhzx : ¬z = x\n⊢ ∅ = ({z}.erase x).erase z\nFichier.lean:64:8: error: `simp` made no progress\nFichier.lean:72:10: error: No goals to be solved\nFichier.lean:63:14: warning: This simp argument is unused:\n  FV\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:92:34: error: Function expected at\n  h\nbut this term has type\n  y = y\n\nNote: Expected a function because this term is being applied to the argument\n  rfl\nFichier.lean:84:45: error: unsolved goals\nt : Term\nx y : ℕ\nh : y ∉ FV t\nh₁ : (FV (subst_var t x y)).erase y = ((FV t).erase x).erase y\nh₂ : y ∉ (FV t).erase x\nh₃ : y ∉ FV (subst_var t x y)\nh₄ : FV (subst_var t x y) = (FV (subst_var t x y)).erase y\nh₅ : (FV t).erase x = ((FV t).erase x).erase y\n⊢ (((FV t).erase x).erase y).erase y = ((FV t).erase x).erase y\nFichier.lean:111:24: error: unsolved goals\ncase rename\nt₁ t₂ : Term\nx y : ℕ\nt : Term\nhfresh : y ∉ FV t\n⊢ (FV t).erase x = ((FV t).erase x).erase y\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. Formalisation fidèle de l'énoncé du livre."
+}

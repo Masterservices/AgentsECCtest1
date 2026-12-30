@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Coefficient $U$ d'une paroi à partir de couches génériques",
+   "corrige": "## Exercice 1 — Corrigé détaillé\n\n### 1. Résistances de chaque couche et résistance totale\n\nOn applique la formule $R = e/\\lambda$ pour chaque couche matérielle, en convertissant systématiquement les épaisseurs en mètres. Les films de surface sont donnés directement.\n\n| Couche | Épaisseur $e$ (m) | $\\lambda$ (W/(m·K)) | Résistance $R$ (m²·K/W) |\n|---|---|---|---|\n| Film intérieur | — | — | $R_{si} = 0{,}13$ |\n| Revêtement intérieur | $0{,}015$ | $0{,}25$ | $0{,}015/0{,}25 = 0{,}060$ |\n| Isolant | $0{,}16$ | $0{,}038$ | $0{,}16/0{,}038 \\approx 4{,}211$ |\n| Bloc | $0{,}20$ | $0{,}40$ | $0{,}20/0{,}40 = 0{,}500$ |\n| Film extérieur | — | — | $R_{se} = 0{,}04$ |\n\n**Résistance totale** (couches en série, on additionne) :\n\n$$R_\\text{tot} = 0{,}13 + 0{,}060 + 4{,}211 + 0{,}500 + 0{,}04 = 4{,}941\\ \\text{m²·K/W}$$\n\n> **Remarque pédagogique.** L'isolant contribue à $4{,}211/4{,}941 \\approx 85\\ \\%$ de la résistance totale. C'est cohérent avec la règle du chapitre : *les couches les plus résistantes dominent le résultat*.\n\n---\n\n### 2. Coefficient $U$\n\nPar définition, $U = 1/R_\\text{tot}$ :\n\n$$U = \\frac{1}{4{,}941} \\approx 0{,}202\\ \\text{W/(m²·K)}$$\n\n---\n\n### 3. Flux à travers 80 m² pour $\\Delta T = 18$ K\n\nOn applique $\\dot Q = U\\,A\\,\\Delta T$ :\n\n$$\\dot Q = 0{,}202 \\times 80 \\times 18 \\approx 291\\ \\text{W}$$\n\n**Résultat :** $\\dot Q \\approx 290\\ \\text{W}$ (ordre de grandeur : quelques centaines de watts, cohérent pour une paroi bien isolée de taille moyenne).\n\n---\n\n### 4. Calcul sans l'isolant et commentaire\n\nSans isolant, on retire la couche $R = 4{,}211$ :\n\n$$R_\\text{tot,sans} = 0{,}13 + 0{,}060 + 0{,}500 + 0{,}04 = 0{,}730\\ \\text{m²·K/W}$$\n\n$$U_\\text{sans} = \\frac{1}{0{,}730} \\approx 1{,}370\\ \\text{W/(m²·K)}$$\n\n$$\\dot Q_\\text{sans} = 1{,}370 \\times 80 \\times 18 \\approx 1\\,973\\ \\text{W}$$\n\n**Commentaire.** L'ajout de 16 cm d'isolant fait passer le flux de ~1 970 W à ~290 W, soit une réduction d'environ **85 %**, proportionnelle à la part de l'isolant dans la résistance totale. L'isolant n'a pas *supprimé* le flux (il en subsiste 290 W), il l'a *ralenti* d'un facteur ~7. C'est exactement la thèse du chapitre : « l'isolation achète du temps à la chaleur, elle ne la supprime pas ».",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.16/0.038",
+     "valeur": "4.211",
+     "ok": true,
+     "calcule": "4.21053"
+    },
+    {
+     "expression": "0.13+0.015/0.25+0.16/0.038+0.20/0.40+0.04",
+     "valeur": "4.941",
+     "ok": true,
+     "calcule": "4.94053"
+    },
+    {
+     "expression": "1/4.941*80*18",
+     "valeur": "291",
+     "ok": true,
+     "calcule": "291.439"
+    },
+    {
+     "expression": "1/(0.13+0.015/0.25+0.20/0.40+0.04)*80*18",
+     "valeur": "1973",
+     "ok": true,
+     "calcule": "1972.6"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Comparer 10, 20 et 30 cm en gain relatif",
+   "corrige": "## Exercice 2 — Corrigé détaillé\n\n### 1. Tableau des $U$ et des flux\n\nDonnées : $R_0 = 0{,}20\\ \\text{m²·K/W}$, $\\lambda = 0{,}035\\ \\text{W/(m·K)}$, $A = 120\\ \\text{m²}$, $\\Delta T = 20\\ \\text{K}$.\n\nPour chaque épaisseur, $R_\\text{tot} = R_0 + e/\\lambda$, puis $U = 1/R_\\text{tot}$ et $\\dot Q = U\\,A\\,\\Delta T$.\n\n| $e$ (cm) | $e/\\lambda$ (m²·K/W) | $R_\\text{tot}$ (m²·K/W) | $U$ (W/(m²·K)) | $\\dot Q$ (W) |\n|---|---|---|---|---|\n| 0 | 0 | $0{,}20$ | $5{,}000$ | $12\\,000$ |\n| 10 | $2{,}857$ | $3{,}057$ | $0{,}327$ | $785$ |\n| 20 | $5{,}714$ | $5{,}914$ | $0{,}169$ | $406$ |\n| 30 | $8{,}571$ | $8{,}771$ | $0{,}114$ | $274$ |\n\n> **Vérification d'ordre de grandeur.** Sans isolant, $U=5$ est typique d'une paroi très légère (films seuls) : le flux est énorme (~12 kW pour 120 m²). Avec 30 cm, $U \\approx 0{,}11$ correspond à une paroi très performante.\n\n---\n\n### 2. Gains absolus et relatifs par tranche de 10 cm\n\nLe gain absolu est la différence de flux entre deux lignes successives. Le gain relatif est rapporté au flux **avant** l'ajout (c'est-à-dire au flux restant au début du pas).\n\n| Pas | Gain absolu (W) | Gain relatif |\n|---|---|---|\n| 0 → 10 cm | $12\\,000 - 785 = 11\\,215$ | $11\\,215/12\\,000 \\approx 93{,}5\\ \\%$ |\n| 10 → 20 cm | $785 - 406 = 379$ | $379/785 \\approx 48{,}3\\ \\%$ |\n| 20 → 30 cm | $406 - 274 = 132$ | $132/406 \\approx 32{,}5\\ \\%$ |\n\nOn retrouve les ordres de grandeur du tableau du chapitre : le premier pas est spectaculaire, les suivants s'amenuisent.\n\n---\n\n### 3. Pourquoi le gain relatif diminue alors que la physique n'a pas changé\n\nLa loi locale de conduction ($\\lambda$ constant, addition en série des résistances) est **identique** à chaque pas : ajouter 10 cm apporte toujours $\\Delta R = 0{,}10/0{,}035 \\approx 2{,}86\\ \\text{m²·K/W}$, où qu'on les place.\n\nCe qui change, c'est le **point de départ**. Le flux s'écrit $\\dot Q = A\\,\\Delta T / R_\\text{tot}$ : il est inversement proportionnel à $R_\\text{tot}$. Ajouter un $\\Delta R$ constant à un $R_\\text{tot}$ déjà grand modifie peu son inverse ; l'ajouter à un $R_\\text{tot}$ petit le modifie beaucoup. Mathématiquement :\n\n$$\\frac{dU}{de} = -\\frac{1}{\\lambda\\,(R_0+e/\\lambda)^2}$$\n\nLa valeur absolue de la pente décroît comme $1/R_\\text{tot}^2$. C'est une propriété **hyperbolique** de la relation $U=1/R$, pas une défaillance du matériau. En clair : *un flux déjà ralenti est plus difficile à ralentir encore*.\n\n> **Piège à éviter.** Ne pas conclure que « les derniers centimètres ne servent à rien ». Ils réduisent encore le flux, mais chaque watt économisé coûte le même prix en matériau : la question devient économique, pas physique.\n\n---\n\n### 4. Épaisseur à partir de laquelle le gain marginal passe sous 100 W\n\nOn cherche $e$ tel que le gain sur un pas de $\\delta e = 0{,}10\\ \\text{m}$ soit inférieur à 100 W. En approximant le pas fini par la dérivée :\n\n$$\\Delta \\dot Q \\approx \\left|\\frac{d\\dot Q}{de}\\right| \\delta e = \\frac{A\\,\\Delta T}{\\lambda}\\cdot\\frac{\\delta e}{(R_0+e/\\lambda)^2}$$\n\nApplication numérique :\n\n$$\\frac{A\\,\\Delta T}{\\lambda}\\cdot\\delta e = \\frac{120\\times 20}{0{,}035}\\times 0{,}10 \\approx 6\\,857\\ \\text{W·(m²·K/W)²}$$\n\nOn veut $6\\,857/R_\\text{tot}^2 < 100$, soit $R_\\text{tot}^2 > 68{,}6$, donc $R_\\text{tot} \\gtrsim 8{,}3\\ \\text{m²·K/W}$.\n\nOr $R_\\text{tot} = 0{,}20 + e/0{,}035$, d'où :\n\n$$e \\gtrsim (8{,}3 - 0{,}20)\\times 0{,}035 \\approx 0{,}28\\ \\text{m}$$\n\n**Ordre de grandeur :** autour de **30 cm** d'isolant, le gain marginal d'une tranche supplémentaire de 10 cm passe sous la barre des 100 W pour cette paroi.\n\n**Vérification par le tableau** : entre 20 et 30 cm, le gain vaut 132 W (> 100) ; entre 30 et 40 cm (calculable : $R=11{,}63$, $U=0{,}086$, $\\dot Q=206$ W), le gain vaut $274-206=68$ W (< 100). Le basculement a donc bien lieu **entre 20 et 30 cm**, et notre estimation de ~28 cm est cohérente.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.10/0.035",
+     "valeur": "2.857",
+     "ok": true,
+     "calcule": "2.85714"
+    },
+    {
+     "expression": "1/(0.20+0.20/0.035)*120*20",
+     "valeur": "406",
+     "ok": true,
+     "calcule": "405.797"
+    },
+    {
+     "expression": "11215/12000*100",
+     "valeur": "93.5",
+     "ok": true,
+     "calcule": "93.4583"
+    },
+    {
+     "expression": "120*20/0.035*0.10",
+     "valeur": "6857",
+     "ok": true,
+     "calcule": "6857.14"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Pourquoi « plus épais » ne veut pas dire « plus confortable ».",
+   "corrige": "### Corrigé détaillé de l'Exercice 3\n\n**Données et rappels du chapitre :**\n- Température intérieure $T_i = 20$ °C, extérieure $T_e = 0$ °C, soit $\\Delta T = 20$ K.\n- Résistance superficielle intérieure $R_{si} = 0{,}13$ m²·K/W.\n- Formule de la température de surface intérieure : $T_{si} = T_i - \\frac{R_{si}}{R_\\text{tot}}\\,\\Delta T$.\n- Le chapitre précise qu'à 20 °C, un point de rosée de 12 °C correspond à une humidité relative (HR) d'environ 60 %.\n\n---\n\n#### 1. Température de surface intérieure dans le cas A\nLa paroi est homogène avec une résistance totale $R_\\text{tot} = 6{,}0$ m²·K/W.\nOn applique la formule :\n$$T_{si, A} = 20 - \\frac{0{,}13}{6{,}0} \\times 20$$\n$$T_{si, A} = 20 - 0{,}433 = 19{,}57 \\text{ °C}$$\n**Résultat :** La température de surface intérieure est de **19,57 °C**.\n\n#### 2. Température de surface au droit du linteau (cas B)\nAu droit du pont thermique, la résistance locale totale (incluant le film superficiel) chute à $R_\\text{loc} = 0{,}8$ m²·K/W.\n$$T_{si, B} = 20 - \\frac{0{,}13}{0{,}8} \\times 20$$\n$$T_{si, B} = 20 - 3{,}25 = 16{,}75 \\text{ °C}$$\n**Résultat :** La température de surface locale est de **16,75 °C**.\n\n*Remarque sur le flux supplémentaire :* Le pont thermique linéique génère une perte additionnelle par rapport à la paroi courante. Avec $\\psi_\\text{local} = 0{,}25$ W/(m·K) et $L = 1{,}2$ m, le surplus de flux est $\\dot{Q}_\\psi = \\psi \\times L \\times \\Delta T = 0{,}25 \\times 1{,}2 \\times 20 = 6$ W.\n\n#### 3. Comparaison avec un point de rosée intérieur estimé à 12 °C\nÀ 20 °C, un point de rosée de 12 °C correspond à une hygrométrie de **60 %** (et non 50 % qui donnerait 9,3 °C).\n- **Cas A :** $T_{si, A} = 19{,}57$ °C > 12 °C. Aucun risque de condensation.\n- **Cas B :** $T_{si, B} = 16{,}75$ °C > 12 °C. Il n'y a **pas de condensation** non plus à 60 % HR.\n\n**Nuance importante sur les seuils :** Pour qu'il y ait condensation au droit du linteau, il faudrait que le point de rosée atteigne 16,75 °C. À 70 % HR, le point de rosée n'est que d'environ 14,3 °C, ce qui reste inférieur à la température de surface. Il faudrait en réalité une humidité relative intérieure d'**au moins 80 %** pour atteindre un point de rosée de 16,75 °C et observer de la condensation. Le risque n'est donc pas immédiat dans des conditions standards, mais la surface froide (16,75 °C) reste une zone de vulnérabilité et d'inconfort. Comme le souligne le chapitre, le problème n'est pas tant que l'air de la pièce est trop humide, mais que la surface locale est trop froide.\n\n#### 4. Limites de l'épaisseur et actions plus efficaces\n**Pourquoi ajouter 10 cm d'isolant n'améliore presque pas le confort :**\nSi l'on ajoute 10 cm d'isolant sur la paroi courante (en prenant $\\lambda = 0{,}040$ W/(m·K), valeur de référence du chapitre), la résistance augmente de $\\Delta R = 0{,}10 / 0{,}040 = 2{,}5$ m²·K/W.\nLa nouvelle résistance totale devient $R_\\text{tot} = 6{,}0 + 2{,}5 = 8{,}5$ m²·K/W.\nLa nouvelle température de surface est $T_{si, A}' = 20 - \\frac{0{,}13}{8{,}5} \\times 20 \\approx 19{,}69$ °C.\nLe gain n'est que de **0,12 K**. La température de surface sature très vite : elle est déjà proche de la température de l'air, et l'épaisseur supplémentaire n'apporte presque plus rien en termes de confort de paroi.\nSurtout, cet ajout n'a **aucun effet sur le linteau** si celui-ci traverse l'isolant ou constitue un pont thermique structurel non corrigé : $R_\\text{loc}$ reste à 0,8 m²·K/W et $T_{si, B}$ stagne à 16,75 °C. Le froid local, les courants de convection et l'inconfort persistent.\n\n**Deux actions plus efficaces :**\n1. **Traiter le pont thermique directement (continuité)** : Envelopper le linteau par l'extérieur (isolation par l'extérieur) ou utiliser un rupteur de pont thermique pour augmenter $R_\\text{loc}$ et le rapprocher de la résistance de la paroi courante.\n2. **Soigner la géométrie de la jonction** : Prolonger l'isolant dans l'épaisseur de la baie (retour d'isolant) pour réduire le coefficient linéique $\\psi_\\text{local}$, car c'est la continuité de l'enveloppe qui dicte la température de surface minimale et les pertes réelles.",
+   "valide": false,
+   "erreurs": "Calculs principaux exacts (19,57 °C ; 16,75 °C ; 6 W ; 19,69 °C), raisonnement sur la saturation du confort et actions proposées cohérents avec le chapitre (continuité, rendements décroissants). Erreurs : (1) attributions inventées au chapitre — l'extrait fourni ne mentionne ni point de rosée ni humidité relative (les conversions psychrométriques 60 %/70 %/80 % sont numériquement correctes mais ne sont pas « précisées » ni « soulignées » par le chapitre) ; (2) gain annoncé 0,12 K alors que 2,6/6 − 2,6/8,5 = 0,1274 K ≈ 0,13 K ; (3) seuil exact pour T_rosée = 16,75 °C : HR ≈ 81,6 % (à 80 %, T_rosée ≈ 16,44 °C < 16,75 °C) — « au moins 80 % » est donc une sous-estimation légère.",
+   "controles": [
+    {
+     "expression": "20-0.13/6*20",
+     "valeur": "19.57",
+     "ok": true,
+     "calcule": "19.5667"
+    },
+    {
+     "expression": "20-0.13/0.8*20",
+     "valeur": "16.75",
+     "ok": true,
+     "calcule": "16.75"
+    },
+    {
+     "expression": "0.25*1.2*20",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "20-0.13/8.5*20",
+     "valeur": "19.69",
+     "ok": true,
+     "calcule": "19.6941"
+    }
+   ]
+  }
+ ]
+}

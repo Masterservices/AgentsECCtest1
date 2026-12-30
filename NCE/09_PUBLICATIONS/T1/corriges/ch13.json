@@ -1,0 +1,123 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Anatomie d'une explosion",
+   "corrige": "**1. Nombre exact de pas bêta pour $M_n z$ (Statut : PROUVÉ)**\n\nD'après le chapitre, la suite de termes $M_n$ est définie par $M_0 = x$ et $M_{n+1} = (\\lambda y. y y) M_n$. Le texte établit que la réduction de $M_n$ en son terme résultant $M'_n$ (où $x$ apparaît $2^n$ fois) prend exactement $n$ pas bêta. \n\nLorsque l'on applique $M_n$ à une variable libre $z$, on obtient le terme $M_n z$. La réduction de ce terme consiste d'abord à réduire $M_n$ en $M'_n$, ce qui prend $n$ pas. Le terme résultant est $M'_n z$. Puisque $M'_n$ est un arbre complet d'applications de la variable $x$ (par exemple, $(x x) (x x)$ pour $n=2$), la tête de l'application est une variable. Il n'y a donc plus de redex bêta (ni en tête, ni dans les arguments, puisque $z$ et $x$ sont des variables). Le terme $M'_n z$ est sous forme normale.\n\n**Conclusion :** Le nombre exact de pas bêta pour atteindre la forme normale de $M_n z$ est exactement **$n$**.\n\n---\n\n**2. Transitions de la machine de Krivine pour $(\\lambda x. w) (M_n z)$ (Statut : PROUVÉ)**\n\nLa machine de Krivine procède par évaluation faible (de tête) avec des fermetures. Évaluons le terme $T = (\\lambda x. w) (M_n z)$ :\n1. **Transition 1 (Push) :** La machine décompose l'application. Elle empile la fermeture de l'argument $(M_n z, \\emptyset)$ sur la pile et continue l'évaluation avec le terme fonction $\\lambda x. w$.\n2. **Transition 2 (Abstraction) :** La machine rencontre le lambda. Elle dépile le premier argument $(M_n z, \\emptyset)$, lie la variable $x$ à cette fermeture dans l'environnement, et entre dans le corps de la fonction, qui est $w$.\n3. **Transition 3 (Variable / Arrêt) :** Le terme courant est la variable $w$. La machine cherche $w$ dans l'environnement. Comme $w$ est libre (ou une valeur de base), la machine s'arrête et retourne la fermeture correspondante.\n\n**Conclusion :** L'argument $M_n z$ a été encapsulé dans une fermeture (un simple pointeur) et n'a **jamais été parcouru ni évalué**. Le nombre de transitions de la machine est constant (de l'ordre de 3 transitions élémentaires), **strictement indépendant de $n$**.\n\n---\n\n**3. Rapport asymptotique et démarche expérimentale (Statut : EXPÉRIMENTAL)**\n\n*Démarche attendue :* Pour répondre à cette question, il faut implémenter un évaluateur utilisant des graphes de partage (où les sous-termes sont liés par des pointeurs) et un compteur de nœuds mémoire, puis le comparer à un compteur de nœuds sur l'arbre syntaxique déplié (où chaque duplication crée de nouveaux nœuds).\n\n*Valeurs théoriques observables :*\n- **Arbre déplié :** La taille de l'arbre final $M'_n z$ croît exponentiellement, soit $O(2^n)$ nœuds.\n- **Graphe partagé :** Lors de la construction de $M_{n+1} = (\\lambda y. y y) M_n$, le sous-terme $M_n$ n'est pas copié ; les deux occurrences de $y$ pointent vers la même racine de $M_n$. La taille du graphe croît donc linéairement, ajoutant seulement un nœud lambda et un nœud application par étape, soit $O(n)$ nœuds.\n\n**Rapport asymptotique :** Le rapport (taille du graphe partagé) / (taille de l'arbre déplié) est en $O\\left(\\frac{n}{2^n}\\right)$, ce qui tend vers $0$ quand $n \\to \\infty$. L'arbre est exponentiellement plus grand que le graphe.\n\n*Question de synthèse : Ressources payées vs masquées*\n- **Scénario 1 (Pas bêta syntaxiques) :** Le modèle « paye » le temps de calcul abstrait ($n$ pas), mais **masque** le temps réel et le coût de copie (l'explosion de la taille des termes substitués).\n- **Scénario 2 (Machine de Krivine) :** Le modèle « paye » le temps réel d'exécution (constant, grâce à la paresse), mais **masque** la largeur de l'arbre et la mémoire qu'il faudrait allouer si l'argument devait finalement être forcé.\n- **Scénario 3 (Graphe partagé) :** Le modèle « paye » la mémoire de stockage réelle ($O(n)$ nœuds), mais **masque** le temps de calcul qu'il faudrait pour déplier ce graphe et la largeur structurelle de l'arbre sous-jacent ($O(2^n)$).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "5",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "3",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "10/2^10",
+     "valeur": "0.009765625",
+     "ok": true,
+     "calcule": "0.00976562"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Les pièges du modèle naïf",
+   "corrige": "### 1. Définition d'un modèle de coût raisonnable\n\nD'après la section 2 du chapitre, un modèle de coût $C(M)$ pour le lambda-calcul est dit **raisonnable** s'il satisfait une condition de simulation polynomiale dans les deux sens avec la machine de Turing :\n1. **Simulation par Turing :** Il existe une machine de Turing qui simule l'évaluation de $M$ et s'arrête en un temps $T_{TM}(M)$ tel que $T_{TM}(M) \\leq P(C(M))$, où $P$ est un polynôme.\n2. **Simulation de Turing :** Si une machine de Turing calcule une fonction en temps $T$, il existe un terme lambda $M$ encodant ce calcul tel que $C(M) \\leq Q(T)$, où $Q$ est un polynôme.\n\nCette double condition garantit que le modèle de coût appartient à la même classe de complexité fondamentale que les modèles de calcul standards.\n\n---\n\n### 2. Contre-exemple : l'échec de $C_{naïf}$ face à la taille de l'entrée\n\nLe modèle proposé est $C_{naïf}(M) = (\\text{nombre de pas LO}) + (\\text{taille de l'arbre syntaxique final})$.\n\nConstruisons un contre-exemple pour montrer que ce modèle échoue à borner le temps (et l'espace) de la machine de Turing.\nSoit $k \\in \\mathbb{N}$. Construisons un terme $N_k$ de taille explicitement égale à $2^k$ (par exemple, une application gauche-associative de $2^k$ variables, ou toute structure syntaxique de cette taille). \nPosons le terme suivant :\n$$M = (\\lambda x. w) N_k$$\noù $w$ est une variable libre et $x \\notin FV(w)$.\n\n**Analyse de la réduction (stratégie LO) :**\n- Le redex de tête est l'application complète $(\\lambda x. w) N_k$.\n- En **1 seul pas bêta**, la substitution de $N_k$ pour $x$ dans $w$ est triviale (car $x$ n'apparaît pas dans $w$). Le terme $N_k$ est purement et simplement jeté.\n- Le terme final est $w$, dont la taille de l'arbre syntaxique est $1$.\n\n**Calcul du coût naïf :**\n$$C_{naïf}(M) = 1 \\text{ (pas LO)} + 1 \\text{ (taille finale)} = 2$$\nLe coût $C_{naïf}(M)$ est donc une constante stricte, totalement indépendante de $k$.\n\n**Analyse de la Machine de Turing :**\nPour simuler ce calcul, la machine de Turing doit au minimum **lire son entrée** sur le ruban. La description du terme $M$ a une taille initiale de $2^k + O(1)$ symboles. \n- Le temps de calcul de la TM est donc $T_{TM}(M) \\geq \\Omega(2^k)$.\n- L'espace mémoire initial requis sur le ruban est également $\\Omega(2^k)$.\n\n**Conclusion sur la simulation :**\nIl est mathématiquement impossible de trouver un polynôme $P$ tel que $\\Omega(2^k) \\leq P(C_{naïf}(M)) = P(2)$ pour tout $k$. Le modèle $C_{naïf}$ viole donc frontalement la première condition d'un modèle raisonnable (la simulation par Turing).\n\n---\n\n### 3. Pourquoi la taille finale ne capture pas le coût spatial (Mémoire intermédiaire)\n\nLa complexité spatiale d'une machine de Turing ne se mesure pas à la taille de la sortie finale, mais au **pic de mémoire** : le nombre maximal de cases du ruban visitées pendant *toute* l'exécution.\n\nLe modèle $C_{naïf}$ souffre de deux angles morts majeurs concernant l'espace :\n1. **L'entrée elle-même :** Comme démontré ci-dessus, si l'entrée est massive mais immédiatement jetée, la taille finale est microscopique, mais la TM a dû allouer $\\Omega(2^k)$ cases pour la lire.\n2. **Les structures intermédiaires éphémères :** Un calcul peut créer des termes intermédiaires gigantesques (par duplication ou déploiement) qui seront ensuite détruits ou projetés par des combinateurs comme $K_*$. La TM doit allouer l'espace nécessaire pour stocker ces configurations intermédiaires sur son ruban. $C_{naïf}$, en ne regardant que l'état final, est aveugle à ce pic de mémoire et sous-estime drastiquement l'espace de travail réel.\n\n---\n\n### 4. Statut de la discussion\n\n- **CONNU :** Les principes de complexité spatiale (définition du pic de mémoire, distinction entre taille de l'entrée/sortie et espace de travail intermédiaire) sont des résultats classiques et établis de la théorie de la complexité.\n- **OUVERT :** La formalisation stricte de ces bornes spatiales dans le cadre précis des traductions à ressources (comment borner le pic de mémoire d'une machine à environnements avec ramasse-miettes par rapport au lambda-calcul pur, sans que la gestion des pointeurs n'explose l'espace) reste une question ouverte. C'est l'un des objectifs du programme **RTC (Resources, Translations, Calculus)** qui sera détaillé au chapitre 16.",
+   "valide": false,
+   "erreurs": "1) Erreur factuelle dans la construction de N_k : une application gauche-associative de 2^k variables a 2^k nœuds variables + (2^k - 1) nœuds application, soit une taille 2^{k+1}-1, pas 2^k (l'exemple est invalide, même si la clause « ou toute structure syntaxique de cette taille » sauve l'intention). 2) Décalage par rapport à l'énoncé : le contre-exemple concret construit (M = (λx.w) N_k) montre l'échec de C_naïf vis-à-vis du temps et de la lecture de l'entrée (condition 1), pas vis-à-vis de la mémoire intermédiaire d'un calcul qui crée puis détruit des structures massives, qui n'est traité qu'abstraitement en §3.2 sans exemple chiffré. 3) Calculs et définition de la simulation polynomiale par ailleurs exacts et cohérents avec la section 2 du chapitre ; aucun résultat expérimental inventé.",
+   "controles": [
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Résumé de l'invariance",
+   "corrige": "**Exemple de réponse modèle :**\n\nL'invariance de l'ordre gauche-extérieur (Accattoli et Dal Lago 2016) est un résultat **(CONNU)** fondamental, dont la preuve complète dépasse le cadre de cet ouvrage. Elle repose sur l'articulation entre la stratégie LO et le partage utile.\n\nLa **substitution linéaire** consiste à ne remplacer qu'une seule occurrence de variable à la fois, évitant la duplication globale immédiate. Le **partage utile**, lui, est une restriction sémantique plus forte : une substitution n'est effectuée et comptabilisée que si elle contribue directement à la création d'un redex qui sera effectivement réduit plus tard (c'est-à-dire lorsque le terme substitué est exposé en position de fonction).\n\nLa stratégie LO est cruciale car elle impose un ordre séquentiel strict qui évalue toujours le redex le plus externe en premier. Ainsi, lorsqu'on substitue un terme, on sait immédiatement et localement s'il sera exposé (utile) ou s'il restera bloqué sous un lambda ou jeté (inutile), sans avoir à deviner le futur du calcul. Cette décidabilité locale permet de borner les transitions de la machine à environnements par un polynôme du nombre de pas LO, assurant ainsi la simulation polynomiale avec la machine de Turing.\n\n---\n\n**Critères d'une bonne réponse :**\n1. **Distinction conceptuelle :** Avoir clairement séparé la substitution linéaire (mécanisme syntaxique de copie unitaire) du partage utile (critère sémantique de nécessité de la substitution pour créer un redex).\n2. **Rôle de la stratégie LO :** Avoir expliqué que l'ordre gauche-extérieur garantit la décidabilité locale de l'utilité (on ne réduit jamais un argument avant qu'il ne soit nécessaire, ce qui évite les substitutions inutiles).\n3. **Mention des statuts :** Avoir explicitement indiqué que le théorème est **(CONNU)** et que sa preuve intégrale (machines à environnements, dérivées de substitutions) n'est pas reconstructuite dans le présent chapitre.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2016",
+     "valeur": "2016",
+     "ok": true,
+     "calcule": "2016"
+    },
+    {
+     "expression": "300",
+     "valeur": "300",
+     "ok": true,
+     "calcule": "300"
+    },
+    {
+     "expression": "187",
+     "valeur": "<300",
+     "ok": null
+    },
+    {
+     "expression": "2",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Indépendance relative des ressources",
+   "corrige": "**1. Construction du terme $P_n$**\n\nSoit $w$ une variable libre et $A_1, A_2, \\dots, A_n$ une suite de termes quelconques (par exemple, des variables $a_1, \\dots, a_n$). Définissons le terme $P_n$ comme une chaîne d'applications associatives à gauche :\n$$P_n = (\\lambda x. w) A_1 A_2 \\dots A_n$$\nCe qui s'écrit explicitement : $((\\dots((\\lambda x. w) A_1) A_2) \\dots A_n)$.\n\n---\n\n**2. Analyse du nombre de pas bêta (Temps)**\n\nEn stratégie gauche-extérieur (ou évaluation faible de tête), le redex le plus externe est $(\\lambda x. w) A_1$. \n- **Pas 1 :** $(\\lambda x. w) A_1 \\to w$. La variable $x$ n'apparaît pas dans le corps, donc $A_1$ est jeté.\nLe terme résultant est $w A_2 \\dots A_n$. Puisque $w$ est une variable libre, elle est en forme normale de tête. Aucune réduction de tête n'est plus possible.\n**Conclusion :** Le nombre de pas bêta de tête est exactement **$1$** (une constante $C=1$, indépendante de $n$).\n\n---\n\n**3. Analyse de la machine de Krivine (Mémoire)**\n\nSimulons l'évaluation de $P_n$ sur la machine à fermetures :\n1. La machine rencontre une cascade d'applications. Elle descend l'arbre syntaxique en empilant successivement les fermetures des arguments : $(A_n, \\emptyset)$, puis $(A_{n-1}, \\emptyset)$, \\dots, jusqu'à $(A_1, \\emptyset)$.\n2. À ce stade, la pile contient exactement **$n$ fermetures**. C'est le pic de mémoire (profondeur de pile).\n3. La machine évalue ensuite $\\lambda x. w$. Elle dépile $(A_1, \\emptyset)$, lie $x$ dans l'environnement, et entre dans le corps $w$.\n4. $w$ est une variable libre, la machine s'arrête.\n\n**Conclusion :** La mémoire maximale (profondeur de la pile) est au moins **$n$**.\n\n---\n\n**4. Conclusion sur l'indépendance des ressources (Statut : PROUVÉ)**\n\nCet exemple démontre rigoureusement que le « temps » de calcul (mesuré par le nombre de pas bêta, ici $O(1)$) et la « mémoire » (mesurée par la profondeur de la pile ou l'espace de stockage des environnements, ici $O(n)$) sont des **ressources indépendantes** en lambda-calcul. Un terme peut exiger un espace de travail arbitrairement grand pour accumuler des contextes d'évaluation, tout en se résolvant en un nombre de pas de réduction minimal. Cela souligne que l'invariance polynomiale du temps (Accattoli et Dal Lago) ne garantit en rien une invariance de l'espace, justifiant la nécessité d'analyser séparément la complexité spatiale dans le programme RTC.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "10",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "10+2",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "100",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    }
+   ]
+  }
+ ]
+}

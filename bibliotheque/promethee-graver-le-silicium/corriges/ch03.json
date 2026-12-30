@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Deux vitesses de tirage",
+   "corrige": "### a) Uniformité du dopage le long du lingot\n\nL'uniformité du dopage dépend du coefficient de ségrégation effectif $k_{\\text{eff}}$, qui relie la concentration dans le solide à celle du liquide au niveau de l'interface.\n\n- **Tirage lent** : Le système se rapproche de l'équilibre thermodynamique. La couche limite liquide a le temps de s'enrichir en dopants (la plupart ayant un coefficient de ségrégation $k < 1$, comme l'antimoine avec $k \\approx 0,07$). Ainsi, $k_{\\text{eff}}$ tend vers $k$. La concentration dans le solide suit fidèlement la relation de Scheil : $$C_s(g) = k C_0 (1 - g)^{k - 1}$$ où $g$ est la fraction solidifiée. Puisque $k < 1$, l'exposant $(k-1)$ est négatif : la concentration $C_s$ augmente fortement vers la queue du lingot ($g \\to 1$). Le profil axial est très marqué, ce qui nuit à l'uniformité.\n- **Tirage rapide** : L'interface avance vite, la couche limite n'a pas le temps de s'enrichir par diffusion. Le liquide au contact du solide garde une composition proche du bain, donc $k_{\\text{eff}}$ tend vers $1$. Le profil de dopage s'aplatit et devient beaucoup plus uniforme le long de l'axe.\n\n### b) Risques cristallins et chimiques\n\nLa vitesse de tirage $V$ modifie directement le rapport $V/G$ (où $G$ est le gradient thermique axial à l'interface).\n\n- **Tirage rapide** : Le rapport $V/G$ augmente. S'il dépasse la valeur critique (de l'ordre de $0,1$ à $0,15 \\text{ mm}^2/(\\text{min}\\cdot\\text{K})$), le cristal devient sursaturé en lacunes, favorisant la formation de cavités (*voids* ou COP). De plus, la chaleur latente de fusion ($50 \\text{ kJ/mol}$) doit être évacuée ; si $V$ est trop élevée, l'interface se courbe, devient instable, et des défauts étendus (macles, dislocations) apparaissent.\n- **Tirage lent** : Le rapport $V/G$ est faible, ce qui favorise cette fois les atomes interstitiels et leurs amas (boucles de dislocations). Chimiquement, le séjour prolongé à haute température ($1420 \\text{ °C}$) accroît la dissolution de l'oxygène du creuset de quartz et peut provoquer l'évaporation de certains dopants. La productivité s'effondre également.\n\n### c) Effet de la rotation du creuset et du germe\n\nLa rotation (en sens opposés) brasse le bain, ce qui homogénéise la température et amincit la couche limite liquide. En réduisant l'épaisseur de cette couche, on force $k_{\\text{eff}}$ à se rapprocher de $k$ même à des vitesses modérées, accentuant ainsi la ségrégation axiale. Cependant, un brassage trop énergique rend l'écoulement instable (tourbillons), créant des oscillations de température à l'interface. Ces oscillations s'impriment dans le cristal sous forme de stries de croissance (variations microscopiques de dopage).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.1+0.05",
+     "valeur": "0.15",
+     "ok": true,
+     "calcule": "0.15"
+    },
+    {
+     "expression": "50",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "1420",
+     "valeur": "1420",
+     "ok": true,
+     "calcule": "1420"
+    },
+    {
+     "expression": "0.07",
+     "valeur": "0.07",
+     "ok": true,
+     "calcule": "0.07"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Lire un lingot",
+   "corrige": "L'analyse d'un lingot nécessite de le découper en zones thermiques et mécaniques distinctes. Voici les zones où l'on attend le plus de défauts, avec leurs justifications :\n\n1. **Le germe et le début du col** : C'est la zone de transmission des défauts initiaux. Le germe peut contenir des dislocations héritées. Le col (*necking*) est tiré très vite et très fin pour forcer ces dislocations à glisser vers la surface libre et s'y annihiler. Si le col est mal réalisé, les dislocations se propagent dans tout le lingot.\n2. **L'épaule** : Zone de transition où le diamètre passe de quelques millimètres à la taille finale (ex. $300 \\text{ mm}$). Ce changement brutal modifie le champ thermique et le rapport $V/G$. C'est une zone critique pour la génération de nouvelles dislocations dues aux contraintes thermiques.\n3. **Le corps du cylindre** : Bien que le diamètre soit stabilisé, c'est ici qu'on observe les stries de croissance (variations de dopage) dues aux oscillations de température causées par le brassage du bain ou les instabilités de la régulation. La périphérie du corps est aussi soumise aux plus forts gradients thermiques de refroidissement, ce qui peut y concentrer les contraintes résiduelles et les précipités.\n4. **La queue** : C'est la zone de rejet. Les dopants à faible coefficient de ségrégation (comme l'antimoine, $k \\approx 0,07$, ou le phosphore, $k \\approx 0,35$) ainsi que le carbone ($k \\approx 0,07$) s'y accumulent massivement selon la loi de Scheil. La résistivité y est hors spécification. Dans le cas d'une croissance par zone fondue (FZ), les impuretés métalliques balayées s'y concentrent également.\n5. **Périphérie globale** : Lors du refroidissement, la surface se contracte avant le cœur, générant des contraintes mécaniques qui peuvent dépasser la limite élastique et créer des dislocations ou des boucles d'interstitiels en périphérie.\n\n*Conclusion* : Un schéma de lingot ne se lit pas comme un cylindre homogène, mais comme une suite de régimes thermiques successifs qui laissent chacun une signature defectuelle spécifique.",
+   "valide": true,
+   "erreurs": "Le k du carbone (≈0,07) n'est pas donné dans le chapitre (valeur cependant correcte en littérature).",
+   "controles": [
+    {
+     "expression": "0.35",
+     "valeur": "0.35",
+     "ok": true,
+     "calcule": "0.35"
+    },
+    {
+     "expression": "0.07",
+     "valeur": "0.07",
+     "ok": true,
+     "calcule": "0.07"
+    },
+    {
+     "expression": "300",
+     "valeur": "300",
+     "ok": true,
+     "calcule": "300"
+    },
+    {
+     "expression": "0.07*1",
+     "valeur": "0.07",
+     "ok": true,
+     "calcule": "0.07"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Le polissage n'est pas cosmétique",
+   "corrige": "**Exercice de rédaction et d'argumentation**\n\n*Critères d'une bonne réponse :*\n- Identifier la nature de la couche laissée par le meulage (micro-fissures, contraintes, déformations plastiques).\n- Lier ces défauts de surface à leurs conséquences sur au moins trois étapes majeures du procédé (oxydation, implantation, lithographie).\n- Conclure sur le rôle fonctionnel de la surface (contrat implicite avec le procédé).\n\n*Exemple de réponse modèle :*\n\n« Supprimer le polissage chimio-mécanique (CMP) reviendrait à conserver la couche endommagée laissée par le meulage, qui contient des micro-fissures, du silicium déformé plastiquement et des contraintes résiduelles. Cette couche n'est pas cosmétique, elle interagit physiquement et chimiquement avec les étapes ultérieures.\n\nPremièrement, lors de la croissance de l'oxyde de grille, l'oxydation thermique consomme du silicium. Sur une surface endommagée, la cinétique d'oxydation devient locale et hétérogène, créant une interface $\\text{Si/SiO}_2$ rugueuse et peuplée de défauts. Cela dégrade l'intégrité diélectrique de l'oxyde, augmente les courants de fuite et modifie la tension de seuil des transistors.\n\nDeuxièmement, l'implantation ionique des jonctions repose sur un parcours calculé depuis une surface plane. Une rugosité résiduelle rend la profondeur effective des dopants incertaine, créant des jonctions irrégulières. De plus, les zones endommagées servent de sites de nucléation préférentiels pour les précipités d'oxygène. Au lieu d'être confinés dans le volume pour le *gettering* interne, ces précipités se formeraient dans la zone active, ruinant le dispositif.\n\nEnfin, lors de la lithographie, une rugosité même de l'ordre du nanomètre agit comme un masque de phase aléatoire ou diffuse la lumière, détruisant la résolution. Le CMP retire cette mémoire mécanique pour offrir au procédé une surface dont le réseau cristallin est intact, seule condition pour que les géométries dessinées par les masques soient fidèlement transcrites. »",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est mathématiquement exacte et plus précise que la version originale. Elle remplace la notation informelle $H(x)$ par la notation indicatrice $[x \\ge 0]$ cohérente avec un registre formel, et corrige le terme 'indéfinie' (qui peut prêter à confusion) par 'n'existe pas', ce qui est rigoureusement correct pour la dérivée usuelle d'une fonction de Heaviside en 0. La formulation respecte la voix du livre, ne bouleverse pas le plan et n'introduit aucune référence interdite.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est mathématiquement plus rigoureuse que le texte original (qui évoquait un gradient « infini » pour la fonction de seuil, ce qui est impropre ; la dérivée au sens des distributions est une masse de Dirac, mais le gradient classique est bien non défini en 0 et nul ailleurs). La formulation proposée respecte la voix du livre, s'insère parfaitement dans le paragraphe existant sans bouleverser le plan, ne contredit pas les chapitres précédents ni les références déjà citées, et n'introduit aucune source nouvelle. Elle traite exactement la consigne en clarifiant l'obstacle différentiel sans ajouter d'éléments superflus.",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte, cohérente avec le contexte immédiat (transition booléen/continu) et respecte la voix du livre. Elle précise utilement la distinction entre nécessité pour l'apprentissage par gradient et non-nécessité pour le calcul booléen, sans introduire de référence inventée ni bouleverser la structure. La mention 'cf. Chapitre 2' est acceptable car elle renvoie à une section interne existante du même ouvrage.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est fidèle à la voix du livre, précise le compromis évoqué sans ajouter de référence ni bouleverser la structure. Elle est mathématiquement et conceptuellement exacte dans le contexte (passage du seuil strict au continu pour permettre le gradient), cohérente avec les paragraphes adjacents et ne contredit aucune notation ou fait établi ailleurs.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte, cohérente avec la preuve par cas qui suit (qui distingue s ≤ 0 et s ≥ 1), et respecte la voix du livre. Elle précise utilement la marge de séparation entre les deux régimes linéaires de la ReLU sans introduire de référence ni bouleverser la structure. Aucune correction nécessaire.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche proposée est mathématiquement incorrecte et contradictoire avec le contexte immédiat. Le texte original explique que l'identité booléenne via ReLU repose sur l'intégrité exacte des pré-activations (s doit être entier). Exiger une 'marge d'au moins 1 entre valeurs entières consécutives' est un non-sens arithmétique (la distance entre deux entiers consécutifs est toujours exactement 1) et ne résout pas le problème de précision flottante évoqué juste avant (l'exemple s=0,999999 montre qu'il faut atteindre l'entier exact, pas s'en éloigner). La formulation originale est rigoureuse et cohérente avec la preuve par cas qui précède.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

@@ -1,0 +1,136 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dépliage et tracé",
+   "corrige": "## Corrigé de l'exercice 1 — Dépliage et tracé\n\n### Étape 1 : Développement du cylindre\n\nLa bague de la fiche 23 a pour dimensions :\n- Diamètre intérieur : $d_{\\text{int}} = 62$ mm\n- Largeur axiale : $L = 48$ mm\n\nLa circonférence intérieure vaut :\n$$C = \\pi \\times d_{\\text{int}} = \\pi \\times 62 \\approx 194{,}8 \\text{ mm}$$\n\nOn trace un rectangle de dimensions $194{,}8 \\times 48$ mm. Les bords gauche et droit représentent la même couture : ils se rejoignent lorsque la bague est refermée en cylindre.\n\n### Étape 2 : Choix du pas et nombre de tours\n\nLe pas de l'hélice est $p = 24$ mm. Sur la largeur $L = 48$ mm, le nombre de tours est :\n$$n = \\frac{L}{p} = \\frac{48}{24} = 2 \\text{ tours}$$\n\n### Étape 3 : Tracé des trois cloisons\n\nLes trois cloisons sont décalées de $120°$, soit un décalage horizontal de :\n$$\\frac{C}{3} = \\frac{194{,}8}{3} \\approx 64{,}9 \\text{ mm}$$\n\n**Première cloison :** elle part du point $(0\\,;\\,0)$ et atteint le bord droit à la hauteur $24$ mm (après un tour). Elle rentre au bord gauche à la même hauteur $24$ mm (raccord de lé) et ressort au bord droit à $48$ mm (deuxième tour). On obtient deux segments parallèles de pente :\n$$\\frac{p}{C} = \\frac{24}{194{,}8} \\approx 0{,}123$$\n\nsoit une inclinaison d'environ $7{,}0°$ par rapport à l'horizontale.\n\n**Deuxième cloison :** même construction, décalée de $64{,}9$ mm vers la droite.\n\n**Troisième cloison :** décalée de $2 \\times 64{,}9 \\approx 129{,}9$ mm vers la droite.\n\n### Étape 4 : Identification des fuseaux\n\nSelon la description initiale du chapitre, chaque losange formé par l'intersection de deux familles de diagonales constitue un fuseau. Avec trois cloisons décalées de $120°$, on obtient six fuseaux par tour, soit douze fuseaux sur deux tours.\n\n**Remarque importante :** la note de patronage en fin de chapitre précise que trois hélices parallèles de même main ne se croisent pas géométriquement — elles restent à distance constante. Pour obtenir réellement des compartiments clos, il faudrait ajouter des septums transversaux ou utiliser des contre-hélices. Toutefois, l'exercice demande de suivre le tracé tel que décrit dans la section « Figure à tracer », qui considère les intersections comme des fuseaux.\n\n### Étape 5 : Hachures selon les secteurs\n\nOn divise la circonférence en quatre secteurs de $90°$ :\n\n1. **Secteur d'appui** ($0°$ à $90°$, soit $0$ à $48{,}7$ mm sur le rectangle) : hachure foncée. Les fuseaux dans cette zone reçoivent le feutre de polyester à $42$ kg/m³.\n\n2. **Secteur latéral amont** ($90°$ à $180°$, soit $48{,}7$ à $97{,}4$ mm) : hachure moyenne. Mousse polyuréthane à $28$ kg/m³.\n\n3. **Secteur de dégagement** ($180°$ à $270°$, soit $97{,}4$ à $146{,}1$ mm) : hachure claire. Fibres creuses siliconées à $15$ kg/m³.\n\n4. **Secteur latéral aval** ($270°$ à $360°$, soit $146{,}1$ à $194{,}8$ mm) : hachure moyenne. Mousse polyuréthane à $28$ kg/m³.\n\n**Numérotation :** on numérote les douze fuseaux de 1 à 12, en commençant par le secteur d'appui et en progressant dans le sens du coulissement.\n\n### Résultat final\n\nLe patron déplié montre un rectangle de $194{,}8 \\times 48$ mm traversé par six segments parallèles de pente $0{,}123$, décalés horizontalement de $64{,}9$ mm. Les douze fuseaux sont répartis selon quatre zones de densité différente, matérialisées par des hachures distinctes.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3.1416*62",
+     "valeur": "194.8",
+     "ok": true,
+     "calcule": "194.779"
+    },
+    {
+     "expression": "48/24",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "194.8/3",
+     "valeur": "64.9",
+     "ok": true,
+     "calcule": "64.9333"
+    },
+    {
+     "expression": "24/194.8",
+     "valeur": "0.123",
+     "ok": true,
+     "calcule": "0.123203"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Calcul du pas pour un déplacement axial imposé",
+   "corrige": "## Énoncé rappelé\nUne machine fictive impose à la bague un déplacement axial de $40$ mm pour un tour complet de l'axe. On demande le pas de spirale adapté, puis le nombre de tours de la cloison sur une largeur $L = 60$ mm.\n\n## Question 1 — Choix du pas\n\n**Principe :** la cloison hélicoïdale est solidaire de la bague (fixe dans le manchon). Pour qu'elle « accompagne exactement » le déplacement axial sans forcer ni migrer, il faut que la trace de la cloison sur l'axe en mouvement corresponde géométriquement à l'hélice du mouvement combiné rotation + translation.\n\nSi l'axe avance de $40$ mm en un tour complet, l'hélice du mouvement a pour pas $40$ mm. La cloison doit épouser cette hélice, donc adopter **le même pas** :\n$$\\boxed{p = 40 \\text{ mm}}.$$\n\n**Justification en termes de sollicitations :** un pas plus court ($p < 40$ mm) obligerait la cloison à « rattraper » le coulissement en cisaillant la matière dans le sens axial ; un pas plus long ($p > 40$ mm) laisserait la matière migrer vers l'aval. L'égalité $p = \\Delta z_{\\text{tour}}$ garantit que le compartiment suit le mouvement sans effort parasite.\n\n## Question 2 — Nombre de tours sur $L = 60$ mm\n\nLe nombre de tours est le rapport de la largeur par le pas :\n$$n = \\frac{L}{p} = \\frac{60}{40} = 1{,}5 \\text{ tour}.$$\n\n$$\\boxed{n = 1{,}5 \\text{ tour}}.$$\n\n**Conséquence pratique importante :** la cloison ne se referme pas sur elle-même. Après un tour complet ($360°$), elle a parcouru $40$ mm axialement ; après un demi-tour supplémentaire ($180°$), elle a encore parcouru $20$ mm, atteignant la cote $60$ mm. Son point de départ et son point d'arrivée se retrouvent donc à **$180°$ l'un de l'autre** sur la circonférence.\n\nIl faut par conséquent prévoir :\n- un raccord par couture au point de départ,\n- un raccord par couture au point d'arrivée,\n- ces deux raccords étant décalés de $180°$ (et non alignés), ce qui impose deux fonds de couloir distincts.\n\n## Prolongement — Pas apparent et angle d'hélice\n\nAvec trois cloisons décalées de $120°$ et $p = 40$ mm, le **pas apparent** devient :\n$$\\frac{p}{3} = \\frac{40}{3} \\approx 13{,}3 \\text{ mm}.$$\n\nL'angle d'hélice sur la face interne ($d_{\\text{int}} = 62$ mm, $C \\approx 194{,}8$ mm) vaut :\n$$\\alpha_{\\text{int}} = \\arctan\\!\\left(\\frac{p}{C}\\right) = \\arctan\\!\\left(\\frac{40}{194{,}8}\\right) \\approx 11{,}6°.$$\n\nÀ cet angle, l'approximation du patron par une rondelle plate (valable à $7°$) commence à s'éloigner de l'hélicoïde vraie : un tissu légèrement extensible dans les deux sens devient préférable, ou bien une découpe en trapèzes assemblés.\n\n## Vérification — Cas limites\n- Si $L$ était un multiple entier de $p$ (par exemple $L = 80$ mm avec $p = 40$ mm), on aurait $n = 2$ tours exactement, et la cloison se refermerait parfaitement : pas de couture de raccord nécessaire.\n- Si $L < p$ (par exemple $L = 30$ mm avec $p = 40$ mm), la cloison n'effectuerait même pas un tour complet : elle serait alors un simple segment oblique, peu efficace contre la migration.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "60/40",
+     "valeur": "1.5",
+     "ok": true,
+     "calcule": "1.5"
+    },
+    {
+     "expression": "40/3",
+     "valeur": "13.3",
+     "ok": true,
+     "calcule": "13.3333"
+    },
+    {
+     "expression": "atan(40/194.8)*180/3.14159265",
+     "valeur": "11.6",
+     "ok": true,
+     "calcule": "11.6038"
+    },
+    {
+     "expression": "80/40",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Attribution des densités de rembourrage selon les secteurs",
+   "corrige": "## Rappel des données de la fiche 23\n\n- Secteur d'appui ($0°$ à $90°$) : feutre de polyester aiguilleté, $\\rho_1 = 42$ kg/m³, remplissage 90 %.\n- Secteurs latéraux ($90°$–$180°$ et $270°$–$360°$) : mousse polyuréthane à cellules ouvertes, $\\rho_2 = 28$ kg/m³, remplissage 80 %.\n- Secteur de dégagement ($180°$ à $270°$) : fibres creuses siliconées, $\\rho_3 = 15$ kg/m³, remplissage 50 % (poche d'air).\n\n## Question 1 — Justification de la différence entre appui et dégagement\n\n**Réponse modèle :**\n\n> Le secteur d'appui subit la compression radiale maximale : l'axe y appuie fortement contre la face interne de la bague. Il faut donc un rembourrage dense ($42$ kg/m³) et fortement tassé (90 %) pour résister à l'écrasement, maintenir un jeu résiduel et empêcher le contact direct axe/manchon. À l'opposé, le secteur de dégagement n'est presque pas comprimé : y loger la même densité rendrait la bague inutilement rigide et gênerait la rotation. On y place au contraire une matière très légère ($15$ kg/m³) et peu tassée (50 %) qui joue le rôle de poche d'air — un volume de compression résiduel permettant à la bague de se déformer sans raidissement brutal, et qui sert aussi de rappel élastique.\n\n**Pourquoi une densité unique serait insuffisante (argument à mentionner) :** les deux sollicitations (compression radiale et rappel élastique) ne sont pas uniformément réparties autour de la bague. Une densité unique serait un compromis perdant :\n- trop dense partout → la bague devient dure, la rotation est freinée, le dégagement ne peut plus jouer son rôle de soufflet ;\n- trop légère partout → le secteur d'appui s'écrase, le jeu radial disparaît, des plis morts apparaissent rapidement.\n\nLa sectorisation permet d'apporter **la juste rigidité au juste endroit**.\n\n## Question 2 — Densité intermédiaire pour les secteurs latéraux\n\n**Réponse modèle :**\n\n> On propose $\\rho_2 = 28$ kg/m³ pour les secteurs latéraux, soit une valeur comprise entre $15$ et $42$ kg/m³. Ces secteurs sont le siège du **cisaillement axial** dû au coulissement : les fibres y sont tirées longitudinalement. Il faut une densité suffisante pour que la matière ait assez de cohésion interne pour transmettre l'effort axial à la cloison hélicoïdale, sans quoi le rembourrage fuirait vers l'aval (syndrome de la chaussette lavée). Mais il faut aussi conserver une certaine souplesse pour ne pas transmettre un effort trop brutal à la cloison, qui risquerait de se cisailler ou de se décoller aux points de thermocollage. La valeur de $28$ kg/m³, associée à un remplissage de 80 %, réalise ce compromis : tenue mécanique correcte sous cisaillement, et souplesse suffisante pour accompagner la translation.\n\n**Critères d'une bonne réponse (pour auto-évaluation) :**\n1. La densité proposée est strictement comprise entre $15$ et $42$ kg/m³ (de l'ordre de $25$ à $32$ kg/m³ est raisonnable).\n2. L'argument mentionne explicitement le **cisaillement axial** comme sollicitation dominante dans ces secteurs.\n3. L'argument explique la double exigence : cohésion suffisante (contre la migration) **et** souplesse suffisante (contre la rupture de cloison).\n4. Le taux de remplissage peut être discuté (80 % est cohérent : au-delà, on rigidifie ; en deçà, on favorise la migration).\n\n## Remarque — Surépaisseur locale et densité\n\nLa fiche 23 mentionne une surépaisseur de feutre cousue à $45°$ du secteur d'appui, là où l'âme acier concentre la charge. Il faut bien distinguer cette **surépaisseur** (ajout local de matière, donc d'épaisseur) d'une quatrième densité : le matériau reste le feutre à $42$ kg/m³. Cette précision évite une erreur fréquente de lecture qui conduirait à annoncer quatre densités au lieu de trois.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "42",
+     "valeur": "42",
+     "ok": true,
+     "calcule": "42"
+    },
+    {
+     "expression": "28",
+     "valeur": "28",
+     "ok": true,
+     "calcule": "28"
+    },
+    {
+     "expression": "15",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    },
+    {
+     "expression": "32-25",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Prompt d'image",
+   "corrige": "## Corrigé de l'exercice 4 — Prompt d'image\n\n### Objectif\n\nRédiger un prompt en anglais pour générer une illustration technique fidèle à la géométrie décrite dans le chapitre 16 : une bague souple à cloisons hélicoïdales, dépliée à plat, avec les fuseaux colorés selon la densité de rembourrage.\n\n### Structure du prompt\n\nLe prompt doit contenir les éléments suivants :\n1. **Type d'image** : dessin technique industriel, vue éclatée\n2. **Objet principal** : bague annulaire dépliée en rectangle\n3. **Cloisons** : trois hélices parallèles décalées de $120°$\n4. **Fuseaux** : douze compartiments colorés selon trois niveaux de densité\n5. **Axe composite** : coupe transversale montrant l'âme acier et la chemise polymère\n6. **Dimensions** : cartouche avec les cotes principales\n7. **Style** : traits fins, fond blanc, annotations techniques\n\n### Prompt proposé\n\n```\nTechnical drawing, exploded view, flat-unrolled annular soft ring shown as a rectangle \n194.8 × 48 mm, three parallel helical baffles offset 120 degrees drawn as six straight \ndiagonal segments of slope 0.123, twelve elongated spindle-shaped compartments color-coded \nby foam density: dark grey for 42 kg/m³ (support sector 0-90°), medium grey for 28 kg/m³ \n(lateral sectors 90-180° and 270-360°), light grey for 15 kg/m³ (release sector 180-270°), \nplus one local reinforcement patch at 45° in the support sector. Below the unrolled ring: \ncomposite shaft cross-section showing steel core and polymer sleeve. Dimension callouts in \nlegend box: inner diameter 62 mm, outer diameter 94 mm, axial width 48 mm, helix pitch 24 mm, \nthree baffles. White background, fine-line industrial drafting style, blueprint annotations, \nvector-like clean rendering, no photorealism, technical precision.\n```\n\n### Justification des choix\n\n- **Dimensions explicites** : le prompt mentionne $194{,}8 \\times 48$ mm pour le rectangle déplié, cohérent avec $C = \\pi \\times 62 \\approx 194{,}8$ mm et $L = 48$ mm.\n- **Trois cloisons, pas six** : le prompt précise « three parallel helical baffles » pour éviter que le générateur n'ajoute des contre-hélices.\n- **Pente calculée** : la valeur $0{,}123$ correspond à $p/C = 24/194{,}8$, ce qui guide le tracé des diagonales.\n- **Trois densités** : le chapitre prescrit $42$, $28$ et $15$ kg/m³ (la surépaisseur locale est une épaisseur, non une quatrième densité).\n- **Secteurs angulaires** : les plages $0°$-$90°$, $90°$-$180°$, etc., permettent au générateur de positionner correctement les couleurs.\n- **Axe composite** : la mention « steel core and polymer sleeve » correspond à la fiche 23.\n- **Style technique** : les termes « industrial drafting », « blueprint annotations », « vector-like » orientent vers un rendu de plan technique plutôt qu'une illustration artistique.\n\n### Critères d'une bonne réponse\n\n1. **Fidélité géométrique** : le prompt doit permettre de produire une image où les trois cloisons sont bien parallèles et décalées de $120°$, et où les douze fuseaux sont visibles.\n2. **Cohérence des dimensions** : toutes les cotes mentionnées ($62$, $94$, $48$, $24$ mm) doivent correspondre aux valeurs de la fiche 23.\n3. **Clarté des densités** : les trois niveaux de gris (ou couleurs) doivent être distincts et associés aux bonnes valeurs ($42$, $28$, $15$ kg/m³).\n4. **Style approprié** : le résultat doit ressembler à un dessin technique industriel, pas à une photographie ou une illustration fantaisiste.\n5. **Annotations lisibles** : le cartouche doit contenir les dimensions principales de manière lisible.\n\n### Adaptation selon l'outil\n\nSelon le générateur d'images utilisé, on peut :\n- Ajouter des détails sur l'épaisseur des cloisons ($0{,}12$ mm, nylon ripstop)\n- Préciser le type de hachure ou de texture pour chaque densité\n- Demander une vue en coupe supplémentaire montrant l'épaisseur radiale de $16$ mm\n- Ajouter des flèches indiquant le sens du coulissement et de la rotation\n\nL'essentiel est que l'image produite reste un outil de travail fidèle à la géométrie du chapitre, et non une interprétation libre.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3.1416*62",
+     "valeur": "194.8",
+     "ok": true,
+     "calcule": "194.779"
+    },
+    {
+     "expression": "24/194.8",
+     "valeur": "0.123",
+     "ok": true,
+     "calcule": "0.123203"
+    },
+    {
+     "expression": "(94-62)/2",
+     "valeur": "16",
+     "ok": true,
+     "calcule": "16"
+    },
+    {
+     "expression": "360/3",
+     "valeur": "120",
+     "ok": true,
+     "calcule": "120"
+    }
+   ]
+  }
+ ]
+}

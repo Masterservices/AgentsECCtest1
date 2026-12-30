@@ -1,0 +1,27 @@
+{
+ "retouches": [
+  {
+   "id": "R16.1",
+   "type": "remplacer",
+   "ancre": "**Énoncé (Cybenko 1989) — CONNU.** Les superpositions finies de fonctions sigmoïdes de la forme $G(x) = \\sum_{i=1}^N c_i \\sigma(a_i \\cdot x + b_i)$ sont denses dans $C([0,1]^n)$ pour la topologie de la convergence uniforme.",
+   "texte": "**Énoncé (Cybenko 1989) — CONNU.** Soit $K$ un sous-ensemble compact de $\\mathbb{R}^n$. Si $\\sigma : \\mathbb{R} \\to \\mathbb{R}$ est une fonction sigmoïde continue (c'est-à-dire bornée, avec des limites distinctes en $\\pm \\infty$, et par conséquent non polynomiale), alors l'ensemble des combinaisons linéaires finies $G(x) = \\sum_{i=1}^N c_i \\sigma(a_i \\cdot x + b_i)$ est dense dans l'espace $C(K)$ des fonctions continues sur $K$, muni de la norme de la convergence uniforme.",
+   "justification": "Précision du cadre (compact K de R^n) et des hypothèses sur la sigmoïde (continue, limites, non-polynomiale) conformément à la consigne R16.1."
+  },
+  {
+   "id": "R16.1",
+   "type": "remplacer",
+   "ancre": "**Énoncé (Hornik, Stinchcombe et White 1989) — CONNU.** Les réseaux de neurones multicouches à propagation avant (feedforward) avec une fonction d'activation bornée, mesurable et non constante sont des approximateurs universels.",
+   "texte": "**Énoncé (Hornik, Stinchcombe et White 1989) — CONNU.** Soit $K$ un compact de $\\mathbb{R}^n$ et $\\mu$ une mesure de probabilité régulière sur $K$. Pour toute fonction d'activation $\\sigma$ bornée, mesurable et non constante (dite de type \\textit{squashing}), les réseaux à une couche cachée de la forme $G(x) = \\sum_{i=1}^N c_i \\sigma(a_i \\cdot x + b_i)$ sont denses dans $L^p(K, \\mu)$. Si $\\sigma$ est continue, cette densité s'étend à $C(K)$ pour la topologie uniforme, établissant que l'universalité est une propriété de l'architecture et non de la fonction d'activation.",
+   "justification": "Intégration du cadre général (mesure, L^p, squashing) et précision des hypothèses demandées."
+  },
+  {
+   "id": "R16.1",
+   "type": "remplacer",
+   "ancre": "Je ne reproduirai pas les démonstrations complètes, qui relèvent de l'analyse fonctionnelle avancée, mais j'en donnerai l'idée structurante. La stratégie de Cybenko 1989 repose sur un raisonnement par l'absurde utilisant le théorème de Hahn-Banach et le théorème de représentation de Riesz.",
+   "texte": "Je ne reproduirai pas les démonstrations complètes, qui relèvent de l'analyse fonctionnelle avancée, mais j'en donnerai l'idée structurante en trois étapes :\n1. **Séparation par un fonctionnel linéaire.** On suppose par l'absurde que le sous-espace n'est pas dense ; Hahn-Banach garantit alors une forme linéaire non nulle s'annulant sur ce sous-espace.\n2. **Contradiction par mesure orthogonale.** Riesz identifie cette forme à une mesure $\\mu$ ; l'annulation contre toute sigmoïde force $\\mu = 0$.\n3. **Conclusion par densité.** La contradiction valide la densité.\nAppliquons ce schéma au résultat de Cybenko :",
+   "justification": "Insertion de l'esquisse structurée en trois étapes (séparation, contradiction, conclusion) avant le détail narratif, pour clarifier la logique de la preuve sans la reproduire in extenso."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

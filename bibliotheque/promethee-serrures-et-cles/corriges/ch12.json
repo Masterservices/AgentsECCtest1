@@ -1,0 +1,73 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Construire un engagement en deux phases avec une valeur fictive",
+   "corrige": "### Objectif de l'exercice\nComprendre le déroulement chronologique d'un protocole d'engagement et le rôle crucial de l'aléa (nonce) pour garantir la propriété de dissimulation.\n\n### Corrigé détaillé\n\n**1. Description des deux phases**\n\n*   **Phase 1 (L'engagement) :** \n    Alice (l'engageur) tire un aléa $r$ de 128 bits (ici `4c8a…`). Elle calcule l'empreinte $h = H(\\text{ctx} \\parallel r \\parallel m)$, soit $h = H(\\text{\"engagement-v1\"} \\parallel \\text{4c8a…} \\parallel \\text{\"livraison=oui\"})$. \n    *Ce qui circule :* Alice envoie à Bob uniquement l'empreinte $h$, la chaîne de domaine $\\text{ctx}$ et l'identifiant de la fonction de hachage $H$. Les valeurs $m$ et $r$ restent secrètes.\n\n*   **Phase 2 (La révélation) :** \n    Une fois qu'Alice a bien reçu l'engagement de Bob (pour éviter qu'il n'adapte son choix en fonction de celui d'Alice), elle ouvre son enveloppe.\n    *Ce qui circule :* Alice envoie le couple $(m, r)$, c'est-à-dire la valeur `\"livraison=oui\"` et l'aléa `4c8a…`. \n    *Vérification :* Bob recalcule $H(\\text{\"engagement-v1\"} \\parallel \\text{4c8a…} \\parallel \\text{\"livraison=oui\"})$ et compare le résultat avec le $h$ reçu en Phase 1. S'il y a égalité, l'engagement est valide.\n\n**2. Analyse de l'attaque (avec et sans aléa)**\n\nL'adversaire intercepte $h$ lors de la Phase 1 et sait que $m \\in \\{\\text{\"livraison=oui\"}, \\text{\"livraison=non\"}\\}$.\n\n*   **Sans aléa ($h = H(\\text{ctx} \\parallel m)$) :**\n    L'adversaire calcule lui-même les deux empreintes possibles : $h_1 = H(\\text{\"engagement-v1\"} \\parallel \\text{\"livraison=oui\"})$ et $h_2 = H(\\text{\"engagement-v1\"} \\parallel \\text{\"livraison=non\"})$. En comparant $h_1$ et $h_2$ avec le $h$ intercepté, il découvre instantanément la valeur de $m$. La propriété de **dissimulation** est totalement rompue. De plus, si la fonction $H$ est faible, il pourrait chercher une collision pour changer d'avis lors de la révélation.\n\n*   **Avec un aléa de 128 bits ($h = H(\\text{ctx} \\parallel r \\parallel m)$) :**\n    Pour tester le candidat $m = \\text{\"livraison=oui\"}$, l'adversaire doit deviner la valeur de $r$. L'espace de recherche pour $r$ est de $2^{128}$ possibilités. Il devrait répéter cet effort pour le second candidat. L'effort de calcul global reste de l'ordre de $2^{128}$ essais, ce qui est hors de portée avec les moyens de calcul actuels. L'aléa noie l'espace des valeurs possibles de $m$ dans un espace immense, garantissant la dissimulation. La garantie qu'Alice ne pourra pas présenter un autre $m'$ lors de la Phase 2 (la **liaison**) repose, elle, sur la résistance de $H$ aux collisions.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2**7",
+     "valeur": "128",
+     "ok": true,
+     "calcule": "128"
+    },
+    {
+     "expression": "2**128",
+     "valeur": "2^128",
+     "ok": true,
+     "calcule": "3.40282e+38"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Vérifier une branche d'arbre d'empreintes sur un exemple à quatre feuilles",
+   "corrige": "### Objectif de l'exercice\nMaîtriser le mécanisme de preuve d'appartenance (preuve de Merkle) et comprendre comment la structure de l'arbre dicte le chemin de vérification.\n\n### Corrigé détaillé\n\n**1. Preuve d'appartenance de $L_1$**\n\nLe vérificateur possède la feuille $L_1$ et la racine authentifiée $R$. Pour le convaincre, on doit lui fournir les « frères » manquants le long du chemin qui relie $L_1$ à la racine.\n\n*   **La preuve (chemin de hachage) :** Elle est constituée de la liste des nœuds frères : $[L_2, B]$.\n*   **Calculs du vérificateur :** \n    1. Il reconstitue le nœud parent $A$ en calculant $A' = H(L_1 \\parallel L_2)$.\n    2. Il reconstitue la racine en calculant $R' = H(A' \\parallel B)$.\n*   **Vérification :** Il compare $R'$ à la racine publique $R$. Si $R' = R$, la preuve est valide. Le vérificateur n'a eu besoin de calculer que **2 empreintes** et de recevoir 2 valeurs, au lieu de télécharger les 4 feuilles.\n\n**2. Preuve d'appartenance de $L_3$**\n\n*   **La preuve :** Elle est constituée des nœuds frères de $L_3$ : $[L_4, A]$.\n*   **Calculs du vérificateur :**\n    1. Il calcule le nœud parent $B' = H(L_3 \\parallel L_4)$.\n    2. Il calcule la racine $R' = H(A \\parallel B')$.\n*   **Vérification :** Comparaison de $R'$ avec $R$.\n\n**3. Pourquoi les deux chemins ne se ressemblent pas**\n\nLes chemins diffèrent pour deux raisons fondamentales liées à la topologie de l'arbre :\n1.  **Le frère de premier niveau change :** $L_1$ est appariée avec $L_2$, tandis que $L_3$ est appariée avec $L_4$. \n2.  **Le sous-arbre opposé change :** Pour remonter à la racine depuis le sous-arbre gauche (celui de $L_1$), le vérificateur a besoin du résumé du sous-arbre droit, qui est $B$. Inversement, depuis le sous-arbre droit (celui de $L_3$), il a besoin du résumé du sous-arbre gauche, qui est $A$.\n\n*Note pédagogique :* Le vérificateur doit impérativement connaître la position (l'index ou la parité) de la feuille dans l'arbre. En effet, la fonction de hachage n'est pas commutative : $H(\\text{gauche} \\parallel \\text{droite}) \\neq H(\\text{droite} \\parallel \\text{gauche})$. Sans cette information de position, le vérificateur ne saurait pas dans quel ordre concaténer $L_1$ et $L_2$, ou $A'$ et $B$.\n\n**Généralisation :** Pour un arbre contenant $n$ feuilles, la hauteur de l'arbre est de $\\log_2(n)$. Une preuve d'appartenance nécessitera donc toujours $\\log_2(n)$ empreintes intermédiaires, ce qui rend la vérification extrêmement efficace même pour des millions d'objets.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "log(4)/log(2)",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "2**2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "4-2",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Expliquer pourquoi changer le sel réduit l'intérêt d'une table de correspondance",
+   "corrige": "### Objectif de l'exercice\nComprendre le rôle exact du sel dans la protection des mots de passe, ce qu'il empêche (la mutualisation des attaques) et ce qu'il n'empêche pas (les attaques ciblées).\n\n### Corrigé détaillé\n\n**1. Ce que la table apporte contre la première ligne ($sel = \\text{7b1e…}$)**\n\nLa table arc-en-ciel a été précalculée par l'attaquant spécifiquement pour la fonction $p \\mapsto H(\\text{7b1e…} \\parallel p)$. Lorsqu'il vole la base de données et observe l'empreinte de la première ligne, il lui suffit de faire une recherche (lookup) dans sa table préexistante. S'il trouve l'empreinte, il lit le mot de passe `lavande` en face, sans avoir à effectuer le moindre calcul de hachage. Contre cette ligne, l'attaque est **immédiate et mutualisée**.\n\n**2. Ce que la table apporte contre la seconde ligne ($sel = \\text{2a90…}$)**\n\nLa table est **strictement inutilisable**. L'empreinte stockée pour la seconde ligne a été calculée avec un sel différent. L'attaquant ne trouvera pas cette empreinte dans sa table. Pour casser cette seconde ligne, il doit soit générer une toute nouvelle table arc-en-ciel spécifiquement pour le sel `2a90…` (ce qui coûte très cher en temps et en espace), soit revenir à une attaque par force brute (dictionnaire) mot par mot. Le sel a donc rempli son rôle : il a fait passer le coût de l'attaque d'un calcul global à un calcul par victime.\n\n**3. Pourquoi les empreintes diffèrent alors que les secrets sont identiques**\n\nLe sel fait partie intégrante de l'entrée de la fonction de hachage. L'empreinte n'est pas le hachage du seul mot de passe, mais le hachage de la concaténation du sel et du mot de passe : $H(s \\parallel p)$. Puisque les fonctions de hachage cryptographiques se comportent comme des fonctions aléatoires (effet d'avalanche), deux entrées distinctes produisent des sorties totalement indépendantes. Ainsi, $H(\\text{7b1e…} \\parallel \\text{lavande}) \\neq H(\\text{2a90…} \\parallel \\text{lavande})$. \n*Conséquence importante :* Cela masque le réemploi de mot de passe. Un administrateur ou un attaquant consultant la table ne peut pas deviner qu'Alice et Bob ont choisi le même secret.\n\n**4. Ce que le sel ne fait PAS contre une attaque ciblée**\n\nLe sel n'est pas un secret : il est stocké en clair dans la base de données à côté de l'empreinte. \nSi un attaquant cible spécifiquement le compte de la seconde ligne et soupçonne que le mot de passe est `lavande`, il lui suffit de :\n1. Lire le sel public (`2a90…`).\n2. Calculer $H(\\text{2a90…} \\parallel \\text{lavande})$.\n3. Comparer le résultat avec l'empreinte volée.\n\nCela ne prend qu'une fraction de milliseconde. **Le sel ne ralentit pas la devinette unitaire.** \n\n*Conclusion pédagogique :* Pour se protéger contre cette attaque ciblée hors ligne, le sel ne suffit pas. Il faut impérativement utiliser une fonction de dérivation de clé (KDF) conçue pour être lente et gourmande en mémoire (comme Argon2, scrypt ou PBKDF2 avec un grand nombre d'itérations). C'est la lenteur du KDF qui rendra le test unitaire coûteux pour l'attaquant, et non la présence du sel.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1+2",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    },
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  }
+ ]
+}

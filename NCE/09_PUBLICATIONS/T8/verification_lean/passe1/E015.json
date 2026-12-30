@@ -1,0 +1,15 @@
+{
+ "id": "E015",
+ "chapitre": 7,
+ "nature": "Corollaire",
+ "titre": "précision",
+ "enonce": "Pour $N$ unités à $b$ bits d'état, $C\\le 2^{Nb}$, donc $Nb\\ge\\log_2 K$ pour $K$ fermetures distinctes. Mieux : les environnements de longueur $n$ sur deux valeurs closes distinctes ($I$ et $K$, par exemple) sont $2^{n}$ et deux à deux séparables par l'accès à un indice ; si tous doivent rester accessibles, $Nb\\ge n$. À largeur $N$ fixée, **la précision par unité doit croître linéairement avec le nombre de liaisons vivantes**. La précision est une mémoire déguisée : ici, c'est , sur des bornes élémentaires",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:62:54: error: Application type mismatch: The argument\n  hp\nhas type\n  2 ^ (N * b) < 2 ^ n\nbut is expected to have type\n  ?m.272 < 2 ^ (N * b)\nin the application\n  lt_of_le_of_lt ?m.274 hp\nFichier.lean:73:54: error: Application type mismatch: The argument\n  hp\nhas type\n  2 ^ (N * b) < 2 ^ n\nbut is expected to have type\n  ?m.383 < 2 ^ (N * b)\nin the application\n  lt_of_le_of_lt ?m.385 hp\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée au-delà des définitions locales (Reseau, Environnement, nombre_configurations) et des faits standards de Mathlib (card_fin, Fintype.card_le_of_injective, Nat.pow_lt_pow_right, infinite_range_of_injective). Les conditions 0 < N, 0 < b, 0 < K/n sont des hypothèses de l'énoncé lui-même (non-trivialité), pas des ajouts. L'hypothèse d'existence d'une injection vers Fin(2^(Nb)) formalise exactement « K (ou 2^n) configurations distinctes dans un réseau (N,b) », sans contenir la conclusion."
+}

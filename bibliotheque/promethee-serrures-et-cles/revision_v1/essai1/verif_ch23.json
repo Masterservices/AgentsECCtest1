@@ -1,0 +1,38 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée qui n'altère ni le plan, ni la voix du chapitre : elle prolonge en une seule phrase la mention déjà posée du chapitre 21. Aucune référence inventée (ni auteur + année, ni marque, ni outil), termes techniques exacts en français (« logarithme discret », « résistance aux préimages des fonctions de hachage », « preuve de connaissance »), hypothèses de sécurité réellement sous-jacentes aux protocoles d'authentification à divulgation nulle discutés ici, formulation sur le statut « standardisé / évalué » suffisamment générale pour ne pas attribuer une source précise. Aucune contradiction avec le contexte ni avec la distinction témoin/énoncé maintenue dans le paragraphe.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée : une seule phrase ajoutée à l'usage « Titres et attributs », sans changer la structure, la numérotation ni le plan du chapitre. Elle reste dans la voix du livre (ton réflexif, limites assumées) et ne contredit pas le contexte donné (chapitres 14, 19, 21). Aucune référence bibliographique inventée (ni auteur ni année), aucune marque, aucun outil nommé. Le contenu technique est exact et d'usage standard pour ce type de preuve : dépendance à la sécurité de schémas de signature et à des hypothèses de difficulté (logarithme discret, appariements), avec un statut de construction encore en évaluation et, pour certaines, une standardisation en cours — formulation prudente, sans affirmation sourcée ni promesse. Le point sur l'hypothèse sous-jacente complète utilement la limite institutionnelle déjà posée sans la contredire.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une attribution à une personne réelle (Pedersen) que le jury ne nomme pas (ni auteur + année), et ajoute un statut de standardisation/évaluation non sourcé et invérifiable ; le parenthetical rompt aussi le rythme et la voix du chapitre, qui restait volontairement neutre sur les hypothèses cryptographiques précises. Retouche refusée.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche n'ajoute aucune référence ni nom prohibé, mais elle rate la voix du livre et reste techniquement approximative. D'abord, elle s'insère exactement là où le paragraphe monte vers l'aphorisme annoncé (« une phrase que je répète volontiers »), en l'interrompant avec une nomenclature à deux parenthèses de type fiche technique — rupture de rythmo au mépris de la consigne « sans bouleverser le chapitre ». Ensuite, le registre n'est pas celui du livre : anglicisme « setup », étiquetage inédit (« statut standardisé », « statut évalué, voire spéculatif ») qui instaure une notation de statuts jamais posée ailleurs dans le passage. Sur le fond, « statut standardisé » ne s'applique pas à une hypothèse cryptographique (on standardise des primitives, pas la résistance aux collisions), et ramener toute l'extrémité à « connaissance d'exposant » est une étiquette étroite : les preuves d'exécution à installation de confiance reposent le plus souvent sur des hypothèses de type q-DH sur courbes à paire, la connaissance d'exposant n'étant qu'un cas particulier d'hypothèse de connaissance. Corriger mot à mot ne suffirait pas : il faudrait réécrire ou retirer la phrase, ce qui dépasse une petite correction.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "L'ajout est exact : la résistance aux collisions de la fonction de hachage est bien l'hypothèse de sécurité standard des preuves d'appartenance de type chemin de Merkle, ce qui s'inscrit dans la logique du chapitre (examiner les dépendances et les limites des preuves) et reste cohérent avec la mention du chapitre 12. La retouche est ciblée et ne bouleverse ni le plan ni la numérotation. En revanche, la mention '(statut standardisé)' est maladroite : elle reste vague, n'appelle aucune norme précise et rompt avec la voix personnelle de l'essai ; il convient de la retirer.",
+  "texte_corrige": "C'est un motif très répandu, dont l'hypothèse de sécurité sous-jacente est la résistance aux collisions des fonctions de hachage, mais il hérite d'une dépendance que je signale : la racine est un engagement à un ensemble choisi par quelqu'un.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "Erreur factuelle : le chiffrement homomorphe (schem type Paillier, ou FHE sur les réseaux / LWE) ne repose pas en général sur la difficulté du logarithme discret ; l'affirmation globale est fausse. La formulation « de statut évalué » est obscure, la construction « bien que… tandis que… » est maladroite, et le ton technique s'écarte de la voix du chapitre. Le détail algébrique ajouté entre aussi en tension avec la phrase qui suit (« les problèmes les plus graves ne sont presque jamais dans l'algèbre »). Aucune référence n'est inventée, mais la retouche n'est pas acceptable en l'état.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

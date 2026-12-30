@@ -1,0 +1,18 @@
+{
+ "retouches": [
+  {
+   "id": "R16.2",
+   "type": "inserer_apres",
+   "ancre": "Ce lemme est d'une importance capitale pour notre programme RTC. Il nous dit que si nous bornons la précision (ce qui est inévitable sur tout matériel informatique réel, que ce soit en 16, 32 ou 64 bits), un réseau récurrent, aussi profond ou large soit-il, s'effondre en un simple automate fini. La profondeur et la largeur ne peuvent pas compenser l'absence de précision.",
+   "texte": "### COROLLAIRE — Précision finie et Transformers\n\n**Corollaire (simulation à précision finie).** *Un Transformer à précision $p$ bits, de profondeur $L$ couches et de largeur $d$ se simule par un circuit à seuil de profondeur $O(L)$ et de taille polynomiale en $d$ et $2^p$.*\n\n**Statut : PROUVÉ.**\n\n**Courte preuve.** Une couche de Transformer agit sur des vecteurs de dimension $d$ : les produits matriciels, la softmax et les mises à jour *feed-forward* se décomposent en un circuit de taille polynomiale en $d$. Chaque opération arithmétique porte sur des quantités stockées sur $p$ bits, donc sur au plus $2^p$ valeurs distinctes, et se traduit par des portes à seuil de taille polynomiale en $2^p$. L'empilement de $L$ couches enchaîne ces circuits, ce qui donne une profondeur $O(L)$. $\\blacksquare$\n\n**Contraposée.** À profondeur et largeur fixées, $L$ et $d$ sont des constantes : la taille du circuit, polynomiale en $d$ et $2^p$, demeure bornée dès que $p$ est borné. Un tel circuit est fixe et ne peut calculer qu'un nombre fini de fonctions ; il ne saurait être Turing-complet. En d'autres termes, **à profondeur et largeur fixées, une précision non bornée est nécessaire pour la Turing-complétude.**",
+   "justification": "Ajout d'un corollaire explicite après le lemme d'effondrement, conformément à R16.2 : simulation d'un Transformer à précision $p$ bits, $L$ couches et largeur $d$ par un circuit à seuil de profondeur $O(L)$ et de taille polynomiale en $d$ et $2^p$, puis énoncé de la contraposée (précision non bornée nécessaire à la Turing-complétude à profondeur et largeur fixées). Retouche ciblée de taille limitée, sans référence nouvelle, dans la voix et le plan du chapitre."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.2",
+   "raison": "La seconde partie de la consigne porte sur le Chapitre 15 (section « Le contraste des deux régimes »), dont le texte n'a pas été fourni ; elle ne peut être appliquée ici sans risque de bouleverser le livre ou de contredire des passages inconnus."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

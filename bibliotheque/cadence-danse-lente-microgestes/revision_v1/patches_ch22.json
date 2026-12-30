@@ -1,0 +1,47 @@
+{
+ "retouches": [
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Je choose le verbe, pas l'adjectif.",
+   "texte": "Je choisis le verbe, pas l'adjectif.",
+   "justification": "L'anglicisme « somewhere » n'apparaît pas dans le chapitre fourni ; je corrige l'anglicisme résiduel « choose », présent dans le texte d'accompagnement, afin de réserver l'anglais aux blocs de prompt."
+  },
+  {
+   "id": "R1.3",
+   "type": "inserer_apres",
+   "ancre": "Sans grille, la déviation reste une impression. Avec grille, elle devient un diagnostic.",
+   "texte": "Les prompts proposés dans ce chapitre sont des outils descriptifs de génération d'image, non des protocoles scientifiques.",
+   "justification": "Ajoute au chapitre 22 la précision demandée sur le statut descriptif des prompts, sans référence bibliographique."
+  },
+  {
+   "id": "R1.15",
+   "type": "remplacer",
+   "ancre": "À ces cinq blocs, j'ajoute systématiquement deux précisions de cadre qui ne sont pas des gestes : **plan fixe, fond uni, lumière neutre, vêtement uni sans inscription**.",
+   "texte": "À ces cinq blocs, j'ajoute systématiquement quatre précisions de cadre qui ne sont pas des gestes : **plan fixe, fond uni, lumière neutre, vêtement uni sans inscription**.",
+   "justification": "Cohérence interne de l'anatomie du prompt : la phrase annonce « deux précisions » mais en énumère quatre."
+  },
+  {
+   "id": "R1.15",
+   "type": "remplacer",
+   "ancre": "Les cinq premiers segments sont identiques, mot pour mot : corps adulte, cadre, âge. Ensuite, tout diffère.",
+   "texte": "Les blocs de corps adulte et de cadre, ainsi que l'âge, sont identiques, mot pour mot. Ensuite, tout diffère.",
+   "justification": "Cohérence interne de la comparaison D-035/D-036 : l'annonce de « cinq premiers segments » ne correspond pas aux trois éléments cités, alors que les prompts partagent l'âge, le corps adulte et quatre éléments de cadre."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.2",
+   "raison": "Le mot « somewhere » est absent du chapitre fourni : aucune occurrence exacte à remplacer. La correction de « choose » traite l'anglicisme résiduel visible dans le commentaire."
+  },
+  {
+   "id": "R1.3",
+   "raison": "Le volet concernant le chapitre 2 n'a pas été traité : le texte du chapitre 2 n'est pas fourni, donc l'incise sur « le regard précède » ne peut pas être insérée sans reconstitution."
+  },
+  {
+   "id": "R1.15",
+   "raison": "La grille d'adaptation du chapitre 23 et les renvois vers les sections des autres chapitres n'ont pas pu être vérifiés, faute des textes correspondants. La cohérence interne du chapitre 22 a été corrigée."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

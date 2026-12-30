@@ -1,0 +1,27 @@
+{
+ "retouches": [
+  {
+   "id": "R1i",
+   "type": "remplacer",
+   "ancre": "*   **En réel :** Utilisez des repères au sol (T-marks) pour le dolly et des repères sur la bague de l'objectif pour le zoom. Répétez le mouvement à vide. Si le budget le permet, le motion control programmé reste la seule garantie d'une synchronisation parfaite à l'image près.\n*   **En IA :** Ne vous fiez pas uniquement au prompt textuel. Utilisez des outils de contrôle spatial (comme ControlNet avec des cartes de profondeur ou des squelettes 3D) pour verrouiller la position et la taille du sujet dans l'espace latent. Sur des plateformes comme ComfyUI, l'utilisation de nœuds de suivi de mouvement (tracking) permettant d'ancrer une « bounding box » sur le sujet et d'appliquer un recadrage compensatoire en temps réel est indispensable.",
+   "texte": "*   **Tournage :** Tracez des repères au sol pour le chariot et sur la bague de l'objectif pour la focale. Effectuez des répétitions à vide pour caler la chorégraphie.\n*   **Prompt :** Verrouillez la géométrie de la scène en décrivant explicitement l'ancrage spatial du sujet et son échelle invariable.\n*   **Montage et génération :** Utilisez des cartes de profondeur pour contraindre l'espace latent. En post-production, ancrez un cadre de suivi sur le sujet pour appliquer un recadrage compensatoire si une légère dérive subsiste.",
+   "justification": "Reformulation en consignes opérationnelles (tournage, prompt, montage) et suppression des noms d'outils d'IA et de marques pour respecter les règles absolues."
+  },
+  {
+   "id": "R1i",
+   "type": "remplacer",
+   "ancre": "*   **En réel :** Fermez le diaphragme (par exemple à f/5.6 ou f/8) pour augmenter la profondeur de champ et vous donner une marge d'erreur. Utilisez des systèmes de mesure de distance par LiDAR ou ultrasons (comme le Preston FIZ ou le Teradek RT) couplés à des moteurs de focus pour un suivi automatisé et infaillible.\n*   **En IA :** Intégrez dans votre prompt positif des termes qui forcent la netteté : `deep focus, sharp subject, crisp facial details, hyper-detailed eyes`. Évitez les termes comme `shallow depth of field` ou `bokeh` pendant un mouvement de caméra complexe, car l'IA aura du mal à maintenir le masque de flou sur un sujet en mouvement relatif. En post-production, des outils de masquage basés sur l'IA (comme le Magic Mask de DaVinci Resolve) peuvent permettre d'isoler le sujet et de lui appliquer un accentuateur de netteté (sharpening) localisé.",
+   "texte": "*   **Tournage :** Fermez le diaphragme vers f/5.6 ou f/8 pour élargir la profondeur de champ. Couplez des télémètres laser à des moteurs de point pour automatiser le suivi.\n*   **Prompt :** Forcez la netteté avec des descripteurs comme `deep focus, sharp subject, crisp facial details`. Bannissez `shallow depth of field` qui fragilise le masque de netteté lors de translations complexes.\n*   **Montage :** Isolez le sujet par un masquage automatique et appliquez un accentuateur de netteté localisé pour rattraper un front de point qui aurait fui.",
+   "justification": "Reformulation en consignes opérationnelles (tournage, prompt, montage) et suppression des noms d'outils d'IA et de marques pour respecter les règles absolues."
+  },
+  {
+   "id": "R1i",
+   "type": "remplacer",
+   "ancre": "*   **En réel :** Rappelez-vous la formule : le mouvement physique doit toujours s'opposer au mouvement optique. Dolly In = Zoom Out. Dolly Out = Zoom In. Assurez-vous que votre arrière-plan contient des éléments à différentes profondeurs (premier plan, plan moyen, arrière-plan lointain) pour exacerber l'effet de parallaxe. Un mur plat à deux mètres du sujet ne produira jamais un bon zoom compensé.\n*   **En IA :** Bannissez le terme `zoom` seul de votre prompt. Utilisez une terminologie technique explicite décrivant les deux actions simultanées et opposées : `camera tracking backward while zooming in telephoto, dolly out with focal length increase, z-axis translation opposite to FOV narrowing`. Si l'outil le permet (comme dans les interfaces de caméra 3D de certains logiciels d'IA), animez manuellement le paramètre de position Z de la caméra dans un sens, et le paramètre de focale (Focal Length) dans l'autre.",
+   "texte": "*   **Tournage :** Appliquez strictement l'opposition : avancer physiquement exige de dézoomer, reculer exige de zoomer. Placez des éléments à diverses profondeurs pour exacerber le parallaxe.\n*   **Prompt :** Bannissez le terme `zoom` isolé. Décrivez les actions opposées : `camera tracking backward while zooming in telephoto, z-axis translation opposite to FOV narrowing`.\n*   **Génération et montage :** Animez manuellement l'axe Z de la caméra virtuelle dans un sens et la focale dans l'autre, puis vérifiez en post-production que le sujet ne subit pas de mise à l'échelle globale.",
+   "justification": "Reformulation en consignes opérationnelles (tournage, prompt, montage) et suppression des noms d'outils d'IA et de marques pour respecter les règles absolues."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

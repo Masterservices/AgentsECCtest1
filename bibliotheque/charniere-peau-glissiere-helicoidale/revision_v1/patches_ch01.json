@@ -1,0 +1,58 @@
+{
+ "retouches": [
+  {
+   "id": "R1-06",
+   "type": "inserer_apres",
+   "ancre": "Une peau, dans ce livre, n’est pas un accessoire posé après coup : c’est l’enveloppe qui accompagne ce mouvement, qui le rend lisible et qui en dessine les zones d’étirement, de compression et de glissement.",
+   "texte": "\n\nLe fil conducteur de cet ouvrage est concret : nous partirons d'une liaison simple, la glissière, pour habiller sa peau, avant de la mettre à l'épreuve via un protocole d'observation (chapitre 23), pour enfin retrouver l'ensemble des trente-quatre peaux répertoriées dans l'atlas final (chapitre 24).",
+   "justification": "Ajout du paragraphe « fil conducteur » en ouverture du chapitre 1 pour présenter concrètement le parcours du lecteur."
+  },
+  {
+   "id": "R1-09",
+   "type": "inserer_apres",
+   "ancre": "Ce premier chapitre pose donc un geste simple : lire la liaison, nommer ses axes, choisir des cotes d’exemple, puis seulement imaginer la surface que la peau devra suivre. Je travaille ici sur des machines fictives. Cela ne dispense pas de rigueur ; cela me permet seulement de choisir les nombres qui rendent le dessin clair, sans les faire passer pour des normes.",
+   "texte": "\n\n> **Repères pour commencer**\n> — **Glissière** : translation rectiligne le long d'un axe. Schéma : `⊞──▶ x`\n> — **Pivot glissant** : rotation et translation sur un même axe. Schéma : `↻⇅ z`\n> — **Hélicoïdale** : avance proportionnelle à la rotation. Schéma : `⟳→ z`\n> Ces rappels cinématiques fondent la géométrie de la surface balayée. La peau n'est que la traduction matérielle de ces degrés de liberté.",
+   "justification": "Ajout de l'encadré « Repères pour commencer » avec schémas de principe pour les trois liaisons, sans créer de glossaire séparé."
+  },
+  {
+   "id": "R1-03",
+   "type": "inserer_apres",
+   "ancre": "Mon propos reste celui du patronage fictif : apprendre à lire, à nommer et à tracer.",
+   "texte": " S'il s'appuie sur des objets fictifs (vérin fictif, robot fictif, vis fictive) pour la démonstration, le livre distingue rigoureusement ces exemples des principes mécaniques réels et universels qui les régissent, tels que les degrés de liberté et la surface balayée.",
+   "justification": "Ajout de la phrase explicite distinguant objets fictifs et principes mécaniques réels dans la section « Ce que le livre n'est pas »."
+  },
+  {
+   "id": "R1-03",
+   "type": "remplacer",
+   "ancre": "Je marque les deux lignes de crête, puis je dessine autour d’elles des zones de compression plus denses.",
+   "texte": "Je marque les deux lignes de pli, puis je dessine autour d’elles des zones de compression plus denses.",
+   "justification": "Homogénéisation du vocabulaire de patronage en remplaçant « lignes de crête » par « lignes de pli » pour conserver le même sens partout."
+  },
+  {
+   "id": "R1-01",
+   "type": "remplacer",
+   "ancre": "Diamètre d’axe `d = 40 mm [exemple]`, soit un développement de cylindre d’environ `π·d ≈ 126 mm [exemple calculé]`. Recouvrement de couture `R = 10 mm [exemple]`, largeur développée d’environ `136 mm [exemple calculé]`. Course utile `Cu = 180 mm [exemple]`, course morte `Cm = 16 mm [exemple]`, course totale `Ct = 196 mm [exemple]`. Longueur repliée `Lrep = 64 mm [exemple]` ; longueur au début de la course utile `Lrep + Cm = 80 mm [exemple]` ; longueur en fin de course `Lmax = 260 mm [exemple]`. Deux plis seulement : `n = 2 [exemple]`. Marge de couture `m = 6 mm [exemple]`, longueur de panneau développé `Lmax + 2m = 272 mm [exemple calculé]`.",
+   "texte": "Diamètre d’axe $d = 40 \\text{ mm}$ [exemple], soit un développement de cylindre d’environ $\\pi \\cdot d \\approx 126 \\text{ mm}$ [exemple calculé]. Recouvrement de couture $R = 10 \\text{ mm}$ [exemple], largeur développée d’environ $136 \\text{ mm}$ [exemple calculé]. Course utile $C_u = 180 \\text{ mm}$ [exemple], course morte $C_m = 16 \\text{ mm}$ [exemple], course totale $C_t = 196 \\text{ mm}$ [exemple]. Longueur repliée $L_{\\text{rep}} = 64 \\text{ mm}$ [exemple] ; longueur au début de la course utile $L_{\\text{rep}} + C_m = 80 \\text{ mm}$ [exemple] ; longueur en fin de course $L_{\\max} = 260 \\text{ mm}$ [exemple]. Deux plis seulement : $n = 2$ [exemple]. Marge de couture $m = 6 \\text{ mm}$ [exemple], longueur de panneau développé $L_{\\max} + 2m = 272 \\text{ mm}$ [exemple calculé].",
+   "justification": "Application de la règle absolue sur les formules en LaTeX (inline avec $...$) et vérification des dimensions lors de la relecture globale du chapitre."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-01",
+   "raison": "Les anglicismes et coquilles spécifiques signalés (movement, raye, corners, cisillé, familiar, hélicoïdal es, à l'alternative, galaxies) sont absents du texte fourni du chapitre 1. L'orthographe des termes de patronage présents (pli, écaille, manchette) est déjà correcte et uniforme."
+  },
+  {
+   "id": "R1-03",
+   "raison": "Le rappel en ouverture du chapitre 23 sur les protocoles d'observation ne peut être traité car le texte du chapitre 23 n'est pas fourni dans ce contexte."
+  },
+  {
+   "id": "R1-06",
+   "raison": "Le bouclage du fil conducteur en deux phrases dans l'ouverture du chapitre 24 ne peut être traité car le texte du chapitre 24 n'est pas fourni."
+  },
+  {
+   "id": "R1-09",
+   "raison": "L'ajout d'une glose avant la première utilisation de « deux degrés de liberté simultanés » au chapitre 12 ne peut être traité car le texte du chapitre 12 n'est pas fourni."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

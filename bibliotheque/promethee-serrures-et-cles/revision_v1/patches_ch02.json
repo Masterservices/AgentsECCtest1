@@ -1,0 +1,64 @@
+{
+ "retouches": [
+  {
+   "id": "R1-C-1-1",
+   "type": "remplacer",
+   "ancre": "Je vais utiliser quelques notations standard throughout ce livre.",
+   "texte": "Je vais utiliser quelques notations standard tout au long de ce livre.",
+   "justification": "Correction d'un anglicisme résiduel lors de la relecture linguistique du chapitre."
+  },
+  {
+   "id": "R1-C-1-2",
+   "type": "remplacer",
+   "ancre": "Mathématiquement, il n'y a pas d'attaque connue qui soit significativement meilleure que de essayer toutes les $2^{256}$ clés possibles.",
+   "texte": "Mathématiquement, il n'y a pas d'attaque connue qui soit significativement meilleure que d'essayer toutes les $2^{256}$ clés possibles.",
+   "justification": "Correction de l'élision fautive « de essayer » en « d'essayer »."
+  },
+  {
+   "id": "R1-C-1-3",
+   "type": "remplacer",
+   "ancre": "Pour vous donner une idée, $2^{256}$ est à peu près égal au nombre d'atomes dans l'univers observable, élevé à la puissance 3.",
+   "texte": "Pour vous donner une idée, $2^{256} \\approx 10^{77}$, un ordre de grandeur comparable au nombre d'atomes dans l'univers observable.",
+   "justification": "Correction d'une erreur d'ordre de grandeur : $2^{256}$ vaut environ $1{,}16 \\times 10^{77}$, et non le nombre d'atomes de l'univers élevé au cube."
+  },
+  {
+   "id": "R1-C-1-4",
+   "type": "remplacer",
+   "ancre": "Vous pouvez avoir les meilleures mathématiques du monde, si le déploiement est mauvais, le système est vulnérable. Vous pouvez avoir un déploiement parfait, si les mathématiques sont faibles, le système est vulnérable.",
+   "texte": "Vous pouvez avoir les meilleures mathématiques du monde : si le déploiement est mauvais, le système est vulnérable. Vous pouvez avoir un déploiement parfait : si les mathématiques sont faibles, le système est vulnérable.",
+   "justification": "Correction de la construction conditionnelle et de la ponctuation, fautives dans les deux phrases parallèles."
+  },
+  {
+   "id": "R1-C-2-1",
+   "type": "inserer_apres",
+   "ancre": "4. **Inverse** : pour tout $a \\in G$, il existe un élément $a^{-1} \\in G$ tel que $a \\cdot a^{-1} = a^{-1} \\cdot a = e$.",
+   "texte": "Autrement dit, un groupe est un ensemble où l'on peut combiner deux éléments sans jamais en sortir, où l'on peut regrouper les combinaisons sans changer le résultat, où un élément neutre ne change rien, et où chaque élément possède un inverse qui le ramène au neutre.",
+   "justification": "Ajout d'une reformulation en langage courant après la définition formelle de groupe, sans modifier les axiomes ni la notation."
+  },
+  {
+   "id": "R1-C-2-2",
+   "type": "inserer_apres",
+   "ancre": "Si en plus l'opération est commutative (c'est-à-dire $a \\cdot b = b \\cdot a$ pour tous $a, b \\in G$), on dit que le groupe est **abélien** ou **commutatif**.",
+   "texte": "Autrement dit, dans un groupe abélien, on peut échanger l'ordre de deux éléments avant de les combiner : le résultat reste le même.",
+   "justification": "Ajout d'une reformulation intuitive après la définition formelle de groupe abélien, en conservant la notation existante."
+  },
+  {
+   "id": "R1-C-2-3",
+   "type": "inserer_apres",
+   "ancre": "Donc $(\\{0, 1, 2, 3, 4, 5, 6\\}, + \\mod 7)$ est un groupe. C'est un groupe fini (il a 7 éléments) et abélien (l'addition est commutative).",
+   "texte": "Autrement dit, on tourne en rond dans un ensemble fini : les sept restes possibles ferment le cercle des résultats, et l'on retombe toujours sur l'un d'eux.",
+   "justification": "Ajout d'une prise intuitive pour le cas fini, juste après l'exemple qui introduit un groupe fini."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-C-1 (ch. 16 et coquilles absentes du ch. 2)",
+   "raison": "Le chapitre 2 fourni ne contient aucune des formes « consistant », « structuralle », « de agilité », « un suite » ou « Le atelier qui suit suit » ; je n'ai donc pas fabriqué d'ancre. Leurs occurrences éventuelles au chapitre 16 ne peuvent être corrigées sans le texte de ce chapitre."
+  },
+  {
+   "id": "R1-C-2 (ch. 16)",
+   "raison": "Le chapitre 16 n'est pas fourni ; impossible d'insérer les reformulations après chaque définition formelle sans ancre exacte, et je ne veux pas inventer le texte ni la numérotation."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

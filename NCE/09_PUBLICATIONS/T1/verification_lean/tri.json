@@ -1,0 +1,74 @@
+{
+ "E002": {
+  "classe": "theorie",
+  "raison": "L'énoncé mêle alpha-renommage, encodage en caractères/bits et borne asymptotique sans modèle opératoire précis, ce qui demande de reconstruire une théorie de la représentation et du coût."
+ },
+ "E004": {
+  "classe": "theorie",
+  "raison": "La borne de temps O(n×m) exige un modèle de coût machine non fourni ; sans lui, seul un bornage de taille serait accessible."
+ },
+ "E005": {
+  "classe": "calculatoire",
+  "raison": "C'est un lemme de substitution pour une réduction parallèle locale, prouvable par induction sur la syntaxe et la relation sans théorie globale."
+ },
+ "E006": {
+  "classe": "calculatoire",
+  "raison": "C'est la propriété du diamant d'une relation inductive locale sur les termes, accessible par une induction standard avec le lemme de substitution."
+ },
+ "E007": {
+  "classe": "theorie",
+  "raison": "La confluence de β est le théorème de Church-Rosser, qui exige toute la metathéorie du lambda-calcul (alpha, substitution, réduction parallèle) et dépasse largement cent lignes."
+ },
+ "E008": {
+  "classe": "theorie",
+  "raison": "L'unicité de la forme normale à alpha-équivalence près est un corollaire de la confluence et requiert la même infrastructure globale."
+ },
+ "E009": {
+  "classe": "theorie",
+  "raison": "La cohérence du lambda-calcul demande un modèle ou le théorème de Church-Rosser pour exhiber deux termes non bêta-égaux, donc toute la théorie."
+ },
+ "E010": {
+  "classe": "calculatoire",
+  "raison": "C'est l'unicité du typage, simple induction sur une dérivation STLC définie localement."
+ },
+ "E011": {
+  "classe": "calculatoire",
+  "raison": "C'est l'affaiblissement du contexte, prouvable par induction sur la dérivation avec une hypothèse de fraîcheur."
+ },
+ "E012": {
+  "classe": "calculatoire",
+  "raison": "C'est l'échange de deux hypothèses de contexte, simple induction sur la dérivation et le lookup."
+ },
+ "E013": {
+  "classe": "calculatoire",
+  "raison": "C'est le lemme de substitution du typage STLC, formalisable par induction en définissant localement syntaxe, types et contextes."
+ },
+ "E014": {
+  "classe": "calculatoire",
+  "raison": "C'est la préservation du typage par β-réduction, induction sur la réduction utilisant le lemme de substitution."
+ },
+ "E015": {
+  "classe": "calculatoire",
+  "raison": "C'est le progrès des termes clos bien typés, preuve par induction sur le typage avec formes canoniques."
+ },
+ "E016": {
+  "classe": "calculatoire",
+  "raison": "La non-typabilité de λx.xx se prouve par inversion et occurs-check sur les types, exemple explicite de petite taille."
+ },
+ "E017": {
+  "classe": "calculatoire",
+  "raison": "Les non-typabilités de Ω et Y se déduisent par inversion et occurs-check des mêmes arguments, sans théorie globale."
+ },
+ "E018": {
+  "classe": "calculatoire",
+  "raison": "Lemme syntaxique explicite sur la taille et la substitution, prouvable par récurrence sur une structure de termes définie localement en quelques lignes."
+ },
+ "E019": {
+  "classe": "calculatoire",
+  "raison": "Énoncé combinatoire avec borne explicite |M|/2, prouvable en montrant que chaque étape bêta fait décroître la taille d'au moins 2, sur des termes définis localement."
+ },
+ "E020": {
+  "classe": "calculatoire",
+  "raison": "Lemme de simulation explicite entre réduction let et bêta-réduction via une traduction, sur des structures de termes définissables localement en quelques lignes."
+ }
+}

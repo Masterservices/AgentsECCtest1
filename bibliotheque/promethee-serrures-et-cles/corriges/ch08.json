@@ -1,0 +1,66 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dériver trois clés distinctes d'une même graine à l'aide d'étiquettes différentes",
+   "corrige": "**Objectif** : Comprendre le mécanisme de dérivation hiérarchique et l'importance cruciale de la séparation des contextes via les étiquettes.\n\n**Étape 1 : Phase d'extraction**\nLa graine secrète $S$ de 256 bits est d'abord passée dans la phase d'extraction de HKDF, éventuellement avec un sel, pour obtenir une pseudo-clé extraite ($PRK$) de qualité uniforme :\n$$PRK = \\text{HKDF-Extract}(\\text{sel}, S)$$\nCette $PRK$ concentre l'entropie de la graine $S$.\n\n**Étape 2 : Phase d'expansion**\nOn utilise ensuite la phase d'expansion pour générer les trois clés de 32 octets (256 bits) nécessaires. C'est ici que les étiquettes (informations de contexte) jouent leur rôle de séparateur :\n- Pour le chiffrement au repos :\n$$k_{\\text{chiffrement}} = \\text{HKDF-Expand}(PRK, \\text{«serveur-X-v1-aes256-rest»}, 32)$$\n- Pour la signature des journaux :\n$$k_{\\text{signature}} = \\text{HKDF-Expand}(PRK, \\text{«serveur-X-v1-hmac-sha256-audit»}, 32)$$\n- Pour l'authentification TLS :\n$$k_{\\text{authentification}} = \\text{HKDF-Expand}(PRK, \\text{«serveur-X-v1-tls-cluster-node»}, 32)$$\n\n**Étape 3 : Effet avalanche et séparation**\nGrâce aux propriétés cryptographiques de HKDF, chaque combinaison $(PRK, \\text{étiquette})$ produit une sortie radicalement différente. C'est l'effet avalanche : modifier un seul caractère de l'étiquette bouleverse totalement la clé de sortie. Les trois clés sont donc cryptographiquement indépendantes.\n\n**Étape 4 : Conséquences d'une étiquette unique**\nSi l'on utilisait la même étiquette (par exemple $\\text{«serveur-X»}$) pour les trois appels, la fonction déterministe produirait exactement la même suite de 32 octets :\n$$k_{\\text{chiffrement}} = k_{\\text{signature}} = k_{\\text{authentification}}$$\n**Pourquoi est-ce catastrophique ?**\n1. **Confusion de protocole** : Une clé conçue pour un usage (ex. HMAC) se retrouverait utilisée dans un autre contexte (ex. AES). Cela peut ouvrir des failles mathématiques ou protocolaires.\n2. **Propagation de la compromission** : Si une vulnérabilité dans l'implémentation TLS permet à un attaquant de récupérer $k_{\\text{authentification}}$, il possède automatiquement $k_{\\text{chiffrement}}$. Il peut alors déchiffrer l'intégralité de la base de données au repos. La séparation des contextes confine les dégâts.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "32*8",
+     "valeur": "256",
+     "ok": true,
+     "calcule": "256"
+    },
+    {
+     "expression": "256/8",
+     "valeur": "32",
+     "ok": true,
+     "calcule": "32"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Expliquer pourquoi un sel n'est pas nécessairement un secret",
+   "corrige": "**Objectif** : Distinguer le rôle d'unicité du sel de la notion de confidentialité, et comprendre les limites opérationnelles du chiffrement du sel.\n\n**Étape 1 : Le véritable rôle du sel**\nLe sel n'est pas un secret. Son rôle est d'être un **paramètre d'unicité**.\n1. **Empêcher les empreintes identiques** : Si deux utilisateurs choisissent le même mot de passe, des sels différents garantissent que leurs empreintes stockées en base seront différentes. L'attaquant ne peut pas repérer les mots de passe faibles par simple comparaison.\n2. **Invalider les tables précalculées** : Sans sel, un attaquant peut utiliser des tables arc-en-ciel (dictionnaires de hachages précalculés) pour retrouver un mot de passe en une fraction de seconde. Avec un sel unique et aléatoire par utilisateur, l'attaquant doit recalculer l'intégralité de son dictionnaire pour *chaque* sel spécifique.\n\n**Étape 2 : Analyse de la proposition du développeur junior**\nLe développeur propose de chiffrer le sel avec une clé maîtresse.\n- S'il rend le sel secret, il ne s'agit plus d'un sel classique mais d'un **poivre** (*pepper*). Le poivre a une utilité, mais il ne remplace pas le sel : il faut *toujours* un sel unique par utilisateur en plus du poivre.\n- **Complexité opérationnelle** : Chiffrer le sel oblige à gérer une clé maîtresse de chiffrement des sels. Si cette clé est perdue (ex. suite à une corruption de base de données ou un incident de sauvegarde), *tous* les mots de passe de la base deviennent impossibles à vérifier, ce qui équivaut à une perte totale des comptes utilisateurs.\n- **Bénéfice disproportionné** : Si la fonction de hachage sous-jacente est robuste et lente (comme Argon2) et que les utilisateurs ont des mots de passe corrects, le surcoût de gestion d'une clé de chiffrement pour les sels n'apporte pas de bénéfice de sécurité proportionnel au risque opérationnel.\n\n**Conclusion pour le développeur** :\nLe sel doit être généré aléatoirement (ex. 128 bits), stocké en clair aux côtés de l'empreinte, et son unicité fait tout le travail de protection contre les attaques précalculées. La vraie protection contre le vol de la base réside dans l'utilisation d'une fonction de dérivation lente (coût calculatoire et mémoire).",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 3,
+   "titre": "Comparer le coût d'un étirement volontaire et le coût d'une recherche hors ligne",
+   "corrige": "**Objectif** : Quantifier l'impact de l'étirement de clé (fonctions lentes) sur le temps de cassage d'un dictionnaire de mots de passe, et comprendre son rôle dans la stratégie de défense.\n\n**Données du problème** :\n- Taille du dictionnaire de l'attaquant : $N = 1 \\text{ milliard} = 10^9$ mots de passe.\n- Vitesse de hachage rapide (SHA-256 sur GPU) : $V_{\\text{rapide}} = 10 \\text{ millions/s} = 10^7 \\text{ tentatives/s}$.\n- Vitesse avec étirement (Argon2 sur GPU) : $V_{\\text{lent}} = 500 \\text{ tentatives/s}$.\n\n**Étape 1 : Calcul du temps pour le Scénario 1 (sans étirement)**\nLe temps $T_1$ nécessaire pour tester l'intégralité du dictionnaire avec un hachage rapide est :\n$$T_1 = \\frac{N}{V_{\\text{rapide}}} = \\frac{10^9}{10^7} = 100 \\text{ secondes}$$\n*Conversion* : $100 \\text{ secondes} = 1 \\text{ minute et } 40 \\text{ secondes}$.\n*Analyse* : L'attaque est triviale, quasi instantanée à l'échelle humaine. L'attaquant peut compromettre une part significative des comptes avant même que l'administration ne détecte la fuite.\n\n**Étape 2 : Calcul du temps pour le Scénario 2 (avec étirement Argon2)**\nLe temps $T_2$ nécessaire avec le paramétrage Argon2 (coût mémoire élevé limitant le parallélisme sur GPU) est :\n$$T_2 = \\frac{N}{V_{\\text{lent}}} = \\frac{10^9}{500} = 2\\,000\\,000 \\text{ secondes}$$\n*Conversion en heures* : $\\frac{2\\,000\\,000}{3600} \\approx 555,56 \\text{ heures}$.\n*Conversion en jours* : $\\frac{555,56}{24} \\approx 23,15 \\text{ jours}$.\n*Analyse* : L'attaque nécessite plus de trois semaines de calcul intensif, ininterrompu et coûteux en énergie sur l'ensemble du cluster de l'attaquant.\n\n**Étape 3 : Conclusion sur l'utilité de l'étirement**\nL'étirement volontaire (le coût imposé par Argon2) ne rend pas l'attaque mathématiquement impossible, mais il modifie radicalement **l'équation économique et temporelle** de l'adversaire.\n1. **Gain de temps pour la défense** : Passer de 2 minutes à 23 jours donne aux administrateurs une fenêtre de tir cruciale pour détecter l'intrusion, révoquer les accès, forcer la réinitialisation des mots de passe et prévenir les utilisateurs.\n2. **Coût économique** : Faire tourner un cluster de GPU à pleine charge pendant 23 jours représente un coût financier qui peut dépasser la valeur des données volées, décourageant ainsi l'attaquant rationnel.\n3. **Limite** : Comme vu dans le cours, cela ne protège pas contre les mots de passe extrêmement faibles (ex. $\\text{«123456»}$) qui seront trouvés dès les premières secondes dans les deux scénarios. L'étirement est une défense en profondeur qui doit être couplée à une politique de mots de passe robustes.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1000000000/10000000",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    },
+    {
+     "expression": "1000000000/500",
+     "valeur": "2000000",
+     "ok": true,
+     "calcule": "2e+06"
+    },
+    {
+     "expression": "2000000/3600",
+     "valeur": "555.56",
+     "ok": true,
+     "calcule": "555.556"
+    },
+    {
+     "expression": "555.56/24",
+     "valeur": "23.15",
+     "ok": true,
+     "calcule": "23.1483"
+    }
+   ]
+  }
+ ]
+}

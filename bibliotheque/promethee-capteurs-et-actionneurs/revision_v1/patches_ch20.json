@@ -1,0 +1,25 @@
+{
+ "retouches": [
+  {
+   "id": "R16-1",
+   "type": "remplacer",
+   "ancre": "Il doit absorber les variations de volume, dissiper la chaleur (l'huile chauffe de 1 à 2 °C par tranche de 100 bar de perte de charge), et laisser les bulles d'air s'échapper.",
+   "texte": "Il doit absorber les variations de volume, dissiper la chaleur (l'huile s'échauffe de $\\Delta T = \\Delta p/(\\rho \\cdot c_p) \\approx 6$ °C pour 100 bar de perte de charge, avec $\\rho \\approx 870\\ \\mathrm{kg/m^3}$ et $c_p \\approx 2\\,000\\ \\mathrm{J \\cdot kg^{-1} \\cdot K^{-1}}$ pour une huile minérale type), et laisser les bulles d'air s'échapper.",
+   "justification": "R16-1(c) : la valeur initiale de 1 à 2 °C pour 100 bar est erronée. Le calcul thermodynamique donne ΔT = Δp/(ρ·c_p) = 10^7/(870×2000) ≈ 5,75 °C, soit environ 6 °C. La formule et les paramètres ρ et c_p sont ajoutés conformément à la consigne, en unités SI cohérentes avec le reste du chapitre."
+  },
+  {
+   "id": "R16-1",
+   "type": "remplacer",
+   "ancre": "Un réservoir bien dimensionné fait 3 à 5 fois le débit de la pompe.",
+   "texte": "Un réservoir bien dimensionné a un volume de 3 à 5 fois le débit minute exprimé en litres.",
+   "justification": "R16-1(d) : reformulation explicite du dimensionnement, avec l'unité litre demandée. Satisfait également R1-1 pour la partie « unités du réservoir » du chapitre 20, le litre étant homogène aux L/min employés dans les ordres de grandeur du chapitre (§ 20.6) et aux décilitres du § 20.3."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-1",
+   "raison": "Les corrections « la photons » → « les photons » et « dévance » → « devance » concernent le chapitre 6 (télémétrie laser), qui n'a pas été fourni dans la demande : elles ne peuvent être appliquées ici. La partie de R1-1 relative à l'homogénéisation des unités du réservoir du chapitre 20 est satisfaite via la retouche R16-1 (emploi du litre, cohérent avec les L/min du chapitre). Enfin, aucun accord grammatical fautif n'a été identifié dans l'introduction et les premiers paragraphes du chapitre 20 fourni ; aucune retouche supplémentaire n'a donc été ajoutée à ce titre."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

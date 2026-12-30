@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Tracer la courbe pour un zoom 35 → 85 mm en 4 secondes",
+   "corrige": "**Rappel de l'énoncé.** On considère un zoom avant de $f_0 = 35\\ \\text{mm}$ à $f_1 = 85\\ \\text{mm}$, de durée $T = 4\\ \\text{s}$, suivant la courbe cubique smoothstep $S(\\tau) = 3\\tau^2 - 2\\tau^3$. On demande les focales et les vitesses aux instants $t \\in \\{0\\ ;\\ 0{,}5\\ ;\\ 1\\ ;\\ 2\\ ;\\ 3\\ ;\\ 3{,}5\\ ;\\ 4\\}\\ \\text{s}$, ainsi que la vitesse au milieu du plan.\n\n---\n\n### Étape 1 — Identifier les paramètres\n\n- Focale initiale : $f_0 = 35\\ \\text{mm}$\n- Focale finale : $f_1 = 85\\ \\text{mm}$\n- Amplitude : $\\Delta f = f_1 - f_0 = 50\\ \\text{mm}$\n- Durée totale : $T = 4\\ \\text{s}$\n\n### Étape 2 — Écrire les expressions de $\\tau$, $f(t)$ et $v(t)$\n\nLe temps normalisé vaut :\n$$\\tau = \\frac{t - t_0}{T} = \\frac{t}{4}$$\npuisque l'on prend $t_0 = 0$.\n\nLa focale suit :\n$$f(t) = f_0 + (f_1 - f_0)\\,S(\\tau) = 35 + 50\\,(3\\tau^2 - 2\\tau^3)$$\n\nLa vitesse instantanée s'obtient en dérivant par rapport à $t$. D'après le chapitre :\n$$f'(t) = \\frac{6(f_1 - f_0)}{T}\\,\\tau(1-\\tau) = \\frac{6 \\times 50}{4}\\,\\tau(1-\\tau) = 75\\,\\tau(1-\\tau)\\quad(\\text{mm/s})$$\n\n> **À retenir.** Le facteur $75\\ \\text{mm/s}$ est la vitesse maximale *non atteinte* : il est multiplié par $\\tau(1-\\tau)$, qui vaut au plus $0{,}25$ (à $\\tau = 0{,}5$).\n\n### Étape 3 — Calculer ligne par ligne\n\nOn applique systématiquement les trois formules : $\\tau = t/4$, $S(\\tau) = 3\\tau^2 - 2\\tau^3$, $f = 35 + 50\\,S$, $v = 75\\,\\tau(1-\\tau)$.\n\n- **$t = 0{,}0\\ \\text{s}$** : $\\tau = 0$, $S(0) = 0$, $f = 35{,}0\\ \\text{mm}$, $v = 0\\ \\text{mm/s}$.\n- **$t = 0{,}5\\ \\text{s}$** : $\\tau = 0{,}125$, $S = 3\\times 0{,}015625 - 2\\times 0{,}001953 = 0{,}04297$, $f = 35 + 50\\times 0{,}04297 \\approx 37{,}1\\ \\text{mm}$, $v = 75\\times 0{,}125\\times 0{,}875 \\approx 8{,}2\\ \\text{mm/s}$.\n- **$t = 1{,}0\\ \\text{s}$** : $\\tau = 0{,}25$, $S = 0{,}15625$, $f \\approx 42{,}8\\ \\text{mm}$, $v \\approx 14{,}1\\ \\text{mm/s}$.\n- **$t = 2{,}0\\ \\text{s}$** : $\\tau = 0{,}5$, $S = 0{,}5$, $f = 60{,}0\\ \\text{mm}$, $v = 75\\times 0{,}25 = 18{,}75\\ \\text{mm/s}$.\n- **$t = 3{,}0\\ \\text{s}$** : $\\tau = 0{,}75$, $S = 0{,}84375$, $f \\approx 77{,}2\\ \\text{mm}$, $v \\approx 14{,}1\\ \\text{mm/s}$.\n- **$t = 3{,}5\\ \\text{s}$** : $\\tau = 0{,}875$, $S \\approx 0{,}957$, $f \\approx 82{,}9\\ \\text{mm}$, $v \\approx 8{,}2\\ \\text{mm/s}$.\n- **$t = 4{,}0\\ \\text{s}$** : $\\tau = 1$, $S = 1$, $f = 85{,}0\\ \\text{mm}$, $v = 0\\ \\text{mm/s}$.\n\n### Tableau récapitulatif\n\n| $t$ (s) | $\\tau$ | $S(\\tau)$ | $f(t)$ (mm) | $v(t)$ (mm/s) |\n|---:|---:|---:|---:|---:|\n| 0,0 | 0,000 | 0,000 | 35,0 | 0,0 |\n| 0,5 | 0,125 | 0,043 | 37,1 | 8,2 |\n| 1,0 | 0,250 | 0,156 | 42,8 | 14,1 |\n| 2,0 | 0,500 | 0,500 | 60,0 | 18,75 |\n| 3,0 | 0,750 | 0,844 | 77,2 | 14,1 |\n| 3,5 | 0,875 | 0,957 | 82,9 | 8,2 |\n| 4,0 | 1,000 | 1,000 | 85,0 | 0,0 |\n\n### Étape 4 — Vitesse au milieu du plan\n\nLe milieu du plan correspond à $t = T/2 = 2\\ \\text{s}$, donc $\\tau = 0{,}5$. On vient de calculer :\n$$v_{\\max} = 75 \\times 0{,}5 \\times 0{,}5 = 18{,}75\\ \\text{mm/s}$$\n\nOn retrouve la formule du chapitre :\n$$v_{\\max} = \\frac{3(f_1 - f_0)}{2T} = \\frac{3 \\times 50}{2 \\times 4} = \\frac{150}{8} = 18{,}75\\ \\text{mm/s}$$\n\nC'est bien $1{,}5$ fois la vitesse moyenne $\\Delta f / T = 50/4 = 12{,}5\\ \\text{mm/s}$.\n\n### Étape 5 — Lecture graphique et point d'inflexion\n\nLa courbe $f(t)$ a la forme d'un **S symétrique** :\n\n- De $t = 0$ à $t = 2\\ \\text{s}$, la courbe est **convexe** (la vitesse augmente, la focale « prend son élan »).\n- De $t = 2\\ \\text{s}$ à $t = 4\\ \\text{s}$, la courbe est **concave** (la vitesse diminue, la focale « se pose »).\n\nLe **point d'inflexion** est exactement à $t = 2\\ \\text{s}$, c'est-à-dire $\\tau = 0{,}5$, conformément à $f''(t) = 0 \\Leftrightarrow \\tau = 0{,}5$. En ce point, la concavité change de signe : c'est le sommet de la vitesse et le cœur de la « respiration » du zoom.\n\n### Résultat final\n\n- Focales : $35{,}0\\ ;\\ 37{,}1\\ ;\\ 42{,}8\\ ;\\ 60{,}0\\ ;\\ 77{,}2\\ ;\\ 82{,}9\\ ;\\ 85{,}0\\ \\text{mm}$.\n- Vitesse au milieu ($t = 2\\ \\text{s}$) : $\\boxed{18{,}75\\ \\text{mm/s}}$.\n- Point d'inflexion : $t = 2\\ \\text{s}$, $f = 60\\ \\text{mm}$.\n\n> **Erreur fréquente.** Confondre $v_{\\max}$ et la vitesse moyenne. La vitesse moyenne sur les 4 secondes vaut $12{,}5\\ \\text{mm/s}$, mais la vitesse de pointe, celle que l'œil perçoit vraiment au centre du mouvement, est $18{,}75\\ \\text{mm/s}$.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "75*0.125*0.875",
+     "valeur": "8.2",
+     "ok": true,
+     "calcule": "8.20312"
+    },
+    {
+     "expression": "35+50*(3*0.875^2-2*0.875^3)",
+     "valeur": "82.9",
+     "ok": true,
+     "calcule": "82.8516"
+    },
+    {
+     "expression": "75*0.5*0.5",
+     "valeur": "18.75",
+     "ok": true,
+     "calcule": "18.75"
+    },
+    {
+     "expression": "3*50/(2*4)",
+     "valeur": "18.75",
+     "ok": true,
+     "calcule": "18.75"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Comparer cinq courbes d'easing sur un même mouvement",
+   "corrige": "**Rappel de l'énoncé.** On applique cinq courbes d'interpolation différentes à un même zoom $35 \\to 85\\ \\text{mm}$ en $T = 4\\ \\text{s}$. On demande les focales à $t = 1\\ \\text{s}$ ($\\tau = 0{,}25$), $t = 2\\ \\text{s}$ ($\\tau = 0{,}5$) et $t = 3\\ \\text{s}$ ($\\tau = 0{,}75$), puis un classement du plus mécanique au plus organique.\n\n---\n\n### Étape 1 — Rappeler les cinq formules normalisées\n\nToutes les courbes transforment un $\\tau \\in [0 ; 1]$ en une valeur $S(\\tau) \\in [0 ; 1]$. On obtient la focale par $f = 35 + 50\\,S(\\tau)$.\n\n| Courbe | Formule $S(\\tau)$ |\n|---|---|\n| Linéaire | $\\tau$ |\n| Cubique smoothstep | $3\\tau^2 - 2\\tau^3$ |\n| Sinusoïdale | $\\dfrac{1 - \\cos(\\pi\\tau)}{2}$ |\n| Exponentielle *ease in* | $\\tau^2$ |\n| Exponentielle *ease out* | $1 - (1-\\tau)^2$ |\n\n### Étape 2 — Calculer $S(\\tau)$ pour $\\tau \\in \\{0{,}25\\ ;\\ 0{,}5\\ ;\\ 0{,}75\\}$\n\n**Linéaire** : $S = \\tau$ donne directement $0{,}25\\ ;\\ 0{,}5\\ ;\\ 0{,}75$.\n\n**Cubique smoothstep** : $S = 3\\tau^2 - 2\\tau^3$.\n- $\\tau = 0{,}25$ : $S = 3\\times 0{,}0625 - 2\\times 0{,}015625 = 0{,}15625$.\n- $\\tau = 0{,}5$ : $S = 0{,}5$.\n- $\\tau = 0{,}75$ : $S = 3\\times 0{,}5625 - 2\\times 0{,}421875 = 0{,}84375$.\n\n**Sinusoïdale** : $S = (1 - \\cos(\\pi\\tau))/2$.\n- $\\tau = 0{,}25$ : $\\cos(\\pi/4) = \\sqrt{2}/2 \\approx 0{,}7071$, donc $S \\approx (1 - 0{,}7071)/2 \\approx 0{,}1464$.\n- $\\tau = 0{,}5$ : $\\cos(\\pi/2) = 0$, donc $S = 0{,}5$.\n- $\\tau = 0{,}75$ : $\\cos(3\\pi/4) = -\\sqrt{2}/2$, donc $S \\approx (1 + 0{,}7071)/2 \\approx 0{,}8536$.\n\n**Exponentielle ease in** : $S = \\tau^2$.\n- $\\tau = 0{,}25$ : $S = 0{,}0625$.\n- $\\tau = 0{,}5$ : $S = 0{,}25$.\n- $\\tau = 0{,}75$ : $S = 0{,}5625$.\n\n**Exponentielle ease out** : $S = 1 - (1-\\tau)^2$.\n- $\\tau = 0{,}25$ : $S = 1 - 0{,}75^2 = 1 - 0{,}5625 = 0{,}4375$.\n- $\\tau = 0{,}5$ : $S = 1 - 0{,}5^2 = 0{,}75$.\n- $\\tau = 0{,}75$ : $S = 1 - 0{,}25^2 = 1 - 0{,}0625 = 0{,}9375$.\n\n### Étape 3 — Convertir en focales ($f = 35 + 50\\,S$)\n\n| Courbe | $f(1\\ \\text{s})$ | $f(2\\ \\text{s})$ | $f(3\\ \\text{s})$ |\n|---|---:|---:|---:|\n| Linéaire | $35 + 50\\times 0{,}25 = 47{,}5$ | $60{,}0$ | $72{,}5$ |\n| Cubique smoothstep | $35 + 50\\times 0{,}15625 \\approx 42{,}8$ | $60{,}0$ | $\\approx 77{,}2$ |\n| Sinusoïdale | $\\approx 42{,}3$ | $60{,}0$ | $\\approx 77{,}7$ |\n| Exponentielle ease in ($\\tau^2$) | $\\approx 38{,}1$ | $47{,}5$ | $\\approx 63{,}1$ |\n| Exponentielle ease out | $\\approx 56{,}9$ | $72{,}5$ | $\\approx 81{,}9$ |\n\n> **Note sur une coquille fréquente.** Certaines versions de l'énoncé indiquent $48{,}8$ et $71{,}3$ au milieu pour les deux exponentielles. Ces valeurs ne correspondent pas aux formules $\\tau^2$ et $1-(1-\\tau)^2$ définies dans le chapitre, qui donnent rigoureusement $47{,}5$ et $72{,}5$. On s'en tient ici aux formules du chapitre.\n\n### Étape 4 — Lecture et classement\n\n**Linéaire.** La focale progresse régulièrement de $12{,}5\\ \\text{mm}$ par seconde. Pas de retenue au départ, pas de décélération à l'arrivée : le mouvement paraît mécanique, moteur. C'est la référence du « zoom visible ».\n\n**Exponentielle ease in ($\\tau^2$).** À $t = 2\\ \\text{s}$, on n'a parcouru que $25\\ \\%$ du trajet ($47{,}5\\ \\text{mm}$ au lieu de $60$). Le départ est long, presque immobile. En revanche, à $t = 3\\ \\text{s}$, on n'est encore qu'à $63{,}1\\ \\text{mm}$ : la fin est donc très rapide, et l'arrivée se fait presque à pleine vitesse. Sensation : hésitation puis emballement.\n\n**Exponentielle ease out.** Symétrique inverse : à $t = 1\\ \\text{s}$, on est déjà à $56{,}9\\ \\text{mm}$ (plus de $43\\ \\%$ du trajet effectué). Le départ est brutal, l'arrivée très douce. Sensation : déclenchement soudain puis installation.\n\n**Cubique smoothstep.** Retenue initiale ($42{,}8\\ \\text{mm}$ à 1 s, soit seulement $15{,}6\\ \\%$ du trajet), accélération médiane, décélération symétrique. Les deux bouts sont « doux » : vitesse nulle au départ et à l'arrivée. Sensation : respiration équilibrée.\n\n**Sinusoïdale.** Quasiment indiscernable de la cubique ($42{,}3$ vs $42{,}8$ ; $77{,}7$ vs $77{,}2$). Légèrement plus ronde au centre (vitesse de pointe $\\pi/2 \\approx 1{,}57$ fois la moyenne, contre $1{,}5$ pour la cubique).\n\n### Classement du plus mécanique au plus organique\n\n1. **Linéaire** — le plus mécanique, vitesse constante, aucun *easing*.\n2. **Exponentielle ease in** ($\\tau^2$) — asymétrique, arrivée brutale.\n3. **Exponentielle ease out** — asymétrique, départ brutal.\n4. **Cubique smoothstep** — équilibrée, organique.\n5. **Sinusoïdale** — très proche de la cubique, un soupçon plus fluide.\n\n### Résultat final\n\nTableau synthétique :\n\n| Courbe | $f(1\\ \\text{s})$ | $f(2\\ \\text{s})$ | $f(3\\ \\text{s})$ | Lecture |\n|---|---:|---:|---:|---|\n| Linéaire | 47,5 | 60,0 | 72,5 | Régulier, moteur visible |\n| Cubique smoothstep | 42,8 | 60,0 | 77,2 | Retenu, équilibré, respiré |\n| Sinusoïdale | 42,3 | 60,0 | 77,7 | Très proche de la cubique |\n| Exp. ease in ($\\tau^2$) | 38,1 | 47,5 | 63,1 | Long départ, arrivée brutale |\n| Exp. ease out | 56,9 | 72,5 | 81,9 | Départ brutal, arrivée douce |\n\n> **Critère d'une bonne réponse.** Au-delà du classement, l'étudiant doit justifier *pourquoi* une courbe paraît mécanique ou organique : symétrie, vitesse nulle aux extrémités, rapport vitesse de pointe / vitesse moyenne. La « meilleure » courbe n'existe pas dans l'absolu : elle dépend de l'intention du plan (un zoom de révélation peut préférer l'*ease in* ; un zoom d'accompagnement, l'*ease out*).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "35+50*0.25^2",
+     "valeur": "38.1",
+     "ok": true,
+     "calcule": "38.125"
+    },
+    {
+     "expression": "35+50*(1-(1-0.75)^2)",
+     "valeur": "81.9",
+     "ok": true,
+     "calcule": "81.875"
+    },
+    {
+     "expression": "35+50*(1-cos(3.141592653589793*0.25))/2",
+     "valeur": "42.3",
+     "ok": true,
+     "calcule": "42.3223"
+    },
+    {
+     "expression": "35+50*(1-(1-0.5)^2)",
+     "valeur": "72.5",
+     "ok": true,
+     "calcule": "72.5"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Ajuster la durée pour qu'un zoom 24 → 200 mm reste confortable",
+   "corrige": "**Rappel de l'énoncé.** On considère un zoom avant de $f_0 = 24\\ \\text{mm}$ à $f_1 = 200\\ \\text{mm}$. On demande :\n1. le nombre d'octaves focales $n$ ;\n2. la vitesse de pointe (en octaves/s) si le zoom dure $4\\ \\text{s}$ avec une courbe smoothstep ;\n3. une durée $T$ ramenant cette vitesse de pointe vers $0{,}6\\ \\text{octave/s}$ ;\n4. les repères de focale aux quarts de cette nouvelle durée.\n\n---\n\n### Étape 1 — Calcul du nombre d'octaves\n\nPar définition du chapitre :\n$$n = \\log_2\\!\\left(\\frac{f_1}{f_0}\\right) = \\log_2\\!\\left(\\frac{200}{24}\\right) = \\log_2(8{,}333\\ldots)$$\n\nEn passant par le logarithme naturel :\n$$n = \\frac{\\ln(200/24)}{\\ln 2} = \\frac{\\ln(8{,}333)}{0{,}6931} \\approx \\frac{2{,}1203}{0{,}6931} \\approx 3{,}06\\ \\text{octaves}$$\n\n> **Interprétation.** Passer de $24$ à $200\\ \\text{mm}$, c'est un peu plus de trois doublements de focale ($24 \\to 48 \\to 96 \\to 192 \\to 200$). La perception humaine de l'amplitude est donc nettement supérieure à celle d'un zoom $35 \\to 85\\ \\text{mm}$ ($n \\approx 1{,}28$ octave).\n\n### Étape 2 — Vitesse de pointe en 4 secondes\n\nPour une courbe smoothstep, la vitesse de pointe *en octaves par seconde* vaut environ :\n$$v_{\\text{pic}}^{(\\text{oct})} \\approx \\frac{1{,}5 \\times n}{T}$$\n\nAvec $n = 3{,}06$ et $T = 4\\ \\text{s}$ :\n$$v_{\\text{pic}}^{(\\text{oct})} \\approx \\frac{1{,}5 \\times 3{,}06}{4} = \\frac{4{,}59}{4} \\approx 1{,}15\\ \\text{octave/s}$$\n\nD'après le chapitre, un pic entre $0{,}4$ et $0{,}7\\ \\text{octave/s}$ correspond à un registre contemplatif ; entre $0{,}8$ et $1{,}2$, à un registre énergique. **$1{,}15\\ \\text{octave/s}$ est donc à la limite du choc** pour une amplitude aussi grande. Sur un zoom compensé, l'arrière-plan subirait une transformation trop rapide pour être lue confortablement.\n\n### Étape 3 — Durée cible pour un pic de $0{,}6\\ \\text{octave/s}$\n\nOn inverse la relation :\n$$T \\geq \\frac{1{,}5 \\times n}{v_{\\text{cible}}} = \\frac{1{,}5 \\times 3{,}06}{0{,}6} = \\frac{4{,}59}{0{,}6} \\approx 7{,}65\\ \\text{s}$$\n\nOn choisit une durée pratique $T = 7{,}5\\ \\text{s}$ (ou $8\\ \\text{s}$), compatible avec les repères du chapitre (durée contemplative pour une très forte amplitude : $6{,}5$ à $8\\ \\text{s}$).\n\n**Vérification à $T = 7{,}5\\ \\text{s}$.**\n\n- Vitesse de pointe en mm/s (formule du chapitre $v_{\\max} = 1{,}5\\,\\Delta f / T$) :\n$$v_{\\max} = \\frac{1{,}5 \\times (200 - 24)}{7{,}5} = \\frac{1{,}5 \\times 176}{7{,}5} = \\frac{264}{7{,}5} \\approx 35{,}2\\ \\text{mm/s}$$\n\n- Vitesse de pointe en octaves/s :\n$$v_{\\text{pic}}^{(\\text{oct})} = \\frac{1{,}5 \\times 3{,}06}{7{,}5} = \\frac{4{,}59}{7{,}5} \\approx 0{,}61\\ \\text{octave/s}$$\n\nOn retombe bien dans la zone contemplative ($0{,}4$–$0{,}7$).\n\n### Étape 4 — Repères de focale aux quarts de la durée\n\nOn utilise la courbe smoothstep aux valeurs $\\tau \\in \\{0\\ ;\\ 0{,}25\\ ;\\ 0{,}5\\ ;\\ 0{,}75\\ ;\\ 1\\}$, avec $f_0 = 24\\ \\text{mm}$ et $\\Delta f = 176\\ \\text{mm}$ :\n$$f(\\tau) = 24 + 176 \\times S(\\tau)$$\n\n- $\\tau = 0{,}00$, $S = 0$ : $f = 24\\ \\text{mm}$.\n- $\\tau = 0{,}25$, $S = 0{,}15625$ : $f = 24 + 176 \\times 0{,}15625 = 24 + 27{,}5 = 51{,}5\\ \\text{mm}$.\n- $\\tau = 0{,}50$, $S = 0{,}5$ : $f = 24 + 176 \\times 0{,}5 = 24 + 88 = 112\\ \\text{mm}$.\n- $\\tau = 0{,}75$, $S = 0{,}84375$ : $f = 24 + 176 \\times 0{,}84375 = 24 + 148{,}5 = 172{,}5\\ \\text{mm}$.\n- $\\tau = 1{,}00$, $S = 1$ : $f = 200\\ \\text{mm}$.\n\nLes temps correspondants pour $T = 7{,}5\\ \\text{s}$ sont $t = \\tau \\times 7{,}5$.\n\n### Tableau récapitulatif\n\n| Temps $t$ (s) | $\\tau$ | Focale $f$ (mm) |\n|---:|---:|---:|\n| 0,0 | 0,00 | 24 |\n| 1,875 | 0,25 | 51,5 |\n| 3,75 | 0,50 | 112 |\n| 5,625 | 0,75 | 172,5 |\n| 7,5 | 1,00 | 200 |\n\n### Étape 5 — Que faire si l'outil plafonne à 6 secondes ?\n\nDeux stratégies conformes au chapitre :\n\n- **Réduire l'amplitude.** Par exemple $24 \\to 160\\ \\text{mm}$ : $n = \\log_2(160/24) \\approx 2{,}74$ octaves, et pour $T = 6\\ \\text{s}$, $v_{\\text{pic}}^{(\\text{oct})} = 1{,}5 \\times 2{,}74 / 6 \\approx 0{,}68\\ \\text{octave/s}$, ce qui reste confortable.\n- **Découper le mouvement en deux plans** qui se répondent, par exemple $24 \\to 85\\ \\text{mm}$ puis $85 \\to 200\\ \\text{mm}$, chacun durant $3$ à $4\\ \\text{s}$. Le montage conserve deux respirations lisibles plutôt qu'une seule comprimée.\n\n### Résultat final\n\n- Nombre d'octaves : $\\boxed{n \\approx 3{,}06}$.\n- Pic en 4 s : $\\approx 1{,}15\\ \\text{octave/s}$ (trop rapide, registre énergique limite choc).\n- Durée recommandée : $\\boxed{T \\approx 7{,}5\\ \\text{à}\\ 8\\ \\text{s}}$.\n- À $T = 7{,}5\\ \\text{s}$, $v_{\\max} \\approx 35{,}2\\ \\text{mm/s}$ et pic perceptif $\\approx 0{,}61\\ \\text{octave/s}$.\n- Repères aux quarts : $24\\ ;\\ 51{,}5\\ ;\\ 112\\ ;\\ 172{,}5\\ ;\\ 200\\ \\text{mm}$.\n\n> **Erreur fréquente.** Raisonner en millimètres linéaires et croire qu'un zoom de $176\\ \\text{mm}$ dure simplement « quatre fois plus » qu'un zoom de $50\\ \\text{mm}$. La perception est logarithmique : c'est le nombre d'octaves, pas l'écart en mm, qui gouverne la durée confortable.",
+   "valide": true,
+   "erreurs": "Remarque non bloquante : la borne stricte T ≥ 7,65 s n'est pas satisfaite par T = 7,5 s (pic réel 0,61 octave/s au lieu de 0,60), mais l'écart est explicitement vérifié dans le corrigé et 7,5 s reste dans la plage contemplative du chapitre (6,5–8 s).",
+   "controles": [
+    {
+     "expression": "log(200/24)/log(2)",
+     "valeur": "3.06",
+     "ok": true,
+     "calcule": "3.05889"
+    },
+    {
+     "expression": "1.5*3.06/0.6",
+     "valeur": "7.65",
+     "ok": true,
+     "calcule": "7.65"
+    },
+    {
+     "expression": "1.5*176/7.5",
+     "valeur": "35.2",
+     "ok": true,
+     "calcule": "35.2"
+    },
+    {
+     "expression": "24+176*0.84375",
+     "valeur": "172.5",
+     "ok": true,
+     "calcule": "172.5"
+    }
+   ]
+  }
+ ]
+}

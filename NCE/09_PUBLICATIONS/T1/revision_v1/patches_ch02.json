@@ -1,0 +1,78 @@
+{
+ "retouches": [
+  {
+   "id": "R1.11",
+   "type": "remplacer",
+   "ancre": "En mathématiques, la fonction $f(x) = x^2$ est strictement identique à la fonction $g(y) = y^2$. Le nom du paramètre formel n'a aucune importance ; il n'est qu'un placeholder.",
+   "texte": "En mathématiques, la fonction $f(x) = x^2$ est strictement identique à la fonction $g(y) = y^2$. Le nom du paramètre formel n'a aucune importance ; il n'est qu'un simple emplacement syntaxique.",
+   "justification": "Supprime l'anglicisme « placeholder » (R1.11)."
+  },
+  {
+   "id": "R1.11",
+   "type": "remplacer",
+   "ancre": "Toute occurrence de $x$ dans $M$ est dite *liée*, sauf si elle est masquée par un lieur intérieur (on parle alors de *shadowing* ou masquage).",
+   "texte": "Toute occurrence de $x$ dans $M$ est dite *liée*, sauf si elle est masquée par un lieur intérieur (on parle alors de masquage).",
+   "justification": "Élimine l'anglicisme « shadowing » et conserve le terme français déjà introduit (R1.11)."
+  },
+  {
+   "id": "R1.11",
+   "type": "remplacer",
+   "ancre": "Ces trois dimensions — taille, profondeur, largeur — sont les axes along lesquels le coût de la réduction se répartira.",
+   "texte": "Ces trois dimensions — taille, profondeur, largeur — sont les axes le long desquels le coût de la réduction se répartira.",
+   "justification": "Corrige un calque de l'anglais (« along lesquels ») en français idiomatique (R1.11)."
+  },
+  {
+   "id": "R16.1",
+   "type": "remplacer",
+   "ancre": "La **taille** $|M|$, qui correspond au nombre de nœuds de l'arbre, est définie inductivement :",
+   "texte": "La **taille** $|M|$, qui correspond au nombre total de nœuds de l'arbre — feuilles (variables) et nœuds internes (abstractions, applications) — est définie inductivement :",
+   "justification": "Lève l'ambiguïté entre nœuds internes et feuilles et rend le comptage cohérent avec la grammaire inductive et avec $|x|=1$ (R16.1)."
+  },
+  {
+   "id": "R16.1",
+   "type": "remplacer",
+   "ancre": "Notons que sa taille $|\\Omega| = 7$ et sa profondeur $d(\\Omega) = 3$ sont minimales pour un terme divergeant pur.",
+   "texte": "Notons que sa taille $|\\Omega| = 9$ et sa profondeur $d(\\Omega) = 3$ sont minimales pour un terme divergeant pur.",
+   "justification": "Avec $|x|=1$, $|\\lambda x.M|=1+|M|$ et $|M\\,N|=1+|M|+|N|$, $\\Omega$ compte 9 nœuds (deux abstractions, deux applications internes, quatre variables et une application externe), et non 7 ; la profondeur 3 reste exacte (R16.1)."
+  },
+  {
+   "id": "R1.5",
+   "type": "remplacer",
+   "ancre": "Cependant, si nous mesurons la *taille physique* du terme (sa représentation en mémoire sous forme de chaîne de caractères ou de bits), le nom de la $k$-ième variable nécessite $\\lceil \\log_2(k) \\rceil$ bits. La somme des tailles des noms pour $n$ variables est $\\sum_{k=1}^n \\log_2(k) \\approx n \\log_2(n)$.",
+   "texte": "Cependant, si nous mesurons la *taille physique* du terme (sa représentation en mémoire sous forme de chaîne de caractères ou de bits), le nom de la $k$-ième variable nécessite $\\lceil \\log_2(k) \\rceil$ bits. Les variables libres, au plus $n$, sont traitées de la même manière et le compteur peut être borné par $2n$. La somme des tailles des noms est donc au plus $\\sum_{k=1}^{2n} \\lceil \\log_2(k) \\rceil \\le 2n \\lceil \\log_2(2n) \\rceil$ ; les symboles de liaison, les points et les parenthèses ajoutent $O(n)$ bits. D'où une taille totale en $O(n \\log n)$, l'ordre $n \\log n$ étant atteint lorsque les $n$ lieurs reçoivent des noms distincts de longueur logarithmique.",
+   "justification": "Complète le calcul de la borne PROUVÉ en explicitant la somme sur les noms et les frais linéaires, sans changer l'énoncé (R1.5)."
+  },
+  {
+   "id": "R1.5",
+   "type": "inserer_apres",
+   "ancre": "La surjectivité est triviale par construction.",
+   "texte": "Plus explicitement, l'induction sur $M$ traite les trois constructeurs : pour une variable $x$, l'égalité des traductions fixe la position de $x$ dans le contexte $\\Gamma$ ; pour une abstraction $\\lambda x.M$, l'égalité des traductions se réduit à celle des corps sous les contextes étendus par les deux lieurs, puis à $M =_\\alpha N$ par hypothèse d'induction ; pour une application $M\\,N$, elle se décompose en deux égalités sur $M$ et sur $N$. Pour la surjectivité, on reconstruit récursivement un terme nominal en nommant chaque lieur par une variable fraîche et chaque indice libre par une variable libre distincte ; l'induction sur $T$ montre que la traduction renvoie bien $T$.",
+   "justification": "Complète les étapes d'injectivité et de surjectivité de la preuve PROUVÉ, sans ajouter de résultat nouveau (R1.5)."
+  },
+  {
+   "id": "R1.5",
+   "type": "remplacer",
+   "ancre": "Si $T$ contient $k$ abstractions imbriquées au-dessus d'une occurrence de $j$, le terme $S$ sera décalé $k$ fois, générant $k$ copies successives de taille croissante. Dans le pire cas (un terme $T$ de la forme $\\lambda \\lambda \\dots \\lambda j$ avec $n/2$ abstractions), le coût temporel et spatial est quadratique par rapport à la taille des termes d'entrée.",
+   "texte": "Si $T$ contient $k$ abstractions imbriquées au-dessus d'une occurrence de $j$, le terme $S$ est décalé $k$ fois, chaque décalage parcourant et recopiant les $m$ nœuds de $S$ ; le coût est donc $O(km)$. Comme $k \\le n$, on obtient $O(nm)$ ; si les $k$ copies sont matérialisées, le résultat occupe au plus $O(nm)$ nœuds. Le cas $T = \\lambda\\cdots\\lambda j$ avec $k = \\Theta(n)$ et $m = \\Theta(n)$ montre que cette borne est atteinte, donc le coût est quadratique lorsque $n$ et $m$ sont du même ordre.",
+   "justification": "Remplace une affirmation imprécise (« copies de taille croissante », « quadratique » sans réserve) par la dérivation $O(km)=O(nm)$ et le cas d'atteinte, sans modifier l'énoncé (R1.5)."
+  },
+  {
+   "id": "R1.5",
+   "type": "remplacer",
+   "ancre": "Si l'on applique la convention de Barendregt de manière naïve en générant des noms uniques de la forme $v_k$ où $k$ est un entier, le $n$-ième lieur portera un nom nécessitant $\\approx \\log_2(n)$ caractères. La représentation textuelle du terme aura une taille en octets de l'ordre de $\\sum_{k=1}^n \\log_2(k) \\approx n \\log_2(n)$.",
+   "texte": "Si l'on applique la convention de Barendregt de manière naïve en générant des noms uniques de la forme $v_k$ où $k$ est un entier, le $n$-ième lieur portera un nom nécessitant $\\approx \\log_2(n)$ caractères. Plus précisément, pour $n \\ge 2$, la taille en bits de la représentation textuelle est au plus $C n \\lceil \\log_2(n+1) \\rceil$ pour une constante $C$ (les noms, les points et les parenthèses ajoutent un facteur linéaire), donc $O(n \\log n)$ ; la minoration $\\sum_{k=1}^n \\lceil \\log_2(k+1) \\rceil \\ge c\\, n \\log n$ pour une constante $c>0$ montre que l'ordre est atteint.",
+   "justification": "Rend rigoureuse la borne supérieure PROUVÉ de l'exercice 2.4 et explicite l'encadrement, sans ajouter de résultat nouveau (R1.5)."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.5",
+   "raison": "Le chapitre 9 n'est pas fourni : je n'ai pas pu vérifier que $|M|$, $FV(M)$ et $=_\\alpha$ (le chapitre 2 emploie $=_\\alpha$, non $\\equiv_\\alpha$) sont réutilisés à l'identique dans les jugements de typage. La preuve du théorème de congruence alpha n'a pas été complétée : sa clause $\\lambda x.M_1 =_\\alpha \\lambda y.M_2$ pour $y$ frais est fausse en général (prendre $M_1=M_2=x$), et sa correction exigerait de modifier l'énoncé, ce qui est interdit."
+  },
+  {
+   "id": "R16.1",
+   "raison": "Le chapitre 6 et la famille $t_n$ ne sont pas fournis : je n'ai pas pu préciser si le nombre de pas correspond à la réduction de tête, à l'ordre normal ou à l'ordre applicatif, ni donner les trois valeurs. La partie concernant le chapitre 2 (distinction feuilles/nœuds internes et cohérence de $|M|$) est traitée."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

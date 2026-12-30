@@ -1,0 +1,85 @@
+{
+ "retouches": [
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "**R_min ≈ e / 2**",
+   "texte": "$$R_{\\min} \\approx \\frac{e}{2}$$",
+   "justification": "Mise en forme LaTeX de la relation, avec la notation $R_{\\min}$ déjà posée ; la relation reste dimensionnellement homogène (mm = mm)."
+  },
+  {
+   "id": "R1.2",
+   "type": "inserer_apres",
+   "ancre": "Une mousse dure, une mousse à cellules ouvertes très rigides, ou une peau épaisse et peu extensible déplacent la valeur.",
+   "texte": "La relation est homogène : $R_{\\min}$ et $e$ sont tous deux des longueurs, et $R_{\\min}>0$ dès que $e>0$. Quand $e$ tend vers $0$, $R_{\\min}$ tend vers $0$. Sur les schémas de livrable, $R_{\\min}$ se cote comme rayon intérieur ; le rayon extérieur vaut $R_{\\min}+e$.",
+   "justification": "Vérifie les dimensions, le signe et le cas limite $e\\to0$, et aligne la cotation des schémas sur la définition du rayon intérieur."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Par exemple : mousse de 20 mm au repos, compression de 30 %, épaisseur de travail e = 14 mm.",
+   "texte": "Une compression de $x\\,\\%$ s'entend ici comme une réduction de $x\\,\\%$ de l'épaisseur au repos : $e = e_0\\,(1-x/100)$, avec $e_0$ l'épaisseur au repos et $0 \\le x < 100$. Par exemple : mousse de 20 mm au repos, compression de 30 %, épaisseur de travail $e = 20 \\times 0{,}70 = 14$ mm.",
+   "justification": "Lève l'ambiguïté du sens de « compression de 30 % » et vérifie le calcul : $e$ et $e_0$ en mm, coefficient sans dimension."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "On peut prolonger la règle pour d'autres angles.",
+   "texte": "On peut prolonger la règle pour d'autres angles, à condition de mesurer l'angle de pliure depuis la position plate : $0^\\circ$ correspond à une pièce plate, $180^\\circ$ à un bord replié sur lui-même.",
+   "justification": "Fixe la convention d'angle, indispensable pour les formules à 45° et 180° et pour éviter une lecture inversée du sens du pli."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "**R_min(180°) ≈ e**",
+   "texte": "$$R_{\\min}(180^\\circ) \\approx e$$",
+   "justification": "Mise en forme LaTeX ; la relation est homogène et correspond au cas limite du bord replié sur lui-même."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "**R_min(45°) ≈ e / 3**",
+   "texte": "$$R_{\\min}(45^\\circ) \\approx \\frac{e}{3}$$",
+   "justification": "Mise en forme LaTeX ; le repère reste prudent et cohérent avec la convention d'angle depuis la position plate."
+  },
+  {
+   "id": "R1.2",
+   "type": "inserer_apres",
+   "ancre": "Chaque mousse a son comportement, chaque peau a sa souplesse, chaque machine a son pied.",
+   "texte": "Pour relier ces repères à la longueur de bord, on note $\\theta$ l'angle de pliure en radians, mesuré depuis la position plate ($\\theta \\ge 0$). La différence de longueur entre le bord extérieur et le bord intérieur du pli vaut alors $\\Delta L = e\\,\\theta$ : c'est une longueur, positive ou nulle, nulle à plat, et égale à $\\frac{\\pi}{2}e$ pour un pli à 90°. Cette différence ne remplace pas la longueur fixée par le patron ; elle indique seulement de combien l'extérieur du pli est plus long que l'intérieur.",
+   "justification": "Établit le lien avec $\\Delta L$ : dimensions en mm, signe positif, cas limites $\\theta=0$ et $90^\\circ$, sans confondre allongement géométrique et longueur de patron."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "- Rayon minimal du pli à 90° : 11,25 mm, soit environ 11 mm.",
+   "texte": "- Rayon minimal du pli à 90° : 11,25 mm ; arrondi au millimètre supérieur, 12 mm.",
+   "justification": "Corrige l'arrondi : un rayon minimal s'arrondit vers le haut, comme le demande l'exercice 2 ; 11 mm serait inférieur à 11,25 mm."
+  },
+  {
+   "id": "R16.12",
+   "type": "remplacer",
+   "ancre": "Ce sont des repères, pas des constantes.",
+   "texte": "Ce sont des repères indicatifs, pas des constantes : les valeurs précédées de « environ », qu'il s'agisse d'épaisseurs, de rayons ou d'autres longueurs, ne sont pas des valeurs reproductibles garanties.",
+   "justification": "Applique R16.12 au chapitre 7 : les mesures « environ » sont présentées comme indicatives et non garanties."
+  },
+  {
+   "id": "R16.12",
+   "type": "remplacer",
+   "ancre": "Aucune de ces valeurs n'est un rendement.",
+   "texte": "Comme le rappelle le chapitre 19, aucune de ces valeurs n'est un rendement promis.",
+   "justification": "Rappelle explicitement l'absence de rendement promis déjà affirmée au chapitre 19, sans ajouter de source bibliographique."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.2",
+   "raison": "Le volet du chapitre 6 (formule du déficit d'angle et notation $\\Delta L$) n'a pas pu être vérifié : le texte du chapitre 6 n'est pas fourni. Les formules présentes au chapitre 7 ont été traitées."
+  },
+  {
+   "id": "R16.12",
+   "raison": "La retouche du chapitre 19 n'a pas pu être proposée : son texte n'est pas fourni. La mention demandée a été ajoutée au chapitre 7."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

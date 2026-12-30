@@ -1,0 +1,32 @@
+[
+ {
+  "accepte": true,
+  "raison": "Les valeurs sont exactes et cohérentes avec la règle affichée : 1 mm par compte donne bien 39,6 cm au compte 4 (40 − 4 × 0,1) et 39,2 cm au terme de huit comptes (40 − 8 × 0,1), 39,6 étant la médiane de 40 et 39,2 — la démonstration est donc interne cohérente, alors que le texte d'origine se contredisait lui-même en posant 38 au compte 4 (5 mm par compte) et une énumération à paliers d'un centimètre sous la mention « un millimètre par compte ». La retouche reste strictement ciblée : même voix, même progression (trois verbes), mêmes renvois aux chapitres 9 et 15, notations déjà posées inchangées (l'exemple « → 40 → 38 → 36 » et « perds deux centimètres sur ce compte » du paragraphe suivant préexistent à la retouche et relèvent de la démonstration du format d'écriture, non du décompte précis). Aucune référence ajoutée, ni marque, ni personnage réel, ni outil. Consigne traitée sans bouleverser le chapitre.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une incohérence dimensionnelle plutôt qu'elle n'en introduit une : au compte 7 la distance vaut 43 cm ; « rapprocher d’un millimètre » exige donc 43 − 0,1 = 42,9 cm (l’ancien 42 cm eût signifié un centimètre). L’écart du compte 8 devient exactement 1 mm, le verbe est juste, la progression 43 → 42,9 reste cohérente avec la suspension des comptes 4 et 6 et avec l’annonce du millimètre. La virgule décimale (42,9) est déjà admise par la voix du chapitre (« X+ 0,5 » pour une micro-différence). Modification d’une seule cellule de tableau : même plan, mêmes notations, aucun renvoi nouveau, aucun fait ni formule altéré.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche précise utilement l'écart final, mais le chiffre proposé (39,6) contredit la table juste en dessous : au compte 8, l'écart visé est de 39,5 (39,6 ne vaut que des comptes 3 à 7). Correction minimale en 39,5 pour aligner le texte sur la partition, sans toucher au reste du passage.",
+  "texte_corrige": "L’écart initial est de quarante centimètres. L’écart final est de trente-neuf virgule cinq. Tout le reste se joue entre les deux.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est arithmétiquement juste et ne touche qu'à la colonne « Écart visé ». En suivant la convention posée (+ = rapprochement, − = éloignement, appliquée au déplacement de chaque danseur sur l'axe Y) : compte 4 = 39,7 ; compte 5 : A se rapproche de 1 mm (−0,1) et B s'éloigne de 2 mm (+0,2) → 39,8 ; comptes 6 et 7 : aucun déplacement en Y (tenue, puis déplacement latéral en X sans effet sur l'écart de profondeur) → 39,8 maintenu ; compte 8 : les deux danseurs se rapprochent de 1 mm → −0,2 → 39,6. Les valeurs restent toutes dans l'intervalle 40–39 annoncé (« tout le reste se joue entre les deux »), le compte 8 « chute » correspond bien à la baisse de l'écart, et la retouche ne modifie ni la voix, ni la structure, ni les notations Y/X/Z, ni la numérotation (D-032, comptes 1 à 8, chapitres 19 et 21), ni aucune référence. Les écarts résiduels avec la phrase « l'écart final est de trente-neuf » existaient déjà de la même manière dans la version d'origine (39,5) et relèvent de l'approximation assumée par le livre (« repères d'attention, pas des mesures à respecter au millimètre près ») : inutile de retoucher la prose.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": false,
+  "raison": "La valeur de trente-neuf centimètres fait écho à l'exemple donné juste avant dans le chapitre (« si A–B vaut trente-neuf centimètres et B–C quarante-deux »). Introduire 39,6 cm brise cette cohérence interne et n'est pas justifiée par le calcul du prompt (qui, selon les variations de 2 mm et 1 mm décrites, ne donne pas exactement 396 mm).",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

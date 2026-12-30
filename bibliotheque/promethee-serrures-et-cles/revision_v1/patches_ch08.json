@@ -1,0 +1,22 @@
+{
+ "retouches": [
+  {
+   "id": "R1-VF-1b",
+   "type": "remplacer",
+   "ancre": "Bcrypt va plus loin en utilisant un algorithme de chiffrement (Blowfish) comme base, ce qui le rend plus résistant aux attaques par matériel spécialisé (ASIC, FPGA). Il permet aussi d'ajuster le coût en modifiant un paramètre logarithmique.",
+   "texte": "Bcrypt est une fonction de hachage de mot de passe à coût calculatoire : elle s'appuie sur une expansion de clé coûteuse inspirée de Blowfish, et non sur un chiffrement des mots de passe. Ce coût, réglable par un paramètre logarithmique, ralentit les attaques par force brute et le rend plus résistant qu'une simple empreinte aux attaques par matériel spécialisé (ASIC, FPGA).",
+   "justification": "R1-VF-1 (b) : bcrypt décrit comme fonction de hachage de mot de passe à coût calculatoire (pas « chiffrement »). La description d'Argon2 (PHC 2015, coût temps/mémoire/parallélisme) a été vérifiée et jugée exacte ; aucune retouche nécessaire."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-VF-1a",
+   "raison": "Consigne relative au chapitre 16 (glose des « exposants discrets » et nommage du « logarithme discret ») : le texte fourni est le seul chapitre 8, qui ne contient aucune occurrence de ces termes ; impossible à appliquer ici sans toucher à un autre chapitre."
+  },
+  {
+   "id": "R1-VF-1c",
+   "raison": "Le chapitre 8 ne mentionne ni le principe de Kerckhoffs ni MD2 ; aucune correction de ce type n'est applicable sans introduire de contenu nouveau."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

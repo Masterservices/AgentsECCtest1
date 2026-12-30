@@ -1,0 +1,72 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Masse d'un wafer et comparaison d'échelle",
+   "corrige": "**1. Calcul du volume et de la masse du wafer de 300 mm**\nLe wafer est modélisé comme un cylindre de rayon $r = 15 \\text{ cm}$ et d'épaisseur $h = 0,0775 \\text{ cm}$.\n$$V_{wafer} = \\pi r^2 h = \\pi \\times (15)^2 \\times 0,0775 \\approx 54,78 \\text{ cm}^3$$\nAvec la densité du silicium $\\rho = 2,33 \\text{ g/cm}^3$, la masse est :\n$$m_{wafer} = V_{wafer} \\times \\rho = 54,78 \\times 2,33 \\approx 127,6 \\text{ g}$$\nL'ordre de grandeur est bien de $1,3 \\times 10^2 \\text{ g}$ (soit environ 128 g), ce qui correspond au repère du chapitre.\n\n**2. Calcul pour la plaquette de laboratoire**\nLa plaquette est un carré de côté $c = 2 \\text{ cm}$ et de même épaisseur $h = 0,0775 \\text{ cm}$.\n$$V_{lab} = c^2 \\times h = 2^2 \\times 0,0775 = 0,31 \\text{ cm}^3$$\n$$m_{lab} = V_{lab} \\times \\rho = 0,31 \\times 2,33 \\approx 0,72 \\text{ g}$$\n*Note sur l'incohérence du texte* : Le chapitre indique « environ 0,2 cm³ » et « un peu moins de 0,5 g ». Ces valeurs correspondent à une approximation ou à des dimensions réelles légèrement inférieures (par exemple, une plaquette de 1,6 cm de côté). Le calcul rigoureux avec les données fournies donne bien $0,31 \\text{ cm}^3$ et $0,72 \\text{ g}$.\n\n**3. Rapport des masses et puissances de dix**\nEn utilisant les valeurs rigoureusement calculées :\n$$\\text{Rapport} = \\frac{m_{wafer}}{m_{lab}} = \\frac{127,6}{0,72} \\approx 177 \\text{ soit } \\approx 1,8 \\times 10^2$$\nLe texte annonce un rapport d'environ 250 (soit $2,5 \\times 10^2$). Cet écart s'explique par l'approximation interne du texte : si l'on utilise son volume arrondi de $0,2 \\text{ cm}^3$ (ou une masse de 0,5 g), le rapport devient $55 / 0,22 \\approx 250$. La puissance de dix issue du calcul exact est de l'ordre de $10^2$.\n\n**4. Principale source d'incertitude**\nLa principale source d'incertitude de ce calcul réside dans l'**idéalisation géométrique** et la **précision des constantes**.\n- *Géométrie* : La formule $V = \\pi r^2 h$ suppose un cylindre mathématique parfait. Or, le chapitre précise que le wafer réel possède des bords arrondis, une encoche et une exclusion de bord, ce qui réduit son volume réel par rapport au cylindre plein.\n- *Constantes* : L'épaisseur et la densité sont des ordres de grandeur. De plus, l'épaisseur n'est pas strictement uniforme. Le calcul fournit donc une estimation théorique très proche, mais légèrement supérieure à la masse réelle.",
+   "valide": true,
+   "erreurs": "Calculs exacts (V=54,78 cm³, m=127,6 g, V_lab=0,31 cm³, m_lab=0,72 g, rapport≈177≈1,8×10²). L'écart avec le repère (0,2 cm³ / 0,5 g / 2,5×10²) est correctement signalé, mais l'explication « 55/0,22≈250 » utilise un volume (0,22) qui ne figure nulle part — mieux vaudrait reprendre 1,3×10²/0,5≈2,6×10². Référence aux « bords arrondis, encoche, exclusion de bord » non présente dans l'extrait de chapitre fourni (à vérifier dans le chapitre complet).",
+   "controles": [
+    {
+     "expression": "3.14159265*15^2*0.0775",
+     "valeur": "54.78",
+     "ok": true,
+     "calcule": "54.7815"
+    },
+    {
+     "expression": "54.78*2.33",
+     "valeur": "127.6",
+     "ok": true,
+     "calcule": "127.637"
+    },
+    {
+     "expression": "2^2*0.0775*2.33",
+     "valeur": "0.72",
+     "ok": true,
+     "calcule": "0.7223"
+    },
+    {
+     "expression": "127.6/0.72",
+     "valeur": "177",
+     "ok": true,
+     "calcule": "177.222"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "La chaîne annotée",
+   "corrige": "Puisqu'il s'agit d'un exercice de schématisation, voici la description structurée de la chaîne à tracer de gauche à droite, avec les annotations attendues pour chaque flèche.\n\n**1. Quartz $\\rightarrow$ Silicium métallurgique**\n- **Nature** : Thermique (four à arc, 1700–2000 °C) et Chimique (réduction, changement de liaisons).\n- **Impureté cible** : L'**oxygène**, arraché par le carbone sous forme de gaz (CO) qui s'échappe.\n\n**2. Silicium métallurgique $\\rightarrow$ Silicium électronique (polycristallin)**\nCette étape comporte plusieurs sous-transformations qu'il faut distinguer :\n- *Synthèse du trichlorosilane* : **Chimique** (création de nouvelles liaisons Si-Cl).\n- *Distillation* : **Thermique / Physique** (séparation par volatilité via un gradient de température, sans changer les liaisons). **Cibles** : chlorures métalliques, bore et phosphore.\n- *Dépôt en phase vapeur (tiges ou lit fluidisé)* : **Thermique et Chimique** (décomposition du gaz vers 1100 °C pour revenir au silicium solide).\n\n**3. Silicium électronique $\\rightarrow$ Lingot**\n- **Nature** : Thermique (fusion à 1414 °C et solidification) et Mécanique (traction et rotation du germe).\n- **Impuretés / Défauts cibles** : Les **dislocations** (éliminées par le col) et la **ségrégation de queue** (la queue du lingot, où les impuretés se concentrent, est coupée).\n\n**4. Lingot $\\rightarrow$ Wafer**\n- **Nature** : Mécanique (sciage à fil, rectification, polissage) et Chimique (attaque chimique pour dissoudre les couches endommagées).\n- **Impuretés / Défauts cibles** : Les **dommages de sciage** et les **particules** de surface.\n\n**Annotation finale sous le Wafer**\n- **Le dopage volontaire** : Certaines impuretés (bore ou phosphore) ne sont pas éliminées mais **rendues utiles**. Elles sont ajoutées dans le creuset lors de la croissance du lingot pour fixer la résistivité de départ (type p ou n) et préparer le terrain électrique avant la fabrication de la grille.",
+   "valide": true,
+   "erreurs": "Contenu conforme au repère et au chapitre (O₂→CO au four à arc ; distillation des chlorures ; col et queue à la croissance ; sciage/polissage ; dopage volontaire). Deux réserves de formulation : (1) la distillation est classée « Thermique / Physique », alors que le chapitre n'impose que trois natures — il faut la ranger en thermique (apport d'énergie pour volatiliser, sans changement de liaison) ; (2) classer la traction/rotation du germe en « mécanique » est discutable : la nature dominante du lingotage est thermique (fusion/solidification). Aucune mesure inventée.",
+   "controles": []
+  },
+  {
+   "num": 3,
+   "titre": "Les neuf chiffres ne suffisent pas",
+   "corrige": "**Exemple de réponse modèle**\n« Une pureté de neuf '9' ($99,9999999\\,\\%$) correspond à une fraction d'impureté de $10^{-9}$, ce qui, multiplié par la densité atomique du silicium ($5 \\times 10^{22}$ atomes/cm³), laisse tout de même environ $5 \\times 10^{13}$ atomes étrangers par cm³. Bien que ce résidu soit environ deux cents fois inférieur à la concentration typique d'un dopant volontaire ($1,3 \\times 10^{16}$ cm⁻³ pour $1\\,\\Omega\\cdot$cm), il n'est pas nul et peut entraîner des effets de compensation électrique. Enfin, la pureté est une moyenne statistique sur un volume, alors qu'un transistor juge un point précis : une seule particule ou un seul défaut cristallin localisé suffit à compromettre le fonctionnement du circuit. »\n\n**Analyse pédagogique et critères d'une bonne réponse**\nL'exercice teste la capacité à passer d'un pourcentage de raffinerie à une réalité physique et électrique.\n1. **La conversion (Phrase 1)** : L'étudiant doit mobiliser la densité atomique donnée dans le cours ($5 \\times 10^{22}$ atomes/cm³). Multiplier $5 \\times 10^{22}$ par $10^{-9}$ donne $5 \\times 10^{13}$ atomes/cm³. C'est un nombre gigantesque à l'échelle humaine, ce qui brise l'illusion du mot « pur ».\n2. **La comparaison (Phrase 2)** : Il faut comparer ce résidu au dopant de départ. Le texte donne $1,3 \\times 10^{16}$ cm⁻³ pour un silicium de $1\\,\\Omega\\cdot$cm. Le rapport est d'environ $200$ à $300$. Le résidu est donc minoritaire, mais le texte rappelle la notion de **compensation** : si le résidu est de type opposé au dopant, il modifie la résistivité nette.\n3. **La moyenne vs le local (Phrase 3)** : C'est le cœur du chapitre. Le texte affirme : « La pureté annoncée est une affirmation sur un volume ; le circuit, lui, est une affirmation sur un point. » Une bonne réponse doit souligner que la statistique moyenne ne protège pas contre un défaut local (une particule sur la grille, un joint de grain dans le canal) qui, lui, a un impact binaire et fatal sur le composant.\n\n**Erreurs fréquentes à éviter**\n- Se contenter de dire « il reste des impuretés » sans donner l'ordre de grandeur ($5 \\times 10^{13}$ cm⁻³).\n- Oublier de mentionner le dopant volontaire comme point de comparaison.\n- Confondre la pureté chimique (atomes étrangers) avec la perfection cristalline (défauts, lacunes, dislocations), bien que les deux soient critiques pour le circuit.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1-99.9999999/100",
+     "valeur": "1e-9",
+     "ok": true,
+     "calcule": "1e-09"
+    },
+    {
+     "expression": "5e22*1e-9",
+     "valeur": "5e13",
+     "ok": true,
+     "calcule": "5e+13"
+    },
+    {
+     "expression": "1.3e16/5e13",
+     "valeur": "260",
+     "ok": true,
+     "calcule": "260"
+    }
+   ]
+  }
+ ]
+}

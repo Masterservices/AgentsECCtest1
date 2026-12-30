@@ -1,0 +1,53 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Écrire la procédure de vérification en cinq étapes",
+   "corrige": "**Exemple de réponse modèle :**\n\n1. **Isolement et gel (Quarantaine)** : Dès réception de l'alerte, l'administrateur doit isoler le fichier suspect. Il ne faut ni l'ouvrir, ni le modifier, ni relancer le script de vérification. Le fichier doit être déplacé (ou copié bit-à-bit) vers une zone de quarantaine sécurisée et en lecture seule, afin de préserver l'état de la scène pour une analyse forensique ultérieure.\n2. **Vérification de l'intégrité du registre** : Avant d'analyser le fichier, il faut s'assurer que le registre lui-même n'a pas été compromis. L'administrateur doit vérifier la chaîne de hachage du registre ($R_n$) et comparer la dernière empreinte avec l'ancrage externe (serveur distant ou horodatage public). Si la chaîne est brisée, l'attaque est systémique ; si elle est intacte, le registre est fiable et la divergence est confirmée.\n3. **Élimination des causes légitimes et matérielles** : L'administrateur doit croiser les logs d'accès au fichier avec les plannings de production pour vérifier si une mise à jour légitime (ex: correctif automatisé, logiciel de CAO) a eu lieu sans mise à jour du registre. Il doit également consulter les journaux SMART et les logs du système de fichiers (ex: ZFS scrub) pour écarter une défaillance matérielle (*bit-rot*).\n4. **Investigation forensique et qualification** : Si les causes légitimes et matérielles sont écartées, l'hypothèse de la compromission est retenue. L'administrateur analyse l'image forensique du fichier en quarantaine (recherche de code malveillant, comparaison binaire avec la version saine) et inspecte les logs d'authentification et du réseau pour identifier le vecteur d'intrusion.\n5. **Restauration, communication et post-mortem** : Une fois l'incident qualifié, le fichier corrompu est détruit de manière sécurisée et remplacé par la dernière version saine dont l'empreinte correspond au registre. L'administrateur communique l'incident aux métiers (ex: responsable de production) et rédige un rapport post-mortem pour ajuster les procédures et les droits d'accès.\n\n**Critères d'une bonne réponse :**\n- Le respect strict de la contrainte des cinq étapes chronologiques.\n- La mention explicite de la **quarantaine** et de la préservation des preuves (ne pas altérer le fichier).\n- La vérification de la **chaîne de hachage** du registre pour valider la source de vérité.\n- La distinction claire entre l'analyse technique (logs, forensique) et la communication avec les métiers (rapport, restauration).",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Simuler une divergence et proposer une investigation méthodique",
+   "corrige": "**Exemple de réponse modèle :**\n\n**Hypothèse 1 : Modification par un logiciel légitime**\n*Description :* Un logiciel utilisé par l'employé (lecteur PDF, antivirus, outil de signature électronique ou logiciel de gestion documentaire) a modifié les métadonnées internes du fichier PDF (ex: mise à jour du champ de date de dernière ouverture, ajout d'un flux de métadonnées XMP) sans que le contenu visuel du contrat ne change. L'empreinte SHA-256 change car le fichier binaire a été altéré.\n*Artefacts à inspecter :*\n- **Commande/Outil :** Utiliser un outil de comparaison binaire (comme `hexdump` ou `cmp`) entre la version en quarantaine et la version saine issue de la sauvegarde.\n- **Log :** Analyser les logs d'exécution des processus sur le poste de travail de l'employé (EDR ou logs système) pour voir quel logiciel a accédé au fichier en écriture.\n\n**Hypothèse 2 : Attaque ciblée (Menace interne ou accès distant)**\n*Description :* Un attaquant a réussi à modifier le fichier sur le serveur de fichiers pour altérer les termes du contrat (ex: changer un prix ou une quantité de titane), mais n'a pas pu modifier le registre WORM grâce à la séparation des domaines de confiance.\n*Artefacts à inspecter :*\n- **Log :** Examiner les logs d'authentification (SSH, SMB, SSO) et les logs d'accès au partage réseau `/contrats/` pour identifier une connexion inhabituelle ou un compte compromis ayant des droits d'écriture.\n- **Artefact :** Vérifier les journaux de l'antivirus/EDR sur le serveur de fichiers pour détecter une activité suspecte ou un outil d'administration à distance utilisé par l'attaquant.\n\n**Hypothèse 3 : Processus d'archivage ou de synchronisation défectueux**\n*Description :* Le fichier présent sur le disque n'est pas celui qui a été haché à l'origine. Par exemple, un script de synchronisation a écrasé le fichier signé par une version de travail antérieure ou un brouillon présent sur le poste d'un autre employé, ou le script de génération du manifeste a haché un fichier temporaire au lieu du fichier final lors de l'enregistrement initial.\n*Artefacts à inspecter :*\n- **Log :** Consulter les logs du système de fichiers (ex: `auditd` sur Linux) pour voir l'historique des opérations d'écriture (`write`, `rename`, `unlink`) sur ce fichier précis depuis 6 mois.\n- **Artefact :** Vérifier les métadonnées du système de fichiers (`stat` sous Linux) pour comparer la date de dernière modification (`mtime`) avec la date de création de l'empreinte dans le registre. Si le `mtime` est postérieur à l'horodatage du registre sans qu'aucune validation officielle n'ait été faite, la synchronisation est en cause.\n\n**Critères d'une bonne réponse :**\n- La proposition de trois hypothèses bien distinctes et plausibles dans un environnement d'entreprise.\n- L'identification d'artefacts techniques précis (logs système, comparaison binaire, métadonnées de fichier) pour chaque hypothèse.\n- La compréhension que l'intégrité du registre WORM ($R_n$ valide) prouve que le registre n'a pas été falsifié, et que l'anomalie réside donc obligatoirement dans l'état actuel du fichier sur le disque ou dans l'historique de ses modifications.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 3,
+   "titre": "Chiffrer en ordre de grandeur le coût de vérification pour mille documents",
+   "corrige": "**1. Volume total de données à traiter**\nLe lot comprend $1\\,000$ documents d'une taille moyenne de $15 \\text{ Mo}$.\n$$V = 1\\,000 \\times 15 \\text{ Mo} = 15\\,000 \\text{ Mo}$$\nSoit un volume total de **$15 \\text{ Go}$** (ou $15\\,000 \\text{ Mo}$).\n\n**2. Détermination du goulot d'étranglement**\nComparons les vitesses de traitement des différents composants :\n- **Vitesse de calcul CPU (SHA-256)** : $2 \\text{ Go/s} = 2\\,000 \\text{ Mo/s}$.\n- **Vitesse de lecture I/O réseau** : $110 \\text{ Mo/s}$ (contrainte par le réseau 1 Gbit/s).\nPuisque la vitesse de lecture du réseau ($110 \\text{ Mo/s}$) est très largement inférieure à la vitesse de calcul du processeur ($2\\,000 \\text{ Mo/s}$), le processeur passera l'essentiel de son temps à attendre les données.\n**Le goulot d'étranglement est donc l'I/O réseau** (et par extension, l'I/O disque du NAS qui doit fournir ce flux).\n\n**3. Temps théorique minimum de vérification**\nLe temps est dicté par le goulot d'étranglement (le réseau).\n$$t = \\frac{\\text{Volume total}}{\\text{Vitesse du réseau}} = \\frac{15\\,000 \\text{ Mo}}{110 \\text{ Mo/s}} \\approx 136,36 \\text{ secondes}$$\nLe temps théorique minimum est d'environ **$136$ secondes**, soit **2 minutes et 16 secondes**.\n\n**4. Passage à un réseau 10 Gbit/s**\n- **Nouveau temps théorique** : Un réseau 10 Gbit/s offre une bande passante théorique d'environ $1\\,250 \\text{ Mo/s}$ (et environ $1\\,100 \\text{ Mo/s}$ en pratique). Si le stockage du NAS est capable de suivre (ex: baie de SSD), le temps deviendrait :\n$$t_{10G} = \\frac{15\\,000 \\text{ Mo}}{1\\,100 \\text{ Mo/s}} \\approx 13,6 \\text{ secondes}$$\n- **Nouveau goulot d'étranglement** : Si le NAS est équipé de disques durs mécaniques (HDD), sa vitesse de lecture séquentielle plafonne autour de $150$ à $200 \\text{ Mo/s}$ (comme indiqué dans le chapitre). Dans ce cas, le réseau 10 Gbit/s n'est plus le goulot, c'est **l'I/O disque du NAS** qui le devient. Le temps réel serait alors limité par les disques :\n$$t_{HDD} = \\frac{15\\,000 \\text{ Mo}}{150 \\text{ Mo/s}} = 100 \\text{ secondes}$$\n*Note pédagogique :* Si le NAS est entièrement flash (SSD) et sature le lien 10 Gbit/s ($1\\,100 \\text{ Mo/s}$), le CPU ($2\\,000 \\text{ Mo/s}$) reste encore assez rapide pour ne pas être le goulot principal, mais la latence réseau et les opérations de lecture de milliers de petits fichiers (IOPS) pourraient devenir la nouvelle limite physique avant le débit séquentiel pur.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1000*15",
+     "valeur": "15000",
+     "ok": true,
+     "calcule": "15000"
+    },
+    {
+     "expression": "15000/110",
+     "valeur": "136.36",
+     "ok": true,
+     "calcule": "136.364"
+    },
+    {
+     "expression": "15000/1100",
+     "valeur": "13.6",
+     "ok": true,
+     "calcule": "13.6364"
+    },
+    {
+     "expression": "15000/150",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    }
+   ]
+  }
+ ]
+}

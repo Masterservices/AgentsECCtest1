@@ -1,0 +1,136 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calcul de l'allongement axial et de la déformation apparente",
+   "corrige": "**Objectif.** Appliquer la relation linéarisée du chapitre $\\Delta L \\approx r\\theta$ puis en déduire la déformation apparente $\\varepsilon = \\Delta L/L_0$ le long d'une génératrice du mandrel, avant de confronter le résultat au calcul à longueur de ruban constante.\n\n**Données.** $r = 22\\ \\text{mm}$ (rayon de la ligne neutre du ruban, et non rayon du mandrel nu), $\\theta = 2{,}4\\ \\text{rad}$, $L_0 = 300\\ \\text{mm}$.\n\n---\n\n### Étape 1 — Vérification de l'unité de $\\theta$\n\nLe radian est sans dimension. On multiplie donc des millimètres par un nombre sans unité, ce qui donne bien des millimètres. Si l'angle avait été donné en degrés, il aurait fallu convertir : $2{,}4^\\circ \\approx 0{,}0419\\ \\text{rad}$, ce qui aurait conduit à un allongement de $0{,}92\\ \\text{mm}$, sans rapport avec l'ordre de grandeur attendu. Première mise en garde du chapitre respectée.\n\n### Étape 2 — Estimation linéarisée de $\\Delta L$\n\nOn applique directement la formule du chapitre :\n$$\\Delta L \\approx r\\,\\theta = 22 \\times 2{,}4 = 52{,}8\\ \\text{mm}.$$\n\n**Contrôle par un second chemin.** Un angle de $2{,}4\\ \\text{rad}$ correspond à $2{,}4/(2\\pi) \\approx 0{,}382$ tour. La circonférence au rayon de ligne neutre vaut $2\\pi r \\approx 138{,}2\\ \\text{mm}$. La course circonférentielle convertie vaut $0{,}382 \\times 138{,}2 \\approx 52{,}8\\ \\text{mm}$. Les deux chemins donnent le même nombre : la cohérence est vérifiée.\n\n### Étape 3 — Déformation apparente le long d'une génératrice\n\n$$\\varepsilon = \\frac{\\Delta L}{L_0} = \\frac{52{,}8}{300} = 0{,}176, \\quad \\text{soit } 17{,}6\\%.$$\n\nOn insiste : il s'agit d'une déformation *apparente* de la distance entre bagues, pas de l'allongement du ruban (qui reste quasi nul) ni de celui du tissu (qui travaille en cisaillement d'environ $\\gamma \\approx 0{,}16\\ \\text{rad}$).\n\n### Étape 4 — Borne prudente à longueur de ruban constante\n\nLa relation $\\Delta L \\approx r\\theta$ est une linéarisation locale valable autour de $\\lambda_0 = 45^\\circ$. Pour une rotation de $2{,}4\\ \\text{rad}$, l'angle d'hélice évolue et la linéarisation surestime la course. On refait le calcul en imposant $\\mathrm d\\ell = 0$ :\n\n- Balayage angulaire initial : $\\Phi_0 = L_0/r = 300/22 \\approx 13{,}64\\ \\text{rad}$.\n- Longueur du ruban (invariante) : $\\ell^2 = L_0^2 + (r\\Phi_0)^2 = 300^2 + 300^2 = 180\\,000\\ \\text{mm}^2$, soit $\\ell \\approx 424{,}3\\ \\text{mm}$.\n- Après rotation dévidante : $\\Phi_1 = \\Phi_0 - \\theta = 13{,}64 - 2{,}4 = 11{,}24\\ \\text{rad}$.\n- Nouvelle longueur entre bagues :\n$$L_1 = \\sqrt{\\ell^2 - (r\\Phi_1)^2} = \\sqrt{180\\,000 - (22 \\times 11{,}24)^2} = \\sqrt{180\\,000 - 247{,}3^2} \\approx 344{,}8\\ \\text{mm}.$$\n- Allongement réel : $\\Delta L = L_1 - L_0 \\approx 44{,}8\\ \\text{mm}$.\n- Déformation réelle : $\\varepsilon \\approx 44{,}8/300 \\approx 0{,}149$, soit $14{,}9\\%$.\n\nL'écart relatif vaut $(52{,}8 - 44{,}8)/44{,}8 \\approx 18\\%$, conforme à la mise en garde du chapitre. On retient donc une **plage de travail** $\\Delta L \\in [44{,}8\\ ;\\ 52{,}8]\\ \\text{mm}$ et $\\varepsilon \\in [14{,}9\\%\\ ;\\ 17{,}6\\%]$, et on dimensionne le logement pour la borne haute sans la promettre.\n\n---\n\n**Résultat final.** Estimation linéarisée : $\\Delta L \\approx 52{,}8\\ \\text{mm}$ et $\\varepsilon \\approx 17{,}6\\%$. Borne prudente à longueur de ruban constante : $\\Delta L \\approx 44{,}8\\ \\text{mm}$ et $\\varepsilon \\approx 14{,}9\\%$. Sur un plan de fabrication, on n'inscrit jamais « course = 52,8 mm » ; on indique la plage et les conditions de mesure.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "22*2.4",
+     "valeur": "52.8",
+     "ok": true,
+     "calcule": "52.8"
+    },
+    {
+     "expression": "52.8/300",
+     "valeur": "0.176",
+     "ok": true,
+     "calcule": "0.176"
+    },
+    {
+     "expression": "0.382*2*3.14159265*22",
+     "valeur": "52.8",
+     "ok": true,
+     "calcule": "52.8039"
+    },
+    {
+     "expression": "sqrt(180000-(22*(300/22-2.4))^2)-300",
+     "valeur": "44.8",
+     "ok": true,
+     "calcule": "44.8074"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Tracé du développé du cylindre avant et après torsion",
+   "corrige": "**Objectif.** Construire à l'échelle 1 le patron développé de la gaine, puis superposer l'état tordu pour visualiser le décalage du bord supérieur et la variation de l'angle d'hélice.\n\n---\n\n### Étape 1 — Dimensions du rectangle développé\n\nLe cylindre se développe en un rectangle de :\n- largeur $W = 2\\pi r = 2\\pi \\times 22 \\approx 138{,}2\\ \\text{mm}$ (une circonférence au rayon de ligne neutre),\n- hauteur $H = L_0 = 300\\ \\text{mm}$ (distance initiale entre bagues).\n\nOn annote l'axe horizontal « circonférence, $r = 22\\ \\text{mm}$ » et l'axe vertical « génératrice du mandrel ».\n\n### Étape 2 — Tracé des coutures au repos\n\nÀ $\\lambda_0 = 45^\\circ$, une couture est une droite de pente $1$ sur le développé. Le pas axial d'un tour complet vaut $p = 2\\pi r\\tan\\lambda_0 = W \\approx 138{,}2\\ \\text{mm}$. Pour trois rubans décalés de $120^\\circ$, les départs au bord inférieur se font aux abscisses :\n$$x_1 = 0,\\quad x_2 = \\frac{W}{3} \\approx 46{,}1\\ \\text{mm},\\quad x_3 = \\frac{2W}{3} \\approx 92{,}2\\ \\text{mm}.$$\n\nChaque droite monte de $138{,}2\\ \\text{mm}$ pour traverser une largeur $W$ : sur $300\\ \\text{mm}$ de hauteur, elle effectue $300/138{,}2 \\approx 2{,}17$ tours. Le balayage angulaire total est $\\Phi_0 = L_0/r \\approx 13{,}64\\ \\text{rad}$ et la longueur de chaque couture vaut $\\ell = L_0\\sqrt{2} \\approx 424\\ \\text{mm}$.\n\n### Étape 3 — État tordu (superposition en tirets)\n\nPour $\\theta = 2{,}4\\ \\text{rad}$ dans le sens dévidant :\n- **Décalage horizontal du bord supérieur** : $r\\theta = 52{,}8\\ \\text{mm}$, soit $52{,}8/138{,}2 \\approx 0{,}382\\,W$ vers la droite.\n- **Nouvelle hauteur** (à $\\ell$ constant) : $L_1 \\approx 344{,}8\\ \\text{mm}$.\n- **Nouveau balayage** : $\\Phi_1 \\approx 11{,}24\\ \\text{rad}$, soit $r\\Phi_1 \\approx 247{,}3\\ \\text{mm}$ de parcours horizontal.\n- **Nouvelle pente des coutures** : $L_1/(r\\Phi_1) \\approx 344{,}8/247{,}3 \\approx 1{,}40$, correspondant à un angle d'hélice $\\lambda_1 = \\arctan(1{,}40) \\approx 54{,}4^\\circ$.\n\nLes droites tiretées sont tracées depuis les mêmes départs $x_1, x_2, x_3$ au bord inférieur, avec la nouvelle pente $1{,}40$. Comme la hauteur dépasse le cadre initial ($344{,}8 > 300$), on les prolonge au-delà du bord supérieur en portant la mention « poursuite hors cadre ».\n\n### Étape 4 — Annotations obligatoires\n\nSur la figure doivent apparaître explicitement :\n- $W = 2\\pi r = 138{,}2\\ \\text{mm}$,\n- $L_0 = 300\\ \\text{mm}$,\n- $\\lambda_0 = 45^\\circ$ (traits pleins),\n- $p = 138{,}2\\ \\text{mm}$ et $p/3 = 46{,}1\\ \\text{mm}$,\n- $\\ell \\approx 424\\ \\text{mm}$,\n- décalage supérieur $r\\theta = 52{,}8\\ \\text{mm}$,\n- $\\lambda_1 \\approx 54^\\circ$ (tirets),\n- flèche « $\\theta+$ dans le sens dévidant ».\n\nLa légende se rédige ainsi : « *Figure — Développé du cylindre : trois coutures hélicoïdales à $45^\\circ$ (traits pleins) et leur position après rotation de $2{,}4\\ \\text{rad}$ (tirets).* »\n\n### Étape 5 — Geste final de contrôle\n\nDécouper la feuille, l'enrouler sur un tube de diamètre $40\\ \\text{mm}$ et vérifier que les trois traits se rejoignent sur la ligne de fermeture. Un écart d'un millimètre sur la largeur développée se répercute directement sur $r$ et donc sur la course. Vérifier également que la flèche de torsion, tracée sur le développé, reste lisible et dans le bon sens une fois le tube enroulé.\n\n---\n\n**Critères d'une bonne réponse.** Rectangle correctement dimensionné ($138{,}2 \\times 300\\ \\text{mm}$) ; trois droites pleines à $45^\\circ$ partant de $0$, $46{,}1$ et $92{,}2\\ \\text{mm}$ ; décalage supérieur de $52{,}8\\ \\text{mm}$ ; droites tiretées de pente $\\approx 1{,}40$ ; toutes les cotes et angles annotés ; mention du caractère hors-cadre de la poursuite.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2*3.14159265*22",
+     "valeur": "138.2",
+     "ok": true,
+     "calcule": "138.23"
+    },
+    {
+     "expression": "2*3.14159265*22/3",
+     "valeur": "46.1",
+     "ok": true,
+     "calcule": "46.0767"
+    },
+    {
+     "expression": "300/(2*3.14159265*22)",
+     "valeur": "2.17",
+     "ok": true,
+     "calcule": "2.17029"
+    },
+    {
+     "expression": "sqrt(300^2+(22*300/22)^2)",
+     "valeur": "424",
+     "ok": true,
+     "calcule": "424.264"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Coupes transversale et axiale de la gaine (fiche 20)",
+   "corrige": "**Objectif.** Représenter la gaine torsadée de la fiche 20 en coupe transversale et en coupe axiale, en faisant apparaître les trois rubans, le mandrel, les deux bagues et les sens de torsion.\n\n---\n\n### Étape 1 — Coupe transversale (plan perpendiculaire à l'axe)\n\nÉléments à dessiner, du centre vers l'extérieur :\n\n1. **Mandrel** : cercle de diamètre $40\\ \\text{mm}$ ($r_\\text{mandrel} = 20\\ \\text{mm}$), hachuré en acier.\n2. **Noyau souple** : couronne autour du mandrel, avec une densité de hachure plus marquée sous les rubans et plus légère entre eux (densité graduée du chapitre 3).\n3. **Ligne neutre des rubans** : cercle pointillé de rayon $r = 22\\ \\text{mm}$.\n4. **Trois rubans** : rectangles de $12\\ \\text{mm}$ (largeur) $\\times\\ 4\\ \\text{mm}$ (épaisseur), centrés sur la ligne neutre, disposés à $0^\\circ$, $120^\\circ$ et $240^\\circ$. Les trois rubans ont le **même sens d'enroulement** (tous droits ou tous gauches) — point critique du chapitre.\n5. **Film de faible frottement** : trait fin entre le noyau et les rubans, rapporté en bande étroite.\n\nCotations à porter : $\\varnothing 40\\ \\text{mm}$, $r = 22\\ \\text{mm}$, $12 \\times 4\\ \\text{mm}$, angles $120^\\circ$.\n\n### Étape 2 — Coupe axiale (plan contenant l'axe)\n\nÉléments à dessiner, de gauche à droite :\n\n1. **Bague motrice** (à gauche) : rectangle métallique avec siège hélicoïdal peu profond recevant l'extrémité des rubans.\n2. **Mandrel central** : rectangle long, axe horizontal.\n3. **Bague retenue** (à droite) : identique à la bague motrice.\n4. **Trois rubans inclinés** : tracés comme des segments reliant la bague motrice à la bague retenue, avec un angle $\\lambda_0 = 45^\\circ$ par rapport à l'axe. Sur une coupe axiale, on voit au moins deux rubans (selon le plan de coupe) ; les autres sont figurés en traits mixtes.\n5. **Flèches de commande** :\n   - Une flèche courbe $\\theta+$ sur la bague motrice gauche, dans le sens qui **dévide** les rubans.\n   - Une flèche droite $\\Delta L$ orientée vers la droite, du côté de la bague retenue, indiquant l'allongement.\n   - Une flèche $\\theta-$ en pointillé, opposée à $\\theta+$, associée à un raccourcissement.\n\nCotations à porter : $L_0 = 300\\ \\text{mm}$ entre bagues, $\\lambda_0 = 45^\\circ$, $p = 138{,}2\\ \\text{mm}$ (pas d'un ruban).\n\n### Étape 3 — Sens d'enroulement et convention de signe\n\nLe chapitre impose une règle stricte : **tous les rubans doivent avoir le même sens d'enroulement**. Un ruban droit et un ruban gauche montés ensemble s'opposent et annulent la course. On inscrit sur le patron et sur le plan la flèche « $\\theta+$ dans le sens dévidant » et on la reporte sur la bague motrice. Un monteur qui retourne la gaine obtient une rétraction au lieu d'un allongement : la flèche est le seul garde-fou.\n\n### Étape 4 — Points faibles à signaler graphiquement\n\nSur la coupe axiale, on marque d'un repère :\n- les **coutures d'extrémité** en tête de vis (zone d'arrachement),\n- le **siège hélicoïdal** peu profond dans la bague,\n- la zone de **concentration de contrainte** près des bagues (là où le ruban est immobilisé tandis que son voisin se redresse).\n\n---\n\n**Critères d'une bonne réponse.** Coupe transversale : mandrel $\\varnothing 40$, trois rubans $12 \\times 4$ à $120^\\circ$ sur le cercle $r = 22$, noyau à densité graduée. Coupe axiale : deux bagues, rubans à $45^\\circ$, flèche $\\theta+$ sur la bague motrice dans le sens dévidant, flèche $\\Delta L$ vers la bague retenue, mention du sens d'enroulement unique. Toute inversion de flèche ou mélange de sens d'enroulement est une erreur rédhibitoire.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "40/2+4/2",
+     "valeur": "22",
+     "ok": true,
+     "calcule": "22"
+    },
+    {
+     "expression": "360/3",
+     "valeur": "120",
+     "ok": true,
+     "calcule": "120"
+    },
+    {
+     "expression": "2*3.14159265*22*tan(45*3.14159265/180)",
+     "valeur": "138.2",
+     "ok": true,
+     "calcule": "138.23"
+    },
+    {
+     "expression": "360/3*2",
+     "valeur": "240",
+     "ok": true,
+     "calcule": "240"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Prompt d'image (en anglais) pour la fiche 20",
+   "corrige": "**Objectif.** Rédiger en anglais un prompt d'image qui fait apparaître explicitement la matière, la lumière et le cadrage, sans inventer de marque, d'artiste ni d'outil, et en restant fidèle à la géométrie de la fiche 20.\n\n---\n\n### Étape 1 — Identifier les éléments à nommer\n\nD'après la fiche 20 et le chapitre, le prompt doit contenir :\n- **Matières** : mandrel en acier brossé, rubans à âme de corde fine et enveloppe de toile coupée en biais, bagues usinées, noyau souple.\n- **Géométrie** : trois rubans spiralés à $45^\\circ$, décalés de $120^\\circ$, fixés sur deux bagues d'extrémité ; état torsadé visible (allongement).\n- **Lumière** : lumière douce et diffuse, de type fenêtre d'atelier, latérale.\n- **Cadrage** : plan rapproché trois-quarts, peu de profondeur de champ, fond d'atelier neutre.\n- **Interdits** : aucun texte, aucun logo, aucune marque, aucun nom d'artiste ou d'outil.\n\n### Étape 2 — Prompt modèle (anglais)\n\n> *Technical cutaway illustration of a twisted textile sheath mounted on a brushed steel mandrel, three spiral ribbons with a fine rubber core wrapped in bias-cut natural canvas at forty-five degrees, spaced one hundred and twenty degrees apart, stitched to two machined steel end collars with shallow helical seats, the driving collar rotated about one hundred and thirty-seven degrees so the sheath is visibly lengthened and the ribbons stand closer to fifty-four degrees, three-quarter close-up framing showing both collars partly in view, soft diffused window light from the left, matte materials with visible weave and stitching, neutral grey workshop background, shallow depth of field, no text, no logos, no watermark.*\n\n### Étape 3 — Vérification explicite des trois exigences\n\n- **Matière** : *brushed steel mandrel*, *fine rubber core*, *bias-cut natural canvas*, *machined steel end collars* — tous matériaux génériques, aucune marque citée.\n- **Lumière** : *soft diffused window light from the left* — source identifiable, direction précisée, caractère doux mentionné.\n- **Cadrage** : *three-quarter close-up framing*, *both collars partly in view*, *shallow depth of field*, *neutral grey workshop background* — angle, plan, profondeur de champ et fond sont tous précisés.\n\n### Étape 4 — Critères d'une bonne réponse (génériques)\n\nUne réponse correcte à cet exercice doit :\n1. Être rédigée intégralement en anglais (le français est réservé à l'analyse).\n2. Citer au moins trois matières différentes en termes génériques (acier, toile, caoutchouc/corde) sans marque.\n3. Préciser la direction et la qualité de la lumière (latérale, douce, diffuse).\n4. Définir le cadrage par au moins deux paramètres (angle, plan, profondeur de champ, fond).\n5. Reprendre au moins deux données chiffrées du chapitre ($45^\\circ$, $120^\\circ$, $137^\\circ$ de rotation, etc.) pour ancrer l'image dans la géométrie réelle.\n6. Interdire explicitement *text*, *logos*, *watermarks* pour éviter que l'image générée n'ajoute des éléments étrangers.\n7. Ne mentionner aucun nom d'artiste réel, aucune marque commerciale, aucun outil.\n\n### Étape 5 — Erreurs fréquentes à éviter\n\n- Oublier l'état tordu : une image au repos ne montre pas le principe de la fiche.\n- Représenter quatre rubans ou deux rubans au lieu de trois (la fiche 20 en impose trois).\n- Dessiner des rubans croisés droit/gauche : la fiche 20 exige un sens d'enroulement unique.\n- Ajouter du texte ou des cotes dans l'image : le chapitre demande une figure lisible sans légende externe pour le tracé, mais l'image générée doit rester muette.\n\n---\n\n**Résultat final.** Le prompt ci-dessus satisfait les trois exigences (matière, lumière, cadrage) et reste strictement fidèle à la géométrie et aux matières de la fiche 20.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2.4*180/3.14159265",
+     "valeur": "137.5",
+     "ok": true,
+     "calcule": "137.51"
+    },
+    {
+     "expression": "360/3",
+     "valeur": "120",
+     "ok": true,
+     "calcule": "120"
+    },
+    {
+     "expression": "round(atan(344.8/247.2)*180/3.14159265)",
+     "valeur": "54",
+     "ok": true,
+     "calcule": "54"
+    },
+    {
+     "expression": "22*2.4",
+     "valeur": "52.8",
+     "ok": true,
+     "calcule": "52.8"
+    }
+   ]
+  }
+ ]
+}

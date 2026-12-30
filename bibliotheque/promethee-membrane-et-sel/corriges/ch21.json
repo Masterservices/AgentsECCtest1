@@ -1,0 +1,66 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calculer le LCOW sur 20 ans",
+   "corrige": "**Objectif** : Déterminer le coût nivelé de l'eau (LCOW) en transformant l'investissement initial (CAPEX) en une charge annuelle équivalente, puis en l'ajoutant aux dépenses d'exploitation (OPEX) pour enfin diviser par le volume produit.\n\n**Étape 1 : Calcul du facteur d'annuité**\nLe facteur d'annuité, noté $F$, permet de convertir un capital initial en une série d'annuités constantes sur $n$ années au taux d'actualisation $r$. Sa formule est :\n$$F = \\frac{1 - (1+r)^{-n}}{r}$$\nAvec $r = 0,05$ et $n = 20$ ans :\n$$F = \\frac{1 - (1,05)^{-20}}{0,05}$$\nCalculons $(1,05)^{-20} \\approx 0,3769$.\n$$F \\approx \\frac{1 - 0,3769}{0,05} = \\frac{0,6231}{0,05} \\approx 12,462$$\n\n**Étape 2 : Annualisation du CAPEX**\nLa charge annuelle équivalente du CAPEX s'obtient en divisant l'investissement initial par le facteur $F$ :\n$$\\text{CAPEX annualisé} = \\frac{100 \\text{ M€}}{12,462} \\approx 8,024 \\text{ M€/an}$$\n\n**Étape 3 : Calcul du coût annuel total**\nLe coût annuel total de l'usine est la somme du CAPEX annualisé et de l'OPEX annuelle (qui est déjà une charge annuelle constante) :\n$$\\text{Coût annuel total} = 8,024 + 4 = 12,024 \\text{ M€/an}$$\n\n**Étape 4 : Calcul du LCOW**\nLe coût nivelé de l'eau s'obtient en divisant le coût annuel total par le volume d'eau produit chaque année :\n$$\\text{LCOW} = \\frac{12,024 \\text{ M€/an}}{30 \\text{ Mm}^3\\text{/an}} \\approx 0,4008 \\text{ €/m}^3$$\n\n**Conclusion** : Le coût nivelé de l'eau est d'environ **0,40 €/m³**.\n*Note pédagogique* : Ce résultat bas par rapport aux fourchettes du chapitre s'explique par les hypothèses simplificatrices de l'énoncé (un OPEX de 4 M€/an pour 30 Mm³/an ne représente que 0,13 €/m³, bien inférieur à la réalité). L'exercice vise uniquement à maîtriser la mécanique financière du nivellement.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1/1.05^20",
+     "valeur": "0,37689 (corrige : 0,3769)",
+     "ok": null
+    },
+    {
+     "expression": "(1-0.37689)/0.05",
+     "valeur": "12,4622 (corrige : 12,462)",
+     "ok": null
+    },
+    {
+     "expression": "100/12.4622",
+     "valeur": "8,0243 M€/an (corrige : 8,024)",
+     "ok": null
+    },
+    {
+     "expression": "(8,0243+4)/30",
+     "valeur": "0,40081 €/m³ (corrige : 0,4008)",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Part de l'énergie dans le coût d'une usine d'osmose inverse moderne",
+   "corrige": "## Exercice 2 — Part de l'énergie dans le coût d'une usine d'osmose inverse moderne\n\n**Données rappelées de l'exercice 1 :**\n- $\\mathrm{LCOW} \\approx 0{,}4008 \\ \\text{€/m}^3$\n- Production annuelle : $Q = 30 \\times 10^6 \\ \\text{m}^3/\\text{an}$\n- OPEX annuel déclaré : $O = 4 \\ \\text{M€/an}$, soit $O/Q \\approx 0{,}1333 \\ \\text{€/m}^3$\n- Consommation spécifique : $e = 3{,}2 \\ \\text{kWh/m}^3$\n- Prix de l'électricité (cas de base) : $p_1 = 0{,}08 \\ \\text{€/kWh}$\n\n---\n\n### 1. Coût énergétique par mètre cube\n\nLe coût énergétique unitaire s'obtient par simple produit :\n$$c_{\\text{élec},1} = e \\times p_1 = 3{,}2 \\times 0{,}08 = 0{,}256 \\ \\text{€/m}^3$$\n\nSur une base annuelle, cela représente :\n$$C_{\\text{élec},1} = c_{\\text{élec},1} \\times Q = 0{,}256 \\times 30 \\times 10^6 = 7{,}68 \\ \\text{M€/an}$$\n\n**Résultat :** $c_{\\text{élec},1} = \\mathbf{0{,}256 \\ \\text{€/m}^3}$.\n\n---\n\n### 2. Part de l'énergie dans le LCOW — et mise en garde sur le périmètre\n\n#### 2.1. Part dans le LCOW\n\nEn rapportant le coût énergétique unitaire au coût nivelé :\n$$\\tau_{\\text{élec}} = \\frac{c_{\\text{élec},1}}{\\mathrm{LCOW}} = \\frac{0{,}256}{0{,}4008} \\approx 0{,}639 \\quad \\text{soit } \\mathbf{\\approx 64\\ \\% \\text{ du LCOW}}$$\n\n#### 2.2. Incohérence à signaler dans l'énoncé\n\nCe résultat appelle une **remarque critique importante** : le coût énergétique annuel calculé ($7{,}68 \\ \\text{M€}$) est **supérieur** à l'OPEX total déclaré dans l'exercice 1 ($4 \\ \\text{M€}$). Autrement dit, l'énergie seule représenterait $192\\ \\%$ de l'OPEX, ce qui est physiquement impossible si l'énergie est censée en faire partie.\n\nDeux lectures sont possibles pour lever cette ambiguïté :\n\n- **Hypothèse A (énergie exclue de l'OPEX de l'exercice 1)** : l'OPEX de $4 \\ \\text{M€}$ ne couvre que les produits chimiques, la maintenance, le remplacement membranaire et la main-d'œuvre. Dans ce cas, le LCOW de $0{,}4008 \\ \\text{€/m}^3$ calculé à l'exercice 1 **sous-estime** le coût réel, car il omet l'énergie. Le LCOW corrigé serait alors :\n$$\\mathrm{LCOW}_{\\text{réel}} = 0{,}4008 + 0{,}256 \\approx 0{,}657 \\ \\text{€/m}^3$$\nDans ce scénario, la part de l'énergie dans le LCOW corrigé serait $0{,}256 / 0{,}657 \\approx 39\\ \\%$, ce qui est cohérent avec les ordres de grandeur du chapitre.\n\n- **Hypothèse B (énergie incluse dans l'OPEX de l'exercice 1)** : l'OPEX de $4 \\ \\text{M€}$ est un montant global déjà complet. Dans ce cas, l'énoncé de l'exercice 1 est **auto-contradictoire** : une usine moderne consommant $3{,}2 \\ \\text{kWh/m}^3$ à $0{,}08 \\ \\text{€/kWh}$ ne peut pas avoir un OPEX total de seulement $0{,}133 \\ \\text{€/m}^3$. L'OPEX minimal réaliste serait d'au moins $0{,}256 \\ \\text{€/m}^3$ pour la seule énergie, auxquels il faut ajouter chimiques, membranes, maintenance et personnel — typiquement $0{,}15$ à $0{,}25 \\ \\text{€/m}^3$ supplémentaires.\n\n**Leçon pédagogique :** cet exercice illustre précisément l'avertissement du chapitre — « les fourchettes citées ne sont que des ordres de grandeur incertains ». Avant tout calcul économique, il faut **toujours vérifier la cohérence du périmètre** : un OPEX déclaré doit être compatible avec les postes unitaires qu'il est censé couvrir.\n\n#### 2.3. Distinction OPEX / LCOW\n\nLe chapitre indique que l'énergie représente typiquement **40 à 60 % de l'OPEX**, et non du LCOW. Ici, le chiffre de $64\\ \\%$ est une part du **LCOW**, ce qui est une grandeur différente :\n- Dans le LCOW de l'exercice 1, le poste dominant est en réalité **l'annuité du CAPEX** ($8{,}02/30 \\approx 0{,}267 \\ \\text{€/m}^3$, soit $\\approx 67\\ \\%$ du LCOW), et non l'OPEX ($0{,}133 \\ \\text{€/m}^3$, soit $\\approx 33\\ \\%$).\n- Confondre part dans l'OPEX et part dans le LCOW est une erreur fréquente qu'il faut savoir éviter lors d'une analyse économique.\n\n---\n\n### 3. Sensibilité au prix de l'électricité ($p_2 = 0{,}12 \\ \\text{€/kWh}$)\n\n#### 3.1. Nouveau coût énergétique\n\n$$c_{\\text{élec},2} = 3{,}2 \\times 0{,}12 = 0{,}384 \\ \\text{€/m}^3$$\n\nLe surcoût unitaire par rapport au cas de base est :\n$$\\Delta c = c_{\\text{élec},2} - c_{\\text{élec},1} = 0{,}384 - 0{,}256 = 0{,}128 \\ \\text{€/m}^3$$\n\nsoit, sur l'année : $\\Delta C = 0{,}128 \\times 30 \\times 10^6 = 3{,}84 \\ \\text{M€/an}$.\n\n#### 3.2. Nouveau LCOW\n\nLe surcoût $\\Delta c = 0{,}128 \\ \\text{€/m}^3$ s'ajoute **directement** au LCOW précédent (le surcoût est une charge annuelle constante sur 20 ans, qui, divisée par un volume annuel lui aussi constant, donne un surcoût nivelé identique à sa valeur unitaire) :\n\n$$\\mathrm{LCOW}_2 = \\mathrm{LCOW}_1 + \\Delta c = 0{,}4008 + 0{,}128 \\approx \\mathbf{0{,}529 \\ \\text{€/m}^3}$$\n\nCe résultat peut être retrouvé par le calcul complet. Sous l'hypothèse B (énergie incluse dans l'OPEX initial) :\n- Nouvel OPEX annuel : $O_2 = 4 + 3{,}84 = 7{,}84 \\ \\text{M€/an}$\n- Nouveau coût annualisé total : $8{,}02 + 7{,}84 = 15{,}86 \\ \\text{M€/an}$\n- Nouveau LCOW : $15{,}86 / 30 \\approx 0{,}529 \\ \\text{€/m}^3$\n\n#### 3.3. Variation relative et commentaire\n\nLa variation relative du LCOW est :\n$$\\frac{\\Delta \\mathrm{LCOW}}{\\mathrm{LCOW}_1} = \\frac{0{,}128}{0{,}4008} \\approx 0{,}319 \\quad \\text{soit } \\mathbf{\\approx 32\\ \\%}$$\n\n**Une hausse de 50 % du prix de l'électricité** ($0{,}08 \\to 0{,}12 \\ \\text{€/kWh}$) **provoque une hausse d'environ 32 % du coût nivelé de l'eau**. L'élasticité est forte : $\\varepsilon \\approx 0{,}32 / 0{,}50 \\approx 0{,}64$, ce qui correspond exactement à la part initiale de l'énergie dans le LCOW — résultat classique en analyse de sensibilité linéaire.\n\n#### 3.4. Interprétation économique\n\nCette sensibilité confirme la thèse centrale du chapitre : **le dessalement est une industrie de l'énergie autant qu'une industrie de la membrane**. Plusieurs conséquences opérationnelles en découlent :\n\n1. **Sécurisation du prix électrique** : les contrats d'achat d'électricité de long terme (PPA) et le couplage avec des sources renouvelables (chapitre 20) ne sont pas des options esthétiques mais des **conditions de viabilité économique**. Une variation de quelques centimes par kWh peut rendre un projet non bancable.\n\n2. **Récupération d'énergie** : les échangeurs de pression (chapitre 17), en ramenant la consommation spécifique vers $2{,}5$–$3{,}0 \\ \\text{kWh/m}^3$ au lieu de $3{,}2$, atténuent mécaniquement cette sensibilité. Chaque kWh économisé vaut doublement : il réduit le coût direct et protège contre la volatilité du prix.\n\n3. **Choix du taux d'actualisation** : avec un $r$ plus élevé (8 % par exemple, comme évoqué au chapitre), le CAPEX pèse plus lourd dans le LCOW, et la sensibilité à l'électricité diminue légèrement en part relative — mais le coût total augmente. L'arbitrage entre une usine sobre en énergie (CAPEX élevé, OPEX bas) et une usine standard dépend donc directement du profil de financement.\n\n4. **Robustesse du projet** : une étude de sensibilité sérieuse doit faire varier simultanément le prix de l'électricité, le facteur de charge et le taux d'actualisation. Un projet viable à $0{,}08 \\ \\text{€/kWh}$ peut devenir déficitaire à $0{,}12 \\ \\text{€/kWh}$ si, en outre, le facteur de charge chute sous l'effet d'une demande plus faible que prévu.\n\n---\n\n### Synthèse des résultats\n\n| Grandeur | Cas de base ($p=0{,}08$) | Cas $p=0{,}12$ | Variation |\n|---|---|---|---|\n| Coût énergétique unitaire | $0{,}256 \\ \\text{€/m}^3$ | $0{,}384 \\ \\text{€/m}^3$ | $+50\\ \\%$ |\n| LCOW | $0{,}401 \\ \\text{€/m}^3$ | $0{,}529 \\ \\text{€/m}^3$ | $+32\\ \\%$ |\n| Part énergie / LCOW | $\\approx 64\\ \\%$ | $\\approx 73\\ \\%$ | — |\n\n**Points de vigilance pour l'étudiant :**\n- Toujours vérifier la **cohérence interne** des données (OPEX vs. postes unitaires).\n- Distinguer **part dans l'OPEX** et **part dans le LCOW** — ce sont deux indicateurs différents.\n- Une analyse de sensibilité ne se limite pas à un calcul : elle doit être **interprétée** en termes de décisions de conception (récupérateurs d'énergie, PPA, renouvelables) et de montage financier.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3.2*0.08",
+     "valeur": "0.256",
+     "ok": true,
+     "calcule": "0.256"
+    },
+    {
+     "expression": "0.256/0.4008",
+     "valeur": "0.639",
+     "ok": true,
+     "calcule": "0.638723"
+    },
+    {
+     "expression": "3.2*0.12",
+     "valeur": "0.384",
+     "ok": true,
+     "calcule": "0.384"
+    },
+    {
+     "expression": "0.128/0.4008",
+     "valeur": "0.319",
+     "ok": true,
+     "calcule": "0.319361"
+    }
+   ]
+  }
+ ]
+}

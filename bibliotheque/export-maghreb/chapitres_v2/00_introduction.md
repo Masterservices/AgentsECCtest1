@@ -97,7 +97,7 @@ Cette arrogance intellectuelle est le chemin le plus court vers le cimetière de
 
 Sur votre marché national, faire des affaires s'apparente souvent à une partie d'échecs. Les règles sont claires, le cadre juridique est balisé, les implications d'un contrat sont prévisibles, et la communication, même tendue, repose sur des codes partagés. L'international, en revanche, ressemble davantage à une partie de poker qui se jouerait dans le brouillard, avec des partenaires dont les règles du jeu changent en cours de route.
 
-Pour réussir, le dirigeant export doit développer une capacité psychologique rare : la tolérance à l'ambiguïté. C'est la capacité �� prendre des décisions stratégiques lourdes avec seulement 60 % des informations nécessaires, en acceptant que les 40 % restants ne se révèlent qu'au fil de l'action et des ajustements.
+Pour réussir, le dirigeant export doit développer une capacité psychologique rare : la tolérance à l'ambiguïté. C'est la capacité à prendre des décisions stratégiques lourdes avec seulement 60 % des informations nécessaires, en acceptant que les 40 % restants ne se révèlent qu'au fil de l'action et des ajustements.
 
 Cette ambiguïté se manifeste d'abord dans la communication interculturelle. Dans les cultures dites « à contexte faible » (comme aux États-Unis, en Allemagne ou dans les pays nordiques), la communication est explicite. Un « oui » est un oui, un « non » est un non, et le contrat écrit est la bible de la relation. Mais lorsque vous vous aventurez dans les cultures « à contexte fort » (comme au Japon, en Chine, dans une grande partie du Moyen-Orient ou en Amérique Latine), la communication est implicite, tissée de non-dits, de préservation de l'harmonie sociale et de hiérarchie invisible.
 

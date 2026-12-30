@@ -1,0 +1,136 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dimensionnement à deux nombres de plis pour C = 400 mm et h = 50 mm",
+   "corrige": "**Données communes** (chapitre 8) : $t = 1{,}2\\;\\text{mm}$, $j = 0{,}8\\;\\text{mm}$ donc $a = 2t + j = 3{,}2\\;\\text{mm}$, $m = 8\\;\\text{mm}$, $L_c = 28\\;\\text{mm}$, $r_c = 6\\;\\text{mm}$, $h = 50\\;\\text{mm}$, $C = 400\\;\\text{mm}$.\n\n**Étape 1 — Pas moyen requis.** On réarrange le budget de course $C = \\sum(p_i - a - m)$ en $\\bar{p}_{\\text{req}} = \\dfrac{C}{n} + a + m = \\dfrac{400}{n} + 11{,}2\\;\\text{mm}$.\n\n**Étape 2 — Proposition A ($n = 4$).**\n- $\\bar{p} = 400/4 + 11{,}2 = 111{,}2\\;\\text{mm}$\n- Angle de flanc $\\alpha = \\arctan\\!\\left(\\dfrac{2h}{p}\\right) = \\arctan\\!\\left(\\dfrac{100}{111{,}2}\\right) \\approx 42{,}0°$\n- $L_0 = L_c + n\\,a + r_c = 28 + 4 \\times 3{,}2 + 6 = 46{,}8\\;\\text{mm}$\n- $L_1 = L_0 + C = 46{,}8 + 400 = 446{,}8\\;\\text{mm}$\n- Taux $\\tau = 400 / 446{,}8 \\approx 89{,}5\\;\\%$\n\n**Étape 3 — Proposition B ($n = 5$).**\n- $\\bar{p} = 400/5 + 11{,}2 = 91{,}2\\;\\text{mm}$\n- $\\alpha = \\arctan\\!\\left(\\dfrac{100}{91{,}2}\\right) \\approx 47{,}7°$\n- $L_0 = 28 + 5 \\times 3{,}2 + 6 = 50{,}0\\;\\text{mm}$\n- $L_1 = 50 + 400 = 450{,}0\\;\\text{mm}$\n- Taux $\\tau = 400 / 450 \\approx 88{,}9\\;\\%$\n\n**Comparaison en cinq lignes.**\n1. A gagne $3{,}2\\;\\text{mm}$ d'encombrement replié ($46{,}8$ contre $50\\;\\text{mm}$), décisif si le carter est serré en position fermée.\n2. A impose $111{,}2 - 3{,}2 - 8 = 100\\;\\text{mm}$ de course utile par dent contre $80\\;\\text{mm}$ pour B : flexion au sommet plus sévère, rayon de pli critique.\n3. B ajoute une crête donc une couture et un point d'étanchéité de plus, ce qui pénalise l'étanchéité en ambiance propre mais tolère mieux la salissure.\n4. Le taux $\\tau$ ne varie que de $0{,}6$ point : il ne décide pas du choix.\n5. **Choix** : B pour service salissant ou cycle long ; A si l'enveloppe fermée est la contrainte dominante.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "400/4+11.2",
+     "valeur": "111.2",
+     "ok": true,
+     "calcule": "111.2"
+    },
+    {
+     "expression": "28+4*3.2+6",
+     "valeur": "46.8",
+     "ok": true,
+     "calcule": "46.8"
+    },
+    {
+     "expression": "46.8+400",
+     "valeur": "446.8",
+     "ok": true,
+     "calcule": "446.8"
+    },
+    {
+     "expression": "400/446.8*100",
+     "valeur": "89.5",
+     "ok": true,
+     "calcule": "89.5255"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Longueurs repliée, en extension et contrôle de cohérence de la fiche 11",
+   "corrige": "**Données de la fiche 11** : $n = 5$, $a = 3{,}2\\;\\text{mm}$, $m_i = 8\\;\\text{mm}$ (uniforme avant correction), $L_c = 28\\;\\text{mm}$, $r_c = 6\\;\\text{mm}$, $C = 400\\;\\text{mm}$, $\\sum p_i = 456\\;\\text{mm}$.\n\n**1. Longueur repliée $L_0$.**\n$$L_0 = L_c + \\sum a_i + r_c = 28 + 5 \\times 3{,}2 + 6 = 28 + 16 + 6 = 50\\;\\text{mm}$$\nC'est la distance entre plans de référence des collerettes à la butée comprimée.\n\n**2. Longueur en extension utile $L_1$.**\n$$L_1 = L_0 + C = 50 + 400 = 450\\;\\text{mm}$$\nC'est la distance entre collerettes à la butée de service.\n\n**3. Longueur géométrique maximale $L_g$.**\n$$L_g = L_c + \\sum p_i + r_c = 28 + 456 + 6 = 490\\;\\text{mm}$$\n\n**4. Vérification de cohérence.** La relation du chapitre impose :\n$$L_g - L_1 = \\sum m_i$$\nOr $\\sum m_i = 5 \\times 8 = 40\\;\\text{mm}$ et $L_g - L_1 = 490 - 450 = 40\\;\\text{mm}$. **L'égalité est satisfaite** : aucune marge n'a été comptée deux fois ni oubliée. Le budget de course est cohérent et la fiche peut être signée.\n\n**Vérification complémentaire du budget de course :** $C = \\sum p_i - \\sum a_i - \\sum m_i = 456 - 16 - 40 = 400\\;\\text{mm}$, ce qui retombe exactement sur la course demandée.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "28+5*3.2+6",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "50+400",
+     "valeur": "450",
+     "ok": true,
+     "calcule": "450"
+    },
+    {
+     "expression": "28+456+6",
+     "valeur": "490",
+     "ok": true,
+     "calcule": "490"
+    },
+    {
+     "expression": "490-450",
+     "valeur": "40",
+     "ok": true,
+     "calcule": "40"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Annotation de la règle graduée avec les quatre cotes axiales",
+   "corrige": "**Principe.** La règle de la figure porte déjà les repères numériques $0$, $50$, $450$ et $490\\;\\text{mm}$. On ajoute quatre flèches cotées, deux au-dessus de la bande et deux en dessous, pour éviter les superpositions.\n\n**Flèches à tracer (dans l'ordre recommandé) :**\n\n- **$L_0$ (longueur repliée)** : flèche horizontale de $0$ à $50\\;\\text{mm}$, au-dessus de la bande, trait fin, étiquette « $L_0 = 50$ ».\n- **$C$ (course utile)** : flèche de $50$ à $450\\;\\text{mm}$, au-dessus également, trait fort (cote fonctionnelle principale), étiquette « $C = 400$ ». Elle part de la butée comprimée et s'arrête à la butée de service.\n- **$L_1$ (longueur en extension utile)** : flèche de $0$ à $450\\;\\text{mm}$, placée **en dessous** de la bande pour ne pas chevaucher $C$, trait moyen, étiquette « $L_1 = 450$ ». On vérifie graphiquement que $L_1 = L_0 + C$.\n- **$\\sum m_i$ (réserve de traction cumulée)** : flèche de $450$ à $490\\;\\text{mm}$, en dessous, hachurée ou coloriée en rouge, étiquette « $\\sum m_i = 40$ ». Elle ne doit **jamais** être confondue avec $C$ : elle se situe au-delà de la butée de service et appartient à la zone « interdite en service ».\n\n**Règles de lecture à inscrire en légende.**\n1. Les trois longueurs axiales $L_0$, $C$, $L_1$ partagent la même origine (plan de référence de la collerette fixe).\n2. $L_1 = L_0 + C$ se lit par juxtaposition des deux flèches supérieures.\n3. $\\sum m_i$ est la seule cote qui ne part pas de $0$ : elle relie la butée de service à la butée géométrique.\n4. $L_g = L_1 + \\sum m_i = 490\\;\\text{mm}$ correspond à l'extrémité droite totale de la règle ; on peut l'ajouter en flèche globale tout en haut, en trait très fin, pour rappeler l'ouverture maximale avant traction des flancs.\n\n**Critère d'une bonne annotation** : aucune flèche ne chevauche une autre, chaque cote porte son symbole et son unité, et la zone $[450;\\,490]$ est visuellement distincte (hachure ou couleur) pour signaler l'interdit de service.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "50+400",
+     "valeur": "450",
+     "ok": true,
+     "calcule": "450"
+    },
+    {
+     "expression": "450+40",
+     "valeur": "490",
+     "ok": true,
+     "calcule": "490"
+    },
+    {
+     "expression": "450-50",
+     "valeur": "400",
+     "ok": true,
+     "calcule": "400"
+    },
+    {
+     "expression": "5*8",
+     "valeur": "40",
+     "ok": true,
+     "calcule": "40"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Essai de réception du soufflet de la fiche 11 : cinq vérifications",
+   "corrige": "**Corrigé de l'exercice 4 — cinq points de vérification par essai du soufflet de la fiche 11**\n\n**Nature de l'exercice.** Il s'agit d'un exercice de rédaction pratique : on demande une liste de vérifications à effectuer au montage ou sur banc, en *cinq lignes exactement*. Le chapitre ne fournit **aucune durée d'essai, aucun nombre de cycles et aucune tolérance d'assemblage chiffrée** : la réponse ne doit donc jamais inventer de telles valeurs. En revanche, toutes les cotes de la fiche 11 sont disponibles et servent de valeurs théoriques de contrôle.\n\n**Valeurs théoriques calculables (fiche 11).** Données : $C = 400$ mm, $h = 50$ mm, $t = 1{,}2$ mm, $j = 0{,}8$ mm donc $a = 2t + j = 3{,}2$ mm, $m_i = 8$ mm, $L_c = 28$ mm, $r_c = 6$ mm, $n = 5$.\n\n- $\\sum a_i = 5 \\times 3{,}2 = 16$ mm ; $\\sum m_i = 5 \\times 8 = 40$ mm ; $\\sum p_i = 456$ mm ;\n- $L_0 = L_c + \\sum a_i + r_c = 28 + 16 + 6 = 50$ mm ;\n- $L_1 = L_0 + C = 50 + 400 = 450$ mm ;\n- $L_g = L_c + \\sum p_i + r_c = 28 + 456 + 6 = 490$ mm, et $L_g - L_1 = 490 - 450 = 40$ mm $= \\sum m_i$ (contrôle de cohérence) ;\n- limite de service sur la règle : $C + \\sum m_i = 400 + 40 = 440$ mm, qui vaut aussi $L_g - L_0 = 490 - 50 = 440$ mm ;\n- taux : $\\tau = C/L_1 = 400/450 = 88{,}9\\,\\%$, empilement $L_0/L_1 = 11{,}1\\,\\%$ ;\n- repères de pas cumulés : $100$ ; $196$ ; $288$ ; $376$ ; $456$ mm.\n\n**Réponse modèle (exactement cinq lignes).**\n\n1. Mesurer la course entre les plans de référence des brides et vérifier que la butée de service intervient bien dans la fenêtre de réglage prévue autour de $C = 400$ mm, la peau ne devant jamais suivre la course mécanique à ne jamais atteindre.\n2. Relever $L_0$ à la butée comprimée et contrôler $L_0 = L_c + \\sum a_i + r_c = 28 + 16 + 6 = 50$ mm, puis $L_1 = L_0 + C = 450$ mm et $L_g - L_1 = \\sum m_i = 40$ mm.\n3. Vérifier sur la règle graduée que la limite de service est $C = 400$ mm et que la limite géométrique interdite en service est $C + \\sum m_i = 440$ mm $= L_g - L_0$ ; l'index mobile doit afficher 0 à la butée comprimée et 400 en fin de course utile.\n4. Observer les cinq plis en fin de course : flancs encore légèrement arqués grâce à la marge $m_i = 8$ mm (jamais droits), aucun pli inversé ni écrasé à la butée comprimée — en particulier P1 et P5 contre les collerettes — et diamètre extérieur contrôlé à l'état replié puis à l'état étendu.\n5. Relever l'effort axial maximal en fin de course et vérifier qu'il reste constant d'un cycle à l'autre, puis inspecter crêtes, coutures et encre de la règle (fissure, décollement, couture desserrée) ; le taux $\\tau = C/L_1 = 400/450 = 88{,}9\\,\\%$ se déduit des longueurs mesurées.\n\n**Justification des cinq points.**\n\n1. *La course est une plage, pas un point.* Le chapitre demande de toujours obtenir la course nominale à utiliser et la course mécanique à ne jamais atteindre : si la butée de service tombe trop tôt, on bloque la machine avant la fin de course ; si elle est trop tardive, on gaspille du textile et on augmente la saillie nécessaire. La valeur de la fenêtre de réglage doit être spécifiée sur le plan (le chapitre recommande un intervalle, jamais une cote unique sans tolérance) : l'extrait fourni n'en donne pas la valeur chiffrée, on reste donc qualitatif.\n2. *Les longueurs sont les seules grandeurs réellement mesurables.* $L_0$ se lit à la butée comprimée, $L_1$ à la butée de service. La soustraction $L_g - L_1 = \\sum m_i = 40$ mm est le contrôle arithmétique imposé par le chapitre : si elle échoue, une marge a été comptée deux fois ou oubliée, et il ne faut tracer aucun repère avant correction.\n3. *La règle rend la limite visible.* L'index se règle une fois monté : 0 à la butée comprimée, 400 en fin de course. Un affichage de 396 signale que la marge d'extrémité a été consommée ; un affichage de 404 signifie un réglage de butée trop permissif qui fait fondre la réserve de traction. Le repère 440 $= C + \\sum m_i = 400 + 40$ mm est la butée géométrique, interdite en service : le confondre avec 400 laisserait tirer les $\\sum m_i = 40$ mm de réserve, c'est-à-dire redresser les flancs et mettre la peau en traction.\n4. *Les flancs et le diamètre contrôlent la géométrie réelle.* La marge $m_i$ existe précisément pour garder les flancs légèrement arqués en fin de course ; des flancs droits signifient que la réserve est consommée. P1 et P5, contre les collerettes, sont les plus sollicités. Le diamètre extérieur, mesuré replié puis étendu, vérifie le jeu radial : un manchon trop serré écrase la saillie $h = 50$ mm et réduit le pas réel, un manchon trop lâche laisse le pli se déformer en selle.\n5. *Effort et état après essai.* La stabilité de l'effort d'un cycle à l'autre révèle un blocage naissant ou une dérive d'empilement ; l'inspection des crêtes, des coutures et de l'encre de la règle détecte fissure, décollement ou couture desserrée. Enfin, $\\tau$ n'est pas mesuré tel quel : il se calcule à partir de $C$ et $L_1$ relevés — d'où l'importance de bien distinguer $\\tau = C/L_1 = 88{,}9\\,\\%$ du rapport inverse $L_0/L_1 = 11{,}1\\,\\%$ que certains ateliers appellent aussi « taux de compression ».\n\n**Erreurs fréquentes (dont celles de la première version).**\n\n- Présenter comme issues du chapitre des mesures qui n'y figurent pas : tolérance de $\\pm 0{,}4$ mm par pli, fenêtre $400 \\pm 2$ mm qui en découlerait, durée d'essai de dix allers-retours ou cent cycles. L'extrait ne permet pas de les établir ; on décrit la démarche, pas des chiffres inventés.\n- Confondre le repère 440 mm ($C + \\sum m_i = L_g - L_0$, limite géométrique, interdit en service) avec $C = 400$ mm (limite de service) ou avec $L_1 = 450$ mm.\n- Donner « 450 mm » sans indice : sur l'axe c'est $L_1$, sur la table de coupe c'est $L_{dev} \\approx 725$ mm ; les confondre coûterait 275 mm de textile.\n- Prendre les bords visibles du textile comme plans de référence : un décalage d'origine de 14 mm ne change pas $C$ mais décale $L_0$, $L_1$ et tous les repères de la règle.\n- Annoncer $\\tau$ comme un critère de choix entre 4, 5 et 6 plis : il varie de moins d'un point (89,5 % ; 88,9 % ; 88,3 %), ce n'est pas lui qui décide.\n\n**Critères d'une bonne réponse.**\n\n- Exactement cinq points, rédigés à l'impératif, chacun rattaché à une grandeur mesurable ou observable.\n- Uniquement des valeurs de la fiche 11 et du chapitre : 400, 50, 450, 490, 440, 40, 88,9 %, index 0 et 400, signaux 396 et 404, pas cumulés 100/196/288/376/456 — aucune durée, aucun nombre de cycles, aucune tolérance non fournie.\n- Distinction explicite entre limite de service (0 à 400) et limite géométrique (440), et entre longueurs axiales et longueur développée.\n- Au moins un contrôle de cohérence arithmétique ($L_g - L_1 = \\sum m_i$) et un contrôle de la géométrie réelle (flancs arqués, diamètre extérieur).\n- Ton pratique : ce que l'on mesure, où, à quel moment, et ce que signifie un écart.",
+   "valide": true,
+   "erreurs": "Calculs tous justes et cohérents avec le chapitre (L0=50, L1=450, Lg=490, Lg−L1=40=Σmi, 440=Lg−L0, τ=88,9 %, cumuls 100/196/288/376/456 reproductibles depuis les longueurs de flanc 70,7/69,3/67,9/66,6/64,0 mm → p=100,96,92,88,80 et Σp=456) ; aucune mesure d'essai inventée (durées, cycles et tolérances explicitement écartés). Deux réserves mineures de formulation : (i) le récapitulatif qualifie 440 mm de « limite de service » alors que la ligne 3 l'appelle correctement limite géométrique interdite en service ; (ii) 404 mm est une lecture hypothétique déduite (400+4), pas une valeur de la fiche 11, et le lien « 396 ↔ marge d'extrémité consommée » est maladroit (dans le chapitre 396 vient de Σmi porté de 40 à 44 mm).",
+   "controles": [
+    {
+     "expression": "100+96+92+88+80",
+     "valeur": "456",
+     "ok": true,
+     "calcule": "456"
+    },
+    {
+     "expression": "28+5*3.2+6",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "50+400",
+     "valeur": "450",
+     "ok": true,
+     "calcule": "450"
+    },
+    {
+     "expression": "28+456+6",
+     "valeur": "490",
+     "ok": true,
+     "calcule": "490"
+    }
+   ]
+  }
+ ]
+}

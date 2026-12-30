@@ -1,0 +1,25 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et cohérente : elle conserve l'énoncé, la numérotation et les notations du lemme d'affaiblissement, précise à juste titre que σ = ρ → σ₂, et traite correctement le sous-cas y = x (contexte dupliqué, renommage à une variable fraîche à ≡α près), que la version d'origine omettait malgré l'hypothèse d'induction qui exige x ∉ Γ, y:ρ. La convention de Barendregt est une terminologie standard du calcul lambda, pas une référence bibliographique inventée. Une seule retouche mineure s'impose : dans le sous-cas y ≠ x, l'hypothèse d'induction donne Γ, y:ρ, x:τ ⊢ M₁ : σ₂ ; c'est le lemme d'échange (énoncé juste après) qui permet d'obtenir Γ, x:τ, y:ρ ⊢ M₁ : σ₂.",
+  "texte_corrige": "- Cas (Abs) : $M = \\lambda y.M_1$. La prémisse est $\\Gamma, y:\\rho \\vdash M_1 : \\sigma_2$ avec $\\sigma = \\rho \\to \\sigma_2$. On veut montrer $\\Gamma, x:\\tau, y:\\rho \\vdash M_1 : \\sigma_2$.\n  - Si $y \\neq x$ (variable liée fraîche par rapport à la variable ajoutée), par hypothèse d'induction on obtient $\\Gamma, y:\\rho, x:\\tau \\vdash M_1 : \\sigma_2$, puis par le lemme d'échange ci-dessous, $\\Gamma, x:\\tau, y:\\rho \\vdash M_1 : \\sigma_2$. La règle (Abs) donne $\\Gamma, x:\\tau \\vdash \\lambda y.M_1 : \\rho \\to \\sigma_2$.\n  - Si $y = x$ (interaction entre la variable liée et la variable ajoutée), le contexte $\\Gamma, x:\\tau, x:\\rho$ serait mal formé (déclaration dupliquée de $x$). Par la convention de Barendregt, on renomme $y$ en une variable fraîche $y'$ distincte de $x$ (à $\\equiv_\\alpha$ près), ce qui ramène au sous-cas précédent. $\\blacksquare$",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte, cohérente avec le reste du chapitre et respecte la voix du livre. Elle développe rigoureusement la preuve du lemme d'échange par induction structurelle en détaillant les cas (Var), (App) et (Abs), y compris la gestion des variables liées via la convention de Barendregt déjà citée dans le chapitre. Aucune référence nouvelle n'est inventée, les notations sont conformes, et le niveau de détail est homogène avec les preuves des lemmes d'affaiblissement et de substitution typée qui l'entourent. Le texte ne bouleverse pas le plan ni le ton.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte et cohérente. Elle précise utilement la notation FV(N) en renvoyant explicitement au chapitre 2 (cohérence interne respectée) et ajoute la mention « à ≡_α près », indispensable pour la rigueur formelle de la convention de Barendregt. Les références citées (Barendregt 1984 ; Hindley et Seldin 2008) sont déjà présentes dans le texte source et sont des standards du domaine, donc non inventées. La voix et le plan sont préservés.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est conforme à toutes les règles : elle ajoute deux exercices (5 et 6) sans bouleverser la structure existante, respecte la voix pédagogique du livre, utilise correctement le LaTeX, ne cite aucune référence inventée et reste cohérente avec le système simple déjà défini. Les formules et raisonnements typologiques sont exacts (contrainte d'occurs-check pour l'exercice 6, dérivation correcte pour l'exercice 5). L'insertion après l'exercice 4 est logique et n'altère pas le contenu précédent.",
+  "modele": "qwen-3.7-max"
+ }
+]

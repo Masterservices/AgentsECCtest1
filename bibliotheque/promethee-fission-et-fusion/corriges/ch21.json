@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Calculer une énergie annuelle",
+   "corrige": "### Question 1 : Énergie totale produite sur l'année\n\n**Démarche :**\nL'énergie produite $E_{réelle}$ est le produit de la puissance nette $P_{nette}$ par la durée de fonctionnement effective.\n\n1. **Calcul du temps de fonctionnement :**\n   - Durée totale de l'année : $365$ jours (année non bissextile).\n   - Jours d'arrêt : $35$ jours (maintenance) $+ 15$ jours (fortuits) $= 50$ jours.\n   - Jours de fonctionnement : $365 - 50 = 315$ jours.\n   - Heures de fonctionnement : $315 \\times 24 = 7560$ heures.\n\n2. **Calcul de l'énergie :**\n   $$ E_{réelle} = P_{nette} \\times t_{fonctionnement} $$\n   $$ E_{réelle} = 1300 \\text{ MWe} \\times 7560 \\text{ h} = 9\\,828\\,000 \\text{ MWh} $$\n\n3. **Conversion en TWh :**\n   Sachant que $1 \\text{ TWh} = 10^6 \\text{ MWh}$ :\n   $$ E_{réelle} = \\frac{9\\,828\\,000}{10^6} = 9,828 \\text{ TWh} $$\n\n**Résultat :** L'énergie totale produite est de **9,828 TWh**.\n\n---\n\n### Question 2 : Facteur de charge annuel\n\n**Démarche :**\nLe facteur de charge $FC$ est le rapport entre l'énergie réellement produite et l'énergie théorique maximale si le réacteur avait tourné à pleine puissance pendant toute l'année ($\\Delta t = 8760$ h).\n\n$$ FC = \\frac{E_{réelle}}{P_{nette} \\times \\Delta t} $$\n$$ FC = \\frac{9\\,828\\,000 \\text{ MWh}}{1300 \\text{ MWe} \\times 8760 \\text{ h}} = \\frac{9\\,828\\,000}{11\\,388\\,000} $$\n\n*Astuce de calcul :* On peut simplifier directement par le rapport des temps, puisque la puissance est constante pendant les périodes de fonctionnement :\n$$ FC = \\frac{7560}{8760} \\approx 0,8630 $$\n\n**Résultat :** Le facteur de charge annuel est d'environ **86,3 %**.\n\n---\n\n### Question 3 : Nouveau facteur de charge avec modulation\n\n**Démarche :**\nLe temps de fonctionnement total reste de 7560 heures, mais le profil de puissance change :\n- $2000$ heures à $80\\,\\%$ de la puissance nominale.\n- Le reste du temps, soit $7560 - 2000 = 5560$ heures, à $100\\,\\%$.\n\n1. **Nouvelle énergie produite :**\n   $$ E_{new} = (P_{nette} \\times 5560) + (0,80 \\times P_{nette} \\times 2000) $$\n   $$ E_{new} = (1300 \\times 5560) + (1040 \\times 2000) $$\n   $$ E_{new} = 7\\,228\\,000 + 2\\,080\\,000 = 9\\,308\\,000 \\text{ MWh} = 9,308 \\text{ TWh} $$\n\n2. **Nouveau facteur de charge :**\n   $$ FC_{new} = \\frac{E_{new}}{P_{nette} \\times \\Delta t} = \\frac{9\\,308\\,000}{11\\,388\\,000} \\approx 0,81735 $$\n\n**Résultat :** Le nouveau facteur de charge serait d'environ **81,7 %**. On constate ici l'impact direct du suivi de charge (dispatching) sur le facteur de charge, bien que la disponibilité technique de la centrale soit restée identique.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1300*7560",
+     "valeur": "9828000",
+     "ok": true,
+     "calcule": "9.828e+06"
+    },
+    {
+     "expression": "9828000/(1300*8760)",
+     "valeur": "0.86301",
+     "ok": true,
+     "calcule": "0.863014"
+    },
+    {
+     "expression": "1300*5560+0.8*1300*2000",
+     "valeur": "9308000",
+     "ok": true,
+     "calcule": "9.308e+06"
+    },
+    {
+     "expression": "9308000/(1300*8760)",
+     "valeur": "0.81735",
+     "ok": true,
+     "calcule": "0.817352"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Comparer deux profils de production sur une journée",
+   "corrige": "### Question 1 : Énergie produite en 24 heures\n\n**Démarche :**\nL'énergie $E$ est l'intégrale de la puissance sur le temps, ce qui se simplifie ici en une somme de produits (puissance $\\times$ durée) pour chaque palier.\n\n- **Centrale A (fonctionnement en base) :**\n  $$ E_A = 900 \\text{ MWe} \\times 24 \\text{ h} = 21\\,600 \\text{ MWh} $$\n\n- **Centrale B (suivi de charge) :**\n  $$ E_B = (900 \\text{ MWe} \\times 12 \\text{ h}) + (400 \\text{ MWe} \\times 12 \\text{ h}) $$\n  $$ E_B = 10\\,800 + 4\\,800 = 15\\,600 \\text{ MWh} $$\n\n**Résultat :** La centrale A produit **21 600 MWh** et la centrale B produit **15 600 MWh**.\n\n---\n\n### Question 2 : Facteur de charge quotidien\n\n**Démarche :**\nOn applique la formule du facteur de charge sur la période $\\Delta t = 24$ h :\n$$ FC = \\frac{E_{réelle}}{P_{nette} \\times 24} $$\n\n- **Centrale A :**\n  $$ FC_A = \\frac{21\\,600}{900 \\times 24} = \\frac{21\\,600}{21\\,600} = 1 $$\n  Soit **100 %**.\n\n- **Centrale B :**\n  $$ FC_B = \\frac{15\\,600}{21\\,600} = \\frac{13}{18} \\approx 0,7222 $$\n  Soit environ **72,2 %**.\n\n**Résultat :** $FC_A = 100\\,\\%$ et $FC_B \\approx 72,2\\,\\%$.\n\n---\n\n### Question 3 : Avantage systémique et coût technique\n\n**Avantage systémique pour le réseau (Centrale B) :**\nLa centrale B pratique le **suivi de charge** (*load following*). En réduisant sa puissance la nuit, elle s'adapte à la baisse structurelle de la consommation électrique. Cela présente plusieurs avantages majeurs pour le gestionnaire de réseau :\n- **Équilibre offre-demande :** Elle évite les situations de surproduction nocturne qui pourraient déstabiliser la fréquence du réseau.\n- **Intégration des ENR :** Elle libère de l'espace sur le réseau pour absorber d'autres productions (par exemple, l'éolien qui peut être très productif la nuit) sans avoir à les écrêter.\n- **Économie de moyens :** Elle évite de devoir utiliser des moyens de stockage coûteux ou des solutions d'écrêtement (qui gaspillent de l'énergie) pour maintenir l'équilibre.\n\n**Coût technique pour l'exploitant (Centrale B) :**\nComme détaillé dans le chapitre, cette flexibilité a un coût physique important :\n- **Fatigue thermomécanique :** Les variations de puissance induisent des gradients de température dans les matériaux (cuve, tuyauteries, gaines du combustible). Les cycles répétés de dilatation et de contraction provoquent une fatigue des matériaux, réduisant leur durée de vie.\n- **Complexité de conduite :** Moduler la puissance nécessite de déplacer les grappes de contrôle et d'ajuster la concentration en bore pour compenser les effets de rétroaction (comme l'empoisonnement au xénon).\n- **Risques locaux :** La modification du flux neutronique peut altérer la distribution de puissance dans le cœur et créer des points chauds locaux sur les crayons combustibles, imposant des limites de pilotage strictes pour éviter la rupture de gaine.\n\n**Conclusion :** D'un point de vue systémique, la centrale B rend un service inestimable au réseau, mais d'un point de vue microéconomique, l'exploitant subit une usure accélérée de son outil industriel et une perte de volume de production (et donc de chiffre d'affaires).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "900*24",
+     "valeur": "21600",
+     "ok": true,
+     "calcule": "21600"
+    },
+    {
+     "expression": "900*12+400*12",
+     "valeur": "15600",
+     "ok": true,
+     "calcule": "15600"
+    },
+    {
+     "expression": "15600/21600",
+     "valeur": "0.72222",
+     "ok": true,
+     "calcule": "0.722222"
+    },
+    {
+     "expression": "21600/(900*24)",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Le facteur de charge est-il une garantie économique ?",
+   "corrige": "### Critères d'une bonne réponse\n\nPour réussir cet exercice de rédaction, l'étudiant doit :\n1. **Adopter un ton professionnel** et pédagogique, adapté à un investisseur.\n2. **Distinguer clairement la performance technique** (le facteur de charge, qui mesure un volume de production) **de la rentabilité financière** (qui dépend du couple coûts/revenus).\n3. **Mobiliser au moins trois concepts économiques** parmi ceux proposés, en les appliquant correctement aux spécificités de l'industrie nucléaire (forte intensité capitalistique, temps long, exposition aux marchés de gros).\n4. **Conclure de manière nuancée** : le facteur de charge est une condition nécessaire (il permet d'amortir les coûts fixes) mais non suffisante pour garantir la rentabilité.\n\n---\n\n### Exemple de réponse modèle\n\n**Objet : Analyse de la rentabilité du projet de centrale nucléaire – Limites du facteur de charge comme indicateur unique**\n\nMonsieur l'investisseur,\n\nLes ingénieurs du projet vous présentent un facteur de charge prévisionnel de 92 %, ce qui constitue effectivement une performance technique et industrielle exceptionnelle pour un réacteur nucléaire. Cela démontre une grande maîtrise de la maintenance et une haute disponibilité de l'outil de production. Cependant, en tant qu'investisseur, il est crucial de comprendre que la rentabilité économique d'une centrale ne se résume pas à la maximisation du volume d'électricité produit. Un haut facteur de charge est un atout, mais il ne constitue pas, à lui seul, une garantie de retour sur investissement. Voici pourquoi, en nous appuyant sur trois concepts fondamentaux de l'économie de l'énergie.\n\n**1. Le poids des coûts fixes d'investissement (CAPEX) et des taux d'intérêt**\nL'énergie nucléaire est une industrie à très forte intensité capitalistique. La majorité du coût de l'électricité nucléaire provient des coûts fixes d'investissement initiaux (CAPEX : construction, ingénierie, sûreté), et non du combustible. Pour financer ces milliards d'euros, le projet devra lever de la dette. Si les **taux d'intérêt** (ou le coût du capital) sont élevés au moment de la construction, la charge financière alourdira considérablement le coût de revient de chaque mégawattheure produit. Un facteur de charge de 92 % permet d'étaler ces coûts fixes sur un plus grand nombre de MWh, ce qui est favorable, mais si le coût du capital est trop élevé, le seuil de rentabilité pourrait ne jamais être atteint, indépendamment de la performance technique du réacteur.\n\n**2. Le prix de marché de l'électricité et la valeur temporelle du MWh**\nVous indiquez que « la centrale produira le maximum d'électricité possible ». Encore faut-il que cette électricité soit vendue à un prix rémunérateur. Sur les marchés de gros de l'électricité, le prix n'est pas constant : il fluctue en fonction de l'offre et de la demande. Un facteur de charge de 92 % implique que la centrale tournera à plein régime presque en permanence, y compris pendant les heures creuses (nuits, week-ends, étés) où la demande est faible et où les prix de marché peuvent s'effondrer, voire devenir négatifs. Si la centrale n'est pas couverte par un contrat d'achat à long terme garantissant un prix fixe, son revenu moyen par MWh pourrait être bien inférieur au prix moyen annuel du marché. Produire beaucoup ne sert à rien si l'on vend à perte pendant une grande partie de l'année.\n\n**3. Le coût actualisé de l'énergie (LCOE) et les coûts de démantèlement**\nPour évaluer la rentabilité réelle, les économistes utilisent le **coût actualisé de l'énergie (LCOE)**, qui ramène l'ensemble des coûts du projet (construction, exploitation, maintenance, et fin de vie) à une valeur actualisée par MWh produit sur la durée de vie de l'installation. Le nucléaire a une durée de vie très longue (60 ans ou plus), ce qui rend le LCOE extrêmement sensible au taux d'actualisation. De plus, le LCOE doit intégrer les **coûts de démantèlement** et de gestion des déchets radioactifs. Bien que ces coûts surviennent en toute fin de vie, les provisions financières qui doivent être constituées dès le début de l'exploitation pèsent sur la trésorerie et la rentabilité globale du projet. Un facteur de charge élevé sur les 20 premières années ne préjuge pas de la capacité du projet à couvrir ces passifs de long terme si le LCOE global est supérieur aux revenus actualisés.\n\n**Conclusion**\nUn facteur de charge de 92 % est la promesse d'un outil industriel robuste et bien exploité. C'est une condition nécessaire pour amortir le CAPEX massif du nucléaire. Toutefois, la garantie de votre rentabilité réside dans l'adéquation entre le LCOE du projet (fortement dépendant des taux d'intérêt) et le profil des prix de marché (ou le niveau du tarif garanti) sur l'ensemble de la durée de vie de l'actif. Je vous recommande donc d'examiner le plan de financement, la structure de couverture des prix de vente et le provisionnement des coûts de fin de vie avant de valider cet investissement.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

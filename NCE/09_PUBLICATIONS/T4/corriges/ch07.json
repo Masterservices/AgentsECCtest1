@@ -1,0 +1,86 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "L'arbre d'anticipation pour $n=8$",
+   "corrige": "**Objectif :** Construire l'arbre de préfixes de Brent-Kung pour $n=8$ et en évaluer le coût exact en neurones à seuil, en se limitant au calcul des retenues (l'arbre lui-même et l'initialisation), sans inclure le calcul final des sommes $s_i$.\n\n**1. Structure de l'arbre (opérateur $\\circ$)**\nL'opérateur $\\circ$ est appliqué sur les paires $(p_i, g_i)$. Pour $n=8$, l'arbre s'organise en 5 niveaux logiques d'opérateurs $\\circ$ (numérotés de 1 à 5) pour respecter les dépendances de données :\n\n- **Niveau 1 (Montée - paires) :** 4 opérateurs\n  $(1,2),\\ (3,4),\\ (5,6),\\ (7,8)$\n- **Niveau 2 (Montée - blocs de 4) :** 2 opérateurs\n  $(1\\text{-}4) = (1,2) \\circ (3,4)$\n  $(5\\text{-}8) = (5,6) \\circ (7,8)$\n- **Niveau 3 (Montée finale + Descente précoce) :** 4 opérateurs\n  Montée : $(1\\text{-}8) = (1\\text{-}4) \\circ (5\\text{-}8)$\n  Descente : $(1\\text{-}3) = (1,2) \\circ 3$ ; $(1\\text{-}5) = (1\\text{-}4) \\circ 5$ ; $(1\\text{-}6) = (1\\text{-}4) \\circ (5,6)$\n- **Niveau 4 (Descente finale) :** 1 opérateur\n  $(1\\text{-}7) = (1\\text{-}6) \\circ 7$\n\n*Note : Le préfixe $(1\\text{-}6)$ doit impérativement être calculé au niveau 3 avant d'être utilisé au niveau 4 pour $(1\\text{-}7)$. Toute permutation de ces niveaux violerait la causalité du circuit.*\n\n**Total des opérateurs $\\circ$ :** $4 + 2 + 4 + 1 = 11$ opérateurs.\n\n**2. Compilation par le lemme L-03**\n- **Initialisation ($p_i, g_i$) :** Pour chaque bit $i \\in \\{1..8\\}$, on calcule $p_i = x_i \\lor y_i$ (1 porte OU) et $g_i = x_i \\land y_i$ (1 porte ET). \n  Coût : $8 \\times 2 = 16$ neurones. Profondeur : 1.\n- **Opérateur $\\circ$ :** $(p_2, g_2) \\circ (p_1, g_1) = (p_2 \\land p_1,\\ g_2 \\lor (p_2 \\land g_1))$.\n  Cela nécessite 2 portes ET et 1 porte OU. \n  Coût par opérateur : 3 neurones. \n  Profondeur par opérateur : 2 couches (le calcul de $g_{out}$ dépend du résultat du ET interne).\n- **Fan-in :** Toutes les portes ET et OU compilées ont 2 entrées. Le fan-in maximal est donc strictement de 2.\n\n**3. Bilan exact de l'arbre de préfixes**\n- **Nombre de neurones :** $16 \\text{ (init)} + 11 \\times 3 \\text{ (opérateurs)} = \\mathbf{49 \\text{ neurones}}$.\n- **Profondeur exacte :** $1 \\text{ (init)} + 5 \\text{ (niveaux d'opérateurs)} \\times 2 \\text{ (couches par opérateur)} = \\mathbf{11 \\text{ couches}}$.\n- **Fan-in maximal :** $\\mathbf{2}$.\n\n*Remarque pédagogique :* Ce décompte de 49 neurones et de profondeur 11 correspond strictement à la génération des retenues $c_i$. Le calcul final des sommes $s_i = \\text{PAR}(x_i, y_i, c_{i-1})$ nécessiterait l'ajout de sous-réseaux de parité en aval.",
+   "valide": false,
+   "erreurs": "Incohérence interne majeure : le corrigé annonce « 5 niveaux logiques d'opérateurs ∘ (numérotés de 1 à 5) » mais n'en liste que 4 (Niveaux 1 à 4 : paires, blocs de 4, montée finale + descente précoce, (1-7)). La profondeur 11 est calculée comme 1+5×2, donc avec 5 niveaux ; avec la structure réellement décrite (4 niveaux), la profondeur exacte est 1+4×2=9. Le décompte de 11 opérateurs (4+2+4+1) et de 49 neurones (16+11×3=49) est en revanche correct, tout comme le fan-in maximal 2 et la profondeur 2 par opérateur.",
+   "controles": [
+    {
+     "expression": "4+2+4+1",
+     "valeur": "11",
+     "ok": true,
+     "calcule": "11"
+    },
+    {
+     "expression": "16+11*3",
+     "valeur": "49",
+     "ok": true,
+     "calcule": "49"
+    },
+    {
+     "expression": "8*2",
+     "valeur": "16",
+     "ok": true,
+     "calcule": "16"
+    },
+    {
+     "expression": "1+5*2",
+     "valeur": "11",
+     "ok": true,
+     "calcule": "11"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Le registre des sept colonnes pour les additionneurs",
+   "corrige": "**Objectif :** Comparer les coûts de l'additionneur à propagation (ripple) et de l'additionneur à anticipation (carry-lookahead) pour $n=8$ bits, en incluant cette fois le calcul complet des sommes $s_i$.\n\n**Hypothèses de compilation (L-03) :**\n- $\\text{MAJ}(a,b,c)$ : 1 neurone (poids 1, seuil 2), fan-in 3, profondeur 1.\n- $\\text{PAR}(a,b,c)$ : La parité de 3 bits n'est pas linéairement séparable. Sa compilation optimale en portes ET/OU/NON (via deux XOR en série) requiert 8 neurones, une profondeur de 6 couches, et 22 paramètres.\n- Arbre de préfixes (anticipation) : 49 neurones, profondeur 11 (cf. Exercice 1).\n\n**Tableau comparatif (Registre des 7 ressources pour $n=8$)**\n\n| Ressource | Additionneur à Propagation (Ripple) | Additionneur à Anticipation (Lookahead) |\n| :--- | :--- | :--- |\n| **1. Taille** (neurones) | $8 \\times (1 \\text{ MAJ} + 8 \\text{ PAR}) = \\mathbf{72}$ | $49 \\text{ (arbre)} + 8 \\times 8 \\text{ (PAR)} = \\mathbf{113}$ |\n| **2. Temps** (étapes algo) | $\\mathbf{8}$ itérations séquentielles | $\\mathbf{5}$ niveaux logiques parallèles |\n| **3. Mémoire** (paramètres) | $8 \\times (4 + 22) = \\mathbf{208}$ | $246 \\text{ (arbre)} + 176 \\text{ (PAR)} = \\mathbf{422}$ |\n| **4. Profondeur** (couches) | $8 \\text{ (MAJ)} + 6 \\text{ (dernier PAR)} = \\mathbf{14}$ | $11 \\text{ (arbre)} + 6 \\text{ (PAR final)} = \\mathbf{17}$ |\n| **5. Largeur max** (fan-in) | $\\mathbf{3}$ (dû à la porte MAJ) | $\\mathbf{2}$ (portes ET/OU uniquement) |\n| **6. Précision** (poids) | $\\mathbf{2}$ bits (magnitude $\\le 2$) | $\\mathbf{2}$ bits (magnitude $\\le 2$) |\n| **7. Partage** (sous-circuits) | $\\mathbf{Non}$ (chaîne séquentielle stricte) | $\\mathbf{Oui}$ (motif $\\circ$ répliqué 11 fois) |\n\n**Analyse de l'échange de ressources :**\nÀ $n=8$, l'additionneur à anticipation est **plus coûteux** que le ripple, tant en taille (113 vs 72) qu'en profondeur de circuit (17 vs 14). Ce résultat semble contre-intuitif mais illustre une réalité fondamentale de l'ingénierie matérielle : **le surcoût constant (overhead) de l'arbre de préfixes n'est amorti que pour des opérandes plus larges** (le point de croisement asymptotique se situe généralement autour de $n=16$ ou $32$).\n\nL'échange classique « largeur contre profondeur » ne se manifeste pas encore sur le temps de calcul brut pour $n=8$. En revanche, l'anticipation remporte une victoire cruciale sur la **largeur maximale (fan-in)** : en éliminant la porte MAJ (fan-in 3), elle garantit un fan-in strict de 2, ce qui est une contrainte matérielle stricte pour de nombreuses technologies de silicium. L'anticipation échange donc de la complexité structurelle (taille et mémoire) contre une régularité topologique (fan-in borné) et une croissance logarithmique future.",
+   "valide": false,
+   "erreurs": "Trois erreurs numériques. (1) Mémoire de l'arbre annoncée 246 : les 49 neurones du circuit d'anticipation sont tous des ET/OU à fan-in 2, soit 3 paramètres chacun → 49×3=147, pas 246 ; le total lookahead devrait donc être 147+176=323, non 422. (2) Profondeur ripple 14 : s_8=PAR(x_8,y_8,c_7) dépend de c_7 prêt en couche 7, d'où 7+6=13 (et non 8+6=14, qui suppose à tort s_8 dépendre de c_8, alors que le chapitre définit s_i=PAR(x_i,y_i,c_{i-1})). (3) Profondeur lookahead 17 : hérite de l'erreur de l'exercice 1 ; l'arbre à 4 niveaux occupe 1+4×2=9 couches, donc 9+6=15. De plus « 5 niveaux logiques parallèles » reste incohérent avec les 4 niveaux listés dans l'ex. 1 (5 n'est vrai que si l'on compte l'initialisation comme une étape, ce qui n'est pas dit). Points corrects et vérifiés : tailles 72 et 113, mémoire ripple 208, MAJ en 1 neurone/4 paramètres, et surtout la compilation PAR (8 neurones, 6 couches, 22 paramètres) qui correspond bien à deux XOR en série via (u∨v)∧¬(u∧v) : 4+4 neurones, 11+11=22 paramètres, 3+3=6 couches. Le mot « optimale » pour cette compilation de PAR n'est toutefois pas démontré.",
+   "controles": [
+    {
+     "expression": "8*(1+8)",
+     "valeur": "72",
+     "ok": true,
+     "calcule": "72"
+    },
+    {
+     "expression": "49+8*8",
+     "valeur": "113",
+     "ok": true,
+     "calcule": "113"
+    },
+    {
+     "expression": "8*(4+22)",
+     "valeur": "208",
+     "ok": true,
+     "calcule": "208"
+    },
+    {
+     "expression": "246+176",
+     "valeur": "422",
+     "ok": true,
+     "calcule": "422"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Le produit interne modulo 2 et L-03",
+   "corrige": "**1. Compilation du produit interne modulo 2 par L-03**\n- **Circuit booléen d'origine** : Pour calculer $IP(x,y) = \\bigoplus_{i=1}^n (x_i \\land y_i)$, on utilise d'abord $n$ portes ET pour calculer les produits $x_i \\land y_i$, puis une chaîne de $n-1$ portes OU exclusif (XOR) pour sommer les résultats modulo 2.\n- **Taille et profondeur du circuit booléen** : Taille = $n + (n-1) = 2n-1 = O(n)$. Profondeur = $1 + (n-1) = n = O(n)$ (à cause de la chaîne séquentielle des XOR).\n- **Application du lemme L-03** : Le lemme garantit que chaque porte logique (ET, XOR) peut être compilée en un sous-réseau de neurones à seuil de taille constante $O(1)$, de profondeur constante, avec des poids entiers bornés par 2 en valeur absolue.\n- **Réseau résultant** : En remplaçant les $2n-1$ portes, on obtient un réseau de taille $(2n-1) \\times O(1) = O(n)$. La profondeur totale est $n \\times O(1) = O(n)$. Les poids sont partout $\\le 2$.\n\n**2. Pourquoi ce résultat ne contredit pas Hajnal et al. (1993)**\nCe résultat ne contredit absolument pas la borne inférieure car le théorème de Hajnal et al. s'applique strictement aux circuits de **profondeur 2** (ou profondeur constante bornée), alors que notre réseau compilé via L-03 a une **profondeur linéaire $O(n)$** et un fan-in borné ; c'est précisément en acceptant cette profondeur importante que nous échappons à l'explosion exponentielle de la taille ou des poids imposée par le triangle d'incompatibilités.",
+   "valide": true,
+   "erreurs": "Léger excès de formulation : le chapitre n'énonce la borne HMPSST que pour la profondeur 2, pas pour toute profondeur constante bornée ; l'argument principal (notre réseau a une profondeur O(n), pas 2) reste entièrement correct.",
+   "controles": []
+  },
+  {
+   "num": 4,
+   "titre": "Anatomie d'une borne inférieure",
+   "corrige": "**Choix de l'énoncé :** Hajnal, Maass, Pudlák, Szegedy et Turán (1993) — *Le produit interne modulo 2 ($IP$) ne peut pas être calculé par un circuit à seuil de profondeur 2, de taille polynomiale et de poids polynomiaux.*\n\n**Analyse exhaustive des hypothèses et de leur relâchement :**\n\n**1. Hypothèse : Profondeur strictement bornée à 2**\n- *Relâchement (profondeur 3 ou $O(n)$) :* **L'énoncé s'effondre.** Comme démontré dans l'Exercice 3, en utilisant le lemme L-03 sur une chaîne de XOR, on obtient un circuit de taille $O(n)$ et de poids $\\le 2$, mais de profondeur $O(n)$. (Note : bien que l'addition se fasse en $O(\\log n)$ via l'arbre de préfixes, le chapitre ne démontre pas explicitement la compilation de $IP$ en profondeur 3, mais la profondeur $O(n)$ suffit à invalider la borne).\n\n**2. Hypothèse : Magnitude des poids bornée par un polynôme**\n- *Relâchement (poids exponentiels) :* **L'énoncé s'effondre, mais avec une subtilité cruciale.** On pourrait croire qu'un unique neurone de sortie avec des poids $2^i$ suffit à calculer la parité. **C'est faux.** La parité n'est pas linéairement séparable ; une inégalité linéaire (seuil) ne peut pas extraire un modulo 2, même avec des poids immenses. Pour contourner la borne avec des poids exponentiels en profondeur 2, la couche cachée doit pré-calculer une représentation hautement redondante des sommes partielles, permettant au neurone de sortie de faire un seuillage simple sur cette base élargie.\n\n**3. Hypothèse : Taille du circuit bornée par un polynôme**\n- *Relâchement (taille exponentielle) :* **L'énoncé s'effondre.** Avec $2^{2n}$ neurones cachés, on peut mémoriser la table de vérité complète de $IP(x,y)$. La couche cachée agit comme un décodeur d'adresses (chaque neurone reconnaît une configuration exacte de $x$ et $y$), et le neurone de sortie fait une simple sommation. La profondeur 2 est triviale si la largeur est infinie.\n\n**4. Hypothèse : Fan-in illimité (standard de la classe $TC^0$)**\n- *Relâchement (fan-in borné à 2) :* **La borne résiste (et devient même plus forte).** Si l'on impose un fan-in de 2, la profondeur minimale pour calculer $IP$ augmente encore. La borne de Hajnal et al. est d'autant plus remarquable qu'elle s'applique même si l'on autorise les neurones à avoir un fan-in illimité (jusqu'à $2n$).\n\n**5. Hypothèse : Uniformité de la famille de circuits**\n- *Relâchement (circuits non-uniformes) :* **La borne résiste.** Le théorème de Hajnal et al. s'applique aux circuits non-uniformes (où chaque taille $n$ peut avoir un circuit conçu sur mesure, sans algorithme de génération polynomial). C'est ce qui rend cette borne inférieure si puissante : elle ne dépend pas de notre capacité à décrire le circuit, mais de sa structure intrinsèque.\n\n**Conclusion méthodologique :**\nUne borne inférieure en complexité des circuits n'est jamais une impossibilité absolue ; c'est une **équation de compromis**. Hajnal et al. (1993) nous disent que si l'on verrouille la profondeur à 2, la facture doit être payée ailleurs (largeur ou précision). Relâcher une seule de ces contraintes suffit souvent à faire s'effondrer la borne.",
+   "valide": false,
+   "erreurs": "Référence erronée : le corrigé s'appuie sur « la démonstration de l'Exercice 3 » (chaîne de XOR via L-03), or la liste fournie ne contient que les exercices 1, 2 et 4 — renvoi suspendu et invérifiable (le raisonnement lui-même, IP calculable en taille O(n), poids ≤2 et profondeur O(n) par AND puis chaîne de XOR, est en revanche exact). Second défaut de formulation : l'hypothèse « fan-in illimité » est présentée comme une contrainte dont on ferait un « relâchement » en bornant le fan-in à 2, alors qu'un tel resserrement renforce la borne (la conclusion « la borne résiste » reste juste, mais l'étiquette « relâchement » est inversée). Le reste est correct et conforme au chapitre : la borne ne porte que sur la profondeur 2 (elle s'effondre dès qu'on autorise O(n)), la dichotomie taille/poids exponentielle est bien respectée (un seul neurone de sortie, même avec des poids 2^i, ne calcule pas la parité — fonction non séparable linéairement), la construction par table de vérité en 2^{2n} neurones cachés est valide, et l'application au cas non uniforme est la bonne lecture d'un tel théorème.",
+   "controles": []
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Estimer l'énergie d'un défaut de masse de l'ordre du pourcent",
+   "corrige": "**Étape 1 : Calcul de la masse des nucléons séparés**\n\nLe noyau contient $A \\approx 240$ nucléons. La masse d'un nucléon libre est $m_{nucl} \\approx 1,7 \\times 10^{-27}$ kg. La masse totale des pièces détachées est :\n$$M_{sep} = A \\times m_{nucl} = 240 \\times 1,7 \\times 10^{-27} \\text{ kg} = 4,08 \\times 10^{-25} \\text{ kg}$$\n\n**Étape 2 : Calcul du défaut de masse**\n\nLe défaut de masse $\\Delta m$ représente environ 1 % de cette masse totale :\n$$\\Delta m = 0,01 \\times M_{sep} = 0,01 \\times 4,08 \\times 10^{-25} \\text{ kg} = 4,08 \\times 10^{-27} \\text{ kg}$$\n\n**Étape 3 : Énergie de liaison totale en joules**\n\nD'après la relation d'Einstein $E_{liaison} = \\Delta m \\cdot c^2$, avec $c \\approx 3 \\times 10^8$ m/s :\n$$E_{liaison} = 4,08 \\times 10^{-27} \\times (3 \\times 10^8)^2 = 4,08 \\times 10^{-27} \\times 9 \\times 10^{16} = 3,67 \\times 10^{-10} \\text{ J}$$\n\n**Étape 4 : Conversion en MeV**\n\nLe chapitre indique que $1 \\text{ MeV} \\approx 1,6 \\times 10^{-13}$ J. L'énergie de liaison totale est donc :\n$$E_{MeV} = \\frac{3,67 \\times 10^{-10}}{1,6 \\times 10^{-13}} \\approx 2295 \\text{ MeV}$$\n*(Note : On retrouve cohéremment environ 9,5 MeV par nucléon, ce qui correspond bien à l'ordre de grandeur du sommet de la colline).*\n\n**Étape 5 : Comparaison et commentaire**\n\nL'énergie libérée par une fission unique est d'environ 200 MeV. C'est environ 10 fois moins que l'énergie de liaison totale estimée (2295 MeV).\n**Commentaire :** La fission ne « détruit » pas la matière pour la convertir intégralement en énergie. Elle casse un gros noyau en deux fragments de taille moyenne. Ces fragments restent fortement liés (ils sont même *mieux* liés par nucléon que le noyau initial, car plus proches du sommet de la courbe). L'énergie de 200 MeV correspond uniquement à la **différence** de défaut de masse entre le noyau lourd initial et les fragments finaux. Le reste de l'énergie de liaison (plus de 2000 MeV) demeure « emprisonné » dans la cohésion des nouveaux noyaux formés.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "240*1.7e-27",
+     "valeur": "4.08e-25",
+     "ok": true,
+     "calcule": "4.08e-25"
+    },
+    {
+     "expression": "0.01*4.08e-25",
+     "valeur": "4.08e-27",
+     "ok": true,
+     "calcule": "4.08e-27"
+    },
+    {
+     "expression": "4.08e-27*(3e8)^2",
+     "valeur": "3.67e-10",
+     "ok": true,
+     "calcule": "3.672e-10"
+    },
+    {
+     "expression": "4.08e-27*9e16/1.6e-13",
+     "valeur": "2295",
+     "ok": true,
+     "calcule": "2295"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Dessiner la courbe d'énergie de liaison par nucléon",
+   "corrige": "## Consigne\n\nTracer la courbe $B/A$ en fonction de $A$, colorier trois zones, et indiquer les directions de la fission et de la fusion.\n\n---\n\n### Étape 1 — Poser les axes\n\n- **Axe horizontal** : nombre de masse $A$, de $0$ à $260$.\n- **Axe vertical** : énergie de liaison par nucléon $B/A$, de $0$ à environ $9\\ \\mathrm{MeV}$ par nucléon.\n\nL'ingénieure a raison d'exiger les étiquettes : sans elles, la même courbe peut lire comme une colline (si on porte $B/A$) ou comme une vallée (si on porte la masse par nucléon). Ce sont deux vues du même paysage.\n\n### Étape 2 — Placer les points de repère\n\nOn s'appuie sur les ordres de grandeur du chapitre (proches des valeurs tabulées, sans les inventer) :\n\n| Repère | $A$ | $B/A$ (approx.) |\n|---|---|---|\n| Hydrogène ($^1\\mathrm{H}$) | 1 | $\\approx 0$ (noyau non lié) |\n| Hélium-4 ($^4\\mathrm{He}$) | 4 | $\\approx 7\\ \\mathrm{MeV}$ |\n| Fer-nickel | $\\approx 56$ | $\\approx 8{,}8\\ \\mathrm{MeV}$ |\n| Zone lourde | $\\approx 240$ | $\\approx 7{,}5\\ \\mathrm{MeV}$ |\n\n**À retenir :** le pic de l'hélium-4 est un accident local (noyau très bien lié), pas le sommet de la colline. Le sommet large est bien en fer-nickel.\n\n### Étape 3 — Esquisser la courbe\n\n1. Départ très bas pour l'hydrogène.\n2. Montée très rapide jusqu'au pic de l'hélium-4 ($A \\approx 4$).\n3. Légère oscillation dans la zone légère (le pic $^4\\mathrm{He}$ redescend puis la courbe remonte).\n4. Pente encore montante sur une partie de la zone intermédiaire, jusqu'au plateau.\n5. Plateau large et arrondi autour de $A \\approx 56$ (fer-nickel) : sommet de la colline.\n6. Descente lente et douce vers $A \\approx 240$ (pente droite).\n\n### Étape 4 — Colorier les trois zones\n\n- **Zone légère** : $A < 20$ — pente raide à gauche.\n- **Zone intermédiaire** : $20 < A < 100$ — contient la fin de la montée, le sommet, et le début de la descente.\n- **Zone lourde** : $A > 200$ — pente droite.\n\n### Étape 5 — Flèches de fission et de fusion\n\n- **Fission** : un noyau lourd ($A > 200$) se scinde en deux fragments de masses moyennes. On va **de la droite vers le sommet** : $B/A$ augmente.\n- **Fusion** : deux noyaux légers s'assemblent. On va **de la gauche vers le sommet** : $B/A$ augmente également.\n\nLes deux flèches **convergent vers le sommet** : c'est le message central du chapitre.\n\n### Étape 6 — Lecture correcte de la zone intermédiaire (point corrigé)\n\n⚠ **Ne pas présenter $20 < A < 100$ comme un « guichet fermé » où ni fission ni fusion ne libèrent d'énergie.**\n\nLe chapitre limite le guichet aux noyaux **situés « près du fer et du nickel »**. Or, dans toute la partie où $B/A$ **croît encore avec $A$** (c'est-à-dire jusqu'au sommet, $A \\approx 56$), **la fusion reste exothermique**.\n\n**Exemple fourni par le relecteur :**\n\n$$^{20}\\mathrm{X} + ^{20}\\mathrm{X} \\rightarrow ^{40}\\mathrm{Y}$$\n\n$$\\frac{B}{A}(A=20) \\approx 8{,}0\\ \\mathrm{MeV} \\quad \\longrightarrow \\quad \\frac{B}{A}(A=40) \\approx 8{,}5\\ \\mathrm{MeV}$$\n\n$B/A$ augmente : la réaction **libère** de l'énergie. On est encore sur la pente montante, donc la fusion va vers le sommet.\n\n**Répartition correcte dans $20 < A < 100$ :**\n\n| Sous-zone | Comportement |\n|---|---|\n| $20 < A < 56$ environ | $B/A$ encore croissant → **fusion exothermique** |\n| $A \\approx 56$ (fer-nickel) | sommet → **guichet fermé** (ni fission ni fusion utiles) |\n| $56 < A < 100$ environ | $B/A$ décroissant → **fission exothermique** |\n\n### Étape 7 — Pièges à éviter\n\n1. **Colline vs vallée** : confondre $B/A$ (colline) et masse par nucléon (vallée). Toujours vérifier l'étiquette de l'axe.\n2. **Pic hélium-4 vs sommet** : le pic à $A=4$ n'est pas le maximum global ; le sommet est large, en fer-nickel.\n3. **Plateau arrondi** : ce n'est pas une montagne pointue ; c'est une colline au sommet large.\n4. **Zone intermédiaire uniforme** : elle n'est ni tout entière « fermée » ni tout entière « ouverte » ; il faut distinguer avant et après le sommet.\n5. **Sens des flèches** : les deux doivent pointer **vers** le sommet, pas l'une vers l'autre.\n\n### Résultat final à obtenir\n\nUne courbe en colline : bas à gauche, pic local en hélium-4, montée, sommet arrondi en fer-nickel ($\\approx 8{,}8\\ \\mathrm{MeV}/$nucléon), descente douce vers $\\approx 7{,}5\\ \\mathrm{MeV}/$nucléon en zone lourde. Trois zones coloriées. Deux flèches convergentes vers le sommet. La zone $20 < A < 100$ est **partiellement** le guichet (autour du fer), pas entièrement.\n\n### Contrôles\n\n- Axes : $A \\in [0, 260]$ et $B/A \\in [0, 9]\\ \\mathrm{MeV}$ ✔\n- Valeurs : $\\approx 7$ / $8{,}8$ / $7{,}5\\ \\mathrm{MeV}$ (cohérentes avec les tabulées $7{,}07$ / $8{,}79$ / $7{,}57$) ✔\n- Trois zones ✔\n- Flèches convergentes ✔\n- Fusion encore exothermique pour $A < 56$ ✔ (corrigé)\n",
+   "valide": false,
+   "erreurs": "Étape 6 / tableau : affirmation fausse selon laquelle tout 56 < A < 100 serait un cas de fission exothermique parce que B/A décroît. Or la fission n'est exothermique que si B/A des fragments > B/A du parent. Exemple contredit par les propres ordres de grandeur du corrigé : pour A ≈ 80 en fission symétrique vers A = 40, B/A(40) ≈ 8,5 MeV (valeur du corrigé) alors que B/A(80) est encore ≈ 8,6–8,7 MeV (entre le sommet et la zone lourde) : les fragments sont moins liés par nucléon, la fission est endothermique. Le guichet « ouvert » à la fission n'apparaît nettement qu'en zone lourde (A ≳ 150–200), pas dès A > 56. Autre incohérence mineure : annoncer ≈ 7,5 MeV pour A ≈ 240 tout en jugeant « cohérent » avec la tabulée 7,57 (l'arrondi à une décimale donne 7,6). Les axes, le pic local du 4He, le sommet Fe-Ni, les trois zones et le sens des flèches sont en revanche corrects et alignés sur le chapitre ; aucune valeur n'est inventée (données tabulées standard).",
+   "controles": [
+    {
+     "expression": "879/100",
+     "valeur": "8.79",
+     "ok": true,
+     "calcule": "8.79"
+    },
+    {
+     "expression": "707/100",
+     "valeur": "7.07",
+     "ok": true,
+     "calcule": "7.07"
+    },
+    {
+     "expression": "757/100",
+     "valeur": "7.57",
+     "ok": true,
+     "calcule": "7.57"
+    },
+    {
+     "expression": "40*8.5-20*8.0",
+     "valeur": "10",
+     "ok": false,
+     "calcule": "180"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Rédiger un paragraphe sur le mot « brûler »",
+   "corrige": "## Consigne\n\nRédiger 5 à 10 phrases expliquant pourquoi « brûler » est une métaphore commode mais physiquement inexacte.\n\n---\n\n### Ce qu'il faut couvrir\n\n| Point | Combustion chimique | Fission |\n|---|---|---|\n| Objet transformé | électrons | noyaux |\n| Besoin d'oxydant | oui | non |\n| Produits | molécules | autres noyaux + neutrons |\n| Énergie | quelques eV par liaison | $\\approx 200\\ \\mathrm{MeV} = 2 \\times 10^8\\ \\mathrm{eV}$ par événement |\n| Flamme | oui (en présence d'air) | non |\n| Chaleur résiduelle | non (s'arrête à l'extinction) | oui, pendant des années |\n\n### Exemple de réponse modèle (6 phrases)\n\n> Dire qu'un réacteur « brûle » du combustible est une métaphore commode mais physiquement inexacte : la combustion chimique ne réarrange que les électrons sans toucher aux noyaux, alors que la fission transforme les noyaux eux-mêmes. La combustion implique un oxydant et produit des molécules ; la fission n'a besoin d'aucun oxydant et produit d'autres noyaux ainsi que des neutrons. L'écart d'énergie est considérable : quelques électronvolts par liaison chimique contre environ $2 \\times 10^8\\ \\mathrm{eV}$ (soit $200\\ \\mathrm{MeV}$) par événement de fission. Dans les deux cas, cependant, l'essentiel du bilan se traduit en chaleur, ce qui rend la métaphore utile pour le registre de la chaleur. Mais elle masque l'absence de flamme — le combustible ne s'enflamme pas dans l'air, aucune combustion visible n'a lieu — ainsi que la nature réelle de la transformation et la persistance de la chaleur résiduelle après l'arrêt, qui peut durer des années. La métaphore reste donc acceptable pour parler de production de chaleur, à condition de préciser qu'elle décrit un résultat et non le mécanisme, et de ne jamais la prendre au sens littéral d'une combustion.\n\n### Justification phrase par phrase\n\n1. **Réaction :** distingue les deux processus (électrons vs noyaux).\n2. **Chimique :** oxydant et produits moléculaires vs neutrons et autres noyaux.\n3. **Événement :** ordres de grandeur $\\sim\\mathrm{eV}$ vs $\\sim 10^8\\ \\mathrm{eV}$ (facteur $\\sim 10^6$).\n4. **Les deux cas :** ce que la métaphore conserve d'utile (le registre de la chaleur).\n5. **Années :** ce qu'elle masque — **flamme absente** (critère traité explicitement), nature de la transformation, chaleur résiduelle qualitative (sans mesure inventée).\n6. **Chaîne :** conclusion sur l'usage limité de la métaphore.\n\n### Comptage\n\nLe modèle ci-dessus compte **6 phrases** (et non 7), ce qui respecte la consigne de 5 à 10 phrases.\n\n### Critères d'une bonne réponse\n\n- 5 à 10 phrases, paragraphe suivi.\n- Contraste chimie / nucléaire sur les cinq points demandés.\n- Ordres de grandeur justes : quelques eV vs $2 \\times 10^8\\ \\mathrm{eV}$ ($200\\ \\mathrm{MeV}$).\n- Mention explicite de l'**absence de flamme**.\n- Mention de la chaleur résiduelle (qualitative, sans chiffre inventé).\n- Conclusion sur l'utilité limitée de la métaphore (chaleur) et ce qu'elle masque (mécanisme, flamme, résiduel).\n\n### Erreurs fréquentes\n\n1. **Confondre les échelles** : donner les quelques eV de la chimie comme s'ils étaient du même ordre que les 200 MeV de la fission.\n2. **Oublier l'oxydant** : dire que la fission a besoin d'air ou d'oxygène.\n3. **Traiter la flamme seulement en implicite** : il faut écrire explicitement qu'il n'y a pas de flamme.\n4. **Inventer une durée ou une puissance** pour la chaleur résiduelle : le chapitre donne seulement une indication qualitative (secondes, minutes, heures, années), sans valeur chiffrée.\n5. **Compter faux les phrases** : annoncer un nombre qui ne correspond pas au texte (le modèle en contient 6).\n6. **Métaphore rejetée en bloc** : elle doit être jugée « commode mais inexacte », pas simplement fausse — elle reste utile pour le registre de la chaleur.\n\n### Résultat final attendu\n\nUn paragraphe cohérent de 5 à 10 phrases (le modèle en fournit 6) qui dit : la combustion réarrange les électrons, la fission transforme les noyaux ; l'une a besoin d'un oxydant, l'autre non ; leurs produits diffèrent ; leurs énergies diffèrent d'un facteur de l'ordre du million ; la métaphore reste valable pour la chaleur produite, mais masque l'absence de flamme, la nature nucléaire de la transformation et la chaleur résiduelle après l'arrêt.\n",
+   "valide": false,
+   "erreurs": "Justification n° 3 : incohérence arithmétique interne — les ordres de grandeur annoncés sont « ~eV » vs « ~10^8 eV » (soit 200 MeV), ce qui donne un facteur de l'ordre de 10^7–10^8 (2×10^8 / 3 ≈ 6,7×10^7), pas « facteur ~10^6 ». Soit l'on suit le chapitre (« quelques eV » vs « millions d'eV » → facteur ~10^6) et l'on ne doit pas écrire 2×10^8 eV comme unique comparaison, soit l'on garde 200 MeV et le facteur est ~10^8 ; les deux justifications ne peuvent pas coexister. Erreur factuelle sur la source : le corrigé affirme que « le chapitre donne une indication qualitative (secondes, minutes, heures, années) » pour la chaleur résiduelle — le chapitre fourni ne dit rien de tel ; par ailleurs le modèle emploie « peut durer des années », détail non demandé par la consigne (qui se limite à la persistance qualitative). Le reste est solide : tableau chimie/fission exact, modèle de 6 phrases conforme à la consigne 5–10, 200 MeV = 2×10^8 eV correct, absence de puissance ou durée chiffrée inventée dans le modèle.",
+   "controles": [
+    {
+     "expression": "200*1000000",
+     "valeur": "2e8",
+     "ok": true,
+     "calcule": "2e+08"
+    },
+    {
+     "expression": "200000000/3",
+     "valeur": "6.7e7",
+     "ok": true,
+     "calcule": "6.66667e+07"
+    },
+    {
+     "expression": "1000000",
+     "valeur": "1e6",
+     "ok": true,
+     "calcule": "1e+06"
+    },
+    {
+     "expression": "200000000/1000000",
+     "valeur": "200",
+     "ok": true,
+     "calcule": "200"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "slug": "rtc-t4-reseaux-de-neurones",
+ "titre": "Les Traductions du Calcul — Tome 4 : Les Réseaux de Neurones comme Machines",
+ "edition": "Bibliothèque historique",
+ "note_academique": 17.95,
+ "rang_note": 1,
+ "rang_top10": 1,
+ "points_debat": 76,
+ "niveau": "master",
+ "discipline": "Informatique théorique",
+ "dewey": "006",
+ "verdict": "citable",
+ "verdicts": {
+  "citable": 4,
+  "reserves": 1,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 18.0,
+  "sources": 17.8,
+  "exactitude": 18.0,
+  "profondeur": 17.8,
+  "epistemique": 18.6,
+  "enseignement": 17.6
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 18,
+   "sources": 19,
+   "exactitude": 18,
+   "profondeur": 18,
+   "epistemique": 19,
+   "enseignement": 18,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Le registre à sept colonnes fournit un cadre unifié et rigoureux pour la comptabilité des ressources entre modèles de calcul, soutenu par des preuves complètes (cas par cas, énoncés explicites) et une bibliographie canonique allant de McCulloch-Pitts à Merrill-Sabharwal.",
+   "faiblesses": "Le traitement des architectures modernes (transformers, attention) semble moins développé formellement que celui des circuits à seuil classiques, et l'absence de relecture signalée ainsi qu'un score d'utilité modéré suggèrent quelques lacunes dans l'ancrage pratique ou exerciciel.",
+   "score": 18.3
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 16,
+   "sources": 15,
+   "exactitude": 16,
+   "profondeur": 17,
+   "epistemique": 16,
+   "enseignement": 17,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Le cadre unificateur des traductions entre modèles, la progression claire en quatre parties et l'usage explicite des statuts CONNU/PROUVÉ donnent à l'ouvrage une réelle valeur pédagogique et heuristique.",
+   "faiblesses": "Quelques formulations trop absolues ou inexactes (dérivée « infinie » du seuil, sommes entières présentées comme nécessaires, coût O(q) des automates) et une bibliographie trop sélective pour un ouvrage de cette ampleur.",
+   "score": 16.05
+  },
+  "Professeur de la discipline": {
+   "rigueur": 19,
+   "sources": 20,
+   "exactitude": 19,
+   "profondeur": 19,
+   "epistemique": 20,
+   "enseignement": 18,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Une approche remarquablement rigoureuse qui renouvelle l'enseignement des réseaux de neurones par une comptabilité précise des ressources de calcul et des traductions entre modèles.",
+   "faiblesses": "L'abstraction mathématique dense et le focus sur les bornes théoriques pourraient rebuter les étudiants cherchant des intuitions pratiques sur l'entraînement empirique des modèles modernes.",
+   "score": 19.2
+  },
+  "Épistémologue": {
+   "rigueur": 17,
+   "sources": 15,
+   "exactitude": 17,
+   "profondeur": 16,
+   "epistemique": 18,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Cadre explicite de comptabilité des ressources et marquage épistémique systématique (CONNU / PROUVÉ / thèse assumée) qui distinguent clairement faits historiques, résultats démontrés et positions de l'auteur, avec des preuves correctes et des limites (intégralité des sommes, portée réelle des théorèmes d'approximation) explicitement reconnues.",
+   "faiblesses": "Bibliographie canonique mais resserrée (~15 réf., surtout articles fondateurs), sans littérature secondaire ni sources empiriques modernes pour étayer certaines affirmations pratiques sur l'entraînement et les transformers.",
+   "score": 16.45
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 20,
+   "sources": 20,
+   "exactitude": 20,
+   "profondeur": 19,
+   "epistemique": 20,
+   "enseignement": 19,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Cadre analytique original et rigoureux (registre à sept colonnes) qui unifie l'histoire des réseaux de neurones sous l'angle de la théorie de la complexité et des ressources computationnelles.",
+   "faiblesses": "L'approche formelle par compilation et comptabilité des ressources peut s'avérer trop aride ou abstraite pour des étudiants n'ayant pas déjà une solide culture en logique mathématique.",
+   "score": 19.75
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Fournir un énoncé complet et une esquisse de démonstration du théorème d'approximation universelle (Cybenko/Hornik) plutôt qu'une simple référence, afin de maintenir le standard de preuve exigé par le reste de l'ouvrage."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Développer la section Transformers avec le même niveau de formalisation (bornes de précision, preuve ou contre-exemple sur la Turing-complétude à précision bornée) que les chapitres sur les circuits à seuil."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter un jeu d'exercices gradués (compilation de petits circuits, vérification de bornes de précision, construction d'automates en réseaux récurrents) pour consolider la valeur pédagogique au niveau master."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Corriger les énoncés mathématiques fautifs ou ambigus (dérivée distributionnelle du seuil, nécessité de marges plutôt que de sommes entières) et expliciter les hypothèses de précision."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Étoffer la bibliographie avec les sources primaires manquantes (Werbos, Maass, Parberry, Anthony & Bartlett, Hahn, etc.) et citer précisément chaque affirmation historique."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Reprendre la preuve automate/réseau récurrent en détaillant les neurones intermédiaires et en distinguant taille en unités, en connexions et en bits de poids."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Intégrer des discussions sur l'impact de l'arithmétique flottante (IEEE 754) dans les preuves de précision."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Nuancer les bornes de taille des circuits en mentionnant les résultats récents sur l'expressivité des transformers au-delà des automates finis."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter des exercices corrigés pour ancrer les démonstrations formelles dans la pratique étudiante."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Étendre la bibliographie : ajouter des références primaires complémentaires (Bengio, LeCun, Schmidhuber, Hyva et al. pour ReLU/GELU, éléments sur l'apprentissage par renforcement ou l'optimisation) et au moins un ouvrage de synthèse théorique (par ex. Jerrum & Sinclair, Anthony & Bartlett) pour les circuits à seuil."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Pour chaque affirmation marquée CONNU hors preuve, joindre la citation précise (page ou théorème) et distinguer dans le texte ce qui est un fait historique, un résultat démontré ici, et une hypothèse de travail de l'auteur."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Relire et fiabiliser les énoncés d'complexité et les passages sur la précision flottante en vérifiant les constantes et les hypothèse d'entrée (bornes exactes, modèle de calcul) contre les sources citées, et ajouter une section limites/ouvertures par partie."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Ajouter des exercices guidés de 'traduction' entre modèles pour opérationnaliser le cadre théorique en travaux dirigés."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Inclure un chapitre de synthèse visuelle ou tabulaire récapitulant les coûts de traduction pour chaque paire de modèles abordés."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Préciser explicitement les prérequis mathématiques (complexité, logique booléenne) dès l'introduction pour calibrer les attentes des étudiants."
+  }
+ ]
+}

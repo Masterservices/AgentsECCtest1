@@ -1,0 +1,15 @@
+{
+ "id": "E012",
+ "chapitre": 11,
+ "nature": "Lemme",
+ "titre": "duplication",
+ "enonce": "Soit $D_k = \\lambda x.\\, \\underbrace{x\\,x\\,\\cdots\\,x}_{k}$. Pour tout terme $N$, $D_k\\,N \\to_\\beta N\\,N\\,\\cdots\\,N$ ($k$ copies). En notant $|t|$ le nombre de nœuds de l'arbre de $t$, on a $|D_k N| = k + |N| + O(1)$ tandis que le résultat a taille $k\\,|N| + O(k)$. Un seul pas multiplie la taille par un facteur arbitrairement grand",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "Aucun écart de fond. Les égalités de taille sont exactes (2k+|N|+1 et k|N|+k-1), donc plus précises que les estimations O du livre, mais compatibles. La fonction subst n'est pas capture-avoiding en général ; toutefois, sur le corps de D_k (sans lambda), elle coïncide avec la substitution correcte, donc l'instance de beta affirmée est bien D_k N -> N...N.",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:48:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  b - d ≤ 0\n  a ≥ 0\n  a - b - c ≥ 1\nwhere\n a := ↑(k'' + 2) * ↑(size t)\n b := ↑(k'' + 1) * ↑(size t)\n c := ↑(size t)\n d := ↑((k'' + 1) * size t + (k'' + 1) - 1)\nFichier.lean:45:28: warning: This simp argument is unused:\n  size\n\nHint: Omit it from the simp argument list.\n  [apply] simp [copies]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:47:41: warning: This simp argument is unused:\n  Nat.mul_succ\n\nHint: Omit it from the simp argument list.\n  [apply] simp [copies, size, ih (by omega), Nat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:77:14: error: unsolved goals\ncase succ\nn : ℕ\nih : size (large_term n) = n + 1\n⊢ False\nFichier.lean:96:6: error: Tactic `apply` failed: could not unify the conclusion of `Step.beta`\n  Step ((Term.lam ?M).app ?N) (subst ?M ?N)\nwith the goal\n  Step ((D k).app N) (copies k N)\n\nNote: The full type of `Step.beta` is\n  ∀ (M N : Term), Step (M.lam.app N) (subst M N)\n\ncase left.left\nk : ℕ\nN : Term\nhk : k ≥ 1\n⊢ Step ((D k).app N) (copies k N)\nFichier.lean:109:60: warning: This simp argument is unused:\n  h_sub\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [size_copies _ _ hk, size_D_app _ _ hk, hN]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. Le comptage exact donne |D_k N| = 2k + |N| + 1 (soit O(k) + |N| comme dans le livre) et le résultat a taille k|N| + k - 1 (soit k|N| + O(k))."
+}

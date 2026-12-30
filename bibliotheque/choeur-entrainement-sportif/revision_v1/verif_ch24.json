@@ -1,0 +1,44 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une incohérence interne : le contexte explique que la différence de 4 Hz (110 Hz vs 114 Hz) correspond aux ondes delta. Le texte original mentionnait erronément 'deux hertz plus bas', ce qui contredisait l'exemple donné et la cible physiologique. La correction à 'quatre hertz' rétablit l'exactitude factuelle et la cohérence avec le paragraphe précédent, sans bouleverser la structure ni la voix du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est techniquement exacte et nécessaire : elle remplace une formulation acoustiquement erronée (un écart de 2 Hz ne crée pas un battement de 4 Hz) par des valeurs absolues cohérentes (110 Hz et 114 Hz produisent bien un battement binaural de 4 Hz). Elle respecte le format du prompt, la voix du livre, et n'introduit aucune référence interdite. La fréquence porteuse de 110 Hz (La2) reste dans le registre grave spécifié et est compatible avec le bourdon à 55 Hz mentionné plus haut.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche proposée modifie la durée de 7 minutes à 7 min 20 s sans justification structurelle : le découpage temporel des sections (Intro 40 s + Couplet 1 ~50 s + Pont 20 s + Couplet 2 ~50 s + Pont 20 s + Couplet 3 ~50 s + Couplet 4 ~50 s + Outro 90 s) totalise environ 6 min 10 s à 6 min 30 s selon le débit vocal. La durée originale de 7 minutes incluait déjà une marge réaliste pour les silences et la réverbération ; 7 min 20 s étire artificiellement le format sans ajout de contenu, ce qui contrevient à la consigne d’uniformisation par calibrage sur les chants aboutis (qui respectent la cohérence entre indications et structure effective). De plus, cette modification isolée risque de créer une incohérence avec les autres fiches du bloc « Paroles, structure, prompt » où la durée annoncée correspond strictement au minutage déductible des sections.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche proposée (7 min 20 s) est arithmétiquement incorrecte par rapport au détail du tableau fourni dans le contexte. La somme des sections listées (Intro 0:40 + Couplet 1 1:10 + Pont 1 0:20 + Couplet 2 1:15 + Pont 2 0:20 + Couplet 3 1:05 + Couplet 4 1:00 + Outro 1:30) est exactement égale à 7 minutes et 20 secondes. Cependant, la consigne exige une uniformisation et une exactitude rigoureuse. Or, le texte original indique « ≈ 7 min », ce qui est une approximation acceptable pour un ouvrage de cette nature, tandis que la retouche propose une valeur précise « 7 min 20 s » sans modifier les durées unitaires du tableau qui, elles, restent inchangées. Si le total doit être corrigé pour refléter la somme exacte, il faut alors vérifier si l'approximation originale était volontaire (rythme narratif) ou une erreur. Dans le doute et pour respecter la règle de ne pas bouleverser le livre inutilement, changer une approximation stylistique en une donnée technique précise contrevient à la voix du livre sauf justification impérative. De plus, aucune incohérence majeure ne justifie cette modification ponctuelle isolée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche proposée modifie la durée indiquée dans le prompt de production (7 min 20 s) alors que le tableau structurel juste au-dessus spécifie explicitement un total d'« ≈ 7 min » et que l'outro est notée « 1:30 ». Cette modification crée une incohérence interne immédiate entre le bloc « Structure » et le bloc « Prompt », ce qui contrevient à la consigne d'uniformisation et de cohérence. De plus, la consigne demande de calibrer les blocs sans bouleverser les éléments déjà posés ; changer une donnée technique chiffrée sans ajuster le tableau correspondant n'est pas une uniformisation valide.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche respecte toutes les contraintes : elle s'insère précisément après l'ancre sans bouleverser la structure, adopte le registre et la voix du livre (adresse en « vous » cohérente avec un ouvrage pratique), apporte un conseil concret de calibrage sonore conforme à la consigne d'uniformisation des blocs « Intégration pratique », et ne contient aucune référence inventée, marque, artiste réel ou outil d'IA. Le contenu est physiologiquement et acoustiquement cohérent avec le contexte du chapitre (volume seuil, dissolution de l'outro, conditionnement auditif). Aucune correction n'est nécessaire.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche respecte toutes les règles : elle uniformise le bloc « Intégration pratique » sans bouleverser la structure ni la voix du chapitre, ne contredit pas le contexte (elle complète logiquement la section sur la régularité), n'introduit aucune référence inventée, marque ou outil interdit, et conserve le registre et le ton du livre. Elle est cohérente avec l'exercice 1 déjà présent (même timing, même gestes) et calibre bien le niveau de détail concret attendu par la consigne.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

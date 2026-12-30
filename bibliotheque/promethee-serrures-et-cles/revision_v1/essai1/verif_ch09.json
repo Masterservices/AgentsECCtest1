@@ -1,0 +1,43 @@
+[
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée d'une seule phrase : même voix, même registre, aucun changement de numérotation, aucune référence bibliographique ajoutée ni inventée, aucun élément qui contredise le contexte ou le reste du passage. La formulation « la partie consacrée aux signatures asymétriques » reste exacte sur le fond (les signatures asymétriques sont bien ce qui apporte la non-répudiation) et allège une renvoi structurel sans bouleverser le chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Correction purement grammaticale et ciblée : après « a eu le temps de », la coordination des infinitifs « chiffrer et d'envoyer » est plus soignée que « chiffrer et envoyer » (elliptique). Le sens, la voix, le plan, les personnages, la numérotation et le contexte (nonce, journal, fraîcheur) sont inchangés ; aucune référence, marque ou formule n'est touchée.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Correction grammaticale ciblée et justifiée : « partent la même clé » (verbe partir) était une faute, « partagent la même clé » est la forme correcte. La retouche ne bouleverse ni le plan, ni la voix, ni la numérotation, reste cohérente avec « la clé symétrique partagée » déjà mentionnée au point 3, n'invente aucune référence et ne touche à aucune formule.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle supprime la parenthèse autour de « SQLite ou un simple fichier JSON signé » pour l'intégrer syntaxiquement dans la phrase, sans altérer le sens technique ni la voix du livre. La mention de SQLite et JSON reste cohérente avec le contexte (outils génériques de stockage léger) et ne constitue pas une référence interdite. Aucune contradiction avec le reste du chapitre ni invention de source.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur factuelle et mathématique. Un compteur de 64 bits incrémenté à raison d'un fichier par nanoseconde (10⁹ fichiers/s) s'épuise en 2⁶⁴ / 10⁹ secondes, soit environ 584,9 ans. La formulation originale « des millénaires » était déjà une approximation par excès, mais « près de six siècles » est incorrecte (l'ordre de grandeur est faux). De plus, cette modification n'apporte aucune valeur technique ou stylistique justifiée par la consigne.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche applique correctement le formatage LaTeX requis pour la formule mathématique en ligne ($1 - 2^{-128}$), conformément aux règles de typographie scientifique du livre. La valeur est exacte pour un tag HMAC-SHA-256 ou AES-GCM de 128 bits, cohérente avec le contexte cryptographique du chapitre. Aucune référence inventée, aucune modification de la voix ou du plan.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est pertinente et cohérente avec le contexte pédagogique de l'atelier. Elle s'insère naturellement après la conclusion du chapitre et avant les exercices, servant de transition vers la vérification des acquis. Les questions posées sont techniquement exactes (réutilisation de nonce, liaison au contexte via AEAD, anti-rejeu par état local) et respectent strictement la voix narrative, le plan et les contraintes du livre sans introduire de référence externe ni bouleverser la structure existante.",
+  "modele": "qwen-3.7-max"
+ }
+]

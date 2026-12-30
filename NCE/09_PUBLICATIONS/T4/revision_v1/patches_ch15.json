@@ -1,0 +1,18 @@
+{
+ "retouches": [
+  {
+   "id": "R16.2",
+   "type": "inserer_apres",
+   "ancre": "Ce lemme stipule que toute machine à états cachés (récurrente ou attentionnelle) dont la puissance de calcul repose sur une précision infinie s'effondre dans une classe de complexité stricte dès que l'on borne sa précision à une valeur physiquement réaliste, typiquement $O(\\log N)$ bits.",
+   "texte": "**Preuve courte (PROUVÉ).** Fixons une tête, une ligne $i$ et une composante de sortie. À précision logarithmique en la longueur d'entrée, posons $p=c\\log_2 N$ et suivons le mécanisme décrit plus haut : les poids, les scores et les activations sont arrondis à $p$ bits. Chaque score d'attention s'écrit alors $A_{ij}=a_{ij}/S_i$, avec $a_{ij}\\in\\{0,\\ldots,2^p\\}$ et $S_i=\\sum_j a_{ij}$ un entier de $O(\\log N)$ bits (quitte à renormaliser la ligne après arrondi) ; chaque composante $v_j$ s'écrit $b_j/2^p$, où $b_j$ est un entier signé de $O(\\log N)$ bits. La sortie vaut donc $$ y_i=\\sum_{j=1}^N A_{ij}v_j=\\frac{1}{S_i\\,2^p}\\sum_{j=1}^N a_{ij}b_j. $$ Le numérateur est un entier signé de $O(\\log N)$ bits : chaque produit $a_{ij}b_j$ est de $O(\\log N)$ bits, et la somme de $N$ tels termes n'ajoute que $\\log_2 N$ bits. Calculer $y_i$ revient ainsi à compter, pour chaque valeur possible du couple $(a_{ij},b_j)$, le nombre de tokens qui la portent, puis à arrondir le total. Or un tel comptage est exactement l'opération d'une porte à seuil de fan-in borné (majoré par $N$) : elle compare une somme pondérée d'indicateurs à un seuil entier. Comme $2^p=N^c$, le nombre de valeurs distinctes et donc de compteurs est polynomial en $N$ ; un nombre polynomial de portes à seuil, de profondeur constante, suffit à reconstituer $y_i$ à la précision $p=O(\\log N)$ près. C'est le pas de simulation déjà décrit par Merrill et Sabharwal 2023. La borne logarithmique est essentielle : c'est elle qui maintient le comptage dans la classe polynomiale. Dans le régime de Pérez, Marinković et Barceló 2019, c'est précisément l'absence de cette borne — une précision non bornée — qui autorise des scores de Dirac et des états non arrondis.",
+   "justification": "Volet Chapitre 15 de R16.2 : la preuve courte s'insère à la fin du paragraphe consacré au lemme d'effondrement, dans la section « Le contraste des deux régimes ». Elle explicite le passage de l'attention à précision logarithmique au comptage arrondi puis aux portes à seuil, en s'appuyant uniquement sur le mécanisme déjà décrit et sur les deux références déjà présentes."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.2",
+   "raison": "Le volet Chapitre 14 de R16.2 n'a pas été appliqué : le chapitre 14 n'est pas fourni dans l'extrait, donc je ne peux pas copier une ancre exacte après le lemme d'effondrement sans inventer le texte ni risquer une rupture de numérotation. Le volet Chapitre 15 est traité ci-dessus."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

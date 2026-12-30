@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Bruit thermique d'une résistance",
+   "corrige": "**Étape 1 : Densité spectrale de bruit en tension**\n\nLa densité spectrale d'amplitude de bruit thermique (bruit de Johnson-Nyquist) pour une résistance $R$ à la température $T$ est donnée par la formule :\n$$ e_n = \\sqrt{4k_B T R} $$\navec :\n- $k_B = 1{,}380\\,649\\times10^{-23}\\,\\mathrm{J\\,K^{-1}}$ (constante de Boltzmann)\n- $T = 300\\,\\mathrm{K}$\n- $R = 10\\,\\mathrm{k}\\Omega = 10^4\\,\\Omega$\n\nApplication numérique :\n$$ e_n = \\sqrt{4 \\times 1{,}380\\,649\\times10^{-23} \\times 300 \\times 10^4} $$\n$$ e_n = \\sqrt{1{,}6568 \\times 10^{-16}} \\approx 1{,}287 \\times 10^{-8}\\,\\mathrm{V}/\\sqrt{\\mathrm{Hz}} $$\nSoit **$e_n \\approx 12{,}9\\,\\mathrm{nV}/\\sqrt{\\mathrm{Hz}}$**.\n\n*(Note : on parle ici de densité d'amplitude, exprimée en $\\mathrm{V}/\\sqrt{\\mathrm{Hz}}$, et non de densité de puissance en $\\mathrm{V}^2/\\mathrm{Hz}$.)*\n\n**Étape 2 : Tension efficace de bruit dans une bande rectangulaire de $10\\,\\mathrm{kHz}$**\n\nSi la bande passante est un filtre rectangulaire parfait de largeur $\\Delta f = 10\\,\\mathrm{kHz} = 10^4\\,\\mathrm{Hz}$, la tension efficace s'obtient en multipliant la densité d'amplitude par la racine carrée de la bande :\n$$ v_{n,\\mathrm{rms}} = e_n \\sqrt{\\Delta f} $$\nApplication numérique :\n$$ v_{n,\\mathrm{rms}} = 12{,}87\\,\\mathrm{nV}/\\sqrt{\\mathrm{Hz}} \\times \\sqrt{10^4\\,\\mathrm{Hz}} $$\n$$ v_{n,\\mathrm{rms}} = 12{,}87 \\times 10^{-9} \\times 100 = 1{,}287 \\times 10^{-6}\\,\\mathrm{V} $$\nSoit **$v_{n,\\mathrm{rms}} \\approx 1{,}29\\,\\mathrm{\\mu V}$** efficaces.\n\n**Étape 3 : Prise en compte d'un filtre RC du premier ordre**\n\nUn filtre réel n'a pas une coupure abrupte. Pour un filtre RC passe-bas du premier ordre de fréquence de coupure à -3 dB $f_c = 10\\,\\mathrm{kHz}$, la bande passante équivalente de bruit (ENBW - *Equivalent Noise Bandwidth*) est supérieure à $f_c$ car le filtre laisse passer un peu de bruit au-delà de $f_c$. D'après le cours, pour un filtre RC du premier ordre :\n$$ \\mathrm{ENBW} = \\frac{\\pi}{2} f_c \\approx 1{,}57 f_c $$\nApplication numérique :\n$$ \\mathrm{ENBW} = 1{,}57 \\times 10\\,\\mathrm{kHz} = 15{,}7\\,\\mathrm{kHz} = 1{,}57 \\times 10^4\\,\\mathrm{Hz} $$\nLa tension efficace de bruit devient alors :\n$$ v_{n,\\mathrm{rms, RC}} = e_n \\sqrt{\\mathrm{ENBW}} = 12{,}87\\,\\mathrm{nV}/\\sqrt{\\mathrm{Hz}} \\times \\sqrt{1{,}57 \\times 10^4\\,\\mathrm{Hz}} $$\n$$ v_{n,\\mathrm{rms, RC}} \\approx 12{,}87 \\times 10^{-9} \\times 125{,}3 \\approx 1{,}61 \\times 10^{-6}\\,\\mathrm{V} $$\nSoit **$v_{n,\\mathrm{rms, RC}} \\approx 1{,}61\\,\\mathrm{\\mu V}$** efficaces.\n\n**Conclusion et interprétation :**\nL'utilisation d'un simple filtre RC au lieu d'un filtre idéal de même fréquence de coupure augmente le bruit total d'un facteur $\\sqrt{\\pi/2} \\approx 1{,}25$, soit environ $+1{,}96\\,\\mathrm{dB}$. C'est une illustration concrète de la règle énoncée dans le chapitre : « la bande d'un filtre n'est pas sa fréquence de coupure ». Il faut toujours utiliser l'ENBW pour les bilans de bruit.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "sqrt(4*1.380649e-23*300*1e4)",
+     "valeur": "1.287e-8",
+     "ok": true,
+     "calcule": "1.28716e-08"
+    },
+    {
+     "expression": "12.87e-9*sqrt(10000)",
+     "valeur": "1.287e-6",
+     "ok": true,
+     "calcule": "1.287e-06"
+    },
+    {
+     "expression": "1.57*10000",
+     "valeur": "15700",
+     "ok": true,
+     "calcule": "15700"
+    },
+    {
+     "expression": "12.87e-9*sqrt(1.57*10^4)",
+     "valeur": "1.61e-6",
+     "ok": true,
+     "calcule": "1.61261e-06"
+    }
+   ]
+  }
+ ]
+}

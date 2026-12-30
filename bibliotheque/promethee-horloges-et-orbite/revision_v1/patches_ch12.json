@@ -1,0 +1,67 @@
+{
+ "retouches": [
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "Il faut seulement estime r les biais de hardware — les délais propres aux chaînes L1 et L2 du satellite et du récepteur —, sans quoi une partie de ces biais se loge dans la correction.",
+   "texte": "Il faut seulement estimer les biais matériels — les délais propres aux chaînes L1 et L2 du satellite et du récepteur —, sans quoi une partie de ces biais se loge dans la correction.",
+   "justification": "Vulgarisation du jargon résiduel : « hardware » (anglicisme cru) remplacé par « matériels » à la première occurrence ; la coquille « estime r » est corrigée en « estimer ». Les notations L1 et L2 sont conservées."
+  },
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "un satellite bas traverse une oblique longue, et la même densité verticale se transforme en un contenu slant beaucoup plus grand.",
+   "texte": "un satellite bas traverse une oblique longue, et la même densité verticale se transforme en un contenu oblique beaucoup plus grand.",
+   "justification": "Vulgarisation : « slant » (anglicisme technique) remplacé par son équivalent en langage courant « oblique » à cette occurrence ; la première occurrence (définition du STEC) est conservée telle quelle car elle sert à expliquer l'acronyme."
+  },
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "Quelques mesures doubles fréquences de confiance, une baseline connue, une contrainte physique simple — positivité du TEC, décroissance en $1/f^2$, continuité spatiale — peuvent servir de points fixes.",
+   "texte": "Quelques mesures doubles fréquences de confiance, une ligne de base connue entre deux stations, une contrainte physique simple — positivité du TEC, décroissance en $1/f^2$, continuité spatiale — peuvent servir de points fixes.",
+   "justification": "Vulgarisation du jargon géodésique résiduel : « baseline » (anglicisme cru) remplacé par « ligne de base connue entre deux stations » à la première occurrence. Les notations TEC et $1/f^2$ sont conservées."
+  },
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "Des réseaux denses de récepteurs permanents calculent des TEC en temps quasi réel, les assemblent en cartes verticales, puis les injectent dans des modèles d'assimilation qui contraignent un profil tridimensionnel avec des observations hétérogènes : mesures GNSS au sol, occultations radio par satellites en orbite basse, ionosondes, radars, données d'altimétrie.",
+   "texte": "Des réseaux denses de récepteurs permanents calculent des TEC en temps quasi réel, les assemblent en cartes verticales, puis les injectent dans des modèles qui ajustent un profil tridimensionnel en combinant des observations variées : mesures GNSS au sol, signaux de satellites en orbite basse traversant l'atmosphère, sondages ionosphériques par radio, radars, mesures de hauteur de mer.",
+   "justification": "Vulgarisation à la première occurrence de plusieurs termes crus : « modèles d'assimilation », « occultations radio », « ionosondes », « données d'altimétrie » remplacés par leurs équivalents en langage courant. Le sens technique est préservé, les notations inchangées."
+  },
+  {
+   "id": "R1f",
+   "type": "remplacer",
+   "ancre": "Le récepteur qui ne fait que lire ses observables voit donc des signatures opposées : le code dit « plus loin », la phase dit « moins loin ».",
+   "texte": "Le récepteur qui ne fait que lire ses mesures voit donc des signatures opposées : le code dit « plus loin », la phase dit « moins loin ».",
+   "justification": "Vulgarisation du jargon GNSS résiduel : « observables » (terme cru) remplacé par « mesures » à la première occurrence de ce sens. La distinction code/phase est conservée."
+  },
+  {
+   "id": "R16l",
+   "type": "inserer_apres",
+   "ancre": "ils ne promettent pas de le supprimer, et c'est tant mieux, car une promesse contraire serait impossible à tenir pendant une tempête.",
+   "texte": "Après l'application d'un tel modèle, l'erreur résiduelle sur une fréquence unique demeure de l'ordre du mètre en conditions calmes, et peut atteindre plusieurs mètres lorsque l'ionosphère est perturbée.",
+   "justification": "Chiffrement des ordres de grandeur de l'erreur résiduelle après modélisation pour la première source traitée (modèles diffusés Klobuchar/NeQuick), en restant sous les échelles déjà posées (0,8 m à 13 m au zénith) et sans citer de source nouvelle."
+  },
+  {
+   "id": "R16l",
+   "type": "inserer_apres",
+   "ancre": "Le retard et l'intégrité sont deux questions voisines, mais distinctes ; je reviendrai sur la seconde au chapitre 10.",
+   "texte": "Quant aux résidus après combinaison à deux fréquences, les effets d'ordre supérieur restent de l'ordre du centimètre au décimètre ; le scintillement, lui, peut dépasser le mètre pendant les perturbations, y compris lorsque la correction principale est excellente.",
+   "justification": "Chiffrement des ordres de grandeur de l'erreur résiduelle après modélisation pour la seconde source traitée (combinaison à deux fréquences), en précisant les deux résidus déjà nommés (effets d'ordre supérieur, scintillement), dans les ordres de grandeur déjà posés et sans source nouvelle."
+  },
+  {
+   "id": "R16l",
+   "type": "inserer_apres",
+   "ancre": "Là encore, l'erreur résiduelle dépend de la densité du réseau de stations et de la fraîcheur des données. Une grille est une carte, pas un relevé du terrain.",
+   "texte": "Dans les meilleures conditions, cette erreur résiduelle descend au-dessous du mètre ; elle se dégrade avec l'éloignement des stations et le vieillissement des données, jusqu'à revenir à l'échelle du mètre.",
+   "justification": "Chiffrement des ordres de grandeur de l'erreur résiduelle après modélisation pour la troisième source traitée (services augmentés SBAS/GBAS), en restant dans les échelles déjà posées et sans citer de source nouvelle."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1h",
+   "raison": "Les valeurs et citations visées par la consigne — 2,3 m et 8 ns de retard, Smith-Weintraub, Saastamoinen — n'apparaissent nulle part dans le chapitre 12, qui traite de l'ionosphère et non de la troposphère. Aucune recontextualisation ni correction n'est possible ici sans introduire des éléments absents du chapitre, ce qui bouleverserait le texte. La consigne concerne vraisemblablement un autre chapitre de propagation."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

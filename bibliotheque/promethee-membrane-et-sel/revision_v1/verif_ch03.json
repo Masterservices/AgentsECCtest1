@@ -1,0 +1,20 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche apporte un cas limite correct ($\\Delta P = \\Delta \\pi \\Rightarrow J_w = 0$) et ne touche ni aux faits, ni aux notations, ni aux personnages. Deux défauts la rendent cependant inacceptable en l'état : elle réécrit une équation $J_w = A\\,(\\Delta P - \\Delta \\pi)$ déjà posée juste au-dessus (redondance qui alourdit le chapitre), et elle introduit les unités L·m⁻²·h⁻¹·bar⁻¹ qui s'opposent frontalement au m·s⁻¹ conservé dans la phrase finale et employé partout ailleurs. Une coupe courte suffit : on garde le cas limite et la phrase d'origine sur le flux volumique, on supprime la reformulation et le changement d'unités.",
+  "texte_corrige": "où l'on a utilisé le fait que \\(c_w^{\\text{eau}} V_w \\approx 1\\). Le cas limite est simple : si \\(\\Delta P = \\Delta \\pi\\), alors \\(J_w = 0\\) — la pression appliquée ne fait que compenser la pression osmotique. Le flux \\(J_w\\) est ici un flux volumique, en m·s⁻¹.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est physique et cohérente : l'usage de la concentration interfaciale en lieu et place de $c_f$ est exact, la réduction à $B(c_f-c_p)$ en l'absence de polarisation est correcte, le cas limite $B\\to0\\Rightarrow J_s\\to0$ est vérifié, et les dimensions se tiennent ($B$ en m·s⁻¹ avec des concentrations en kg·m⁻³ donne bien $J_s$ en kg·m⁻²·s⁻¹). Elle reste ciblée et ne bouleverse ni le plan ni la numérotation, sans référence nouvelle. Trois corrections minimes s'imposent toutefois : (1) la notation $c_m$ entre en collision avec $c_i^{m}$ déjà posée dans le même paragraphe pour la concentration dans la phase polymérique — il faut un symbole non ambigu ; (2) la répétition « avec $B$ en m/s » est inutile puisque $B$ en m·s⁻¹ est déjà annoncé juste avant, et on harmonise m/s avec la notation m·s⁻¹ du livre ; (3) on remplace les $…$ par \\(…\\) pour respecter la typographie du chapitre.",
+  "texte_corrige": "avec \\(B\\) en m·s⁻¹. Écrite avec la concentration que la membrane voit réellement à son interface — notée \\(c_{\\text{interface}}\\) —, l'équation devient \\(J_s = B\\,(c_{\\text{interface}} - c_p)\\), avec les concentrations en kg·m⁻³ et \\(J_s\\) en kg·m⁻²·s⁻¹ ; elle se réduit à \\(B\\,(c_f - c_p)\\) quand la polarisation de concentration est négligeable. Cas limite : si \\(B \\to 0\\), alors \\(J_s \\to 0\\). Ici encore, deux facteurs se multiplient.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte, cohérente avec le contexte et le reste du livre (notamment l'annonce du chapitre 12 sur la polarisation de concentration), respecte la voix et les notations. Les formules, les unités et les cas limites sont corrects.",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

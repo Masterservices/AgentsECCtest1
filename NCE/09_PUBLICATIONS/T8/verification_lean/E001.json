@@ -1,0 +1,24 @@
+{
+ "id": "E001",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.1 (Invariance des variables libres",
+ "enonce": "*Si $t_1$ et $t_2$ sont $\\alpha$-équivalents, alors $FV(t_1) = FV(t_2)$.*\n*Preuve.* La preuve procède par induction sur la dérivation de l'$\\alpha$-équivalence. Le seul cas non trivial est le renommage sous une abstraction : $(\\lambda x.\\, t) \\equiv_\\alpha (\\lambda y.\\, t[x := y])$, où $y \\notin FV(t)$. Par définition, $FV(\\lambda x.\\, t) = FV(t) \\setminus \\{x\\}$. Pour le terme renommé, $FV(\\lambda y.\\, t[x := y]) = FV(t[x := y]) \\setminus \\{y\\}$. Puisque $y$ est fraîche, le remplacement de $x$ par $y$ dans $t$ retire $x$ de l'ensemble des variables libres et y ajoute $y$. En soustrayant ensuite $\\{y\\}$ par l'abstraction, on retombe exactement sur $FV(t) \\setminus \\{x\\}$. $\\blacksquare$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:62:6: error: unsolved goals\ncase pos\nz x : ℕ\nhzx : ¬z = x\n⊢ ∅ = ({z}.erase x).erase z\nFichier.lean:67:8: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 1\n  b ≥ 0\n  b - c ≤ -1\n  b - d ≥ 1\nwhere\n b := ↑x\n c := ↑y\n d := ↑z\nFichier.lean:70:8: error: No goals to be solved\nFichier.lean:75:10: error: No goals to be solved\nFichier.lean:77:21: warning: unused name: h\nFichier.lean:78:8: error: Tactic `contradiction` failed\n\ncase neg\nz : ℕ\nt : Term\nih : ∀ (x y : ℕ), (FV (subst_var t x y)).erase y = ((FV t).erase x).erase y\nx y : ℕ\nhzx : ¬z = x\n⊢ (FV (Term.lam z (subst_var t x y))).erase y = (((FV t).erase z).erase x).erase y\nFichier.lean:79:6: error: No goals to be solved\nFichier.lean:65:39: warning: This simp argument is unused:\n  hzy\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [subst_var, FV, hzx]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée, modélisation fidèle du livre.",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "L'énoncé Lean est correct et fidèle à celui du livre ; l'échec vient de la preuve du lemme auxiliaire `subst_var_fv_erase` (mauvais usage de `omega`, ordre des tactiques et `contradiction` dans le cas des variables).",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "retouches": [
+  {
+   "id": "R1-02",
+   "type": "remplacer",
+   "ancre": "Le signe $\\approx$ est important. Il rappelle que le pli réel n’est pas un cercle parfait : la couture raidit, le rembourrage repousse, le tissu a une direction de trame, la ligne neutre se déplace légèrement. Mais pour un premier dimensionnement, l’approximation est excellente et surtout très rapide.\n\nPrenons $r=15$ mm et $\\theta=1,2$ rad. La longueur à réserver vaut :\n\n$$\n\\Delta L \\approx 15 \\times 1,2 = 18\\ \\text{mm}\n$$",
+   "texte": "Le signe $\\approx$ est important. Il rappelle que le pli réel n’est pas un cercle parfait et que cette relation géométrique d'exemple n'est pas une loi physique rigide ; quand $\\theta \\to 0$, l'arc tend vers zéro. Mais pour un premier dimensionnement, l’approximation est excellente. Par exemple : $r = 40$ mm, $\\theta = \\pi/2 \\to \\Delta L \\approx 63$ mm (voir la « Figure à tracer » de la Fiche 05).",
+   "justification": "R1-02 : Ajout de la nuance sur la relation géométrique d'exemple (non loi physique) et du cas limite θ → 0. R1-08 : Ajout de l'exemple chiffré à une ligne et renvoi à la Figure à tracer."
+  },
+  {
+   "id": "R1-08",
+   "type": "remplacer",
+   "ancre": "J’écris :\n\n$$\n\\varepsilon=\\frac{\\Delta L}{L_0}\n$$\n\noù $L_0$ est la longueur initiale de la fibre de référence sur le développement, et $\\Delta L$ sa variation. Si $\\varepsilon=0,28$, la fibre a gagné 28 % de longueur. Si $\\varepsilon=-0,12$, elle a perdu 12 %.",
+   "texte": "J’écris :\n\n$$\n\\varepsilon=\\frac{\\Delta L}{L_0}\n$$\n\noù $L_0$ est la longueur initiale de la fibre de référence sur le développement, et $\\Delta L$ sa variation. Cette relation géométrique suppose de petites déformations et n'est pas une loi physique du matériau ; quand $\\varepsilon \\to 0$, la fibre ne s'allonge pas. Exemple : $L_0 = 100$ mm, $\\Delta L = 15$ mm $\\to \\varepsilon = 0,15$ (voir la « Figure à tracer » de la Fiche 05). Si $\\varepsilon=0,28$, la fibre a gagné 28 % de longueur. Si $\\varepsilon=-0,12$, elle a perdu 12 %.",
+   "justification": "R1-08 : Exemple chiffré à une ligne et renvoi à la Figure à tracer. R1-02 : Nuance géométrique et cas limite ε → 0. R1-05 : Hypothèse de calcul rappelée."
+  },
+  {
+   "id": "R1-02",
+   "type": "remplacer",
+   "ancre": "De l’autre côté de la coupe, j’écris :\n\n$$\n\\varepsilon_c=\\frac{\\delta}{t_0}\n$$\n\noù $t_0$ est l’épaisseur initiale du rembourrage et $\\delta$ l’enfoncement local mesuré au sommet du pli ou à l’endroit où deux faces se serrent. Si $t_0=1,2$ mm et $\\delta=0,18$ mm, alors $\\varepsilon_c=0,15$ : le rembourrage a perdu 15 % de son épaisseur à cet endroit.",
+   "texte": "De l’autre côté de la coupe, j’écris :\n\n$$\n\\varepsilon_c=\\frac{\\delta}{t_0}\n$$\n\noù $t_0$ est l’épaisseur initiale du rembourrage et $\\delta$ l’enfoncement local mesuré au sommet du pli ou à l’endroit où deux faces se serrent. Il s'agit d'une lecture géométrique d'exemple, non d'une loi de compression physique ; si $\\delta \\to 0$, alors $\\varepsilon_c \\to 0$. Exemple : $t_0 = 10$ mm, $\\delta = 1,5$ mm $\\to \\varepsilon_c = 0,15$ (voir la « Figure à tracer » de la Fiche 05). Dans notre cas, si $t_0=1,2$ mm et $\\delta=0,18$ mm, alors $\\varepsilon_c=0,15$ : le rembourrage a perdu 15 % de son épaisseur à cet endroit.",
+   "justification": "R1-02 : Nuance géométrique et cas limite. R1-08 : Exemple chiffré à une ligne et renvoi à la Figure à tracer."
+  },
+  {
+   "id": "R1-05",
+   "type": "remplacer",
+   "ancre": "Je découpe ensuite la surface en éléments développables : bandes cylindriques, secteurs coniques, trapèzes plans, secteurs de spirale. Pour chacun, je calcule une longueur utile $L_{\\text{utile}}$. Puis j’ajoute la longueur consacrée aux plis $L_{\\text{pli}}$, obtenue par $r\\theta$ ou par la somme des arcs. Enfin j’ajoute les marges : marge de couture $m_c$, marge de retour $m_r$, marge de tolérance $m_t$. J’écris :\n\n$$\nL_{\\text{p patron}} = L_{\\text{utile}} + L_{\\text{pli}} + m_c + m_r + m_t\n$$",
+   "texte": "Je découpe ensuite la surface en éléments développables : bandes cylindriques, secteurs coniques, trapèzes plans, secteurs de spirale. Pour chacun, je calcule une longueur utile $L_{\\text{utile}}$. Puis j’ajoute la longueur consacrée aux plis $L_{\\text{pli}}$, obtenue par $r\\theta$ (avec $\\theta$ en radians) ou par la somme des arcs. Enfin j’ajoute les marges : marge de couture $m_c$, marge de retour $m_r$, marge de tolérance $m_t$. J’écris, en supposant que les marges s'ajoutent linéairement sans déformation (voir Fiche 04) :\n\n$$\nL_{\\text{patron}} = L_{\\text{utile}} + L_{\\text{pli}} + m_c + m_r + m_t\n$$",
+   "justification": "R1-05 : Uniformisation des symboles, rappel de l'hypothèse de calcul et correction de la coquille 'L_{p patron}'. R1-12 : Renvoi explicite à la Fiche 04."
+  },
+  {
+   "id": "R1-08",
+   "type": "remplacer",
+   "ancre": "> **Figure à tracer**  \n> Tracer quatre trapèzes isocèles sur une feuille. Les deux premiers ont pour bases 80 mm et 32 mm ; les deux suivants ont pour bases 60 mm et 12 mm. Tous portent une hauteur de 30 mm. Leur quatrième côté, commun à l’assemblage des coins, mesure environ 38,4 mm. Reporter l’angle $\\alpha\\approx38,7^\\circ$ sur chaque oblique. Ajouter 6 mm sur les grandes bases pour la couture et 4 mm sur les obliques pour le retour. Relier les milieux des bases : la ligne médiane totale doit mesurer 184 mm. Annoter $g_0=30$ mm, $p_0=18$ mm, $a=24$ mm. Ne pas tracer les marges comme si elles faisaient partie du calcul : les dessiner en trait séparé, d’une autre couleur.",
+   "texte": "> **Figure à tracer**  \n> Tracer quatre trapèzes isocèles sur une feuille. Les deux premiers ont pour bases 80 mm et 32 mm ; les deux suivants ont pour bases 60 mm et 12 mm. Tous portent une hauteur de 30 mm. Leur quatrième côté, commun à l’assemblage des coins, mesure environ 38,4 mm. Reporter l’angle $\\alpha\\approx38,7^\\circ$ sur chaque oblique. Ajouter 6 mm sur les grandes bases pour la couture et 4 mm sur les obliques pour le retour. Relier les milieux des bases : la ligne médiane totale doit mesurer 184 mm. Annoter $g_0=30$ mm, $p_0=18$ mm, $a=24$ mm. Ne pas tracer les marges comme si elles faisaient partie du calcul : les dessiner en trait séparé, d’une autre couleur. Toutes les cotes et symboles ($r$, $\\theta$, $\\varepsilon$, $\\varepsilon_c$) doivent être intégrés directement sur le tracé pour que la figure soit parfaitement lisible sans légende externe.",
+   "justification": "R1-08 : Vérification et garantie que la figure est lisible sans légende externe. R1-05 : Maintien de l'encadré et des symboles uniformisés."
+  },
+  {
+   "id": "R1-12",
+   "type": "remplacer",
+   "ancre": "Je garde aussi une règle de prudence : $\\Delta L$ n’est pas une course. La course est un déplacement de l’écrou, du vérin ou du manchon. $\\Delta L$ est une longueur de matière. Relier les deux nécessite la géométrie du pli, pas seulement l’angle. C’est ce lien que je construis dans les fiches plus loin.",
+   "texte": "Je garde aussi une règle de prudence : $\\Delta L$ n’est pas une course. La course est un déplacement de l’écrou, du vérin ou du manchon. $\\Delta L$ est une longueur de matière. Relier les deux nécessite la géométrie du pli, pas seulement l’angle. C’est ce lien que je construis explicitement plus loin (voir Fiche 04 et voir Fiche 05).",
+   "justification": "R1-12 : Appel explicite aux fiches avec la formulation requise."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

@@ -1,0 +1,47 @@
+{
+ "retouches": [
+  {
+   "id": "R16-5",
+   "type": "inserer_apres",
+   "ancre": "Le terme $3\\tau^2-2\\tau^3$ est le fameux *smoothstep*. Il ne contient aucune information sur l'objectif, aucun chiffre issu de la lentille. Il contient une seule idée : répartir le trajet dans le temps de façon à ce que le début et la fin ne fassent pas mal.",
+   "texte": "Précisons le statut de ce que nous manipulons : la forme $3\\tau^2-2\\tau^3$ et l'écriture $\\tau=t/T$ appartiennent à une convention mathématique ; les valeurs de $d_0$, $d_1$ et $T$ sont, elles, des mesures ou des choix de mise en scène. En revanche, l'idée qu'une bascule cesse d'être perçue comme un interrupteur au-delà de certaines durées relève de l'observation empirique, et non d'un théorème. Les formules ne démontrent pas le seuil de perception ; elles donnent seulement une manière contrôlée de s'en approcher.",
+   "justification": "Distingue explicitement la convention mathématique (forme du polynôme, paramétrage) de l'observation empirique (seuil de perception de la bascule), sans modifier les formules existantes."
+  },
+  {
+   "id": "R1-2",
+   "type": "remplacer",
+   "ancre": "À $\\tau=0,75$, symétriquement, le facteur vaut $0,84375$ : la netteté est à $4,02$ mètres. Il lui reste $48$ centimètres à faire — autant qu'il lui en restait à faire, en sens inverse, à $\\tau=0,25$. Le geste est parfaitement symétrique : ce qu'il économise au départ, il le rend à l'arrivée.",
+   "texte": "À $\\tau=0,75$, symétriquement, le facteur vaut $0,84375$ : la netteté est à $4,02$ mètres. Il lui reste $48$ centimètres à faire — autant qu'il en avait déjà parcouru à $\\tau=0,25$. Le geste est parfaitement symétrique : ce qu'il économise au départ, il le rend à l'arrivée.",
+   "justification": "Corrige l'arithmétique du cas τ=0,75 : à τ=0,25 le plan avait parcouru 48 cm, alors qu'à τ=0,75 il lui reste 48 cm à parcourir. La formule du smoothstep, ses dérivées et ses valeurs ne sont pas modifiées ; les limites τ=0 et τ=1 restent conformes."
+  },
+  {
+   "id": "R16-3",
+   "type": "inserer_apres",
+   "ancre": "Autre façon de masquer ce défaut sans changer de polynôme : accordez une ou deux images d'immobilité avant de lancer la bascule, et une ou deux après l'arrivée. Ce n'est pas du temps perdu. C'est le temps qu'il faut à la paume pour se poser avant de glisser, et pour se retirer après avoir caressé.",
+   "texte": "L'intervalle de $0,4$ seconde à $4$ secondes que l'on trouvera dans la section suivante est une convention pratique issue de l'observation ; il ne constitue pas un seuil physiologique absolu.",
+   "justification": "Insère, juste avant la section « Choisir T », la mise en garde demandée sur le statut conventionnel et non physiologique de l'intervalle 0,4 s – 4 s."
+  },
+  {
+   "id": "R1-2",
+   "type": "remplacer",
+   "ancre": "Le repère le plus utile est celui du milieu : à la image $23$ de notre exemple, la netteté est exactement à $2,95$ mètres. Les dix dernières images ne couvrent que neuf centimètres.",
+   "texte": "Le repère le plus utile est celui du milieu : vers la $23$e image de notre exemple, la netteté passe à $2,95$ mètres. Les dix dernières images ne couvrent que neuf centimètres.",
+   "justification": "Corrige la correspondance image/temps : à 25 images par seconde, le milieu exact de 45 images tombe entre la 22e et la 23e image ; on ne peut donc écrire « exactement à l'image 23 ». La valeur de 2,95 m reste bien celle du milieu du trajet."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-2",
+   "raison": "Le volet concernant le chapitre 2 n'a pas pu être traité : le chapitre 2 n'est pas fourni, donc je ne peux ni copier une ancre exacte ni vérifier les formules du cercle de confusion et de l'hyperfocale. La phrase de légende du cône de netteté reste à ajouter dans le chapitre 2. Les formules présentes au chapitre 5 (smoothstep, dérivée, vitesse, accélération, smootherstep) ont été vérifiées : dimensions, signes et limites τ=0 et τ=1 sont corrects ; aucune formule n'a été modifiée."
+  },
+  {
+   "id": "R16-3",
+   "raison": "Le volet concernant le chapitre 3 n'a pas pu être traité : le chapitre 3 n'est pas fourni, donc l'incise après « Le temps de compréhension d'une bascule » n'a pas d'ancre exacte disponible."
+  },
+  {
+   "id": "R16-5",
+   "raison": "Le volet concernant le chapitre 3 n'a pas pu être traité : le chapitre 3 n'est pas fourni, donc la reformulation de « L'œil cherche le net avant de chercher le sens » n'a pas d'ancre exacte disponible."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

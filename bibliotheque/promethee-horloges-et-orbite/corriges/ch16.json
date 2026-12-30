@@ -1,0 +1,64 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Système d'équations et matrice de linéarisation",
+   "corrige": "**1. Système d'équations pour quatre satellites**\n\nEn posant $\\tau = c\\,\\delta t$, l'équation fondamentale de la pseudo-distance $\\rho_i = \\|x - s_i\\| + c\\,\\delta t + \\epsilon_i$ se développe explicitement pour les quatre satellites :\n\n$$ \\rho_1 = \\sqrt{(x-x_1)^2 + (y-y_1)^2 + (z-z_1)^2} + \\tau + \\epsilon_1 $$\n$$ \\rho_2 = \\sqrt{(x-x_2)^2 + (y-y_2)^2 + (z-z_2)^2} + \\tau + \\epsilon_2 $$\n$$ \\rho_3 = \\sqrt{(x-x_3)^2 + (y-y_3)^2 + (z-z_3)^2} + \\tau + \\epsilon_3 $$\n$$ \\rho_4 = \\sqrt{(x-x_4)^2 + (y-y_4)^2 + (z-z_4)^2} + \\tau + \\epsilon_4 $$\n\n**2. Identification des inconnues**\n\nLe système possède exactement quatre inconnues qui constituent le vecteur d'état $X = (x, y, z, \\tau)^{\\mathsf T}$ :\n- $x, y, z$ : les trois coordonnées spatiales de la position du récepteur.\n- $\\tau$ : le biais de l'horloge du récepteur converti en mètres ($\\tau = c\\,\\delta t$).\n\n*Attention :* la vitesse de la lumière $c$ est une constante connue, et les positions des satellites $s_i = (x_i, y_i, z_i)$ sont supposées connues grâce aux éphémérides. Elles ne sont donc pas des inconnues de ce système.\n\n**3. Linéarisation et matrice $H$**\n\nOn linéarise le système autour d'une position approchée $X_0 = (x_0, y_0, z_0, \\tau_0)^{\\mathsf T}$. Pour chaque satellite $i$, on calcule la distance géométrique approchée :\n$$ \\hat r_i = \\sqrt{(x_0-x_i)^2 + (y_0-y_i)^2 + (z_0-z_i)^2} $$\n\nLe vecteur unitaire $u_i$ est défini comme pointant **du satellite $i$ vers la position approchée du récepteur** :\n$$ u_i = \\frac{x_0 - s_i}{\\hat r_i} = \\left( \\frac{x_0-x_i}{\\hat r_i},\\ \\frac{y_0-y_i}{\\hat r_i},\\ \\frac{z_0-z_i}{\\hat r_i} \\right) $$\n\nEn dérivant partiellement chaque équation par rapport aux petites corrections $\\Delta x, \\Delta y, \\Delta z$ et $\\Delta \\tau$, on obtient la matrice jacobienne $H$ (de dimension $4 \\times 4$) :\n\n$$ H = \\begin{pmatrix} \\frac{x_0-x_1}{\\hat r_1} & \\frac{y_0-y_1}{\\hat r_1} & \\frac{z_0-z_1}{\\hat r_1} & 1 \\\\ \\frac{x_0-x_2}{\\hat r_2} & \\frac{y_0-y_2}{\\hat r_2} & \\frac{z_0-z_2}{\\hat r_2} & 1 \\\\ \\frac{x_0-x_3}{\\hat r_3} & \\frac{y_0-y_3}{\\hat r_3} & \\frac{z_0-z_3}{\\hat r_3} & 1 \\\\ \\frac{x_0-x_4}{\\hat r_4} & \\frac{y_0-y_4}{\\hat r_4} & \\frac{z_0-z_4}{\\hat r_4} & 1 \\end{pmatrix} $$\n\n*Justification de la dernière colonne :* La dérivée partielle de la pseudo-distance par rapport à $\\tau$ vaut $1$ car $\\tau$ est directement exprimé en mètres. Si l'inconnue avait été $\\delta t$ (en secondes), cette colonne aurait été remplie de la constante $c$.",
+   "valide": true,
+   "erreurs": "Corrigé exact et cohérent avec le chapitre : les quatre équations de pseudo-distance sont correctement développées, les quatre inconnues sont bien identifiées (x, y, z, τ = c·δt) avec exclusion explicite de c et des positions satellites, la convention u_i = (x_0 - s_i)/r̂_i (du satellite vers la position approchée) est celle du chapitre, et la dernière colonne de H vaut bien 1 puisque τ est en mètres (c si l'on gardait δt en secondes). H est bien 4×4 ici (n = 4). Aucune mesure inventée. Deux réserves pédagogiques mineures, non fautives : (a) le corrigé ne écrit pas explicitement Δρ_i = ρ_i - (r̂_i + τ_0) ni Δρ = H·ΔX, si bien que la matrice est donnée sans le vecteur de résidus qu'elle doit servir (la boucle du chapitre reste implicite) ; (b) la condition r̂_i ≠ 0 (x_0 distinct de s_i) et le fait que s_i doit être pris à l'instant d'émission ne sont pas rappelés. Ajouter le contrôle de signe du chapitre (satellite à 20 200 km, x_0 = 0, u = (-1,0,0), Δx = +1 km → -1 km) rendrait la justification de la convention plus parlante.",
+   "controles": [
+    {
+     "expression": "(0-20200000)/20200000",
+     "valeur": "-1",
+     "ok": true,
+     "calcule": "-1"
+    },
+    {
+     "expression": "20200000 + (-1)*1000",
+     "valeur": "2.0199e7",
+     "ok": true,
+     "calcule": "2.0199e+07"
+    },
+    {
+     "expression": "((0-20200000)/20200000)**2 + 0**2 + 0**2",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Nature et conséquence du biais d'horloge",
+   "corrige": "Voici une proposition de réponse modèle en trois phrases, respectant toutes les contraintes de l'énoncé :\n\nLe biais d'horloge du récepteur est une erreur de mode commun qui s'ajoute de manière strictement identique à la pseudo-distance de chaque satellite visible. Ce décalage temporel, bien que très faible, se traduit par une erreur spatiale colossale, puisqu'un simple biais d'une microseconde équivaut à 300 mètres et qu'une milliseconde représente 300 kilomètres. Si l'on force $\\delta t = 0$ lors du calcul, les trois sphères de trilatération se retrouvent toutes avec un rayon faussement agrandi de cette même longueur $c\\,\\delta t$, et leur intersection géométrique désigne alors un point radicalement faux, éloigné de la vraie position de plusieurs centaines de mètres.",
+   "valide": true,
+   "erreurs": "Réponse conforme aux trois contraintes (mode commun, ordre de grandeur en mètres, conséquence si δt = 0) et exactement trois phrases. Chiffres justes et conformes au tableau du chapitre avec c ≈ 3e8 m/s : 1 µs → 300 m, 1 ms → 300 km. L'image des trois sphères dont les rayons sont tous gonflés du même montant est celle du chapitre. Aucune mesure inventée. Deux imprécisions à corriger pour la rigueur : (a) la troisième phrase fige l'erreur de position à « plusieurs centaines de mètres » alors que la deuxième vient d'évoquer 300 km pour 1 ms — il faut écrire « de l'ordre de c·δt », donc 300 m pour 1 µs et 300 km pour 1 ms ; (b) l'erreur de position n'est pas exactement égale à c·δt : elle est amplifiée (et réorientée, souvent vers la verticale) par la géométrie satellite, facteur évoqué par la mise en garde sur le conditionnement du chapitre. On peut aussi signaler qu'avec quatre satellites et δt = 0 imposé, le système devient surdéterminé et inconsistent (résidus incompatibles), ce qui renforce l'argument. Enfin « strictement identique » n'est vrai qu'à un même instant de réception et après corrections d'horloge satellite ; les résidus ε_i, eux, restent par canal — un mot sur cette opposition serait pédagogiquement utile.",
+   "controles": [
+    {
+     "expression": "3e8*1e-6",
+     "valeur": "300",
+     "ok": true,
+     "calcule": "300"
+    },
+    {
+     "expression": "3e8*1e-3/1000",
+     "valeur": "300",
+     "ok": true,
+     "calcule": "300"
+    },
+    {
+     "expression": "3e8*1e-9",
+     "valeur": "0.3",
+     "ok": true,
+     "calcule": "0.3"
+    },
+    {
+     "expression": "299792458*1e-6",
+     "valeur": "299.79",
+     "ok": true,
+     "calcule": "299.792"
+    }
+   ]
+  }
+ ]
+}

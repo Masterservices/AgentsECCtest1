@@ -1,0 +1,15 @@
+{
+ "id": "E008",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.22 (largeur",
+ "enonce": "$\\mathrm{larg}(M[x:=N]) \\leq \\mathrm{larg}(M) + k\\,\\mathrm{larg}(N)$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:52:8: error: typeclass instance problem is stuck\n  CompleteLattice ?m.11\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `CompleteLattice` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.\nFichier.lean:104:2: error: `show` tactic failed, pattern\n  ⨆ n, (subst x N M).levelCount n ≤ ⨆ n, M.levelCount n + freeOcc x M * N.larg\nis not definitionally equal to target\n  (subst x N M).larg ≤ M.larg + freeOcc x M * N.larg\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. `k` est identifié au nombre d'occurrences libres de x dans M (freeOcc), ce qui correspond à la définition du livre pour le nombre de copies greffées. `larg` est marqué `noncomputable` (instance `Sup` sur `Nat`), ce qui n'ajoute aucune hypothèse mathématique."
+}

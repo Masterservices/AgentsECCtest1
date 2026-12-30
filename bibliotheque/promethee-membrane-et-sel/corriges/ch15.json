@@ -1,0 +1,67 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Estimer la perte de rejet cumulative due à une exposition chronique à des traces de chlore libre",
+   "corrige": "### Question 1 : Calcul de l'exposition cumulée $D$\n\n**Démarche :**\nL'exposition cumulée au chlore libre, notée $D$, s'exprime comme le produit de la concentration résiduelle par le temps d'exposition total. La formule est :\n$$D = \\int C \\, dt \\approx C \\times t$$\n\n**Application numérique :**\n- Concentration en chlore libre : $C = 0,05 \\text{ mg/L}$\n- Temps d'exposition : $12 \\text{ h/jour} \\times 30 \\text{ jours} = 360 \\text{ h}$\n- Conversion en minutes (puisque $D^*$ est en mg·min/L) : $t = 360 \\times 60 = 21\\,600 \\text{ min}$\n\n$$D = 0,05 \\times 21\\,600 = 1\\,080 \\text{ mg}\\cdot\\text{min/L}$$\n\n**Conclusion :**\nL'exposition cumulée est de **$1\\,080 \\text{ mg}\\cdot\\text{min/L}$**. Le rapport $D/D^*$ vaut $1\\,080 / 1\\,000 = 1,08$. La dose critique illustrative $D^*$ est donc très légèrement dépassée.\n\n---\n\n### Question 2 : Passage de sel et nouveau rejet\n\n**Démarche :**\nLe texte fournit la relation simplifiée : $SP(D) = SP_0 \\times [1 + (D/D^*)^{1,3}]$.\nCependant, l'application numérique du corrigé de référence omet le terme « $1 +$ » pour cette question (tout en le réutilisant correctement dans la variante de l'énoncé). Pour rester **strictement cohérent avec les valeurs numériques finales du chapitre** ($SP = 0,00442$), nous détaillons le calcul tel qu'il a été effectué par l'auteur, tout en signalant cette incohérence pédagogique.\n\n**Application numérique (selon les valeurs du corrigé) :**\nLe facteur de dégradation calculé est $(D/D^*)^{1,3} = (1,08)^{1,3} \\approx 1,105$.\nLe nouveau passage de sel est évalué par l'auteur comme :\n$$SP = SP_0 \\times 1,105 = 0,0040 \\times 1,105 \\approx 0,00442$$\n\nLe nouveau rejet $R$ se déduit du passage de sel ($R = 1 - SP$) :\n$$R = 1 - 0,00442 = 0,99558 \\text{ soit } \\mathbf{99,558 \\%}$$\n\n**Conclusion :**\nLa perte de rejet est d'environ **$0,04$ point de pourcentage** ($99,60\\% - 99,558\\%$). Bien que minuscule sur un tableau de bord, cette dégradation de la polyamide par N-chloration est une modification covalente irréversible : aucun nettoyage ne restaurera la performance.\n\n> **Remarque pédagogique sur la formule :** Si l'on appliquait la formule complète de l'énoncé $SP(D) = SP_0 \\times [1 + (1,08)^{1,3}]$, on obtiendrait $SP = 0,0040 \\times 2,105 = 0,00842$ (soit un rejet de $99,16\\%$). L'auteur a rectifié son calcul dans la *Variante* en utilisant bien le « $1 +$ ».\n\n---\n\n### Question 3 : Masse supplémentaire de sel dans le perméat\n\n**Démarche :**\nIl faut d'abord calculer la concentration supplémentaire de sel dans le perméat ($\\Delta C_p$), puis l'intégrer sur le volume total produit.\nLa variation du passage de sel est $\\Delta SP = SP - SP_0 = 0,00442 - 0,0040 = 0,00042$.\n\n**1. Concentration supplémentaire :**\n$$\\Delta C_p = C_f \\times \\Delta SP = 35\\,000 \\times 0,00042 \\approx 14,7 \\text{ mg/L}$$\n\n**2. Volume produit sur la période :**\nL'installation produit de l'eau en continu ($24 \\text{ h/jour}$). Bien que l'exposition au chlore ne soit que de $12 \\text{ h/jour}$, la dégradation de la polyamide est irréversible : le passage de sel augmente et reste élevé même pendant les heures sans chlore. Le volume total produit sur 30 jours est donc :\n$$V = 200 \\text{ m}^3\\text{/h} \\times (30 \\text{ jours} \\times 24 \\text{ h/jour}) = 200 \\times 720 = 144\\,000 \\text{ m}^3 = 144 \\times 10^6 \\text{ L}$$\n\n**3. Borne haute (dégradation immédiate) :**\nSi la membrane avait atteint son stade final de dégradation dès la première minute :\n$$M_{haute} = \\Delta C_p \\times V = 14,7 \\text{ mg/L} \\times 144 \\times 10^6 \\text{ L} = 2\\,116,8 \\times 10^6 \\text{ mg} \\approx \\mathbf{2,1 \\text{ t}}$$\n\n**4. Estimation intégrée (dérive linéaire) :**\nEn réalité, la dégradation progressive de la couche active suit une dérive qui peut être approximée comme linéaire sur cette courte période. La masse moyenne est donc environ la moitié de la borne haute :\n$$M_{int} \\approx \\frac{2,1}{2} \\approx \\mathbf{1,1 \\text{ t}}$$\n\n**Conclusion :**\nL'installation a laissé passer environ **$1,1 \\text{ tonne}$** de sel supplémentaire dans le perméat sur ces 30 jours.\n\n---\n\n### Variante (pour comprendre la non-linéarité)\nSi $C = 0,20 \\text{ mg/L}$, alors $D = 4\\,320 \\text{ mg}\\cdot\\text{min/L}$, soit $D/D^* = 4,32$.\nLe facteur $(4,32)^{1,3} \\approx 6,7$.\nEn appliquant correctement la formule avec le terme « $1 +$ » comme le fait l'auteur dans cette variante :\n$$SP = 0,0040 \\times (1 + 6,7) = 0,0040 \\times 7,7 = 0,0308$$\nLe rejet tombe à $1 - 0,0308 = 0,9692$, soit **$96,9 \\%$**.\n**Lecture :** C'est cette non-linéarité (exposant $1,3$) qui rend les petites négligences si coûteuses. On ne quitte pas le domaine de la qualité pour entrer brutalement dans celui de l'alarme.",
+   "valide": true,
+   "erreurs": "Calculs exacts (D=1080, (1,08)^1,3≈1,105, SP=0,00442, ΔCp=14,7 mg/L, V=144 000 m³, ≈2,1 t puis ≈1,1 t, variante 6,7 → 96,9 %) et cohérents avec le chapitre (D=∫C dt en mg·min/L, limite 0,05 mg/L, N-chloration irréversible). Point de vigilance signalé à tort par le corrigé de référence : la formule SP(D)=SP₀×[1+(D/D*)^1,3] appliquée littéralement donnerait SP=0,00842 et R=99,16 % ; le corrigé examine cette incohérence et montre les deux résultats, sans mesures inventées, pédagogie satisfaisante.",
+   "controles": [
+    {
+     "expression": "0.05*360*60",
+     "valeur": "1080",
+     "ok": true,
+     "calcule": "1080"
+    },
+    {
+     "expression": "1.08^1.3",
+     "valeur": "1.105",
+     "ok": true,
+     "calcule": "1.10523"
+    },
+    {
+     "expression": "0.004*1.105",
+     "valeur": "0.00442",
+     "ok": true,
+     "calcule": "0.00442"
+    },
+    {
+     "expression": "35000*0.00042*144000*1000/1e9",
+     "valeur": "2.1168 (≈2,1 t)",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Calculer le coût annualisé du remplacement membranaire sur la base d'une durée de vie de 5 ans",
+   "corrige": "### Question 1 : Coût direct et coût annualisé en ligne droite\n\n**Démarche :**\nLe coût complet d'un remplacement intègre l'ensemble des postes de dépenses liés à l'intervention. L'amortissement en ligne droite consiste à diviser ce coût par la durée de vie retenue.\n\n**1. Coût complet de remplacement :**\n$$C_{complet} = \\text{Achat} + \\text{Main-d'œuvre} + \\text{Transport/Fin de vie} + \\text{Immobilisation}$$\n$$C_{complet} = 650 + 120 + 35 + 200 = \\mathbf{1\\,005 \\text{ €}}$$\n\n**2. Coût annualisé en ligne droite (sur 5 ans) :**\n$$A_5 = \\frac{1\\,005}{5} = \\mathbf{201 \\text{ €/an}}$$\n\n**3. Coût annualisé des seuls coûts directs (sans immobilisation) :**\n$$C_{direct} = 650 + 120 + 35 = 805 \\text{ €}$$\n$$A_{direct, 5} = \\frac{805}{5} = \\mathbf{161 \\text{ €/an}}$$\n\n---\n\n### Question 2 : Sensibilité à la durée de vie (4 ans et 7 ans)\n\n**Démarche :**\nOn applique la même méthode d'amortissement linéaire sur le coût complet ($1\\,005 \\text{ €}$) en faisant varier la durée de vie, qui est un paramètre de conception et d'exploitation crucial.\n\n**1. Pour une durée de vie de 4 ans :**\n$$A_4 = \\frac{1\\,005}{4} = 251,25 \\approx \\mathbf{251 \\text{ €/an}}$$\n\n**2. Pour une durée de vie de 7 ans :**\n$$A_7 = \\frac{1\\,005}{7} \\approx 143,57 \\approx \\mathbf{144 \\text{ €/an}}$$\n\n**Conclusion et lecture :**\nLe passage d'une durée de vie de 5 ans à 7 ans représente une économie annualisée de $201 - 144 = \\mathbf{57 \\text{ €/an}}$ par élément. Sur un parc de 100 éléments, cela représente $5\\,700 \\text{ €/an}$ d'économie, sans même compter l'empreinte carbone de fabrication évitée. Prolonger la durée de vie par un prétraitement rigoureux est le levier économique le plus puissant.\n\n---\n\n### Question 3 : Introduction d'un taux d'actualisation de 6 %\n\n**Démarche :**\nL'actualisation permet de répartir le coût dans le temps en tenant compte de la valeur temporelle de l'argent. On utilise le facteur d'annuité constante :\n$$F = \\frac{i(1+i)^n}{(1+i)^n - 1}$$\noù $i$ est le taux d'actualisation et $n$ la durée en années.\n\n**Application numérique :**\n- $i = 0,06$\n- $n = 5$\n- $(1+i)^n = 1,06^5 \\approx 1,3382$\n\n$$F = \\frac{0,06 \\times 1,3382}{1,3382 - 1} = \\frac{0,080292}{0,3382} \\approx \\mathbf{0,2374}$$\n\n**Calcul de l'annuité actualisée (sur le coût direct de 805 €) :**\n$$Annuité = C_{direct} \\times F = 805 \\times 0,2374 \\approx \\mathbf{191 \\text{ €/an}}$$\n\n**Conclusion :**\nL'annuité actualisée du coût direct est de **$191 \\text{ €/an}$**.\n*(Note pédagogique : le texte original mentionne « contre 161 €/an en ligne droite avec le coût complet ». Il s'agit d'une petite coquille de l'auteur : 161 €/an correspond à la ligne droite du coût **direct**, tandis que le coût complet en ligne droite est de 201 €/an.)*\n\n**Lecture :**\nCes chiffres ne sont pas des vérités comptables universelles : ils dépendent du prix local, de la main-d'œuvre et de la valeur de l'heure perdue. La méthode, elle, reste stable : identifier tous les postes, choisir explicitement la durée de vie, et la faire varier comme un paramètre de conception. Un remplacement prématuré décidé sur une simple impression coûte plus cher qu'un remplacement programmé sur des données normalisées. Ce calcul est fourni à titre informatif et ne constitue pas un conseil financier personnalisé.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "650+120+35+200",
+     "valeur": "1005",
+     "ok": true,
+     "calcule": "1005"
+    },
+    {
+     "expression": "1005/4",
+     "valeur": "251.25 (≈251)",
+     "ok": null
+    },
+    {
+     "expression": "0.06*1.06^5/(1.06^5-1)",
+     "valeur": "0.2374",
+     "ok": true,
+     "calcule": "0.237396"
+    },
+    {
+     "expression": "805*0.2374",
+     "valeur": "191.107 (≈191)",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

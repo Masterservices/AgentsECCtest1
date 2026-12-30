@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Lire une table pression-température générique",
+   "corrige": "**Étape 1 : Conversion des pressions relatives en pressions absolues**\n\nLa règle fondamentale énoncée dans le chapitre est que les tables de saturation utilisent des pressions absolues. Un manomètre ordinaire indique une pression relative (par rapport à la pression atmosphérique).\n$$P_{\\text{abs}} = P_{\\text{rel}} + P_{\\text{atm}}$$\n- Aspiration : $P_{\\text{asp}} = 2,2 + 1,0 = 3,2 \\text{ bar abs}$.\n- Refoulement : $P_{\\text{ref}} = 13,8 + 1,0 = 14,8 \\text{ bar abs}$.\n\n**Étape 2 : Températures de saturation**\n\n- Évaporation : Pour $P_{\\text{asp}} = 3,2 \\text{ bar abs}$, la table donne $T_{\\text{evap}} = -10 \\text{ °C}$.\n- Condensation : Pour $P_{\\text{ref}} = 14,8 \\text{ bar abs}$, la table donne $T_{\\text{cond}} = 40 \\text{ °C}$.\n\n**Étape 3 : Analyse de la surchauffe et du sous-refroidissement (et détection des incohérences)**\n\n- *Surchauffe* : La surchauffe est définie par $\\Delta T_{\\text{sc}} = T_{\\text{sortie évap}} - T_{\\text{evap}}$.\nL'énoncé indique $T_{\\text{sortie évap}} = -15 \\text{ °C}$. On aurait donc $\\Delta T_{\\text{sc}} = -15 - (-10) = -5 \\text{ K}$.\n*Analyse critique* : Une surchauffe négative est physiquement impossible pour de la vapeur en sortie d'évaporateur. Cela signifierait que la température de la vapeur est inférieure à sa température de saturation à la pression donnée, ce qui impliquerait la présence de liquide (rosée ou brouillard). C'est un fonctionnement anormal (retour de liquide) ou une erreur de mesure. Si l'on corrige l'hypothèse avec une sortie à $-5 \\text{ °C}$ (comme suggéré par la logique de l'exercice), la surchauffe serait $\\Delta T_{\\text{sc}} = -5 - (-10) = +5 \\text{ K}$, ce qui est une valeur normale.\n- *Sous-refroidissement* : Le sous-refroidissement est défini par $\\Delta T_{\\text{sr}} = T_{\\text{cond}} - T_{\\text{sortie cond}}$.\nL'énoncé indique $T_{\\text{sortie cond}} = 41 \\text{ °C}$. On aurait $\\Delta T_{\\text{sr}} = 40 - 41 = -1 \\text{ K}$.\n*Analyse critique* : Un sous-refroidissement négatif est également impossible. Un liquide à $41 \\text{ °C}$ sous une pression de saturation correspondant à $40 \\text{ °C}$ serait en réalité à l'état de vapeur (ou de mélange diphasique), ce qui contredit l'hypothèse d'un liquide quittant le condenseur.\n*Conclusion* : Quand les températures lues contredisent la carte (la table P-T), c'est la mesure ou l'hypothèse qu'il faut interroger.\n\n**Étape 4 : Rapport de compression**\n\nLe rapport de compression $\\tau$ se calcule exclusivement avec des pressions absolues :\n$$\\tau = \\frac{P_{\\text{ref, abs}}}{P_{\\text{asp, abs}}} = \\frac{14,8}{3,2} = 4,625$$\nUn calcul avec les pressions relatives ($13,8 / 2,2 \\approx 6,27$) n'aurait aucun sens physique.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2.2+1",
+     "valeur": "3.2",
+     "ok": true,
+     "calcule": "3.2"
+    },
+    {
+     "expression": "13.8+1",
+     "valeur": "14.8",
+     "ok": true,
+     "calcule": "14.8"
+    },
+    {
+     "expression": "14.8/3.2",
+     "valeur": "4.625",
+     "ok": true,
+     "calcule": "4.625"
+    },
+    {
+     "expression": "40-41",
+     "valeur": "-1",
+     "ok": true,
+     "calcule": "-1"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Pourquoi le fluide ne se consomme pas",
+   "corrige": "**1. Pourquoi la masse de fluide est inchangée après 1000 h**\n\nLe fluide frigorigène est un **véhicule**, pas un combustible : il transporte de la chaleur, il ne la fabrique pas et il ne se consume pas.\n\nDans un circuit étanche, la matière est confinée : à chaque tour du cycle, le même fluide change d'état et d'enthalpie, mais sa quantité de matière est conservée.\n\n- À l'évaporateur, le liquide s'évapore en absorbant de la chaleur :\n  $$\\dot{Q}_{\\text{évap}} = \\dot{m}\\,(h_1 - h_4)$$\n  où $\\dot{m}$ est le débit massique, $h_1$ l'enthalpie de la vapeur sortante et $h_4$ l'enthalpie du liquide après détente.\n- Au compresseur, le fluide est comprimé : le travail $\\dot{W}$ lui est fourni.\n- Au condenseur, la vapeur se condense en restituant la chaleur.\n- Par la détente, le fluide revient à la pression basse et retourne à l'évaporateur.\n\n**L'énergie traverse le circuit** (elle y entre sous forme de travail du compresseur et sort sous forme de chaleur au condenseur, selon le bilan du cycle) ; **la matière, elle, reste** et revient au même point à chaque tour. D'où la mesure : même masse au début et après 1000 h, pourvu que le circuit reste étanche.\n\n**2. Ce qui se passerait en cas de fuite**\n\nUne fuite retire de la matière du circuit. Conséquences en chaîne :\n\n1. la **charge** de fluide diminue ;\n2. la **pression basse** chute (moins de matière pour saturer le volume de l'évaporateur) ;\n3. la **capacité** $\\dot{Q}_{\\text{évap}}$ baisse, car $\\dot{m}$ diminue ;\n4. le fluide perdu peut entraîner de l'huile, ce qui nuit au compresseur.\n\n**3. Pourquoi l'air entrant dans un circuit en dépression est plus gênant qu'une simple perte de fluide**\n\nSi la fuite est située dans une partie du circuit dont la pression est **inférieure à la pression atmosphérique**, l'air est aspiré vers l'intérieur : le circuit « perd » du fluide **et** gagne de l'air.\n\nOr l'air est un **non-condensable** : aux pressions de service du cycle, il ne se condense pas. Il s'accumule alors dans le condenseur et provoque :\n\n- une **perte de surface d'échange** utile (l'air occupe du volume) ;\n- une **augmentation de la pression haute**, car la pression totale s'additionne : $p_{\\text{tot}} = p_{\\text{fluide}} + p_{\\text{air}}$ ;\n- un **travail du compresseur** plus élevé ;\n- une **baisse de capacité** du cycle.\n\nOn perd donc **deux fois** : par manque de fluide (charge réduite) **et** par présence d'un non-condensable qui dégrade l'échange et force la pression haute. C'est plus grave qu'une simple perte de charge, qui au moins ne pollue pas le condenseur.\n\n---\n\n**Résultat final.** Le fluide ne se consomme pas parce que le circuit est une boucle fermée : l'énergie le traverse, la matière y reste. Une fuite fait chuter la charge, la pression basse et la capacité ; une fuite en dépression laisse en plus entrer de l'air, **non-condensable** qui s'accumule au condenseur, fait monter la pression haute et dégrade encore le cycle.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 3,
+   "titre": "Comparer deux fluides hypothétiques sur trois critères",
+   "corrige": "**Rappel des données**\n\n| Critère | Fluide A | Fluide B |\n|---|---|---|\n| Pression de saturation à −10 °C | 2,4 bar abs | 4,6 bar abs |\n| Chaleur latente à −10 °C | 180 kJ/kg | 290 kJ/kg |\n| Température critique | 42 °C | 96 °C |\n\nApplications :\n- **(a)** chambre à −10 °C, condenseur à 35 °C ;\n- **(b)** pompe à chaleur, condenseur à 70 °C.\n\n---\n\n**1. Comparaison sur les trois critères**\n\n**(i) Pression de saturation à −10 °C**\n\n- A : 2,4 bar abs → environ 1,4 bar relatif ($2,4 - 1$) : **à peine au-dessus de l'atmosphère**.\n- B : 4,6 bar abs → environ 3,6 bar relatif : pression d'évaporation nettement **supérieure à 1 bar abs**, donc confortable pour éviter l'entrée d'air.\n\nLe chapitre demande une pression de saturation **modérément supérieure à la pression atmosphérique** à la température d'évaporation : B répond mieux ; A est limite (risque que des fuites aspirent de l'air si la pression relative devient nulle ou négative localement).\n\n**(ii) Chaleur latente à −10 °C**\n\n- A : $L_A = 180\\ \\mathrm{kJ/kg}$\n- B : $L_B = 290\\ \\mathrm{kJ/kg}$\n\nÀ chaleur déplacée $\\dot{Q}$ donnée, le débit massique est approximativement $\\dot{m} \\approx \\dot{Q}/L$ : B nécessite **moins de masse** pour le même transport d'énergie → compresseur et tuyauteries potentiellement moins sollicités en débit massique.\n\n**(iii) Température critique**\n\nIl faut une marge nette entre $T_c$ et la température de condensation $T_{\\text{cond}}$ :\n\n- **Application (a)**, $T_{\\text{cond}} = 35\\ \\mathrm{°C}$ :\n  - A : $T_c - T_{\\text{cond}} = 42 - 35 = 7\\ \\mathrm{K}$ seulement → très près du point critique ; la chaleur latente y est fortement réduite, le plateau de condensation tend à disparaître (changement de régime, comme le décrit le chapitre).\n  - B : $T_c - T_{\\text{cond}} = 96 - 35 = 61\\ \\mathrm{K}$ → **marge confortable**.\n- **Application (b)**, $T_{\\text{cond}} = 70\\ \\mathrm{°C}$ :\n  - A : $T_c = 42\\ \\mathrm{°C} < 70\\ \\mathrm{°C}$ → **impossible de condenser** à 70 °C : la condensation exige $T_{\\text{cond}} < T_c$.\n  - B : $T_c - T_{\\text{cond}} = 96 - 70 = 26\\ \\mathrm{K}$ → marge correcte.\n\n---\n\n**2. Choix pour chaque application**\n\n**(a) Chambre à −10 °C, condenseur à 35 °C : fluide B**\n\n- Pression d'évaporation plus élevée et clairement au-dessus de l'atmosphère → moins de risque d'entrée d'air.\n- Marge critique de 61 K vs 7 K pour A → condensation sous-critique ordinaire avec plateau de chaleur latente utile.\n- Latente plus élevée (290 vs 180 kJ/kg) → débit massique plus faible pour un même $\\dot{Q}$.\n\n**Réserve indispensable** : l'énoncé ne donne pas le **volume massique** de la vapeur à l'aspiration, ni la **capacité volumétrique**. Or c'est elle qui commande la taille du compresseur, pas la latente seule. On ne peut donc pas conclure sur le compresseur sans ces données — limite volontaire de l'exercice.\n\n**(b) Pompe à chaleur, condenseur à 70 °C : fluide B (A éliminé)**\n\n- A est **écarté d'emblée** : $T_c = 42\\ \\mathrm{°C} < 70\\ \\mathrm{°C}$, la condensation à 70 °C est thermodynamiquement impossible pour ce fluide.\n- B reste seul candidat ($T_c = 96\\ \\mathrm{°C}$, marge de 26 K), malgré une pression d'aspiration plus élevée qu'A à −10 °C.\n\n---\n\n**Résultat final.**\n- **(a) → fluide B**, sous réserve de vérifier la capacité volumétrique (donnée absente).\n- **(b) → fluide B** par défaut, A étant éliminé car $T_c < T_{\\text{cond}}$.\n\nOn retrouve la leçon du chapitre : il n'y a pas de « meilleur fluide » en absolu, c'est la **compatibilité entre les propriétés et les niveaux de température demandés** qui décide. Un vrai choix exige en plus le volume massique, la compatibilité huile–matériaux et les classes de sécurité : trois colonnes ne suffisent jamais.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2.4-1",
+     "valeur": "1.4",
+     "ok": true,
+     "calcule": "1.4"
+    },
+    {
+     "expression": "4.6-1",
+     "valeur": "3.6",
+     "ok": true,
+     "calcule": "3.6"
+    },
+    {
+     "expression": "42-35",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "96-35",
+     "valeur": "61",
+     "ok": true,
+     "calcule": "61"
+    }
+   ]
+  }
+ ]
+}

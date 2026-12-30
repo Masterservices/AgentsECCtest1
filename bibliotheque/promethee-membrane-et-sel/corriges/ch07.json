@@ -1,0 +1,69 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Courant limite dans un canal spacer-filled",
+   "corrige": "## Objectif de l'exercice\n\nCet exercice nous demande de déterminer le **courant limite** $i_{\\lim}$, c'est-à-dire la densité de courant maximale que l'on peut appliquer avant que la concentration en ions à la surface de la membrane ne s'effondre, provoquant la polarisation et la dissociation de l'eau. Nous travaillerons sur le cation $Na^+$ dans un canal diluat équipé d'un spacer.\n\n---\n\n## Étape 1 : Conversion de la concentration en unités cohérentes\n\nLa concentration massique est donnée en g/L, mais nous avons besoin de mol/m³ pour les calculs électrochimiques.\n\n**Donnée :** concentration massique = 2,0 g/L de NaCl\n\n**Masse molaire du NaCl :** $M_{NaCl} = 23,0 + 35,44 = 58,44$ g/mol\n\n**Conversion :**\n$$C_b = \\frac{2,0 \\text{ g/L}}{58,44 \\text{ g/mol}} = 0,0342 \\text{ mol/L}$$\n\nPour passer en mol/m³, on multiplie par 1000 (car 1 m³ = 1000 L) :\n$$C_b = 0,0342 \\times 1000 = 34,2 \\text{ mol/m}^3$$\n\n> **Pourquoi cette unité ?** La formule du courant limite utilise $F$ (Faraday) en C/mol, donc il faut des mol/m³ pour obtenir des A/m².\n\n---\n\n## Étape 2 : Diamètre hydraulique du canal\n\nPour un canal rectangulaire très large ($b \\gg g$), le diamètre hydraulique se simplifie :\n$$d_h \\simeq 2g$$\n\n**Application numérique :**\n$$d_h = 2 \\times 1,0 \\times 10^{-3} = 2,0 \\times 10^{-3} \\text{ m} = 2,0 \\text{ mm}$$\n\n> **À retenir :** Le spacer occupe une partie du volume, mais ici on nous donne directement l'épaisseur libre du canal $g$, donc on l'utilise directement.\n\n---\n\n## Étape 3 : Nombre de Reynolds\n\nLe nombre de Reynolds caractérise le régime d'écoulement (laminaire ou turbulent). Pour un écoulement en canal :\n$$Re = \\frac{\\rho \\, u \\, d_h}{\\mu}$$\n\n**Application numérique :**\n$$Re = \\frac{1000 \\times 0,050 \\times 2,0 \\times 10^{-3}}{1,0 \\times 10^{-3}} = \\frac{0,10}{1,0 \\times 10^{-3}} = 100$$\n\n**Interprétation :** $Re = 100$ indique un régime **laminaire** (transition vers la turbulence autour de $Re \\approx 2000$ en canal). C'est typique des stacks ED où les canaux sont minces et les vitesses modérées.\n\n---\n\n## Étape 4 : Nombre de Schmidt\n\nLe nombre de Schmidt compare la diffusivité de quantité de mouvement (viscosité cinématique) à la diffusivité massique :\n$$Sc = \\frac{\\mu}{\\rho \\, D}$$\n\n**Application numérique :**\n$$Sc = \\frac{1,0 \\times 10^{-3}}{1000 \\times 1,3 \\times 10^{-9}} = \\frac{1,0 \\times 10^{-3}}{1,3 \\times 10^{-6}} \\approx 769$$\n\n**Interprétation :** $Sc \\approx 769$ signifie que la diffusion de quantité de mouvement est beaucoup plus rapide que la diffusion des ions. La couche limite hydrodynamique est donc beaucoup plus épaisse que la couche limite de concentration.\n\n---\n\n## Étape 5 : Nombre de Sherwood et coefficient de transfert\n\nLa corrélation fournie pour un canal avec spacer est :\n$$Sh \\simeq 1,85 \\left( Re \\cdot Sc \\cdot \\frac{d_h}{L} \\right)^{1/3}$$\n\n**Calcul du groupe adimensionnel :**\n$$Re \\cdot Sc \\cdot \\frac{d_h}{L} = 100 \\times 769 \\times \\frac{2,0 \\times 10^{-3}}{0,40} = 100 \\times 769 \\times 5,0 \\times 10^{-3} = 384,5$$\n\n**Calcul de Sherwood :**\n$$Sh \\simeq 1,85 \\times (384,5)^{1/3} \\simeq 1,85 \\times 7,27 \\simeq 13,5$$\n\n**Coefficient de transfert de matière $k$ :**\n\nPar définition, $Sh = \\frac{k \\cdot d_h}{D}$, donc :\n$$k = \\frac{Sh \\cdot D}{d_h} = \\frac{13,5 \\times 1,3 \\times 10^{-9}}{2,0 \\times 10^{-3}} \\simeq 8,78 \\times 10^{-6} \\text{ m/s}$$\n\nOn arrondit à $k \\simeq 8,7 \\times 10^{-6}$ m/s.\n\n---\n\n## Étape 6 : Épaisseur de la couche limite effective\n\nLa couche limite de diffusion $\\delta$ est reliée à $k$ par :\n$$\\delta = \\frac{D}{k} = \\frac{1,3 \\times 10^{-9}}{8,7 \\times 10^{-6}} \\simeq 1,49 \\times 10^{-4} \\text{ m} \\approx 150 \\text{ µm}$$\n\n> **Ordre de grandeur :** 150 µm est une valeur typique pour un canal avec spacer en régime laminaire. Sans spacer, $\\delta$ serait plus épais et $i_{\\lim}$ plus faible.\n\n---\n\n## Étape 7 : Calcul du courant limite\n\nLa formule du courant limite pour un ion de charge $z$ est :\n$$i_{\\lim} = \\frac{z \\, F \\, D \\, C_b}{(T_i - t_i) \\, \\delta}$$\n\nOu, de manière équivalente avec $k$ :\n$$i_{\\lim} = \\frac{z \\, F \\, k \\, C_b}{T_i - t_i}$$\n\n**Pour le sodium $Na^+$ :**\n- $z = 1$ (ion monovalent)\n- $F = 96485$ C/mol\n- $k = 8,7 \\times 10^{-6}$ m/s\n- $C_b = 34,2$ mol/m³\n- $T_{Na^+} = 0,95$ (dans la CEM)\n- $t_{Na^+} = 0,39$ (dans la solution)\n\n**Application numérique :**\n$$i_{\\lim} = \\frac{1 \\times 96485 \\times 8,7 \\times 10^{-6} \\times 34,2}{0,95 - 0,39}$$\n\n**Numérateur :**\n$$96485 \\times 8,7 \\times 10^{-6} \\times 34,2 \\simeq 28,7 \\text{ A/m}^2$$\n\n**Dénominateur :**\n$$0,95 - 0,39 = 0,56$$\n\n**Résultat :**\n$$i_{\\lim} = \\frac{28,7}{0,56} \\simeq 51,3 \\text{ A/m}^2$$\n\nOn arrondit à : $$\\boxed{i_{\\lim} \\approx 52 \\text{ A/m}^2}$$\n\n---\n\n## Étape 8 : Densité de courant conseillée\n\nPour éviter la polarisation et la dissociation de l'eau, on exploite généralement à 50-70 % du courant limite. Ici, on demande 60 % :\n$$i_{conseillé} = 0,60 \\times 52 \\simeq 31 \\text{ A/m}^2$$\n\n$$\\boxed{i_{conseillé} \\approx 31 \\text{ A/m}^2}$$\n\n> **Cohérence :** Cette valeur est proche des 30 A/m² utilisés dans l'exercice 2, ce qui confirme l'ordre de grandeur réaliste.\n\n---\n\n## Points de vigilance et erreurs fréquentes\n\n1. **Oubli de conversion des unités :** Travailler en g/L au lieu de mol/m³ donne un résultat faux d'un facteur 1000.\n2. **Confusion entre $T_i$ et $t_i$ :** $T_i$ est le nombre de transport **dans la membrane**, $t_i$ dans la **solution**. L'écart $(T_i - t_i)$ mesure la sélectivité.\n3. **Mauvais diamètre hydraulique :** Pour un canal large, $d_h = 2g$, pas $4g$ ni $g$.\n4. **Interprétation physique :** Si $i > i_{\\lim}$, la concentration de surface tend vers zéro, la résistance explose, et l'eau se dissocie en $H^+$ et $OH^-$, ce qui dégrade le rendement et peut provoquer des précipitations.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2/58.44*1000",
+     "valeur": "34.2",
+     "ok": true,
+     "calcule": "34.2231"
+    },
+    {
+     "expression": "1000*0.05*0.002/0.001",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    },
+    {
+     "expression": "1.85*(100*(1e-3/(1000*1.3e-9))*0.002/0.4)^(1/3)",
+     "valeur": "13.5",
+     "ok": true,
+     "calcule": "13.4539"
+    },
+    {
+     "expression": "96485*8.7e-6*34.2/(0.95-0.39)",
+     "valeur": "51.3 (≈52)",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Énergie spécifique d'un stack ED",
+   "corrige": "## Objectif de l'exercice\n\nEstimer la consommation électrique totale (en kWh/m³ d'eau traitée) pour dessaler une eau saumâtre de 3,0 g/L à 0,5 g/L de NaCl par électrodialyse. Nous calculerons séparément l'énergie de séparation (liée au transfert des ions) et l'énergie de pompage.\n\n---\n\n## Étape 1 : Quantité de sel à retirer\n\n**Concentrations :**\n- Entrée : $C_{in} = 3,0$ g/L\n- Sortie : $C_{out} = 0,5$ g/L\n- Écart : $\\Delta C_{massique} = 3,0 - 0,5 = 2,5$ g/L\n\n**Conversion en mol/m³ :**\n$$\\Delta C = \\frac{2,5 \\text{ g/L}}{58,44 \\text{ g/mol}} = 0,0428 \\text{ mol/L} = 42,8 \\text{ mol/m}^3$$\n\nLe NaCl étant un sel monovalent ($Na^+$ et $Cl^-$), cela correspond à **42,8 équivalents par m³**.\n\n---\n\n## Étape 2 : Charge électrique nécessaire\n\nPour retirer $\\Delta C$ équivalents par m³, il faut fournir une charge $Q$ (en Coulombs par m³) donnée par la loi de Faraday, corrigée du rendement faradien $\\eta$ :\n$$Q = \\frac{\\Delta C \\cdot F}{\\eta}$$\n\n**Application numérique :**\n$$Q = \\frac{42,8 \\times 96485}{0,85} = \\frac{4,13 \\times 10^6}{0,85} \\approx 4,86 \\times 10^6 \\text{ C/m}^3$$\n\n> **Pourquoi diviser par $\\eta$ ?** Le rendement faradien $\\eta = 0,85$ signifie que seulement 85 % du courant sert effectivement à transférer les ions visés. Les 15 % restants sont perdus par fuites de co-ions, électro-osmose, ou dissociation de l'eau.\n\n---\n\n## Étape 3 : Tension par paire de cellules\n\nLa tension totale aux bornes d'une paire de membranes (une CEM + une AEM + les solutions adjacentes) comprend trois contributions :\n\n### 3.1 Tension ohmique\n\nLa résistance électrique d'une paire est donnée : $R_{paire} = 0,0065 \\, \\Omega \\cdot \\text{m}^2$. Avec une densité de courant $i = 30$ A/m² :\n$$U_{ohm} = i \\cdot R_{paire} = 30 \\times 0,0065 = 0,195 \\text{ V}$$\n\n### 3.2 Tension osmotique opposée (potentiel de membrane)\n\nLes membranes échangeuses d'ions créent un potentiel électrique dû aux gradients de concentration. Pour une paire CEM/AEM séparant un concentrat $C_c$ d'un diluat $C_d$, la tension osmotique est :\n$$\\Delta U_{osm} \\simeq \\frac{RT}{F} \\ln\\left(\\frac{C_c}{C_d}\\right)$$\n\nÀ 25 °C, $\\frac{RT}{F} \\approx 0,0257$ V.\n\n**Application numérique :**\n$$\\Delta U_{osm} \\simeq 0,0257 \\times \\ln\\left(\\frac{10}{0,5}\\right) = 0,0257 \\times \\ln(20) \\simeq 0,0257 \\times 2,996 \\simeq 0,077 \\text{ V}$$\n\n> **Interprétation :** Cette tension s'oppose au courant appliqué. Elle augmente quand l'écart de concentration entre concentrat et diluat est grand.\n\n### 3.3 Tension d'électrode rapportée\n\nLa tension totale aux électrodes est de 5 V pour 200 paires de cellules. Rapportée à une paire :\n$$U_{élec} = \\frac{5}{200} = 0,025 \\text{ V}$$\n\n### 3.4 Tension totale par paire\n\n$$U_{paire} = U_{ohm} + \\Delta U_{osm} + U_{élec} = 0,195 + 0,077 + 0,025 \\approx 0,297 \\text{ V}$$\n\nOn arrondit à : $$U_{paire} \\approx 0,30 \\text{ V}$$\n\n---\n\n## Étape 4 : Énergie de séparation\n\nL'énergie électrique nécessaire pour transférer les ions est :\n$$E_{sep} = Q \\cdot U_{paire}$$\n\n**Application numérique :**\n$$E_{sep} = 4,86 \\times 10^6 \\times 0,30 \\approx 1,46 \\times 10^6 \\text{ J/m}^3$$\n\n**Conversion en kWh/m³ :**\n$$E_{sep} = \\frac{1,46 \\times 10^6}{3,6 \\times 10^6} \\approx 0,405 \\text{ kWh/m}^3$$\n\nOn arrondit à : $$E_{sep} \\approx 0,40 \\text{ kWh/m}^3$$\n\n---\n\n## Étape 5 : Énergie totale avec pompage\n\nL'énoncé indique une consommation de 0,12 kWh/m³ pour le pompage et les auxiliaires (ventilation, instrumentation, etc.).\n\n$$E_{tot} = E_{sep} + E_{pompage} = 0,40 + 0,12 = 0,52 \\text{ kWh/m}^3$$\n\n$$\\boxed{E_{tot} \\approx 0,52 \\text{ kWh/m}^3}$$\n\n---\n\n## Discussion critique du résultat\n\n### Pourquoi ce chiffre est optimiste\n\nLe calcul donne une impression de précision, mais plusieurs facteurs réels dégradent la performance :\n\n1. **Rendement faradien variable :** $\\eta = 0,85$ est une valeur moyenne. En fin de dessalement, quand le diluat approche 0,5 g/L, la résistance augmente et $\\eta$ peut chuter vers 0,70-0,75. La dernière tranche coûte donc plus cher.\n\n2. **Pertes électriques annexes :** Le redresseur AC/DC a un rendement de 90-95 %. Les résistances de contact des barres de cuivre et des bornes ajoutent quelques pourcents.\n\n3. **Vieillissement des membranes :** Après plusieurs mois, la résistance des membranes augmente (colmatage, dégradation chimique), ce qui élève $U_{ohm}$.\n\n4. **Électro-osmose :** L'eau suit les ions à travers les membranes, diluant le concentrat et réduisant l'écart de concentration effectif.\n\n5. **Répartition non uniforme du courant :** Dans un stack de 200 paires, la densité de courant n'est pas parfaitement homogène. Les bords et les zones mal comprimées peuvent atteindre le courant limite localement avant la moyenne.\n\n### Ordre de grandeur réaliste\n\nUn dimensionnement prudent annonce plutôt **0,6 à 0,7 kWh/m³** en conditions réelles, avec une marge pour les nettoyages et la dégradation.\n\n---\n\n## Vérification par un calcul de dimensionnement\n\nPour un débit de 100 m³/h, la charge totale à fournir est :\n$$Q_{total} = 4,86 \\times 10^6 \\times \\frac{100}{3600} \\approx 1,35 \\times 10^5 \\text{ C/s} = 1,35 \\times 10^5 \\text{ A}$$\n\nAvec 200 paires en série électriquement, le courant traversant le stack est :\n$$I = \\frac{1,35 \\times 10^5}{200} \\approx 675 \\text{ A}$$\n\nPour une densité de courant de 30 A/m², la surface active par cellule est :\n$$A = \\frac{675}{30} \\approx 22,5 \\text{ m}^2$$\n\n> **Conclusion :** Un stack ED est une affaire de **surface membranaire**, de **courant maîtrisé** et d'**hydraulique régulière**, bien plus que de haute pression comme en osmose inverse.\n\n---\n\n## Points clés à retenir\n\n- L'énergie ED est proportionnelle à la **quantité de sel retirée**, pas à la pression osmotique.\n- La tension osmotique $\\Delta U_{osm}$ s'oppose au courant et croît avec le ratio $C_c/C_d$.\n- Le rendement faradien $\\eta$ est le paramètre le plus sensible : il chute en fin de dessalement.\n- L'énergie de pompage (0,12 kWh/m³ ici) est modeste comparée à l'osmose inverse, car les pressions sont faibles.\n- Un stack ED se dimensionne en surface active et en nombre de paires, pas en pression.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2.5/58.44*1000",
+     "valeur": "42.8",
+     "ok": true,
+     "calcule": "42.7789"
+    },
+    {
+     "expression": "42.8*96485/0.85",
+     "valeur": "4.86e6",
+     "ok": true,
+     "calcule": "4.8583e+06"
+    },
+    {
+     "expression": "0.0257*ln(10/0.5)",
+     "valeur": "0.077",
+     "ok": true,
+     "calcule": "0.0769903"
+    },
+    {
+     "expression": "4.86e6*0.30/3.6e6+0.12",
+     "valeur": "0.52",
+     "ok": true,
+     "calcule": "0.525"
+    }
+   ]
+  }
+ ]
+}

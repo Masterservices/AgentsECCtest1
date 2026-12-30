@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Caractéristique couple-vitesse d’un moteur CC sous tension fixe",
+   "corrige": "## Corrigé détaillé\n\n**1. Courant en régime établi en fonction de la vitesse**\n\nEn régime établi, les grandeurs ne varient plus, donc la dérivée du courant est nulle ($\\dot i = 0$). L'équation électrique du moteur $u = Ri + L\\dot i + k_e\\omega$ se simplifie en :\n$$U = Ri + k_e\\omega$$\nEn isolant le courant $i$, on obtient :\n$$i(\\omega) = \\frac{U - k_e\\omega}{R}$$\n*Application numérique :* $i(\\omega) = \\frac{24 - 0,05\\omega}{1,2} = 20 - 0,04167\\omega$ (en ampères, pour $\\omega$ en rad/s).\n\n**2. Couple électromagnétique et couple utile**\n\nLe couple électromagnétique produit par le moteur est donné par $\\tau_m = k_t i$. En remplaçant $i$ par l'expression précédente :\n$$\\tau_m(\\omega) = k_t \\left( \\frac{U - k_e\\omega}{R} \\right) = \\frac{k_t U}{R} - \\frac{k_t k_e}{R}\\omega$$\n*Application numérique :* $\\tau_m(\\omega) = \\frac{0,05 \\times 24}{1,2} - \\frac{0,05 \\times 0,05}{1,2}\\omega = 1 - 0,002083\\omega$ (en N·m).\n\nLe couple utile disponible sur l'arbre doit retrancher le couple de frottement visqueux $b\\omega$ :\n$$\\tau_{\\text{utile}}(\\omega) = \\tau_m(\\omega) - b\\omega = \\frac{k_t U}{R} - \\left(\\frac{k_t k_e}{R} + b\\right)\\omega$$\n*Application numérique :* $\\tau_{\\text{utile}}(\\omega) = 1 - 0,002083\\omega - 0,002\\omega = 1 - 0,004083\\omega$ (en N·m).\n\n**3. Droite couple-vitesse, couple de calage et vitesse à vide**\n\nLa caractéristique est une droite décroissante de la forme $\\tau_{\\text{utile}} = A - B\\omega$.\n- **Couple de calage** (à l'arrêt, $\\omega = 0$) : \n$$\\tau_c = 1 - 0 = 1 \\text{ N·m}$$\n- **Vitesse à vide** (le moteur ne fournit aucun couple utile, $\\tau_{\\text{utile}} = 0$) :\n$$0 = 1 - 0,004083\\omega_0 \\implies \\omega_0 = \\frac{1}{0,004083} \\approx 244,9 \\text{ rad/s}$$\nPour convertir en tours par minute (tr/min), on multiplie par $\\frac{60}{2\\pi}$ :\n$$N_0 = 244,9 \\times \\frac{60}{2\\pi} \\approx 2340 \\text{ tr/min}$$\n\n**4. Cas sans frottement visqueux ($b = 0$)**\n\nSi l'on néglige $b$, le couple utile se confond avec le couple électromagnétique :\n$$\\tau_{\\text{utile}}(\\omega) = \\tau_m(\\omega) = 1 - 0,002083\\omega$$\nLe couple de calage reste inchangé à **1 N·m** (car à $\\omega=0$, le frottement est nul de toute façon).\nLa vitesse à vide devient :\n$$\\omega_0' = \\frac{1}{0,002083} = 480 \\text{ rad/s}$$\nSoit environ **4 584 tr/min**. Le frottement visqueux réduit donc fortement la vitesse à vide théorique.\n\n**5. Effet de la limitation de courant du variateur**\n\nLe variateur limite le courant à $I_{\\max} = 8 \\text{ A}$. Le couple électromagnétique maximal possible est donc :\n$$\\tau_{m,\\max} = k_t I_{\\max} = 0,05 \\times 8 = 0,4 \\text{ N·m}$$\nSur la caractéristique couple-vitesse, cela se traduit par un **écrêtement horizontal** (un plateau) à $0,4 \\text{ N·m}$ pour les basses vitesses. Le couple utile maximal dans cette zone écrêtée est $\\tau_{\\text{utile}} = 0,4 - 0,002\\omega$. \nLe moteur ne peut plus fournir son couple de calage théorique de 1 N·m : la limitation électronique protège le variateur et le moteur, mais restreint la capacité d'accélération et le couple maximal disponible au démarrage.",
+   "valide": true,
+   "erreurs": "Aucune erreur détectée. Les calculs sont exacts, le raisonnement est cohérent avec le modèle du chapitre 18.1, et la pédagogie est très claire, notamment sur l'interprétation physique de la limitation de courant.",
+   "controles": [
+    {
+     "expression": "24/1.2",
+     "valeur": "20",
+     "ok": true,
+     "calcule": "20"
+    },
+    {
+     "expression": "0.05*24/1.2",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "1/0.004083",
+     "valeur": "244.9",
+     "ok": true,
+     "calcule": "244.918"
+    },
+    {
+     "expression": "0.05*8",
+     "valeur": "0.4",
+     "ok": true,
+     "calcule": "0.4"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Temps de réponse électrique et mécanique d’un petit servomoteur",
+   "corrige": "## Corrigé détaillé\n\n**1. Constante de temps électrique**\n\nLa constante de temps électrique $\\tau_e$ caractérise la rapidité avec laquelle le courant s'établit dans la bobine. Elle est définie par :\n$$\\tau_e = \\frac{L}{R}$$\n*Application numérique :* Avec $L = 1,2 \\text{ mH} = 1,2 \\times 10^{-3} \\text{ H}$ et $R = 6 \\ \\Omega$ :\n$$\\tau_e = \\frac{1,2 \\times 10^{-3}}{6} = 0,2 \\times 10^{-3} \\text{ s} = 0,2 \\text{ ms}$$\n\n**2. Constante de temps mécanique approchée**\n\nLa constante de temps mécanique $\\tau_m$ caractérise la rapidité de la réponse en vitesse. Son expression approchée (en négligeant l'inductance devant la dynamique mécanique) est :\n$$\\tau_m \\approx \\frac{JR}{k_t k_e + bR}$$\nCalculons d'abord le dénominateur :\n- $k_t k_e = 0,02 \\times 0,02 = 0,0004 \\text{ (N·m/A)·(V/(rad/s))}$\n- $bR = (3 \\times 10^{-6}) \\times 6 = 18 \\times 10^{-6} = 0,000018 \\text{ N·m·s/rad·}\\Omega$\n- Dénominateur = $0,0004 + 0,000018 = 0,000418$\n\nCalculons le numérateur :\n- $JR = (8 \\times 10^{-6}) \\times 6 = 48 \\times 10^{-6} \\text{ kg·m}^2\\cdot\\Omega$\n\n*Application numérique :*\n$$\\tau_m = \\frac{48 \\times 10^{-6}}{0,000418} \\approx 0,1148 \\text{ s} \\approx 115 \\text{ ms}$$\n\n**3. Comparaison et structure de commande**\n\nLe rapport entre les deux constantes de temps est :\n$$\\frac{\\tau_m}{\\tau_e} = \\frac{115 \\text{ ms}}{0,2 \\text{ ms}} = 575$$\n**Conclusion :** La dynamique électrique est près de 600 fois plus rapide que la dynamique mécanique. Cette séparation claire des échelles de temps justifie l'utilisation d'une **commande en cascade** : on peut concevoir une boucle de courant interne très rapide (qui rend le moteur équivalent à une source de couple idéale) et une boucle de vitesse externe plus lente, sans que les deux dynamiques ne se perturbent mutuellement.\n\n**4. Couple de calage et vitesse à vide**\n\n- **Couple de calage** ($\\omega = 0$) : Le courant est limité uniquement par la résistance $R$.\n$$\\tau_c = k_t \\frac{U}{R} = 0,02 \\times \\frac{12}{6} = 0,04 \\text{ N·m}$$\n- **Vitesse à vide** ($\\tau_{\\text{utile}} = 0$) : En utilisant la formule exacte incluant $b$ :\n$$\\omega_0 = \\frac{k_t U}{k_t k_e + bR} = \\frac{0,02 \\times 12}{0,000418} = \\frac{0,24}{0,000418} \\approx 574 \\text{ rad/s}$$\n*(Note : Si on avait négligé $b$, on aurait trouvé $\\omega_0 \\approx U/k_e = 12/0,02 = 600 \\text{ rad/s}$. Le frottement, bien que faible, fait chuter la vitesse à vide de près de 5 %.)*\n\n**5. Inertie ramenée avec réducteur**\n\nL'inertie totale vue par le moteur (inertie équivalente) est la somme de l'inertie du rotor et de l'inertie de la charge divisée par le carré du rapport de réduction $n$ :\n$$J_{\\text{équivalent}} = J_m + \\frac{J_{\\text{charge}}}{n^2}$$\n*Application numérique :* Avec $n = 50$ et $J_{\\text{charge}} = 2 \\times 10^{-4} \\text{ kg·m}^2$ :\n$$J_{\\text{équivalent}} = 8 \\times 10^{-6} + \\frac{2 \\times 10^{-4}}{50^2} = 8 \\times 10^{-6} + \\frac{2 \\times 10^{-4}}{2500} = 8 \\times 10^{-6} + 0,08 \\times 10^{-6} = 8,08 \\times 10^{-6} \\text{ kg·m}^2$$\n**Conclusion :** L'inertie de la charge ramenée au moteur est de $0,08 \\times 10^{-6} \\text{ kg·m}^2$, ce qui ne représente qu'une augmentation de **1 %** par rapport à l'inertie propre du rotor. La charge ne modifie donc pas fortement $\\tau_m$ dans ce cas précis. Le réducteur a parfaitement joué son rôle d'adaptation d'inertie.",
+   "valide": true,
+   "erreurs": "Aucune erreur détectée. Les constantes de temps sont correctement calculées, l'analyse de la séparation des échelles de temps justifie parfaitement la cascade de commande évoquée dans le chapitre, et le calcul d'inertie ramenée est exact.",
+   "controles": [
+    {
+     "expression": "1.2e-3/6",
+     "valeur": "0.0002",
+     "ok": true,
+     "calcule": "0.0002"
+    },
+    {
+     "expression": "48e-6/0.000418",
+     "valeur": "0.1148",
+     "ok": true,
+     "calcule": "0.114833"
+    },
+    {
+     "expression": "0.24/0.000418",
+     "valeur": "574.16",
+     "ok": true,
+     "calcule": "574.163"
+    },
+    {
+     "expression": "8e-6+2e-4/2500",
+     "valeur": "8.08e-6",
+     "ok": true,
+     "calcule": "8.08e-06"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Dimensionnement d’un moteur pas-à-pas pour un positionnement discret",
+   "corrige": "## Corrigé détaillé\n\n**1. Résolution en pas entiers et apport du micro-pas**\n\nUn moteur de $1,8^\\circ$ effectue $360 / 1,8 = 200$ pas par tour. Avec une vis de pas $p = 5 \\text{ mm}$, le déplacement par pas entier est :\n$$\\Delta x_{\\text{pas}} = \\frac{p}{200} = \\frac{5 \\text{ mm}}{200} = 0,025 \\text{ mm} = 25 \\ \\mu\\text{m}$$\nLa résolution visée ($25 \\ \\mu\\text{m}$) est donc **tout juste atteinte** en pas entiers.\n\nAvec un micro-pas 1/8, chaque pas est divisé en 8 incréments. La résolution de commande devient :\n$$\\Delta x_{\\mu\\text{pas}} = \\frac{25}{8} = 3,125 \\ \\mu\\text{m}$$\n*Attention :* Cette valeur est une résolution de commande (le nombre de positions cibles envoyées au driver). La précision réelle de positionnement dépendra du cogging, des jeux mécaniques de la vis et des erreurs de courant. Le micro-pas n'est pas une garantie de précision absolue, mais il améliore grandement la douceur du mouvement.\n\n**2. Estimation du couple moteur nécessaire**\n\nPour un profil de vitesse triangulaire (accélération constante sur la première moitié du temps, décélération sur la seconde), la distance parcourue est $s = \\frac{1}{2} a (T/2)^2 \\times 2 = \\frac{a T^2}{4}$. L'accélération requise est donc :\n$$a = \\frac{4s}{T^2} = \\frac{4 \\times 0,04}{2^2} = 0,04 \\text{ m/s}^2$$\nLa force d'inertie nécessaire pour accélérer la masse $m$ est :\n$$F_i = m a = 0,8 \\times 0,04 = 0,032 \\text{ N}$$\nLa force totale à vaincre (frottement + inertie) est :\n$$F_{\\text{tot}} = F_f + F_i = 12 + 0,032 = 12,032 \\text{ N}$$\n*(On constate que l'inertie est totalement négligeable devant le frottement sec dans cette application lente).*\n\nLe couple moteur requis pour entraîner la vis, en tenant compte de son rendement $\\eta$, est :\n$$\\tau_{\\text{req}} = \\frac{F_{\\text{tot}} \\cdot p}{2\\pi \\eta} = \\frac{12,032 \\times 0,005}{2\\pi \\times 0,8} \\approx 0,012 \\text{ N·m}$$\nEn appliqu le facteur de sécurité de 2 demandé :\n$$\\tau_{\\text{design}} = 2 \\times 0,012 = 0,024 \\text{ N·m}$$\n\n**3. Comparaison avec les couples du moteur et vérifications**\n\nLe couple requis ($0,024 \\text{ N·m}$) est très inférieur au couple de maintien annoncé ($0,45 \\text{ N·m}$). \nCependant, **le couple de maintien est mesuré à l'arrêt ($\\omega = 0$)**. Or, le moteur doit tourner à une vitesse non nulle. À cause de l'inductance des bobines qui empêche le courant de s'établir rapidement et de la force contre-électromotrice, le couple disponible (couple de sortie ou *pull-out*) chute drastiquement avec la vitesse.\n**Ce qu'il faut vérifier :** Il est impératif de consulter la courbe de *pull-out* du constructeur pour l'alimentation sous $24 \\text{ V}$ et s'assurer que le couple disponible à la vitesse maximale de fonctionnement (calculée à la question suivante) reste supérieur à $0,024 \\text{ N·m}$. Il faudra également prévoir une rampe d'accélération pour ne pas dépasser le couple d'appel (*pull-in*) au démarrage.\n\n**4. Vitesse maximale et fréquence de pas**\n\nDans un profil triangulaire, la vitesse maximale est atteinte à mi-parcours ($t = T/2$) :\n$$v_{\\max} = a \\times \\frac{T}{2} = 0,04 \\times 1 = 0,04 \\text{ m/s}$$\nLa vitesse de rotation maximale de la vis (et donc du moteur en entraînement direct) est :\n$$N_{\\max} = \\frac{v_{\\max}}{p} = \\frac{0,04 \\text{ m/s}}{0,005 \\text{ m/tr}} = 8 \\text{ tr/s}$$\nConversion en tours par minute : $8 \\times 60 = \\mathbf{480 \\text{ tr/min}}$.\n\nFréquence d'excitation correspondante :\n- En pas entiers : $f_{\\text{pas}} = 8 \\text{ tr/s} \\times 200 \\text{ pas/tr} = 1600 \\text{ pas/s}$ (soit **1,6 kHz**).\n- En micro-pas 1/8 : $f_{\\mu\\text{pas}} = 1600 \\times 8 = 12800 \\text{ pas/s}$ (soit **12,8 kHz**).\n\n**5. Le micro-pas supprime-t-il le risque de perte de pas ?**\n\n**Non.** Le micro-pas permet de lisser le courant, ce qui réduit les vibrations, le bruit et l'excitation des résonances mécaniques (fréquence naturelle du rotor). Il améliore donc la probabilité de ne pas décrocher en rendant le mouvement plus fluide. \nCependant, si un obstacle imprévu bloque la platine, ou si le couple résistant dépasse le couple magnétique disponible, le rotor sautera des micro-pas exactement comme il sauterait des pas entiers. En boucle ouverte, le driver envoie les impulsions sans vérifier la position réelle : **l'erreur n'est ni détectée ni signalée**. Seule l'ajout d'un capteur de position (encodeur) et la fermeture de la boucle (architecture « servo pas-à-pas ») permettent de garantir l'absence de perte de pas et de corriger l'erreur le cas échéant.",
+   "valide": true,
+   "erreurs": "Aucune erreur détectée. Le dimensionnement est rigoureux, la distinction entre résolution de commande et précision réelle est pédagogiquement excellente et fidèle au chapitre 18.3. Le calcul du couple et des fréquences de pas est exact.",
+   "controles": [
+    {
+     "expression": "5/200",
+     "valeur": "0.025",
+     "ok": true,
+     "calcule": "0.025"
+    },
+    {
+     "expression": "4*0.04/4",
+     "valeur": "0.04",
+     "ok": true,
+     "calcule": "0.04"
+    },
+    {
+     "expression": "12.032*0.005/(2*pi*0.8)",
+     "valeur": "0.01196",
+     "ok": true,
+     "calcule": "0.0119685"
+    },
+    {
+     "expression": "0.04/0.005*60",
+     "valeur": "480",
+     "ok": true,
+     "calcule": "480"
+    }
+   ]
+  }
+ ]
+}

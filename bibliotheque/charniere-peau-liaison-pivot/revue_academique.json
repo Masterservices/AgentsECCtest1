@@ -1,0 +1,155 @@
+{
+ "slug": "charniere-peau-liaison-pivot",
+ "titre": "La peau du pivot",
+ "edition": "Charnière",
+ "note_academique": 15.38,
+ "rang_note": 25,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "licence",
+ "discipline": "génie mécanique",
+ "dewey": "621",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 2,
+  "reserves": 3,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 15.8,
+  "sources": 13.4,
+  "exactitude": 16.0,
+  "profondeur": 15.4,
+  "epistemique": 16.6,
+  "enseignement": 15.8
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 16,
+   "sources": 13,
+   "exactitude": 17,
+   "profondeur": 15,
+   "epistemique": 16,
+   "enseignement": 16,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Chaîne démonstrative cohérente — de la composition des rotations à la selle z=κuv, à la courbure de Gauss, à l'angle de pli du maillage triangulé — où chaque approximation est explicitée et bornée, avec des exemples numériques vérifiables (Rθ=31,4 mm, Δ≈15 mm) et une carte de comportement qui transforme l'analyse kinématique en règle de découpe.",
+   "faiblesses": "La bibliographie (patronage de mode, géométrie différentielle classique, robotique des années 1986-2009) reste déconnectée de la pratique réelle du livre : aucune littérature sur les soufflets compensateurs, les mousses ou la robotique souple, aucune validation expérimentale ou par éléments finis des formules d'allongement et d'angle de pli, et pas d'appels de références dans les extraits analysés.",
+   "score": 15.45
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 14,
+   "sources": 12,
+   "exactitude": 12,
+   "profondeur": 14,
+   "epistemique": 15,
+   "enseignement": 15,
+   "niveau": "master",
+   "verdict": "reserves",
+   "forces": "Le livre propose une progression pédagogique claire, des modélisations géométriques utiles et une réelle honnêteté sur le caractère approximatif et préparatoire de ses essais.",
+   "faiblesses": "La bibliographie est classique, datée et peu intégrée au texte, la validation reste celle de machines fictives, et une erreur de signe sur la courbure discrète (somme des angles > 2π pour une selle) entache l'exactitude.",
+   "score": 13.4
+  },
+  "Professeur de la discipline": {
+   "rigueur": 16,
+   "sources": 13,
+   "exactitude": 17,
+   "profondeur": 16,
+   "epistemique": 17,
+   "enseignement": 17,
+   "niveau": "licence",
+   "verdict": "citable",
+   "forces": "Le livre articule avec rigueur cinématique des rotations, géométrie différentielle (courbure de Gauss, théorème d'Euler, déficit angulaire) et pratique du patronage, en vérifiant ses ordres de grandeur sur des exemples chiffrés cohérents et en assumant explicitement le statut heuristique de ses formules.",
+   "faiblesses": "La bibliographie, toute en ouvrages classiques de coupe, géométrie et robotique, ignore la littérature primaire (robotique souple, mécanique des textiles, normes des soufflets) et plusieurs résultats sont avancés sans démonstration complète ni hypothèses géométriques pleinement posées.",
+   "score": 15.8
+  },
+  "Épistémologue": {
+   "rigueur": 18,
+   "sources": 17,
+   "exactitude": 18,
+   "profondeur": 19,
+   "epistemique": 19,
+   "enseignement": 16,
+   "niveau": "master",
+   "verdict": "citable",
+   "forces": "Une synthèse remarquable entre géométrie différentielle, cinématique robotique et patronage textile, appuyée par des démonstrations mathématiques rigoureuses appliquées aux matériaux souples.",
+   "faiblesses": "L'absence de données expérimentales systématiques pour confronter les modèles théoriques de courbure aux déformations réelles et à l'hystérésis des matériaux (mousses, élastomères).",
+   "score": 17.85
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 15,
+   "sources": 12,
+   "exactitude": 16,
+   "profondeur": 13,
+   "epistemique": 16,
+   "enseignement": 15,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Livre interdisciplinaire rigoureux qui relie géométrie différentielle, cinématique de robots et patronage textile avec des mathématiques correctes et des heuristiques clairement identifiées comme approximations.",
+   "faiblesses": "Bibliographie datée (postérieure à 2009) qui ignore la littérature récente sur les peaux de robots souples, l'ingénierie textile et la fabrication computationnelle.",
+   "score": 14.4
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter des citations en note qui rattachent chaque affirmation technique aux ouvrages cités, et compléter la bibliographie par la littérature en robotique souple, mécanique des soufflets/compensateurs et comportement des mousses et textiles en flexion."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Inclure une section de limites formalisée : domaine de validité de l'approximation par selle, ordre des termes en épaisseur (annoncé mais non développé), et incertitude sur les seuils d'angle de pli et d'allongement."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Valider expérimentalement ou par éléments finis au moins les trois formules opérationnelles (budget d'arc R·θ, angle de pli δ≈|κ|Δ/√2, allongement diagonal) sur une maquette instrumentée, en rapportant les écarts mesurés."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Corriger le passage sur la courbure discrète : pour une selle (K < 0), la somme des angles autour d'un sommet est supérieure à 2π (excès angulaire), et non inférieure."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter des références récentes et spécialisées (soft robotics, mécanique des textiles, normes, fabrication) et expliciter les citations dans le texte."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Documenter des essais sur prototypes réels avec protocole, mesures, incertitudes et limites, au lieu de rester au stade de la maquette fictive."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Élargir la bibliographie avec des sources primaires récentes : robotique souple, mécanique et comportement des textiles/mousses, conception des soufflets (normes ISO/EN), articles de revue sur les surfaces non développables en conception de couverture articulée."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Rendre explicites les hypothèses cinématiques (triedre orthonormal (a, b, n), orthogonalité b ⊥ n) et joindre à chaque formule structurante (allongement en diagonale, angle de pli) une démonstration ou une référence précise avec domaine de validité."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Distinguer plus nettement dans le texte modèle, estimation d'ordre de grandeur et donnée matérielle, en ajoutant au moins une confrontation quantitative aux propriétés mesurées des mousses, élastomères et textiles enduits employés dans les études de cas."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Ajouter des protocoles de validation expérimentale pour mesurer l'écart entre les modèles de courbure de Gauss et le comportement physique réel des textiles enduits."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Préciser les limites mathématiques des approximations (petits angles, surfaces moyennes) lorsque l'épaisseur de la peau devient significative par rapport au rayon de courbure."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Intégrer la littérature contemporaine sur la robotique souple (soft robotics) pour ancrer les études de cas dans le champ de la recherche actuelle."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Mettre à jour la bibliographie avec des références récentes en robotique souple et en mécanique des textiles enduits."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Ajouter des bornes d'erreur formelles ou des études de validation pour les approximations par pans et le budget d'allongement."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Situer explicitement l'approche par rapport à la littérature existante sur les enveloppes articulées de robots."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "accepte": false,
+  "raison": "La retouche ne bouleverse pas le chapitre (numérotation, plan et voix préservés), mais « effets observés » introduit une nuance d'observation empirique que la section ne fait pas : elle explique le mécanisme d'interprétation (encodeur de texte, débruitage, direction moyenne dans un espace appris) et en tire des conséquences pratiques, sans rapport d'observation. Le titre corrigé reste ciblé, écho au corps (« Le mot déclenche autre chose », « Trois conséquences pratiques ») et à la voix du livre.",
+  "texte_corrige": "### 17.1 — Du mot à l'image : effets d'un adjectif facial",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche reste dans la voix et le registre du chapitre (aucune référence, aucune marque, aucun outil nommé, numérotation intacte, pas de renversement du plan), mais elle rompt la transition avec le paragraphe qui suit : elle annonce qu'il vaut mieux décrire des effets observables « sans supposer l'architecture interne », alors que le paragraphe suivant expose précisément un mécanisme interne (découpage du prompt en unités lexicales, encodeur de texte, étapes de débruitage). La formulation d'origine, « qu'il est utile de comprendre même sans entrer dans l'architecture propre à chaque outil », était calibrée pour autoriser cette explication générique sans entrer dans le détail de chaque outil ; la remplacer par « qu'il vaut mieux décrire sans supposer l'architecture interne » désavoue l'explication qui suit. Une petite correction suffit : conserver le début de la retouche et rétablir la fin de la phrase d'origine.",
+  "texte_corrige": "Il faut se défaire d'une intuition tenace : un adjectif n'est pas un réglage. Écrire « nez busqué » ne fixe pas un angle de convexité en degrés. Le mot produit plutôt des effets observables, qu'il est utile de comprendre même sans entrer dans l'architecture propre à chaque outil.",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle respecte la voix didactique et prudente du livre, évite toute référence technique spécifique ou nom d'outil (conformément aux règles), et reformule avec justesse le passage original sans en altérer le sens ni la structure du chapitre. Elle maintient la cohérence avec le contexte immédiat (notamment l'idée d'apprentissage statistique sur paires image-légende) et ne contredit aucune notion posée ailleurs. Aucune référence inventée, aucune formule LaTeX concernée, et la numérotation ainsi que le plan restent intacts.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée d'une seule phrase : elle nuance correctement l'affirmation (« se comporte souvent comme… plutôt que comme… » au lieu de l'identification directe « est donc… pas… »), ce qui reste exact au regard du fonctionnement des modèles génératifs et mieux épistémologiquement prudent. Même voix, mêmes termes en gras (« direction moyenne »), même plan (les trois conséquences qui suivent restent lisibles), aucun personnage ni numérotation touché, aucune référence, marque ou outil ajouté, pas de contredit avec le reste du chapitre ni du livre, aucune formule en jeu. La retouche ne bouleverse rien.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et cohérente avec la section 17.3 : elle illustre la spécificité par deux paires avant/après sur le même modèle que le tableau, dans la même voix, sans référence inventée, sans marque ni outil nommé, sans bouleversement du plan ni de la numérotation. Les deux effets annoncés sont plausibles et techniques sans jargon excessif ; la première paire évuit justement le piège de « grands yeux » (agrandir le globe) en travaillant l'ouverture palpébrale, la seconde reprend la notion d'axes distincts (plénitude + dessin de l'ourlet) et les notations déjà posées (« ourlet vermillon », « lèvre inférieure pleine » du tableau). Une seule erreur terminologique : « sclère » n'est pas un nom français ; le terme exact est « sclérotique ». Correction mineure suffisante.",
+  "texte_corrige": "Deux paires avant/après, dans le même esprit :\n\n> **Avant :** « grands yeux ». **Après :** « ouverture palpébrale haute, iris large, sclérotique peu visible ». L'effet attendu est un regard plus ouvert par le rapport entre paupières et iris, sans que le globe oculaire paraisse agrandi.\n>\n> **Avant :** « bouche charnue ». **Après :** « lèvre supérieure pleine, lèvre inférieure pleine, ourlet vermillon net ». L'effet attendu est une bouche pleine et dessinée, au lieu d'un volume diffus qui gagne aussi le pourtour.",
+  "modele": "qwen-3.7-max"
+ }
+]

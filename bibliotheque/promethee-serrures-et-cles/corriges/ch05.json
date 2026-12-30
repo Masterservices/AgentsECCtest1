@@ -1,0 +1,95 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Répétition dans un mode déterministe",
+   "corrige": "## Exercice 1 — Répétition dans un mode déterministe\n\n### 1. Chiffrement ECB du message\n\nLe message est composé de trois blocs de 128 bits : $m = m_1 \\parallel m_1 \\parallel m_2$. Les deux premiers blocs sont identiques (tous deux notés $m_1$), le troisième est noté $m_2$.\n\nEn mode ECB, chaque bloc est chiffré indépendamment selon la formule $c_i = E_k(m_i)$. On applique donc :\n\n$$c_1 = E_k(m_1)$$\n$$c_2 = E_k(m_1)$$\n$$c_3 = E_k(m_2)$$\n\nLe chiffré complet est :\n\n$$\\boxed{c = E_k(m_1) \\parallel E_k(m_1) \\parallel E_k(m_2)}$$\n\nPuisque $E_k$ est une fonction déterministe (pour une clé $k$ fixée, la même entrée produit toujours la même sortie), on a $c_1 = c_2$.\n\n### 2. Ce que l'adversaire déduit\n\nUn adversaire qui observe $c = c_1 \\parallel c_2 \\parallel c_3$ sans connaître $k$ constate que **$c_1 = c_2$**. Il en déduit :\n\n- Les deux premiers blocs du message clair sont identiques entre eux.\n- Leur position dans le message est connue (blocs 1 et 2).\n- Le troisième bloc $c_3$ peut être égal ou différent de $c_1$, selon que $m_2 = m_1$ ou $m_2 \\neq m_1$. L'énoncé ne précise pas la valeur de $m_2$, donc l'adversaire ne peut rien conclure de plus sur ce point.\n\n**Ce que l'adversaire apprend** : une information structurelle sur le clair — la répétition des deux premiers blocs — fuite par le chiffré. C'est précisément le défaut du mode ECB : un mode déterministe fuit l'égalité par construction.\n\n### 3. Chiffrement CBC avec IV aléatoire\n\nEn mode CBC, le chiffrement enchaîne les blocs selon la formule $c_i = E_k(m_i \\oplus c_{i-1})$ avec $c_0 = \\mathrm{IV}$. Appliquons au message $m = m_1 \\parallel m_1 \\parallel m_2$ :\n\n**Bloc 1 :**\n$$c_1 = E_k(m_1 \\oplus \\mathrm{IV})$$\n\n**Bloc 2 :**\n$$c_2 = E_k(m_1 \\oplus c_1)$$\n\n**Bloc 3 :**\n$$c_3 = E_k(m_2 \\oplus c_2)$$\n\nComparons maintenant $c_1$ et $c_2$. Ils seraient égaux si et seulement si leurs entrées dans $E_k$ étaient égales (car $E_k$ est une permutation, donc injective) :\n\n$$c_1 = c_2 \\iff m_1 \\oplus \\mathrm{IV} = m_1 \\oplus c_1$$\n\nEn appliquant un ou-exclusif avec $m_1$ des deux côtés :\n\n$$c_1 = c_2 \\iff \\mathrm{IV} = c_1$$\n\nOr, $\\mathrm{IV}$ est tiré aléatoirement sur 128 bits, et $c_1 = E_k(m_1 \\oplus \\mathrm{IV})$ est la sortie de la permutation $E_k$. La probabilité que $\\mathrm{IV} = c_1$ est :\n\n$$\\Pr[\\mathrm{IV} = c_1] = 2^{-128} \\approx 3 \\times 10^{-39}$$\n\nCette probabilité est **négligeable** : l'adversaire qui observe $c_1 \\neq c_2$ ne peut donc **pas** en déduire que les deux premiers blocs clairs sont identiques. L'égalité est masquée.\n\n### 4. Pourquoi la révélation n'est pas absolue\n\nL'égalité $c_1 = c_2$ reste **logiquement possible** si $\\mathrm{IV} = c_1$, même si cet événement est extraordinairement improbable. Autrement dit :\n\n- Le mode CBC ne **garantit pas** que $c_1 \\neq c_2$ dans tous les cas.\n- Il rend cette égalité si improbable qu'un adversaire rationnel ne peut pas s'en servir pour déduire l'égalité des clairs.\n\nC'est la distinction entre **impossibilité logique** (l'égalité pourrait se produire) et **impossibilité pratique** (elle ne se produira jamais en pratique sur 128 bits). La sécurité sémantique exige que l'adversaire ne puisse pas distinguer le chiffré d'un tirage aléatoire avec un avantage non négligeable ; ici, son avantage est borné par $2^{-128}$, ce qui est négligeable.\n\n### 5. Synthèse\n\n| Mode | Égalité visible ? | Raison |\n|------|-------------------|--------|\n| ECB | Oui, toujours | $c_i = E_k(m_i)$, déterministe |\n| CBC avec IV aléatoire | Non (sauf coïncidence de probabilité $2^{-128}$) | L'entrée de $E_k$ inclut $c_{i-1}$, qui dépend de l'IV |\n\n**Leçon** : le mode fait partie de l'algorithme. Dire « nous utilisons AES » ne dit presque rien si l'on ne précise pas le mode. ECB fuit la structure du message ; CBC, correctement utilisé, la masque.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1/2**128",
+     "valeur": "2.94e-39",
+     "ok": true,
+     "calcule": "2.93874e-39"
+    },
+    {
+     "expression": "2**-128",
+     "valeur": "2.94e-39",
+     "ok": true,
+     "calcule": "2.93874e-39"
+    },
+    {
+     "expression": "10**39/2**128",
+     "valeur": "2.94",
+     "ok": true,
+     "calcule": "2.93874"
+    },
+    {
+     "expression": "3*10**-39",
+     "valeur": "3e-39",
+     "ok": true,
+     "calcule": "3e-39"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Nonce réutilisé en CTR et conséquence sur GCM",
+   "corrige": "**Rappel de l'énoncé.** En mode CTR, on calcule $z_i = E_k(n \\parallel i)$ puis $c_i = m_i \\oplus z_i$. Deux messages $m$ et $m'$ sont chiffrés sous la même clé $k$ avec le **même nonce** $n$. On demande d'établir $c \\oplus c' = m \\oplus m'$, d'en déduire les conséquences si $m$ est connu, puis d'analyser le cas d'AES-GCM.\n\n---\n\n### 1. Établissement de l'égalité $c \\oplus c' = m \\oplus m'$\n\nSoient deux messages $m = (m_i)_{i}$ et $m' = (m'_i)_{i}$, chiffrés avec la même clé $k$ et le même nonce $n$. Pour chaque indice $i$ :\n\n$$c_i = m_i \\oplus z_i, \\qquad c'_i = m'_i \\oplus z'_i,$$\n\noù $z_i = E_k(n \\parallel i)$ et $z'_i = E_k(n \\parallel i)$. Puisque $k$ et $n$ sont identiques, on a **$z_i = z'_i$ pour tout $i$**. En combinant par ou-exclusif :\n\n$$c_i \\oplus c'_i = (m_i \\oplus z_i) \\oplus (m'_i \\oplus z_i).$$\n\nLe ou-exclusif est associatif, commutatif, et $z_i \\oplus z_i = 0$. Donc :\n\n$$c_i \\oplus c'_i = m_i \\oplus m'_i \\oplus (z_i \\oplus z_i) = m_i \\oplus m'_i.$$\n\nEn concaténant sur tous les blocs :\n\n$$\\boxed{c \\oplus c' = m \\oplus m'.}$$\n\nLa clé $k$ a **disparu** de l'équation : l'adversaire n'a pas besoin de la connaître.\n\n### 2. Conséquence si l'adversaire connaît $m$\n\nSupposons que l'adversaire connaisse $m$ (par exemple un en-tête de protocole standardisé, une formule de politesse, un format fixe). Il peut alors retrouver le flux de clé :\n\n$$z = c \\oplus m.$$\n\nUne fois $z$ connu, **tout autre message** chiffré avec le même couple $(k, n)$ devient lisible :\n\n$$m' = c' \\oplus z.$$\n\nCette compromission est :\n\n- **rétroactive** : les messages passés chiffrés sous $(k, n)$ sont révélés ;\n- **prospective** : tout message futur utilisant le même nonce sous la même clé le sera aussi ;\n- **totale** sur la longueur du plus court des messages (au-delà, seul le préfixe du flux est connu).\n\nC'est exactement l'« attaque des deux fois » du masque jetable de Vernam, appliquée au flux pseudo-aléatoire.\n\n### 3. Passage à AES-GCM : pourquoi c'est encore plus grave\n\nAES-GCM combine :\n\n- un chiffrement de type CTR (confidentialité) ;\n- une authentification par GHASH, qui calcule une étiquette $t$ en évaluant un polynôme dans $\\mathbb{F}_{2^{128}}$ dont la clé $H = E_k(0^{128})$ est masquée par $E_k(n \\parallel 0)$.\n\nL'étiquette s'écrit schématiquement :\n\n$$t = \\mathrm{GHASH}_H(a, c) \\oplus E_k(n \\parallel 0).$$\n\n**Réutiliser le nonce $n$ sous la même clé $k$ produit deux effets cumulés.**\n\n**(a) Perte de confidentialité**, exactement comme en CTR pur : $c \\oplus c' = m \\oplus m'$.\n\n**(b) Perte d'authenticité.** Avec deux chiffrés $(c, t)$ et $(c', t')$ sous le même nonce, l'adversaire obtient deux équations linéaires en $H$ dans $\\mathbb{F}_{2^{128}}$. En les combinant, il peut résoudre $H$, puis forger une étiquette valide pour **n'importe quel chiffré de son choix** sous ce nonce. Concrètement :\n\n- il peut modifier un message existant et recalculer l'étiquette correspondante ;\n- il peut inventer un message entièrement nouveau et lui attacher une étiquette acceptée par le déchiffrement ;\n- le destinataire ne verra aucune anomalie : $\\operatorname{Dec}$ renverra $m$ au lieu de $\\bot$.\n\nLa garantie du schéma AEAD, qui était « confidentialité + authenticité + intégrité », s'effondre donc en **« ni confidentialité ni authenticité »**. Ce n'est pas une dégradation marginale : c'est la destruction simultanée des deux propriétés, par une seule négligence (un nonce répété).\n\n### Résultat final\n\n- En CTR avec nonce réutilisé : $c \\oplus c' = m \\oplus m'$ ; si $m$ est connu, $z = c \\oplus m$ révèle tous les messages chiffrés sous $(k, n)$.\n- En AES-GCM avec nonce réutilisé : la même équation détruit la confidentialité, et la répétition permet en outre de retrouver la clé d'authentification $H$ et de forger des étiquettes valides.\n- **Règle absolue** : en CTR comme en GCM, le couple $(k, n)$ ne doit jamais être répété. En GCM, on recommande un nonce de 96 bits géré par compteur (pas par tirage aléatoire) pour éliminer tout risque de collision.\n\n> **À retenir.** En CTR, un nonce répété coûte la confidentialité. En GCM, le même nonce répété coûte la confidentialité **et** l'authenticité. La fraîcheur n'est pas un ornement, c'est la moitié de la clé du point de vue de la sécurité.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0b11001010^0b11001010",
+     "valeur": "0 (corrigé: z_i⊕z_i = 0)",
+     "ok": null
+    },
+    {
+     "expression": "(240^170)^(15^170)^(240^15)",
+     "valeur": "0 (corrigé: c⊕c' = m⊕m')",
+     "ok": null
+    },
+    {
+     "expression": "12*8",
+     "valeur": "96 (corrigé: nonce de 96 bits)",
+     "ok": null
+    },
+    {
+     "expression": "2^7",
+     "valeur": "128 (corrigé: corps F_{2^{128}}, E_k(0^{128}))",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Choisir un mode pour un fichier de registre d'événements",
+   "corrige": "**Rappel de l'énoncé.** On doit chiffrer un fichier de registre d'événements avec : un en-tête (version, identifiant, horodatage grossier), un corps d'enregistrements de longueur variable, une lecture séquentielle et parfois un accès direct, et une menace de modification par un tiers ayant accès au stockage. On demande de proposer un mode, une configuration et une justification en trois lignes.\n\n---\n\n### 1. Analyse des exigences\n\nTraduisons chaque contrainte en propriété cryptographique :\n\n| Exigence | Propriété requise |\n|---|---|\n| Confidentialité des événements | Chiffrement |\n| Détection de modification d'un enregistrement | **Authenticité (intégrité)** |\n| En-tête non chiffré mais protégé | **Données associées (AAD)** |\n| Enregistrements de longueur variable, sans gaspillage | Pas de remplissage obligatoire |\n| Accès direct à un enregistrement | Déchiffrement indépendant par enregistrement |\n| Menace : modification par un tiers | AEAD indispensable |\n\nUn chiffrement seul (ECB, CBC, CTR brut) est exclu : il est **malléable** et ne détecte pas la modification. CBC avec padding ajoute un risque d'oracle et empêche l'accès direct propre. Il faut un **mode AEAD**.\n\n### 2. Choix du mode et de la configuration\n\n**Mode recommandé : AES-256-GCM** (ou ChaCha20-Poly1305 si AES n'est pas accéléré matériellement sur la plateforme cible).\n\nConfiguration précise :\n\n- **Clé** : 256 bits, générée et tournée selon les règles du chapitre suivant.\n- **Nonce** : 96 bits, **unique par enregistrement**, construit comme `préfixe_émetteur (32 bits) || compteur_local (64 bits)`. Le préfixe distingue les émetteurs si plusieurs écrivent dans le même registre ; le compteur local est persistant et incrémenté à chaque enregistrement.\n- **Étiquette** : 128 bits (valeur par défaut, ne pas la tronquer).\n- **AAD** : l'en-tête complet du fichier (version, identifiant, horodatage) est passé en données associées de chaque enregistrement. Ainsi, déplacer un enregistrement d'un fichier à un autre fait échouer la vérification.\n- **Protection contre la relecture** : un **compteur de séquence** logique, conservé côté lecteur, est vérifié à chaque lecture. L'AEAD seul ne bloque pas la relecture.\n\n### 3. Justification en trois lignes\n\n1. **GCM fournit confidentialité et détection de modification en une seule passe**, sans remplissage, ce qui convient aux enregistrements de longueur variable et permet un accès direct par position.\n2. **Le nonce unique par enregistrement** (compteur persistant, pas de tirage aléatoire) autorise le déchiffrement indépendant sans jamais réutiliser de flux, et **l'en-tête en AAD** empêche qu'un enregistrement soit réétiqueté ou déplacé vers un autre fichier.\n3. **L'étiquette de 128 bits** borne la probabilité de forgery à $2^{-128}$ par tentative, tandis que la **relecture** est traitée par un compteur de séquence applicatif — et non par l'étiquette, qui ne peut pas s'en charger seule.\n\n### 4. Points de vigilance complémentaires\n\n- **Rotation de clé** : une clé AES-GCM ne doit pas chiffrer plus de $2^{32}$ messages environ (limite de sécurité du mode) ; prévoir une rotation avant ce seuil.\n- **Stockage du nonce** : le nonce n'est pas secret, il peut être écrit en clair en tête de chaque enregistrement ; en revanche, il ne doit **jamais** revenir en arrière après redémarrage ou restauration de sauvegarde (utiliser un compteur persistant ou un préfixe horodaté monotone).\n- **Comparaison à temps constant** : la vérification de l'étiquette au déchiffrement doit se faire en temps constant, sans court-circuit au premier octet différent.\n- **Choix AES vs ChaCha20-Poly1305** : il dépend uniquement de l'accélération matérielle disponible (AES-NI sur x86, extensions ARMv8 Crypto), pas d'une supériorité cryptographique absolue de l'un sur l'autre.\n\n### Résultat final (réponse modèle attendue)\n\n> « AES-256-GCM, nonce unique de 96 bits par enregistrement (préfixe d'émetteur + compteur persistant), étiquette de 128 bits, en-tête du fichier placé en AAD, et compteur de séquence applicatif pour bloquer la relecture.\n>\n> (1) GCM offre confidentialité + intégrité en une passe, sans remplissage, compatible avec l'accès direct. (2) Le nonce unique par enregistrement évite la réutilisation de flux, et l'AAD ancre chaque enregistrement à son fichier. (3) L'étiquette de 128 bits rend la forgery négligeable ; la relecture, hors du ressort de l'AEAD, est traitée par un compteur conservé côté lecteur. »\n\n### Critères d'une bonne réponse (exercice ouvert)\n\n- **Nommer précisément le mode** (pas seulement « AES ») et la longueur d'étiquette.\n- **Mentionner les AAD** pour couvrir l'en-tête — point souvent oublié.\n- **Distinguer nonce et relecture** : l'AEAD ne traite pas la relecture, il faut un mécanisme supplémentaire.\n- **Justifier l'unicité du nonce** (compteur plutôt qu'aléa) par la contrainte d'accès direct et par le risque de collision.\n- **Ne pas inventer** de primitive exotique ni proposer ECB/CBC seul : la menace de modification impose l'AEAD.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "32+64",
+     "valeur": "96 (corrigé: nonce 96 bits = 32+64)",
+     "ok": null
+    },
+    {
+     "expression": "2^32",
+     "valeur": "4294967296 (corrigé: 2^32 messages)",
+     "ok": null
+    },
+    {
+     "expression": "2^-128",
+     "valeur": "2.94e-39 (corrigé: forgery bornée à 2^{-128})",
+     "ok": null
+    },
+    {
+     "expression": "32*8",
+     "valeur": "256 (corrigé: clé de 256 bits)",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

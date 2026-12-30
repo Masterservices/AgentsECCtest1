@@ -1,0 +1,15 @@
+{
+ "id": "E005",
+ "chapitre": 3,
+ "nature": "Lemme",
+ "titre": "télescopage",
+ "enonce": "L'écart global est majoré par la somme des écarts entre hybrides consécutifs",
+ "statut_livre": "",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:25:45: error(lean.unknownIdentifier): Unknown identifier `abs_add`\nTry this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nFichier.lean:27:8: error: Type mismatch\n  add_le_add_right ih ?m.159\nhas type\n  ?m.159 + |p 0 - p k| ≤ ?m.159 + ∑ i ∈ range k, |p i - p (i + 1)|\nbut is expected to have type\n  |p 0 - p k| + |p k - p (k + 1)| ≤ ∑ i ∈ range k, |p i - p (i + 1)| + |p k - p (k + 1)|\nFichier.lean:37:2: error: Type mismatch\n  h\nhas type\n  True\nbut is expected to have type\n  |p 0 - p 3| ≤ 6e-2\n",
+ "hypotheses_ajoutees": "Aucune. On modélise les probabilités par une suite réelle, ce qui correspond exactement à l'abstraction faite dans la preuve du livre."
+}

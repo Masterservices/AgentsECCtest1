@@ -1,0 +1,24 @@
+{
+ "id": "E011",
+ "chapitre": 6,
+ "nature": "Proposition",
+ "titre": "6.1",
+ "enonce": "Aucune fonction continue $f:\\mathbb{R}\\to\\mathbb{R}$ ne coïncide avec $x\\mapsto\\lfloor 2x\\rfloor$ sur l'ensemble des rationnels de $[0,1)$ de dénominateur une puissance de $2$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:62:10: error(lean.unknownIdentifier): Unknown identifier `div_lt_iff`\nFichier.lean:94:12: error(lean.unknownIdentifier): Unknown identifier `one_div_le_one`\nFichier.lean:96:6: error: linarith failed to find a contradiction\ncase left\nf : ℝ → ℝ\nhf_cont : Continuous f\nhf_eq : ∀ x ∈ dyadiques_01, f x = ↑⌊2 * x⌋\nx : ℕ → ℝ := fun n => 1 / 2 - 1 / 2 ^ (n + 2)\ny : ℕ → ℝ := fun n => 1 / 2 + 1 / 2 ^ (n + 2)\nhx_mem : ∀ (n : ℕ), x n ∈ dyadiques_01\nhy_mem : ∀ (n : ℕ), y n ∈ dyadiques_01\nn : ℕ\nh : 2 * x n = 1 - 1 / 2 ^ (n + 1)\nh_le : 1 / 2 ^ (n + 1) ≤ 1\na✝ : 1 < (2 ^ (n + 1))⁻¹\n⊢ False\nfailed\nFichier.lean:97:4: error: No goals to be solved\nFichier.lean:120:6: error: linarith failed to find a contradiction\ncase right\nf : ℝ → ℝ\nhf_cont : Continuous f\nhf_eq : ∀ x ∈ dyadiques_01, f x = ↑⌊2 * x⌋\nx : ℕ → ℝ := fun n => 1 / 2 - 1 / 2 ^ (n + 2)\ny : ℕ → ℝ := fun n => 1 / 2 + 1 / 2 ^ (n + 2)\nhx_mem : ∀ (n : ℕ), x n ∈ dyadiques_01\nhy_mem : ∀ (n : ℕ), y n ∈ dyadiques_01\nhx_floor : ∀ (n : ℕ), ⌊2 * x n⌋ = 0\nn : ℕ\nh : 2 * y n = 1 + 1 / 2 ^ (n + 1)\nthis : 0 ≤ 1 / 2 ^ (n + 1)\na✝ : 2 ≤ 1 + (2 ^ (n + 1))⁻¹\n⊢ False\nfailed\nFichier.lean:121:4: error: No goals to be solved\n",
+ "hypotheses_ajoutees": "Aucune",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "L'énoncé Lean est fidèle au livre et mathématiquement correct : deux suites dyadiques de part et d'autre de 1/2 contredisent la continuité. L'échec vient uniquement des tactiques et lemmas Mathlib (identifiants inconnus, formes en inverse, linarith incomplet) et non du texte ni de la proposition.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

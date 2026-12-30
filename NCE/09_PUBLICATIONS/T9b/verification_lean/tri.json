@@ -1,0 +1,190 @@
+{
+ "E001": {
+  "classe": "calculatoire",
+  "raison": "L'unicité du typage en lambda-calcul simplement typé se prouve par induction sur les dérivations avec une syntaxe et une relation de typage locales."
+ },
+ "E002": {
+  "classe": "theorie",
+  "raison": "La confluence de la β-réduction (Church–Rosser) exige une métathéorie substantielle, difficile à mener en moins de 100 lignes."
+ },
+ "E003": {
+  "classe": "calculatoire",
+  "raison": "Le lemme de substitution se formalise localement pour le lambda-calcul simplement typé et se prouve par induction, avec une substitution capture-avoiding."
+ },
+ "E004": {
+  "classe": "calculatoire",
+  "raison": "La préservation du typage par β-réduction découle du lemme de substitution et se prouve par induction sur les dérivations."
+ },
+ "E005": {
+  "classe": "theorie",
+  "raison": "L'énoncé est incomplet : la conclusion après « alors : » manque, donc il n'est pas formalisable tel quel."
+ },
+ "E006": {
+  "classe": "theorie",
+  "raison": "L'énoncé est incomplet : la propriété de profondeur après les deux-points n'est pas donnée."
+ },
+ "E007": {
+  "classe": "calculatoire",
+  "raison": "L'invariance des mesures syntaxiques par α-équivalence se prouve par induction structurelle sur les termes et les renommages."
+ },
+ "E008": {
+  "classe": "theorie",
+  "raison": "L'énoncé est incomplet : la propriété annoncée après les deux-points manque."
+ },
+ "E009": {
+  "classe": "calculatoire",
+  "raison": "Les formules de taille et de profondeur de T_n sont des récurrences arithmétiques directes une fois T_n défini localement."
+ },
+ "E010": {
+  "classe": "calculatoire",
+  "raison": "L'inégalité de profondeur sous substitution se prouve par induction sur P avec des définitions locales de prof et de substitution."
+ },
+ "E011": {
+  "classe": "theorie",
+  "raison": "L'énoncé est incomplet : la conclusion après « alors » manque."
+ },
+ "E012": {
+  "classe": "calculatoire",
+  "raison": "La conclusion |G_k| ≤ 2^k |G_0| se déduit par récurrence de |G_{i+1}| ≤ 2|G_i|, formalisable sur des suites d'entiers."
+ },
+ "E013": {
+  "classe": "theorie",
+  "raison": "C'est une affirmation de complexité algorithmique en O(...) avec un modèle de coût bit à bit, hors d'une preuve Lean/Mathlib courte."
+ },
+ "E014": {
+  "classe": "theorie",
+  "raison": "C'est une borne de complexité O(...) pour la vérification de typage sur un DAG annoté, nécessitant un modèle de coût non local."
+ },
+ "E015": {
+  "classe": "calculatoire",
+  "raison": "La propriété de sous-formule du calcul des séquents sans coupure se prouve par induction structurelle sur les dérivations, avec une syntaxe définie localement."
+ },
+ "E016": {
+  "classe": "calculatoire",
+  "raison": "C'est une non-inhabitation concrète dans un petit lambda-calcul simplement typé, dont les types, termes et jugements se définissent localement."
+ },
+ "E017": {
+  "classe": "theorie",
+  "raison": "L'énoncé demande l'isomorphisme complet de Curry-Howard, avec traduction inverse à alpha-équivalence près entre deux systèmes entiers."
+ },
+ "E018": {
+  "classe": "theorie",
+  "raison": "La correspondance dynamique entre beta-réduction et élimination de coupure exige de formaliser deux systèmes de preuve, leurs traductions et l'exhaustivité des cas."
+ },
+ "E019": {
+  "classe": "calculatoire",
+  "raison": "La préservation du typage est une propriété locale du lambda-calcul simplement typé, prouvable par induction sur la réduction."
+ },
+ "E020": {
+  "classe": "calculatoire",
+  "raison": "Le progrès est une propriété locale du même petit système, avec valeurs et réduction définies en quelques lignes."
+ },
+ "E021": {
+  "classe": "theorie",
+  "raison": "La normalisation faible du lambda-calcul simplement typé est un métathéorème substantiel sur tout un langage et ses stratégies de réduction."
+ },
+ "E022": {
+  "classe": "theorie",
+  "raison": "La normalisation forte est un théorème profond de Girard-Lafont-Taylor, nécessitant une théorie de la normalisation comme les candidats de réductibilité."
+ },
+ "E023": {
+  "classe": "theorie",
+  "raison": "L'élimination des coupures demande de reconstruire le calcul des séquents propositionnel et sa transformation complète de preuves."
+ },
+ "E024": {
+  "classe": "theorie",
+  "raison": "L'énoncé est méta-théorique et qualitatif sur la sous-formule et la transparence, dépendant de l'élimination des coupures, et non une propriété finie directement formalisable."
+ },
+ "E025": {
+  "classe": "calculatoire",
+  "raison": "C'est une borne combinatoire finie sur le dépliage d'un DAG binaire, prouvable par récurrence sur la profondeur."
+ },
+ "E026": {
+  "classe": "calculatoire",
+  "raison": "Le dénombrement des 2^n clauses provient d'un simple choix fini dans la distribution d'une disjonction de conjonctions."
+ },
+ "E027": {
+  "classe": "theorie",
+  "raison": "Si les bornes de taille et de largeur sont combinatoires, l'analyse des temps et de la mémoire linéaires exige un modèle de calcul absent d'une preuve locale courte."
+ },
+ "E028": {
+  "classe": "calculatoire",
+  "raison": "L'équivalence de satisfiabilité de l'encodage de Tseitin se prouve par induction structurelle sur une formule propositionnelle finie et une extension unique des valuations."
+ },
+ "E029": {
+  "classe": "calculatoire",
+  "raison": "L'égalité du nombre de modèles repose sur une bijection finie entre valuations satisfaisant la formule et extensions uniques aux variables auxiliaires."
+ },
+ "E030": {
+  "classe": "theorie",
+  "raison": "La preuve que SAT est dans NP nécessite de définir les machines, les certificats et la complexité polynomiale, soit une théorie du calcul entière."
+ },
+ "E031": {
+  "classe": "theorie",
+  "raison": "La NP-complétude de SAT exige de définir P, NP, les réductions polynomiales et le théorème de Cook–Levin, donc toute la théorie de la complexité."
+ },
+ "E032": {
+  "classe": "calculatoire",
+  "raison": "C'est une construction locale de type Tseitin sur des circuits et des CNF finis, avec équivalence de satisfiabilité et projection des modèles."
+ },
+ "E033": {
+  "classe": "theorie",
+  "raison": "L'appartenance de TAUT et UNSAT à coNP nécessite la théorie des classes de complexité et des vérificateurs polynomiaux."
+ },
+ "E034": {
+  "classe": "theorie",
+  "raison": "La caractérisation des systèmes de preuve polynomialement bornés par NP = coNP relève de la théorie de la complexité et de la prouvabilité."
+ },
+ "E035": {
+  "classe": "theorie",
+  "raison": "L'implication P = NP ⇒ NP = coNP demande de formaliser les classes P, NP et coNP ainsi que leurs propriétés de clôture."
+ },
+ "E036": {
+  "classe": "theorie",
+  "raison": "L'énoncé porte sur des bornes inférieures super-polynomiales pour tout système de preuve propositionnel, donc sur la théorie de la complexité des preuves."
+ },
+ "E037": {
+  "classe": "theorie",
+  "raison": "La p-simulation fait intervenir des fonctions calculables en temps polynomial et leur composition, ce qui nécessite une théorie de la calculabilité et de la complexité."
+ },
+ "E038": {
+  "classe": "theorie",
+  "raison": "Montrer que Frege p-simule la résolution exige de reconstruire les deux systèmes de preuve et une traduction polynomiale entre eux."
+ },
+ "E039": {
+  "classe": "calculatoire",
+  "raison": "C'est un lemme sémantique local sur les clauses : la résolvante est vraie dès que les deux prémisses le sont sous la même assignation."
+ },
+ "E040": {
+  "classe": "theorie",
+  "raison": "La complétude réfutationnelle de la résolution nécessite de formaliser tout le système de preuve par résolution et un argument de complétude non local."
+ },
+ "E041": {
+  "classe": "theorie",
+  "raison": "L'analyse de conflit CDCL, avec graphe d'implication et coupe 1st UIP, demande de reconstruire l'algorithme et sa théorie."
+ },
+ "E042": {
+  "classe": "theorie",
+  "raison": "Valider une trace CDCL comme preuve de résolution dépend de la théorie des solveurs CDCL et de leurs traces."
+ },
+ "E043": {
+  "classe": "theorie",
+  "raison": "La p-simulation de la résolution générale par CDCL est un théorème de simulation polynomiale entre systèmes de preuve et d'algorithmes."
+ },
+ "E044": {
+  "classe": "theorie",
+  "raison": "Comme E035, cette implication entre classes de complexité nécessite la formalisation de P, NP et coNP."
+ },
+ "E045": {
+  "classe": "theorie",
+  "raison": "L'équivalence entre NP = coNP et l'existence d'un système de preuve polynomialement borné relève de la théorie de la complexité des preuves."
+ },
+ "E046": {
+  "classe": "theorie",
+  "raison": "La minoration exponentielle des preuves de résolution pour le principe des tiroirs relève de la complexité propositionnelle et exige de reconstruire toute la théorie des systèmes de preuve et des encodages, hors cadre calculatoire."
+ },
+ "E047": {
+  "classe": "theorie",
+  "raison": "L'énoncé sur les traductions et leurs coûts en taille reste qualitatif et suppose de formaliser une théorie des traductions et de leur coût, trop vague pour une preuve calculatoire courte."
+ }
+}

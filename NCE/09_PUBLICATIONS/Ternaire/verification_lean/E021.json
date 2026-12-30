@@ -1,0 +1,15 @@
+{
+ "id": "E021",
+ "chapitre": 3,
+ "nature": "Proposition",
+ "titre": "3.5 (inégalité de Kleene,",
+ "enonce": "$$x \\wedge \\neg x \\le y \\vee \\neg y \\qquad \\text{pour tous } x,y$$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:31:29: error: Type mismatch\n  min_le_left\nhas type\n  ∀ (a b : ?m.98), min a b ≤ a\nbut is expected to have type\n  min x (1 - x) ≤ x\nFichier.lean:36:33: error: Type mismatch\n  min_le_right\nhas type\n  ∀ (a b : ?m.166), min a b ≤ b\nbut is expected to have type\n  min x (1 - x) ≤ 1 - x\nFichier.lean:44:29: error: Type mismatch\n  le_max_left\nhas type\n  ∀ (a b : ?m.243), a ≤ max a b\nbut is expected to have type\n  y ≤ max y (1 - y)\nFichier.lean:49:29: error: Type mismatch\n  le_max_right\nhas type\n  ∀ (a b : ?m.316), b ≤ max a b\nbut is expected to have type\n  1 - y ≤ max y (1 - y)\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. Seules les bornes 0 ≤ x ≤ 1, 0 ≤ y ≤ 1 sont exigées pour modéliser le domaine [0,1] de l'algèbre de Kleene (elles ne sont même pas nécessaires à la preuve, mais fidélisent le livre)."
+}

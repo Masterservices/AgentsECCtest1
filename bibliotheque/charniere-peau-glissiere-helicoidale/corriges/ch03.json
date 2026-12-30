@@ -1,0 +1,105 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Répartition des trois familles de rembourrage sur un pli annulaire",
+   "corrige": "## Corrigé — Exercice 1\n\nOn reprend le croquis de la fiche 02 (soufflet à plis annulaires) et on colorie trois zones : **fond du pli**, **flanc du pli**, **sommet du pli**. Pour chacune, on attribue **une famille principale** parmi *épaisseur variable*, *densité*, *cloisonnement*, en restant fidèle au chapitre.\n\n### 1. Fond du pli — famille : épaisseur variable\n\n**Justification (deux phrases).** Au fond du pli, la peau se replie sur elle-même et le rayon de courbure est minimal : le chapitre y place un rembourrage **mince, presque absent**, afin de permettre la fermeture complète. C'est donc l'**épaisseur** qu'on module localement (on la réduit presque à zéro), parce que le problème géométrique est l'encombrement matériel dans le pli fermé.\n\n**Pourquoi cette famille plutôt que les deux autres.** Une **densité** plus faible ou plus forte ne supprime pas le volume qui bloque la fermeture : à épaisseur inchangée, la matière occupe toujours le fond du pli. Un **cloisonnement** répartit et retient la matière dans des compartiments, mais n'en retire pas au point le plus contraint ; il est donc inadapté comme réponse première ici.\n\n### 2. Flanc du pli — famille : épaisseur variable\n\n**Justification (deux phrases).** Sur le flanc, la peau **s'étire** : le chapitre y place une épaisseur **modérée, de deux à quatre millimètres selon l'échelle**, pour soutenir la courbure sans rigidifier. On note donc une cote d'épaisseur positive et contrôlée sur le patron, en augmentant la matière par rapport au fond.\n\n**Pourquoi cette famille plutôt que les deux autres.** La consigne du texte est explicite : flanc → épaisseur de $2$ à $4\\ \\mathrm{mm}$ ; ce n'est pas la famille *densité* qui est prescrite pour cette zone. Une densité choisie seule, à géométrie d'épaisseur inchangée, ne donne pas le soutien géométrique demandé ; le **cloisonnement** sert surtout à empêcher la migration de matière, besoin secondaire sur un flanc qui s'étire de façon régulière et non un glissement latéral de remplissage.\n\n> **Point de rigueur (erreur à ne pas commettre).** On ne justifie pas le flanc par « une simple épaisseur se tasserait après quelques cycles » : cette formulation n'est pas dans le chapitre. On ne cite pas non plus la règle « densité moyenne à forte » : elle vise le **pivot glissant en rotation continue**, pas le soufflet en extension-compression lente, où le chapitre indique qu'**une densité plus faible suffit**.\n\n### 3. Sommet du pli — famille principale : densité (avec cloisonnement transversal en complément)\n\n**Justification (deux phrases).** Le sommet travaille en **compression-extension alternée** : le chapitre y recommande d'abord **une densité moyenne**, adaptée à ce cycle, pour que la matière accompagne l'alternance sans se tasser ni durcir excessivement. Le texte ajoute immédiatement **un cloisonnement transversal** pour empêcher la matière de glisser vers le fond du pli ; cette famille est donc un **complément** nécessaire, pas l'unique réponse.\n\n**Pourquoi densité (et cloisonnement en appui) plutôt que les seules alternatives.** Une simple **épaisseur variable** ne règle pas le comportement de retour sous cycles alternés : elle donne du volume, pas une réponse de compression calibrée. Un **cloisonnement** seul empêcherait la migration, mais ne définirait pas la fermeté de la zone sous compression-extension ; c'est pourquoi le chapitre **commence** par la densité moyenne, puis complete par le cloisonnement transversal.\n\n### Synthèse (à colorier sur le croquis)\n\n| Zone | Famille principale | Valeur / indication du chapitre | Rôle |\n|---|---|---|---|\n| Fond du pli | Épaisseur variable | mince, presque absent | permettre la fermeture |\n| Flanc du pli | Épaisseur variable | $2$ à $4\\ \\mathrm{mm}$ selon l'échelle | soutenir la courbure sans rigidifier |\n| Sommet du pli | Densité + cloisonnement transversal | densité moyenne ; cloison transversal | répondre à l'alternance et bloquer la migration vers le fond |\n\n**Résultat final.** Fond → *épaisseur variable* (réduite) ; flanc → *épaisseur variable* ($2$–$4\\ \\mathrm{mm}$) ; sommet → *densité moyenne*, complétée par le *cloisonnement transversal*. Toutes les justifications s'appuient sur les formulations du chapitre, sans invention de protocole ni de règle densité pour le soufflet.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Coupe radiale d'une butée souple de 12 mm à trois densités",
+   "corrige": "## Corrigé — Exercice 2\n\n### 1. Cahier des charges de l'exercice\n\n- Épaisseur totale au repos : $e_{\\text{tot}} = 12\\ \\mathrm{mm}$.\n- Trois couches, trois densités distinctes, en **coupe radiale**.\n- Hachures différentes par couche.\n- Flèche + annotation : sens où la densité **augmente**.\n- Une phrase : pourquoi la densité la plus forte est de ce côté.\n\nLe chapitre (fiche 03) donne pour la butée de référence $15\\ \\mathrm{mm}$ les densités **exactes** $20$, $45$ et $80\\ \\mathrm{kg/m^3}$ (externe, intermédiaire, interne), avec l'ordre des épaisseurs $4$, $6$, $5\\ \\mathrm{mm}$ (l'intermédiaire la plus épaisse). On **réutilise ces trois densités**, qu'on écrit comme des valeurs numériques du patron — pas comme des « fourchettes », terme que le chapitre réserve aux tolérances d'essai (ex. « densité entre quarante et cinquante »).\n\n### 2. Étalonnage des épaisseurs pour $12\\ \\mathrm{mm}$\n\nIl faut $e_1 + e_2 + e_3 = 12\\ \\mathrm{mm}$ en conservant l'ordre de la fiche 03 : couche intermédiaire la plus épaisse, couche externe la plus fine.\n\nUn choix entier cohérent :\n\n$$\ne_{\\text{externe}} = 3\\ \\mathrm{mm},\\quad e_{\\text{interm.}} = 5\\ \\mathrm{mm},\\quad e_{\\text{interne}} = 4\\ \\mathrm{mm}$$\n\n$$\n3 + 5 + 4 = 12\\ \\mathrm{mm}\\quad\\checkmark\n$$\n\n(Éventuellement : $4/6/5\\ \\mathrm{mm}$ multipliés par $12/15 = 0{,}8$ donnent $3{,}2/4{,}8/4{,}0\\ \\mathrm{mm}$ ; l'arrondi $3/5/4$ reste pédagogique et conserve l'ordre $e_{\\text{interm.}} > e_{\\text{interne}} > e_{\\text{externe}}$.)\n\n### 3. Densités (valeurs exactes)\n\n$$\n\\rho_{\\text{externe}} = 20\\ \\mathrm{kg/m^3},\\qquad\n\\rho_{\\text{interm.}} = 45\\ \\mathrm{kg/m^3},\\qquad\n\\rho_{\\text{interne}} = 80\\ \\mathrm{kg/m^3}\n$$\n\nVérification du sens : $20 < 45 < 80$ : la densité **augmente** de la peau vers la structure.\n\n### 4. Descriptif de la coupe (ce qu'on dessine)\n\n**De l'extérieur (côté peau) vers l'intérieur (côté structure) :**\n\n1. **Couche externe** — $3\\ \\mathrm{mm}$, $\\rho = 20\\ \\mathrm{kg/m^3}$. Hachures **espacées, obliques fines**. Rôle (fiche 03) : accompagner la déformation de la peau, rester souple.\n2. **Membrane de cloison** — trait fin continu entre externe et intermédiaire (tissu fin / non-tissé), pour contenir la migration de la couche souple sous compression.\n3. **Couche intermédiaire** — $5\\ \\mathrm{mm}$, $\\rho = 45\\ \\mathrm{kg/m^3}$. Hachures **croisées**. Rôle : absorber l'énergie de fin de course.\n4. **Couche interne** — $4\\ \\mathrm{mm}$, $\\rho = 80\\ \\mathrm{kg/m^3}$. Hachures **serrées, parallèles lourdes**. Rôle : empêcher le contact avec la structure métallique.\n5. (Si on le représente) appui structure côté face interne de la couche dense.\n\n**Flèche :** de la peau vers la structure, avec l'annotation :\n\n> « Densité croissante vers la structure : $20 \\rightarrow 45 \\rightarrow 80\\ \\mathrm{kg/m^3}$. »\n\n### 5. Phrase de justification demandée\n\n> La densité la plus forte ($80\\ \\mathrm{kg/m^3}$) se trouve **du côté structure** pour que la couche interne empêche le contact direct avec le métal et encaisse la fin de course sans s'écraser totalement, pendant que les couches moins denses restent libres d'absorber puis d'accompagner la déformation.\n\n(Sens conforme au chapitre : graduation $20/45/80$, couche dense **la plus proche de la structure**, couche souple **côté peau**.)\n\n### 6. Erreurs fréquentes à éviter\n\n- Appeler les densités des « fourchettes » : ici ce sont les **valeurs exactes** $20$, $45$, $80\\ \\mathrm{kg/m^3}$ du chapitre.\n- Inverser le sens de la graduation (dense côté peau) : cela contredit la fiche 03 et le rôle « empêcher le contact ».\n- Oublier la **membrane** entre externe et intermédiaire : sans elle, la matière souple migre et expose la couche dense.\n- Présenter $3+5+4$ comme si c'était les cotes fiche 03 : celles-ci sont $4+6+5=15\\ \\mathrm{mm}$ ; $3/5/4$ est l'adaptation à $12\\ \\mathrm{mm}$ qui **conserve l'ordre** des épaisseurs.\n\n**Résultat final.** Coupe de $12\\ \\mathrm{mm}$ : $3\\ \\mathrm{mm}$ @ $20\\ \\mathrm{kg/m^3}$ (peau) — membrane — $5\\ \\mathrm{mm}$ @ $45\\ \\mathrm{kg/m^3}$ — $4\\ \\mathrm{mm}$ @ $80\\ \\mathrm{kg/m^3}$ (structure) ; hachures distinctes ; flèche de densité croissante vers la structure ; justification : contact évité et encaissement de fin de course sur la couche dense interne.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "3+5+4",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "4+6+5",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    },
+    {
+     "expression": "12/15",
+     "valeur": "0.8",
+     "ok": true,
+     "calcule": "0.8"
+    },
+    {
+     "expression": "4*0.8+6*0.8+5*0.8",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Prompt en anglais pour illustrer la fiche 03",
+   "corrige": "**Objectif.** Rédiger un prompt de quatre à six phrases en anglais, décrivant une illustration de la butée souple de la fiche 03 sans nommer d'outil, de marque ni d'artiste.\n\n**Critères d'une bonne réponse.**\n- Mention explicite des trois matériaux visibles : *open-cell foam*, *thin fabric membrane*, *cardboard disc*.\n- Précision de la lumière : direction, qualité (douce/diffuse), ombres portées.\n- Cadrage défini : *radial cross-section*, vue en légère plongée, fond neutre.\n- Longueur : 4 à 6 phrases, en anglais, sans superflu.\n- Aucun nom propre (outil, marque, artiste).\n\n**Exemple de réponse modèle.**\n\n> *A radial cross-section of a cylindrical soft end-stop, viewed in a slight top-down angle so that the three concentric foam layers are clearly visible. The outermost layer is a pale open-cell foam, separated from a medium-density middle layer by a thin woven fabric membrane, while the innermost layer is a firmer dark foam bonded to a thin cardboard disc pierced by four small vent holes. The lighting is soft and directional, coming from the upper left, casting gentle contact shadows that reveal the thickness of each layer without harsh contrasts. The background is a plain neutral grey, and the cut surfaces show the porous texture of the open cells. The overall mood is technical and didactic, as if extracted from a workshop manual.*\n\n**Auto-vérification.**\n- Phrases : 5 (dans la fourchette 4–6). $\\checkmark$\n- Matériaux : *open-cell foam*, *fabric membrane*, *cardboard disc*, *firmer foam*. $\\checkmark$\n- Lumière : *soft and directional, upper left, gentle contact shadows*. $\\checkmark$\n- Cadrage : *radial cross-section, slight top-down, neutral grey background*. $\\checkmark$\n- Aucun nom propre ni référence à un outil existant. $\\checkmark$\n\n**Pièges à éviter.**\n- Nommer un générateur d'image précis (interdit par la consigne).\n- Omettre la membrane de tissu fin, qui est un élément distinctif de la fiche 03.\n- Utiliser un cadrage de face qui cacherait la structure en couches.",
+   "valide": true,
+   "erreurs": "Le modèle compte bien 5 phrases (fourchette 4–6), mentionne les trois matériaux visibles de la fiche 03 (mousse cellules ouvertes, membrane de tissu fin, disque de carton avec quatre trous), précise lumière douce directionnelle en provenance du haut-gauche avec ombres portées douces, et fixe le cadrage (coupe radiale, légère plongée, fond neutre gris). Aucun outil, marque ou artiste nommé. L'auto-vérification et les pièges à éviter sont exacts et utiles. L'ajout de « vent holes » interprète la fonction des trous (non précisée dans l'extrait) sans inventer de cote : acceptable pour un prompt illustratif.",
+   "controles": [
+    {
+     "expression": "4+1",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "6-4",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "2*2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Quatre points d'essai sur la butée souple de la fiche 03 (constats sans promesse)",
+   "corrige": "## Corrigé — Exercice 4\n\n### Règle du sujet\n\nQuatre points **à vérifier par essai** sur la butée de la **fiche 03**. Pour chacun : **ce qu'on observe** et **ce qu'on note**. Interdits : promesse sur la durée de vie, la résistance ou la performance ; vocabulaire inventé (ne pas qualifier les trous de « d'évent » : le chapitre dit seulement qu'ils *laissent l'air s'échapper lors de la compression*) ; affirmation selon laquelle toutes les valeurs citées sortiraient du chapitre. Tout nombre de cycles **autre que l'exemple du sujet** est un **choix de protocole**, à signaler comme tel — ce n'est pas une cote de la fiche 03.\n\nRepères **de la fiche 03** qu'on peut mobiliser : disque $\\varnothing 40\\ \\mathrm{mm}$, épaisseur totale $15\\ \\mathrm{mm}$, couches $4/6/5\\ \\mathrm{mm}$ et $20/45/80\\ \\mathrm{kg/m^3}$, membrane entre externe et intermédiaire, couche interne sur disque de carton, **quatre trous de $2\\ \\mathrm{mm}$** pour laisser l'air s'échapper à la compression, couture annulaire périphérique (hauteur de couture $2\\ \\mathrm{mm}$).\n\n---\n\n### Point 1 — Migration de la couche externe au-delà de la couture périphérique\n\n**Démarche.** Compresser la butée à la main de façon répétée (par exemple **dix compressions**, comme dans l'exemple du sujet), puis relâcher et regarder le pourtour.\n\n**Observation.** La mousse de $20\\ \\mathrm{kg/m^3}$ sort-elle, ou non, au-delà de la ligne de la couture annulaire ?\n\n**Note.** Constat binaire + description : « après dix compressions manuelles, la couche externe dépasse / ne dépasse pas la couture périphérique ; si dépassement, largeur estimée au règle. » Pas de phrase du type « tiendra des milliers de cycles ».\n\n---\n\n### Point 2 — Contact (ou non) entre la couche interne / le carton et la structure\n\n**Démarche.** Placer la butée contre une surface dure, comprimer jusqu'à la fin de course simulée, relâcher.\n\n**Observation.** Au moment de la compression maximale, y a-t-il un contact perçu entre le côté structure (couche interne $80\\ \\mathrm{kg/m^3}$ sur son disque) et la surface dure ? La couche dense s'écrase-t-elle jusqu'à transmettre l'appui ?\n\n**Note.** « Contact ressenti : oui/non ; à la main, la butée s'écrase-t-elle jusqu'au carton : oui/non. » Constat de présence/absence de butée matérielle, pas promesse d'« amortissement garanti » ni de « protection ».\n\n---\n\n### Point 3 — État de la membrane de cloisonnement après compression\n\n**Démarche.** Ouvrir ou observer en coupe un prototype après quelques cycles manuels (protocole à choisir et à consigner : nombre de cycles = choix de l'essai, non une cote fiche 03).\n\n**Observation.** La membrane fine entre la couche externe ($20\\ \\mathrm{kg/m^3}$) et la couche intermédiaire ($45\\ \\mathrm{kg/m^3}$) est-elle en place ? Se plisse-t-elle, se déchire-t-elle partiellement, ou reste-t-elle plane ? La matière souple a-t-elle traversé ou contourné la membrane ?\n\n**Note.** « Membrane : intacte / plissée / déchirée (localisation) ; migration de mousse : oui/non et zone. » Constater l'état du cloisonnement, sans prédire une durée de vie de la membrane.\n\n---\n\n### Point 4 — Échappement de l'air par les quatre trous de $2\\ \\mathrm{mm}$ du disque de carton\n\n**Démarche.** Comprimer la butée lentement, l'oreille et la main près du disque, puis relâcher.\n\n**Observation.** L'air s'échappe-t-il visiblement / auditivement pendant la compression, comme le prévoit la fiche (« quatre trous de $2\\ \\mathrm{mm}$ pour laisser l'air s'échapper lors de la compression ») ? Y a-t-il un gonflement retardé, un sifflement, une résistance anormale à l'entrée d'air au relâchement ?\n\n**Note.** « Échappement d'air perçu : oui/non ; comportement au relâchement : retour lent / moyen / rapide (constat). » On ne parle pas de « ventilation », de « refroidissement » ou de « performance d'amortissement » — le chapitre ne dit que l'échappement d'air à la compression.\n\n---\n\n### Ce qu'il ne faut pas écrire (erreurs fréquentes)\n\n- « Après $N$ cycles, la butée conservera $X\\ \\%$ de ses propriétés » : promesse de durée de vie / résistance.\n- « Les trous d'évent assurent une aération optimale » : le mot *évent* et la fonction d'aération ne sont pas ceux du chapitre.\n- « Toutes les valeurs numériques citées proviennent du chapitre » si on y mêle un protocole libre : préciser au contraire ce qui est **cote fiche 03** ($\\varnothing 40\\ \\mathrm{mm}$, $15\\ \\mathrm{mm}$, $4/6/5\\ \\mathrm{mm}$, $20/45/80\\ \\mathrm{kg/m^3}$, trous $2\\ \\mathrm{mm}$, hauteur de couture $2\\ \\mathrm{mm}$…) et ce qui est **choix d'essai** (nombre de compressions au-delà de l'exemple, façon de tenir la pièce, etc.).\n- Traiter un nombre de cycles arbitraire (ex. vingt compressions) comme une cote officielle : c'est un protocole à assumer comme tel.\n\n**Résultat final — les quatre points :** (1) migration de la couche externe hors couture après compressions manuelles ; (2) contact structure / couche interne-carton en fin de compression ; (3) état de la membrane cloison après cycles ; (4) échappement de l'air par les quatre trous de $2\\ \\mathrm{mm}$ pendant la compression. Chacun se termine par un constat écrit, sans promesse de durée de vie, de résistance ni de performance.",
+   "valide": false,
+   "erreurs": "Mesure inventée : le corrigé présente une « hauteur de couture 2 mm » comme repère de la fiche 03, mais aucune telle cote n'apparaît dans le chapitre fourni. Par ailleurs, la phrase attribuée à la fiche « quatre trous de 2 mm pour laisser l'air s'échapper lors de la compression » extrapolme l'extrait tronqué (« … pour la ») : la fonction des trous n'est pas entièrement vérifiable dans le texte donné.",
+   "controles": [
+    {
+     "expression": "4+6+5",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    },
+    {
+     "expression": "15-6-5",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "15-4-6",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "4",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    }
+   ]
+  }
+ ]
+}

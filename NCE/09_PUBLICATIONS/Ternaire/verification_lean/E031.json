@@ -1,0 +1,15 @@
+{
+ "id": "E031",
+ "chapitre": 4,
+ "nature": "Lemme",
+ "titre": "des deux sous-algèbres",
+ "enonce": "Les ensembles $\\{0\\}$ et $\\{T,1\\}$ sont stables par $\\neg$, $\\min$ et $\\max$. Preuve : $\\neg 0 = 0$ ; $\\neg T = 1$, $\\neg 1 = T$ ; $\\min(T,1) = T$, $\\max(T,1) = 1$. Conséquence immédiate : toute fonction $f$ calculée par un circuit sur cette base, sans constante, vérifie",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:89:21: error: Application type mismatch: The argument\n  rfl\nhas type\n  ?m.94 = ?m.94\nbut is expected to have type\n  True\nin the application\n  Or.inr rfl\nFichier.lean:92:21: error: Application type mismatch: The argument\n  rfl\nhas type\n  ?m.108 = ?m.108\nbut is expected to have type\n  True\nin the application\n  Or.inl rfl\nFichier.lean:100:22: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  eval c₁ env = T\n\ncase Min.right.inl\nn : ℕ\nc₁ c₂ : Circuit n\nih₁ : (eval c₁ fun x => Zero) = Zero ∧ ∀ (env : Fin n → Ternaire), allIn {T, One} env → eval c₁ env ∈ {T, One}\nih₂ : (eval c₂ fun x => Zero) = Zero ∧ ∀ (env : Fin n → Ternaire), allIn {T, One} env → eval c₂ env ∈ {T, One}\nenv : Fin n → Ternaire\nh : allIn {T, One} env\nh₂ : eval c₂ env = T ∨ eval c₂ env = One\nh✝ : eval c₁ env = T\n⊢ (eval c₁ env).min (eval c₂ env) = T ∨ (eval c₁ env).min (eval c₂ env) = One\nFichier.lean:109:22: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  eval c₁ env = T\n\ncase Max.right.inl\nn : ℕ\nc₁ c₂ : Circuit n\nih₁ : (eval c₁ fun x => Zero) = Zero ∧ ∀ (env : Fin n → Ternaire), allIn {T, One} env → eval c₁ env ∈ {T, One}\nih₂ : (eval c₂ fun x => Zero) = Zero ∧ ∀ (env : Fin n → Ternaire), allIn {T, One} env → eval c₂ env ∈ {T, One}\nenv : Fin n → Ternaire\nh : allIn {T, One} env\nh₂ : eval c₂ env = T ∨ eval c₂ env = One\nh✝ : eval c₁ env = T\n⊢ (eval c₁ env).max (eval c₂ env) = T ∨ (eval c₁ env).max (eval c₂ env) = One\n",
+ "hypotheses_ajoutees": "Aucune. La sémantique des circuits est définie classiquement par induction structurelle."
+}

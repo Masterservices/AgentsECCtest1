@@ -42,7 +42,7 @@ De là est née l'idée du journal des erreurs : non pas une liste de honte, mai
 
 ### Ancrer : émotion, contexte, récit, corps, sommeil
 
-Toutefois, une mémoire travaillée uniquement par la logique de l'intervalle et du rappel resterait pauvre. La partie consacrée aux poignées de la réécriture rappelle que nous ne mémorisons jamais des informations abstraites dans un vide. Nous les encodons dans un contexte, avec une émotion, parfois une image, une sensation, un rythme. Et nous les consolidons aussi �� sans effort conscient — pendant le sommeil et les phases de repos.
+Toutefois, une mémoire travaillée uniquement par la logique de l'intervalle et du rappel resterait pauvre. La partie consacrée aux poignées de la réécriture rappelle que nous ne mémorisons jamais des informations abstraites dans un vide. Nous les encodons dans un contexte, avec une émotion, parfois une image, une sensation, un rythme. Et nous les consolidons aussi à sans effort conscient — pendant le sommeil et les phases de repos.
 
 L'émotion est un modulateur puissant, mais elle a ses excès. Une émotion trop diffuse peut envahir le contenu et brouiller les détails. L'enjeu n'est pas de rendre chaque apprentissage spectaculairement émotionnel, mais de comprendre ce qui, dans une matière, mérite une attention vive, un enjeu personnel, une mise en relation avec ce qui compte pour soi. De même, le contexte n'est pas un simple décor. Ce que l'on apprend dans un lieu, une posture, une ambiance sonore tend à y être mieux récupéré. D'où l'intérêt de varier les contextes d'étude, de pratiquer dans des conditions proches de celles de la performance, de ne pas toujours s'enfermer dans la même bibliothèque au même bureau avec le même café.
 

@@ -1,0 +1,15 @@
+{
+ "id": "E004",
+ "chapitre": 1,
+ "nature": "Corollaire",
+ "titre": "troncature = arrondi au plus proche",
+ "enonce": "Pour $n$ entier et $k \\ge 1$, $$\\bigl| n - T_k(n) \\bigr| \\;\\le\\; \\frac{3^k - 1}{2} \\;<\\; \\frac{3^k}{2}, \\qquad T_k(n) = 3^k \\left\\lfloor \\frac{n}{3^k} \\right\\rceil,$$",
+ "statut_livre": "",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:34:17: error: No goals to be solved\nFichier.lean:37:45: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c + d - e ≥ 1\n  b ≥ 0\n  b - d ≥ 0\n  a ≥ 1\nwhere\n a := ↑k\n b := (q - 1) / 2\n c := n / q * q\n d := n % q\n e := n\nFichier.lean:38:35: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≤ -1\n  b ≥ 0\n  b - c ≥ 0\n  a ≥ 1\nwhere\n a := ↑k\n b := (q - 1) / 2\n c := n % q\nFichier.lean:39:31: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  b - c ≤ -1\n  2*b - c ≤ -1\n  a ≥ 1\nwhere\n a := ↑k\n b := (q - 1) / 2\n c := n % q\n",
+ "hypotheses_ajoutees": "Aucune. La définition de T_k comme arrondi au plus proche multiple de 3^k est construite explicitement via la division euclidienne (sans ex æquo car 3^k est impair)."
+}

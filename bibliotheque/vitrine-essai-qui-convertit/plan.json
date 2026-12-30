@@ -1,0 +1,602 @@
+{
+ "titre": "L'Essai qui convertit",
+ "sous_titre": "Transformer un premier essai en habitude sans piéger l'utilisateur : 45 fiches étape — friction — micro-correction, des trois premiers gestes au renouvellement",
+ "bibliographie": [
+  {
+   "auteur": "Nir Eyal (avec Ryan Hoover)",
+   "titre": "Hooked : How to Build Habit-Forming Products",
+   "annee": "2014",
+   "idee": "L'adoption repose sur une boucle : déclencheur, action, réponse variable, investissement. L'habitude se construit par micro-usages répétés, rarement par une inscription réussie.",
+   "apport": "La boucle sert de grille de lecture du premier succès, sans pressions artificielles : le déclencheur reste choisi, visible et réversible."
+  },
+  {
+   "auteur": "Charles Duhigg",
+   "titre": "The Power of Habit",
+   "annee": "2012",
+   "idee": "Une habitude se décompose en signal, routine et récompense. On la modifie plus sûrement en changeant la routine qu'en comptant sur la seule volonté.",
+   "apport": "On identifie le signal qui amène l'utilisateur adulte à revenir, puis on conçoit une récompense immédiate, honnête et liée à l'usage réel."
+  },
+  {
+   "auteur": "James Clear",
+   "titre": "Atomic Habits",
+   "annee": "2018",
+   "idee": "Les petits gestes répétés comptent plus que les grands élans. Rendre un geste évident, attrayant, facile et satisfaisant suffit souvent à l'installer.",
+   "apport": "La réduction du geste et la conception de l'environnement sont appliquées aux trois premiers gestes de l'onboarding, puis à la relance après interruption."
+  },
+  {
+   "auteur": "Eric Ries",
+   "titre": "The Lean Startup",
+   "annee": "2011",
+   "idee": "Construire, mesurer, apprendre : le produit minimal viable sert à obtenir un apprentissage validé plutôt qu'à prouver une intuition.",
+   "apport": "L'essai devient un dispositif d'apprentissage : chaque modification est une hypothèse associée à un signal de lecture, jamais une promesse de résultat."
+  },
+  {
+   "auteur": "Dan Olsen",
+   "titre": "The Lean Product Playbook",
+   "annee": "2015",
+   "idee": "L'adéquation produit-marché se décompose en besoin, proposition de valeur, fonctionnalités et expérience utilisateur.",
+   "apport": "On distingue le besoin réel du simple attrait de l'interface, pour qu'un bel onboarding ne masque pas un usage sans valeur."
+  },
+  {
+   "auteur": "Steve Krug",
+   "titre": "Don't Make Me Think",
+   "annee": "2000",
+   "idee": "L'utilisateur scanne plus qu'il ne lit. Une interface claire réduit les choix, emploie des libellés parlants et rend l'action suivante évidente.",
+   "apport": "La règle des trois gestes, les libellés en langage d'usage et le test de clarté des écrans d'essai en sont issus, réécrits dans notre propre vocabulaire."
+  },
+  {
+   "auteur": "Don Norman",
+   "titre": "The Design of Everyday Things",
+   "annee": "1988",
+   "idee": "Affordance, retour d'information, contraintes et réversibilité expliquent la compréhension d'un objet. Une erreur est souvent un défaut de conception.",
+   "apport": "Chaque friction est traitée comme un défaut du dispositif, non comme une faute de l'utilisateur ; la sortie facile devient un critère de qualité."
+  },
+  {
+   "auteur": "Chris Anderson",
+   "titre": "Free : The Future of a Radical Price",
+   "annee": "2009",
+   "idee": "Le gratuit modifie la structure de la valeur et peut servir à l'acquisition, mais son coût est payé ailleurs, par l'attention, les données ou la suite payante.",
+   "apport": "On garde la lucidité économique : gratuit n'est pas sans coût, donc le périmètre et la suite payante sont explicites dès le départ."
+  },
+  {
+   "auteur": "Sean Ellis et Morgan Brown",
+   "titre": "Hacking Growth",
+   "annee": "2017",
+   "idee": "La croissance se travaille par cycles d'expérimentation transversaux, le long de l'acquisition, de l'activation, de la rétention et de la monétisation.",
+   "apport": "Le lexique activation, rétention et conversion est repris, avec des exemples chiffrés systétiquetés comme hypothèses à vérifier."
+  },
+  {
+   "auteur": "Alistair Croll et Benjamin Yoskovitz",
+   "titre": "Lean Analytics",
+   "annee": "2013",
+   "idee": "Une seule métrique pertinente par étape vaut mieux qu'un tableau de bord fourni. Le stade de l'activité détermine ce qu'il faut observer.",
+   "apport": "Une métrique principale par phase d'essai et des garde-fous simples remplacent les indicateurs qui rassurent sans apprendre."
+  },
+  {
+   "auteur": "Ron Kohavi, Diane Tang et Ya Xu",
+   "titre": "Trustworthy Online Controlled Experiments",
+   "annee": "2020",
+   "idee": "Les tests en ligne exigent rigueur, métriques de garde-fou et prudence face aux effets novateurs et aux pièges statistiques.",
+   "apport": "Protocle sobre : une hypothèse, une métrique principale, un garde-fou, une durée, puis une lecture prudente des résultats."
+  },
+  {
+   "auteur": "Clayton M. Christensen, Taddy Hall, Karen Dillon et David S. Duncan",
+   "titre": "Competing Against Luck",
+   "annee": "2016",
+   "idee": "Le client embauche un produit pour accomplir un travail précis. Innover consiste à mieux accomplir ce travail, pas à ajouter des fonctionnalités.",
+   "apport": "La question du travail à accomplir ouvre chaque chapitre : que vient faire l'utilisateur adulte pendant l'essai, exactement, et dans quelle situation ?"
+  },
+  {
+   "auteur": "Robert B. Cialdini",
+   "titre": "Influence : The Psychology of Persuasion",
+   "annee": "1984",
+   "idee": "Réciprocité, cohérence, preuve sociale, affinité, autorité et rareté décrivent des leviers d'acceptation souvent inconscients.",
+   "apport": "La cohérence volontaire est conservée comme idée d'engagement, tandis que les faux compteurs, fausses urgences et pressions sont explicitement écartés."
+  },
+  {
+   "auteur": "Teresa Torres",
+   "titre": "Continuous Discovery Habits",
+   "annee": "2021",
+   "idee": "Des conversations courtes et régulières avec les utilisateurs révèlent des opportunités mieux que de grands questionnaires espacés.",
+   "apport": "La relance humaine à mi-parcours est cadrée comme une recherche d'opportunité et non comme un argumentaire de vente."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le contrat d'essai : l'usage avant l'inscription",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "L'essai n'est pas une porte d'entrée, c'est une promesse d'usage",
+     "objectif": "Cadrer l'essai comme un dispositif de décision pour l'utilisateur adulte, non comme un tunnel de vente. Cible : 3 500 mots, sans promesse de résultat garanti.",
+     "sections": [
+      "Ce que l'utilisateur croit accepter quand il commence",
+      "Inscription réussie, usage avorté : le faux succès",
+      "Les trois promesses d'un essai honnête : clarté, utilité, sortie",
+      "Le travail à accomplir pendant l'essai",
+      "La durée de vie d'une première impression : hypothèses chiffrées",
+      "Ce que ce livre ne promet pas : ni garantie, ni conseil personnalisé"
+     ],
+     "exercices": [
+      "Reformuler en une phrase la promesse d'essai de votre service, sans adjectif commercial.",
+      "Lister trois situations où un utilisateur adulte renonce avant d'avoir réellement essayé.",
+      "Repérer dans votre écran d'accueil un mot qui promet plus que le produit ne fait.",
+      "Écrire une phrase de non-promesse à placer près du bouton de démarrage."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Pourquoi l'usage vaut mieux que l'inscription",
+     "objectif": "Montrer que la collecte de compte doit servir le premier geste utile et non le précéder systématiquement. Cible : 3 500 mots.",
+     "sections": [
+      "Le formulaire comme péage cognitif",
+      "Compter les champs, pas seulement les clics",
+      "Comprendre avant de demander : différer la collecte",
+      "L'essai sans compte : limites et précautions",
+      "Le coût d'une donnée inutile",
+      "Hypothèse chiffrée : un champ supprimé, quel signal observer"
+     ],
+     "exercices": [
+      "Supprimer un champ du formulaire et noter ce qui devra être déduit autrement.",
+      "Dessiner deux versions du même écran : une avec compte, une sans compte.",
+      "Établir la liste des données réellement nécessaires au premier résultat visible.",
+      "Mesurer le temps jusqu'au premier geste utile avant et après simplification, comme hypothèse."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Durée d'essai : sept, quatorze ou trente jours ?",
+     "objectif": "Relier la durée au rythme d'usage plutôt qu'à une habitude du marché. Cible : 3 500 mots, chiffres présentés comme hypothèses.",
+     "sections": [
+      "La durée n'est pas un avantage, c'est une contrainte de rythme",
+      "Sept jours : la logique du geste répété",
+      "Quatorze jours : la logique de la première habitude",
+      "Trente jours : la logique d'un cycle complet",
+      "Le compte à rebours comme information, pas comme menace",
+      "Tableau d'hypothèses : durée, fréquence, signal d'activation",
+      "Prolonger sans négocier : le geste plutôt que le délai"
+     ],
+     "exercices": [
+      "Choisir une durée d'essai et écrire la raison en une seule phrase.",
+      "Simuler trois profils d'utilisateurs adultes avec des rythmes différents, en étiquetant les chiffres comme hypothèses.",
+      "Remplacer une phrase d'urgence par une phrase d'information sur la date.",
+      "Décider à l'avance ce qui déclenche une prolongation et consigner cette règle."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Périmètre et conditions lisibles : la page qui évite la mauvaise surprise",
+     "objectif": "Donner une méthode de rédaction d'une page d'essai compréhensible sans effort. Cible : 3 500 mots.",
+     "sections": [
+      "Une seule page pour tout dire",
+      "Ce qui est inclus, ce qui est exclu, ce qui est à part",
+      "Les verbes qui créent des zones grises",
+      "Le bouton qui change de sens : continuer ou renouveler",
+      "Les astérisques qui cachent une condition",
+      "Lire la page à voix haute comme un utilisateur pressé",
+      "Modèle de page en trois paragraphes, à adapter sans recopier"
+     ],
+     "exercices": [
+      "Réécrire une condition d'essai en trois phrases sans note de bas de page.",
+      "Surligner tous les mots à sens multiple dans votre page actuelle.",
+      "Demander à une personne adulte extérieure de reformuler le périmètre avec ses mots.",
+      "Créer une checklist de lisibilité en six points à réutiliser à chaque mise à jour."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — Trois gestes et un premier succès",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "Le premier écran : une poignée de porte, pas un discours",
+     "objectif": "Concevoir un accueil qui oriente vers l'action utile en moins de quelques secondes. Cible : 3 500 mots.",
+     "sections": [
+      "Ce que l'on voit en moins de deux secondes",
+      "Le titre qui nomme le travail à accomplir",
+      "Le sous-titre qui dit ce qui va se passer",
+      "Le bouton unique et son voisin discret",
+      "Ce que l'on retire : bandeaux, badges, promesses superflues",
+      "Test du miroir : relire l'écran comme un adversaire bienveillant"
+     ],
+     "exercices": [
+      "Réduire le titre de l'écran d'accueil à huit mots qui décrivent l'usage.",
+      "Retirer un élément visuel et observer ce qui reste compris.",
+      "Écrire le sous-titre comme une suite logique du titre, sans adjectif promotionnel.",
+      "Noter les questions qu'un utilisateur adulte se pose encore après deux secondes de lecture."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Trois gestes, pas un de plus",
+     "objectif": "Structurer l'onboarding autour d'une séquence minimale qui mène à un résultat visible. Cible : 3 500 mots.",
+     "sections": [
+      "Pourquoi trois gestes",
+      "Geste un : choisir un contexte",
+      "Geste deux : fournir une matière",
+      "Geste trois : obtenir un résultat visible",
+      "L'ordre des gestes et le coût d'un changement d'ordre",
+      "Les gestes à reporter après le premier succès",
+      "Hypothèse chiffrée : durée cible des trois gestes"
+     ],
+     "exercices": [
+      "Écrire vos trois gestes sur trois lignes, chacun commençant par un verbe d'usage.",
+      "Supprimer le quatrième geste et décrire où il sera reproposé plus tard.",
+      "Inverser deux gestes puis comparer la clarté ressentie à voix haute.",
+      "Fixer une durée cible hypothétique pour la séquence et prévoir comment la vérifier."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "Le premier succès guidé : la première preuve",
+     "objectif": "Définir et produire un premier succès immédiat, compréhensible et réutilisable. Cible : 3 500 mots.",
+     "sections": [
+      "Définir le succès avant de dessiner l'écran",
+      "Un résultat visible, daté, réutilisable",
+      "La main tendue sans la main forcée",
+      "Quand proposer un exemple : démo, modèle, données factices",
+      "Le premier « j'ai compris » et le premier « à quoi ça sert »",
+      "Éviter le tutoriel qui interrompt",
+      "Mesurer le succès sans le confondre avec la satisfaction"
+     ],
+     "exercices": [
+      "Écrire en une phrase ce qui doit être vrai pour que la première session soit réussie.",
+      "Concevoir un résultat visible qui puisse être montré à quelqu'un d'autre.",
+      "Remplacer une étape obligatoire par une suggestion désactivable.",
+      "Choisir deux signaux : un pour le succès, un pour la satisfaction, et les distinguer."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Données minimales, état vide utile",
+     "objectif": "Réduire la charge de saisie et faire de l'absence de données un moment utile. Cible : 3 500 mots.",
+     "sections": [
+      "Demander moins pour mieux servir",
+      "Les données qui améliorent réellement le premier résultat",
+      "L'état vide comme invitation, pas comme désert",
+      "Exemples pré-remplis et leur limite",
+      "Le droit de ne pas remplir",
+      "Rythme et reprise : revenir après une interruption",
+      "Hypothèses chiffrées sur la complétion des profils"
+     ],
+     "exercices": [
+      "Classer chaque champ demandé : indispensable, utile plus tard, superflu.",
+      "Rédiger un état vide en deux phrases : une explication, une action.",
+      "Prévoir un chemin complet pour l'utilisateur qui ne remplit rien.",
+      "Écrire une hypothèse chiffrée sur la complétion, puis la méthode pour la vérifier."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — Notifications et signaux : accompagner sans presser",
+   "chapitres": [
+    {
+     "numero": 9,
+     "titre": "Notifications utiles plutôt que pressantes",
+     "objectif": "Faire de chaque notification un service rendu et non une relance anxieuse. Cible : 3 500 mots.",
+     "sections": [
+      "La pertinence avant la fréquence",
+      "Trois raisons légitimes de notifier",
+      "Le test de la phrase utile",
+      "Le coût d'une interruption",
+      "Personnalisation sans surveillance",
+      "Le canal choisi par l'utilisateur",
+      "Hypothèses chiffrées : ouvertures et désabonnements"
+     ],
+     "exercices": [
+      "Écrire cinq notifications puis en supprimer trois qui n'apportent rien.",
+      "Ajouter à chaque notification restante le bénéfice concret en une phrase.",
+      "Vérifier que chaque message peut être désactivé sans perdre le service.",
+      "Définir un garde-fou : nombre maximal de messages par semaine, hypothèse à calibrer."
+     ]
+    },
+    {
+     "numero": 10,
+     "titre": "Cadence et calendrier des relances",
+     "objectif": "Donner un cadre de timing sobre, lisible et révocable. Cible : 3 500 mots.",
+     "sections": [
+      "J0, J2, J7 : trois moments, trois intentions",
+      "Le message qui apporte quelque chose",
+      "Rédiger sans culpabiliser",
+      "Arrêter après une réponse claire",
+      "Les heures calmes comme service rendu",
+      "Tableau de bord des relances, avec chiffres hypothétiques"
+     ],
+     "exercices": [
+      "Attribuer une intention différente à chacun de vos trois moments de relance.",
+      "Réécrire un message qui dit « vous n'avez pas encore » en une phrase neutre.",
+      "Prévoir la règle d'arrêt après une réponse ou un désabonnement.",
+      "Décider de vos heures calmes et les rendre visibles dans les préférences."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "La sortie facile : désactiver, reporter, arrêter",
+     "objectif": "Traiter la sortie comme une preuve de confiance et un signal d'apprentissage. Cible : 3 500 mots.",
+     "sections": [
+      "Le bouton de désactivation visible",
+      "Reporter plutôt que supprimer",
+      "La résiliation en clair dès le départ",
+      "Ce que révèle un désabonnement",
+      "La confiance se mesure aussi aux sorties",
+      "Hypothèses chiffrées sur le désabonnement"
+     ],
+     "exercices": [
+      "Compter le nombre d'étapes entre le souhait d'arrêter et l'arrêt effectif.",
+      "Ajouter une option de report avec une date choisie par l'utilisateur.",
+      "Réécrire votre phrase de résiliation sans euphémisme.",
+      "Créer une case de motif facultative, une seule question, sans obligation."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Activation et abandon : deux signaux, pas un score",
+     "objectif": "Définir des signaux d'usage interprétables sans transformer l'utilisateur en cible. Cible : 3 500 mots.",
+     "sections": [
+      "Définir le geste d'activation",
+      "Fréquence nécessaire pour qu'un geste devienne une habitude",
+      "Les signaux faibles d'abandon",
+      "Ce que les journaux d'activité ne disent pas",
+      "Construire un indicateur d'abandon sans jugement",
+      "Hypothèses chiffrées : J1, J7, J30",
+      "Garde-fous : ne pas transformer un signal en sanction"
+     ],
+     "exercices": [
+      "Écrire la définition opérationnelle de votre activation en une phrase.",
+      "Lister trois signaux faibles qui ne sont pas des preuves d'abandon.",
+      "Décider ce qui déclenche une aide et ce qui ne déclenche rien.",
+      "Remplacer un score opaque par deux indicateurs lisibles par l'équipe."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — La relance humaine à mi-parcours",
+   "chapitres": [
+    {
+     "numero": 13,
+     "titre": "Pourquoi le milieu du chemin décide",
+     "objectif": "Comprendre le point de doute à mi-essai et y répondre par une attention utile. Cible : 3 500 mots.",
+     "sections": [
+      "Le milieu d'essai, moment de doute",
+      "Ce que l'on sait à mi-parcours",
+      "Ce que l'on ne sait pas encore",
+      "La question ouverte comme outil",
+      "Le bon moment : ni trop tôt, ni le dernier jour",
+      "Hypothèses chiffrées sur le point de bascule"
+     ],
+     "exercices": [
+      "Repérer dans votre parcours le moment où l'utilisateur a déjà essayé sans encore décider.",
+      "Écrire une question ouverte qui n'attende pas une réponse commerciale.",
+      "Lister ce que vous savez réellement à ce moment et ce que vous inventez.",
+      "Choisir une fenêtre d'envoi et la justifier comme hypothèse."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "Un message humain, une seule demande",
+     "objectif": "Écrire une relance courte, adulte et non压ressante, qui invite à préciser une difficulté. Cible : 3 500 mots.",
+     "sections": [
+      "Écrire comme une personne adulte à une personne adulte",
+      "Une question, pas une séquence",
+      "La preuve que l'on a lu le parcours",
+      "Le ton qui n'implore pas",
+      "Les trois phrases à éviter",
+      "Modèles de relance à réécrire, sans marque ni nom propre"
+     ],
+     "exercices": [
+      "Réécrire votre relance actuelle en quatre lignes maximum.",
+      "Remplacer une demande de paiement par une demande de précision.",
+      "Ajouter un détail factuel du parcours qui montre une attention réelle.",
+      "Supprimer toute phrase qui suggère une urgence fictive."
+     ]
+    },
+    {
+     "numero": 15,
+     "titre": "Segments et situations : adapter sans étiqueter",
+     "objectif": "Adapter la relance à la situation d'usage sans enfermer l'utilisateur dans une catégorie. Cible : 3 500 mots.",
+     "sections": [
+      "Segmenter par situation d'usage",
+      "Actifs, hésitants, silencieux",
+      "Le risque des étiquettes permanentes",
+      "Quand la relance humaine ne doit pas avoir lieu",
+      "Le passage au support : quelques règles simples",
+      "Hypothèses chiffrées par segment"
+     ],
+     "exercices": [
+      "Décrire vos segments par des situations et non par des jugements.",
+      "Prévoir une date d'expiration pour chaque étiquette.",
+      "Écrire un cas où vous renoncez délibérément à relancer.",
+      "Définir ce qui fait passer un message du automate au humain, et inversement."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "Récupérer sans culpabiliser",
+     "objectif": "Accepter qu'un essai ne se transforme pas et tirer un enseignement propre de l'absence de conversion. Cible : 3 500 mots.",
+     "sections": [
+      "Accepter le non-retour",
+      "La relance après abandon : une seule fois",
+      "Proposer de l'aide, pas une remise",
+      "Le dernier jour sans chantage",
+      "Archiver proprement les données",
+      "Ce que l'on apprend d'un essai non converti"
+     ],
+     "exercices": [
+      "Remplacer une dernière relance commerciale par une offre d'aide facultative.",
+      "Décider d'une règle : une seule relance après silence, puis arrêt.",
+      "Écrire la phrase de clôture que l'utilisateur lira après la fin de l'essai.",
+      "Consigner trois apprentissages possibles d'un essai non converti."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Du geste à l'abonnement : rendre la suite évidente",
+   "chapitres": [
+    {
+     "numero": 17,
+     "titre": "Le moment de la proposition",
+     "objectif": "Placer l'offre après une preuve d'usage, au moment où elle prolonge le travail à accomplir. Cible : 3 500 mots.",
+     "sections": [
+      "Proposer après la preuve, pas avant",
+      "Les trois signaux qui autorisent l'offre",
+      "L'offre comme continuation du travail à accomplir",
+      "Le bon écran et les mauvais moments",
+      "Une phrase de transition honnête",
+      "Hypothèses chiffrées : conversion après succès"
+     ],
+     "exercices": [
+      "Définir les trois signaux qui, chez vous, autorisent une proposition.",
+      "Écrire la phrase qui relie le résultat obtenu à la suite payante.",
+      "Retirer l'offre d'un écran où elle interrompt une tâche en cours.",
+      "Étiqueter comme hypothèse tout chiffre de conversion avancé en réunion."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Clarifier le renouvellement",
+     "objectif": "Rendre date, montant et périmètre visibles avant l'échéance, en termes généraux. Cible : 3 500 mots, hors conseil juridique personnalisé.",
+     "sections": [
+      "Date, montant, périmètre : les trois faits",
+      "Le mot renouvellement avant l'échéance",
+      "Rappel amont et accusé de réception",
+      "Changer de formule sans changer de promesse",
+      "Résilier : chemin court et langage clair",
+      "Modèle de message de clarification, général et non personnalisé"
+     ],
+     "exercices": [
+      "Écrire un message de rappel qui contienne les trois faits et rien d'autre.",
+      "Vérifier que le montant et la date sont visibles sans ouvrir un lien.",
+      "Réduire le chemin de résiliation à trois gestes maximum.",
+      "Faire relire le message par une personne adulte qui n'a pas le contexte."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Le cadre général, sans conseil personnalisé",
+     "objectif": "Distinguer les informations générales utiles des décisions qui relèvent d'un professionnel. Cible : 3 500 mots.",
+     "sections": [
+      "Ce que l'auteur peut affirmer",
+      "Ce qui relève d'un professionnel : juridique, fiscal, médical, financier",
+      "Parler en règles générales, pas en cas particuliers",
+      "Les mentions utiles et leur lisibilité",
+      "Quand orienter vers un spécialiste",
+      "Hypothèses, incertitudes et formules prudentes"
+     ],
+     "exercices": [
+      "Remplacer une affirmation absolue par une formulation générale et datée.",
+      "Identifier les phrases de votre page qui pourraient être lues comme un conseil personnalisé.",
+      "Écrire une mention d'orientation vers un professionnel, en une phrase claire.",
+      "Marquer trois points du parcours où l'incertitude doit être dite explicitement."
+     ]
+    },
+    {
+     "numero": 20,
+     "titre": "Tarifs et paliers : une suite logique, pas un péage",
+     "objectif": "Rendre la tarification compréhensible par rapport à l'usage déjà obtenu. Cible : 3 500 mots.",
+     "sections": [
+      "Aligner le prix sur la valeur d'usage perçue",
+      "Deux paliers suffisent souvent",
+      "Ce qui change réellement entre paliers",
+      "Les options qui créent de la confusion",
+      "Années, mois, engagement : écrire les unités",
+      "Hypothèses chiffrées et garde-fou de satisfaction"
+     ],
+     "exercices": [
+      "Écrire en une phrase ce qui justifie le palier supérieur par l'usage.",
+      "Supprimer une option qui n'est comprise que par l'équipe interne.",
+      "Reformuler une unité de temps ambiguë en toutes lettres.",
+      "Ajouter un garde-fou : une question de satisfaction posée après le passage."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie VI — Mesurer, corriger, transmettre",
+   "chapitres": [
+    {
+     "numero": 21,
+     "titre": "Le tableau de bord minimal",
+     "objectif": "Suivre trois mesures et quelques garde-fous, sans confondre activité et valeur. Cible : 3 500 mots, chiffres hypothétiques.",
+     "sections": [
+      "Activation, rétention J7/J30, conversion d'essai",
+      "Définitions opérationnelles",
+      "La métrique principale par phase",
+      "Garde-fous : plaintes, désabonnements, retours",
+      "Fréquence de lecture et taille de l'échantillon",
+      "Hypothèses chiffrées de référence, jamais de garantie"
+     ],
+     "exercices": [
+      "Écrire la définition exacte de votre activation, de votre J7 et de votre J30.",
+      "Choisir une seule métrique principale pour la semaine à venir.",
+      "Ajouter deux garde-fous visibles dans le même tableau.",
+      "Marquer tous les chiffres de référence comme hypothèses à confirmer."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Tester une micro-correction à la fois",
+     "objectif": "Installer une discipline d'expérimentation modeste et lisible. Cible : 3 500 mots.",
+     "sections": [
+      "Écrire l'hypothèse avant la modification",
+      "Groupes, durée, métrique de garde-fou",
+      "Effets novateurs et effets durables",
+      "Lire un résultat négatif",
+      "Quand ne pas tester : petit volume, enjeu de confiance",
+      "Journal des décisions",
+      "Citations très courtes et attribuées : emprunter sans recopier"
+     ],
+     "exercices": [
+      "Rédiger une hypothèse avec un signe attendu, une métrique et une durée.",
+      "Choisir un garde-fou qui peut stopper l'expérience avant son terme.",
+      "Décrire comment vous lirez un résultat contraire à votre attente.",
+      "Ouvrir un journal des décisions avec la date, le motif et le résultat appris."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Les erreurs qui transforment l'essai gratuit en mauvaise surprise",
+     "objectif": "Reconnaître les erreurs fréquentes et les corriger avant publication. Cible : 3 500 mots.",
+     "sections": [
+      "Compte à rebours anxiogène",
+      "Conditions cachées et astérisques",
+      "Notifications qui pressent et onboarding spectacle",
+      "Renouvellement surprise",
+      "Relance humaine devenue script de vente",
+      "Métriques qui masquent le mécontentement",
+      "Checklist finale avant publication"
+     ],
+     "exercices": [
+      "Parcourir votre essai en notant chaque moment où l'utilisateur perd le contrôle.",
+      "Remplacer une urgence artificielle par une information datée.",
+      "Relire une relance humaine en supprimant tout verbe de pression.",
+      "Cocher la checklist finale et laisser une case non cochée si le doute subsiste."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "Les 45 fiches étape — friction — micro-correction",
+     "objectif": "Livrer le catalogue classé par objectif et expliquer comment l'employer sans recette universelle. Cible : 3 500 mots.",
+     "sections": [
+      "Mode d'emploi : une friction, une correction, un signal de lecture",
+      "Fiches 1 à 9 : rendre le démarrage évident",
+      "Fiches 10 à 18 : cadrer durée, périmètre, conditions",
+      "Fiches 19 à 27 : sécuriser les trois gestes et le premier succès",
+      "Fiches 28 à 35 : notifications, activation, abandon, relance",
+      "Fiches 36 à 41 : passage à l'abonnement et renouvellement",
+      "Fiches 42 à 45 : mesure, expérimentation, clôture propre"
+     ],
+     "exercices": [
+      "Choisir trois fiches correspondant à votre plus grosse friction et les appliquer en une semaine.",
+      "Rédiger une fiche 46 dans votre contexte, puis la retirer si elle ne tient pas en dix lignes.",
+      "Classer vos propres frictions par objectif : démarrage, clarté, usage, confirmation, mesure.",
+      "Relire le parcours comme un utilisateur adulte qui n'a rien à acheter et noter les endroits qui pressent."
+     ]
+    }
+   ]
+  }
+ ]
+}

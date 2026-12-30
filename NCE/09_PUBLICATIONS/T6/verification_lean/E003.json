@@ -1,0 +1,15 @@
+{
+ "id": "E003",
+ "chapitre": 4,
+ "nature": "Théorème",
+ "titre": "",
+ "enonce": ": Pour tout graphe $G$, $\\mathrm{tw}(G) \\le \\mathrm{pw}(G)$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": false,
+ "ecarts": "La définition de TreeDecomp est trop faible : elle omet l'axiome de connexité/sous-arbre et ne modélise même pas la structure d'arbre sur l'ensemble d'indices I. Donc tw n'est pas la largeur d'arbre du livre, mais l'infimum sur des familles de sacs arbitraires couvrant seulement les sommets et les arêtes. Cela peut être bien plus petit : pour K_n, les sacs {u,v} indexés par les arêtes donnent une pseudo-décomposition de largeur 2, alors que tw(K_n)=n−1. Le théorème tw≤pw est vrai pour cet objet affaibli, par inclusion pathWidths⊆treeWidths, mais il n'établit pas l'énoncé du livre. De plus, Set.ncard vaut 0 pour un ensemble infini, donc la gestion annoncée des graphes infinis via ℕ∞ sous-estime aussi les largeurs infinies.",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:10:2: error(lean.unknownIdentifier): Unknown constant `Cardinal.toENNReal`\nFichier.lean:70:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidablePred (Membership.mem S_nat)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nFichier.lean:71:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidablePred (Membership.mem S_nat)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nFichier.lean:79:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidablePred (Membership.mem S_nat)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nFichier.lean:80:6: error: `simp` made no progress\nFichier.lean:86:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  DecidablePred (Membership.mem S_nat)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nFichier.lean:87:8: error: `simp` made no progress\nFichier.lean:106:17: error: Failed to infer universe levels in type of binder `T`\n  TreeDecomp.{u_1, ?u.14} V E\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée par rapport au livre. La modélisation de l'arbre par un ordre partiel (arborescence) est équivalente à la définition topologique usuelle et permet une preuve directe de l'inclusion sans reconstruire la théorie des graphes non orientés."
+}

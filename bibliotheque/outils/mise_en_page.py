@@ -8,6 +8,7 @@ Format : 6x9 pouces (152,4 x 228,6 mm), police Times (WinAnsi).
 
 import argparse
 import json
+import glob
 import os
 import re
 import sys
@@ -46,6 +47,18 @@ MARGIN_TB = 18 * mm   # marges haut / bas
 
 BODY_DEFAULT = 10.0
 LEADING_DEFAULT = 12.5
+
+# ─── Police du code (blocs ```) : DejaVu Sans Mono si disponible ────────────
+FONT_CODE = "Courier"
+try:
+    from reportlab.pdfbase import pdfmetrics as _pm
+    from reportlab.pdfbase.ttfonts import TTFont as _TTF
+    _pm.registerFont(_TTF("CodeMono", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"))
+    FONT_CODE = "CodeMono"
+except Exception:
+    pass
+CODE_SIZE = 6.0
+CODE_COLS = 92   # caractères par ligne avant coupure (suite marquée par ↳)
 
 # ─── Polices : famille Times intégrée à ReportLab (WinAnsi) ─────────────────
 
@@ -145,13 +158,26 @@ MATH_FONT = BODY_DEFAULT  # taille des formules (fixée par build_book d'après 
 MATH_SCALE = 1.0          # réduit dans les tableaux (texte des cellules en 9 pt)
 
 def md_to_xml(text: str) -> str:
+    # Passages `entre accents graves` : petite formule -> écriture mathématique ; sinon police à chasse fixe,
+    # mis de côté avant le nettoyage WinAnsi pour garder les caractères grecs et phonétiques.
+    codes = []
+    def _code(m):
+        s = m.group(1)
+        if hasattr(mathrender, 'span_formule') and mathrender.span_formule(s):
+            return '$' + mathrender.texte_vers_latex(s).strip() + '$'
+        codes.append(s)
+        return f"{mathrender.TOKEN}C{len(codes) - 1}{mathrender.TOKEN}"
+    text = re.sub(r'`([^`\n]{1,200})`', _code, text)
     # Les formules $...$ / $$...$$ sont extraites avant toute mise en forme, puis rendues en images.
     text, maths = mathrender.protect(text)
     text = sanitize_winansi(text)
     text = escape_xml(text)
     text = inline_markup(text)
-    return mathrender.restore(text, maths, MATH_FONT * 0.95 * MATH_SCALE,
+    text = mathrender.restore(text, maths, MATH_FONT * 0.95 * MATH_SCALE,
                               fallback=lambda s: escape_xml(sanitize_winansi(s)))
+    tc = mathrender.TOKEN
+    return re.sub(tc + r'C(\d+)' + tc, lambda m: f'<font name="{FONT_CODE}" size="{MATH_FONT * 0.88 * MATH_SCALE:.1f}">'
+                  + escape_xml(codes[int(m.group(1))] if FONT_CODE != "Courier" else sanitize_winansi(codes[int(m.group(1))])) + '</font>', text)
 
 def strip_think_tags(text: str) -> str:
     return re.sub(r'', '', text, flags=re.DOTALL | re.IGNORECASE)
@@ -209,6 +235,33 @@ def math_block(tex: str, styles: dict) -> list:
     parts.append(Spacer(1, 3))
     return [KeepTogether(parts)]
 
+def code_block(code_lines: list, styles: dict) -> list:
+    """Bloc de code imprimé tel quel ; une ligne trop longue continue sur la suivante, précédée de ↳."""
+    from reportlab.platypus import Preformatted
+    # bloc qui ne contient que des formules écrites en texte brut : rendu en écriture mathématique
+    if hasattr(mathrender, 'bloc_formules') and mathrender.bloc_formules(code_lines):
+        rendu = []
+        for l in code_lines:
+            if not l.strip(): continue
+            rows = mathrender.display_rows(mathrender.texte_vers_latex(l), MATH_FONT)
+            if not rows: rendu = None; break
+            rendu += math_block(mathrender.texte_vers_latex(l), styles)
+        if rendu: return rendu
+    out = []
+    for l in code_lines:
+        l = l.replace('\t', '  ')
+        if FONT_CODE == "Courier":
+            l = sanitize_winansi(l)
+        while len(l) > CODE_COLS:
+            out.append(l[:CODE_COLS]); l = '↳ ' + l[CODE_COLS:]
+        out.append(l)
+    res = []
+    for k in range(0, len(out), 60):   # morceaux pour permettre les sauts de page
+        res.append(Preformatted('\n'.join(out[k:k + 60]), styles['code']))
+    res.append(Spacer(1, 6))
+    return res
+
+
 def parse_markdown(md_text: str, styles: dict) -> list:
     """Convertit le Markdown en flowables."""
     flowables = []
@@ -229,6 +282,7 @@ def parse_markdown(md_text: str, styles: dict) -> list:
         in_list = False
 
     code_fence = '`' * 3
+    code_lines = []
 
     while i < len(lines):
         line = lines[i]
@@ -236,12 +290,16 @@ def parse_markdown(md_text: str, styles: dict) -> list:
         if line.strip().startswith(code_fence):
             if in_code_block:
                 in_code_block = False
+                if code_lines:
+                    flowables.extend(code_block(code_lines, styles))
+                code_lines = []
             else:
                 in_code_block = True
                 flush_list()
             i += 1
             continue
         if in_code_block:
+            code_lines.append(line.rstrip('\r'))
             i += 1
             continue
 
@@ -272,6 +330,22 @@ def parse_markdown(md_text: str, styles: dict) -> list:
                 tex = ' '.join(buf)
             flowables.extend(math_block(tex.strip(), styles))
             i = j + 1
+            continue
+
+        # Illustration ![légende](chemin.png) : image centrée à la largeur du texte, légende en dessous
+        img_match = re.match(r'^!\[(.*)\]\((.+\.(?:png|jpg|jpeg))\)$', stripped, re.I)
+        if img_match and os.path.exists(img_match.group(2)):
+            flush_list()
+            from reportlab.lib.utils import ImageReader
+            iw, ih = ImageReader(img_match.group(2)).getSize()
+            w = PAGE_W - 2 * MARGIN_LR
+            img = RLImage(img_match.group(2), width=w, height=ih * w / iw)
+            img.hAlign = 'CENTER'
+            parts = [Spacer(1, 8), img, Spacer(1, 3)]
+            if img_match.group(1):
+                parts.append(safe_paragraph(f"<i>{md_to_xml(img_match.group(1))}</i>", styles['body']))
+            flowables.append(KeepTogether(parts + [Spacer(1, 6)]))
+            i += 1
             continue
 
         # Séparateur horizontal
@@ -401,6 +475,10 @@ def build_table(table_lines: list, styles: dict) -> list:
 
 def make_styles(corps: float, leading: float) -> dict:
     s = {}
+    s['code'] = ParagraphStyle(
+        'Code', fontName=FONT_CODE, fontSize=CODE_SIZE, leading=CODE_SIZE * 1.25,
+        backColor=HexColor('#f2f2f2'), borderPadding=(3, 3, 3, 3), spaceBefore=2, spaceAfter=0,
+    )
     s['body'] = ParagraphStyle(
         'Body', fontName=FONT_SERIF, fontSize=corps, leading=leading,
         alignment=TA_JUSTIFY, spaceAfter=corps * 0.55, spaceBefore=0,
@@ -570,10 +648,17 @@ def no_header_footer(canvas, doc):
 
 # ─── Lecture fichier ─────────────────────────────────────────────────────────
 
+def normalise_maths(text: str) -> str:
+    """\\( … \\) -> $…$ et \\[ … \\] -> $$…$$ : le moteur de formules ne lit que les dollars."""
+    text = re.sub(r'\\\[(.+?)\\\]', lambda m: '\n$$' + m.group(1).strip() + '$$\n', text, flags=re.S)
+    text = re.sub(r'\\\((.+?)\\\)', lambda m: '$' + m.group(1).strip() + '$', text, flags=re.S)
+    return text
+
+
 def read_file_safe(path: str) -> str:
     try:
         with open(path, 'r', encoding='utf-8', errors='replace') as f:
-            return f.read()
+            return normalise_maths(f.read())
     except Exception as e:
         print(f"\u26a0 Erreur lecture {path} : {e}", file=sys.stderr)
         return ""
@@ -747,6 +832,8 @@ def build_book(plan_path: str, chapitres_dir: str, output_path: str,
             chap_num = chap.get("numero", part_idx * 100 + chapitres.index(chap) + 1)
             chap_titre = chap.get("titre", f"Chapitre {chap_num}")
             chap_label = f"Chapitre {chap_num} \u2013 {chap_titre}"
+            if hasattr(mathrender, "texte_sans_dollars"):
+                chap_label = mathrender.texte_sans_dollars(chap_label)
 
             # Fichier du chapitre
             chap_file = os.path.join(chapitres_dir, f"ch{chap_num:02d}.md")
@@ -786,6 +873,21 @@ def build_book(plan_path: str, chapitres_dir: str, output_path: str,
             story.extend(flowables)
         story.append(PageBreak())
 
+    # ── Annexes (fichiers 98_annexe*.md, dans l'ordre alphabétique) ──────────
+    for annexe_path in sorted(glob.glob(os.path.join(chapitres_dir, "98_annexe*.md"))):
+        md = read_file_safe(annexe_path)
+        if not md:
+            continue
+        lignes = md.split('\n')
+        titre_annexe = "Annexe"
+        if lignes and lignes[0].startswith('# '):
+            titre_annexe = lignes[0][2:].strip()
+            md = '\n'.join(lignes[1:])
+        story.append(RunningTitle(titre_annexe))
+        story.append(safe_paragraph(escape_xml(sanitize_winansi(titre_annexe)), styles['sect_title']))
+        story.extend(parse_markdown(md, styles))
+        story.append(PageBreak())
+
     # ── Bibliographie commentée ────────────────────────────────────────────
     story.append(RunningTitle("Bibliographie"))
     story.append(safe_paragraph("Bibliographie comment\u00e9e",
@@ -794,10 +896,10 @@ def build_book(plan_path: str, chapitres_dir: str, output_path: str,
 
     for entry in bibliographie:
         auteur_ref = escape_xml(sanitize_winansi(entry.get("auteur", "")))
-        titre_ref = escape_xml(sanitize_winansi(entry.get("titre", "")))
+        titre_ref = escape_xml(sanitize_winansi(mathrender.texte_sans_dollars(entry.get("titre", ""))))
         annee_ref = escape_xml(str(entry.get("annee", "")))
-        idee = escape_xml(sanitize_winansi(entry.get("idee", "")))
-        apport = escape_xml(sanitize_winansi(entry.get("apport", "")))
+        idee = escape_xml(sanitize_winansi(mathrender.texte_sans_dollars(entry.get("idee", ""))))
+        apport = escape_xml(sanitize_winansi(mathrender.texte_sans_dollars(entry.get("apport", ""))))
 
         ref_line = f"<b>{auteur_ref}</b>, <i>{titre_ref}</i> ({annee_ref})."
         story.append(safe_paragraph(ref_line, styles['bib_entry']))

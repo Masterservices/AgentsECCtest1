@@ -1,0 +1,24 @@
+{
+ "id": "E002",
+ "chapitre": 11,
+ "nature": "Lemme",
+ "titre": "11.1 (élimination d'un neurone constant",
+ "enonce": "Soit un réseau à seuil dont un neurone caché $h_j$ vérifie $h_j(x) = c \\in \\{0,1\\}$ pour toute entrée $x$ du domaine. Alors le réseau obtenu en supprimant $h_j$ et en ajoutant $v_{kj}\\,c$ au biais de chaque neurone $k$ de la couche suivante calcule la même fonction sur ce domaine",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:44:29: error(lean.unknownIdentifier): Unknown constant `Finset.not_mem_erase`\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée par rapport à l'énoncé du livre. L'hypothèse `_hc : c = 0 ∨ c = 1` est conservée (elle appartient à l'énoncé original mais n'est pas utilisée dans la preuve de ce lemme couche par couche).",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "L'énoncé Lean est bien typé et fidèle au lemme du livre ; l'échec vient uniquement du script de preuve, qui appelle une constante Mathlib inexistante ou renommée (`Finset.not_mem_erase`) au lieu du bon nom (p. ex. `Finset.mem_erase`/`Finset.mem_erase_of_ne`), le reste de la décomposition de somme et du `ring` étant correct.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "E024",
+ "chapitre": 3,
+ "nature": "Lemme",
+ "titre": "3.2 (invariants du clone de Kleene,",
+ "enonce": "Soit $f$ définie par un terme construit sur $\\{\\neg, \\min, \\max\\}$ et des variables, sans constante. Alors :",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:89:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  kleeneNeg Kleene3.F\nin the target expression\n  Kleene3.T ⊑ Kleene3.T\n\ncase refl_f\n⊢ Kleene3.T ⊑ Kleene3.T\nFichier.lean:90:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  kleeneNeg Kleene3.I\nin the target expression\n  Kleene3.I ⊑ Kleene3.I\n\ncase refl_i\n⊢ Kleene3.I ⊑ Kleene3.I\nFichier.lean:91:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  kleeneNeg Kleene3.T\nin the target expression\n  Kleene3.F ⊑ Kleene3.F\n\ncase refl_t\n⊢ Kleene3.F ⊑ Kleene3.F\n",
+ "hypotheses_ajoutees": "Aucune. Formalisation fidèle : les trois propriétés (a), (b), (c) du lemme 3.2 sont démontrées exactement comme indiqué dans le livre."
+}

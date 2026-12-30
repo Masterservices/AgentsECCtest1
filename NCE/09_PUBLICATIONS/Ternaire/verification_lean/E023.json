@@ -1,0 +1,15 @@
+{
+ "id": "E023",
+ "chapitre": 3,
+ "nature": "Proposition",
+ "titre": "3.6",
+ "enonce": "Toute tautologie de Łukasiewicz (langage $\\{\\neg,\\wedge,\\vee,\\to_L\\}$) est une tautologie classique, et la réciproque est fausse",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:114:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  v 0\nin the target expression\n  TriVal.F.disj TriVal.F.neg = TriVal.T\n\ncase h.left.inl\nem : Formula := (Formula.var 0).disj (Formula.var 0).neg\nv : L3Valuation\nhv : isClassical v\nh0 : v 0 = TriVal.F\n⊢ TriVal.F.disj TriVal.F.neg = TriVal.T\nFichier.lean:115:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  v 0\nin the target expression\n  TriVal.T.disj TriVal.T.neg = TriVal.T\n\ncase h.left.inr\nem : Formula := (Formula.var 0).disj (Formula.var 0).neg\nv : L3Valuation\nhv : isClassical v\nh0 : v 0 = TriVal.T\n⊢ TriVal.T.disj TriVal.T.neg = TriVal.T\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. Les tables de vérité et la sémantique sont définies explicitement selon les standards de la logique de Łukasiewicz à 3 valeurs."
+}

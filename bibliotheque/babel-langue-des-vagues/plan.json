@@ -1,0 +1,561 @@
+{
+ "titre": "Nalíwara, ou la mer en syllabes ouvertes",
+ "sous_titre": "Collection Babel — Inventer une langue chantable : API, 300 mots, grammaire régulière et trente chansons de port, de marée et de voyage",
+ "bibliographie": [
+  {
+   "auteur": "International Phonetic Association (éd.)",
+   "titre": "Handbook of the International Phonetic Association: A Guide to the Use of the International Phonetic Alphabet",
+   "annee": "1999",
+   "idee": "L'API standardise la transcription des sons et sépare l'orthographe de la prononciation. Elle rend contrôlable un inventaire phonétique, même pour une langue qui n'existe que sur le papier.",
+   "apport": "Notation API systématique des 300 entrées, des règles d'accent et des deux phrases accrocheuses de chaque chanson."
+  },
+  {
+   "auteur": "Peter Ladefoged, Ian Maddieson",
+   "titre": "The Sounds of the World's Languages",
+   "annee": "1996",
+   "idee": "L'ouvrage cartographie les sons des langues du monde et montre comment voyelles, liquides et nasales se combinent. Il donne une base naturelle pour choisir des phonèmes chantables plutôt que des sons durs.",
+   "apport": "Justification de l'inventaire nalíwarien centré sur /a/, /e/, /i/, /o/, /u/, /l/, /r/, /m/, /n/, /w/."
+  },
+  {
+   "auteur": "Ingo R. Titze",
+   "titre": "Principles of Voice Production",
+   "annee": "1994",
+   "idee": "Le livre explique la production de la voix en termes de souffle, de vibration et de résonance. Il éclaire pourquoi les voyelles longues et les cavités nasales facilitent le legato.",
+   "apport": "Choix des voyelles ouvertes tenues, des nasales résonantes et des syllabes ouvertes comme appuis mélodiques."
+  },
+  {
+   "auteur": "Mark Rosenfelder",
+   "titre": "The Conlang Manual",
+   "annee": "2007",
+   "idee": "Manuel pratique de création de langues, il propose des méthodes pour bâtir phonologie, morphologie, syntaxe et lexique de façon systématique. L'accent est mis sur la cohérence interne plutôt que sur l'imitation d'une langue réelle.",
+   "apport": "格里 де règles de dérivation et grille de contrôle garantissant qu'aucun mot n'échappe au système."
+  },
+  {
+   "auteur": "David J. Peterson",
+   "titre": "The Art of Constructed Languages: A Practical Guide to Creating Your Own",
+   "annee": "2015",
+   "idee": "Peterson traite la langue inventée comme un artisanat : chaque décision phonologique ou grammaticale doit servir un effet voulu. Le livre insiste sur l'équilibre entre contrainte et expressivité.",
+   "apport": "Méthode de conception par contraintes : une langue faite pour chanter, pas pour ressembler à autre chose."
+  },
+  {
+   "auteur": "John W. Cowan (éd.)",
+   "titre": "The Complete Lojban Language",
+   "annee": "1997",
+   "idee": "Le lojban poursuit une régularité syntaxique poussée et une absence d'ambiguïté structurelle. Il montre qu'une grammaire artificielle peut rester lisible si ses règles sont peu nombreuses et constantes.",
+   "apport": "Régularité stricte de l'ordre des mots, du pluriel, de la négation et des questions, sans exceptions cachées."
+  },
+  {
+   "auteur": "L. L. Zamenhof",
+   "titre": "Fundamento de Esperanto",
+   "annee": "1905",
+   "idee": "L'espéranto organise un lexique à partir de racines et d'affixes réguliers. Sa leçon est celle d'une morphologie prévisible, où le locuteur peut former de nouveaux mots sans arbitrage.",
+   "apport": "Modèle de dérivation par préfixes et suffixes, sans emprunter les formes ni les mots de cette langue."
+  },
+  {
+   "auteur": "J. R. R. Tolkien",
+   "titre": "The Monsters and the Critics and Other Essays",
+   "annee": "1983",
+   "idee": "Dans « A Secret Vice », Tolkien présente la création de langues comme une activité esthétique où le son, le rythme et l'association entre forme et sens comptent. La langue devient une forme de poésie avant d'être un outil.",
+   "apport": "Légitimation de la « phon-esthésie » : choisir une voyelle pour sa couleur, une nasale pour sa profondeur."
+  },
+  {
+   "auteur": "Gaston Bachelard",
+   "titre": "L'Eau et les rêves : essai sur l'imagination de la matière",
+   "annee": "1942",
+   "idee": "Bachelard分析 l'imagination de l'eau comme matière de reverie, de dissolution et de renouvellement. La mer n'y est pas seulement un décor : elle devient un mouvement intérieur.",
+   "apport": "Réservoir d'images pour les thèmes de marée, de voyage, de retour et de voix liquide."
+  },
+  {
+   "auteur": "Pat Pattison",
+   "titre": "Writing Better Lyrics",
+   "annee": "1996",
+   "idee": "Pattison traite la chanson par exercices de contrainte : point de vue, image, rime, longueur de ligne et structure de refrain. La forme guide la mémoire de l'auditeur.",
+   "apport": "Exercices de couplets, refrains et variations appliqués aux fiches de chansons."
+  },
+  {
+   "auteur": "Samuel Taylor Coleridge",
+   "titre": "The Rime of the Ancient Mariner",
+   "annee": "1798",
+   "idee": "La ballade maritime mêle répétition, refrain, surnaturel et rédemption dans un récit chanté. Son mouvement montre comment une mer hostile devient une structure narrative.",
+   "apport": "Modèle de narration chantée, de refrain cyclique et d'images de vent, de sel et de marée."
+  },
+  {
+   "auteur": "Peter Kemp (éd.)",
+   "titre": "The Oxford Companion to Ships and the Sea",
+   "annee": "1976",
+   "idee": "Ce companion rassemble les termes du monde maritime : navires, voiles, ports, marées, métiers et pratiques. Il donne une topologie concret du voyage en mer.",
+   "apport": "Réservoir de concepts maritimes, transformés en radicaux nalíwariens sans recopier de terminologie existante."
+  },
+  {
+   "auteur": "Herman Melville",
+   "titre": "Moby-Dick; or, The Whale",
+   "annee": "1851",
+   "idee": "Le roman fait du voyage en mer une encyclopédie mouvante, où la description technique côtoie l'élancement métaphysique. Le large devient un espace de narration totale.",
+   "apport": "Alternance entre mots concrets de cordage, de pont et d'horizon et images plus vastes pour les chansons."
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Partie I — Le pari : une langue qui se chante",
+   "chapitres": [
+    {
+     "numero": 1,
+     "titre": "Pourquoi une langue chantable ?",
+     "objectif": "Poser le principe fondateur : Nalíwara est conçue pour la voix avant d'être conçue pour la lecture, avec des voyelles ouvertes, des consonnes liquides et des mots qui ondulent. Cible : 3 500 mots.",
+     "sections": [
+      "La voix avant la grammaire : voyelles longues et consonnes liquides",
+      "Mer, port, marée, voyage : quatre réservoirs d'images",
+      "Ce que la collection Babel promet : deux phrases accrocheuses par chanson",
+      "Frontières du projet : ni solane, ni arabe, ni anglais, ni latin, ni langue réelle",
+      "Originalité et âge adulte : personnages fictifs adultes, aucun mineur, aucune célébrité",
+      "La carte du livre : de l'API aux trente fiches"
+     ],
+     "exercices": [
+      "Lire dix phrases françaises en allongeant les voyelles et noter celles qui résistent le mieux au chant.",
+      "Écrire une phrase de douze mots sans consonne dure, puis la chanter sur trois notes.",
+      "Dresser une liste personnelle de vingt images maritimes non empruntées à un texte connu."
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Le nom de la langue : Nalíwara",
+     "objectif": "Inventer et justifier le nom de la langue comme signature phonologique : n, a, l, í, w, r, a, soit des syllabes ouvertes et une voyelle longue. Cible : 3 500 mots.",
+     "sections": [
+      "Choisir un nom qui se chante : a, i, l, w, r, n",
+      "Pourquoi pas le solane, pourquoi pas une langue réelle",
+      "La sonorité du nom comme programme phonétique",
+      "Le nom dans la phrase : autonyme, absence d'article, usage poétique",
+      "Les trois règles d'or : fluidité, régularité, réemploi contrôlé",
+      "Ancrer Nalíwara dans la collection Babel"
+     ],
+     "exercices": [
+      "Proposer cinq variantes de noms puis éliminer celles qui contiennent une consonne occlusive.",
+      "Écrire un mini-manifeste de 150 mots en français présentant Nalíwara.",
+      "Chanter le nom sur un portamento de quarte et noter la sensation produite."
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "La promesse esthétique : phon-esthésie et cohérence",
+     "objectif": "Établir une association stable entre son et sens pour que la langue garde la même « couleur » d'un chapitre à l'autre. Cible : 3 500 mots.",
+     "sections": [
+      "Ce que Tolkien appelait le « vice secret »",
+      "Voyelles ouvertes et longues : lumière, largeur, respiration",
+      "Liquides et nasales : l, r, m, n, w comme mouvement d'eau",
+      "Éviter l'hasard : un son, une famille de sens",
+      "Cohérence d'un chapitre à l'autre : la fiche de contrôle",
+      "Le piège de l'imitation : ressemblance involontaire et correctifs"
+     ],
+     "exercices": [
+      "Classer trente sons inventés par sensation : doux, salé, profond, lumineux.",
+      "Remplacer dans un couplet toutes les occlusives par des liquides, puis comparer.",
+      "Créer une mini-règle — tout mot de marée contient une nasale — et l'appliquer à dix mots."
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Le lecteur-chanteur : comment utiliser ce livre",
+     "objectif": "Donner un mode d'emploi concret au lecteur, qu'il soit linguiste, chanteur ou compositeur, et rendre visible le contrat d'originalité. Cible : 3 500 mots.",
+     "sections": [
+      "Trois parcours : linguiste, chanteur, compositeur",
+      "Lire l'API sans la confondre avec l'orthographe",
+      "Le carnet de bord : noter timbre, tempo, marée",
+      "Les fiches de chanson : anatomie d'une entrée",
+      "Le contrat d'originalité : textes inédits, citations très courtes et attribuées",
+      "Objectif final : 24 chapitres, 3 500 mots par chapitre, 30 chansons"
+     ],
+     "exercices": [
+      "Créer son carnet de bord avec cinq colonnes : titre, thème, tempo, API, image.",
+      "Transformer un couplet français en fiche complète avec description musicale et prompt négatif.",
+      "Auto-évaluer une phrase sur trois critères : fluidité, sens, mémorabilité."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie II — La matière sonore : API, syllabe, accent",
+   "chapitres": [
+    {
+     "numero": 5,
+     "titre": "L'API comme boussole phonétique",
+     "objectif": "Définir l'inventaire des sons de Nalíwara avec l'Alphabet Phonétique International et fixer une orthographe stable. Cible : 3 500 mots.",
+     "sections": [
+      "Lire et écrire les symboles API utiles à Nalíwara",
+      "Voyelles ouvertes et longues : /aː/, /eː/, /oː/, /uː/, /iː/",
+      "Consonnes liquides et nasales : /l/, /r/, /m/, /n/, /w/, /ɲ/, /ŋ/",
+      "Ce que nous écartons : occlusives dures, affriquées, sifflements",
+      "Tableau d'inventaire : phonèmes, longueur, timbre, poids chanté",
+      "De l'API à l'orthographe : un alphabet simple et stable"
+     ],
+     "exercices": [
+      "Transcrire en API dix noms de vents inventés.",
+      "Compter les voyelles longues dans une mesure de quatre temps.",
+      "Observer la bouche pour /aː/ et /w/ devant un miroir et décrire la différence."
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "La syllabe ouverte comme vague",
+     "objectif": "Imposer la syllabe ouverte comme unité de base : une consonne, une voyelle, jamais de coda brutale. Cible : 3 500 mots.",
+     "sections": [
+      "Le modèle CV : consonne + voyelle, jamais de cul-de-sac",
+      "La syllabe nue V : le souffle initial",
+      "Chaînes de voyelles : hiatus et glissement /w/",
+      "La longueur compense l'absence de coda",
+      "Mots qui ondulent : alternance longue-brève",
+      "Compter les syllabes à voix haute"
+     ],
+     "exercices": [
+      "Découper vingt mots inventés en CV ou V et vérifier l'absence de coda.",
+      "Réécrire dix mots à coda en mots ouverts en gardant le sens.",
+      "Chanter une chaîne de cinq syllabes sur un mouvement de marée montante."
+     ]
+    },
+    {
+     "numero": 7,
+     "titre": "L'accent : le battement du cœur",
+     "objectif": "Fixer un accent régulier, place musicale stable et identifiable dans chaque mot, même long. Cible : 3 500 mots.",
+     "sections": [
+      "Accent fixe sur l'avant-dernière syllabe : règle sans exception",
+      "Accent et ligne mélodique : placer la note haute",
+      "Accent secondaire sur les voyelles longues sans martelure",
+      "Mots longs : accent stable même à six syllabes",
+      "Accent dans la phrase : groupe rythmique et enjambement",
+      "Notation API de l'accent : ˈ et ˌ"
+     ],
+     "exercices": [
+      "Marquer l'accent de trente mots du lexique naissant.",
+      "Chanter un mot de six syllabes en gardant l'accent sur la pénultième.",
+      "Comparer deux versions d'une phrase : accent fixe contre accent mobile."
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "La mélodie du discours : hauteur, souffle, legato",
+     "objectif": "Relier la prononciation à la ligne de chant : hauteur moyenne, courbes de marée, respiration et continuité. Cible : 3 500 mots.",
+     "sections": [
+      "Hauteur moyenne et tessiture : parler en chantant",
+      "Courbes de marée : montée, plateau, retombée",
+      "Les voyelles longues comme points d'appui",
+      "Nasales et résonateurs : chanter dans le masque",
+      "Pauses et respirations : la virgule comme bouée",
+      "Éviter la déclamation : privilégier le legato"
+     ],
+     "exercices": [
+      "Parler un paragraphe en legato, puis le noter sur trois hauteurs.",
+      "Placer une respiration toutes les deux mesures dans une phrase longue.",
+      "Enregistrer une phrase et repérer les voyelles tenues."
+     ]
+    },
+    {
+     "numero": 9,
+     "titre": "Le laboratoire des sons : tests de chantabilité",
+     "objectif": "Valider l'inventaire par des tests simples avant de rédiger les 300 mots et les chansons. Cible : 3 500 mots.",
+     "sections": [
+      "Le test des trois notes : tenir une voyelle sans forcer",
+      "Le test du chuchotement : liquides et nasales restent audibles",
+      "Le test de la marche : syllabes ouvertes et foulée",
+      "Le test de la répétition : un mot répété vingt fois",
+      "Grille de correction : remplacer une consonne fragile",
+      "Fiche API définitive et jeu de caractères de Nalíwara"
+     ],
+     "exercices": [
+      "Soumettre quinze mots aux quatre tests et noter les échecs.",
+      "Corriger trois mots en remplaçant une occlusive par une nasale.",
+      "Écrire la charte phonétique de Nalíwara en 200 mots."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie III — La grammaire d'une marée : régularité et phrases",
+   "chapitres": [
+    {
+     "numero": 10,
+     "titre": "L'ordre des mots : qui, quoi, où, quand",
+     "objectif": "Établir une syntaxe simple et stable où le verbe arrive comme une vague finale, après les repères de lieu et de temps. Cible : 3 500 mots.",
+     "sections": [
+      "Ordre de base : sujet, complément, lieu, temps, verbe",
+      "Le verbe en fin de vague : pourquoi ça se chante",
+      "Le complément sans article : le port plutôt que « le port »",
+      "Place de l'adjectif : après le nom, comme le sillage",
+      "Tournures de marée : « marée monte, nous chantons »",
+      "Phrases longues et respiration"
+     ],
+     "exercices": [
+      "Réordonner douze phrases françaises selon l'ordre nalíwarien.",
+      "Écrire dix phrases avec le verbe en position finale.",
+      "Chanter une phrase de quatorze syllabes sans casser le souffle."
+     ]
+    },
+    {
+     "numero": 11,
+     "titre": "Le temps sans conjugaison : particules de marée",
+     "objectif": "Remplacer la conjugaison par trois particules invariables et montrer qu'elles se chantent comme des balises. Cible : 3 500 mots.",
+     "sections": [
+      "Présent : absence de marqueur",
+      "Passé : particule avant le verbe,API notée en ouverture",
+      "Futur : particule d'horizon et voyelle longue",
+      "Aspect : déjà, encore, toujours, sans changement de verbe",
+      "Habitude : marqueur de cycle, la marée qui revient",
+      "Tableau des particules et prononciation API"
+     ],
+     "exercices": [
+      "Transformer huit phrases avec les trois particules temporelles.",
+      "Raconter un voyage en six phrases : passé, présent, futur.",
+      "Chanter la même phrase dans les trois temps en gardant le même accent."
+     ]
+    },
+    {
+     "numero": 12,
+     "titre": "Le pluriel : une voyelle qui se multiplie",
+     "objectif": "Construire le pluriel par allongement et redoublement vocalique, sans accord du verbe ni exception. Cible : 3 500 mots.",
+     "sections": [
+      "Pluriel par allongement final",
+      "Pluriel collectif par redoublement de la voyelle",
+      "Aucun accord : le verbe reste stable",
+      "Noms de foule : port, marée, oiseaux",
+      "Du singulier au pluriel dans le refrain",
+      "Règle zéro exception : vérification sur tout le lexique"
+     ],
+     "exercices": [
+      "Transformer quinze noms singuliers en pluriels.",
+      "Écrire un refrain où le pluriel change la mélodie.",
+      "Comparer deux versions d'une strophe avec et sans pluriel."
+     ]
+    },
+    {
+     "numero": 13,
+     "titre": "Possession, négation, questions",
+     "objectif": "Définir trois opérations essentielles — posséder, nier, interroger — avec des marqueurs courts, réguliers et chantables. Cible : 3 500 mots.",
+     "sections": [
+      "Possession : possesseur avant possédé, sans apostrophe",
+      "Pronoms possessifs : mien, tien, sien en syllabes ouvertes",
+      "Négation : une seule particule avant le verbe, jamais de double négation",
+      "Questions : mot-question initial et intonation montante",
+      "Question oui ou non : particule finale",
+      "Tableau des opérations avec API et exemples"
+     ],
+     "exercices": [
+      "Écrire dix phrases de possession avec des noms de port et de voile.",
+      "Nier huit phrases sans modifier l'ordre des mots.",
+      "Poser six questions et les chanter sur une montée de tierce."
+     ]
+    },
+    {
+     "numero": 14,
+     "titre": "La phrase chantée : assembler, couper, respirer",
+     "objectif": "Passer de la règle grammaticale au vers : compter les syllabes, ménager l'enjambement et faire du refrain un cycle. Cible : 3 500 mots.",
+     "sections": [
+      "Du lexème au vers : compter 8, 10, 12 syllabes",
+      "Enjambement : la marée ne s'arrête pas au vers",
+      "Répétition et variation : le refrain comme cycle",
+      "Parallélisme : deux vers, une seule rotation",
+      "Ponctuation chantée : virgule comme souffle, point comme ancre",
+      "Atelier : réécrire un couplet en grammaire nalíwarienne"
+     ],
+     "exercices": [
+      "Assembler douze phrases à partir de trente mots du lexique.",
+      "Créer un refrain de huit mesures avec une seule idée forte.",
+      "Vérifier chaque phrase avec la grille de cohérence grammaticale."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie IV — Le lexique en mouvement : 300 mots et dérivation",
+   "chapitres": [
+    {
+     "numero": 15,
+     "titre": "Les 300 mots : principes de constitution",
+     "objectif": "Organiser le lexique complet en six domaines et définir le format de chaque entrée : mot, API, sens, famille, exemple. Cible : 3 500 mots.",
+     "sections": [
+      "Répartir 300 entrées : mer 70, port 60, marée 50, voyage 60, corps et voix 30, abstrait 30",
+      "Chaque entrée : mot, API, sens français, famille, exemple",
+      "Ordre du lexique : parcours alphabétique et parcours thématique",
+      "Sélection des radicaux : 100 racines, 200 dérivés",
+      "Éviter les calques : ne pas traduire mot pour mot depuis le français",
+      "Le tableau complet : présentation et lecture"
+     ],
+     "exercices": [
+      "Classer cinquante mots proposés dans les six domaines.",
+      "Rédiger dix fiches lexicographiques conformes au modèle.",
+      "Repérer trois calques français et les remplacer par des radicaux nalíwariens."
+     ]
+    },
+    {
+     "numero": 16,
+     "titre": "La dérivation : faire pousser les mots comme le goémon",
+     "objectif": "Donner les règles de formation de nouveaux mots afin que chaque chanson puisse employer un mot du lexique ou un dérivé prévisible. Cible : 3 500 mots.",
+     "sections": [
+      "Préfixes de lieu : sur, dans, vers",
+      "Suffixes d'état : plein de, petit, doux",
+      "Redoublement : intensité et multiplicité",
+      "Composition : nom plus nom sans liaison dure",
+      "Conversion : nom en verbe par voyelle finale",
+      "Règle d'or : tout dérivé reste dans l'inventaire API"
+     ],
+     "exercices": [
+      "Dériver vingt mots à partir de cinq racines.",
+      "Créer dix composés et les transcrire en API.",
+      "Vérifier quinze dérivés avec la grille phonétique."
+     ]
+    },
+    {
+     "numero": 17,
+     "titre": "Lexique de la mer, du port et de la marée",
+     "objectif": "Présenter les 180 premières entrées et montrer comment les familles de sens se répondent d'un domaine à l'autre. Cible : 3 500 mots.",
+     "sections": [
+      "Eau, vague, écume, sel : 70 entrées",
+      "Quai, môle, cale, ponton : 60 entrées",
+      "Marée, flux, reflux, estran : 50 entrées",
+      "API et pronunciation des liquides et des nasales",
+      "Familles de sens : mer, port, marée",
+      "Mini-dialogues entre pêcheur et douanier fictifs adultes"
+     ],
+     "exercices": [
+      "Apprendre trente entrées par cœur et les chanter sur trois notes.",
+      "Écrire un inventaire de port en douze mots nalíwariens.",
+      "Composer une litanie de marée sur quatre accords."
+     ]
+    },
+    {
+     "numero": 18,
+     "titre": "Lexique du voyage et du corps chantant",
+     "objectif": "Compléter les 120 entrées restantes et réunir le tableau intégral avec index croisé français et Nalíwara. Cible : 3 500 mots.",
+     "sections": [
+      "Navire, voile, cordage, horizon : 60 entrées",
+      "Voix, souffle, bouche, oreille : 30 entrées",
+      "Temps, mémoire, désir, retour : 30 entrées",
+      "Les 300 mots réunis en tableau final",
+      "Index français vers Nalíwara et Nalíwara vers français",
+      "Contrôle final : aucun mot hors lexique ou dérivation"
+     ],
+     "exercices": [
+      "Reconstituer le tableau complet à partir des fiches précédentes.",
+      "Écrire quinze phrases avec cinq mots du chapitre.",
+      "Vérifier l'index croisé entrée par entrée."
+     ]
+    },
+    {
+     "numero": 19,
+     "titre": "Le carnet des dérivés : régularité en usage",
+     "objectif": "Suivre des dérivés réels dans des phrases et des refrains pour préparer les trente chansons sans contradiction lexicale. Cible : 3 500 mots.",
+     "sections": [
+      "Du radical au refrain : trois exemples suivis pas à pas",
+      "Dériver pour la rime sans trahir le sens",
+      "Quand la dérivation crée une image nouvelle",
+      "La fiche de contrôle lexicale : mot, API, famille, emploi",
+      "Interdire l'improvisation non balisée",
+      "Passer du lexique à la chanson"
+     ],
+     "exercices": [
+      "Créer douze dérivés et les insérer dans six phrases.",
+      "Réécrire un couplet en remplaçant deux mots par des dérivés réguliers.",
+      "Tenir un registre des dérivés utilisés dans les trente futures chansons."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Partie V — Le livre de bord chanté : 30 chansons",
+   "chapitres": [
+    {
+     "numero": 20,
+     "titre": "Les six premières : le port s'éveille",
+     "objectif": "Rédiger les fiches 1 à 6 en appliquant intégralement le protocole Babel : titre, thème, style, tempo, structure, description pour générateur, prompt négatif, deux phrases en Nalíwara avec traduction et API, reste des paroles en français. Cible : 3 500 mots.",
+     "sections": [
+      "Protocole commun des six fiches et contrôle d'originalité",
+      "Fiche 1 — « Le quai des longues a » : port, ballade maritime, 72 BPM, couplet-refrain-couplet-refrain-pont-refrain",
+      "Fiche 2 — « Marée basse, mot ouvert » : marée, folk a cappella, 84 BPM, intro-couplet-refrain-couplet-refrain-outro",
+      "Fiche 3 — « La lampe du môle » : port nocturne, chanson jazz, 66 BPM, couplet-refrain-couplet-pont-refrain",
+      "Fiche 4 — « Le premier cordage » : départ, sea-shanty doux, 96 BPM, appel-réponse-refrain-appel-réponse-refrain",
+      "Fiche 5 — « Sel sur la lèvre » : mer et corps, bossa maritime, 88 BPM, couplet-refrain-couplet-refrain--finale",
+      "Fiche 6 — « La ronde des amarres » : port, valse à trois temps, 108 BPM, rondeau-couplet-refrain-couplet-refrain"
+     ],
+     "exercices": [
+      "Rédiger intégralement la fiche 2 avec deux phrases accrocheuses en Nalíwara, traduction et API.",
+      "Écrire le prompt négatif commun : aucun nom de marque, aucune voix d'artiste existant, aucun mineur, aucune célébrité.",
+      "Vérifier que chaque mot nalíwarien employé figure au lexique ou découle d'une règle de dérivation."
+     ]
+    },
+    {
+     "numero": 21,
+     "titre": "Le large : six chants de traversée",
+     "objectif": "Rédiger les fiches 7 à 12 en déplaçant l'accent du port vers le large, avec des personnages adultes fictifs et une langue toujours identique. Cible : 3 500 mots.",
+     "sections": [
+      "Protocole commun : garder l'accent pénultième et les voyelles longues d'une fiche à l'autre",
+      "Fiche 7 — « Horizon sans coda » : voyage, folk ambient, 70 BPM, introduction-couplet-refrain-couplet-refrain-outro",
+      "Fiche 8 — « La voile en voyelle » : voile, pop maritime, 102 BPM, couplet-pré-refrain-refrain-couplet-refrain-pont",
+      "Fiche 9 — « Vent l, vent r » : vent, parlé-chanté, 92 BPM, appel-réponse-refrain-appel-réponse-refrain",
+      "Fiche 10 — « Le navire qui respire » : navire, chanson orchestrale, 76 BPM, ouverture-couplet-refrain-couplet-refrain-coda",
+      "Fiche 11 — « Nuit de nasales » : mer nocturne, berceuse adulte, 60 BPM, couplet-refrain-couplet-refrain-finale",
+      "Fiche 12 — « La carte et la marée » : voyage, indie folk, 94 BPM, couplet-refrain-couplet-pont-refrain"
+     ],
+     "exercices": [
+      "Composer les deux phrases accrocheuses de la fiche 9 en utilisant seulement /l/, /r/, /m/, /n/, /w/ comme consonnes.",
+      "Écrire une description de style de 80 mots pour un générateur de musique sans citer d'artiste réel.",
+      "Contrôler la cohérence API entre les fiches 7 à 12."
+     ]
+    },
+    {
+     "numero": 22,
+     "titre": "Les marées : six cycles",
+     "objectif": "Rédiger les fiches 13 à 18 en faisant de la marée le principe de structure : montée, plateau, reflux, reprise. Cible : 3 500 mots.",
+     "sections": [
+      "Protocole commun : le refrain comme cycle de marée",
+      "Fiche 13 — « Flux, reflux » : marée, minimaliste, 80 BPM, boucle-couplet-refrain-boucle-refrain-outro",
+      "Fiche 14 — « L'estran des mots » : marée basse, néo-classique, 68 BPM, prélude-couplet-refrain-couplet-refrain",
+      "Fiche 15 — « Marée montante, voix montante » : marée et voix, choral laïc, 86 BPM, couplet-refrain-couplet-refrain-finale",
+      "Fiche 16 — « Le bal des bouées » : port, swing doux, 110 BPM, introduction-couplet-refrain-couplet-pont-refrain",
+      "Fiche 17 — « Contre-courant » : mer, rock acoustique, 104 BPM, couplet-refrain-couplet-refrain-pont-refrain",
+      "Fiche 18 — « La marée ne dit pas non » : grammaire et négation, chanson à texte, 78 BPM, couplet-refrain-couplet-refrain-coda"
+     ],
+     "exercices": [
+      " Écrire les deux phrases nalíwariennes de la fiche 18 en employant la particule de négation.",
+      "Faire correspondre la structure Musicale de la fiche 15 à une courbe de marée en quatre temps.",
+      "Vérifier que les six fiches n'emploient aucun mot absent du lexique ou des dérivés."
+     ]
+    },
+    {
+     "numero": 23,
+     "titre": "Les retours : six chants de mémoire",
+     "objectif": "Rédiger les fiches 19 à 24 autour du retour, du souvenir et des métiers de la mer, avec des adultes fictifs et des paroles françaises originales. Cible : 3 500 mots.",
+     "sections": [
+      "Protocole commun : temps, possession et mémoire dans la phrase chantée",
+      "Fiche 19 — « Le nom du port » : port et identité, ballade, 74 BPM, couplet-refrain-couplet-refrain-finale",
+      "Fiche 20 — « Retour sans article » : retour, folk, 90 BPM, couplet-refrain-couplet-pont-refrain-outro",
+      "Fiche 21 — « Les mains du timonier » : personnage adulte, blues maritime, 82 BPM, couplet-refrain-couplet-refrain-pont",
+      "Fiche 22 — « La lettre en w » : amour adulte, chanson douce, 76 BPM, couplet-refrain-couplet-refrain-coda",
+      "Fiche 23 — « Ce que la vague garde » : mémoire, chamber pop, 88 BPM, prélude-couplet-refrain-couplet-refrain",
+      "Fiche 24 — « Deux phrases pour la mer » : méta-chanson, reprise finale, 98 BPM, couplet-refrain-citation-refrain-finale"
+     ],
+     "exercices": [
+      "Rédiger la fiche 21 en donnant au timonier un âge adulte, un passé et une voix fictifs.",
+      "Créer les deux phrases accrocheuses de la fiche 22 avec possession et voyelle longue.",
+      "Relire les six fiches pour supprimer toute ressemblance avec une chanson existante."
+     ]
+    },
+    {
+     "numero": 24,
+     "titre": "La dernière vague : six chants de clôture",
+     "objectif": "Rédiger les fiches 25 à 30 et refermer le livre en démontrant que Nalíwara tient sur trente chansons sans changer de rules. Cible : 3 500 mots.",
+     "sections": [
+      "Protocole final :bilan des 300 mots, des dérivés et des trente fiches",
+      "Fiche 25 — « Toute la mer en refrain » : synthèse, choral, 100 BPM, couplet-refrain-couplet-refrain-finale",
+      "Fiche 26 — « Le mot qui ondule » : langue et son, électro-acoustique, 112 BPM, boucle-couplet-refrain-boucle-refrain-outro",
+      "Fiche 27 — « Adieu au môle » : départ, valse lente, 72 BPM, couplet-refrain-couplet-refrain-coda",
+      "Fiche 28 — « Aube liquide » : mer et lumière, ambient, 64 BPM, prélude-couplet-refrain-couplet-refrain",
+      "Fiche 29 — « Le registre des dérivés » : lexique, parlé-chanté, 96 BPM, couplet-refrain-liste-refrain-finale",
+      "Fiche 30 — « Nalíwara, encore » : clôture, reprise finale, 80 BPM, couplet-refrain-couplet-refrain-validation"
+     ],
+     "exercices": [
+      "Écrire les deux phrases finales en Nalíwara avec traduction française et transcription API.",
+      "Réaliser la grille de contrôle globale : 30 fiches, 60 phrases accrocheuses, zéro mot non lexiqué ou non dérivé.",
+      "Rédiger la note finale du livre sur la promesse tenue de la collection Babel."
+     ]
+    }
+   ]
+  }
+ ]
+}

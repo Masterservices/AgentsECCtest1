@@ -1,0 +1,24 @@
+{
+ "id": "E005",
+ "chapitre": 4,
+ "nature": "Lemme",
+ "titre": "de substitution",
+ "enonce": "Si $M \\Rightarrow M'$ et $N \\Rightarrow N'$, alors $M[x:=N] \\Rightarrow M'[x:=N']$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:53:36: error(lean.unknownIdentifier): Unknown identifier `y`\nFichier.lean:53:13: error(lean.unknownIdentifier): Unknown identifier `y`\nFichier.lean:63:21: error: Application type mismatch: The argument\n  hz\nhas type\n  ¬z = y\nbut is expected to have type\n  ¬y = z\nin the application\n  ⟨hR, hz⟩\nFichier.lean:86:19: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:87:39: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:87:53: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:88:24: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:88:39: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:89:33: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:90:48: error(lean.unknownIdentifier): Unknown identifier `x`\nFichier.lean:132:31: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  FreshFor x ?m.76 ?m.77 P\nof sort `Prop` in the application\n  ih N\nFichier.lean:134:21: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  FreshFor x ?m.89 ?m.90 P\nof sort `Prop` in the application\n  ihP N\nFichier.lean:134:40: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  FreshFor x ?m.92 ?m.93 Q\nof sort `Prop` in the application\n  ihQ N\nFichier.lean:141:41: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  FreshFor x ?m.130 ?m.131 P\nof sort `Prop` in the application\n  ihP N\nFichier.lean:141:60: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  FreshFor x ?m.133 ?m.134 Q\nof sort `Prop` in the application\n  ihQ N\nFichier.lean:155:50: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  Par ?m.89 ?m.90\nof sort `Prop` in the application\n  ih N\nFichier.lean:157:44: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  Par ?m.103 ?m.104\nof sort `Prop` in the application\n  ihP N\nFichier.lean:157:64: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  Par ?m.106 ?m.107\nof sort `Prop` in the application\n  ihQ N\nFichier.lean:164:21: error: Application type mismatch: The argument\n  N\nhas type\n  Term\nof sort `Type` but is expected to have type\n  Par ?m.148 ?m.149\nof sort `Prop` in the application\n  ihP N\n",
+ "hypotheses_ajoutees": "Ajout d'une hypothèse de fraîcheur (FreshFor) sur les variables liées de M par rapport à N et N', ce qui correspond à la convention de Barendregt implicitement utilisée dans la preuve du livre pour éviter la capture de variables.",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "Les erreurs sont purement tactiques : `induction` réintroduit/efface les lieurs et hypothèses (d'où `x`/`y` inconnus — il faut `generalizing` ou introduire les hypothèses après l'induction), `hz : ¬z = y` doit être inversé via `hz ∘ Eq.symm`/`Ne.symm`, et les `ih`/`ihP` attendent les hypothèses de fraîcheur, pas le terme `N`. Le schéma d'énoncé (Par + subst + conditions de fraîcheur encodant la convention de Barendregt) est en revanche typable et fidèle au lemme de substitution.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

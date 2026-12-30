@@ -1,0 +1,15 @@
+{
+ "id": "E007",
+ "chapitre": 9,
+ "nature": "Théorème",
+ "titre": "1 (Correction de la résolution",
+ "enonce": "Si $F \\models C_1$ et $F \\models C_2$, alors $F \\models C$, où $C$ est la résolvante de $C_1$ et $C_2$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:27:8: warning: automatically included section variable(s) unused in theorem `SAT.Literal.eval_pos`:\n  [DecidableEq α]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq α] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nFichier.lean:28:8: warning: automatically included section variable(s) unused in theorem `SAT.Literal.eval_neg`:\n  [DecidableEq α]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq α] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nFichier.lean:32:4: error(lean.invalidField): Invalid field `any`: The environment does not contain `Finset.any`, so it is not possible to project the field `any` from an expression\n  c\nof type `Finset (Literal α)`\nFichier.lean:36:4: error(lean.invalidField): Invalid field `all`: The environment does not contain `Finset.all`, so it is not possible to project the field `all` from an expression\n  F\nof type `Finset (Clause α)`\nFichier.lean:50:8: error(lean.unknownIdentifier): Unknown constant `Finset.any_eq_true`\nFichier.lean:48:65: error: unsolved goals\nα : Type u_1\ninst✝ : DecidableEq α\nv : Valuation α\nc : Clause α\n⊢ sorry () = true ↔ ∃ l ∈ c, Literal.eval v l = true\nFichier.lean:49:6: warning: declaration uses `sorry`\nFichier.lean:70:6: error: No goals to be solved\nFichier.lean:83:17: error: Type mismatch\n  h\nhas type\n  v x = false\nbut is expected to have type\n  false = false\nFichier.lean:90:6: error: No goals to be solved\n",
+ "hypotheses_ajoutees": "Conditions de pivot standards de la règle de résolution (pos x ∈ C₁, neg x ∈ C₂), nécessaires pour que « C est la résolvante de C₁ et C₂ » ait un sens ; elles ne rendent pas la conclusion immédiate (la preuve reste le deux cas). Aucune autre hypothèse."
+}

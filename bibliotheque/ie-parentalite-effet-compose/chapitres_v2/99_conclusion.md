@@ -80,7 +80,7 @@ Vous manquerez un rituel. Vous oublierez la phrase. Vous répondrez par un grogn
 
 Relevez-vous. Reprenez la phrase. Reprenez le rituel. Le compte continue.
 
-Il y a, dans la vie de famille, une forme de courage qui ne ressemble à aucun autre : celui de recommencer demain, avec la même gentillesse, alors qu'hier n'a pas été parfait. Ce livre a essayé de montrer que ce courage-là, répété trente secondes à la fois, vaut davantage que n'importe quelle grande leçon. Il n'y a pas de garantie. Il y a une méthode, une patience, et — si vous le voulez bien ��� une habitude.
+Il y a, dans la vie de famille, une forme de courage qui ne ressemble à aucun autre : celui de recommencer demain, avec la même gentillesse, alors qu'hier n'a pas été parfait. Ce livre a essayé de montrer que ce courage-là, répété trente secondes à la fois, vaut davantage que n'importe quelle grande leçon. Il n'y a pas de garantie. Il y a une méthode, une patience, et — si vous le voulez bien à une habitude.
 
 Que cette habitude soit la vôtre. Que vous la transmettiez sans jamais l'imposer. Que vous la perdiez parfois, et que vous la retrouviez toujours.
 

@@ -1,0 +1,74 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Élaboration d'un plan de démantèlement fictif en six phases",
+   "corrige": "**Critères d'une bonne réponse :**\n- Respect de la logique soustractive (du plus mobile et contaminé au plus fixe et activé).\n- Prise en compte de la radioprotection (ventilation en dépression, travail sous eau).\n- Cohérence entre les opérations décrites et la nature des déchets générés.\n\n**Exemple de réponse modèle :**\n\n**Phase 1 : Assainissement des circuits fluides et des effluents**\n1. **Objectif** : Éliminer les sources mobiles de radioactivité et les risques chimiques.\n2. **Systèmes concernés** : Circuit primaire, circuits auxiliaires, bâches d'effluents, systèmes de traitement des eaux.\n3. **Risque dominant** : Contamination interne et externe par des liquides ou aérosols, risque chimique.\n4. **Déchets générés** : Effluents liquides (traités et concentrés), résines échangeuses d'ions usées (FMA-VC).\n\n**Phase 2 : Décontamination chimique des circuits**\n1. **Objectif** : Dissoudre la magnétite et les dépôts de surface pour abaisser le débit de dose ambiant.\n2. **Systèmes concernés** : Tuyauteries primaires, pompes, échangeurs.\n3. **Risque dominant** : Exposition aux produits chimiques corrosifs, génération d'aérosols contaminés.\n4. **Déchets générés** : Effluents liquides secondaires, boues de décontamination.\n\n**Phase 3 : Démantèlement des internes de cuve et équipements mobiles**\n1. **Objectif** : Vider la cuve du réacteur de ses structures internes.\n2. **Systèmes concernés** : Internes de cuve, pompes primaires.\n3. **Risque dominant** : Forte exposition externe (opérations réalisées sous eau), risque de manutention sous-marine.\n4. **Déchets générés** : Déchets métalliques de Moyenne Activité (MA) ou FMA-VC.\n\n**Phase 4 : Découpe et évacuation de la cuve**\n1. **Objectif** : Fragmenter et extraire le composant le plus massif et activé.\n2. **Systèmes concernés** : Cuve en acier inoxydable.\n3. **Risque dominant** : Dispersion de fumées métalliques contaminées (nécessite cascades de filtration et dépression dynamique).\n4. **Déchets générés** : Ferrailles activées (FMA-VC voire MA-VL), filtres THE usagés.\n\n**Phase 5 : Démantèlement du génie civil et assainissement des sols**\n1. **Objectif** : Démolir les structures en béton, scarifier les sols.\n2. **Systèmes concernés** : Bouclier biologique, bâtiment réacteur, dalles.\n3. **Risque dominant** : Inhalation de poussières de béton, risques industriels de démolition.\n4. **Déchets générés** : Gravats de béton (TFA pour la majorité, FMA-VC pour les zones activées).\n\n**Phase 6 : Caractérisation finale et déclassement**\n1. **Objectif** : Vérifier l'absence de contamination résiduelle et obtenir le décret de déclassement.\n2. **Systèmes concernés** : Ensemble du site, sols, structures résiduelles.\n3. **Risque dominant** : Risque industriel classique, aucun risque radiologique majeur.\n4. **Déchets générés** : Déchets conventionnels, très faibles quantités de TFA résiduels.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Estimation d'un ordre de grandeur de volumes de déchets",
+   "corrige": "## Corrigé — Exercice 2 : volumes de déchets du bouclier biologique\n\n### Données du problème\n\n- Hauteur du cylindre : $h = 20\\ \\mathrm{m}$\n- Diamètre intérieur : $D_i = 6\\ \\mathrm{m}$, donc rayon intérieur $r_i = 3\\ \\mathrm{m}$\n- Épaisseur de paroi : $e = 2\\ \\mathrm{m}$, donc rayon extérieur $r_o = r_i + e = 5\\ \\mathrm{m}$\n- Densité du béton baryté : $\\rho = 3{,}5\\ \\mathrm{t/m^3}$\n- Épaisseur de la zone activée (FMA-VC) : $e_{act} = 30\\ \\mathrm{cm} = 0{,}3\\ \\mathrm{m}$\n- Foisonnement : $f = 40\\ \\% = 0{,}4$\n\n---\n\n### Question 1 : volume total et masse totale du bouclier\n\n**Étape 1 — identifier la géométrie.** Le bouclier est un tube (cylindre creux). Son volume est la différence entre le volume du cylindre extérieur et celui du cylindre intérieur :\n\n$$V_{tot} = \\pi r_o^2 h - \\pi r_i^2 h = \\pi\\left(r_o^2 - r_i^2\\right)h$$\n\n**Étape 2 — calculer l'aire de la section annulaire.**\n\n$$r_o^2 - r_i^2 = 5^2 - 3^2 = 25 - 9 = 16\\ \\mathrm{m^2}$$\n\n**Étape 3 — calculer le volume.**\n\n$$V_{tot} = \\pi \\times 16 \\times 20 = 320\\pi \\approx \\boxed{1005{,}3\\ \\mathrm{m^3}}$$\n\n**Étape 4 — calculer la masse** ($m = \\rho V$) :\n\n$$m_{tot} = 3{,}5 \\times 1005{,}3 \\approx \\boxed{3518{,}6\\ \\mathrm{t}}$$\n\n*(Ordre de grandeur : ~3 500 tonnes de béton — cohérent avec un bouclier biologique de réacteur puissance.)*\n\n---\n\n### Question 2 : volume et masse de la zone activée (FMA-VC)\n\n**Étape 1 — décrire la zone activée.** L'activation neutronique ne concerne que la tranche de paroi adjacente à la cuve : elle s'étend du rayon intérieur $r_i = 3\\ \\mathrm{m}$ jusqu'à\n\n$$r_{act} = r_i + e_{act} = 3 + 0{,}3 = 3{,}3\\ \\mathrm{m}$$\n\nC'est donc un second cylindre creux, de même hauteur $h = 20\\ \\mathrm{m}$.\n\n**Étape 2 — calculer le volume activé.**\n\n$$V_{act} = \\pi\\left(r_{act}^2 - r_i^2\\right)h = \\pi\\left(3{,}3^2 - 3^2\\right) \\times 20$$\n\n$$3{,}3^2 - 3^2 = 10{,}89 - 9 = 1{,}89\\ \\mathrm{m^2}$$\n\n$$V_{act} = \\pi \\times 1{,}89 \\times 20 = 37{,}8\\pi \\approx \\boxed{118{,}75\\ \\mathrm{m^3}}$$\n\n**Étape 3 — calculer la masse activée.**\n\n$$m_{act} = 3{,}5 \\times 118{,}75 \\approx \\boxed{415{,}6\\ \\mathrm{t}}$$\n\n**Lecture physique :** la zone FMA-VC ne représente qu'environ\n\n$$\\frac{V_{act}}{V_{tot}} = \\frac{37{,}8\\pi}{320\\pi} \\approx 11{,}8\\ \\%$$\n\ndu volume total de béton, mais près de 416 tonnes doivent être conditionnées comme déchets de moyenne activité — illustration du fait qu'une faible épaisseur activée pèse lourd dans la logistique.\n\n---\n\n### Question 3 : volume conditionné après foisonnement (FMA-VC)\n\n**Principe :** le foisonnement multiplie le volume par $(1 + f)$ : après concassage et mise en big-bags, le matériau en vrac occupe plus de volume que la matière pleine d'origine.\n\n$$V_{final} = V_{act} \\times (1 + f) = 118{,}75 \\times 1{,}4$$\n\n$$\\boxed{V_{final} \\approx 166{,}3\\ \\mathrm{m^3}}$$\n\nÀ expédier vers le centre de stockage de surface (catégorie FMA-VC).\n\n---\n\n### Volume restant en TFA — correction de la conclusion de la version initiale\n\nLa version initiale annonçait « ~839 m³ » de béton restant en TFA. **Cette valeur est fausse** : elle résultait de la soustraction $1005{,}3 - 166{,}25 = 839$, c'est-à-dire du volume total moins le volume **foisonné** — on compare alors deux volumes non comparables (matière pleine vs matière en vrac).\n\nLe volume TFA est la différence des volumes de matière pleine :\n\n$$V_{TFA} = V_{tot} - V_{act} = 320\\pi - 37{,}8\\pi = 282{,}2\\pi \\approx \\boxed{886{,}6\\ \\mathrm{m^3}}$$\n\nMasse correspondante :\n\n$$m_{TFA} = 3{,}5 \\times 886{,}6 \\approx 3103\\ \\mathrm{t}$$\n\n**Contrôle de cohérence :** $V_{act} + V_{TFA} = 118{,}75 + 886{,}6 = 1005{,}3\\ \\mathrm{m^3} = V_{tot}$ ✓\n\n*(Remarque : si l'on souhaitait aussi exprimer le TFA après foisonnement, il faudrait $886{,}6 \\times 1{,}4 \\approx 1241\\ \\mathrm{m^3}$ — ce chiffre n'a aucun lien avec les 839 m³ de la version erronée.)*\n\n---\n\n### Résultats finaux\n\n| Grandeur | Valeur |\n|---|---|\n| Volume total de béton | $320\\pi \\approx 1005{,}3\\ \\mathrm{m^3}$ |\n| Masse totale | $\\approx 3518{,}6\\ \\mathrm{t}$ |\n| Volume activé (FMA-VC) | $37{,}8\\pi \\approx 118{,}75\\ \\mathrm{m^3}$ |\n| Masse activée (FMA-VC) | $\\approx 415{,}6\\ \\mathrm{t}$ |\n| Volume FMA-VC foisonné (à expédier) | $\\approx 166{,}3\\ \\mathrm{m^3}$ |\n| Volume restant en TFA (matière pleine) | $282{,}2\\pi \\approx 886{,}6\\ \\mathrm{m^3}$ |\n\n### Erreurs fréquentes à éviter\n1. **Confondre diamètre et rayon** : utiliser $D = 6\\ \\mathrm{m}$ comme rayon conduirait à $V_{tot} = \\pi(8^2 - 6^2)\\times 20 = 1760\\pi$, faux par un facteur ~5,5.\n2. **Mélanger volumes pleins et volumes foisonnés** dans une même soustraction (erreur de la version initiale pour le TFA).\n3. **Oublier de convertir les centimètres en mètres** ($30\\ \\mathrm{cm} \\to 0{,}3\\ \\mathrm{m}$).\n4. **Négliger le creux du cylindre** : additionner $\\pi r_o^2 h$ et le béton de la paroi au lieu de soustraire le trou intérieur.\n5. **Appliquer le foisonnement au mauvais volume** : il ne concerne que le déchet à expédier (FMA-VC), pas le calcul des masses.",
+   "valide": false,
+   "erreurs": "Toutes les réponses des questions 1 à 3 sont exactes (320π≈1005,3 m³ ; 3518,6 t ; 37,8π≈118,75 m³ ; 415,6 t ; 166,3 m³ ; TFA 282,2π≈886,6 m³, contrôle 118,75+886,6≈1005,3 ✓), mais la section « Erreurs fréquentes » contient une faute de calcul : π(8²−6²)×20 = 560π ≈ 1760 m³ (et non « 1760π »), et le rapport à 320π vaut 560/320 = 1,75 (et non ~5,5). Remarque secondaire : la sous-section « correction de la conclusion de la version initiale » renvoie à un brouillon absent de l'énoncé, ce qui alourdit inutilement la pédagogie, sans fausser les valeurs.",
+   "controles": [
+    {
+     "expression": "3.14159*(25-9)*20",
+     "valeur": "1005,3",
+     "ok": null
+    },
+    {
+     "expression": "3.5*3.14159*320",
+     "valeur": "3518,6",
+     "ok": null
+    },
+    {
+     "expression": "3.14159*(10.89-9)*20",
+     "valeur": "118,75",
+     "ok": null
+    },
+    {
+     "expression": "118.75*1.4",
+     "valeur": "166,3",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Rédaction d'une note de cadrage sans promesse de coût garanti",
+   "corrige": "**Critères d'une bonne réponse :**\n- Structure de note administrative claire (objet, contexte, analyse, recommandations).\n- Explication vulgarisée mais rigoureuse du taux d'actualisation.\n- Calcul exact des valeurs présentes pour les deux taux.\n- Présence **impérative** et explicite de la clause de non-garantie (disclaimer).\n- Ton professionnel, éthique et transparent.\n\n**Exemple de réponse modèle :**\n\n**NOTE DE CADRAGE**\n**À l'attention du Ministère de l'Énergie**\n**Objet :** Mécanismes de provisionnement pour le démantèlement de la flotte de réacteurs et gouvernance des fonds dédiés.\n\n**1. Contexte et mécanisme du taux d'actualisation**\nLe démantèlement de notre parc nucléaire représente un passif futur certain mais différé dans le temps. Pour respecter le principe du pollueur-payeur, les exploitants doivent constituer des provisions dès aujourd'hui. Le mécanisme financier utilisé est l'actualisation : il permet de déterminer la Valeur Présente (VP) d'un coût futur, en postulant que l'argent placé aujourd'hui générera des intérêts composés. Plus le taux d'actualisation est élevé, plus la somme à provisionner aujourd'hui est faible.\n\n**2. Illustration par le calcul**\nPrenons l'hypothèse d'un coût de démantèlement estimé à $C = 10$ milliards d'euros, payable dans $t = 40$ ans. La valeur présente $VP$ se calcule par la formule :\n$$VP = \\frac{C}{(1 + r)^t}$$\n- **Scénario A (Taux de 3 %) :**\n$$VP_{3\\%} = \\frac{10}{(1,03)^{40}} \\approx \\frac{10}{3,262} \\approx 3,066 \\text{ milliards d'euros}$$\n- **Scénario B (Taux de 5 %) :**\n$$VP_{5\\%} = \\frac{10}{(1,05)^{40}} \\approx \\frac{10}{7,040} \\approx 1,420 \\text{ milliards d'euros}$$\n*Analyse :* Passer de 3 % à 5 % divise par plus de deux l'effort d'épargne immédiat, mais double l'exposition au risque de défaut si les marchés ne délivrent pas ce rendement sur 40 ans.\n\n**3. Recommandations de gouvernance**\n- **Ségrégation stricte des actifs :** Les fonds doivent être placés sur des comptes indépendants du bilan d'exploitation courant, inaccessibles aux créanciers en cas de faillite.\n- **Stress-tests réguliers :** Réévaluer tous les 5 ans le passif en intégrant les retours d'expérience des chantiers en cours et simuler des scénarios de crise des marchés.\n\n**4. Avertissement et limites de l'exercice (Clause de non-garantie)**\n*Il est impératif de stipuler que les projections financières et les calculs d'actualisation présentés dans cette note sont des modèles théoriques à visée strictement pédagogique et informative. Ils ne constituent en aucun cas une garantie de rendement, un conseil en investissement personnalisé, ni une certitude budgétaire pour l'État. Les coûts réels du démantèlement nucléaire sont soumis à des aléas technologiques, réglementaires et géopolitiques futurs imprévisibles, et les rendements des marchés financiers sur un demi-siècle ne peuvent être présumés stables. Toute décision de politique publique doit intégrer cette incertitude structurelle.*",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1.03^40",
+     "valeur": "3.262",
+     "ok": true,
+     "calcule": "3.26204"
+    },
+    {
+     "expression": "10/3.262",
+     "valeur": "3.066",
+     "ok": true,
+     "calcule": "3.0656"
+    },
+    {
+     "expression": "1.05^40",
+     "valeur": "7.040",
+     "ok": true,
+     "calcule": "7.03999"
+    },
+    {
+     "expression": "10/7.040",
+     "valeur": "1.420",
+     "ok": true,
+     "calcule": "1.42045"
+    }
+   ]
+  }
+ ]
+}

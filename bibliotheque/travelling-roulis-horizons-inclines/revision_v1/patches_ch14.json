@@ -1,0 +1,53 @@
+{
+ "retouches": [
+  {
+   "id": "R1-VF-roulis-zoom",
+   "type": "remplacer",
+   "ancre": "Tourner autour de cet axe, c'est faire pivoter l'ensemble appareil-plus-capteur comme on tourne une photographie posée sur une table, sans la déplacer, sans la déformer, sans changer ce qu'elle montre.",
+   "texte": "Tourner autour de cet axe, c'est faire pivoter l'ensemble appareil-plus-capteur strictement autour du centre optique de l'objectif, sans le déplacer, sans le déformer, sans changer ce qu'il montre.",
+   "justification": "Rappel explicite que le roulis est une rotation autour du centre optique de l'objectif, supprimant l'analogie de la photographie sur table qui pouvait laisser entendre une rotation autour d'un autre point géométrique."
+  },
+  {
+   "id": "R1-CR-biblio-prompt",
+   "type": "remplacer",
+   "ancre": "Profil : 0 à 2 s, montée progressive et régulière ; 2 à 5 s, maintien strict à 8° ; fin du plan à 8°, sans retour à l'horizontale.",
+   "texte": "Profil : 0 à 2 s, montée progressive et régulière ; 2 à 5 s, maintien visé à 8° ; fin du plan à 8°, sans retour à l'horizontale.",
+   "justification": "Remplace 'maintien strict' par 'maintien visé' pour ne pas laisser entendre une garantie de contrôle temporel qui excéderait ce que la rotation unique autour de l'axe optique permet réellement dans un modèle génératif."
+  },
+  {
+   "id": "R1-CR-biblio-prompt",
+   "type": "remplacer",
+   "ancre": "Ease in over 2 s, hold exactly at 8° for 3 s, end at 8°.",
+   "texte": "Ease in over 2 s, target hold at 8° for 3 s, end at 8°.",
+   "justification": "Même nuance appliquée à la version anglaise du prompt pour éviter de promettre un contrôle absolu au-delà du degré de liberté spatial."
+  },
+  {
+   "id": "R1-PE-IA-usages",
+   "type": "inserer_apres",
+   "ancre": "Le chapitre précédent décrivait des mains et des machines. Une tête fluide, un stabilisateur, un drone : chacun de ces objets impose sa géométrie par construction. Une tête fluide standard ne propose pas d'axe de roulis ; pour pencher, il faut ajouter une plaque basculante ou passer par un stabilisateur qui l'autorise. La mécanique est têtue, et c'est tant mieux : elle interdit ce qu'elle ne sait pas faire.",
+   "texte": "Pour le lecteur qui génère une image ou une courte séquence à partir d'un prompt, maîtriser cette rotation autour de l'axe optique revient à imposer une contrainte géométrique stricte à un système qui n'en possède pas par défaut. L'usage concret de ce chapitre est de transformer une intention de cadrage en une directive lisible, puis en une séquence vérifiable.",
+   "justification": "Ajout en ouverture de section reliant la rotation autour de l'axe optique à l'usage concret d'un lecteur générant une image ou séquence, sans nommer d'outil."
+  },
+  {
+   "id": "R13-BU-nuancer-absolus",
+   "type": "remplacer",
+   "ancre": "### Un seul degré de liberté autorisé",
+   "texte": "### Le degré de liberté pertinent pour notre protocole",
+   "justification": "Remplacement du titre de section pour préciser qu'il s'agit du degré de liberté pertinent pour le protocole du livre, conformément à la consigne."
+  },
+  {
+   "id": "R13-BU-nuancer-absolus",
+   "type": "remplacer",
+   "ancre": "Le roulis est le sixième. Le seul qui nous occupe.",
+   "texte": "Le roulis est le sixième. C'est le seul degré de liberté pertinent pour le protocole de ce livre. Notons toutefois que dans certains cas limites, comme un axe optique décentré ou un sujet placé hors de cet axe, la rotation pure ne suffit pas à décrire l'ensemble du mouvement perçu.",
+   "justification": "Précision sur le protocole du livre et ajout de la phrase mentionnant les cas limites (axe décentré, sujet hors axe) où la rotation pure ne suffit pas."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R13-BU-nuancer-absolus",
+   "raison": "L'occurrence exacte « le spectateur ne saura jamais » n'apparaît pas dans le texte fourni du chapitre 14 ; le remplacement n'a donc pas pu y être appliqué."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

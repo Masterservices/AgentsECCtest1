@@ -1,0 +1,105 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Vérification de la parité en profondeur 2",
+   "corrige": "**Corrigé détaillé**\n\n**1. Vérification sur les 16 entrées pour $n=4$**\n\nLa fonction parité dépend uniquement du nombre $S$ de bits à 1 en entrée. Les neurones de la couche cachée calculent $t_k = [S \\ge k]$. La somme de sortie est $\\Sigma = t_1 - t_2 + t_3 - t_4$ et la sortie est $y = [\\Sigma \\ge 1]$.\n\n| Entrée ($x_1 x_2 x_3 x_4$) | $S$ | $t_1$ | $t_2$ | $t_3$ | $t_4$ | Somme $\\Sigma$ | Sortie $y$ |\n|---|---|---|---|---|---|---|---|\n| 0000 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |\n| 0001, 0010, 0100, 1000 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |\n| 0011, 0101, 0110, 1001, 1010, 1100 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |\n| 0111, 1011, 1101, 1110 | 3 | 1 | 1 | 1 | 0 | 1 | 1 |\n| 1111 | 4 | 1 | 1 | 1 | 1 | 0 | 0 |\n\nOn constate que $y=1$ si et seulement si $S$ est impair, ce qui correspond bien à la parité.\n\n**2. Démonstration formelle pour $n$ quelconque**\n\nSoit $S = \\sum_{i=1}^n x_i$ le nombre de 1 en entrée.\n- **Cas $S = 0$** : Pour tout $k \\ge 1$, $S < k$, donc $t_k = 0$. La somme $\\Sigma = 0$. Comme $0 \\not\\ge 1$, $y = 0$. La parité de 0 est 0.\n- **Cas $S > 0$** : Les neurones $t_k$ valent 1 pour $k \\le S$ et 0 pour $k > S$. La somme se réduit à $\\Sigma = \\sum_{k=1}^S (-1)^{k+1}$.\n  - **Si $S$ est impair** ($S = 2m+1$) : La somme comporte un nombre impair de termes alternés : $(1 - 1) + \\dots + 1 = 1$. Comme $1 \\ge 1$, $y = 1$.\n  - **Si $S$ est pair strictement positif** ($S = 2m$) : La somme comporte un nombre pair de termes : $(1 - 1) + \\dots + (1 - 1) = 0$. Comme $0 \\not\\ge 1$, $y = 0$.\n\nDans tous les cas, $y$ vaut 1 si $S$ est impair et 0 sinon. La fonction parité est correctement calculée.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1+4+6+4+1",
+     "valeur": "16",
+     "ok": true,
+     "calcule": "16"
+    },
+    {
+     "expression": "1-1",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "1-1+1",
+     "valeur": "1",
+     "ok": true,
+     "calcule": "1"
+    },
+    {
+     "expression": "1-1+1-1",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Compilation de la parité 8 bits : chaîne vs arbre",
+   "corrige": "**Corrigé détaillé**\n\n**1. Table de coût pour la parité 8 bits ($n=8$)**\n\nLa parité de 8 bits nécessite $n-1 = 7$ portes XOR. Soit $s_0$ la taille (nombre de neurones) et $d_0$ la profondeur d'un micro-circuit XOR compilé via le lemme L-03.\n\n| Variante | Taille (neurones) | Profondeur (couches) | Largeur max (étage) | Précision (poids) |\n|---|---|---|---|---|\n| Chaîne (séquentiel) | $7 \\times s_0$ | $7 \\times d_0$ | $s_0$ (soit $O(1)$) | $\\le 2$ (entiers) |\n| Arbre (parallèle) | $7 \\times s_0$ | $3 \\times d_0$ | $4 \\times s_0$ (soit $O(n)$) | $\\le 2$ (entiers) |\n\n**2. Commentaire sur l'échange profondeur contre largeur**\n\n- **Matériel où la latence est le goulot d'étranglement** : Il faut privilégier la **variante en arbre**. En effet, le temps de propagation du signal (latence) est proportionnel à la profondeur du réseau. L'arbre réduit cette profondeur à $O(\\log n)$ (ici $3 \\times d_0$) en calculant les XOR en parallèle, minimisant ainsi le temps de réponse total.\n- **Matériel où la mémoire cache par étage est très limitée** : Il faut privilégier la **variante en chaîne**. La largeur maximale d'un étage détermine la quantité de mémoire vive ou de cache nécessaire pour stocker les activations d'une couche à l'autre. La chaîne maintient une largeur de calcul actif de $O(1)$ (un seul XOR à la fois), ce qui minimise l'empreinte mémoire instantanée, au prix d'un temps de calcul plus long.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "8-1",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "4+2+1",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "8/2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Monotonie et largeur minimale de la parité",
+   "corrige": "**Corrigé détaillé**\n\n**1. Partie PROUVÉ : Impossibilité avec des poids strictement positifs**\n\n*Note pédagogique :* L'énoncé mentionne « dont tous les poids de la première couche sont strictement positifs ». Pour que l'argument de monotonie s'applique à la sortie du réseau, il faut supposer que **l'ensemble des poids du réseau** (y compris la couche de sortie) sont positifs, ou que l'on parle d'un perceptron sans couche cachée. (En effet, le chapitre montre qu'avec des poids positifs sur la couche 1 mais alternés sur la couche 2, la parité est calculable).\n\n**Démonstration :** Supposons que tous les poids du réseau soient strictement positifs. Soit $h_j = [\\sum w_{ji} x_i \\ge \\theta_j]$ les neurones cachés et $y = [\\sum v_j h_j \\ge \\theta_{out}]$ la sortie, avec $w_{ji} > 0$ et $v_j > 0$.\nLa fonction $h_j(x)$ est monotone croissante par rapport à chaque entrée $x_i$ : si l'on change un $x_i$ de 0 à 1, la somme pondérée augmente, donc $h_j$ ne peut que passer de 0 à 1 (ou rester à 1), mais jamais de 1 à 0.\nDe même, la sortie $y$ est une combinaison à poids positifs de fonctions monotones croissantes. La fonction globale $f(x)$ est donc **monotone croissante** par rapport aux entrées.\nOr, la fonction parité n'est pas monotone : par exemple, pour $n=2$, passer de $(1,0)$ (parité 1) à $(1,1)$ (parité 0) fait décroître la sortie alors qu'on a ajouté un 1 en entrée. Un réseau purement positif ne peut donc pas calculer la parité.\n\n**2. Partie OUVERT : Largeur minimale pour la parité $n$ bits**\n\n**Hypothèse :** La largeur minimale exacte pour calculer la parité $n$ bits en fan-in 2 avec des poids entiers bornés par $W$ est bien $O(1)$ indépendamment de $n$. Notre construction en chaîne (Exercice 2) prouve qu'une largeur de $O(1)$ (typiquement 1 à 3 neurones actifs par étage) est suffisante pour tout $n$.\n\n**Obstacles à la preuve de l'optimalité exacte :**\n- Déterminer si la largeur minimale *exacte* est 2 ou 3 (ou plus) nécessite d'explorer exhaustivement l'espace des micro-architectures possibles, ce qui est combinatoirement explosif.\n- Il faut prouver qu'il n'existe aucune astuce de « partage » ou de réutilisation d'états intermédiaires (DAG) qui permettrait de réduire la largeur de la chaîne en dessous de notre borne supérieure, tout en respectant la contrainte stricte de fan-in 2 et de poids bornés.\n- La distinction entre « largeur d'un étage » et « mémoire d'état » rend la définition formelle de la largeur minimale délicate dans les réseaux feedforward profonds.",
+   "valide": true,
+   "erreurs": "La note sur l'hypothèse (tous les poids strictement positifs, pas seulement la couche 1) est juste et importante : la construction du chapitre (t_k positifs, sortie alternée) calcule bien la parité. Minor : la « hypothèse » O(1) est en fait déjà un théorème via la chaîne ; le véritable problème ouvert est la constante exacte de largeur, ce que les obstacles décrivent correctement.",
+   "controles": []
+  },
+  {
+   "num": 4,
+   "titre": "Non-contradiction avec L-03 et conditions d'une supériorité asymptotique de l'apprentissage",
+   "corrige": "**Partie 1 : Pourquoi ce résultat expérimental ne contredit pas le lemme L-03**\n\nLe lemme L-03 et le résultat expérimental opèrent dans des cadres fondamentalement différents. Plusieurs raisons expliquent l'absence de contradiction :\n\n1. **Modèle de calcul et activations** : L-03 compile des portes booléennes en neurones à **seuil** (fonction d'activation de Heaviside, modèle discret). Le réseau appris utilise des activations **continues** (comme ReLU ou sigmoïde). La continuité permet de superposer des demi-espaces et de créer des non-linéarités complexes avec moins de nœuds.\n2. **Précision des poids et fan-in** : L-03 impose des contraintes matérielles strictes : poids entiers de valeur absolue $\\le 2$ et fan-in borné à 2. Le réseau appris utilise des **poids réels** (précision potentiellement très élevée, nécessitant de nombreux bits pour être représentés) et un fan-in potentiellement non borné (chaque neurone peut être connecté à de nombreux autres).\n3. **Nature du lemme** : L-03 est un théorème d'existence (une **borne supérieure**). Il garantit qu'il *existe* une compilation respectant ces contraintes. Il n'affirme pas qu'il est *impossible* de faire mieux si l'on relâche ces contraintes (par exemple en autorisant des poids réels de haute précision).\n4. **Instance fixe vs asymptotique** : Le résultat expérimental porte sur une instance unique ($n=8$). L-03 est un résultat général valable pour tout $n$.\n\nEn résumé, le réseau appris a « acheté » sa compacité (largeur 5, profondeur 4) en dépensant d'autres ressources du registre à sept colonnes : la **précision** (poids réels) et la nature des **activations** (continues). Il n'y a donc pas de contradiction, mais une simple traduction de ressources, conformément à la thèse du livre.\n\n---\n\n**Partie 2 : Quel énoncé théorique précis faudrait-il démontrer ?**\n\nPour conclure que l'apprentissage a trouvé une architecture asymptotiquement plus efficace, il ne faut surtout pas chercher à établir une borne inférieure sur la largeur qui tendrait vers l'infini. En effet, le chapitre a démontré que la compilation par L-03 en **chaîne** atteint déjà une largeur d'étage de $O(1)$ (1 à 3 neurones). Une telle borne est donc impossible et contredirait les constructions explicites du chapitre.\n\nIl faut plutôt formuler un énoncé portant sur une **famille de réseaux** $(R_n)_{n \\in \\mathbb{N}}$ (et non sur un réseau isolé pour $n=8$) et cibler une ressource pour laquelle la compilation L-03 a un coût non constant.\n\n**Énoncé théorique précis à démontrer :**\n*« Il existe une famille de réseaux de neurones à activations continues $(R_n)_{n \\in \\mathbb{N}}$ calculant la parité sur $n$ bits, telle que le compromis profondeur-largeur de $R_n$ soit asymptotiquement strictement meilleur que celui de tout réseau à seuil de fan-in 2 et poids entiers bornés. Par exemple, une profondeur $O(\\log n)$ couplée à une largeur $O(1)$ (ou $O(\\text{polylog}(n))$). »*\n\n**Justification de cet énoncé :**\n- **Pourquoi une famille $(R_n)$ ?** L'asymptotique n'a de sens que lorsque $n \\to \\infty$. Un résultat sur $n=8$ n'est qu'une observation ponctuelle qui ne prouve rien sur le comportement à l'échelle.\n- **Pourquoi cibler la profondeur ou le compromis profondeur-largeur ?** Le chapitre montre que la compilation L-03 impose un choix binaire : la **chaîne** (largeur $O(1)$ mais profondeur $O(n)$) ou l'**arbre** (profondeur $O(\\log n)$ mais largeur $O(n)$). La taille totale reste $\\Omega(n)$ dans les deux cas, car chaque bit d'entrée doit être lu au moins une fois.\n- Si l'apprentissage parvient à produire une famille de réseaux continus de profondeur $O(\\log n)$ et de largeur $O(1)$, il brise la dichotomie de la compilation booléenne. Il exploite la continuité des activations et la précision des poids réels pour « compresser » l'information de la parité d'une manière inaccessible aux portes à seuil de fan-in 2. C'est exactement ce type d'énoncé qui validerait la conjecture du chapitre sur la capacité des réseaux continus à déplacer les frontières du registre à sept colonnes.",
+   "valide": true,
+   "erreurs": "Aucune erreur bloquante : le raisonnement central est juste et conforme au chapitre (L-03 est une borne supérieure d'existence, non une borne inférieure ; le registre à sept colonnes explique l'échange ressources ; la dichotomie chaîne/arbre O(1)/O(n) vs O(log n)/O(n) est correctement rappelée ; aucune mesure inventée — seuls sont repris les chiffres de l'énoncé (largeur 5, profondeur 4, n=8) et ceux du chapitre (fan-in 2, |poids|<=2, largeur d'étage 1-3)). Réserves mineures de précision : (i) la raison 1 présente comme un fait que le réseau appris utilise des activations continues (ReLU/sigmoïde) alors que l'énoncé ne précise que des poids réels non entiers — il faut le formuler comme une hypothèse/une possibilité (un réseau à seuil avec poids réels réels non entiers suffirait déjà) ; de même l'absence de contrainte de fan-in est supposée, pas donnée ; (ii) l'énoncé théorique proposé doit expliciter le fan-in et la précision du modèle appris, sinon la comparaison est mal posée : si le réseau appris avait aussi fan-in 2, la taille serait Ω(n) pour lui aussi et seul le compromis profondeur-largeur pourrait être battu ; c'est le fan-in non borné (et/ou les poids réels) qui rend possible un gain de taille, à préciser ; (iii) la phrase « la taille totale reste Ω(n) dans les deux cas, car chaque bit doit être lu au moins une fois » n'est vraie que sous fan-in 2 — le corrigé l'écrit bien dans ce cadre, mais le rappeler explicitement éviterait toute confusion. Enfin, côté pédagogie, une phrase rappelant qu'une observation sur n=8 est indépendante de toute borne inférieure (l'élagage fin ne préserve pas la minimalité) renforcerait la Partie 1.",
+   "controles": [
+    {
+     "expression": "2*2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "10/2",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    },
+    {
+     "expression": "2**1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "1+2",
+     "valeur": "3",
+     "ok": true,
+     "calcule": "3"
+    }
+   ]
+  }
+ ]
+}

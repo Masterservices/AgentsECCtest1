@@ -1,0 +1,15 @@
+{
+ "id": "E004",
+ "chapitre": 1,
+ "nature": "Théorème",
+ "titre": "1.4 (Confluence / Church-Rosser",
+ "enonce": "Statut : CONNU (Barendregt 1984) *Si $t \\to_\\beta^* u_1$ et $t \\to_\\beta^* u_2$, alors il existe un terme $v$ tel que $u_1 \\to_\\beta^* v$ et $u_2 \\to_\\beta^* v$.*\n*Idée de preuve.* La preuve classique ne consiste pas à fermer directement les diagrammes de $\\to_\\beta$ (ce qui est fastidieux à cause des substitutions imbriquées), mais à introduire une relation de **réduction parallèle** $\\to_p$ (due à Tait et Martin-Löf). On que $\\to_p$ satisfait la propriété du losange (diamond property) : si $t \\to_p u_1$ et $t \\to_p u_2$, alors il existe $v$ tel que $u_1 \\to_p v$ et $u_2 \\to_p v$. Comme la clôture transitive de $\\to_p$ est exactement $\\to_\\beta^*$, la confluence de $\\to_\\beta$ s'en déduit immédiatement. $\\blacksquare$",
+ "statut_livre": "",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 0,
+ "modele": "deepseek-v4.1-flash",
+ "derniere_erreur": "Écarté au tri préalable : Théorème de Church-Rosser dont la preuve usuelle exige de développer la réduction parallèle et plusieurs lemmes, bien au-delà de 100 lignes.",
+ "hypotheses_ajoutees": ""
+}

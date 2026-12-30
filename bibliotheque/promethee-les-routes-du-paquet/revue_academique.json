@@ -1,0 +1,155 @@
+{
+ "slug": "promethee-les-routes-du-paquet",
+ "titre": "Le Paquet n'a pas de carte",
+ "edition": "Prométhée",
+ "note_academique": 15.44,
+ "rang_note": 23,
+ "rang_top10": null,
+ "points_debat": null,
+ "niveau": "licence",
+ "discipline": "informatique",
+ "dewey": "004",
+ "verdict": "reserves",
+ "verdicts": {
+  "citable": 1,
+  "reserves": 4,
+  "non_academique": 0
+ },
+ "criteres": {
+  "rigueur": 16.2,
+  "sources": 12.6,
+  "exactitude": 16.8,
+  "profondeur": 15.0,
+  "epistemique": 16.0,
+  "enseignement": 16.6
+ },
+ "avis": {
+  "Méthodologiste": {
+   "rigueur": 16,
+   "sources": 12,
+   "exactitude": 17,
+   "profondeur": 15,
+   "epistemique": 15,
+   "enseignement": 17,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Thèse centrale claire et correcte (acheminement hop-by-hop sans itinéraire global), distinctions méthodologiques nettes entre capacité, débit utile et ressenti, et démonstrations chiffrées vérifiables (surdébit Ethernet, formule de Padhye).",
+   "faiblesses": "Bibliographie figée entre 1975 et 2001, sans RFC ni travaux modernes (CDN, QUIC, BBR), et citation de Padhye et al. (1998) dans le corps absent de la liste des références.",
+   "score": 15.25
+  },
+  "Bibliothécaire universitaire": {
+   "rigueur": 15,
+   "sources": 12,
+   "exactitude": 16,
+   "profondeur": 14,
+   "epistemique": 15,
+   "enseignement": 15,
+   "niveau": "vulgarisation",
+   "verdict": "reserves",
+   "forces": "L'ouvrage expose clairement et généralement avec exactitude le caractère distribué du routage, distingue finement capacité, débit utile et ressenti, et s'appuie sur une bibliographie de classiques réels et pertinents.",
+   "faiblesses": "La bibliographie est ancienne, sans notes ni sources primaires, et quelques raccourcis ou erreurs quantitatives (rendement d'un ACK pur, DNS présenté comme nécessairement lent, répartiteur censé voir chaque octet) limitent la vérifiabilité et la précision.",
+   "score": 14.45
+  },
+  "Professeur de la discipline": {
+   "rigueur": 16,
+   "sources": 14,
+   "exactitude": 17,
+   "profondeur": 15,
+   "epistemique": 16,
+   "enseignement": 17,
+   "niveau": "licence",
+   "verdict": "citable",
+   "forces": "Démontage multi-niveaux et quantitatif de la mécanique IP, du premier mètre au câble sous-marin, avec une honnêteté méthodologique remarquable sur ce que chaque mesure ne dit pas.",
+   "faiblesses": "Bibliographie exclusivement antérieure à 2002, sans RFC ni travaux empiriques récents, et quelques images qui dramatisent parfois le propos au détriment de la précision.",
+   "score": 15.75
+  },
+  "Épistémologue": {
+   "rigueur": 17,
+   "sources": 12,
+   "exactitude": 17,
+   "profondeur": 16,
+   "epistemique": 18,
+   "enseignement": 17,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Livre remarquable sur le plan épistémique : il distingue explicitement capacité, débit utile et ressenti, présente des tableaux « ce que cela ne dit pas », signale les limites des mesures et hésite honnêtement sur les formules approchées.",
+   "faiblesses": "La bibliographie est entièrement figée avant 2001, sans RFC ni littérature récente, ce qui limite la citabilité sur l'Internet contemporain.",
+   "score": 15.95
+  },
+  "Pédagogue universitaire": {
+   "rigueur": 17,
+   "sources": 13,
+   "exactitude": 17,
+   "profondeur": 15,
+   "epistemique": 16,
+   "enseignement": 17,
+   "niveau": "licence",
+   "verdict": "reserves",
+   "forces": "Distinctions conceptuelles très pédagogiques (capacité/débit utile/ressenti, niveaux de mesure) étayées par des calculs vérifiables sur les en-têtes et une honnêteté constante sur ce que chaque mesure dit et ne dit pas.",
+   "faiblesses": "Bibliographie figée avant 2001, sans RFC ni travaux récents, et incomplète au regard des sources réellement mobilisées dans le texte (p. ex. Padhye et al., 1998).",
+   "score": 15.8
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Méthodologiste",
+   "texte": "Compléter la bibliographie avec les RFC structurants, Padhye et al. (1998) et des ouvrages post-2005 sur CDN/routing moderne."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Expliciter les hypothèses et contre-exemples des affirmations fortes (ex. « aucun acteur ne connaît l'itinéraire » : source routing, ECMP, anycast)."
+  },
+  {
+   "juré": "Méthodologiste",
+   "texte": "Ajouter une section limites/conditions de validité par chapitre (modèles idéalisés, environnements non couverts)."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Ajouter des notes de bas de page et des sources primaires (RFC 791, 793, 4271, Padhye et al. 1998, études de mesure récentes) avec éditions et pages."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Corriger et expliciter les calculs de débit et de rendement, notamment le cas de l'ACK pur, et nuancer les généralisations sur le DNS, l'anycast et les répartiteurs de charge."
+  },
+  {
+   "juré": "Bibliothécaire universitaire",
+   "texte": "Mettre à jour la bibliographie, corriger les références inexactes (Perlman, 1992 vs 2e édition de 1999) et inclure des travaux postérieurs à 2001 sur BGP, les câbles sous-marins et les centres de données."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Compléter la bibliographie avec des sources primaires (RFC 791, 793, 1035) et des travaux post-2001 sur BGP, CDN, IPv6 et QUIC."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Ajouter des appels de notes pour les données chiffrées et les formules (Padhye 1998, rendements de trames Ethernet) afin d'en permettre la vérification."
+  },
+  {
+   "juré": "Professeur de la discipline",
+   "texte": "Marquer explicitement les analogies (masque, armée, concierge) comme images pédagogiques et non comme descriptions littérales, et nuancer l'affirmation selon laquelle les données dynamiques « n'existent pas avant le clic »."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Ajouter les RFC structurants (IP, TCP, DNS, BGP, HTTP) et une sélection d'ouvrages ou d'articles post-2001 (QUIC, IPv6, contrôle de congestion moderne, CDN)."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Ancrer explicitement le périmètre temporel du livre et ce que les sources disponibles couvrent ou non."
+  },
+  {
+   "juré": "Épistémologue",
+   "texte": "Préciser les hypothèses et conditions de validité des approximations (modèle Padhye/Mathis, rendement Ethernet) et clarifier le calcul de rendement sur accusé de réception pur."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Mettre à jour et compléter la bibliographie : RFC de référence, éditions récentes des manuels (post-2001) et travaux de mesure contemporains (CDN, QUIC, BGP, cloud)."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Faire figurer dans la bibliographie toutes les sources effectivement citées dans le texte, notamment Padhye et al. (1998)."
+  },
+  {
+   "juré": "Pédagogue universitaire",
+   "texte": "Ajouter une explicitation systématique des limites et du statut des énoncés (faits établis, règles d'ingénieur, approximations), par exemple en fin de chapitre."
+  }
+ ]
+}

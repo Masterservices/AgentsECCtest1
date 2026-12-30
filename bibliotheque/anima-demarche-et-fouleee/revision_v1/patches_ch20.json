@@ -1,0 +1,158 @@
+{
+ "retouches": [
+  {
+   "id": "R1-5",
+   "type": "inserer_apres",
+   "ancre": "Dans ce chapitre, nous allons fixer les règles de cette architecture. Nous allons apprendre à sculpter la foulée par le langage, en définissant ce qui doit être dit, comment il doit être ordonné, et ce qui doit être impérativement tu.",
+   "texte": "Pour éviter de confondre les ordres de discours, j'adopte dans les sections 20.1 à 20.6 — et, par symétrie, dans les sections 21.1 à 21.5 — la convention suivante : **[B]** désigne une donnée biomécanique établie, indépendante du générateur ; **[C]** une convention d'animation propre à la méthode ; **[H]** une hypothèse de travail sur la réponse statistique des modèles, formulée en termes de corrélations texte-pixels. Ces marques indiquent un statut, non une garantie.",
+   "justification": "Pose la convention typographique récurrente qui distingue biomécanique, convention d'animation et hypothèse sur la réponse des modèles."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "C'est lui qui porte le poids de la description biomécanique : la phase du cycle de marche, l'inclinaison du tronc, la tension du bras.",
+   "texte": "C'est lui qui porte le poids de la description biomécanique [B] : phase du cycle de marche, inclinaison du tronc, tension du bras.",
+   "justification": "Marque explicitement la donnée biomécanique dans la définition du prompt positif."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Or, la génération d'images et de vidéos par IA repose sur un processus de diffusion : le modèle part d'un bruit pur et affine progressivement la forme en fonction de vos mots.",
+   "texte": "Or, dans la convention d'animation adoptée ici [C], la génération d'images et de vidéos par IA repose sur un processus de diffusion : la sortie part d'un bruit pur et se précise progressivement en fonction des corrélations entre vos mots et les configurations de pixels observées à l'entraînement.",
+   "justification": "Remplace l'agentivité du modèle par une description en corrélation texte-pixels et marque la convention d'animation."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "L'IA a tendance à \"tricher\" avec l'anatomie pour satisfaire une composition esthétique globale : elle fusionne des membres, elle crée des articulations impossibles, elle fige le mouvement dans des postures qui défient la gravité, ou elle ajoute des éléments de décor qui parasitent la lecture de la trajectoire.",
+   "texte": "La tendance des sorties [H] est de privilégier une composition esthétique globale au détriment de l'anatomie : fusion de membres, articulations impossibles, postures qui défient la gravité, ou éléments de décor qui parasitent la lecture de la trajectoire.",
+   "justification": "Supprime l'anthropomorphisme et marque comme hypothèse de travail la tendance observée des sorties."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Par exemple, lorsqu'on demande une foulée ample, l'IA a souvent tendance à générer des pieds qui glissent sur le sol sans friction, ou des jambes qui se croisent de manière anatomiquement invraisemblable.",
+   "texte": "Par exemple, lorsqu'on demande une foulée ample, les configurations produites [H] font souvent apparaître des pieds qui glissent sur le sol sans friction, ou des jambes qui se croisent de manière anatomiquement invraisemblable.",
+   "justification": "Décrit les configurations produites sans attribuer d'intention à l'IA et signale l'hypothèse de réponse statistique."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "S'il est trop long, il dilue l'attention du modèle et peut paradoxalement introduire les artefacts qu'il cherche à éviter (un phénomène bien connu où le modèle \"lit\" le mot interdit et le génère).",
+   "texte": "S'il est trop long, il disperse la pondération d'attention [H] et peut paradoxalement augmenter la probabilité des artefacts visés : les tokens interdits restent présents dans la condition textuelle, et leur corrélation avec les défauts à éviter n'est pas annulée par la négation.",
+   "justification": "Remplace l'idée que le modèle lit et génère par une explication en termes de tokens et de corrélations."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Les mécanismes d'attention des modèles de langage et de diffusion accordent un poids considérablement plus important aux premiers mots du prompt.",
+   "texte": "Dans les modèles de langage et de diffusion, la pondération d'attention tend à être plus forte sur les premiers tokens du prompt [H].",
+   "justification": "Reformule le mécanisme d'attention comme tendance statistique et le marque comme hypothèse de travail."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Si vous commencez votre consigne par la description de l'arrière-plan ou le type de caméra, le modèle risque de sacrifier la biomécanique du sujet au profit du décor.",
+   "texte": "Si vous commencez votre consigne par la description de l'arrière-plan ou le type de caméra, la probabilité que la biomécanique du sujet passe au second plan augmente [H].",
+   "justification": "Évite le verbe anthropomorphique « sacrifier » et marque la probabilité comme hypothèse de travail."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Elle empêche l'oubli d'un paramètre essentiel et force le générateur à traiter la biomécanique avant l'esthétique globale.",
+   "texte": "Elle réduit le risque d'oubli d'un paramètre essentiel et favorise un traitement prioritaire de la biomécanique avant l'esthétique globale [C].",
+   "justification": "Remplace « force le générateur » par un effet probabiliste et marque la syntaxe en cinq temps comme convention d'animation."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Si vous imposez des chiffres absolus, le modèle les traitera comme des tokens sémantiques vides de sens géométrique, ce qui polluera l'attention et affaiblira les descripteurs qualitatifs.",
+   "texte": "Si vous imposez des chiffres absolus, ces tokens fonctionnent comme des unités sémantiques faiblement corrélées à une géométrie mesurable [H] ; ils dispersent la pondération d'attention et affaiblissent les descripteurs qualitatifs.",
+   "justification": "Décrit le traitement des chiffres en termes de corrélation et non d'interprétation intentionnelle."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Le modèle risque même d'essayer de \"dessiner\" des chiffres ou des règles dans l'image s'il associe ces tokens à des infographies présentes dans ses données d'entraînement.",
+   "texte": "La probabilité de faire apparaître des chiffres ou des règles dans l'image augmente lorsque ces tokens sont corrélés, dans les données d'entraînement, à des infographies [H].",
+   "justification": "Supprime l'anthropomorphisme du modèle qui « essaie de dessiner » et le reformule en probabilité de corrélation."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "L'IA comprend parfaitement les rapports de force, les fractions et les comparaisons anatomiques.",
+   "texte": "Les formulations proportionnelles, les fractions et les comparaisons anatomiques sont plus fortement corrélées aux variations posturales que les valeurs absolues [H].",
+   "justification": "Remplace « l'IA comprend » par une description en corrélations texte-pixels."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Des termes comme `heavy footfall`, `weight shifting entirely to the front leg`, `light, bouncing step`, `dragging the back toe` sont parfaitement interprétés par les réseaux de neurones car ils correspondent à des milliers d'images annotées avec des concepts d'effort et de pesanteur.",
+   "texte": "Des termes comme `heavy footfall`, `weight shifting entirely to the front leg`, `light, bouncing step`, `dragging the back toe` sont associés, dans les données d'entraînement, à des milliers d'images annotées avec des concepts d'effort et de pesanteur [H].",
+   "justification": "Remplace l'interprétation par les réseaux de neurones par une association statistique documentée comme hypothèse de travail."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Lorsque vous invoquez le nom d'une œuvre ou d'une célébrité célèbre pour sa démarche, le modèle ne va pas seulement copier la marche. Il va \"collapser\" sur l'esthétique globale associée à ce token.",
+   "texte": "Lorsque vous invoquez le nom d'une œuvre ou d'une célébrité célèbre pour sa démarche, la sortie ne se limite pas à reproduire la marche : elle se déplace vers l'esthétique globale corrélée à ce token [H].",
+   "justification": "Reformule le « collapse » du modèle en déplacement statistique de la sortie."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Le modèle devient paresseux ; il génère un pastiche au lieu de comprendre la mécanique.",
+   "texte": "La génération produit alors un pastiche plutôt qu'une description de la mécanique [H].",
+   "justification": "Supprime la psychologie du modèle et marque le résultat comme tendance de génération."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Vous pouvez alors le modifier, le mixer, l'appliquer à un sujet totalement différent (par exemple, un robot rouillé ou une créature imaginaire) sans que le modèle ne soit parasité par l'image d'un chanteur pop des années 80.",
+   "texte": "Vous pouvez alors le modifier, le mixer, l'appliquer à un sujet totalement différent (par exemple, un robot rouillé ou une créature imaginaire) sans que la sortie soit dominée par les corrélations associées à une icône pop des années 80 [H].",
+   "justification": "Remplace le modèle « parasité » par une domination de corrélations dans la sortie."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Avec la prolifération des outils d'image-to-image (img2img) et des modèles de contrôle de pose (comme ControlNet ou OpenPose), une béquille dangereuse est apparue dans le flux de travail des créateurs : l'illustration de référence.",
+   "texte": "Avec la prolifération des dispositifs de génération à partir d'une image et des modèles de contrôle de pose, une béquille dangereuse est apparue dans le flux de travail des créateurs : l'illustration de référence.",
+   "justification": "Supprime les noms d'outils, conformément à la règle absolue, sans changer l'argument."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "Le texte doit porter seul le concept.",
+   "texte": "Le texte doit porter seul le concept [C].",
+   "justification": "Marque la primauté du texte comme convention d'animation."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "De la même manière, votre consigne doit être autosuffisante. Elle doit contenir suffisamment de vecteurs directionnels pour que l'IA, partant d'un champ de bruit aléatoire, converge inévitablement vers la foulée que vous avez imaginée.",
+   "texte": "De la même manière, votre consigne doit être autosuffisante. Elle doit contenir suffisamment de vecteurs directionnels pour que la génération, partant d'un champ de bruit aléatoire, converge vers la foulée imaginée [H], sans garantie absolue mais avec une probabilité accrue.",
+   "justification": "Remplace l'IA agentive par la génération et transforme la convergence inévitable en probabilité accrue."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "L'IA ne pardonne pas les approximations ; elle les amplifie.",
+   "texte": "Les approximations ont une probabilité élevée d'être amplifiées dans la sortie [H].",
+   "justification": "Supprime l'anthropomorphisme et marque l'amplification comme tendance statistique."
+  },
+  {
+   "id": "R1-5",
+   "type": "remplacer",
+   "ancre": "C'est dans cette sémantique de l'effort que l'IA trouve sa vérité visuelle.",
+   "texte": "C'est dans cette sémantique de l'effort que la génération trouve sa cohérence visuelle [H].",
+   "justification": "Remplace « l'IA trouve sa vérité » par une formulation en cohérence statistique."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-5",
+   "raison": "Le chapitre fourni s'arrête au chapitre 20 ; les sections 21.1 à 21.5 ne sont pas présentes. Leur application n'a donc pas été traitée pour ne pas inventer de contenu ni contredire le chapitre 21."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

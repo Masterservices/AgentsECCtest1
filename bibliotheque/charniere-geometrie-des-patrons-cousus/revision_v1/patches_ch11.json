@@ -1,0 +1,76 @@
+{
+ "retouches": [
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Un demi-cercle, considéré depuis son centre, balaye un angle de 180°. Deux demi-cercles identiques, assemblés arc contre arc, totalisent 360° : un angle plein.",
+   "texte": "Un demi-cercle, considéré depuis son centre, balaye un angle de 180°. Deux demi-cercles identiques, assemblés arc contre arc, referment donc un tour complet de 360° : un angle plein.",
+   "justification": "R1.7 : je conserve l’observation de l’angle plein, mais je précise qu’il s’agit de la fermeture du tour complet, sans en faire à lui seul l’origine de la courbure."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Or, un angle plein autour d'un point dans le plan ne laisse aucune place pour un excédent. Le tissu n'a pas d'autre choix que de se soulever hors du plan pour refermer cet angle. C'est la fermeture angulaire qui force la troisième dimension.",
+   "texte": "Mais un angle plein ne suffit pas : ce qui force la troisième dimension, c'est le déficit angulaire aux points où les coutures se rejoignent. Là, la somme des angles de tissu est inférieure à $360^\\circ$, et la forme ne peut se refermer à plat sans pli ni déchirure.",
+   "justification": "R1.7 : je déplace l’explication de l’angle plein vers le déficit angulaire localisé aux jonctions, conformément à la courbure concentrée par les coutures."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Plus précisément : chaque point de la couture d'arc est un point où deux morceaux de tissu arrivent avec des directions différentes. La somme des angles autour de ce point, dans la pièce assemblée, est inférieure à 360° si l'on considère le tissu à plat. Ce déficit angulaire est ce que les mathématiciens appellent la courbure de Gauss.",
+   "texte": "Plus précisément : à plat, chaque morceau de tissu a une courbure de Gauss nulle, $K=0$. La couture referme des angles ; le long des coutures, et surtout aux points de jonction, la somme des angles des secteurs de tissu est inférieure à $360^\\circ$. Ce déficit angulaire mesure une courbure positive concentrée là, et non répartie sur toute la surface.",
+   "justification": "R1.7 : le tissu plan est explicitement de courbure nulle ; la courbure positive est présentée comme un déficit angulaire concentré aux coutures, sans attribution à une source non nommée."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Pour un demi-cercle de rayon R, la courbure intrinsèque au pôle (le point de jonction des extrémités de l'arc) vaut 1/R². Elle est strictement positive, donc non nulle.",
+   "texte": "Pour une sphère modèle de rayon $R$, la courbure de Gauss vaut $K=1/R^2$. Ici, je ne l'attribue pas au tissu au pôle : les pièces planes gardent $K=0$, et la forme cousue concentre seulement un déficit angulaire aux coutures. Le rayon $R$ sert de référence pour comparer la forme obtenue à cette sphère modèle.",
+   "justification": "R1.7 : $K=1/R^2$ est réservé au modèle sphérique et n’est plus présenté comme la courbure intrinsèque du tissu au pôle."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "C'est la signature d'une courbure de Gauss positive.",
+   "texte": "C'est la signature d'une courbure positive concentrée aux coutures : le tissu reste plat entre elles, mais la forme assemblée ne peut plus être dépliée sans pli ni déchirure.",
+   "justification": "R1.7 : la courbure positive est localisée aux coutures, le tissu lui-même restant plat."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Pour l'expérience 12, la courbure n'est pas uniforme : elle est plus forte côté petit diamètre (R = 8 cm) que côté grand (R = 10 cm).",
+   "texte": "Pour l'expérience 12, le déficit angulaire n'est pas uniforme : il est plus marqué côté petit diamètre, et le modèle sphérique associé y a un rayon plus court ($R = 8$ cm contre $R = 10$ cm).",
+   "justification": "R1.7 : je distingue le déficit angulaire de la forme du rayon du modèle sphérique de comparaison."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Je retiens cette règle pour la suite du livre : **toute couture qui ferme un angle inférieur à 360° autour d'un point crée une courbure de Gauss positive et donc un volume irréversible.** C'est le principe même de la sphère, du fuseau, du tore que nous aborderons plus loin.",
+   "texte": "Je retiens cette règle pour la suite du livre : **toute couture qui referme un angle inférieur à $360^\\circ$ autour d'un point y concentre un déficit angulaire positif ; le tissu reste plat entre les coutures ($K=0$), mais la forme assemblée acquiert une courbure positive localisée et ne peut plus être aplatie sans pli ni déchirure.** C'est le principe de la sphère et du fuseau ; pour le tore, la courbure peut changer de signe, et nous le verrons plus loin.",
+   "justification": "R1.7 : la règle est reformulée en termes de déficit angulaire concentré, avec $K=0$ sur le tissu plat ; j’écarte l’extension inexacte au tore."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Chaque fiche comporte : le schéma à plat, la forme au repos photographiée de face et de profil, les cotes mesurées après assemblage, et une note sur le comportement mécanique.",
+   "texte": "Chaque fiche comporte : le schéma à plat, la forme au repos photographiée de face et de profil, les cotes mesurées après assemblage, et une note sur le comportement mécanique. Dans le tableau, la colonne « Courbure max. » donne la valeur $1/R^2$ du modèle sphérique de rayon $R$ auquel je compare la pièce ; elle ne décrit pas la courbure intrinsèque de la surface : les pièces de tissu restent plates ($K=0$), et la courbure se concentre aux coutures.",
+   "justification": "R1.7 : la colonne de valeurs $1/R^2$ est explicitement rattachée au modèle sphérique et non à la courbure intrinsèque du tissu."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "Troisièmement : la courbure de Gauss est une contrainte irréversible.",
+   "texte": "Troisièmement : la courbure concentrée aux coutures est une contrainte irréversible.",
+   "justification": "R1.7 : je précise que la contrainte irréversible vient de la courbure concentrée aux coutures, pas d’une courbure intrinsèque répartie dans le tissu."
+  },
+  {
+   "id": "R1.7",
+   "type": "remplacer",
+   "ancre": "La courbure de Gauss restera positive, mais la forme changera de nature : elle ne sera plus une boule, elle sera un récipient.",
+   "texte": "La courbure de Gauss restera nulle sur le tissu à plat, mais la forme changera de nature : elle ne sera plus une boule, elle sera un récipient.",
+   "justification": "R1.7 : j’évite d’annoncer une courbure de Gauss positive pour la suite alors que le tissu plan garde $K=0$."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "deepseek-v4.1-flash"
+}

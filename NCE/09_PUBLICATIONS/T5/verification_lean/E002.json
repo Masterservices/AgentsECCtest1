@@ -1,0 +1,24 @@
+{
+ "id": "E002",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.16 (comptage exact de la taille",
+ "enonce": "Soient $M, N$ des termes, $x$ une variable, et $k$ le nombre d'occurrences *libres* de $x$ dans $M$. Alors",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 4,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:48:4: error: unsolved goals\ncase neg\nN : Term\nx y : ℕ\nh : ¬x = y\nhne : y ≠ x\n⊢ size (Term.var y) = 1\nFichier.lean:59:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  size (subst x N M)\nin the target expression\n  size (if False then Term.lam y M else Term.lam y (subst x N M)) =\n    1 + size M + (if False then 0 else countFree x M) * (size N - 1)\n\ncase neg\nN : Term\nx y : ℕ\nM : Term\nih : size (subst x N M) = size M + countFree x M * (size N - 1)\nh : ¬y = x\nhne : x ≠ y\n⊢ size (if False then Term.lam y M else Term.lam y (subst x N M)) =\n    1 + size M + (if False then 0 else countFree x M) * (size N - 1)\n",
+ "hypotheses_ajoutees": "Aucune : le lemme est vrai pour tous les termes M, N et toutes les variables x, sans convention de Barendregt ni condition de non-capture.",
+ "reprise": {
+  "essais": 4,
+  "ancien_statut": "non prouvé"
+ },
+ "diagnostic": {
+  "cause": "preuve",
+  "explication": "L'énoncé Lean est correct et fidèle : k = countFree x M et la formule size (subst x N M) = size M + k * (size N − 1) est bien celle du livre. L'échec vient de la preuve, qui laisse des if non simplifiés et applique rw/omega au mauvais moment.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+}

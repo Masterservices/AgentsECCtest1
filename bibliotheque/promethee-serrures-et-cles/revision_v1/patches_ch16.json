@@ -1,0 +1,47 @@
+{
+ "retouches": [
+  {
+   "id": "R1-VF-1a",
+   "type": "remplacer",
+   "ancre": "Toute la cryptographie dite « à exposants discrets » repose sur cette différence de prix.",
+   "texte": "Toute la cryptographie dite « à exposants discrets » repose sur cette différence de prix ; l'expression désigne l'opération d'exponentiation $g^x$ dans un groupe fini, dont le problème inverse s'appelle le logarithme discret.",
+   "justification": "R1-VF-1(a) : le terme est explicitement glosé comme l'opération d'exponentiation dans un groupe fini, et le problème inverse est nommé « logarithme discret » ; le titre du chapitre n'est pas modifié."
+  },
+  {
+   "id": "R1-C-2-ordre",
+   "type": "remplacer",
+   "ancre": "Je peux définir sans ambiguïté l'**ordre** de $g$, noté $\\operatorname{ord}(g)$ : c'est le plus petit entier $d > 0$ tel que $g^d \\equiv 1 \\pmod p$. C'est la longueur du cycle. D'après Lagrange, $d$ divise $p-1$.",
+   "texte": "Je peux définir sans ambiguïté l'**ordre** de $g$, noté $\\operatorname{ord}(g)$ : c'est le plus petit entier $d > 0$ tel que $g^d \\equiv 1 \\pmod p$. Autrement dit, en répétant les multiplications par $g$, on tourne en rond sur $d$ positions distinctes avant de revenir à $1$, puis on refait indéfiniment le même tour ; $d$ est la longueur du cycle. D'après Lagrange, $d$ divise $p-1$.",
+   "justification": "R1-C-2 : ajout d'une reformulation en langage courant immédiatement après la définition formelle de l'ordre, sans modifier la notation ni les formules."
+  },
+  {
+   "id": "R1-C-2-generateur",
+   "type": "remplacer",
+   "ancre": "Il parcourt tout le groupe ; chaque élément apparaît exactement une fois dans le cycle.",
+   "texte": "Autrement dit, ses puissances successives font le tour de tout le groupe : chaque élément apparaît exactement une fois dans le cycle, sans qu'aucun ne soit oublié.",
+   "justification": "R1-C-2 : reformulation intuitive de la définition de générateur, après l'exemple formel de générateur modulo 11."
+  },
+  {
+   "id": "R1-C-2-logarithme",
+   "type": "remplacer",
+   "ancre": "Dès qu'une base $g$ est génératrice, je peux « numéroter » les éléments du groupe. Dans le cycle de $2$ modulo $11$, on lit par exemple $2^7 = 7$. Je dis alors que $7$ est le logarithme discret de $7$ en base $2$ modulo $11$, et j'écris $\\log_2(7) \\equiv 7 \\pmod{10}$.",
+   "texte": "Dès qu'une base $g$ est génératrice, je peux « numéroter » les éléments du groupe. Dans le cycle de $2$ modulo $11$, on lit par exemple $2^7 = 7$. Je dis alors que $7$ est le logarithme discret de $7$ en base $2$ modulo $11$, et j'écris $\\log_2(7) \\equiv 7 \\pmod{10}$. Autrement dit, le logarithme discret est le nombre de multiplications par $g$ — l'exposant $x$ — qu'il faut enchaîner depuis $1$ pour atteindre $y$ ; ce nombre n'est défini que modulo la longueur du cycle.",
+   "justification": "R1-C-2 : ajout d'une reformulation en langage courant juste après l'introduction du logarithme discret, sans modifier les notations existantes."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-VF-1b",
+   "raison": "Le chapitre 8 n'est pas fourni ; impossible de vérifier ou de corriger les descriptions d'Argon2 et de bcrypt sans ancre exacte, et je n'introduis aucun contenu non vérifié."
+  },
+  {
+   "id": "R1-VF-1c",
+   "raison": "Le chapitre 16 ne contient aucune mention de Kerckhoffs ni de MD2 ; les passages des autres chapitres concernés ne sont pas fournis, donc aucune correction ciblée n'est possible ici."
+  },
+  {
+   "id": "R1-C-2-ch2",
+   "raison": "La section « Groupes finis et lois de composition » du chapitre 2 n'est pas fournie ; impossible d'ajouter les reformulations après chaque définition sans ancre exacte. La partie concernant le chapitre 16 est traitée."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

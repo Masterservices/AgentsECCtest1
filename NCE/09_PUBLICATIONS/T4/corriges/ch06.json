@@ -1,0 +1,37 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Correction du neurone de majorité",
+   "corrige": "**(a)**\nSoit $k = \\sum_{i=1}^n x_i$ le nombre d'entrées qui valent 1. Puisque les poids sont tous égaux à 2, la somme pondérée vaut :\n$$ \\sum_{i=1}^n w_i x_i = 2 \\sum_{i=1}^n x_i = 2k $$\nLe neurone retourne 1 si et seulement si cette somme est supérieure ou égale au seuil $\\theta = n+1$, c'est-à-dire :\n$$ 2k \\ge n+1 \\iff k \\ge \\frac{n+1}{2} $$\nPuisque $n$ est impair, $\\frac{n+1}{2}$ est un entier. De plus, pour $n$ impair, $\\lceil n/2 \\rceil = \\frac{n+1}{2}$.\nLa condition de sortie à 1 est donc $k \\ge \\lceil n/2 \\rceil$, ce qui correspond exactement à la définition de la fonction majorité stricte pour $n$ impair. Le neurone calcule bien $\\text{MAJ}_n$.\n\n**(b)**\nDans ce neurone, chaque poids $w_i = 2$ est borné par une constante (magnitude 2), ce qui signifie que la quantité d'information (le nombre de bits) nécessaire pour stocker chaque poids individuellement est fixe et très faible, indépendamment du nombre d'entrées $n$.\nÀ l'inverse, le seuil $\\theta = n+1$ n'est pas borné par une constante : il croît linéairement avec $n$. Pour représenter ce seuil en binaire, il faut environ $\\log_2(n)$ bits.\n**La différence fondamentale** réside dans la localisation de la précision : borner les poids signifie que la complexité de représentation des coefficients de la somme pondérée est constante, tandis que borner le seuil signifierait que la valeur de déclenchement reste petite. Ici, la précision (et donc la complexité de stockage) est déplacée des poids vers le seuil. Le neurone compense la petitesse des poids par un seuil qui grandit avec la taille du problème (le fan-in).\n\n**(c)**\nPour $n$ pair, la majorité stricte exige qu'au moins $\\frac{n}{2} + 1$ entrées valent 1.\nConservons des poids de magnitude 2 ($w_i = 2$ pour tout $i$). La somme pondérée vaut toujours $2k$, où $k$ est le nombre d'entrées à 1.\nNous cherchons un seuil $\\theta$ tel que $2k \\ge \\theta \\iff k \\ge \\frac{n}{2} + 1$.\nPuisque $k$ est un entier, la condition $k \\ge \\frac{n}{2} + 1$ équivaut à $k > \\frac{n}{2}$, ou encore $2k > n$.\nEn choisissant un seuil entier $\\theta = n + 1$ (ou de manière équivalente $\\theta = n + 2$), on obtient :\n$$ 2k \\ge n + 1 \\iff k \\ge \\frac{n+1}{2} = \\frac{n}{2} + 0.5 $$\nComme $k$ est nécessairement un entier, $k \\ge \\frac{n}{2} + 0.5$ est strictement équivalent à $k \\ge \\frac{n}{2} + 1$.\nAinsi, le neurone suivant réalise la majorité stricte pour $n$ pair avec des poids de magnitude 2 :\n$$ f(x_1, \\ldots, x_n) = \\left[2\\sum_{i=1}^n x_i \\ge n+1\\right] $$\n*(Remarque : on aurait aussi pu choisir $\\theta = n+2$, ce qui donne $2k \\ge n+2 \\iff k \\ge \\frac{n}{2} + 1$, menant au même résultat exact.)*",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "(7+1)/2",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "2*3",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    },
+    {
+     "expression": "6+1",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "2*4",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Où passent les 8 kWh manquants ?",
+   "corrige": "## Raisonnement pas à pas\n\n**Étape 1 — Définir le système et la frontière.**\n\nComme le rappelle le chapitre, tout bilan commence par « dessiner le périmètre ». Ici, on prend comme **système** la chaudière elle-même, sa flamme et ses circuits ; la **frontière** est la surface de la chaudière (parois, fumivore, dissipateurs) ; le **voisinage** est le local technique et l'atmosphère d'une part, le circuit d'eau de chauffage d'autre part.\n\nDeux types d'énergie traversent cette frontière :\n- de l'énergie chimique du gaz qui entre (on la compte comme une **entrée**, puisqu'elle est entièrement convertie en chaleur dans la chaudière) ;\n- de la chaleur qui ressort vers l'eau utile (sortie utile) ;\n- de la chaleur qui ressort vers le local technique (pertes parasites, sorties non utiles).\n\n**Étape 2 — Appliquer la conservation de l'énergie.**\n\nLe premier principe impose, pour un fonctionnement en régime permanent (la chaudière ne chauffe pas indéfiniment, donc $\\Delta U = 0$) :\n\n$$E_{entrée} = E_{sortie, utile} + E_{sortie, pertes}$$\n\n$$100 \\text{ kWh} = 92 \\text{ kWh} + E_{pertes}$$\n\n**Étape 3 — Calculer les pertes.**\n\n$$E_{pertes} = 100 - 92 = 8 \\text{ kWh}$$\n\nLe bilan complet s'écrit donc :\n\n$$100 \\text{ kWh (gaz)} = 92 \\text{ kWh (eau)} + 8 \\text{ kWh (pertes)}$$\n\nAucun joule n'a disparu : les 8 kWh sont simplement ressortis ailleurs que dans le circuit d'eau.\n\n**Étape 4 — Identifier les postes de pertes.**\n\nLes 8 kWh se répartissent en trois postes (les ordres de grandeur sont ceux du chapitre) :\n\n1. **Pertes par les fumées : environ 5 à 6 kWh.** Les gaz de combustion quittent la chaudière encore chauds (120 à 180 °C pour une chaudière standard) et emportent cette chaleur par le conduit de fumée. C'est le poste dominant, et c'est celui qu'on réduit en condensant la vapeur d'eau des fumées (d'où le rendement élevé des chaudières à condensation).\n\n2. **Pertes par les parois : environ 1 à 2 kWh.** Le corps de la chaudière est chaud et rayonne vers le local technique. Cette chaleur quitte la frontière sans jamais atteindre l'eau.\n\n3. **Pertes en standby et auxiliaires : environ 0,5 à 1 kWh.** Veilleuse, circulateur, électronique de commande : ces organes consomment de l'énergie qui n'est pas non plus livrée à l'eau chaude.\n\nVérification de la somme : $5 + 1{,}5 + 0{,}5 = 7$ à $8$ kWh, compatible avec les 8 kWh.\n\n**Étape 5 — Calculer le rendement.**\n\nLe rendement utile est le rapport entre l'énergie utile et l'énergie fournie :\n\n$$\\eta = \\frac{E_{utile}}{E_{entrée}} = \\frac{92}{100} = 0{,}92 = 92 \\,\\%$$\n\nC'est typique d'une chaudière gaz à condensation moderne. Une chaudière ancienne plafonne autour de 70 à 80 %, avec des pertes par les fumées bien plus importantes.\n\n---\n\n## Résultat final\n\n$$\\boxed{100 \\text{ kWh} = 92 \\text{ kWh (eau)} + 8 \\text{ kWh (pertes)}, \\quad \\eta = 92 \\,\\%}$$\n\nLes 8 kWh manquants sont répartis entre les **fumées (~5 à 6 kWh)**, les **parois de la chaudière (~1 à 2 kWh)** et le **standby / les auxiliaires (~0,5 à 1 kWh)**. Ils ne sont pas perdus au sens de la conservation : ils sont dissipés vers le local technique et l'atmosphère.\n\n---\n\n## Erreurs fréquentes\n\n- Écrire « les 8 kWh ont été perdus » : l'énergie ne disparaît pas, elle change de destination. Il faut dire qu'elle est **dissipée en pertes**.\n- Oublier le poste auxiliaires (veilleuse, circulateur) alors que l'indice le signale explicitement.\n- Confondre puissance et énergie : ici tout est en kWh, ce qui est déjà une énergie ; aucune durée n'est donnée, on ne peut donc pas raisonner en kW.\n- Négliger le bilan d'entrée : le gaz entre aussi par la frontière et doit être compté.",
+   "valide": true,
+   "erreurs": "Réserves mineures : la ventilation quantitative des 8 kWh (fumées ~5–6, parois ~1–2, standby ~0,5–1 kWh) est une hypothèse typique, aucune donnée de l'énoncé ne la fixe (elle est toutefois annoncée « environ » et les fourchettes 6,5–9 kWh contiennent bien 8) ; « 5 + 1,5 + 0,5 = 7 à 8 » vaut exactement 7 ; l'affirmation « les ordres de grandeur sont ceux du chapitre » et les températures de fumées 120–180 °C ne figurent pas dans l'extrait fourni. Bilan, rendement et raisonnement (ΔU=0 en régime permanent) justes.",
+   "controles": [
+    {
+     "expression": "100-92",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "92/100",
+     "valeur": "0.92",
+     "ok": true,
+     "calcule": "0.92"
+    },
+    {
+     "expression": "5+1.5+0.5",
+     "valeur": "7",
+     "ok": true,
+     "calcule": "7"
+    },
+    {
+     "expression": "92+8",
+     "valeur": "100",
+     "ok": true,
+     "calcule": "100"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Durée de fonctionnement",
+   "corrige": "## Raisonnement pas à pas\n\n**Étape 1 — Identifier la relation à utiliser.**\n\nLe chapitre rappelle la relation entre énergie, puissance et durée :\n\n$$E = P \\times t$$\n\navec $E$ en kWh, $P$ en kW et $t$ en heures. C'est exactement la « durée oubliée » dont parle le chapitre : la puissance seule ($3$ kW) ne dit rien de la consommation sans la durée.\n\n**Étape 2 — Repérer les données et leurs unités.**\n\n- Puissance : $P = 3 \\text{ kW}$\n- Énergie : $E = 12 \\text{ kWh}$\n- Durée : $t = ?$\n\nLes unités sont cohérentes (kW et kWh), donc le quotient sera bien en heures.\n\n**Étape 3 — Inverser la relation.**\n\n$$t = \\frac{E}{P} = \\frac{12 \\text{ kWh}}{3 \\text{ kW}} = 4 \\text{ h}$$\n\n**Étape 4 — Convertir en minutes.**\n\n$$t = 4 \\text{ h} \\times 60 \\text{ min/h} = 240 \\text{ min}$$\n\n**Étape 5 — Contrôle de cohérence (cas limites et ordres de grandeur).**\n\nVérification en remplaçant : $P \\times t = 3 \\text{ kW} \\times 4 \\text{ h} = 12 \\text{ kWh}$, ce qui retrouve bien l'énergie donnée. Si $P$ avait doublé ($6$ kW) pour la même énergie, la durée serait divisée par deux ($2$ h), ce qui est logique : plus l'appareil est puissant, moins il met de temps à livrer la même énergie.\n\n---\n\n## Résultat final\n\n$$\\boxed{t = \\frac{E}{P} = \\frac{12 \\text{ kWh}}{3 \\text{ kW}} = 4 \\text{ heures} = 240 \\text{ minutes}}$$\n\nL'appareil a fonctionné pendant **4 heures**, soit **240 minutes**.\n\n**Lecture physique :** un appareil puissant ($3$ kW) mais peu utilisé (4 h) ne consomme que $12$ kWh. Un appareil de $1$ kW tournant en continu $24$ h consommerait $24$ kWh, soit deux fois plus : c'est bien la durée qui fait la différence, pas la puissance seule.\n\n---\n\n## Erreurs fréquentes\n\n- Multiplier au lieu de diviser : $3 \\times 12 = 36$ n'a aucun sens ici (les unités kW × kWh ne donnent pas des heures).\n- Oublier la conversion en minutes ($4 \\times 60 = 240$, pas $40$).\n- Mélanger les unités : si $E$ était en joules, il faudrait $1 \\text{ kWh} = 3{,}6 \\times 10^{6} \\text{ J}$, et $P$ en watts, pour obtenir le temps en secondes. La cohérence des unités est la première chose à vérifier.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "12/3",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "4*60",
+     "valeur": "240",
+     "ok": true,
+     "calcule": "240"
+    },
+    {
+     "expression": "3*4",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "12/6",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Bilan simplifié d'une pièce",
+   "corrige": "## Exercice 3 — Bilan simplifié d'une pièce\n\n### Étape 1 — Définir le système et la convention\n\n**Système** : le volume intérieur de la pièce (air + ce qu'elle contient).  \n**Frontière** : les parois (murs, fenêtre, plancher, plafond) et l'ouverture de ventilation.  \n**Voisinage** : l'air extérieur, le soleil (apports solaires), les occupants et appareils (apports internes).\n\nOn suit la convention du chapitre, $\\Delta U = Q - W$, sans travail mécanique significatif ($W = 0$) pour une pièce chauffer par des radiateurs fixes. Le bilan s'écrit alors, sur la journée :\n\n$$\\Delta U = Q_{in} - Q_{out}$$\n\navec $Q_{in}$ la somme des apports reçus et $Q_{out}$ la perte totale vers l'extérieur (grandeur positive représentant l'énergie qui sort).\n\n### Étape 2 — Lister tous les flux (rien n'est oublié)\n\nApports :\n\n- $Q_{solaire} = +4\\ \\text{kWh}$ (fenêtre, orientation sud)\n- $Q_{interne} = +2\\ \\text{kWh}$ (occupants, appareils)\n- $Q_{chauffage}$ : énergie à fournir par le chauffage (inconnue)\n\nDonc :\n\n$$Q_{in} = Q_{solaire} + Q_{interne} + Q_{chauffage} = 4 + 2 + Q_{chauffage}\\ \\text{(kWh)}$$\n\nPertes :\n\n$$Q_{out} = 18\\ \\text{kWh}$$\n\n### Étape 3 — Condition de température constante\n\nMaintenir la température constante, c'est-à-dire rester en régime permanent sur la période considérée, impose $\\Delta U = 0$ (l'énergie interne de la pièce ne s'accumule pas) :\n\n$$0 = Q_{in} - Q_{out} = (4 + 2 + Q_{chauffage}) - 18$$\n\n$$Q_{in} = Q_{out} \\quad \\Longrightarrow \\quad 4 + 2 + Q_{chauffage} = 18$$\n\n$$Q_{chauffage} = 18 - 4 - 2 = 12\\ \\text{kWh}$$\n\n**Le chauffage doit fournir $\\boxed{12\\ \\text{kWh}}$ sur la journée.**\n\nContrôle du bilan : $4 + 2 + 12 = 18\\ \\text{kWh} = Q_{out}$ ✔\n\n### Étape 4 — Puissance moyenne des radiateurs électriques\n\nOn utilise $E = P \\times t$, donc $P = E / t$, avec $E = 12\\ \\text{kWh}$ et $t = 24\\ \\text{h}$ :\n\n$$P_{moyenne} = \\frac{E}{t} = \\frac{12\\ \\text{kWh}}{24\\ \\text{h}} = 0,5\\ \\text{kW} = 500\\ \\text{W}$$\n\n**Les radiateurs ont développé en moyenne $\\boxed{500\\ \\text{W}}$ sur les 24 heures.**\n\nCela ne veut pas dire qu'ils ont tourné en continu à 500 W : ils ont pu fonctionner par cycles (par exemple 1 kW pendant 12 h, puis arrêtés 12 h). La puissance *moyenne* est bien 500 W.\n\n### Étape 5 — Rôle des apports gratuits (comparaison)\n\nSans soleil ni apports internes, il aurait fallu :\n\n$$Q'_{chauffage} = 18\\ \\text{kWh}, \\qquad P'_{moyenne} = \\frac{18}{24} = 0,75\\ \\text{kW} = 750\\ \\text{W}$$\n\nGain relatif dû aux apports gratuits :\n\n$$\\frac{18 - 12}{18} = \\frac{6}{18} \\approx 0,33 \\quad \\text{soit environ } 33\\ \\%$$\n\nLes apports gratuits réduisent d'environ un tiers la consommation de chauffage. C'est bien le mécanisme décrit au chapitre : en régime permanent, le chauffage ne fait que compenser le solde $Q_{out} - Q_{in,gratuits}$ ; on réduit d'autant $Q_{in,gratuits}$ augmente (soleil, occupants).\n\n### Étape 6 — Contrôle d'ordre de grandeur (à faire avec prudence)\n\n- Pertes moyennes sur la journée : $18\\ \\text{kWh} / 24\\ \\text{h} = 0,75\\ \\text{kW} = 750\\ \\text{W}$ répartis sur $20\\ \\text{m}^2$, soit environ $37,5\\ \\text{W/m}^2$ en **moyenne**.\n- Chauffage : $500\\ \\text{W} / 20\\ \\text{m}^2 = 25\\ \\text{W/m}^2$ en **moyenne**.\n- En énergie : $18\\ \\text{kWh}$ sur $20\\ \\text{m}^2$ donne $0,9\\ \\text{kWh/m}^2$ par jour.\n\nCes valeurs moyennes journalières sont élevées : un tel bilan de pertes correspond plutôt à un **bâtiment mal isolé** (le chapitre évoque de l'ordre de 30 000 kWh/an pour un bâtiment mal isolé contre 3 000 kWh/an pour un bâtiment passif).  \n**Attention à l'erreur classique** : on ne peut pas comparer une puissance *moyenne* sur 24 h à une puissance de *pointe* et conclure « cohérent avec un logement correctement isolé ». Une moyenne ne peut pas dépasser la pointe ; si l'on invoquait un ordre de grandeur de 10 à 20 W/m² en pointe, un moyen de 25 W/m² le dépasserait et la conclusion serait auto-contradictoire. Ici, le chapitre ne fournit pas de seuil en W/m² : on se contente de dire que 18 kWh/jour sur 20 m² traduit des pertes substantielles.\n\nLes 4 kWh solaires restent plausibles au regard du chapitre, qui indique qu'un bâtiment bien orienté, avec des vitres au sud, peut recevoir 2 à 3 kW d'apports solaires en plein hiver (puissance ponctuelle, à intégrer sur les heures d'ensoleillement effectif).\n\n### Erreurs fréquentes\n\n1. Oublier un apport (solaire ou interne) et fournir 18 kWh au lieu de 12 kWh.\n2. Confondre énergie (kWh) et puissance (kW) : dire « 500 kWh » au lieu de « 500 W ».\n3. Appliquer $P = E/t$ avec $t$ en secondes alors que $E$ est en kWh (il faut $t$ en heures, ou convertir $1\\ \\text{kWh} = 3{,}6\\ \\text{MJ}$).\n4. Inverser le sens des flux dans $\\Delta U = Q_{in} - Q_{out}$.\n5. Comparer une moyenne à une pointe pour juger l'isolation.\n\n### Résultats finaux\n\n$$Q_{chauffage} = 12\\ \\text{kWh} \\qquad P_{moyenne} = 500\\ \\text{W}$$",
+   "valide": false,
+   "erreurs": "Calculs et raisonnement thermodynamique (ΔU=0, Q_chauffage=12 kWh, P=E/t, gain ~33 %) tous exacts et cohérents avec le chapitre. Trois défauts : (1) frontière contradictoire — les occupants/appareils sont à la fois dans le système (« air + ce qu'elle contient ») et dans le voisinage ; (2) mesure attribuée à tort au chapitre — l'extrait fourni ne contient pas « 2 à 3 kW d'apports solaires en plein hiver » ; (3) phrase illisible en étape 5 : « on réduit d'autant Q_in,gratuits augmente ».",
+   "controles": [
+    {
+     "expression": "18-4-2",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "4+2+12",
+     "valeur": "18",
+     "ok": true,
+     "calcule": "18"
+    },
+    {
+     "expression": "12/24",
+     "valeur": "0,5",
+     "ok": null
+    },
+    {
+     "expression": "(18-12)/18",
+     "valeur": "0,33",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

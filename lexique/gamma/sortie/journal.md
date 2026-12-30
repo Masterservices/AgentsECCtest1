@@ -1,0 +1,1096 @@
+# Édition gamma — journal
+
+Correction des fiches « 10 000 mots » par Dialagram (modèle qwen-3.8-max-thinking), vérification automatique de chaque fiche (script `lexique/gamma/gamma.py`).
+
+## Tomes terminés
+
+| Tome | Fiches | Conformes | Impossibles | Appels Dialagram | Tokens envoyés | Tokens reçus |
+|---|---|---|---|---|---|---|
+| fr-t1 | 1 000 | 950 | 50 | 228 | 2 890 537 | 3 808 603 |
+| ru-t1 | 1 000 | 961 | 39 | 202 | 2 151 960 | 2 625 912 |
+| fr-t2 | 1 000 | 957 | 43 | 170 | 2 556 415 | 3 554 159 |
+| ru-t2 | 1 000 | 987 | 13 | 140 | 2 162 004 | 2 846 196 |
+| fr-t3 | 1 000 | 904 | 96 | 195 | 2 883 019 | 4 989 644 |
+| ru-t3 | 1 000 | 970 | 30 | 125 | 2 046 082 | 3 017 401 |
+| fr-t4 | 1 000 | 943 | 57 | 208 | 2 921 734 | 4 937 443 |
+| ru-t4 | 1 000 | 973 | 27 | 169 | 2 544 774 | 4 025 541 |
+| fr-t5 | 1 000 | 954 | 46 | 196 | 2 975 489 | 4 701 550 |
+| ru-t5 | 1 000 | 939 | 61 | 205 | 2 992 358 | 5 118 925 |
+| fr-t6 | 1 000 | 961 | 39 | 63 | 902 336 | 1 891 975 |
+| ru-t6 | 1 000 | 902 | 98 | 288 | 4 045 830 | 7 852 689 |
+| fr-t7 | 1 000 | 922 | 78 | 224 | 3 020 353 | 5 693 626 |
+| ru-t7 | 1 000 | 962 | 38 | 272 | 3 858 448 | 6 991 612 |
+| fr-t8 | 1 000 | 920 | 80 | 254 | 3 453 296 | 6 298 446 |
+| ru-t8 | 1 000 | 944 | 56 | 238 | 3 330 473 | 5 624 955 |
+| fr-t9 | 1 000 | 916 | 84 | 217 | 2 999 187 | 5 317 422 |
+| ru-t9 | 1 000 | 972 | 28 | 232 | 3 349 547 | 5 950 880 |
+| fr-t10 | 1 000 | 982 | 18 | 173 | 2 360 832 | 3 409 852 |
+| ru-t10 | 1 000 | 989 | 11 | 208 | 2 715 102 | 4 322 198 |
+| **Total** | **20 000** | **19 008** | **992** | **4 007** | **56 159 776** | **92 979 029** |
+
+Coût ru-t1 : seule la reprise a été mesurée. La première passe (interrompue par la limite de 2 h puis par un redémarrage du conteneur) n’a pas laissé de compteur ; son coût réel est donc supérieur. Même cas pour fr-t6 : la première passe (arrêtée par la limite de 2 h avec 844 fiches conformes) n’est pas comptée, seule la reprise l’est.
+
+## Règles de tolérance appliquées
+
+- Exemples russes : 3 à 10 mots acceptés (le prompt de référence contient « Я хочу́ пить. »). Exemples français : 4 à 10 mots.
+- Accent tonique russe : au plus 1 mot polysyllabique sans accent toléré par fiche ; « ё » compte comme accentué.
+- Une fiche « impossible » garde sa meilleure version obtenue si elle existe, sinon la fiche source inchangée.
+
+## Incidents
+
+- ru-t1 : sauvegarde de progression tronquée par un redémarrage du conteneur ; 178 fiches récupérées, le reste refait. Le script écrit désormais sa sauvegarde de façon atomique.
+- ru-t1 : le contrôle des accents coupait les mots contenant « ё » ou « й » (ex. « идёт » lu « иде »), ce qui rejetait à tort des fiches correctes. Corrigé, puis revalidation locale sans nouvel appel : 721 → 961 fiches conformes.
+
+## Fiches impossibles (rang — mot — raison)
+
+### fr-t1
+
+- 78 — arriver — aucune réponse exploitable : fiche source conservée
+- 79 — oh — aucune réponse exploitable : fiche source conservée
+- 80 — maintenant — aucune réponse exploitable : fiche source conservée
+- 81 — attendre — aucune réponse exploitable : fiche source conservée
+- 83 — laisser — aucune réponse exploitable : fiche source conservée
+- 84 — deux — aucune réponse exploitable : fiche source conservée
+- 101 — seul — tournure sans le mot : « non seulement »
+- 103 — la fois — exemple sans le mot : « Я е́здил в Пари́ж три ра́за в э́том году́. »; exemple sans le mot : « В сле́дующий раз я бу́ду осторо́жнее. »; exemple sans le mot : « На э́тот раз он сдал экза́мен. »; exemple sans le mot : « Быва́ют мо́менты, когда́ э́то тру́дно. »
+- 104 — la mort — exemple sans le mot : « Смерть его́ отца́ глубо́ко его́ потрясла́. »; exemple sans le mot : « Лю́ди часто́ боя́тся сме́рти. »; exemple sans le mot : « Ава́рия ста́ла причи́ной ги́бели дву́х люде́й. »; exemple sans le mot : « Э́тот яд вызыва́ет бы́струю смерть. »
+- 105 — désolé — exemple sans le mot : « Извини́, что я сего́дня опозда́л. »; exemple sans le mot : « Она́ о́чень сожале́ла об э́том недоразуме́нии. »; exemple sans le mot : « Дере́вня выгля́дела соверше́нно забро́шенной по́сле бу́ри. »; exemple sans le mot : « Э́то пусты́нный и печа́льный пейза́ж. »
+- 124 — Dieu — tournures absentes ou hors 4–6
+- 126 — sortir — exemple sans le mot : « Les élèves sont sortis de l'école. »
+- 157 — perdre — exemple sans le mot : « Nous nous sommes perdus en forêt. »
+- 163 — cela — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 164 — premier — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 165 — le nom — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 166 — jouer — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 167 — le passé — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 168 — la raison — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 169 — le reste — moins de 2 exemples pour un sens; exemple sans le mot : « Я зако́нчил свою́ рабо́ту, оста́льное подождёт. »; moins de 2 exemples pour un sens; exemple sans le mot : « Мы дое́ли остатки́ вче́рашнего у́жина. »
+- 170 — monsieur — moins de 2 exemples pour un sens; exemple sans le mot : « Здра́вствуйте, господин Дюпо́н, как ва́ши дела́? »; moins de 2 exemples pour un sens; exemple sans le mot : « Како́й-то господин приходи́л за тобо́й. »
+- 171 — beau — moins de 2 exemples pour un sens; exemple sans le mot : « На ней кра́сивое кра́сное пла́тье. »; moins de 2 exemples pour un sens; exemple sans le mot : « Сего́дня стои́т о́чень хоро́шая пого́да. »; moins de 2 exemples pour un sens; exemple sans le mot : « Он зарабо́тал соли́дную за́рплату. »
+- 172 — la nuit — moins de 2 exemples pour un sens; exemple sans le mot : « Я о́чень хорошо́ сплю но́чью. »; moins de 2 exemples pour un sens; exemple sans le mot : « Жела́ю тебе́ споко́йной но́чи! »; moins de 2 exemples pour un sens; exemple sans le mot : « Ма́ленькие де́ти боя́тся темноты́. »
+- 173 — travailler — moins de 2 exemples pour un sens; exemple sans le mot : « Она́ рабо́тает в большо́й больни́це. »; moins de 2 exemples pour un sens; exemple sans le mot : « На́до занима́ться францу́зским ка́ждый день. »; moins de 2 exemples pour un sens; exemple sans le mot : « Ма́стер о́чень то́чно обраба́тывает де́рево. »
+- 174 — salut — moins de 2 exemples pour un sens; exemple sans le mot : « Приве́т, как твои́ дела́ сего́дня? »; moins de 2 exemples pour un sens; exemple sans le mot : « Ну ла́дно, пока́, уви́димся за́втра. »; moins de 2 exemples pour un sens; exemple sans le mot : « Спасе́ние челове́чества за́висит от на́с. »
+- 239 — vivre — exemple sans le mot : « Mes grands-parents vivent à la campagne. »; exemple sans le mot : « Elle vit une période difficile. »; exemple sans le mot : « Les ours vivent de poissons et de baies. »
+- 241 — espérer — aucune réponse exploitable : fiche source conservée
+- 248 — l'amour (m) — tournure sans le mot : « tomber amoureux »
+- 296 — excuser — champ homographes absent
+- 333 — loin — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 334 — le boulot — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 335 — possible — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 336 — monter — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 337 — recevoir — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 338 — le docteur — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 339 — répondre — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 340 — voler — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 341 — plutôt — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 342 — le chef — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 343 — battre — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 344 — l'école (f) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 345 — le jeu — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 346 — hier — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 347 — le feu — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 348 — parfait — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 349 — la garde — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 350 — prochain — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 401 — derrière — formes absentes
+- 402 — ben — formes absentes
+- 626 — l’armée (f) — champ mot différent de la source
+
+### ru-t1
+
+- 34 — тот — accent tonique manquant : Этот, человек
+- 57 — то — accent tonique manquant : То-то, то-то
+- 83 — где — accent tonique manquant : где-то, это
+- 98 — пойти́ — accent tonique manquant : пойдут
+- 150 — без — accent tonique manquant : безо, долго
+- 162 — рука́ — accent tonique manquant : плохо, пожать, рукой, руку
+- 164 — жи́ть — accent tonique manquant : своим, умом, хорошо
+- 166 — получи́ть — accent tonique manquant : заслугам, ответ, получить, удовольствие
+- 187 — уйти́ — accent tonique manquant : Наше, ответа, себя, уйти
+- 219 — час — accent tonique manquant : Наше, который, через
+- 222 — сын — accent tonique manquant : блудный, старший
+- 223 — нача́ть — accent tonique manquant : начал
+- 227 — вещь — accent tonique manquant : нужная, обсудим, полезная
+- 240 — прийти́сь — accent tonique manquant : пришлась, пришлось
+- 248 — пря́мо — accent tonique manquant : сейчас
+- 276 — ребя́та — accent tonique manquant : Наши, ваши, наши
+- 328 — забра́ть — accent tonique manquant : заберусь, назад
+- 339 — си́ла — accent tonique manquant : вступил, изо, против
+- 340 — кто́-нибудь — accent tonique manquant : Если, если
+- 377 — ма́льчик — accent tonique manquant : уличный
+- 398 — попро́бовать — accent tonique manquant : Попробуй
+- 464 — война́ — accent tonique manquant : Вторая, Торговая, мировая, наркотиками, после
+- 468 — уби́йца — accent tonique manquant : Время, Опасный, Серийный, серийный
+- 540 — кора́бль — accent tonique manquant : Военный, Средний, Церковь, военный, фресками
+- 639 — ко́фе — accent tonique manquant : Этот, молотый, чашка, чашку
+- 676 — мужи́к — accent tonique manquant : один, простой
+- 680 — пропа́сть — accent tonique manquant : пропал
+- 705 — убра́ть — accent tonique manquant : убрал
+- 709 — связа́ть — accent tonique manquant : свитер, язык
+- 728 — ого́нь — accent tonique manquant : между, противника
+- 733 — неуже́ли — accent tonique manquant : из-за, сейчас
+- 742 — стена́ — accent tonique manquant : стенку
+- 749 — высо́кий — accent tonique manquant : роста, уровень
+- 825 — сде́лка — accent tonique manquant : Наша, непрочной
+- 870 — лежа́ть — accent tonique manquant : Ответственность, сердце
+- 878 — наконе́ц — formes absentes
+- 885 — шта́т — accent tonique manquant : двести, своего
+- 910 — власть — accent tonique manquant : Местная, местная
+- 970 — програ́мма — accent tonique manquant : Нужно, ноутбук, сейчас, физику
+
+### fr-t2
+
+- 1024 — le souci — aucune réponse exploitable : fiche source conservée
+- 1038 — respecter — tournure sans le mot : « tu respects ? »
+- 1067 — quitte — aucune réponse exploitable : fiche source conservée
+- 1068 — la presse — aucune réponse exploitable : fiche source conservée
+- 1069 — le lien — aucune réponse exploitable : fiche source conservée
+- 1076 — le contrat — aucune réponse exploitable : fiche source conservée
+- 1077 — la piste — aucune réponse exploitable : fiche source conservée
+- 1078 — le respect — aucune réponse exploitable : fiche source conservée
+- 1079 — rêver — aucune réponse exploitable : fiche source conservée
+- 1080 — le sergent — aucune réponse exploitable : fiche source conservée
+- 1084 — avancer — exemple sans le mot : « La foule avançait lentement vers la sortie. »
+- 1162 — le fait — exemple sans le mot : « Il a été puni pour ses faits. »
+- 1416 — le dimanche — aucune réponse exploitable : fiche source conservée
+- 1417 — le traité — aucune réponse exploitable : fiche source conservée
+- 1418 — le millier — aucune réponse exploitable : fiche source conservée
+- 1425 — aveugle — aucune réponse exploitable : fiche source conservée
+- 1426 — le site — aucune réponse exploitable : fiche source conservée
+- 1427 — violer — aucune réponse exploitable : fiche source conservée
+- 1428 — l'immeuble (m) — aucune réponse exploitable : fiche source conservée
+- 1436 — examiner — aucune réponse exploitable : fiche source conservée
+- 1437 — annoncer — aucune réponse exploitable : fiche source conservée
+- 1440 — le cadavre — tournure sans le mot : « trois cadavres »; exemple sans le mot : « Après la fête, trois cadavres traînaient sur la table. »
+- 1486 — la distance — aucune réponse exploitable : fiche source conservée
+- 1487 — l'épisode (m) — aucune réponse exploitable : fiche source conservée
+- 1488 — l'aéroport (m) — aucune réponse exploitable : fiche source conservée
+- 1496 — la protection — aucune réponse exploitable : fiche source conservée
+- 1497 — meurtrier — aucune réponse exploitable : fiche source conservée
+- 1498 — correspondre — aucune réponse exploitable : fiche source conservée
+- 1523 — la barre — exemple sans le mot : « J'ai acheté deux barres de chocolat. »
+- 1530 — abattre — exemple sans le mot : « Cette nouvelle les a abattus. »
+- 1550 — la puce — aucune réponse exploitable : fiche source conservée
+- 1578 — le terroriste / la terroriste — champ mot différent de la source
+- 1580 — l'usine (f) — champ mot différent de la source
+- 1583 — l'amitié (f) — champ mot différent de la source
+- 1762 — le masque — exemple hors 4–10 mots : « Il a enfin tombé le masque et montré son vrai visage. »
+- 1841 — convenir — tournure sans le mot : « nous sommes convenus »; exemple sans le mot : « Nous sommes convenus de partir. »
+- 1842 — l'écran (m) — exemple sans le mot : « Elle rêve de devenir une star. »
+- 1844 — écraser — exemple sans le mot : « L'équipe locale a été écrasée. »; exemple sans le mot : « Fais attention aux escargots ici. »
+- 1846 — la poitrine — exemple sans le mot : « Allaiter son bébé au sein. »
+- 1849 — repérer — tournure sans le mot : « elle s'est repérée »
+- 1866 — demi — exemple sans le mot : « Deux demis, s'il vous plaît ! »
+- 1933 — le sorcier — exemple sans le mot : « Les rituels sorciers étaient interdits par l'Église. »
+- 1939 — la figure — exemple sans le mot : « Elle fait de la danse et réalise figures. »
+
+### ru-t2
+
+- 1008 — изве́стный — exemple sans le mot : « При изве́стных усло́виях э́то возмо́жно. »
+- 1010 — наконе́ц-то — accent tonique manquant : наконец-то
+- 1065 — во́зраст — aucune réponse exploitable : fiche source conservée
+- 1066 — ошиба́ться — aucune réponse exploitable : fiche source conservée
+- 1067 — призна́ть — aucune réponse exploitable : fiche source conservée
+- 1068 — лес — aucune réponse exploitable : fiche source conservée
+- 1069 — научи́ться — aucune réponse exploitable : fiche source conservée
+- 1446 — гей — accent tonique manquant : Гей-гей, гей-гей, дружище
+- 1447 — па́хнуть — accent tonique manquant : будем, будет, будете, будешь, будут, сыростью
+- 1449 — ю́ный — accent tonique manquant : большом, натуралисты
+- 1450 — цвето́к — accent tonique manquant : Маленький, золотые, искусственные, комнатные, один, подоконнике, редкие
+- 1469 — приезжа́ть — accent tonique manquant : будем, будет, будете, будешь, будут, через
+- 1561 — ёто — champ mot différent de la source
+
+### fr-t3
+
+- 2026 — fournir — exemple sans le mot : « Компа́ния поставля́ет обору́дование шко́лам. »; exemple sans le mot : « Вы́ мо́жете предоста́вить доказа́тельство ли́чности? »; exemple sans le mot : « Э́то иссле́дование да́ет о́чень це́нные да́нные. »; exemple sans le mot : « Он приложи́л мно́го уси́лий, что́бы доби́ться успе́ха. »; exemple sans le mot : « Э́тот магази́н снабжа́ет весь кварта́л хле́бом. »; exemple sans le mot : « Со́лнце обеспе́чивает расте́ния необходи́мой эне́ргией. »
+- 2027 — le tunnel — exemple sans le mot : « По́езд проезжа́ет через десятикиломе́тровый ту́ннель. »; exemple sans le mot : « Пройди́те через ту́ннель под желе́зной доро́гой. »; exemple sans le mot : « Она́ наконе́ц ви́дит свет в конце́ ту́ннеля. »; exemple sans le mot : « Мы́ в ту́ннеле, но ско́ро всё улу́чшится. »
+- 2028 — la moto — exemple sans le mot : « Он е́здит на рабо́ту на мотоци́кле. »; exemple sans le mot : « Она́ купи́ла краси́вый подержа́нный мотоци́кл. »; exemple sans le mot : « Он занима́ется мотоспо́ртом с шестна́дцати лет. »; exemple sans le mot : « Е́здить на мотоци́кле под дождём опа́сно. »
+- 2029 — le collier — exemple sans le mot : « На ней бы́ло краси́вое же́мчужное ожере́лье. »; exemple sans le mot : « Он пода́рил ей золото́е ожере́лье. »; exemple sans le mot : « На соба́ке оше́йник с но́мером хозя́ина. »; exemple sans le mot : « Наде́нь оше́йник на кота́ пе́ред вы́ходом. »; exemple sans le mot : « Затяни́те хому́т во́круг трубы́. »; exemple sans le mot : « Стяжно́й хому́т де́ржит обо́лочку ка́беля. »; exemple sans le mot : « Он но́сит краси́вую бо́родку кольцо́м. »; exemple sans le mot : « Боро́дка кольцо́м ему́ о́чень шла. »
+- 2030 — le congé — exemple sans le mot : « Я беру́ три неде́ли о́тпуска в а́вгусте. »; exemple sans le mot : « Он в о́тпуске до сле́дующего понеде́льника. »; exemple sans le mot : « Врач дал ему́ больни́чный лист. »; exemple sans le mot : « Она́ попроси́ла дли́нный о́тпуск по ухо́ду. »; exemple sans le mot : « Он пода́л заявле́ние об увольне́нии своему́ работодателю. »; exemple sans le mot : « Владе́лец уведо́мил жильца́ о расторже́нии догово́ра. »; exemple sans le mot : « Он попроща́лся со свои́ми гостями́. »; exemple sans le mot : « Не спро́сив разреше́ния, она́ поки́нула зал. »
+- 2031 — effrayant — exemple sans le mot : « Стра́шный крик разорва́л ночну́ю тишину́. »; exemple sans le mot : « Э́тот фильм сли́шком стра́шный для дете́й. »; exemple sans le mot : « Це́ны в э́том райо́не про́сто чудови́щные. »; exemple sans le mot : « За три ме́сяца он сде́лал порази́тельные успе́хи. »
+- 2050 — la proposition — exemple sans le mot : « У меня́ есть к тебе́ предложе́ние. »; exemple sans le mot : « Мы при́няли их предложе́ние без обсужде́ния. »; exemple sans le mot : « Она́ получи́ла два предложе́ния о рабо́те. »; exemple sans le mot : « Пришли́те нам предложе́ние с расчётом сто́имости. »; exemple sans le mot : « Э́то предложе́ние соде́ржит три кла́узы. »; exemple sans le mot : « Прида́точное предложе́ние начина́ется с «que». »; exemple sans le mot : « Сужде́ние мо́жет быть и́стинным и́ли ло́жным. »; exemple sans le mot : « Докажи́те э́то утвержде́ние ме́тодом инду́кции. »
+- 2052 — cruel — exemple hors 4–10 mots : « La réalité est cruelle et nous n'avons plus d'argent. »
+- 2054 — le traître — exemple hors 4–10 mots : « Cet homme a trahi son pays, c'est un vrai traître. »; exemple hors 4–10 mots : « Elle l'a traité de traître après avoir découvert son mensonge. »
+- 2056 — la vengeance — exemple hors 4–10 mots : « Il voulait se venger, mais la vengeance n'apporte pas la paix. »; exemple hors 4–10 mots : « Dans le roman, le héros prépare sa vengeance pendant des années. »
+- 2057 — se suicider — exemple hors 4–10 mots : « Si vous pensez à vous suicider, parlez-en à un proche. »
+- 2062 — le domaine — exemple hors 4–10 mots : « L'entreprise a changé le nom de domaine de son site. »
+- 2070 — fidèle — exemple hors 4–10 mots : « Dans ce roman, le héros n'est pas fidèle à sa femme. »
+- 2074 — rejeter — exemple sans le mot : « Sa demande de visa a été rejetée par l'ambassade. »
+- 2078 — le passager ; passager — champ mot différent de la source
+- 2134 — la disparition — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2135 — destiner — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2136 — capturer — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2137 — le musée — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2138 — l'existence (f) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2139 — sacrifier — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2140 — le hall — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2141 — l'objection (f) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2142 — inscrire — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2143 — le nuage — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2144 — négatif — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2145 — l'auteur (m) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2146 — le diplôme — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2147 — populaire — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2148 — généreux — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2149 — pleuvoir — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2150 — soulager — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 2151 — l'angle (m) — exemple sans le mot : « Il traite le sujet économique. »
+- 2156 — éternel — exemple sans le mot : « Il a toujours les mêmes excuses. »
+- 2164 — le pirate — exemple sans le mot : « Le site a subi une attaque. »
+- 2185 — l’élection (f) — tournure sans le mot : « campagne électorale »
+- 2206 — le producteur / la — champ mot différent de la source
+- 2337 — le commercial / la — champ mot différent de la source
+- 2365 — l’humour (m) — exemple hors 4–10 mots : « Elle a beaucoup d’humour et fait rire tout le monde. »
+- 2366 — avérer — exemple sans le mot : « La rumeur s’est avérée fausse après l'enquête. »
+- 2370 — cracher — exemple hors 4–10 mots : « Il m’a craché au visage que je ne valais rien. »
+- 2372 — le pneu — exemple hors 4–10 mots : « Mon grand-père envoyait encore des pneus dans les années soixante. »
+- 2373 — le caractère — exemple hors 4–10 mots : « Elle a un caractère bien trempé et ne se laisse pas faire. »
+- 2375 — parvenir — exemple sans le mot : « Elle est parvenue à obtenir une bourse d’études. »; exemple sans le mot : « Un bruit sourd parvenait jusqu’à notre chambre. »; exemple hors 4–10 mots : « Il est parvenu à l’âge de cent ans en santé. »; exemple sans le mot : « Elle est parvenue au sommet de sa carrière artistique. »
+- 2382 — redevenir — tournure sans le mot : « elle est redevenue »; exemple sans le mot : « Cette région est redevenue très touristique. »; exemple sans le mot : « Elle est redevenue confiante grâce à ses amis. »
+- 2397 — céder — exemple sans le mot : « L'entreprise a été cédée à un groupe étranger. »
+- 2508 — répandre — aucune réponse exploitable : fiche source conservée
+- 2514 — habituer — exemple sans le mot : « На́до приуча́ть дете́й убира́ть свои́ игру́шки. »; exemple sans le mot : « Э́то лека́рство постепе́нно адапти́рует органи́зм. »; exemple sans le mot : « Я бы́стро при́вык к тропи́ческому кли́мату. »; exemple sans le mot : « Она́ не мо́жет при́выкнуть жить одна́. »
+- 2515 — sucer — exemple sans le mot : « Ребёнок сосёт па́лец, что́бы усну́ть. »; exemple sans le mot : « Конфе́ту на́до расса́сывать, а не гры́зть. »; exemple sans le mot : « Хва́тит соса́ть, э́то соверше́нно вульга́рно. »; exemple sans le mot : « Никто́ не хо́чет соса́ть в э́той глу́пой и́гре. »; exemple sans le mot : « Он подли́зывается к нача́льнику ра́ди повыше́ния. »; exemple sans le mot : « Хва́тит подли́зываться, никто́ тебе́ не пове́рит. »
+- 2516 — la fabrique — exemple sans le mot : « Э́та шокола́дная фа́брика существу́ет с ты́сяча девятисо́того го́да. »; exemple sans le mot : « Фа́брика закры́лась и́з-за отсу́тствия зака́зов. »; exemple sans le mot : « Э́то проду́кт каче́ственного реме́сленного изготовле́ния. »; exemple sans le mot : « Изготовле́ние э́той тка́ни тре́бует мно́го вре́мени. »; exemple sans le mot : « Церко́вный сове́т занима́ется ремо́нтом хра́ма. »; exemple sans le mot : « Чле́ны церко́вного сове́та собира́ются ка́ждый ква́ртал. »
+- 2517 — ramasser — exemple sans le mot : « Подбери́ свою́ оде́жду, валя́ющуюся на полу́. »; exemple sans le mot : « Волонтёры собира́ют му́сор на пля́же. »; exemple sans le mot : « Он накопи́л доста́точно де́нег на маши́ну. »; exemple sans le mot : « Авто́бус забира́ет ученико́в у шко́лы. »; exemple sans le mot : « Он получи́л штраф за превыше́ние ско́рости. »; exemple sans le mot : « Нам влети́т, е́сли вернёмся по́здно. »
+- 2641 — manipuler — aucune réponse exploitable : fiche source conservée
+- 2642 — quatrième — aucune réponse exploitable : fiche source conservée
+- 2643 — la rupture — aucune réponse exploitable : fiche source conservée
+- 2644 — la culotte — aucune réponse exploitable : fiche source conservée
+- 2645 — le cadre — aucune réponse exploitable : fiche source conservée
+- 2646 — le scandale — aucune réponse exploitable : fiche source conservée
+- 2647 — le regret — aucune réponse exploitable : fiche source conservée
+- 2648 — le mélange — aucune réponse exploitable : fiche source conservée
+- 2649 — emballer — aucune réponse exploitable : fiche source conservée
+- 2650 — sécher — aucune réponse exploitable : fiche source conservée
+- 2655 — l’e-mail (m) — aucune réponse exploitable : fiche source conservée
+- 2656 — l’écriture (f) — aucune réponse exploitable : fiche source conservée
+- 2657 — la reconnaissance — aucune réponse exploitable : fiche source conservée
+- 2658 — la cendre — aucune réponse exploitable : fiche source conservée
+- 2664 — glacé — aucune réponse exploitable : fiche source conservée
+- 2689 — la référence — aucune réponse exploitable : fiche source conservée
+- 2694 — la tragédie — aucune réponse exploitable : fiche source conservée
+- 2706 — traquer — aucune réponse exploitable : fiche source conservée
+- 2722 — détecter — aucune réponse exploitable : fiche source conservée
+- 2723 — chimique — aucune réponse exploitable : fiche source conservée
+- 2724 — le chagrin — aucune réponse exploitable : fiche source conservée
+- 2773 — coincer — exemple sans le mot : « La clé est coincée dans la serrure. »; exemple sans le mot : « Elle était coincée entre deux obligations. »
+- 2776 — la saloperie — exemple hors 4–10 mots : « Qu’est-ce que c’est que cette saloperie sur le sol ? »
+- 2887 — reporter — exemple sans le mot : « Мы до́лжны отложи́ть собра́ние. »; exemple sans le mot : « Он отложи́л свою́ пое́здку. »; exemple sans le mot : « Ты мо́жешь перенести́ э́ти кни́ги? »; exemple sans le mot : « Он переноси́т ребёнка́ в кро́вать. »; exemple sans le mot : « Она́ перенапра́вливает не́жность на него́. »; exemple sans le mot : « На́до перена́править на́ше внима́ние. »
+- 2888 — fixe — exemple sans le mot : « Сохраня́йте неподви́жный взгля́д на гори́зонт. »; exemple sans le mot : « Э́то зе́ркало закреплено́ на стене́. »; exemple sans le mot : « Он рабо́тает по постоя́нному гра́фику. »; exemple sans le mot : « Фикси́рованная цена́ указа́на на этике́тке. »; exemple sans le mot : « У него́ э́то ста́ло навя́зчивой и́деей. »; exemple sans le mot : « Её взгля́д стал совсе́м неподви́жным. »
+- 2889 — la serre — exemple sans le mot : « Э́ти поми́доры расту́т в теплице. »; exemple sans le mot : « Он постро́ил большу́ю но́вую тепли́цу. »; exemple sans le mot : « Орёл схвати́л добы́чу свои́ми когтя́ми. »; exemple sans le mot : « Ко́гти э́того со́кола о́чень си́льные. »
+- 2890 — infiltrer — exemple sans le mot : « Поли́ции удало́сь внедри́ться в э́ту се́ть. »; exemple sans le mot : « Они́ внедри́лись в э́ту организа́цию. »; exemple sans le mot : « Вла́га ме́дленно проса́чивается в сте́ны. »; exemple sans le mot : « Хо́лод прони́кает под э́ту две́рь. »
+- 2891 — la revanche — exemple sans le mot : « Он взял рева́нш во второ́м ма́тче. »; exemple sans le mot : « Э́то прекра́сный рева́нш для неё́. »; exemple sans le mot : « За́то ку́хня там про́сто превосходна́я. »; exemple sans le mot : « За́то я про́сто обожа́ю ко́фе. »
+- 2930 — gêné — aucune réponse exploitable : fiche source conservée
+- 2931 — l'ancêtre (m/f) — aucune réponse exploitable : fiche source conservée
+- 2932 — la balade — aucune réponse exploitable : fiche source conservée
+- 2933 — localiser — aucune réponse exploitable : fiche source conservée
+- 2934 — la fillette — aucune réponse exploitable : fiche source conservée
+- 2943 — maya — aucune réponse exploitable : fiche source conservée
+- 2944 — la fusillade — aucune réponse exploitable : fiche source conservée
+- 2955 — tricher — exemple sans le mot : « Je ne tricherai pas avec toi. »; exemple sans le mot : « Les chiffres ne trichent pas. »
+- 2965 — l'asile (m) — aucune réponse exploitable : fiche source conservée
+- 2966 — insensé — aucune réponse exploitable : fiche source conservée
+- 2967 — la chatte — aucune réponse exploitable : fiche source conservée
+- 2968 — stopper — aucune réponse exploitable : fiche source conservée
+- 2969 — le gloria — champ mot différent de la source
+- 2973 — trente — aucune réponse exploitable : fiche source conservée
+- 2974 — la toile — aucune réponse exploitable : fiche source conservée
+- 2975 — la vue — aucune réponse exploitable : fiche source conservée
+- 2989 — le canal — exemple sans le mot : « Cette chaîne émet sur plusieurs canaux numériques. »
+
+### ru-t3
+
+- 2359 — смири́ться — accent tonique manquant : пришлось, смирятся
+- 2578 — откры́ться — aucune réponse exploitable : fiche source conservée
+- 2579 — попада́ть — aucune réponse exploitable : fiche source conservée
+- 2580 — раздели́ть — aucune réponse exploitable : fiche source conservée
+- 2581 — све́рху — aucune réponse exploitable : fiche source conservée
+- 2582 — журнали́ст — tournure sans le mot : « журнали́сты прие́хали »
+- 2583 — сообща́ть — exemple sans le mot : « Дире́ктор сообщи́л реше́ние всей кома́нде. »
+- 2592 — заполучи́ть — exemple sans le mot : « Клуб хоте́л填充у́ть си́льного тре́нера. »
+- 2594 — отве́тственный — exemple sans le mot : « Э́то о́чень отве́тственная зада́ча. »
+- 2595 — катастро́фа — exemple sans le mot : « Прова́л перегово́ров стал катастро́фой для компа́нии. »; exemple sans le mot : « Без э́того докуме́нта прое́кт преврати́тся в катастро́фу. »; exemple sans le mot : « Сего́дня на рабо́те всё бы́ло катастро́фой. »; accent tonique manquant : винительный, дательный, именительный, предложный, родительный, творительный
+- 2596 — оцени́ть — tournure sans le mot : « я оценю́ »; tournure sans le mot : « я не оценю́ »; tournure sans le mot : « ты оце́нишь? »; tournure sans le mot : « он оце́нил »; tournure sans le mot : « оцени́ э́то »; exemple sans le mot : « Экспе́рт оцени́л кварти́ру в де́сять миллио́нов рубле́й. »; exemple sans le mot : « Комиссия оцени́ла уще́рб по́сле пожа́ра. »; exemple sans le mot : « Учи́тель высоко́ оцени́л мой отве́т. »; exemple sans le mot : « Я оцени́л твою́ по́мощь и подде́ржку. »; exemple sans le mot : « Она́ оцени́ла его́ че́стность. »; exemple sans le mot : « Он оцени́л расстоя́ние на глаз. »; exemple sans le mot : « Врач оцени́л риск как невысо́кий. »
+- 2597 — физи́ческий — aucune réponse exploitable : fiche source conservée
+- 2750 — за́втрашний — aucune réponse exploitable : fiche source conservée
+- 2751 — превосхо́дно — aucune réponse exploitable : fiche source conservée
+- 2752 — захоте́ться — aucune réponse exploitable : fiche source conservée
+- 2766 — стре́лка — accent tonique manquant : пустить
+- 2777 — доска́ — accent tonique manquant : висит, гладильная
+- 2902 — заинтере́совать — champ mot différent de la source; accent tonique manquant : заинтере
+- 2908 — взлома́ть — aucune réponse exploitable : fiche source conservée
+- 2909 — огра́бить — aucune réponse exploitable : fiche source conservée
+- 2919 — использо́вание — champ mot différent de la source
+- 2925 — до́рого — exemple sans le mot : « Э́тот рестора́н сли́шком до́rego мне обхо́дится. »
+- 2934 — верши́на — aucune réponse exploitable : fiche source conservée
+- 2935 — нехорошо́ — aucune réponse exploitable : fiche source conservée
+- 2949 — го́спиталь — tournure sans le mot : « в го́спитале »; exemple sans le mot : « По́сле опера́ции он провёл ме́сяц в го́спитале. »
+- 2976 — стресс — champ mot différent de la source
+- 2977 — убра́ться — champ mot différent de la source
+- 2978 — сни́ться — champ mot différent de la source
+- 2979 — помеще́ние — champ mot différent de la source
+- 2980 — отложи́ть — champ mot différent de la source
+
+### fr-t4
+
+- 3016 — le photographe / la — champ mot différent de la source
+- 3018 — l'effraction (f) — champ mot différent de la source
+- 3025 — l'administration (f) — champ mot différent de la source
+- 3044 — la correction — aucune réponse exploitable : fiche source conservée
+- 3049 — la résidence — aucune réponse exploitable : fiche source conservée
+- 3050 — le baron — aucune réponse exploitable : fiche source conservée
+- 3051 — la banane — aucune réponse exploitable : fiche source conservée
+- 3052 — opposer — aucune réponse exploitable : fiche source conservée
+- 3058 — le festival — aucune réponse exploitable : fiche source conservée
+- 3059 — le drame — aucune réponse exploitable : fiche source conservée
+- 3060 — la foire — aucune réponse exploitable : fiche source conservée
+- 3061 — le compromis — aucune réponse exploitable : fiche source conservée
+- 3062 — quelques-uns — aucune réponse exploitable : fiche source conservée
+- 3068 — approuver — aucune réponse exploitable : fiche source conservée
+- 3080 — la garantie — aucune réponse exploitable : fiche source conservée
+- 3088 — l'exposition (f) — aucune réponse exploitable : fiche source conservée
+- 3089 — la patate — aucune réponse exploitable : fiche source conservée
+- 3090 — la punition — aucune réponse exploitable : fiche source conservée
+- 3099 — adapter — aucune réponse exploitable : fiche source conservée
+- 3100 — la libération — aucune réponse exploitable : fiche source conservée
+- 3179 — la pince — exemple sans le mot : « Accroche le linge avec des pinces. »; exemple sans le mot : « Enlève tes sales pinces de là ! »
+- 3185 — surmonter — tournure sans le mot : « nous surmonterons »; exemple sans le mot : « Des nuages noirs surmontaient la haute montagne. »
+- 3186 — baigner — aucune réponse exploitable : fiche source conservée
+- 3187 — la montée — aucune réponse exploitable : fiche source conservée
+- 3357 — bâtir — exemple sans le mot : « Elle bâtit sa carrière avec persévérance. »; exemple sans le mot : « La couturière bâtit l'ourlet rapidement. »
+- 3371 — décembre (m) — aucune réponse exploitable : fiche source conservée
+- 3372 — la tomate — aucune réponse exploitable : fiche source conservée
+- 3373 — cinquième — aucune réponse exploitable : fiche source conservée
+- 3374 — l'évènement (m) — aucune réponse exploitable : fiche source conservée
+- 3384 — le bouquin — tournure sans le mot : « chez le bouquiniste »
+- 3413 — le verdict — aucune réponse exploitable : fiche source conservée
+- 3414 — électronique — aucune réponse exploitable : fiche source conservée
+- 3415 — pêcher — aucune réponse exploitable : fiche source conservée
+- 3417 — vexer — tournure sans le mot : « elle s'est vexée »; exemple sans le mot : « Elle s'est vexée contre toi. »
+- 3422 — désigner — tournure sans le mot : « ils ne désignent pas »
+- 3423 — entretenir — tournure sans le mot : « il n'entretient pas »; tournure sans le mot : « ils ne s'entretiennent pas »
+- 3438 — le nichon — exemple mal formé; exemple mal formé
+- 3439 — la meuf — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 3440 — fun — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 3441 — la cocaïne — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 3442 — la villa — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 3473 — la baie — exemple sans le mot : « Attention, certaines baies sauvages sont très toxiques. »
+- 3606 — l’étiquette (f) — champ mot différent de la source
+- 3608 — l’évolution (f) — champ mot différent de la source
+- 3694 — la passerelle — champ mot différent de la source
+- 3696 — le centime — champ mot différent de la source
+- 3726 — l’allumette (f) — champ mot différent de la source
+- 3759 — le protecteur / la — champ mot différent de la source
+- 3788 — l’allure (f) — champ mot différent de la source
+- 3791 — raide — expression sans le mot : « avoir les jambes raides »
+- 3896 — le caillou — exemple sans le mot : « Ребёнок броси́л ка́мешек в во́ду. »; exemple sans le mot : « Осторо́жно, на доро́жке лежа́т ка́мни. »; exemple sans le mot : « Я стукну́лся башко́й о две́рь. »; exemple sans le mot : « У э́того математика све́тлая башка́! »
+- 3897 — la carotte — exemple sans le mot : « Я купи́л килогра́мм морко́ви на ры́нке. »; exemple sans le mot : « Кро́лики обожа́ют есть морко́вку. »; exemple sans le mot : « Э́тот контра́кт — сплошно́й обма́н! »; exemple sans le mot : « Он обма́нул меня́ э́той морко́вкой. »
+- 3898 — dresser — exemple sans le mot : « Он успе́шно выдрессирова́л соба́ку за не́сколько неде́ль. »; exemple sans le mot : « Дикое живо́тное нельзя́ легко́ выдрессирова́ть. »; exemple sans le mot : « Они́ поста́вили пала́тку в саду́. »; exemple sans le mot : « Они́ возво́дят кирпи́чную сте́ну. »; exemple sans le mot : « Полице́йский бы́стро соста́вил протоко́л о наруше́нии. »; exemple sans le mot : « На́до соста́вить спи́сок госте́й. »; exemple sans le mot : « Мо́жешь накры́ть на стол к у́жину? »; exemple sans le mot : « Стол уже́ накры́т к у́жину. »; exemple sans le mot : « Наро́д восста́л про́тив тирана. »; exemple sans le mot : « Перед на́ми вы́сится высо́кая гора́. »
+- 3899 — le cartel — exemple sans le mot : « Правительство бо́рется с наркокартеля́ми. »; exemple sans le mot : « Ко́мпании образова́ли карте́ль для фикса́ции цен. »; exemple sans le mot : « Он отпра́вил вы́зов на дуэ́ль противнику. »; exemple sans le mot : « Он получи́л вы́зов и был вы́нужден дра́ться. »; exemple sans le mot : « Великоле́пные стенны́е часы́ украша́ют гости́ную. »; exemple sans le mot : « Позоло́ченные дере́вянные часы́ проби́ли по́лдень. »
+- 3903 — évaluer — exemple sans le mot : « Преподава́тель оце́нит ва́шу рабо́ту. »; exemple sans le mot : « Тру́дно оце́нить влия́ние э́того реше́ния. »; exemple sans le mot : « Экспе́рт оце́нил уще́рб в де́сять ты́сяч е́вро. »; exemple sans le mot : « Населе́ние го́рода оце́нивается в два миллиона. »
+- 3909 — le réfugié — tournure sans le mot : « un camp de réfugiés »
+- 3911 — le baby-sitter / la — champ mot différent de la source
+
+### ru-t4
+
+- 3012 — я́блоко — aucune réponse exploitable : fiche source conservée
+- 3014 — облада́ть — aucune réponse exploitable : fiche source conservée
+- 3032 — спор — aucune réponse exploitable : fiche source conservée
+- 3064 — соотве́тствовать — tournure sans le mot : « мы не correspond? »; exemple sans le mot : « Цвет штор correspond? »; exemple sans le mot : « Э́та до́лжность correspond... »; exemple sans le mot : « Ру́сское «ты» не всегда́ correspond... »
+- 3071 — проде́лать — expression sans le mot : « пrodéлать ды́рку »
+- 3076 — нужда́ — aucune réponse exploitable : fiche source conservée
+- 3077 — заво́д — aucune réponse exploitable : fiche source conservée
+- 3078 — мгнове́ние — aucune réponse exploitable : fiche source conservée
+- 3081 — обма́н — exemple sans le mot : « Вне́шность ча́сто обма́нывает люде́й. »
+- 3116 — мышь — accent tonique manquant : кнопке, серая
+- 3178 — относи́тельно — exemple sans le mot : « У меня́ есть вопро́сыRelative »; exemple sans . ! ? à la fin : « У меня́ есть вопро́сыRelative »; exemple sans le mot : « Он сказа́л не́сколько словRelative »; exemple sans . ! ? à la fin : « Он сказа́л не́сколько словRelative »; exemple sans le mot : « Це́ны здесьRelative »; exemple hors 3–10 mots : « Це́ны здесьRelative »; exemple sans le mot : « Э́та зада́чаRelative »; exemple hors 3–10 mots : « Э́та зада́чаRelative »; exemple hors 3–10 mots : « Относи́тельно про́шлогоRelative »; exemple hors 3–10 mots : « Относи́тельно други́хRelative »
+- 3181 — досто́инство — aucune réponse exploitable : fiche source conservée
+- 3182 — электро́нный — aucune réponse exploitable : fiche source conservée
+- 3183 — премье́р-мини́стр — aucune réponse exploitable : fiche source conservée
+- 3184 — переоде́ться — aucune réponse exploitable : fiche source conservée
+- 3190 — рассмотре́ть — aucune réponse exploitable : fiche source conservée
+- 3406 — любо́вный — exemple sans le mot : « Они́ пережива́ли любо́вную дра́му. »
+- 3423 — воспринима́ть — tournure sans le mot : « я воспринима́ю »; tournure sans le mot : « я не воспринима́ю »; tournure sans le mot : « ты воспринима́ешь? »; exemple sans le mot : « Де́ти воспринима́ют мир ина́че, чем взро́слые. »; exemple sans le mot : « Он пло́хо воспринима́ет информа́цию на слух. »; exemple sans le mot : « Пу́блика воспринима́ла его́ речь с энтузиа́змом. »; exemple sans le mot : « Студе́нты воспринима́ют но́вый материа́л по-ра́зному. »; exemple sans le mot : « Она́ бы́стро воспринима́ет чужи́е иде́и. »
+- 3424 — состоя́ться — exemple sans le mot : « Он состоя́лся как учёный. »
+- 3427 — револю́ция — accent tonique manquant : началась, общении
+- 3435 — воева́ть — tournure sans le mot : « я вою́ю »; tournure sans le mot : « я не вою́ю »; tournure sans le mot : « ты вою́ешь? »; tournure sans le mot : « вою́й ! »; exemple sans le mot : « Он воева́л на фро́нте три го́да. »; exemple sans le mot : « Страны́ воева́ли друг с дру́гом мно́го лет. »; exemple sans le mot : « Врачи́ вою́ют с гри́ппом. »
+- 3481 — посвя́тить — champ mot différent de la source
+- 3494 — стари́на — champ mot différent de la source
+- 3689 — бедро́ — expression sans le mot : « перело́м ше́йки бедра́ »
+- 3707 — вре́менно — exemple sans le mot : « Э́то реше́ние де́йствует то́лько вре́ленно. »
+- 3715 — пробы́ть — tournure sans le mot : « я пробы́ду »; tournure sans le mot : « я не пробы́ду »; tournure sans le mot : « ты пробы́дешь? »
+- 3947 — администра́ция — accent tonique manquant : местная
+
+### fr-t5
+
+- 4222 — défiler — exemple sans le mot : « Les voitures défilaient lentement sur l’autoroute. »
+- 4225 — délivrer — exemple sans le mot : « Ce traitement le délivrera de ses douleurs. »; exemple sans le mot : « Votre commande sera délivrée demain matin. »
+- 4255 — la mousse / le mousse — aucune réponse exploitable : fiche source conservée
+- 4256 — nocturne — aucune réponse exploitable : fiche source conservée
+- 4257 — paumé — aucune réponse exploitable : fiche source conservée
+- 4260 — la conspiration — aucune réponse exploitable : fiche source conservée
+- 4272 — brancher — aucune réponse exploitable : fiche source conservée
+- 4273 — blindé — aucune réponse exploitable : fiche source conservée
+- 4274 — roulant — aucune réponse exploitable : fiche source conservée
+- 4275 — la permanence — aucune réponse exploitable : fiche source conservée
+- 4288 — redescendre — tournure sans le mot : « nous redescendrons »; exemple sans le mot : « Elle est redescendue chercher ses clés. »; exemple sans le mot : « La température est enfin redescendue ce matin. »
+- 4417 — dorer — exemple hors 4–10 mots : « Dore la pâte avec un jaune d'œuf avant d'enfourner. »
+- 4440 — le proprio — aucune réponse exploitable : fiche source conservée
+- 4441 — la session — aucune réponse exploitable : fiche source conservée
+- 4457 — le dodo — aucune réponse exploitable : fiche source conservée
+- 4458 — le pancake — aucune réponse exploitable : fiche source conservée
+- 4459 — le buffet — aucune réponse exploitable : fiche source conservée
+- 4460 — le sondage — aucune réponse exploitable : fiche source conservée
+- 4461 — trafiquer — aucune réponse exploitable : fiche source conservée
+- 4462 — isoler — aucune réponse exploitable : fiche source conservée
+- 4463 — le homard — aucune réponse exploitable : fiche source conservée
+- 4464 — hilarant — aucune réponse exploitable : fiche source conservée
+- 4465 — biper — aucune réponse exploitable : fiche source conservée
+- 4466 — le terrorisme — aucune réponse exploitable : fiche source conservée
+- 4470 — fluide — aucune réponse exploitable : fiche source conservée
+- 4471 — le tournant — aucune réponse exploitable : fiche source conservée
+- 4472 — frotter — aucune réponse exploitable : fiche source conservée
+- 4473 — sucrer — aucune réponse exploitable : fiche source conservée
+- 4474 — le remerciement — aucune réponse exploitable : fiche source conservée
+- 4475 — le battant — aucune réponse exploitable : fiche source conservée
+- 4482 — le marquis — aucune réponse exploitable : fiche source conservée
+- 4483 — la seringue — aucune réponse exploitable : fiche source conservée
+- 4484 — la dynamite — aucune réponse exploitable : fiche source conservée
+- 4499 — l'étincelle (f) — aucune réponse exploitable : fiche source conservée
+- 4500 — le démocrate / la démocrate — aucune réponse exploitable : fiche source conservée
+- 4501 — soupirer — aucune réponse exploitable : fiche source conservée
+- 4502 — pertinent — aucune réponse exploitable : fiche source conservée
+- 4503 — mini — aucune réponse exploitable : fiche source conservée
+- 4506 — la constitution — aucune réponse exploitable : fiche source conservée
+- 4507 — le correspondant — aucune réponse exploitable : fiche source conservée
+- 4508 — l'apocalypse (f) — aucune réponse exploitable : fiche source conservée
+- 4626 — le reflet — aucune réponse exploitable : fiche source conservée
+- 4627 — la devise — aucune réponse exploitable : fiche source conservée
+- 4628 — la perturbation — aucune réponse exploitable : fiche source conservée
+- 4629 — le lézard — aucune réponse exploitable : fiche source conservée
+- 4636 — la saisie — aucune réponse exploitable : fiche source conservée
+
+### ru-t5
+
+- 4113 — осознава́ть — aucune réponse exploitable : fiche source conservée
+- 4114 — ми́рный — aucune réponse exploitable : fiche source conservée
+- 4115 — части́ца — aucune réponse exploitable : fiche source conservée
+- 4116 — осуди́ть — aucune réponse exploitable : fiche source conservée
+- 4117 — а́льфа — aucune réponse exploitable : fiche source conservée
+- 4202 — преподава́ть — tournure sans le mot : « ты преподаваёшь? »; tournure sans le mot : « он преподаваёт »; tournure sans le mot : « мы не преподаваём »; tournure sans le mot : « вы преподаваёте? »; exemple sans le mot : « Она́ преподаваёт францу́зский язы́к иностра́нным студе́нтам. »
+- 4207 — сле́дователь — tournures absentes ou hors 4–6; moins de 2 exemples pour un sens; exemple mal formé; formes absentes
+- 4208 — бессмы́сленно — aucune réponse exploitable : fiche source conservée
+- 4209 — моря́к — aucune réponse exploitable : fiche source conservée
+- 4290 — счесть — tournure sans le mot : « ты сочтёшь? »; tournure sans le mot : « вы сочтёте? »
+- 4300 — иссле́довать — aucune réponse exploitable : fiche source conservée
+- 4302 — укры́тие — accent tonique manquant : зимовки, искать
+- 4303 — пофи́га — formes absentes
+- 4306 — предназна́чить — exemple sans le mot : « Он был предназна́чен для вели́ких дел. »
+- 4316 — разби́ться — aucune réponse exploitable : fiche source conservée
+- 4332 — доро́жный — exemple sans le mot : « Я купи́л удо́бную доро́жную су́мку для командиро́вки. »
+- 4358 — просмо́тр — tournure sans le mot : « по́сле просмо́тра »; exemple sans le mot : « Коли́чество просмо́тров ви́део превыси́ло миллио́н. »; exemple sans le mot : « При бе́глом просмо́тре докуме́нта я заме́тил оши́бку. »; exemple sans le mot : « Из-за́ просмо́тра реда́ктора оши́бка попа́ла в печа́ть. »
+- 4359 — ге́н — tournure sans le mot : « мутаци́я в ге́не »; exemple sans le mot : « Мута́ция в э́том ге́не вызыва́ет боле́знь. »; expression sans le mot : « ге́нная инжене́рия »
+- 4361 — подчиня́ться — tournure sans le mot : « я подчиня́юсь »; tournure sans le mot : « я не подчиня́юсь »; tournure sans le mot : « ты подчиня́ешься? »; tournure sans le mot : « мы подчиня́емся »; tournure sans le mot : « они́ не подчиня́ются »; exemple sans le mot : « Все реше́ния подчиня́ются еди́ной ло́гике. »; exemple sans le mot : « Жизнь подчиня́ется биологи́ческим зако́нам. »
+- 4362 — стоя́нка — exemple sans le mot : « На́ша standing в порту́ зако́нчилась. »
+- 4363 — перере́зать — aucune réponse exploitable : fiche source conservée
+- 4366 — замеча́ние — aucune réponse exploitable : fiche source conservée
+- 4369 — оста́нки — aucune réponse exploitable : fiche source conservée
+- 4370 — пу́сто — exemple sans le mot : « Э́та земля́ пу́стая без урожа́я. »; exemple sans le mot : « Его́ обеща́ния пу́стые. »
+- 4392 — допроси́ть — aucune réponse exploitable : fiche source conservée
+- 4517 — соотве́тствие — tournure sans le mot : « в correspondéтствии с »; tournure sans le mot : « привести́ в correspondéтствие »; tournure sans le mot : « по́лное correspondéтствие »; exemple sans le mot : « Э́то по́лное correspondéтствие тре́бованиям. »; exemple sans le mot : « Докуме́нт в correspondéтствии с зако́ном. »; exemple sans le mot : « Есть correspondéтствие ме́жду спро́сом и предложе́нием? »; exemple sans le mot : « Вот correspondéтствие разме́ров и ве́са. »; expression sans le mot : « в correspondéтствии с »; expression sans le mot : « привести́ в correspondéтствие »; expression sans le mot : « по́лное correspondéтствие »
+- 4538 — помо́лвить — tournure sans le mot : « я помо́лвил »; tournure sans le mot : « я не помо́лвил »; tournure mal formée; exemple sans le mot : « Их помо́лвили про́шлой весно́й. »; exemple sans le mot : « Оте́ц помо́лвил дочь с сы́ном сосе́да. »; registre absent ou invalide; formes absentes
+- 4540 — ро́зыск — exemple sans le mot : « Сотру́дники уголо́вного ро́зыска раскры́ли э́то де́ло. »
+- 4541 — иску́сственный — exemple sans le mot : « Её улы́бка каза́лась мне сли́шком иску́сственной. »; exemple sans le mot : « Он говори́л со мной иску́сственным то́ном. »; exemple sans le mot : « Э́то специа́льная иску́сственная среда́ для обуче́ния. »; accent tonique manquant : спутник
+- 4542 — плен — exemple sans le mot : « Он провёл три до́лгих го́да в плену́. »; exemple sans le mot : « Он оконча́тельно оказа́лся в плену́ свои́х страсте́й. »; exemple sans le mot : « Она́ до́лго была́ в плену́ свои́х иллю́зий. »
+- 4543 — стака́нчик — exemple sans le mot : « Мы вы́пили по стака́нчику кра́сного вина́. »; exemple sans le mot : « Купи́ пла́стиковые стака́нчики для на́шего пи́кника. »; exemple sans le mot : « Я купи́л моро́женое в пласти́ковом стака́нчике. »
+- 4565 — рыба́лка — exemple sans le mot : « Мы пое́хали на рыба́лку ра́но у́тром в суббо́ту. »
+- 4657 — аргуме́нт — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4658 — вы́лезти — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4659 — смесь — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4660 — ра́диус — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4661 — дрожа́ть — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4662 — грош — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4663 — орби́та — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4664 — расстра́ивать — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4665 — удовлетвори́ть — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4666 — редакти́роваться — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 4775 — рядово́й — aucune réponse exploitable : fiche source conservée
+- 4776 — дога́дка — aucune réponse exploitable : fiche source conservée
+- 4790 — проникнове́ние — aucune réponse exploitable : fiche source conservée
+- 4791 — пого́ня — aucune réponse exploitable : fiche source conservée
+- 4792 — определе́ние — aucune réponse exploitable : fiche source conservée
+- 4805 — досту́пный — exemple sans le mot : « Информа́ция ста́ла досту́пной в интерне́те. »; exemple sans le mot : « Объясни́те э́то просты́м и досту́пным языко́м. »
+- 4818 — опубликова́ть — exemple sans le mot : « Зако́н был опубликова́н в газе́те. »
+- 4862 — заде́ржка — aucune réponse exploitable : fiche source conservée
+- 4863 — червь — aucune réponse exploitable : fiche source conservée
+- 4864 — служе́бный — aucune réponse exploitable : fiche source conservée
+- 4865 — бега́ — aucune réponse exploitable : fiche source conservée
+- 4866 — вожде́ние — aucune réponse exploitable : fiche source conservée
+- 4885 — тверди́ть — tournure sans le mot : « ятвержу́ »; tournure sans le mot : « тытверди́шь? »; tournure sans le mot : « онтверди́т »; tournure sans le mot : « мы нетверди́м »; tournure sans le mot : « вытверди́те? »; exemple sans le mot : « Он всё вре́мятверди́л одно́ и то́ же. »; exemple sans le mot : « Де́титвердя́т стихи́ для у́тренника. »; exemple sans le mot : « Я всю ночьтверди́л пра́вила. »; exemple sans le mot : « Свиде́тельтверди́л, что не ви́дел ава́рии. »; exemple sans le mot : « Врачтверди́т: э́то ва́жно для здоровья́. »
+- 4932 — суро́вый — tournure sans le mot : « Не будь суро́в! »; exemple sans le mot : « Они́ вы́жили в суро́вых усло́виях. »; exemple sans le mot : « Комна́та бы́ла в суро́вом сти́ле. »
+- 4948 — идио́тский — accent tonique manquant : закон
+- 4986 — езда́ — aucune réponse exploitable : fiche source conservée
+- 4989 — мексика́нский — aucune réponse exploitable : fiche source conservée
+- 4990 — барбекю́ — aucune réponse exploitable : fiche source conservée
+- 4991 — крити́ческий — aucune réponse exploitable : fiche source conservée
+
+### fr-t6
+
+- 5038 — le raid — aucune réponse exploitable : fiche source conservée
+- 5040 — l'avortement (m) — aucune réponse exploitable : fiche source conservée
+- 5041 — le flacon — aucune réponse exploitable : fiche source conservée
+- 5053 — stellaire — aucune réponse exploitable : fiche source conservée
+- 5054 — l'évêque (m) — aucune réponse exploitable : fiche source conservée
+- 5055 — le robinet — aucune réponse exploitable : fiche source conservée
+- 5060 — l'épice (f) — aucune réponse exploitable : fiche source conservée
+- 5069 — invoquer — exemple sans le mot : « Les fidèles invoquent la protection des saints. »
+- 5070 — la couture — aucune réponse exploitable : fiche source conservée
+- 5078 — la tablette — exemple sans le mot : « Ce médicament existe en tablettes effervescentes. »
+- 5084 — l’interprétation (f) — exemple sans le mot : « Son silence a donné lieu à plusieurs interprétations. »; exemple sans le mot : « Ces chiffres permettent plusieurs interprétations. »
+- 5091 — la chauffe — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5092 — l'instituteur (m) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5093 — le malaise — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5094 — le compteur — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5095 — l'équation (f) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5096 — le justicier — exemple sans le mot : « Cette avocate est une vraie justicière. »
+- 5112 — inapproprié — champ mot différent de la source
+- 5113 — huer — champ mot différent de la source
+- 5114 — ambitieux — champ mot différent de la source; exemple sans le mot : « Les chasseurs huent pour rabattre le gibier. »
+- 5115 — l'omelette (f) — aucune réponse exploitable : fiche source conservée
+- 5116 — la sainteté — aucune réponse exploitable : fiche source conservée
+- 5147 — cueillir — aucune réponse exploitable : fiche source conservée
+- 5148 — le capteur — aucune réponse exploitable : fiche source conservée
+- 5279 — la politesse — aucune réponse exploitable : fiche source conservée
+- 5346 — la consommation — exemple sans le mot : « On a payé trois consommations et on est partis. »
+- 5421 — pincer — aucune réponse exploitable : fiche source conservée
+- 5422 — insolent — aucune réponse exploitable : fiche source conservée
+- 5423 — gouvernemental — aucune réponse exploitable : fiche source conservée
+- 5424 — la ride — aucune réponse exploitable : fiche source conservée
+- 5425 — élaborer — aucune réponse exploitable : fiche source conservée
+- 5428 — l'anxiété (f) — aucune réponse exploitable : fiche source conservée
+- 5521 — la vocation — aucune réponse exploitable : fiche source conservée
+- 5523 — mâcher — aucune réponse exploitable : fiche source conservée
+- 5683 — escalader — tournure sans le mot : « il escalade »; tournure sans le mot : « je n'escalade pas »; tournure sans le mot : « tu escalades ? »; tournure sans le mot : « nous escaladons »; tournure sans le mot : « vous escaladez »; tournure sans le mot : « ils escaladent »; exemple sans le mot : « Les alpinistes ont escaladé la face nord de l'Eiger. »; exemple sans le mot : « Le chat a escaladé le mur pour fuir le chien. »; exemple sans le mot : « La dispute a rapidement escaladé en violence physique. »; champ homographes absent; registre absent ou invalide; carte invalide (recto = mot, verso = traduction); formes absentes
+- 5690 — l'atome (m) — aucune réponse exploitable : fiche source conservée
+- 5782 — la valve — aucune réponse exploitable : fiche source conservée
+- 5789 — l'anesthésie (f) — champ mot différent de la source
+- 5992 — l'hésitation (f) — aucune réponse exploitable : fiche source conservée
+
+### ru-t6
+
+- 5039 — хирурги́я — aucune réponse exploitable : fiche source conservée
+- 5040 — сосу́д — aucune réponse exploitable : fiche source conservée
+- 5041 — одобря́ть — aucune réponse exploitable : fiche source conservée
+- 5063 — спра́вка — aucune réponse exploitable : fiche source conservée
+- 5064 — соверше́нство — aucune réponse exploitable : fiche source conservée
+- 5065 — вмеша́тельство — exemple sans le mot : « Роди́тели избега́ют изли́шнего вмеша́тельства в жизнь дете́й. »; exemple sans le mot : « Без медици́нского вмеша́тельства боле́знь прогресси́рует. »
+- 5069 — порошо́к — exemple sans le mot : « Лека́рство выпуска́ется в ви́де порошка́. »
+- 5082 — ди́лер — exemple sans le mot : « Молоды́е лю́ди ча́сто попада́ют под влия́ние ди́леров. »
+- 5089 — подозри́тельно — formes absentes
+- 5091 — и́скренний — exemple sans le mot : « Я ценю́ твою́ и́скреннюю подде́ржку. »
+- 5093 — храни́тель — expression sans le mot : « храни́тель传统 »
+- 5114 — предположи́тельно — exemple sans le mot : « Ава́рия произошла́ presum? из-за́ оши́бки вчера́. »; exemple sans le mot : « Э́ти да́нные presum? ве́рны пока́. »; exemple sans le mot : « Мы presum? зна́ем отве́т на э́тот вопро́с. »
+- 5142 — нало́говый — accent tonique manquant : кодекс
+- 5151 — загрузи́ть — aucune réponse exploitable : fiche source conservée
+- 5152 — потрясти́ — aucune réponse exploitable : fiche source conservée
+- 5153 — вступа́ть — aucune réponse exploitable : fiche source conservée
+- 5154 — оригина́льный — aucune réponse exploitable : fiche source conservée
+- 5171 — учёт — champ mot différent de la source
+- 5215 — ле́звие — accent tonique manquant : бритвы
+- 5217 — цепо́чка — aucune réponse exploitable : fiche source conservée
+- 5218 — признава́ться — aucune réponse exploitable : fiche source conservée
+- 5219 — игрово́й — aucune réponse exploitable : fiche source conservée
+- 5220 — раздави́ть — aucune réponse exploitable : fiche source conservée
+- 5221 — выдвига́ться — aucune réponse exploitable : fiche source conservée
+- 5255 — одобре́ние — expression sans le mot : « знак одобре́ния »
+- 5256 — ча́ша — aucune réponse exploitable : fiche source conservée
+- 5257 — погуби́ть — aucune réponse exploitable : fiche source conservée
+- 5258 — перекры́ть — aucune réponse exploitable : fiche source conservée
+- 5299 — обижа́ть — exemple sans le mot : « Необижа́й её, она́ о́чень чу́вствительная. »
+- 5305 — цы́почка — aucune réponse exploitable : fiche source conservée
+- 5309 — спецна́з — accent tonique manquant : боец
+- 5410 — гравита́ция — aucune réponse exploitable : fiche source conservée
+- 5411 — батаре́я — aucune réponse exploitable : fiche source conservée
+- 5439 — хло́пья — aucune réponse exploitable : fiche source conservée
+- 5510 — выража́ть — tournures absentes ou hors 4–6; exemple sans le mot : « Онexpressую то́чку зре́ния я́сно. »; exemple sans le mot : « Письмо́express acknowledgement благода́рность всем помо́щникам. »; formes absentes
+- 5511 — скри́пка — aucune réponse exploitable : fiche source conservée
+- 5512 — старе́ть — aucune réponse exploitable : fiche source conservée
+- 5513 — вы́делить — expression sans le mot : « вы́делить жи́рным шри́фтом »; expression sans le mot : « вы́делить вре́мя »; carte invalide (recto = mot, verso = traduction)
+- 5518 — карте́ль — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5519 — обсле́дование — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5520 — устоя́ть — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5521 — освеще́ние — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5522 — отде́латься — tournure sans le mot : « я отде́лаюсь »; tournure sans le mot : « я не отде́лаюсь »; tournure sans le mot : « ты отде́лаешься? »; tournure sans le mot : « он отде́лался »; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5523 — круше́ние — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5524 — отбо́й — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5525 — свали́ться — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5526 — свиде́тельствовать — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5527 — за́втракать — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5528 — ска́чка — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5529 — отплати́ть — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5530 — энтузиа́зм — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5531 — поме́шанный — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5532 — маг — exemple mal formé; exemple mal formé; moins de 2 exemples pour un sens
+- 5538 — заблужде́ние — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5539 — джип — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5540 — прикосну́ться — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5541 — шо́рты — exemple mal formé; exemple mal formé
+- 5542 — осме́литься — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5543 — предви́деть — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5544 — приле́чь — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5545 — угоща́ться — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5546 — расписа́ться — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5547 — выпива́ть — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5548 — всемогу́щий — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5549 — утеше́ние — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5550 — попра́вить — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5551 — понести́ — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5570 — а́том — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 5573 — очарова́тельно — aucune réponse exploitable : fiche source conservée
+- 5574 — рада́р — aucune réponse exploitable : fiche source conservée
+- 5575 — супергеро́й — aucune réponse exploitable : fiche source conservée
+- 5584 — фейерве́рк — exemple sans le mot : « Э́тот матч стал фейерве́ртом голо́в. »
+- 5586 — пропа́жа — accent tonique manquant : Нашлась, нашлась
+- 5639 — рвать — accent tonique manquant : листья, сердце
+- 5678 — форма́льность — accent tonique manquant : чистая
+- 5709 — переночева́ть — tournure sans le mot : « они́ переночева́ют »
+- 5713 — фю́рер — aucune réponse exploitable : fiche source conservée
+- 5714 — объедини́ться — aucune réponse exploitable : fiche source conservée
+- 5715 — времена́ми — aucune réponse exploitable : fiche source conservée
+- 5733 — закопа́ть — champ mot différent de la source
+- 5734 — восста́ть — champ mot différent de la source
+- 5735 — лгу́нья — champ mot différent de la source
+- 5869 — моло́чный — exemple sans le mot : « Ребёнок пьёт моло́чную сме́сь. »; exemple sans le mot : « Фе́рма специализи́руется на моло́чном скотоводстве. »
+- 5870 — плато́к — tournure sans le mot : « я с платки́м »; tournure sans le mot : « ты с платки́м? »
+- 5921 — грандио́зный — aucune réponse exploitable : fiche source conservée
+- 5922 — впло́ть — aucune réponse exploitable : fiche source conservée
+- 5923 — проро́чество — aucune réponse exploitable : fiche source conservée
+- 5924 — пожи́зненный — aucune réponse exploitable : fiche source conservée
+- 5957 — жиле́ц — tournure sans le mot : « жильцы́ до́ма »; exemple sans le mot : « Жильцы́ до́ма жа́ловались на шум от ремо́нта. »; exemple sans le mot : « Жильцы́ пансиона́та получа́ют трёхразо́вое пита́ние. »
+- 5958 — металли́ческий — tournure sans le mot : « металли́ческая дверь »; tournure sans le mot : « металли́ческие дета́ли »; exemple sans le mot : « Металли́ческая дверь надёжнее деревя́нной. »; exemple sans le mot : « На заво́де произво́дят металли́ческие дета́ли. »
+- 5960 — талисма́н — exemple sans le mot : « Э́тот ка́мень счита́ется талисма́ном от злых духо́в. »; exemple sans le mot : « Его́ улы́бка бы́ла для меня́ настоя́щим талисма́ном в тру́дные времена́. »
+- 5961 — сле́зть — tournure sans le mot : « я сле́зу »; tournure sans le mot : « я не сле́зу »; tournure sans le mot : « ты сле́зешь? »; tournure sans le mot : « он сле́з »; tournure sans le mot : « сле́зь отсю́да »; exemple sans le mot : « Он сле́з с ло́шади и подошёл к нам. »; exemple sans le mot : « Де́ти бы́стро сле́зли с де́рева. »; exemple sans le mot : « Ко́жа на носу́ сле́зла по́сле ожо́га. »; exemple sans le mot : « Кра́ска сле́зла со стены́ куска́ми. »
+- 5963 — певи́ца — exemple sans le mot : « Моя́ сестра́ мечта́ет стать певи́цией. »
+- 5966 — вы́тянуть — aucune réponse exploitable : fiche source conservée
+- 5986 — обучи́ть — aucune réponse exploitable : fiche source conservée
+- 5989 — раздева́лка — aucune réponse exploitable : fiche source conservée
+- 5990 — за́висть — aucune réponse exploitable : fiche source conservée
+- 6000 — танцо́вщица — aucune réponse exploitable : fiche source conservée
+
+### fr-t7
+
+- 6329 — la relique — aucune réponse exploitable : fiche source conservée
+- 6330 — le bluff — aucune réponse exploitable : fiche source conservée
+- 6347 — la corporation — aucune réponse exploitable : fiche source conservée
+- 6348 — la friandise — aucune réponse exploitable : fiche source conservée
+- 6368 — l’exclusivité (f) — champ mot différent de la source
+- 6386 — redemander — aucune réponse exploitable : fiche source conservée
+- 6387 — mouler — aucune réponse exploitable : fiche source conservée
+- 6388 — la spéculation — aucune réponse exploitable : fiche source conservée
+- 6389 — la restauration — aucune réponse exploitable : fiche source conservée
+- 6400 — le guet — aucune réponse exploitable : fiche source conservée
+- 6401 — l'islam (m) — expression sans le mot : « pays d'islam »
+- 6405 — le guérisseur / la — champ mot différent de la source
+- 6410 — l'instructeur (m) / — champ mot différent de la source
+- 6420 — l’opium (m) — champ mot différent de la source
+- 6424 — le choeur — champ mot différent de la source
+- 6470 — la paralysie — aucune réponse exploitable : fiche source conservée
+- 6471 — osseux — aucune réponse exploitable : fiche source conservée
+- 6472 — croquer — aucune réponse exploitable : fiche source conservée
+- 6473 — revendiquer — aucune réponse exploitable : fiche source conservée
+- 6505 — le protestant / la — aucune réponse exploitable : fiche source conservée
+- 6511 — éplucher — aucune réponse exploitable : fiche source conservée
+- 6561 — le réchauffement — aucune réponse exploitable : fiche source conservée
+- 6562 — compatir — aucune réponse exploitable : fiche source conservée
+- 6563 — colombien — aucune réponse exploitable : fiche source conservée
+- 6631 — dépressif — aucune réponse exploitable : fiche source conservée
+- 6676 — plausible — aucune réponse exploitable : fiche source conservée
+- 6677 — le gobelet — aucune réponse exploitable : fiche source conservée
+- 6688 — l'amande (f) — aucune réponse exploitable : fiche source conservée
+- 6689 — l'effondrement (m) — aucune réponse exploitable : fiche source conservée
+- 6690 — délirer — aucune réponse exploitable : fiche source conservée
+- 6691 — le conjoint — aucune réponse exploitable : fiche source conservée
+- 6692 — argenté — aucune réponse exploitable : fiche source conservée
+- 6694 — s'entraider — aucune réponse exploitable : fiche source conservée
+- 6695 — intouchable — aucune réponse exploitable : fiche source conservée
+- 6696 — qualifier — aucune réponse exploitable : fiche source conservée
+- 6697 — le bibliothécaire — aucune réponse exploitable : fiche source conservée
+- 6698 — la tromperie — aucune réponse exploitable : fiche source conservée
+- 6699 — la carcasse — aucune réponse exploitable : fiche source conservée
+- 6700 — l'infrarouge (m) — aucune réponse exploitable : fiche source conservée
+- 6701 — affoler — aucune réponse exploitable : fiche source conservée
+- 6714 — durable — aucune réponse exploitable : fiche source conservée
+- 6715 — télévisé — aucune réponse exploitable : fiche source conservée
+- 6716 — humanitaire — aucune réponse exploitable : fiche source conservée
+- 6717 — l'intervalle (m) — aucune réponse exploitable : fiche source conservée
+- 6718 — chérir — aucune réponse exploitable : fiche source conservée
+- 6719 — le missionnaire / la — aucune réponse exploitable : fiche source conservée
+- 6720 — poétique — exemple sans le mot : « У э́той поэ́мы о́чень поэти́ческая фо́рма. »; exemple sans le mot : « Францу́зская поэти́ческая тра́диция о́чень бога́та. »; exemple sans le mot : « Э́тот зака́т был и́стинно поэти́чным. »; exemple sans le mot : « В его́ взгля́де бы́ла о́чень поэти́чная не́жность. »; exemple sans le mot : « «Поэ́тика» Аристо́теля до си́х по́р влия́ет на литерату́ру. »; exemple sans le mot : « Он преподаёт поэ́тику в университе́те. »
+- 6721 — la fiole — exemple sans le mot : « Хи́мик налива́ет жи́дкость во флако́н. »; exemple sans le mot : « Она́ храни́т ста́рый флако́н от духо́в. »; exemple sans le mot : « Он раскрои́л себе́ башку́ при паде́нии. »; exemple sans le mot : « Хва́тит лома́ть башку́ над э́тим ! »
+- 6722 — la reconstruction — exemple sans le mot : « Восстановле́ние це́нтра го́рода дли́лось де́сять ле́т. »; exemple sans le mot : « Национа́льный пла́н восстановле́ния больни́ц уже́ запу́щен. »; exemple sans le mot : « Сле́дователи де́лают тща́тельную реконстру́кцию э́той ава́рии. »; exemple sans le mot : « Э́тот фильм предлага́ет то́чную истори́ческую реконстру́кцию. »; exemple sans le mot : « Она́ неда́вно перенесла́ реконстру́кцию молочно́й железы́. »; exemple sans le mot : « Реконстру́кция свя́зки тре́бует до́лгих ме́сяцев реабилита́ции. »
+- 6723 — la vogue — exemple sans le mot : « Вини́ловые пласти́нки пережива́ют но́вую волну́ мо́ды. »; exemple sans le mot : « Э́тот та́нец бы́л о́чень мо́дным ра́ньше. »; exemple sans le mot : « Кора́бль шёл о́чень хо́рошим хо́дом вчера́. »; exemple sans le mot : « Моряки́ говори́ли об утра́ченном иску́сстве пла́вания. »
+- 6724 — le dingo — exemple sans le mot : « Ди́нго счита́ется ре́дким ви́дом в Австра́лии. »; exemple sans le mot : « Иссле́дователи изуча́ют ди́нго в а́встралийском бу́ше. »; exemple sans le mot : « Э́тот па́рень настоя́щий псих, он кричи́т. »; exemple sans le mot : « Не слу́шай его́, э́то како́й-то чо́кнутый псих. »
+- 6725 — le parchemin — aucune réponse exploitable : fiche source conservée
+- 6755 — résonner — aucune réponse exploitable : fiche source conservée
+- 6788 — astucieux — aucune réponse exploitable : fiche source conservée
+- 6789 — l’hydrogène (m) — aucune réponse exploitable : fiche source conservée
+- 6790 — le successeur — aucune réponse exploitable : fiche source conservée
+- 6791 — huitième — aucune réponse exploitable : fiche source conservée
+- 6796 — l'expansion (f) — aucune réponse exploitable : fiche source conservée
+- 6797 — barbu — aucune réponse exploitable : fiche source conservée
+- 6798 — le bobard — aucune réponse exploitable : fiche source conservée
+- 6799 — le store — aucune réponse exploitable : fiche source conservée
+- 6800 — éternuer — aucune réponse exploitable : fiche source conservée
+- 6802 — le manifestant / la — carte invalide (recto = mot, verso = traduction)
+- 6804 — l’opposant (m) / — champ mot différent de la source; carte invalide (recto = mot, verso = traduction)
+- 6811 — le skate — expression sans le mot : « skatepark »
+- 6815 — puéril — expression sans le mot : « joie puérile »
+- 6894 — la solidarité — aucune réponse exploitable : fiche source conservée
+- 6895 — le bouillon — aucune réponse exploitable : fiche source conservée
+- 6896 — le mousquetaire — aucune réponse exploitable : fiche source conservée
+- 6897 — la soucoupe — aucune réponse exploitable : fiche source conservée
+- 6898 — rincer — aucune réponse exploitable : fiche source conservée
+- 6899 — intuber — aucune réponse exploitable : fiche source conservée
+- 6967 — pister — aucune réponse exploitable : fiche source conservée
+- 6972 — incruster — aucune réponse exploitable : fiche source conservée
+- 6975 — autoritaire — aucune réponse exploitable : fiche source conservée
+- 6979 — l'acquisition (f) — tournure sans le mot : « mes acquisitions »
+- 6989 — l'antidépresseur (m) — exemple sans le mot : « Certains antidépresseurs agissent vite. »
+- 6991 — le/la télépathe — exemple sans le mot : « Les personnages télépathes parlent peu. »
+
+### ru-t7
+
+- 6011 — надави́ть — aucune réponse exploitable : fiche source conservée
+- 6053 — конститу́ция — tournure sans le mot : « по constituencýции »
+- 6182 — прихвати́ть — aucune réponse exploitable : fiche source conservée
+- 6183 — ожида́ться — aucune réponse exploitable : fiche source conservée
+- 6184 — вентиля́ция — aucune réponse exploitable : fiche source conservée
+- 6185 — дразни́ть — aucune réponse exploitable : fiche source conservée
+- 6186 — склады́ваться — aucune réponse exploitable : fiche source conservée
+- 6328 — молодчи́на — aucune réponse exploitable : fiche source conservée
+- 6329 — возмути́тельно — aucune réponse exploitable : fiche source conservée
+- 6337 — определи́ться — tournure sans le mot : « они́ determ缺少 »
+- 6344 — зажи́м — aucune réponse exploitable : fiche source conservée
+- 6345 — зажига́лка — aucune réponse exploitable : fiche source conservée
+- 6352 — морпе́х — accent tonique manquant : Каждый, отряд
+- 6354 — допуска́ть — accent tonique manquant : будем, будет, будете, будешь, буду, будут
+- 6358 — гудо́к — accent tonique manquant : короткие
+- 6369 — приве́тствие — aucune réponse exploitable : fiche source conservée
+- 6370 — лис — aucune réponse exploitable : fiche source conservée
+- 6417 — ро́та — aucune réponse exploitable : fiche source conservée
+- 6418 — берегово́й — aucune réponse exploitable : fiche source conservée
+- 6419 — приме́рить — aucune réponse exploitable : fiche source conservée
+- 6420 — содержи́мое — aucune réponse exploitable : fiche source conservée
+- 6421 — испыта́тельный — aucune réponse exploitable : fiche source conservée
+- 6462 — твёрдо — aucune réponse exploitable : fiche source conservée
+- 6463 — жуть — aucune réponse exploitable : fiche source conservée
+- 6465 — слия́ние — aucune réponse exploitable : fiche source conservée
+- 6474 — долба́ть — exemple sans le mot : « Он долби́л кулако́м по столу́ и тре́бовал отве́та. »; accent tonique manquant : наконец
+- 6491 — апельси́н — aucune réponse exploitable : fiche source conservée
+- 6492 — ме́сса — aucune réponse exploitable : fiche source conservée
+- 6497 — удовлетворе́ние — exemple sans le mot : « Она́ смотре́ла на рабо́ту с satisf... »; exemple sans le mot : « Он испы́тывал глубо́кое satisf... »; exemple sans le mot : « Компа́ния уделя́ет внима́ние satisf... клие́нтов. »; exemple sans le mot : « Суд объяви́л об satisf... иска́. »; exemple sans le mot : « Он иска́л бы́строго satisf... свои́х жела́ний. »
+- 6571 — деви́з — expression sans le mot : « под деви́зом »
+- 6574 — жени́тьба — tournure sans le mot : « после жени́тьбы »; exemple sans le mot : « На жени́тьбу пришло́ мно́го госте́й. »; accent tonique manquant : после, скорая
+- 6599 — ба́рышня — accent tonique manquant : белом, парку
+- 6601 — опо́ра — tournure sans le mot : « erne opóры »; tournure sans le mot : « 服务的 opóрой »
+- 6612 — пересе́чение — champ mot différent de la source
+- 6794 — маскиро́вка — exemple sans le mot : « Э́та фра́за была́ то́лько маскиро́вкой его́ настоя́щих наме́рений. »; exemple sans le mot : « Я́ркая вы́веска служи́ла маскиро́вкой для обы́чного скла́да. »
+- 6895 — добира́ться — accent tonique manquant : будем, будет, будете, будешь, будут
+- 6906 — семе́йка — accent tonique manquant : Местная, местная
+- 6974 — воссоедине́ние — tournure sans le mot : « по́сле воссоедине́ния »; tournure sans le mot : « ждать воссоедине́ния »
+
+### fr-t8
+
+- 7007 — acquitter — aucune réponse exploitable : fiche source conservée
+- 7008 — refouler — aucune réponse exploitable : fiche source conservée
+- 7009 — déserter — aucune réponse exploitable : fiche source conservée
+- 7010 — envelopper — aucune réponse exploitable : fiche source conservée
+- 7018 — le combustible — aucune réponse exploitable : fiche source conservée
+- 7020 — la contrefaçon — aucune réponse exploitable : fiche source conservée
+- 7029 — symbolique — aucune réponse exploitable : fiche source conservée
+- 7030 — bienveillant — aucune réponse exploitable : fiche source conservée
+- 7081 — impénétrable — aucune réponse exploitable : fiche source conservée
+- 7111 — expérimenter — aucune réponse exploitable : fiche source conservée
+- 7137 — bis — aucune réponse exploitable : fiche source conservée
+- 7164 — frontal — aucune réponse exploitable : fiche source conservée
+- 7165 — asperger — aucune réponse exploitable : fiche source conservée
+- 7171 — l'insuffisance (f) — aucune réponse exploitable : fiche source conservée
+- 7172 — le créneau — aucune réponse exploitable : fiche source conservée
+- 7173 — contester — aucune réponse exploitable : fiche source conservée
+- 7236 — viral — exemple sans le mot : « Les antibiotiques sont inefficaces ici. »
+- 7316 — languir — aucune réponse exploitable : fiche source conservée
+- 7317 — la camelote — exemple hors 4–10 mots : « La camelote qu'il a achetée s'est cassée aujourd'hui. »
+- 7322 — le ping-pong — aucune réponse exploitable : fiche source conservée
+- 7323 — le potassium — aucune réponse exploitable : fiche source conservée
+- 7324 — le visionnaire / la — aucune réponse exploitable : fiche source conservée
+- 7334 — le gaspillage — exemple hors 4–10 mots : « C’est un gaspillage d’énergie que de laisser la lumière. »
+- 7371 — l'argenterie (f) — exemple hors 4–10 mots : « Elle a hérité de toute l'argenterie de sa grand-mère. »
+- 7510 — le chômeur — exemple sans le mot : « Le nombre de chômeurs a augmenté ce trimestre. »
+- 7532 — l’allocation (f) — champ mot différent de la source
+- 7663 — docile — aucune réponse exploitable : fiche source conservée
+- 7664 — le scélérat — aucune réponse exploitable : fiche source conservée
+- 7665 — éblouissant — aucune réponse exploitable : fiche source conservée
+- 7666 — empocher — aucune réponse exploitable : fiche source conservée
+- 7667 — la transe — aucune réponse exploitable : fiche source conservée
+- 7670 — désespérer — exemple sans le mot : « Ces nouvelles désespèrent les médecins. »
+- 7675 — adhérer — exemple sans le mot : « Ces jeunes adhèrent à cette idée. »
+- 7682 — incendiaire — aucune réponse exploitable : fiche source conservée
+- 7683 — la gouttière — aucune réponse exploitable : fiche source conservée
+- 7684 — l'activiste (m/f) — aucune réponse exploitable : fiche source conservée
+- 7685 — fonctionnel — aucune réponse exploitable : fiche source conservée
+- 7686 — l'archevêque (m) — aucune réponse exploitable : fiche source conservée
+- 7688 — schizophrène — aucune réponse exploitable : fiche source conservée
+- 7689 — nomade — aucune réponse exploitable : fiche source conservée
+- 7690 — dilater — aucune réponse exploitable : fiche source conservée
+- 7691 — le quark — aucune réponse exploitable : fiche source conservée
+- 7739 — thaï — aucune réponse exploitable : fiche source conservée
+- 7747 — confiner — aucune réponse exploitable : fiche source conservée
+- 7748 — le foutoir — aucune réponse exploitable : fiche source conservée
+- 7749 — potable — aucune réponse exploitable : fiche source conservée
+- 7750 — pendu — aucune réponse exploitable : fiche source conservée
+- 7761 — glousser — exemple sans le mot : « Les adolescentes gloussaient en regardant le film. »
+- 7764 — la phobie — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7765 — le malfrat — exemple mal formé; exemple mal formé
+- 7766 — éclore — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7767 — le capitalisme — exemple mal formé; exemple mal formé
+- 7768 — le pus — exemple mal formé; exemple mal formé
+- 7769 — l'insolence (f) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7770 — la captivité — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7771 — médiatique — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7772 — le ressentiment — exemple mal formé; exemple mal formé
+- 7773 — délibéré — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7774 — le jingle — exemple mal formé; exemple mal formé
+- 7775 — faxer — exemple mal formé; exemple mal formé
+- 7790 — crasher — exemple sans le mot : « Наш самолёт разбился вчера́ ве́чером. »; exemple sans le mot : « Э́та маши́на разбилась о сте́ну. »; exemple sans le mot : « Мо́й компью́тер зави́с о́чень внеза́пно. »; exemple sans le mot : « Э́то приложе́ние сно́ва вылета́ет. »; exemple sans le mot : « Они́ заяви́лись на э́ту вечери́нку. »; exemple sans le mot : « Мы заяви́лись на их сва́дьбу. »
+- 7795 — encourageant — exemple hors 4–10 mots : « Elle m'a regardé avec un air encourageant avant l'entretien. »
+- 7811 — l'asphyxie (f) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7812 — le vandalisme — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7813 — l'anonymat (m) — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7814 — le derby — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7815 — la sobriété — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7849 — la tuile — aucune réponse exploitable : fiche source conservée
+- 7850 — le rouble — aucune réponse exploitable : fiche source conservée
+- 7853 — l'icône (f) — exemple sans le mot : « Le musée expose des icônes rares. »
+- 7860 — fiancer — tournure sans le mot : « ils se fiancent »; tournure sans le mot : « elle s'est fiancée »; exemple sans le mot : « Ils se sont fiancés l'été dernier. »; exemple sans le mot : « Elle s'est fiancée en juin. »
+- 7865 — puiser — tournure sans le mot : « tu puiseras ta force »
+- 7898 — l'accomplissement (m) — moins de 2 exemples pour un sens
+- 7900 — nuptial — aucune réponse exploitable : fiche source conservée
+- 7901 — l'oreillette (f) — aucune réponse exploitable : fiche source conservée
+- 7902 — rénover — aucune réponse exploitable : fiche source conservée
+- 7909 — le furet — aucune réponse exploitable : fiche source conservée
+- 7950 — frisé — aucune réponse exploitable : fiche source conservée
+- 7962 — le prostitué / la prostituée — tournure sans le mot : « artiste prostitué »; exemple sans le mot : « Il a été condamné pour exploitation de prostitués. »; exemple sans le mot : « Un artiste prostitué sacrifie son talent pour l'argent. »; expression sans le mot : « talent prostitué »
+- 7966 — le téléspectateur / la — champ mot différent de la source; tournure sans le mot : « jeunes téléspectateurs »; exemple sans le mot : « Cette émission vise les jeunes téléspectateurs. »; exemple sans le mot : « Le journal télévisé perd des téléspectateurs chaque année. »
+
+### ru-t8
+
+- 7006 — кули́са — exemple mal formé; exemple mal formé; accent tonique manquant : из-за
+- 7008 — выража́ться — expression sans le mot : « неExpressions »
+- 7009 — ло́пнуть — exemple sans le mot : « Хва́тит ло́пать, ты уже́ сыт! »
+- 7010 — грабёж — accent tonique manquant : дерзкий
+- 7017 — продвиже́ние — tournure sans le mot : « в продвиже́нии »
+- 7071 — шуми́ха — accent tonique manquant : Вокруг, из-за, лишней
+- 7074 — головокруже́ние — accent tonique manquant : После, чувствовать
+- 7285 — возбужде́ние — accent tonique manquant : нервное, сильное
+- 7301 — реша́ющий — exemple sans le mot : « Он вы́играл в реша́ющем ра́унде. »; exemple sans le mot : « Его́ реше́ние ста́ло реша́ющем? »
+- 7313 — сыро́й — exemple sans le mot : « Карто́фель оста́лся сыры́м. »
+- 7320 — куро́рт — aucune réponse exploitable : fiche source conservée
+- 7349 — однокла́ссник — tournure sans le mot : « встре́тить однокла́ссника »; tournure sans le mot : « однокла́ссники в шко́ле »; tournure sans le mot : « позвони́ть однокла́сснику »; exemple sans le mot : « Однокла́ссники помогли́ мне с дома́шним зада́нием. »; exemple sans le mot : « Мои́ однокла́ссники до сих пор дру́жат со мно́й. »
+- 7361 — поню́хать — tournure sans le mot : « я поню́хаю »; tournure sans le mot : « я не поню́хаю »; tournure sans le mot : « ты поню́хаешь? »; tournure sans le mot : « он поню́хал »; tournure sans le mot : « поню́хай »; exemple sans le mot : « Поню́хай э́ти цветы́, они́ о́чень кра́сиво па́хнут. »; exemple sans le mot : « Он поню́хал молоко́ и поня́л, что оно́ проки́сло. »; exemple sans le mot : « Он поню́хал таба́к, как в ста́рых рома́нах. »; exemple sans le mot : « Не́которые лю́ди поню́хали кока́ин на вечери́нке. »
+- 7362 — тро́ица — champ mot différent de la source; tournure sans le mot : « Пра́здник Тро́ицы »; exemple sans le mot : « Пра́здник Свято́й Тро́ицы отмеча́ется в июне́. »; carte invalide (recto = mot, verso = traduction)
+- 7363 — обвини́тель — tournure sans le mot : « стать обвини́телем »; exemple sans le mot : « Он стал обвини́телем сво́их бы́вших друзе́й. »
+- 7364 — презре́ние — tournure sans le mot : « по́лно презре́ния »; exemple sans le mot : « Его́ слова́ бы́ли по́лны презре́ния к сла́бым. »
+- 7365 — червото́чина — tournure sans le mot : « червото́чины в де́реве »; exemple sans le mot : « Ста́рый стол был покры́т червото́чинами. »; exemple sans le mot : « Учёные обсужда́ют возмо́жность существова́ния червото́чин. »
+- 7367 — взду́маться — tournure sans le mot : « взду́мается уйти́ »; exemple sans le mot : « Е́сли ему́ взду́мается, он всё испо́ртит. »
+- 7370 — пейза́ж — exemple sans le mot : « Ши́шкин знамени́т свои́ми пейза́жами. »
+- 7371 — разгу́ливать — tournure sans le mot : « я разгу́ливаю »; tournure sans le mot : « я не разгу́ливаю »; tournure sans le mot : « ты разгу́ливаешь? »; tournure sans le mot : « он разгу́ливает »; exemple sans le mot : « Он це́лый день разгу́ливает по па́рку. »; exemple sans le mot : « Тури́сты разгу́ливали по ста́рому го́роду до ве́чера. »; exemple sans le mot : « Кот разгу́ливает по всей кварти́ре, где захо́чет. »; exemple sans le mot : « Престу́пники разгу́ливают на свобо́де. »
+- 7372 — тону́ть — tournure sans le mot : « я тону́ »; tournure sans le mot : « я не тону́ »; tournure sans le mot : « ты то́нешь? »; tournure sans le mot : « кора́бль то́нет »; exemple sans le mot : « Кора́бль ме́дленно тону́л в холодном мо́ре. »; exemple sans le mot : « Тяжёлые ка́мни бы́стро то́нут в воде́. »; exemple sans le mot : « Го́род тону́л в густо́м тумане́. »; exemple sans le mot : « Она́ тону́ла в рабо́те и не отвеча́ла на звонки́. »
+- 7435 — су́зить — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7436 — ги́дра — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7438 — артилле́рия — accent tonique manquant : зенитная, огонь, части
+- 7445 — похвала́ — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7446 — завербова́ть — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 7447 — незначи́тельный — tournures absentes ou hors 4–6; exemple sans le mot : « Э́то незначи́тельная дета́ль, не обраща́й внима́ния. »; exemple sans le mot : « Э́та ра́зница совсе́м незначи́тельна. »; exemple sans le mot : « Боль по́сле опера́ции была́ незначи́тельна. »; exemple sans le mot : « Повыше́ние температу́ры сего́дня незначи́тельно. »; moins de 2 exemples pour un sens; exemple sans le mot : « Он insignificant... »; exemple hors 3–10 mots : « Он insignificant... »; expressions absentes; champ homographes absent; registre absent ou invalide; carte invalide (recto = mot, verso = traduction); formes absentes
+- 7448 — ко́довый — aucune réponse exploitable : fiche source conservée
+- 7449 — потора́пливаться — aucune réponse exploitable : fiche source conservée
+- 7450 — тролль — aucune réponse exploitable : fiche source conservée
+- 7456 — руче́й — accent tonique manquant : литься, маленький
+- 7501 — восхо́д — exemple sans le mot : « Он не ви́дел восхо́двое́й сла́вы. »
+- 7505 — обнаруже́ние — accent tonique manquant : Радар, было
+- 7518 — поля́к — aucune réponse exploitable : fiche source conservée
+- 7519 — ча́йка — aucune réponse exploitable : fiche source conservée
+- 7520 — перл — aucune réponse exploitable : fiche source conservée
+- 7521 — сеньори́та — aucune réponse exploitable : fiche source conservée
+- 7522 — непохо́жий — aucune réponse exploitable : fiche source conservée
+- 7523 — нулево́й — aucune réponse exploitable : fiche source conservée
+- 7529 — вы́рубиться — aucune réponse exploitable : fiche source conservée
+- 7544 — мори́ть — accent tonique manquant : бесконечными, долгим
+- 7558 — низ — tournure sans le mot : « сни́зу до ве́рху »; accent tonique manquant : испачкался, частот
+- 7560 — рва́ться — accent tonique manquant : из-за, они
+- 7689 — по́пусту — formes absentes
+- 7700 — роде́о — expression sans le mot : « на роде́о »
+- 7727 — порази́тельный — exemple sans le mot : « Мы уви́дели порази́тельную карти́ну рассве́та над го́рами. »
+- 7817 — носово́й — accent tonique manquant : полость
+- 7821 — воскре́сный — exemple sans le mot : « Мы смотре́ли воскре́сную програ́мму по телеви́зору вчера́. »
+- 7830 — тра́ур — tournure sans le mot : « быть в тра́уре »; exemple sans le mot : « В тра́уре она́ пришла́ на похоро́ны. »
+- 7833 — первокла́ссный — tournure sans le mot : « первокла́ссно сде́лать »
+- 7916 — пове́рх — formes absentes
+- 7917 — су́ша — accent tonique manquant : После, между, наконец, небом
+- 7918 — покраси́ть — accent tonique manquant : покрась, покрасьте
+- 7919 — одеколо́н — accent tonique manquant : Раньше, Этот
+- 7948 — круглосу́точно — formes absentes
+- 7981 — продуќция — champ mot différent de la source
+
+### fr-t9
+
+- 8023 — le séparatiste / la — champ mot différent de la source
+- 8048 — la berceuse — aucune réponse exploitable : fiche source conservée
+- 8049 — la ballerine — aucune réponse exploitable : fiche source conservée
+- 8050 — le pompon — aucune réponse exploitable : fiche source conservée
+- 8054 — dégommer — aucune réponse exploitable : fiche source conservée
+- 8055 — le narrateur — aucune réponse exploitable : fiche source conservée
+- 8075 — la truie — exemple sans le mot : « Свинома́тка ко́рмит свои́х десять порося́т в хлеву́. »; exemple sans le mot : « Фе́рмер следи́т за здоро́вьем ка́ждой супоро́сной свиноматки. »; exemple sans le mot : « Он обозва́л её свиньё́й при всех. »; exemple sans le mot : « Кака́я обжо́ра! Она́ одна́ съе́ла весь торт. »
+- 8159 — agripper — exemple sans le mot : « Elle agrippa son sac avec force. »; exemple sans le mot : « Sa veste s’est agrippée à un clou. »
+- 8161 — grincer — exemple sans le mot : « Il grinçait des dents de colère. »; exemple sans le mot : « Elle a répondu d'une voix qui grinçait. »
+- 8191 — la préméditation — exemple hors 4–10 mots : « L'avocat a prouvé l'absence de préméditation chez son client. »
+- 8193 — le préjudice — exemple sans le mot : « Потерпе́вший тре́бует возмеще́ния причи́нённого уще́рба. »; exemple sans le mot : « Э́то реше́ние наноси́т серьёзный уще́рб. »; exemple sans le mot : « Он де́йствовал в уще́рб со́бственным интере́сам. »; exemple sans le mot : « Контра́кт бы́л подпи́сан в уще́рб рабо́тникам. »
+- 8194 — approprier — exemple sans le mot : « Он присво́ил иде́и своего́ ко́ллеги. »; exemple sans le mot : « Колониза́торы присво́или земли́ ме́стного населе́ния. »; exemple sans le mot : « На́до приспоса́бливать язы́к к у́ровню ученико́в. »; exemple sans le mot : « Э́то лече́ние приспосо́блено к тя́жести боле́зни. »
+- 8195 — écologique — exemple sans le mot : « Экологи́ческое равнове́сие э́того регио́на под угрозой. »; exemple sans le mot : « Иссле́дователи изуча́ют экологи́ческие после́дствия кли́мата. »; exemple sans le mot : « Мы вы́брали экологи́чный оте́ль для о́тпуска. »; exemple sans le mot : « Э́то чи́стящее сре́дство по́лностью экологи́чно. »
+- 8196 — le prêche — exemple sans le mot : « Пасто́р произнёс о́чень тро́гательную про́поведь. »; exemple sans le mot : « Веру́ющие слу́шали про́поведь в по́чтительной тишине́. »; exemple sans le mot : « Хва́тит твои́х нравоуче́ний, я зна́ю, что де́лать. »; exemple sans le mot : « Его́ вы́ступление напомина́ло обы́чное нравоуче́ние. »
+- 8257 — le single — exemple sans le mot : « Elle a gagné le simple dames à Roland-Garros. »
+- 8287 — adoucir — exemple sans le mot : « Sa colère s'est peu à peu adoucie. »
+- 8311 — accroître — tournure sans le mot : « tu accroîtras ? »
+- 8332 — la pâtée — aucune réponse exploitable : fiche source conservée
+- 8333 — amnésique — aucune réponse exploitable : fiche source conservée
+- 8334 — le/la faussaire — aucune réponse exploitable : fiche source conservée
+- 8335 — la prouesse — aucune réponse exploitable : fiche source conservée
+- 8336 — la patinoire — aucune réponse exploitable : fiche source conservée
+- 8337 — rectifier — aucune réponse exploitable : fiche source conservée
+- 8429 — l'appendice (m) — aucune réponse exploitable : fiche source conservée
+- 8435 — la carotide — expression sans le mot : « prendre le pouls carotidien »
+- 8444 — empester — exemple sans le mot : « Son haleine empestait l'alcool fort. »
+- 8446 — se carrer — exemple sans le mot : « Carrez-vous bien sur la chaise! »
+- 8450 — dégrader — exemple sans le mot : « Ces disputes dégradent leurs relations familiales. »
+- 8476 — la tunique — aucune réponse exploitable : fiche source conservée
+- 8508 — suffoquer — aucune réponse exploitable : fiche source conservée
+- 8530 — le grondement — aucune réponse exploitable : fiche source conservée
+- 8531 — la géométrie — tournure sans le mot : « j'aime la géомétrie »; tournure sans le mot : « j'étudie la géомétrie »; tournure sans le mot : « tu connais la géомétrie ? »; tournure sans le mot : « c'est de la géомétrie »; expression sans le mot : « à géомétrie variable »; carte invalide (recto = mot, verso = traduction)
+- 8532 — le podium — aucune réponse exploitable : fiche source conservée
+- 8533 — la dégustation — aucune réponse exploitable : fiche source conservée
+- 8534 — divertissant — aucune réponse exploitable : fiche source conservée
+- 8542 — le baume — aucune réponse exploitable : fiche source conservée
+- 8543 — le dindon — aucune réponse exploitable : fiche source conservée
+- 8544 — la plaquette — aucune réponse exploitable : fiche source conservée
+- 8606 — le/la pensionnaire — aucune réponse exploitable : fiche source conservée
+- 8613 — vigoureux — aucune réponse exploitable : fiche source conservée
+- 8614 — repêcher — aucune réponse exploitable : fiche source conservée
+- 8615 — embellir — aucune réponse exploitable : fiche source conservée
+- 8616 — le caddie — aucune réponse exploitable : fiche source conservée
+- 8617 — le miaou — aucune réponse exploitable : fiche source conservée
+- 8618 — appétissant — aucune réponse exploitable : fiche source conservée
+- 8639 — bohémien — aucune réponse exploitable : fiche source conservée
+- 8646 — l'orque (f) — aucune réponse exploitable : fiche source conservée
+- 8682 — étouffant — aucune réponse exploitable : fiche source conservée
+- 8683 — le tournesol — aucune réponse exploitable : fiche source conservée
+- 8684 — le juron — aucune réponse exploitable : fiche source conservée
+- 8685 — la quinzaine — aucune réponse exploitable : fiche source conservée
+- 8707 — recoucher — exemple sans le mot : « Après la fièvre, elle a dû être recouchée. »; exemple sans le mot : « Fatiguée, elle s’est recouchée dès neuf heures. »
+- 8710 — magasiner — exemple sans le mot : « Les marchandises sont magasinées ici. »
+- 8716 — le safari — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 8717 — venimeux — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 8718 — la prétention — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 8719 — néfaste — exemple mal formé; exemple mal formé
+- 8720 — le vecteur — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 8721 — épier — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 8728 — la gâterie — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 8729 — la présomption — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 8730 — décomposer — exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé; exemple mal formé
+- 8737 — inédit — aucune réponse exploitable : fiche source conservée
+- 8738 — la verrue — aucune réponse exploitable : fiche source conservée
+- 8739 — endommager — aucune réponse exploitable : fiche source conservée
+- 8757 — la perce — aucune réponse exploitable : fiche source conservée
+- 8758 — le salami — aucune réponse exploitable : fiche source conservée
+- 8759 — l'eunuque (m) — aucune réponse exploitable : fiche source conservée
+- 8760 — le poursuivant — aucune réponse exploitable : fiche source conservée
+- 8773 — le rapprochement — aucune réponse exploitable : fiche source conservée
+- 8774 — le péage — aucune réponse exploitable : fiche source conservée
+- 8797 — beige — aucune réponse exploitable : fiche source conservée
+- 8798 — limer — aucune réponse exploitable : fiche source conservée
+- 8799 — macabre — aucune réponse exploitable : fiche source conservée
+- 8800 — rallier — aucune réponse exploitable : fiche source conservée
+- 8826 — la laitue — aucune réponse exploitable : fiche source conservée
+- 8830 — pécher — tournure sans le mot : « je ne pécherai pas »
+- 8831 — flairer — tournure sans le mot : « je ne flairerai pas »
+- 8832 — accoster — tournure sans le mot : « je ne accosterai pas »
+- 8833 — morfler — tournure sans le mot : « je ne morflerai pas »; exemple hors 4–10 mots : « Tu vas morfler ! »; exemple hors 4–10 mots : « Les petits morflent. »
+- 8932 — gaver — aucune réponse exploitable : fiche source conservée
+- 8933 — l'orifice (m) — aucune réponse exploitable : fiche source conservée
+- 8934 — le titane (m) — aucune réponse exploitable : fiche source conservée
+- 8947 — perpétuer — aucune réponse exploitable : fiche source conservée
+
+### ru-t9
+
+- 8143 — опра́вдываться — aucune réponse exploitable : fiche source conservée
+- 8144 — гро́хот — aucune réponse exploitable : fiche source conservée
+- 8175 — анке́та — accent tonique manquant : сайте
+- 8242 — овладе́ть — aucune réponse exploitable : fiche source conservée
+- 8267 — личи́нка — aucune réponse exploitable : fiche source conservée
+- 8268 — предава́ть — aucune réponse exploitable : fiche source conservée
+- 8328 — ошива́ться — expression sans le mot : « ошива́ться у подъе́зда »
+- 8342 — о́м — tournure sans le mot : « в о́мах »
+- 8518 — зае́сть — aucune réponse exploitable : fiche source conservée
+- 8519 — узре́ть — aucune réponse exploitable : fiche source conservée
+- 8520 — анга́р — aucune réponse exploitable : fiche source conservée
+- 8523 — шага́ть — aucune réponse exploitable : fiche source conservée
+- 8617 — раскры́ться — aucune réponse exploitable : fiche source conservée
+- 8618 — периоди́чески — aucune réponse exploitable : fiche source conservée
+- 8622 — меньшинство́ — tournure sans le mot : « в lesserинстве́ »; tournure sans le mot : « быть в lesserинстве́ »; tournure sans le mot : « права́ lesserи́нств »; tournure sans le mot : « оста́ться в lesserинстве́ »; exemple sans le mot : « Права́ национа́льных lesserи́нств защище́ны конститу́цией. »; exemple sans le mot : « Языково́е lesserинство́ тре́бует равнопра́вия. »; expression sans le mot : « быть в lesserинстве́ »; expression sans le mot : « права́ lesserи́нств »; expression sans le mot : « национа́льное lesserинство́ »
+- 8636 — пости́чь — aucune réponse exploitable : fiche source conservée
+- 8637 — развора́чиваться — aucune réponse exploitable : fiche source conservée
+- 8640 — вальс — accent tonique manquant : вальсе
+- 8709 — феноме́н — aucune réponse exploitable : fiche source conservée
+- 8710 — ма́ния — aucune réponse exploitable : fiche source conservée
+- 8711 — вне́шне — aucune réponse exploitable : fiche source conservée
+- 8712 — компете́нция — aucune réponse exploitable : fiche source conservée
+- 8728 — стру́сить — tournure sans le mot : « я не стру́шу »; tournure sans le mot : « мы не стру́сим »
+- 8768 — подавля́ть — aucune réponse exploitable : fiche source conservée
+- 8769 — черноко́жий — aucune réponse exploitable : fiche source conservée
+- 8770 — апартаме́нт — aucune réponse exploitable : fiche source conservée
+- 8771 — ре́гби — aucune réponse exploitable : fiche source conservée
+- 8821 — президен́тский — exemple sans le mot : « Он получи́л президе́нтскую награ́ду. »
+
+### fr-t10
+
+- 9033 — l’avant-garde (f) — champ mot différent de la source
+- 9242 — l'acoustique (f) / acoustique — champ mot différent de la source
+- 9243 — le lé (m) — champ mot différent de la source
+- 9245 — la burne (f) — champ mot différent de la source
+- 9265 — la frayeur — exemple hors 4–10 mots : « Elle a poussé un cri de frayeur en voyant l’ombre. »
+- 9348 — le pleurnichard / la — champ mot différent de la source
+- 9461 — enrager — exemple sans le mot : « Le chien enrageait avant d'être soigné. »; exemple sans le mot : « Les loups enragent dans cette région. »
+- 9462 — moucharder — exemple sans le mot : « Il nous mouchardait depuis la fenêtre d'en face. »
+- 9468 — le parachutiste / la — champ mot différent de la source
+- 9823 — le programmeur / la — exemple sans le mot : « Elle travaille comme programmeuse. »
+- 9838 — le soupirant — exemple sans le mot : « Elle avait plusieurs soupirants mais n'en aimait aucun. »
+- 9878 — l'intellect (m) — carte invalide (recto = mot, verso = traduction)
+- 9885 — l'autobiographie (f) — tournure sans le mot : « pacte autobiographique »
+- 9945 — surfaire — aucune réponse exploitable : fiche source conservée
+- 9946 — la barbarie — aucune réponse exploitable : fiche source conservée
+- 9947 — renommé — aucune réponse exploitable : fiche source conservée
+- 9952 — équilibrer — aucune réponse exploitable : fiche source conservée
+- 9953 — offensant — aucune réponse exploitable : fiche source conservée
+
+### ru-t10
+
+- 9241 — двадца́тка — champ mot différent de la source
+- 9289 — отцо́вский — exemple sans le mot : « Он говори́л со мной отцо́вским то́ном. »
+- 9346 — за́ла — accent tonique manquant : портретами, предков
+- 9350 — трип — accent tonique manquant : духовный, просто
+- 9413 — заши́ть — accent tonique manquant : зашей, зашить, посылку
+- 9537 — предназна́чаться — tournure sans le mot : « я destined »; tournure sans le mot : « я не destined »; tournure sans le mot : « ты destined? »; tournure sans le mot : « он destined для дете́й »; tournure sans le mot : « они не destined »; tournure sans le mot : « вы destined? »
+- 9550 — собственнору́чно — aucune réponse exploitable : fiche source conservée
+- 9560 — номерно́й — aucune réponse exploitable : fiche source conservée
+- 9561 — сентимента́льный — aucune réponse exploitable : fiche source conservée
+- 9564 — него́дник — aucune réponse exploitable : fiche source conservée
+- 9844 — оби́женный — exemple sans le mot : « Не будь оби́женным, я не хоте́л тебя́ заде́ть. »

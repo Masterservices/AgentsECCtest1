@@ -1,0 +1,53 @@
+{
+ "retouches": [
+  {
+   "id": "R16.4",
+   "type": "remplacer",
+   "ancre": "Sa dérivée est nulle presque partout, et indéfinie en zéro.",
+   "texte": "La dérivée usuelle de $x \\mapsto [x \\ge 0]$ est nulle presque partout et n'existe pas en $0$.",
+   "justification": "R16.4(a) : corrige la formulation de la dérivée du seuil sans invoquer la théorie des distributions ; la dérivée usuelle est nulle presque partout et n'existe pas en 0. Aucune mention de « dérivée distributionnelle » n'était présente dans l'extrait."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Si l'on utilise la fonction de seuil, le gradient est soit nul (ce qui bloque l'apprentissage, car les poids ne peuvent plus être mis à jour), soit infini (ce qui fait diverger l'algorithme).",
+   "texte": "Autrement dit, avec la fonction de seuil, le gradient est nul presque partout et non défini au point de seuil : l'apprentissage par descente de gradient ne dispose alors d'aucune direction utilisable pour mettre à jour les poids.",
+   "justification": "R1.2 : supprime la mention de gradient infini et la remplace par la formulation demandée ; le blocage vient de l'absence de gradient utilisable, non d'une divergence."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "CONNU (Goodfellow, Bengio et Courville 2016) : pour permettre l'optimisation par descente de gradient, il est nécessaire de remplacer la fonction de seuil par une fonction d'activation continue et différentiable (ou du moins sous-différentiable).",
+   "texte": "CONNU (Goodfellow, Bengio et Courville 2016) : pour permettre l'optimisation par descente de gradient, on remplace la fonction de seuil par une fonction d'activation continue et différentiable (ou du moins sous-différentiable). Les activations continues, sigmoïde comme ReLU, sont suffisantes pour la différentiabilité requise par la rétropropagation ; elles ne sont pas strictement nécessaires au calcul booléen exact (cf. Chapitre 2), mais elles deviennent nécessaires dès qu'on exige un gradient utilisable en tout point d'un domaine continu.",
+   "justification": "R1.2 : reformule la phrase de motivation en distinguant la suffisance pour la rétropropagation de la nécessité, qui n'apparaît que sous l'exigence d'un gradient utilisable en tout point d'un domaine continu ; le renvoi au Chapitre 2 est conservé."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Ce compromis est le pivot de toute l'histoire moderne de l'apprentissage profond.",
+   "texte": "Ce compromis — sacrifier l'exactitude booléenne immédiate pour disposer d'un gradient utilisable en tout point d'un domaine continu — est le pivot de toute l'histoire moderne de l'apprentissage profond.",
+   "justification": "R1.2 : reformule la note de bas de section pour expliciter que le compromis porte sur l'exigence d'un gradient utilisable en tout point, et non sur la seule capacité de calcul booléen exact."
+  },
+  {
+   "id": "R16.4",
+   "type": "remplacer",
+   "ancre": "Nous procédons par disjonction de cas, en nous appuyant sur l'hypothèse que $s$ est un entier relatif.",
+   "texte": "Nous procédons par disjonction de cas, en nous appuyant sur l'hypothèse que $s$ est un entier relatif. La condition est bien « $s$ entier », et les deux cas $s \\le 0$ et $s \\ge 1$ sont séparés par une marge exactement égale à $1$.",
+   "justification": "R16.4(b) : explicite l'hypothèse « s entier » et la marge exactement égale à 1 entre les deux cas, sans modifier le déroulement de la preuve."
+  },
+  {
+   "id": "R16.4",
+   "type": "remplacer",
+   "ancre": "L'exactitude booléenne dans un réseau ReLU n'est donc pas gratuite : elle exige que la colonne **précision** de notre registre soit dimensionnée pour garantir que les sommes pondérées intermédiaires tombent exactement sur des entiers.",
+   "texte": "L'exactitude booléenne dans un réseau ReLU n'est donc pas gratuite : elle exige que la colonne **précision** de notre registre soit dimensionnée pour garantir que les sommes pondérées intermédiaires conservent une marge d'au moins 1 entre valeurs entières consécutives.",
+   "justification": "R16.4(b) : remplace la formulation « tomber exactement sur des entiers » par « marge d'au moins 1 entre valeurs entières consécutives », qui rend explicite la condition de bascule sans ambiguïté."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16.4",
+   "raison": "Le volet Chapitre 6 de R16.4 n'est pas traité : le texte du Chapitre 6 (section « Marge et arrondi ») n'est pas fourni dans l'extrait. Sans les inégalités exactes et les notations déjà posées, je ne peux pas insérer l'hypothèse de précision (p bits, arrondi au plus proche) avant chaque inégalité ni distinguer marge absolue et marge relative sans risquer d'inventer ou de contredire le chapitre. Le volet Chapitre 9 de R16.4 est traité dans les retouches ci-dessus."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

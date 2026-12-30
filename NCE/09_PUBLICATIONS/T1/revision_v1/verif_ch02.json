@@ -1,0 +1,55 @@
+[
+ {
+  "accepte": true,
+  "raison": "Remplacement ciblé du mot anglais « placeholder » par « simple emplacement syntaxique » : la retouche corrige un anglicisme au profit d'un français conforme au registre du livre, sans modifier le sens, la voix, la structure ni la numérotation du chapitre. Aucune référence n'est ajoutée, aucune formule n'est touchée, et la phrase reste cohérent avec la suite du passage (indifférence aux noms de variables liées, alpha-équivalence).",
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est acceptable : elle supprime le terme anglais 'shadowing' tout en conservant le terme français 'masquage', ce qui respecte la consigne d'écrire en français sans introduire de marque ou d'outil externe. La définition reste exacte et cohérente avec le contexte syntaxique du lambda-calcul. Aucune référence n'est inventée, la voix est préservée, et la modification est purement stylistique sans impact sur la rigueur mathématique.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une faute de frappe évidente ('along' au lieu de 'le long desquels') sans altérer le sens, la voix ou la structure du chapitre. Elle respecte toutes les règles énoncées.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte, cohérente avec les définitions inductives qui suivent (où |x|=1 confirme que les variables sont comptées comme nœuds), et respecte la voix du livre. Elle précise utilement la nature des nœuds sans bouleverser le texte ni introduire d'élément interdit.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche corrige une erreur factuelle de la version originale. En comptant les nœuds de l'arbre syntaxique non typé du terme Ω = (λx.x x)(λx.x x) (2 applications + 2 abstractions + 5 occurrences de variables), on obtient bien une taille structurelle de 9 et non 7. La profondeur maximale de nidification (3) est correcte. La modification respecte la voix, le contexte et les notations du livre sans introduire de référence ni bouleverser le chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte mathématiquement (la borne supérieure 2n ⌈log₂(2n)⌉ + O(n) est correcte et cohérente avec le compteur borné par 2n mentionné dans la preuve), respecte la voix didactique du livre, ne bouleverse pas la structure du chapitre, n'introduit aucune référence interdite et précise utilement le raisonnement sans contredire le reste de l'ouvrage.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une erreur logique majeure dans la preuve d'injectivité : elle affirme que « l'égalité des traductions se réduit [...] à $M =_\\alpha N$ par hypothèse d'induction », ce qui est circulaire car c'est précisément l'implication (mêmes indices ⇒ alpha-équivalence) que l'on cherche à prouver. De plus, le texte original traite conjointement injectivité et surjectivité en un paragraphe compact ; la retouche, beaucoup plus longue et technique, bouleverse l'équilibre du chapitre et la voix didactique du livre. Enfin, la formulation « variable libre distincte » pour les indices libres est ambiguë dans le cadre des termes clos ou contextuels déjà définis.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche est exacte, cohérente avec le théorème énoncé (complexité O(n×m)) et la voix du livre. Elle précise rigoureusement le mécanisme de coût sans introduire de nouvelle référence ni bouleverser la structure. Les notations LaTeX sont correctes et compatibles avec le contexte immédiat.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une incohérence d'unités avec le contexte immédiat : le texte original et la suite du paragraphe parlent explicitement de « taille en octets » et de « complexité super-linéaire de sa sérialisation textuelle », alors que la proposition remplace cette mesure par une « taille en bits ». Bien que l'ordre de grandeur O(n log n) soit correct et que les bornes soient mathématiquement valides, ce changement d'unité brise la cohérence locale sans apport pédagogique justifié. De plus, la formulation alourdit inutilement un passage destiné à donner une intuition asymptotique dans des pistes d'exercice.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

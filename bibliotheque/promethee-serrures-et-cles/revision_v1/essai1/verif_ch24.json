@@ -1,0 +1,32 @@
+[
+ {
+  "accepte": true,
+  "raison": "La retouche est factuellement exacte (Shor réduit bien le logarithme discret et la factorisation à un problème polynomial, invalidant ECDSA et les courbes elliptiques classiques), cohérente avec le contexte de migration post-quantique du chapitre, respecte la voix didactique et prudente de l'ouvrage, n'introduit aucune référence inventée ni marque, et ne bouleverse pas la structure. Aucune correction nécessaire.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "Les valeurs numériques proposées pour ML-DSA et SLH-DSA sont inexactes par rapport aux standards FIPS 203/204/205. Pour ML-DSA (FIPS 204), la signature maximale est de 4 627 octets mais la clé privée maximale est de 4 896 octets uniquement pour le niveau 5 ; cependant, les plages indiquées mélangent les niveaux sans cohérence stricte avec les spécifications (ex: ML-DSA-44 pk=1312, sk=2560, sig=2420 ; ML-DSA-65 pk=1952, sk=4032, sig=3309 ; ML-DSA-87 pk=2592, sk=4896, sig=4627). La plage '2 560–4 896' est correcte en bornes mais imprécise. Plus grave, pour SLH-DSA (FIPS 205), la taille des signatures varie de ~7 856 (SLH-DSA-SHA2-128s) à ~49 856 (SLH-DSA-SHA2-256f), mais les clés publiques sont fixes à 32 ou 64 octets selon le niveau de sécurité (128/192/256 bits), ce qui est correct, mais la formulation 'Capsule ou signature' pour SLH-DSA est impropre : SLH-DSA est un schéma de signature pur, il ne produit jamais de 'capsule' (terme réservé au KEM). De plus, l'insertion d'un tableau Markdown brut dans un chapitre rédigé en prose littéraire brise la voix du livre et le format éditorial établi. Le jury demande un 'court tableau comparatif', mais celui-ci doit s'intégrer stylistiquement ou être introduit avec une transition respectant le registre. Enfin, la mention 'comparable aux primitives classiques, souvent plus rapide' pour ML-KEM est discutable : bien que ML-KEM soit efficace, dire qu'il est 'souvent plus rapide' que ECDH ou RSA-2048 dépend fortement de l'implémentation et de la plateforme ; cette affirmation qualitative non sourcée risque d'être trompeuse.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche proposée contredit le contexte immédiat et la voix du livre. Le texte original précise explicitement que HQC a été sélectionné en 2025 et que sa normalisation est 'encore en cours au moment où j'écris ces lignes'. La retouche fige une datation ('en 2024 pour le premier et en 2025 pour le second') qui entre en conflit avec la narration temporelle fluide du chapitre et risque de devenir obsolète ou incohérente si le chapitre est lu après 2025. De plus, cette insertion crée une redondance lourde avec le paragraphe précédent qui détaille déjà ces statuts. Enfin, le style télégraphique de la retouche ('En résumé des étiquettes...') rompt avec le registre littéraire et pédagogique du reste du chapitre.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": false,
+  "raison": "La retouche introduit une redondance inutile et une incohérence de forme. Le texte précédent énumère déjà explicitement les éléments du tiroir « établi » (ML-KEM, ML-DSA, SLH-DSA) et du tiroir « spéculatif » (reprises d'isogénies). Ajouter un tableau qui répète ces mêmes informations alourdit le chapitre sans apport nouveau, ce qui contrevient à la règle de ne pas bouleverser le livre par des ajouts superflus. De plus, l'intitulé « étiquettes déjà posées dans l'ouvrage » suggère un référencement interne implicite qui n'est pas justifié ici, et le mélange de statuts (« standardisé » vs « spéculatif ») dans un même tableau de synthèse temporelle brouille la taxonomie en trois axes définie juste avant. Enfin, la date « 2022 » pour les reprises d'isogénies est ambiguë (elle peut renvoyer à la cryptanalyse de SIKE plutôt qu'à l'émergence des reprises elles-mêmes), risquant de créer une confusion factuelle.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ },
+ {
+  "accepte": true,
+  "raison": "La retouche respecte toutes les règles : elle insère uniquement des références explicitement nommées par le jury (FIPS 203, 204, 205 de 2024) avec leurs titres exacts, sans inventer de source. Le format 'Note de fin de section' est cohérent avec la voix didactique et prudente du livre, et l'insertion après la phrase sur l'état des connaissances ne bouleverse ni le plan ni le flux du chapitre. Aucun marque, outil IA ou artiste réel n'est cité. La retouche est ciblée et pertinente pour ancrer les standards post-quantiques évoqués dans le tiroir 'établi'.",
+  "texte_corrige": null,
+  "modele": "qwen-3.7-max"
+ }
+]

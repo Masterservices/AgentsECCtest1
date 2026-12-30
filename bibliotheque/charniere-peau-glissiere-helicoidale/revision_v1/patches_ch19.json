@@ -1,0 +1,39 @@
+{
+ "retouches": [
+  {
+   "id": "R1-02",
+   "type": "remplacer",
+   "ancre": "Sur un cercle de rayon $r$, un angle $\\theta$ **en radians** découpe un arc de longueur exacte $r\\theta$. C'est la définition même du radian, et c'est pourquoi je n'écris jamais une équation de patronage avec des degrés : les degrés servent à lire un rapporteur, pas à calculer une coupe.",
+   "texte": "Sur un cercle de rayon $r$, un angle $\\theta$ **en radians**, pris positif dans le sens de l'enroulement, découpe un arc de longueur exacte $r\\theta$ : le produit a la dimension d'une longueur, et l'arc tend vers zéro avec $\\theta$. C'est la définition même du radian, et c'est pourquoi je n'écris jamais une équation de patronage avec des degrés : les degrés servent à lire un rapporteur, pas à calculer une coupe.",
+   "justification": "$r$ est une longueur et $\\theta$ est sans dimension : $r\\theta$ est homogène à une longueur. Pour $\\theta \\ge 0$, l'arc croît avec l'angle et $\\Delta L \\to 0$ quand $\\theta \\to 0$ ; le signe de l'arc orienté suit celui de $\\theta$."
+  },
+  {
+   "id": "R1-02",
+   "type": "remplacer",
+   "ancre": "Mais attention à ce que $\\Delta L \\approx r\\theta$ désigne. Sur le cylindre, $r\\theta$ est la longueur de l'arc **circonférentiel**, pas celle de l'arc d'hélice. L'hélice avance aussi axialement ; sa longueur vraie vaut",
+   "texte": "Mais attention à ce que $\\Delta L \\approx r\\theta$ désigne : dans cette section, $\\Delta L$ est l'accroissement d'arc pour $\\theta \\ge 0$, nul à $\\theta=0$, et $r\\theta$ mesure l'arc **circonférentiel**, pas l'arc d'hélice. L'hélice avance aussi axialement ; sa longueur vraie vaut",
+   "justification": "La notation $\\Delta L$ est explicitement réservée à l'accroissement d'arc dans cette section, ce qui évite de la confondre avec l'allongement de bande traité plus loin. L'approximation reste celle de l'arc circonférentiel, avec erreur relative $1/\\cos\\alpha - 1 \\approx \\alpha^2/2$."
+  },
+  {
+   "id": "R1-02",
+   "type": "remplacer",
+   "ancre": "L'allongement relatif se note\n\n$$\\varepsilon = \\frac{\\Delta L}{L_0} = \\frac{L - L_0}{L_0},$$\n\noù $L_0$ est la longueur au repos, mesurée à plat, sans tension, sur la fibre neutre, et $L$ la longueur exigée en service.",
+   "texte": "L'allongement relatif se note, pour $L_0 > 0$,\n\n$$\\varepsilon = \\frac{\\Delta L}{L_0} = \\frac{L - L_0}{L_0},$$\n\noù $L_0$ est la longueur au repos, mesurée à plat, sans tension, sur la fibre neutre, et $L$ la longueur exigée en service. Le signe de $\\varepsilon$ est celui de $\\Delta L$ : positif en allongement, négatif en raccourcissement ; et $\\varepsilon \\to 0$ lorsque $L \\to L_0$.",
+   "justification": "Le dénominateur est strictement positif et l'expression est homogène, longueur divisée par longueur. Elle s'annule bien quand $L=L_0$, et son signe est celui de $\\Delta L$."
+  },
+  {
+   "id": "R1-02",
+   "type": "remplacer",
+   "ancre": "Pour un recouvrement $o$ (chapitre 9), on prend $w = p\\cos\\alpha + o$ ; pour un jeu $j$ destiné à laisser respirer un pli, $w = p\\cos\\alpha - j$.",
+   "texte": "Pour un recouvrement $o$ (chapitre 9), on prend $w = p\\cos\\alpha + o$ ; pour un jeu $j$ destiné à laisser respirer un pli, $w = p\\cos\\alpha - j$. Ces relations de recouvrement et de jeu sont des relations géométriques d'exemple, valables à pas et angle fixés : ce ne sont pas des lois physiques, et elles ne préjugent ni de la tenue du tissu ni du frottement.",
+   "justification": "Nuance demandée pour les relations de recouvrement du chapitre 9 : elles restent des constructions géométriques d'exemple, sans statut de loi physique. Les signes sont cohérents : $o>0$ élargit la bande, $j>0$ la rétrécit, sous réserve d'une largeur positive."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-02",
+   "raison": "La formule $\\varepsilon_c = \\delta/t_0$ n'apparaît pas dans le chapitre 19, pas plus que la « fenêtre de sécurité » ; je ne les introduis pas, afin de rester dans des retouches ciblées. Aucune formule de cisaillement n'y figure, donc il n'y a rien à vérifier ou à supprimer de ce côté."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

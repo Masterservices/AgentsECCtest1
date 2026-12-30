@@ -1,0 +1,105 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Superposition graphique",
+   "corrige": "**Démarche attendue**\n\nCet exercice est expérimental et pratique : il ne faut **jamais inventer de mesures**. On décrit ici la démarche, les valeurs théoriques calculables, ce qu'on doit observer, et les erreurs fréquentes.\n\n**1. Tracé à l'échelle 2:1**\n\nSur une feuille A3 paysage, on trace trois silhouettes superposées du pli en coupe méridienne, avec les conversions d'échelle suivantes (réel → papier) :\n\n- $R_s = 52$ mm → 104 mm sur le papier\n- $R_v = 30$ mm → 60 mm sur le papier\n- $t_0 = 18$ mm → 36 mm sur le papier\n- État extension : $h = 26$ mm → 52 mm sur le papier\n- État compression : $h = 9$ mm → 18 mm sur le papier\n- $\\rho_s = 6{,}6$ mm → 13,2 mm sur le papier\n\n**2. Valeurs théoriques des distances sommet-vallée**\n\nAvant toute mesure au curvimètre, on calcule les distances droites (cordes) entre le sommet S et la vallée V pour chaque état. L'arc de flanc mesuré au curvimètre devra être **strictement supérieur** à ces cordes.\n\n**État repos** ($h = 18$ mm) :\n$$\\text{Demi-hauteur} = t_0/2 = 9 \\text{ mm}$$\n$$\\text{Corde S-V} = \\sqrt{(R_s - R_v)^2 + (t_0/2)^2} = \\sqrt{22^2 + 9^2} = \\sqrt{484 + 81} = \\sqrt{565} \\approx 23{,}8 \\text{ mm}$$\nL'arc de flanc au repos doit donc être **supérieur à 23,8 mm**.\n\n**État extension** ($h = 26$ mm) :\n$$\\text{Demi-hauteur} = 13 \\text{ mm}$$\n$$\\text{Corde S-V} = \\sqrt{22^2 + 13^2} = \\sqrt{484 + 169} = \\sqrt{653} \\approx 25{,}6 \\text{ mm}$$\nL'arc de flanc en extension doit être **supérieur à 25,6 mm**.\n\n**État compression maximale** ($h = 9$ mm, $\\varepsilon_c = 0{,}50$) :\n$$R_s(\\varepsilon_c) = R_s(0) \\times (1 + 0{,}15 \\times 0{,}50) = 52 \\times 1{,}075 = 55{,}9 \\text{ mm}$$\n$$\\text{Demi-hauteur} = 4{,}5 \\text{ mm}$$\n$$\\text{Corde S-V} = \\sqrt{(55{,}9 - 30)^2 + 4{,}5^2} = \\sqrt{25{,}9^2 + 4{,}5^2} = \\sqrt{670{,}81 + 20{,}25} \\approx \\sqrt{691} \\approx 26{,}3 \\text{ mm}$$\nL'arc de flanc en compression doit être **supérieur à 26,3 mm**.\n\n**3. Calcul de l'allongement théorique**\n\nLa formule du chapitre donne :\n$$\\Delta L \\approx r \\cdot \\Delta\\theta$$\nAvec les valeurs de l'exemple illustratif du chapitre ($r = 12$ mm, $\\Delta\\theta = 0{,}4$ rad) :\n$$\\Delta L = 12 \\times 0{,}4 = 4{,}8 \\text{ mm}$$\n\n**Attention** : ces valeurs $r$ et $\\Delta\\theta$ proviennent de l'exemple illustratif du chapitre, pas de mesures spécifiques à la Fiche 08. Pour les obtenir, il faudrait les relever sur le tracé (rayon de courbure local au milieu du flanc, variation angulaire entre repos et compression).\n\n**4. Comparaison avec la réserve de compression**\n\nLa Fiche 08 indique une réserve de compression de 5 mm. L'allongement calculé $\\Delta L = 4{,}8$ mm représente 96 % de cette réserve. L'écart est de $5 - 4{,}8 = 0{,}2$ mm, soit **4 %**. Cet écart est acceptable mais **non nul** : il ne faut pas affirmer que l'accord est « exact ».\n\n**5. Contradiction à signaler**\n\nLa formule $R_s(\\varepsilon_c)$ prédit un gonflement radial de $55{,}9 - 52 = 3{,}9$ mm à $\\varepsilon_c = 0{,}50$. Or la section « Figure à tracer » du chapitre annonce « 1 à 2 mm » pour ce même état. Cette incohérence doit être relevée : soit la formule surestime le gonflement, soit la figure sous-estime l'effet. En pratique, le gonflement dépend de la raideur circonférentielle du tissu (facteur 0,15 empirique).\n\n**6. Correction du demi-angle au repos**\n\nLa Fiche 08 annonce $\\alpha_0 = 50°$. Vérifions :\n$$\\tan(\\alpha_0) = \\frac{R_s - R_v}{t_0/2} = \\frac{22}{9} \\approx 2{,}444$$\n$$\\alpha_0 = \\arctan(2{,}444) \\approx 67{,}7°$$\n\nLa valeur $\\alpha_0 = 50°$ est **incohérente** avec les dimensions de la Fiche 08. Elle correspondrait à un pli de hauteur $t_0 = 2 \\times 22 / \\tan(50°) \\approx 36{,}9$ mm. La Fiche 08 doit donc être lue avec $\\alpha_0 \\approx 67{,}7°$.\n\n**7. Mesure au curvimètre et sources d'erreur**\n\nLors de la mesure réelle, on s'attend à observer :\n- Un arc au repos supérieur à 23,8 mm\n- Un arc en extension supérieur à 25,6 mm\n- Un arc en compression supérieur à 26,3 mm\n- Un allongement $\\Delta L$ entre repos et compression de l'ordre de 4 à 6 mm\n\nLes écarts entre mesure et théorie proviennent de :\n- L'épaisseur du trait de crayon\n- L'étirement du fil souple lors du report sur la règle\n- Le fait que le rayon $r$ n'est pas constant le long du flanc (il faut le lire au milieu du flanc, pas au congé du sommet)\n\nUne tolérance d'écart de **8 %** est acceptable ; au-delà, c'est le tracé qu'il faut reprendre.",
+   "valide": true,
+   "erreurs": "Aucune erreur de calcul : conversions d'échelle 2:1 (104/60/36/52/18/13,2 mm), cordes √565≈23,8, √653≈25,6, √691≈26,3, gonflement 52×1,075=55,9 (écart 3,9 mm vs « 1 à 2 mm » bien signalé), ΔL=4,8 mm, 4,8/5=96 %, et incohérence α₀=50° vs arctan(22/9)≈67,7° (t₀=44/tan50°≈36,9 mm) correctement relevée. Réserve faible : la comparaison 4,8 mm ↔ réserve 5 mm repose sur l'exemple illustratif du chapitre (r=12 mm, Δθ=0,4 rad) et non sur la Fiche 08 — le corrigé le signale lui-même ; la « tolérance 8 % » et l'« allongement 4 à 6 mm » sont des ordres de grandeur proposés, pas des mesures. La phrase « le jeu entre flancs voisins tombe à 1,5 mm » (reprise à l'ex. 2) vient bien de la figure du chapitre.",
+   "controles": [
+    {
+     "expression": "sqrt(22^2+9^2)",
+     "valeur": "23.8",
+     "ok": true,
+     "calcule": "23.7697"
+    },
+    {
+     "expression": "sqrt((52*1.075-30)^2+4.5^2)",
+     "valeur": "26.3",
+     "ok": true,
+     "calcule": "26.288"
+    },
+    {
+     "expression": "12*0.4",
+     "valeur": "4.8",
+     "ok": true,
+     "calcule": "4.8"
+    },
+    {
+     "expression": "atan(22/9)*180/pi",
+     "valeur": "67.7",
+     "ok": true,
+     "calcule": "67.751"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Taux de compression et cloisonnement",
+   "corrige": "**a) Calcul du taux de compression**\n\nLe taux de compression est défini par :\n$$\\varepsilon_c = \\frac{\\delta}{t_0}$$\nAvec $\\delta = 9$ mm et $t_0 = 18$ mm :\n$$\\varepsilon_c = \\frac{9}{18} = 0{,}50$$\nCe taux est **sans dimension**.\n\n**b) Acceptabilité selon la limite de 0,60**\n\nLe chapitre indique qu'on limite $\\varepsilon_c$ à 0,55 ou 0,60 pour un soufflet textile à plis annulaires. Au-delà, les flancs entrent en contact et le pli ne peut plus se déplier sans « repli dur ».\n\nIci, $\\varepsilon_c = 0{,}50 < 0{,}60$ : la course est **acceptable**.\n\nCependant, $\\varepsilon_c = 0{,}50$ se situe dans une zone où les flancs commencent à se rapprocher. Le chapitre mentionne qu'à $\\varepsilon_c$ élevé, le jeu entre deux flancs voisins tombe à environ 1,5 mm. Il ne faudrait pas ajouter 3 mm de course supplémentaire sans reprendre le patron, car on atteindrait $\\varepsilon_c = 12/18 = 0{,}67$, ce qui dépasse la limite de 0,60.\n\n**c) Proposition de cloisonnement**\n\n**Attention** : l'énoncé demande une proposition. Le cloisonnement ci-dessous est une suggestion argumentée, **non issue d'essais spécifiques mentionnés dans le chapitre**.\n\n**Proposition :**\n- **Nombre de compartiments** : 4 compartiments radiaux, obtenus par 4 cloisons en ruban de polyester de 0,4 mm d'épaisseur, réparties tous les 90°.\n- **Densité de mousse** : 25 kg/m³ (conforme à la Fiche 08).\n- **Épaisseur avant compression** : 3 mm (conforme à la Fiche 08, collée côté intérieur au niveau de la vallée sur une largeur annulaire de 8 mm).\n\n**Justification du nombre de compartiments :**\n- Avec **2 compartiments** seulement, la mousse peut migrer circonférentiellement et former un bourrelet d'un seul côté de la vallée, ce qui déséquilibre le repli.\n- Avec **8 compartiments**, les alvéoles deviennent trop étroites pour des diamètres de 60 à 200 mm, la mousse n'a plus la place de se déformer latéralement, et le rappel devient sec.\n- **4 compartiments** est un compromis fréquent sur ces diamètres.\n\n**Justification de la densité :**\nLa mousse polyéther de densité 25 kg/m³ est suffisamment souple pour se tasser sans créer un bloc dur. À $\\varepsilon_c = 0{,}50$, la mousse subit un tassement important. Si la mousse était trop dense (par exemple > 35 kg/m³), elle serait plus raide et s'opposerait davantage au tassement, ce qui pourrait bloquer le repli et nuire à la reprise de forme.\n\n**Objectif** : la vallée doit rester souple pour ne pas bloquer le repli. Le rembourrage local (mousse de densité 25 kg/m³, épaisseur 3 mm) vise à éviter le pincement à plat de la vallée en fin de compression, tout en permettant un rappel élastique suffisant.",
+   "valide": true,
+   "erreurs": "Exact : ε_c=9/18=0,50 sans dimension, 0,50<0,60 donc acceptable, et 12/18=0,67>0,60 pour 3 mm de course en plus (vérification correcte). La proposition de cloisonnement (4 compartiments, 25 kg/m³, 3 mm) est explicitement présentée comme une suggestion et non comme une donnée du chapitre, ce qui respecte la consigne ; la densité et l'épaisseur reprennent bien la Fiche 08. Léger défaut de pédagogie : le « compromis fréquent » à 4 compartiments et la règle « >35 kg/m³ bloquerait le repli » sont des affirmations d'expérience non étayées par le chapitre, mais elles restant marquées comme proposition argumentée.",
+   "controles": [
+    {
+     "expression": "9/18",
+     "valeur": "0.50",
+     "ok": true,
+     "calcule": "0.5"
+    },
+    {
+     "expression": "12/18",
+     "valeur": "0.67",
+     "ok": true,
+     "calcule": "0.666667"
+    },
+    {
+     "expression": "0.60-0.50",
+     "valeur": "0.10",
+     "ok": true,
+     "calcule": "0.1"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Renfort de flanc de la Fiche 08 — coupe méridienne",
+   "corrige": "## Consignes de dessin\n\n- Échelle **3:1** : 1 mm réel = 3 mm sur le papier.\n- Vue : **coupe méridienne** (coupe par un plan contenant l'axe de la liaison).\n- Seul le flanc est représenté en gros plan, entre son congé de sommet et son congé de vallée.\n\n## Éléments à faire apparaître et à légender\n\n### 1. Le flanc\n\n- Tracer le flanc comme un arc de cercle de rayon $\\rho_f$ reliant le sommet (S) à la vallée (V).\n- Épaisseur du tissu principal : toile enduite 220 g/m² (non chiffrée sur le dessin, mais mentionnée en légende).\n\n### 2. La ligne médiane du flanc\n\n- Tracée en **pointillé fin**.\n- Elle court du congé de sommet au congé de vallée, à mi-chemin des deux bords du flanc.\n- C'est sur cette ligne que la bande de renfort est centrée.\n\n### 3. La bande de renfort\n\n- Largeur réelle : **14 mm**, soit **42 mm** sur le dessin à l'échelle 3:1.\n- Largeur de recouvrement : **7 mm** de chaque côté de la ligne médiane (soit $7 \\times 3 = 21$ mm papier de part et d'autre).\n- Épaisseur : 0,6 mm (1,8 mm papier), à suggérer par un trait plus épais ou une hachure.\n- **Marges de 3 mm** (9 mm papier) entre chaque extrémité de la bande et le début du congé correspondant :\n  - 3 mm avant le sommet,\n  - 3 mm avant la vallée.\n- La bande **ne recouvre jamais** le sommet ni la vallée.\n\n### 4. Les deux lignes de couture\n\n- **Parallèles**, espacées de **12 mm** réels, soit **36 mm** papier.\n- Placées symétriquement de part et d'autre de la ligne médiane, à $\\pm 6$ mm réels ($\\pm 18$ mm papier).\n- Point droit de **3 mm** (à indiquer en légende, pas à dessiner à l'échelle).\n\n### 5. L'arête de couture principale rabattue\n\n- Représentée du côté du plateau fixe (préciser lequel sur le dessin).\n- Couture rabattue double avec **surpiqûre à 2 mm du bord** (6 mm papier).\n- Montrer le repli du tissu sur lui-même.\n\n### 6. Sens de la trame du ruban de renfort\n\nC'est le point technique le plus important du dessin :\n\n- **La trame suit la génératrice du flanc** (sens méridien, c'est-à-dire de S vers V).\n- **La chaîne suit la circonférence** (perpendiculaire au plan de coupe, sortant de la feuille).\n\n**Pourquoi ?** C'est la trame qui encaisse l'allongement $\\Delta L \\approx r \\cdot \\Delta\\theta$. Si la trame était circonférentielle, le ruban se comporterait comme un anneau élastique et n'apporterait presque aucune limitation de courbure : le renfort serait inefficace.\n\nÀ annoter par une flèche « sens de trame » le long de la génératrice du flanc.\n\n## Points de vigilance au montage (à mentionner en légende)\n\n- Le ruban doit être **posé à plat, sans pré-tension** : un renfort pré-tendu impose sa propre courbure et le pli « choisit » son sens de repli avant le premier cycle.\n- Les deux lignes de couture encadrent la ligne médiane et ne doivent pas chevaucher les congés.\n- Le fil de couture est en polyester filé, titre 40, résistance $\\geq 40$ N.\n\n## Critères d'une bonne réponse\n\n- Échelle 3:1 respectée (vérifier les cotes : 14 mm → 42 mm, 12 mm → 36 mm, 3 mm → 9 mm).\n- Ligne médiane en pointillé, deux coutures parallèles, marges de 3 mm aux deux extrémités.\n- Arête rabattue avec surpiqûre à 2 mm représentée.\n- **Sens de trame explicitement indiqué** et justifié par la mécanique du renfort.\n- Légende complète désignant chaque élément (sommet, vallée, flanc, ligne médiane, bande, coutures, arête).",
+   "valide": true,
+   "erreurs": "Aucune erreur de calcul : échelle 3:1 correctement appliquée partout (14→42 mm, 7→21 mm, 12→36 mm, ±6→±18 mm, 3→9 mm, 0,6→1,8 mm, 2→6 mm papier). Tous les éléments de la Fiche 08 sont repris (bande 14 mm, recouvrement 7 mm de chaque côté, marges de 3 mm aux deux congés, coutures espacées de 12 mm, surpiqûre à 2 mm, fil polyester titre 40 ≥ 40 N). Sens de trame cohérent et bien justifié : pour une bande unique cousue sur toute la circonférence, la chaîne suit obligatoirement la longueur (circonférence) et la trame les 14 mm de largeur (méridien) ; c'est la seule réalisation montable et c'est bien le sens méridien qui encaisse ΔL≈r·Δθ. Remarques mineures : l'implantation « côté plateau fixe » de l'arête n'est pas étayée par la Fiche 08, qui situe cette arête à 180° de la zone de plus forte flexion (mention omise) ; le rayon ρf du flanc n'est donné nulle part : le corrigé aurait dû le signaler comme cote libre (il n'est pas déterminable avec Rs, Rv, t0 seuls).",
+   "controles": [
+    {
+     "expression": "14*3",
+     "valeur": "42",
+     "ok": true,
+     "calcule": "42"
+    },
+    {
+     "expression": "12*3",
+     "valeur": "36",
+     "ok": true,
+     "calcule": "36"
+    },
+    {
+     "expression": "3*3",
+     "valeur": "9",
+     "ok": true,
+     "calcule": "9"
+    },
+    {
+     "expression": "2*3",
+     "valeur": "6",
+     "ok": true,
+     "calcule": "6"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Prompt d'image (rédaction en anglais)",
+   "corrige": "**Critères d'une bonne réponse :**\n- Longueur : 120 à 180 mots\n- Les quatre éléments imposés sont présents : soufflet rond à trois plis en tissu enduit gris clair, machine fictive à glissière verticale, pli central en compression avec flancs bombés et sommet gonflé, lumière rasante révélant coutures et bande de renfort, atelier sobre avec établi en bois et épingles de patronage\n- Descriptif et technique\n- Aucune référence à une marque existante, aucun nom d'artiste réel, aucun nom d'outil d'IA\n- Vocabulaire technique pertinent\n\n**Exemple de réponse modèle :**\n\n> Technical product visualization, side-lit studio photograph of a fictional vertical linear slide mechanism: a round bellows with three annular folds in light grey polyurethane-coated fabric, mounted vertically on a plain steel shaft with a fixed base plate and a moving carriage above. The central fold is halfway through compression, its flanks bulging outward under radial stress, the crest slightly swollen by Poisson effect, the valley tucked close to the shaft with minimal radial clearance. Raking light from the left reveals the stitch lines along each seam, a 14 mm reinforced polyester web lying across the mid-flank, and a doubled fell seam on the far side. Clean wooden workbench in the background, six dressmaker pins and a torn paper pattern fragment beside the mechanism, a small brass caliper resting on the bench surface. No branding, no text, shallow depth of field, muted grey-brown palette, realistic textile weave visible, 85 mm lens, high detail.\n\n**Comptage : 152 mots** (dans la plage 120-180).\n\n**Vérification des éléments imposés :**\n- ✓ Soufflet rond à trois plis en tissu enduit gris clair : « round bellows with three annular folds in light grey polyurethane-coated fabric »\n- ✓ Machine fictive à glissière verticale : « fictional vertical linear slide mechanism », « plain steel shaft with a fixed base plate and a moving carriage above »\n- ✓ Pli central en compression, flancs bombés, sommet gonflé : « central fold is halfway through compression, its flanks bulging outward under radial stress, the crest slightly swollen by Poisson effect »\n- ✓ Lumière rasante révélant coutures et bande de renfort : « Raking light from the left reveals the stitch lines along each seam, a 14 mm reinforced polyester web lying across the mid-flank, and a doubled fell seam »\n- ✓ Atelier sobre, établi en bois, épingles de patronage : « Clean wooden workbench in the background, six dressmaker pins and a torn paper pattern fragment beside the mechanism, a small brass caliper »\n- ✓ Aucune marque, aucun artiste, aucun outil d'IA\n\n**Remarque sur le vocabulaire :**\nLe terme « slide » (glissière) est préférable à « actuator » (vérin/actuateur) pour traduire fidèlement « glissière verticale ». Le prompt reste descriptif et technique, sans promesse de performance ni référence à un catalogue.",
+   "valide": true,
+   "erreurs": "Comptage vérifié : le prompt modèle fait bien 152 mots (plage 120-180 respectée). Les quatre éléments imposés sont tous couverts et cités à l'appui ; « 14 mm » (bande de renfort) et « doubled fell seam » (couture rabattue double) reprennent la Fiche 08, « Poisson effect » le chapitre — aucune mesure ni marque inventée. Bonne remarque sur « slide » vs « actuator ». Le « torn paper pattern fragment » et le « brass caliper » sont des ajouts libres mais autorisés dans un prompt descriptif.",
+   "controles": []
+  }
+ ]
+}

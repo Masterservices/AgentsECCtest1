@@ -1,0 +1,279 @@
+{
+ "decisions": [
+  {
+   "id": "R1-VF-1",
+   "decision": "appliquer",
+   "chapitres": [
+    16,
+    8
+   ],
+   "consigne": "Vérifier et corriger les imprécisions factuelles suivantes : (a) au chapitre 16, s'assurer que le terme « exposants discrets » est systématiquement glosé comme désignant l'opération d'exponentiation dans un groupe fini et que le problème inverse est bien nommé « logarithme discret » ; ne pas modifier le titre du chapitre, qui est un choix pédagogique ; (b) au chapitre 8, vérifier que les descriptions d'Argon2 et de bcrypt (fonction de hachage de mot de passe à coût mémoire ou calcul, pas « chiffrement ») sont exactes ; (c) corriger toute mention erronée du principe de Kerckhoffs (c'est un principe, non une « loi ») et toute description inexacte de MD2 (fonction d'empreinte abandonnée, 128 bits de sortie). Aucune référence nouvelle n'est ajoutée.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1-VF-2",
+   "decision": "appliquer",
+   "chapitres": [
+    9,
+    14
+   ],
+   "consigne": "Parcourir les renvois internes (« voir chapitre… », « comme établi à la section… ») des deux ateliers et corriger les numéros de chapitres ou de sections erronés. Vérifier que chaque renvoi pointe vers une section existante du plan. Corriger au passage les accords grammaticaux résiduels (participes, genres) dans ces mêmes passages.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1-VF-3",
+   "decision": "appliquer",
+   "chapitres": [
+    24,
+    10
+   ],
+   "consigne": "Au chapitre 24, ajouter en note de fin de section les références suivantes, explicitement nommées par le jury : FIPS 203 (2024, Module-Lattice-Based Key-Encapsulation Mechanism), FIPS 204 (2024, Module-Lattice-Based Digital Signature Standard), FIPS 205 (2024, Stateless Hash-Based Digital Signature Standard). Au chapitre 10, mentionner FIPS 202 (2015, SHA-3 Standard) lors de l'évocation de la famille SHA-3. Au chapitre 8, si le contexte s'y prête, citer RFC 9106 (2022, Argon2). Au chapitre 16, ajouter entre parenthèses les années des travaux de Diffie et Hellman (1976) et de Rivest, Shamir et Adleman (1978) lorsque le récit historique les évoque. N'ajouter AUCUNE autre référence ; ne pas citer Merkle-Damgård, Keccak ni Wang/Stevens sous forme bibliographique (pas d'année explicite fournie par le jury).",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1-C-1",
+   "decision": "appliquer",
+   "chapitres": [
+    2,
+    13
+   ],
+   "consigne": "Corriger les coquilles signalées : « consistant » → « consiste » (ou « consistante » selon l'accord) ; « structuralle » → « structurale » ; « de agilité » / « leçon de agilité » → « d'agilité » / « leçon d'agilité » ; « un suite » → « une suite » ; « Le atelier qui suit suit » → « L'atelier qui suit ». Effectuer une relecture complète de ces deux chapitres pour repérer les accords fautifs et les répétitions de même nature.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1-C-2",
+   "decision": "appliquer",
+   "chapitres": [
+    2,
+    16
+   ],
+   "consigne": "Dans les sections « Groupes finis et lois de composition » (ch. 2) et « Puissances, ordres et générateurs » (ch. 16), ajouter après chaque définition formelle une phrase de reformulation en langage courant (ex. : « Autrement dit, on tourne en rond dans un ensemble fini… »). Ne pas supprimer les formules ni modifier la notation existante ($g^x$, $\\mathbb{Z}/n\\mathbb{Z}$, etc.). L'objectif est de donner une prise intuitive sans réduire la rigueur.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1-C-3",
+   "decision": "appliquer",
+   "chapitres": [
+    1,
+    5
+   ],
+   "consigne": "Ouvrir chacun de ces deux chapitres par une ou deux phrases ancrées dans une situation matérielle concrète (une porte, une enveloppe cachetée, un registre à cadenas) avant d'entrer dans le concept. En fin de chapitre, ajouter une unique phrase reliant la notion à un geste quotidien (vérifier une étiquette, fermer à double tour). Ne nommer aucune marque, aucun outil réel. Conserver la voix existante.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1-P-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-VF-3 : actualiser les références normatives post-quantiques. La consigne est portée par R1-VF-3.",
+   "doublon_de": "R1-VF-3"
+  },
+  {
+   "id": "R1-P-2",
+   "decision": "appliquer",
+   "chapitres": [
+    9,
+    20
+   ],
+   "consigne": "Ajouter en fin de chaque atelier (sections « Ce que l'atelier démontre… ») deux à trois questions de vérification que le lecteur peut traiter mentalement ou sur papier, par exemple : « Que se passe-t-il si le nonce est réutilisé ici ? », « Quelle étiquette de contexte manque ? », « Un tiers peut-il rejouer ce message ? ». Ne pas introduire de code exécutable, d'outil ni de marque. Maintenir le ton de l'atelier fictif.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R1-P-3",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Un glossaire ou des encadrés de synthèse systématiques constituent un nouvel élément paratextuel récurrent qui modifie la structure éditoriale de l'ouvrage. Cela dépasse la retouche locale et relève d'une révision structurelle (v2).",
+   "doublon_de": null
+  },
+  {
+   "id": "R1-EGP-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-C-1 : correction des coquilles « consistant », « structuralle », « un suite d'octets », « leçon de agilité ».",
+   "doublon_de": "R1-C-1"
+  },
+  {
+   "id": "R1-EGP-2",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-C-2 : alléger ou encadrer les passages mathématiques denses.",
+   "doublon_de": "R1-C-2"
+  },
+  {
+   "id": "R1-EGP-3",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-C-3 : renforcer les ponts vers le quotidien du lecteur en fin de chapitre.",
+   "doublon_de": "R1-C-3"
+  },
+  {
+   "id": "R1-DC-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Combine deux demandes déjà portées : allègement des formalismes (R1-C-2) et ancres grand public (R1-C-3). Consignes portées par ces deux entrées.",
+   "doublon_de": "R1-C-2"
+  },
+  {
+   "id": "R1-DC-2",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-C-1 : relecture et correction des coquilles, accords et répétitions.",
+   "doublon_de": "R1-C-1"
+  },
+  {
+   "id": "R1-DC-3",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Préciser le positionnement face aux ouvrages existants exige une analyse de marché et une réécriture de l'avant-propos ou de la quatrième de couverture, ce qui touche à l'identité éditoriale du livre et dépasse la retouche locale.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-M-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-VF-3 : ajout de références primaires et de standards NIST. Diffie-Hellman (1976) et RSA (1978) sont couverts par la consigne de R1-VF-3. Merkle-Damgård est nommé sans année ni titre exact ; il ne sera pas ajouté en référence formelle. FIPS 180 et SP 800-186 sont intégrés à la consigne de R1-VF-3 si le contexte du chapitre 10 ou 17 s'y prête.",
+   "doublon_de": "R1-VF-3"
+  },
+  {
+   "id": "R16-M-2",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-C-1 : correction des coquilles « consistant », « structuralle », « un suite ».",
+   "doublon_de": "R1-C-1"
+  },
+  {
+   "id": "R16-M-3",
+   "decision": "appliquer",
+   "chapitres": [
+    4,
+    1
+   ],
+   "consigne": "Au chapitre 4, dans la section « Réductions : pourquoi une preuve ne prouve pas tout », ajouter un encadré d'une dizaine de lignes récapitulant : (i) les trois niveaux d'adversaire (passif, actif, adaptatif) déjà définis, (ii) la forme générale d'une réduction ($\\mathcal{A}$ contre le schéma $\\Rightarrow$ $\\mathcal{B}$ contre l'hypothèse), (iii) la limite : la réduction ne couvre que l'hypothèse énoncée. Au chapitre 1, dans la section sur les trois rôles, ajouter une phrase renvoyant à cet encadré. Ne pas modifier la numérotation ni le plan.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16-BU-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-VF-3 : ajout des références FIPS 203, 204, 205 pour la partie post-quantique.",
+   "doublon_de": "R1-VF-3"
+  },
+  {
+   "id": "R16-BU-2",
+   "decision": "appliquer",
+   "chapitres": [
+    17,
+    24
+   ],
+   "consigne": "Au chapitre 17, dans la section « Ce qui est largement déployé et ce qui reste en évaluation », ajouter deux à trois phrases précisant que les courbes elliptiques classiques ne résistent pas à un ordinateur quantique suffisamment grand (l'algorithme de Shor rend le logarithme discret polynomial) et que cela motive la migration décrite au chapitre 24. Au chapitre 24, rappeler brièvement cette vulnérabilité lors de l'inventaire des primitives à remplacer. Ne pas modifier les formules existantes. Ne citer aucune référence non nommée par le jury.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16-BU-3",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Un index des notations est un appendice structurel nouveau qui modifie l'organisation de l'ouvrage (ajout d'une section hors chapitres). La section « Notation employée dans l'ouvrage » du chapitre 2 remplit déjà ce rôle. Un index transversal relève d'une révision structurelle (v2).",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-Prof-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-VF-3 : intégrer des références aux standards (NIST, IETF) dans le corps du texte. L'ANSSI est mentionnée mais aucune publication précise n'est nommée (auteur + année + titre) ; elle ne sera pas citée formellement.",
+   "doublon_de": "R1-VF-3"
+  },
+  {
+   "id": "R16-Prof-2",
+   "decision": "reporter",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Ajouter une section entière sur les canaux auxiliaires et les implémentations en temps constant modifie le plan du livre (aucune section existante ne correspond). Le sujet est évoqué incidemment au chapitre 4 (« Hypothèses cachées : aléa, matériel, implémentation ») mais une section dédiée exigerait un nouveau chapitre ou une restructuration.",
+   "doublon_de": null
+  },
+  {
+   "id": "R16-Prof-3",
+   "decision": "appliquer",
+   "chapitres": [
+    24
+   ],
+   "consigne": "Dans la section « Migration : inventaire, agilité, coexistence, calendrier » du chapitre 24, ajouter un court tableau comparatif indiquant, pour ML-KEM, ML-DSA et SLH-DSA, les tailles de clés publiques, de clés privées et de signatures (ou capsules) en octets, ainsi que l'ordre de grandeur du coût de calcul par rapport aux primitives classiques. Indiquer clairement le statut « standardisé (2024) ». Ne pas inventer de chiffres : utiliser les valeurs des FIPS 203, 204, 205. Ne pas ajouter de référence non nommée.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16-Ep-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-VF-3 : renvois en texte à FIPS 202, RFC et normes NIST PQC (ML-KEM, ML-DSA). Consigne portée par R1-VF-3.",
+   "doublon_de": "R1-VF-3"
+  },
+  {
+   "id": "R16-Ep-2",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-C-1 : correction des fautes « consiste à », « idée structurelle », « leçon d'agilité », « une suite d'octets ».",
+   "doublon_de": "R1-C-1"
+  },
+  {
+   "id": "R16-Ep-3",
+   "decision": "appliquer",
+   "chapitres": [
+    13,
+    24
+   ],
+   "consigne": "Dans les tableaux comparatifs des chapitres 13 (« Familles d'empreintes et générations ») et 24 (« Ce qui est standardisé et ce qui reste en évaluation »), ajouter une colonne « Statut » utilisant uniquement les quatre étiquettes déjà posées dans l'ouvrage : standardisé, recommandé, attesté en pratique, spéculatif. Chaque ligne doit être datée (année de publication du standard ou de l'évaluation). Ne pas introduire de nouvelle terminologie. Ne pas citer de source non nommée par le jury.",
+   "raison": null,
+   "doublon_de": null
+  },
+  {
+   "id": "R16-PU-1",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-VF-3 : compléter la bibliographie avec références primaires et standards. Diffie-Hellman et RSA (avec années) sont couverts. Merkle-Damgård, Keccak, Argon2 et Wang/Stevens sont nommés sans couple (auteur + année) suffisant ; ils ne seront pas ajoutés en référence formelle mais peuvent être mentionnés en passant dans le récit sans citation bibliographique.",
+   "doublon_de": "R1-VF-3"
+  },
+  {
+   "id": "R16-PU-2",
+   "decision": "doublon",
+   "chapitres": [],
+   "consigne": null,
+   "raison": "Même demande que R1-C-1 : correction des coquilles « celle qui consistant », « structuralle », « leçon de agilité », « Le atelier qui suit suit ».",
+   "doublon_de": "R1-C-1"
+  },
+  {
+   "id": "R16-PU-3",
+   "decision": "appliquer",
+   "chapitres": [
+    23,
+    24
+   ],
+   "consigne": "Au chapitre 23, dans la section « Usages étudiés et limites pratiques », préciser pour chaque usage mentionné l'hypothèse de sécurité sous-jacente et le statut (évalué vs standardisé vs spéculatif), sans ajouter de référence non explicitement nommée par le jury. Au chapitre 24, vérifier que chaque primitive (ML-KEM, ML-DSA, SLH-DSA, schémas en évaluation) est étiquetée « standardisé » ou « en évaluation » avec l'année. Ne pas citer de travaux fondateurs non nommés explicitement (auteur + année) par le jury.",
+   "raison": null,
+   "doublon_de": null
+  }
+ ]
+}

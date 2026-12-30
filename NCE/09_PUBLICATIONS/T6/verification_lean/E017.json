@@ -1,0 +1,15 @@
+{
+ "id": "E017",
+ "chapitre": 11,
+ "nature": "Lemme",
+ "titre": "d'éclatement en cliques",
+ "enonce": "Soit $G$ un graphe de largeur de chemin $w$. Si l'on remplace chaque sommet de $G$ par une clique de taille $k$ (en reliant toutes les variables de la clique entre elles, et en reliant deux cliques si les sommets originaux étaient adjacents), le graphe résultant $G'$ admet une largeur de chemin $\\mathrm{pw}(G') \\le k(w+1) - 1$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:96:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (w + 1) * k\nin the target expression\n  #(Bag i) * k ≤ k * (w + 1)\n\ncase width\nV : Type u_1\ninst✝ : DecidableEq V\nG : UGraph V\nk w : ℕ\nhk : 0 < k\nm : ℕ\nBag : Fin m → Finset V\ncover : ∀ (v : V), ∃ i, v ∈ Bag i\nedge_cover : ∀ (u v : V), G.Adj u v → ∃ i, u ∈ Bag i ∧ v ∈ Bag i\ninterval : ∀ (v : V) (i j : Fin m), i ≤ j → v ∈ Bag i → v ∈ Bag j → ∀ (k : Fin m), i ≤ k → k ≤ j → v ∈ Bag k\nwidth_bound : ∀ (i : Fin m), #(Bag i) ≤ w + 1\nBag' : Fin m → Finset (V × Fin k) := fun i => Bag i ×ˢ univ\ni : Fin m\nhpos : 1 ≤ k * (w + 1)\nhle : #(Bag i) ≤ w + 1\nh1 : #(Bag i) * k ≤ (w + 1) * k\n⊢ #(Bag i) * k ≤ k * (w + 1)\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée par rapport à l'énoncé du livre. On suppose k > 0 (nécessaire pour que l'éclatement ait un sens, et explicitement requis pour la borne)."
+}

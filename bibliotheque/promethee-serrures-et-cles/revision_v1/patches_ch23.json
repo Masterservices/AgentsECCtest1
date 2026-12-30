@@ -1,0 +1,53 @@
+{
+ "retouches": [
+  {
+   "id": "R16-PU-3-1",
+   "type": "remplacer",
+   "ancre": "C'est un proche parent des protocoles du chapitre 21.",
+   "texte": "C'est un proche parent des protocoles du chapitre 21. L'hypothèse de sécurité sous-jacente repose sur la difficulté du logarithme discret ou la résistance aux préimages des fonctions de hachage, avec un statut aujourd'hui standardisé pour les primitives de base et évalué pour les protocoles de preuve de connaissance spécifiques.",
+   "justification": "Précision de l'hypothèse de sécurité et du statut (standardisé/évalué) pour l'authentification sans transmission de secret, conformément à la consigne R16-PU-3."
+  },
+  {
+   "id": "R16-PU-3-2",
+   "type": "remplacer",
+   "ancre": "C'est l'usage le plus proche de l'intuition du chapitre 19, avec une différence de taille : la chaîne de confiance ne vérifie plus une identité complète, mais une relation partielle.",
+   "texte": "C'est l'usage le plus proche de l'intuition du chapitre 19, avec une différence de taille : la chaîne de confiance ne vérifie plus une identité complète, mais une relation partielle. L'hypothèse sous-jacente mobilise la sécurité des schémas de signature avancés et la difficulté du logarithme discret ou des appariements ; le statut de ces constructions est principalement évalué, certaines faisant l'objet de travaux de standardisation en cours.",
+   "justification": "Précision de l'hypothèse et du statut pour les titres et attributs (R16-PU-3)."
+  },
+  {
+   "id": "R16-PU-3-3",
+   "type": "remplacer",
+   "ancre": "C'est une brique étudiée et utile : elle empêche qu'une valeur négative ou démesurée ne soit introduite sans que le résultat soit visible.",
+   "texte": "C'est une brique étudiée et utile, reposant sur l'hypothèse du logarithme discret et des engagements de Pedersen (statut standardisé pour les primitives, évalué pour les preuves de bornes compactes sans setup) : elle empêche qu'une valeur négative ou démesurée ne soit introduite sans que le résultat soit visible.",
+   "justification": "Précision de l'hypothèse et du statut pour les preuves de bornes sur des montants (R16-PU-3)."
+  },
+  {
+   "id": "R16-PU-3-4",
+   "type": "remplacer",
+   "ancre": "C'est séduisant quand le vérificateur est faible et le calcul long.",
+   "texte": "C'est séduisant quand le vérificateur est faible et le calcul long. Les hypothèses sous-jacentes varient de la résistance aux collisions (statut standardisé) aux hypothèses de connaissance d'exposant avec setup de confiance (statut évalué, voire spéculatif pour les déploiements récursifs complexes).",
+   "justification": "Précision de l'hypothèse et du statut pour l'exécution vérifiable (R16-PU-3)."
+  },
+  {
+   "id": "R16-PU-3-5",
+   "type": "remplacer",
+   "ancre": "C'est un motif très répandu, mais il hérite d'une dépendance que je signale : la racine est un engagement à un ensemble choisi par quelqu'un.",
+   "texte": "C'est un motif très répandu, dont l'hypothèse de sécurité sous-jacente est la résistance aux collisions des fonctions de hachage (statut standardisé), mais il hérite d'une dépendance que je signale : la racine est un engagement à un ensemble choisi par quelqu'un.",
+   "justification": "Précision de l'hypothèse et du statut pour l'appartenance à un ensemble (R16-PU-3)."
+  },
+  {
+   "id": "R16-PU-3-6",
+   "type": "remplacer",
+   "ancre": "Ici, la cryptographie n'est qu'une couche.",
+   "texte": "Ici, la cryptographie n'est qu'une couche, bien que les primitives sous-jacentes (chiffrement homomorphe, preuves de mélange) reposent sur la difficulté du logarithme discret et soient de statut évalué, tandis que les protocoles de vote complets restent souvent au stade de la recherche ou de l'évaluation.",
+   "justification": "Précision de l'hypothèse et du statut pour le vote et les systèmes de décision (R16-PU-3)."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R16-PU-3-Ch24",
+   "raison": "La consigne demande de vérifier et d'étiqueter les primitives du chapitre 24 (ML-KEM, ML-DSA, SLH-DSA, etc.), mais le texte du chapitre 24 n'a pas été fourni dans le prompt. Il est donc impossible d'appliquer ces retouches ciblées sans inventer le contenu du chapitre."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

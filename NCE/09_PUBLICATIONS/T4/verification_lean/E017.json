@@ -1,0 +1,15 @@
+{
+ "id": "E017",
+ "chapitre": 16,
+ "nature": "Lemme",
+ "titre": "L-03",
+ "enonce": ": *Pour tout circuit booléen composé de portes ET, OU, NON, il existe une compilation porte par porte en un réseau de neurones à seuil équivalent, telle que chaque neurone calcule exactement la fonction de la porte correspondante, avec des poids entiers dont la valeur absolue est au plus 2, et des seuils entiers bornés",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:76:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nFichier.lean:76:31: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:76:35: warning: Unused tactic linter: `decide` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:80:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nFichier.lean:80:31: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:80:35: warning: Unused tactic linter: `decide` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:84:23: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nFichier.lean:84:19: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:84:23: warning: Unused tactic linter: `decide` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFichier.lean:96:15: error: unsolved goals\ncase not1\nn : ℕ\nenv : Fin n → Bool\na : BoolCircuit n\niha : evalNet (compile a) env = evalCircuit a env\n⊢ decide (0 ≤ if evalCircuit a env = true then -1 else 0) = !evalCircuit a env\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée. On se restreint aux portes ET/OU binaires et NON unaire comme indiqué dans l'énoncé du livre."
+}

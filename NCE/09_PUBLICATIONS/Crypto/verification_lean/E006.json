@@ -1,0 +1,15 @@
+{
+ "id": "E006",
+ "chapitre": 3,
+ "nature": "Lemme",
+ "titre": "moyennage",
+ "enonce": "Au moins un écart local est aussi grand que la moyenne",
+ "statut_livre": "",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:9:2: error: unexpected token '}'; expected command\nFichier.lean:17:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nFichier.lean:20:58: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat (Fin k) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Fin k\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nFichier.lean:20:61: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Fintype ℕ\n\nHint: Adding the command `deriving instance Fintype for Nat` may allow Lean to derive the missing instance.\n",
+ "hypotheses_ajoutees": "Aucune. Les hypothèses sont exactement celles du livre : δ_i ≥ 0, k ≥ 1, somme ≥ ε."
+}

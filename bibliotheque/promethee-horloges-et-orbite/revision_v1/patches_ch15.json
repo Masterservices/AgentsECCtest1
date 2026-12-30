@@ -1,0 +1,27 @@
+{
+ "retouches": [
+  {
+   "id": "R1b",
+   "type": "remplacer",
+   "ancre": "On écrit alors, par exemple,",
+   "texte": "On écrit alors, par exemple, une relation qui traduit une idée simple : plus le satellite est bas sur l'horizon, plus son signal traverse une épaisseur d'atmosphère importante, ce qui amplifie l'erreur de base mesurée au zénith :",
+   "justification": "R1b : Contextualisation de la formule de projection (variance en fonction de l'élévation) par une phrase accessible expliquant le rôle du sinus et de l'épaisseur d'atmosphère."
+  },
+  {
+   "id": "R1b",
+   "type": "remplacer",
+   "ancre": "Une fois les poids choisis, l’ajustement classique cherche la position qui minimise la somme pondérée des résidus au carré :",
+   "texte": "Une fois les poids choisis, l’ajustement classique cherche la position qui minimise la somme pondérée des résidus au carré. Autrement dit, le calculateur ajuste la position estimée pour que les écarts restants, multipliés par leur indice de confiance respectif, soient globalement les plus faibles possible :",
+   "justification": "R1b : Contextualisation de la formule de minimisation pondérée par une phrase en langage courant, explicitant le rôle des poids et des résidus sans jargon mathématique."
+  },
+  {
+   "id": "R1b",
+   "type": "remplacer",
+   "ancre": "Sous la forme d’un poids effectif, cela donne",
+   "texte": "Sous la forme d’un poids effectif, cela revient à diminuer automatiquement la confiance accordée à une mesure dont l'écart dépasse le seuil de tolérance, l'empêchant ainsi de tirer la solution vers elle :",
+   "justification": "R1b : Allègement et contextualisation de la formule du poids effectif de Huber, en expliquant son mécanisme de plafonnement en une phrase accessible."
+  }
+ ],
+ "non_traitees": [],
+ "modele": "qwen-3.7-max-thinking"
+}

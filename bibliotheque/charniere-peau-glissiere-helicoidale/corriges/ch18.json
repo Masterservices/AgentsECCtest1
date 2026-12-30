@@ -1,0 +1,99 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Déplier un tour de vis de rayon 18 mm et mesurer la longueur de la spire",
+   "corrige": "**Objectif.** Passer du cylindre enroulé au rectangle développé, puis en déduire la longueur réelle d'une spire.\n\n**Étape 1 — Calculer la circonférence de référence $C$.**\nLe rayon de référence est donné : $R = 18\\,\\text{mm}$. La circonférence du cylindre fictif sur lequel on développe vaut :\n$$C = 2\\pi R = 2\\pi \\times 18 = 36\\pi \\approx 113{,}10\\,\\text{mm}.$$ \nC'est la largeur du rectangle que l'on va tracer.\n\n**Étape 2 — Identifier la hauteur du rectangle.**\nLa hauteur correspond à l'avance axiale d'un tour complet, c'est-à-dire au pas $p$. La fiche 25 impose :\n$$p = 12\\,\\text{mm}.$$\n⚠️ **Piège fréquent.** Un étudiant pressé reporte parfois la valeur $18\\,\\text{mm}$ (le rayon) comme hauteur du rectangle, parce qu'il confond « rayon » et « pas ». Le rectangle obtenu mesure alors $113{,}10 \\times 18$ au lieu de $113{,}10 \\times 12$, et la diagonale dépasse $114{,}5\\,\\text{mm}$. Avant tout traçage, vérifier que la hauteur est bien $p = 12\\,\\text{mm}$ et non $R = 18\\,\\text{mm}$.\n\n**Étape 3 — Calculer la longueur de la spire $L_1$.**\nSur le développement, l'hélice d'un tour devient la diagonale du rectangle $C \\times p$. Le théorème de Pythagore donne :\n$$L_1 = \\sqrt{C^2 + p^2} = \\sqrt{113{,}10^2 + 12^2}.$$\nDétail numérique :\n- $C^2 = 113{,}10^2 \\approx 12\\,791{,}61$,\n- $p^2 = 12^2 = 144$,\n- $C^2 + p^2 \\approx 12\\,935{,}61$,\n- $L_1 \\approx \\sqrt{12\\,935{,}61} \\approx 113{,}73\\,\\text{mm}$.\n\nOn retient donc :\n$$\\boxed{L_1 \\approx 113{,}73\\,\\text{mm}}.$$\n\n**Étape 4 — Vérification expérimentale au cordeau.**\n- Tracer le rectangle $113{,}10 \\times 12$ sur papier millimétré, avec un crayon bien taillé.\n- Tendre un cordeau fin (ou un fil à coudre non élastique) entre les deux coins opposés.\n- Reporter la longueur obtenue sur une règle graduée.\n\n**Valeur attendue.** La mesure doit tomber entre $113{,}5\\,\\text{mm}$ et $114{,}0\\,\\text{mm}$, selon l'épaisseur du trait et la tension du cordeau. L'écart de $\\pm 0{,}25\\,\\text{mm}$ par rapport à la valeur calculée est acceptable pour un tracé manuel.\n\n**Interprétation physique.** La vis avance axialement de seulement $12\\,\\text{mm}$ par tour, mais la peau qui l'accompagne doit mesurer $113{,}73\\,\\text{mm}$. La matière est donc presque entièrement circonférentielle : l'angle d'hélice est faible ($\\alpha \\approx 6{,}06°$), ce qui explique pourquoi un petit déplacement axial mobilise beaucoup de longueur de bande. C'est cette disproportion qui rend la peau spiralée si douce à piloter.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "2 * 3.14159 * 18",
+     "valeur": "113.10",
+     "ok": true,
+     "calcule": "113.097"
+    },
+    {
+     "expression": "113.10 * 113.10 + 12 * 12",
+     "valeur": "12935.61",
+     "ok": true,
+     "calcule": "12935.6"
+    },
+    {
+     "expression": "sqrt(12935.61)",
+     "valeur": "113.73",
+     "ok": true,
+     "calcule": "113.735"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Calculer l'allongement d'une spire pour un demi-tour supplémentaire",
+   "corrige": "**Objectif.** Comprendre que l'expression « ajouter un demi-tour » admet deux lectures physiques différentes, et identifier laquelle s'applique selon le montage.\n\n---\n\n**Première lecture : ajout d'un demi-tour de *chemin* à pas constant.**\n\nOn conserve le même cylindre ($R = 18\\,\\text{mm}$, $p = 12\\,\\text{mm}$) et on fait parcourir à la peau un tour et demi au lieu d'un tour. La longueur devient :\n$$L' = 1{,}5 \\, L_1 = 1{,}5 \\times 113{,}73 \\approx 170{,}60\\,\\text{mm}.$$\nL'accroissement est :\n$$\\Delta L = L' - L_1 = 0{,}5 \\, L_1 \\approx 56{,}87\\,\\text{mm},$$\nsoit un allongement relatif de :\n$$\\frac{\\Delta L}{L_1} = 0{,}5 = \\mathbf{+\\,50\\,\\%}.$$\n\n**Interprétation.** Un textile de gaine ne supporte pas $50\\,\\%$ d'extension élastique. Cet « allongement » n'est donc pas une déformation à imposer à la matière : c'est une **longueur de peau à prévoir au patron**, sous forme d'une réserve de spire qui se déplie au besoin sans étirer le tissu. C'est le principe du montage *solidaire de l'écrou avec réserve de torsion*.\n\n---\n\n**Deuxième lecture : augmentation du pas à nombre de tours constant.**\n\nOn garde cette fois une seule spire, le même rayon $R = 18\\,\\text{mm}$, mais on impose à cette spire une avance axiale plus grande : $p$ passe de $12\\,\\text{mm}$ à $18\\,\\text{mm}$ (un demi-pas supplémentaire sur un seul tour). La longueur devient :\n$$L'' = \\sqrt{C^2 + p'^2} = \\sqrt{113{,}10^2 + 18^2}.$$\nDétail :\n- $18^2 = 324$,\n- $C^2 + p'^2 = 12\\,791{,}61 + 324 = 13\\,115{,}61$,\n- $L'' \\approx \\sqrt{13\\,115{,}61} \\approx 114{,}52\\,\\text{mm}$.\n\nL'accroissement n'est plus que :\n$$\\Delta L = L'' - L_1 = 114{,}52 - 113{,}73 = 0{,}79\\,\\text{mm},$$\nsoit un allongement relatif de :\n$$\\frac{0{,}79}{113{,}73} \\approx 0{,}0069 = \\mathbf{+\\,0{,}69\\,\\%}.$$\n\n**Interprétation.** La peau n'est pratiquement pas étirée : c'est seulement l'inclinaison de la diagonale qui change. Un millimètre de pas supplémentaire coûte $\\sin\\alpha \\approx 0{,}106\\,\\text{mm}$ de longueur (formule différentielle $\\mathrm{d}L = \\sin\\alpha \\cdot \\mathrm{d}p$ rappelée dans le chapitre).\n\n---\n\n**Quelle lecture s'applique à la fiche 25 ?**\n\nLa fiche 25 décrit une gaine **vissée sur la vis**, c'est-à-dire solidaire du filet. Le pas de la vis reste $p = 12\\,\\text{mm}$ en permanence, et la peau n'est pas appelée à s'étirer. La situation pertinente est donc la **deuxième lecture** : toute variation axiale (jeu, dilatation) se traduit par un changement d'inclinaison infinitésimal, absorbé sans tension.\n\nLa **première lecture** s'applique au montage avec *réserve de torsion* (fiche 26 et variantes), où la peau doit « payer » l'avance de l'écrou en dépliant des spires supplémentaires. Dans ce cas, on ne demande pas au textile de s'étirer de $50\\,\\%$ : on prévoit dès la coupe une réserve de $0{,}5\\,L_1$ (soit $\\approx 57\\,\\text{mm}$) sous forme d'une spire supplémentaire au repos.\n\n**Règle de décision à retenir.**\n- Si le demi-tour ajoute du **chemin autour de l'axe** → il faut de la *longueur* (réserve de spire).\n- Si le demi-tour ajoute de l'**avance axiale sur un tour déjà là** → il faut seulement un peu d'*inclinaison* (déformation négligeable).\n\n$$\\boxed{\\text{Fiche 25 (gaine vissée) : deuxième lecture, } +0{,}69\\,\\%.}$$",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1.5 * 113.73",
+     "valeur": "170.60",
+     "ok": true,
+     "calcule": "170.595"
+    },
+    {
+     "expression": "170.60 - 113.73",
+     "valeur": "56.87",
+     "ok": true,
+     "calcule": "56.87"
+    },
+    {
+     "expression": "113.10 * 113.10 + 18 * 18",
+     "valeur": "13115.61",
+     "ok": true,
+     "calcule": "13115.6"
+    },
+    {
+     "expression": "sqrt(13115.61)",
+     "valeur": "114.52",
+     "ok": true,
+     "calcule": "114.523"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Comparer les fiches 25 et 26 selon le nombre de spires et l'encombrement",
+   "corrige": "**Objectif.** Construire un tableau comparatif lisible et en tirer une conclusion honnête sur le coût spatial de la course lente.\n\n**Étape 1 — Extraire les valeurs des fiches.**\n\n*Fiche 25* (gaine spiralée classique, pas unique de $12\\,\\text{mm}$) :\n- course par tour : $12\\,\\text{mm}$,\n- course totale : $72\\,\\text{mm}$,\n- nombre de tours : $6$,\n- encombrement axial : $\\approx 72\\,\\text{mm}$,\n- diamètre extérieur : $42{,}6\\,\\text{mm}$.\n\n*Fiche 26* (peau à spires doubles différentielles, pas A = $12\\,\\text{mm}$, pas B = $13\\,\\text{mm}$) :\n- course par tour : $13 - 12 = 1\\,\\text{mm}$,\n- course totale : $12\\,\\text{mm}$,\n- nombre de tours : $12$,\n- encombrement axial : $12 \\times 13 = 156\\,\\text{mm}$,\n- diamètre extérieur : $47{,}6\\,\\text{mm}$.\n\n**Étape 2 — Construire le tableau.**\n\n| Grandeur | Fiche 25 | Fiche 26 | Rapport 26 / 25 |\n|---|---|---|---|\n| Course par tour | $12\\,\\text{mm}$ | $1\\,\\text{mm}$ | $\\approx 1/12$ |\n| Course totale | $72\\,\\text{mm}$ | $12\\,\\text{mm}$ | $\\approx 1/6$ |\n| Nombre de tours | $6$ | $12$ | $\\times 2$ |\n| Encombrement axial | $\\approx 72\\,\\text{mm}$ | $\\approx 156\\,\\text{mm}$ | $\\approx 2{,}2$ |\n| Diamètre extérieur | $42{,}6\\,\\text{mm}$ | $47{,}6\\,\\text{mm}$ | $+5\\,\\text{mm}$ |\n| Rapport encombrement / course | $\\approx 1$ | $\\approx 13$ | $\\times 13$ |\n\n**Étape 3 — Vérifier la cohérence des ordres de grandeur.**\n\n- Fiche 25 : $72\\,\\text{mm}$ de course dans $72\\,\\text{mm}$ d'espace, soit un rapport proche de $1$ (cas idéal d'une vis classique).\n- Fiche 26 : $12\\,\\text{mm}$ de course dans $156\\,\\text{mm}$ d'espace, soit $156 / 12 = 13$. Le chapitre annonce explicitement ce rapport : « la course lente s'achète environ treize fois plus d'espace axial ».\n- Le diamètre gagne $47{,}6 - 42{,}6 = 5{,}0\\,\\text{mm}$, ce qui correspond à l'épaisseur cumulée des deux bandes superposées ($2{,}3 + 0{,}4 + 2{,}3 = 5{,}0\\,\\text{mm}$) comparée à la peau unique de $2{,}5\\,\\text{mm}$.\n\n**Étape 4 — Conclure par une phrase de synthèse.**\n\n> La fiche 26 ne fait **pas** gagner de place : elle échange douze fois plus d'espace axial et $2{,}5\\,\\text{mm}$ de rayon supplémentaire contre une course dix fois plus lente. Ce compromis est justifié uniquement lorsque la languette de l'écrou doit se déplacer très peu par tour (réglage fin, rattrapage de jeu) ; il ne l'est pas si l'on cherche un gain de compacité.\n\n**Critère d'une bonne réponse.** Le tableau doit contenir les six lignes ci-dessus avec les bonnes unités. La phrase de conclusion doit contredire explicitement l'intuition « course lente = gain de place » et citer au moins le rapport $\\approx 13$ pour justifier l'arbitrage.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "12 * 13",
+     "valeur": "156",
+     "ok": true,
+     "calcule": "156"
+    },
+    {
+     "expression": "156 / 12",
+     "valeur": "13",
+     "ok": true,
+     "calcule": "13"
+    },
+    {
+     "expression": "47.6 - 42.6",
+     "valeur": "5.0",
+     "ok": true,
+     "calcule": "5"
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Écrire en anglais le prompt d'image de la fiche 26",
+   "corrige": "**Objectif.** Rédiger un prompt d'image technique en anglais, suffisamment précis pour qu'un outil de génération produise une illustration fidèle aux valeurs numériques de la fiche 26, sans promettre de résultat industriel ni invoquer de référence réelle.\n\n**Étape 1 — Identifier les éléments à décrire.**\n\nLe prompt doit contenir :\n- le **type d'image** (dessin technique, pas une photo) ;\n- le **sujet** (peau spiralée sur vis fictive différentielle) ;\n- les **valeurs numériques de la fiche 26** : $R = 18\\,\\text{mm}$, pas A = $12\\,\\text{mm}$, pas B = $13\\,\\text{mm}$, battement = $1\\,\\text{mm/tour}$, angles $6{,}06°$ et $6{,}56°$ ;\n- la **languette souple de l'écrou**, pièce fonctionnelle du montage ;\n- le **patron développé** (trois diagonales parallèles, repères de pas) ;\n- des **contraintes de style** (pas de brillance photoréaliste, pas de logo, pas de texte autre que les cotes).\n\n**Étape 2 — Exclure toute référence réelle.**\n\nAucun nom de marque, aucun artiste, aucun outil d'IA, aucune institution. Le style doit être décrit par ses qualités visuelles (« graphite lines on warm paper ») et non par un auteur.\n\n**Étape 3 — Rédiger le prompt en anglais technique.**\n\n```text\nTechnical textile pattern illustration, exploded view of a helical skin on a\nfictitious differential screw, radius 18 mm, two interlaced spiral bands on the\nsame cylinder: band A with 12 mm pitch, band B with 13 mm pitch, same winding\nsense. Show the slow 1 mm per turn beat as a narrow highlighted crossing band,\nand a small flexible tab attached to a sliding nut at that crossing. Include a\ndeveloped flat pattern below with three parallel diagonals and pitch marks,\nangle labels 6.06 and 6.56 degrees, subtle padding cross-baffles, clean\nengineering drawing style, graphite lines on warm paper, measured dimensions,\nno photorealistic metal shine, no logos, no text beyond dimension labels.\n```\n\n**Étape 4 — Relire et vérifier la cohérence numérique.**\n\nOn contrôle ligne par ligne :\n- « radius 18 mm » → conforme à la fiche ($R = 18\\,\\text{mm}$) ;\n- « 12 mm pitch » et « 13 mm pitch » → conforme aux pas A et B ;\n- « 1 mm per turn beat » → conforme à $p_B - p_A = 1\\,\\text{mm}$ ;\n- « 6.06 and 6.56 degrees » → conforme aux angles $\\alpha_A$ et $\\alpha_B$ de la fiche ;\n- aucune mention d'un pas de $24\\,\\text{mm}$ (erreur classique consistant à confondre vis différentielle et vis bifilaire à $180°$).\n\n**Critères d'une bonne réponse.**\n1. Le prompt est rédigé en anglais technique, sans phrase rédigée en français.\n2. Toutes les valeurs numériques citées correspondent exactement à celles de la fiche 26.\n3. Aucun nom de marque, d'artiste ou d'outil n'apparaît.\n4. Le prompt interdit explicitement les éléments trompeurs (brillance métal, logos, cotes fantaisistes).\n5. Une courte note de relecture accompagne le prompt pour rappeler qu'une image qui « fait joli » mais affiche un pas erroné (par exemple $24\\,\\text{mm}$ au lieu de $1\\,\\text{mm}$) ne documente rien : le dessin technique est ici une étape de vérification, pas une décoration.\n\n**Exemple de phrase de relecture type.**\n> Avant d'utiliser ce prompt, je vérifie que chaque chiffre qu'il contient figure bien dans la fiche. Une image qui dessinerait un pas de $24\\,\\text{mm}$ au lieu d'un battement de $1\\,\\text{mm}$ préparerait une mauvaise conversation avec le mécanicien : le dessin n'est pas une décoration du chapitre, c'est déjà une vérification.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

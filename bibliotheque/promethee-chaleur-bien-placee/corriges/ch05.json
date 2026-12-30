@@ -1,0 +1,102 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "COP de Carnot et part minimale du travail",
+   "corrige": "### Étape 1 : Conversion des températures en kelvin\n\nLa première règle absolue en thermodynamique est de travailler en températures absolues pour évaluer les niveaux d'entropie. On utilise la relation de conversion $T\\,[\\mathrm{K}] = t\\,[\\mathrm{°C}] + 273{,}15$.\n\n- Température de la source froide : $T_c = 10 + 273{,}15 = 283{,}15\\,\\mathrm{K}$\n- Température du puits chaud : $T_h = 35 + 273{,}15 = 308{,}15\\,\\mathrm{K}$\n- Écart de température (saut) : $\\Delta T = T_h - T_c = 35 - 10 = 25\\,\\mathrm{K}$ (ou $308{,}15 - 283{,}15 = 25\\,\\mathrm{K}$).\n\n### Étape 2 : Calcul du COP de Carnot en chauffage\n\nEn régime de chauffage, le service rendu est la chaleur livrée au puits chaud ($Q_h$). Le COP maximal théorique (plafond de Carnot) s'écrit :\n\n$$COP_{\\text{Carnot, ch}} = \\frac{T_h}{T_h - T_c}$$\n\nApplication numérique :\n\n$$COP_{\\text{Carnot, ch}} = \\frac{308{,}15}{25} \\approx 12{,}3$$\n\n### Étape 3 : Calcul du COP de Carnot en froid\n\nEn régime de froid, le service rendu est la chaleur prélevée à la source froide ($Q_c$). Le plafond de Carnot s'écrit :\n\n$$COP_{\\text{Carnot, froid}} = \\frac{T_c}{T_h - T_c}$$\n\nApplication numérique :\n\n$$COP_{\\text{Carnot, froid}} = \\frac{283{,}15}{25} \\approx 11{,}3$$\n\n*Vérification :* On retrouve bien la relation fondamentale liant les deux régimes pour une même machine et les mêmes limites : $COP_{\\text{ch}} = COP_{\\text{froid}} + 1$ (soit $11{,}3 + 1 = 12{,}3$).\n\n### Étape 4 : Part minimale du travail dans la chaleur livrée\n\nLe COP de chauffage est défini par $COP_{\\text{ch}} = Q_h / W$. La part du travail $W$ dans la chaleur totale livrée $Q_h$ est donc l'inverse du COP :\n\n$$\\frac{W}{Q_h} = \\frac{1}{COP_{\\text{Carnot, ch}}} = \\frac{1}{12{,}326} \\approx 0{,}081$$\n\n**Conclusion :** La part minimale du travail est d'environ **8,1 %**. Cela signifie que pour fournir 1 kWh de chaleur à 35 °C, il faut dépenser au minimum 0,081 kWh d'électricité (travail). Les 91,9 % restants sont gratuitement prélevés à la source à 10 °C.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "308.15/25",
+     "valeur": "12.3",
+     "ok": true,
+     "calcule": "12.326"
+    },
+    {
+     "expression": "283.15/25",
+     "valeur": "11.3",
+     "ok": true,
+     "calcule": "11.326"
+    },
+    {
+     "expression": "1/12.326",
+     "valeur": "0.081",
+     "ok": true,
+     "calcule": "0.0811293"
+    },
+    {
+     "expression": "308.15-283.15",
+     "valeur": "25",
+     "ok": true,
+     "calcule": "25"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Comparaison de deux sources de chaleur et facteur de dégradation",
+   "corrige": "### Étape 1 : Paramètres communs et conversion\n\nLe puits chaud est commun aux deux cas : $T_h = 40\\,\\mathrm{°C}$, soit $T_h = 40 + 273{,}15 = 313{,}15\\,\\mathrm{K}$.\n\n### Étape 2 : Cas A – Source à 20 °C\n\n- Source froide : $T_c = 20 + 273{,}15 = 293{,}15\\,\\mathrm{K}$\n- Saut de température : $\\Delta T = 40 - 20 = 20\\,\\mathrm{K}$\n\nCalcul des COP de Carnot :\n\n$$COP_{\\text{Carnot, ch}} = \\frac{313{,}15}{20} \\approx 15{,}7$$\n$$COP_{\\text{Carnot, froid}} = \\frac{293{,}15}{20} \\approx 14{,}7$$\n\n### Étape 3 : Cas B – Source à 0 °C\n\n- Source froide : $T_c = 0 + 273{,}15 = 273{,}15\\,\\mathrm{K}$\n- Saut de température : $\\Delta T = 40 - 0 = 40\\,\\mathrm{K}$\n\nCalcul des COP de Carnot :\n\n$$COP_{\\text{Carnot, ch}} = \\frac{313{,}15}{40} \\approx 7{,}8$$\n$$COP_{\\text{Carnot, froid}} = \\frac{273{,}15}{40} \\approx 6{,}8$$\n\n### Étape 4 : Commentaire sur le facteur de dégradation\n\nEn passant d'une source à 20 °C à une source à 0 °C, le saut de température $\\Delta T$ double (de 20 K à 40 K). Observons l'impact sur les plafonds :\n\n1. **En chauffage :** Le numérateur ($T_h$) reste strictement identique ($313{,}15\\,\\mathrm{K}$). Puisque le dénominateur ($\\Delta T$) double, le COP de chauffage est **exactement divisé par deux** ($15{,}66 / 7{,}83 = 2$).\n2. **En froid :** Le numérateur ($T_c$) diminue (de $293{,}15\\,\\mathrm{K}$ à $273{,}15\\,\\mathrm{K}$) tandis que le dénominateur ($\\Delta T$) double. Le COP subit donc une **double peine** et est divisé par un facteur supérieur à deux ($14{,}66 / 6{,}83 \\approx 2{,}15$).\n\n**Conclusion :** À consigne de chauffage égale, la dégradation des performances due à une source plus froide est sévère. Le facteur de dégradation montre que la qualité de la source (sa température) est un levier au moins aussi puissant que la température de consigne du puits.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "313.15/20",
+     "valeur": "15.7",
+     "ok": true,
+     "calcule": "15.6575"
+    },
+    {
+     "expression": "293.15/20",
+     "valeur": "14.7",
+     "ok": true,
+     "calcule": "14.6575"
+    },
+    {
+     "expression": "313.15/40",
+     "valeur": "7.8",
+     "ok": true,
+     "calcule": "7.82875"
+    },
+    {
+     "expression": "273.15/40",
+     "valeur": "6.8",
+     "ok": true,
+     "calcule": "6.82875"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Pourquoi un COP très élevé par grand froid appelle la prudence",
+   "corrige": "## Corrigé détaillé de l'exercice 3\n\n### Objectif de l'exercice\n\nIl s'agit de montrer, à l'aide de la boussole de Carnot, qu'un COP annoncé comme « très élevé » dans des conditions de grand froid peut être incohérent avec le plafond thermodynamique. On suit pour cela deux étapes : calcul du plafond avec les températures annoncées, puis recalcul avec les températures réellement vues par le fluide frigorigène, compte tenu de l'approche minimale des échangeurs.\n\n---\n\n### Étape 1 — Conversion des températures en kelvin\n\nRappel du chapitre : les formules de Carnot exigent les températures absolues. On convertit avec $T\\,[\\mathrm{K}] = t\\,[\\mathrm{°C}] + 273{,}15$.\n\n- Source (air extérieur) : $t_c = -15\\ \\mathrm{°C}$, donc $T_c = -15 + 273{,}15 = 258{,}15\\ \\mathrm{K}$.\n- Puits (eau de chauffage) : $t_h = 35\\ \\mathrm{°C}$, donc $T_h = 35 + 273{,}15 = 308{,}15\\ \\mathrm{K}$.\n- Écart de température : $\\Delta T = T_h - T_c = 308{,}15 - 258{,}15 = 50\\ \\mathrm{K}$.\n\n---\n\n### Étape 2 — COP de Carnot avec les températures « affichées »\n\nOn applique la formule du COP de chauffage donnée dans le chapitre :\n\n$$COP_{\\text{Carnot, ch}} = \\frac{T_h}{T_h - T_c} = \\frac{308{,}15}{50} \\approx 6{,}2.$$\n\n**Interprétation.** Ce chiffre est un **plafond thermodynamique absolu** : aucune machine réelle, quel que soit son niveau de perfection, ne peut afficher un COP de chauffage supérieur à 6,2 dans ces conditions de source et de puits. Toute annonce supérieure (par exemple un COP de 7) est physiquement impossible — pas simplement optimiste.\n\nUn COP affiché de 6 correspondrait quant à lui à $6 / 6{,}2 \\approx 97\\ \\%$ du plafond, ce qui supposerait des échangeurs sans aucune approche, un compresseur sans pertes mécaniques ni électriques, aucun auxiliaire et aucun dégivrage : une machine qui n'existe pas en pratique.\n\n---\n\n### Étape 3 — Prise en compte de l'approche des échangeurs\n\nL'énoncé demande d'introduire une différence de $5\\ \\mathrm{K}$ de chaque côté des échangeurs. Cette contrainte est physique : pour qu'un transfert de chaleur ait lieu, l'évaporateur doit être **plus froid** que la source, et le condenseur **plus chaud** que le puits.\n\n- Température d'évaporation du fluide : $t_{\\text{évap}} = -15 - 5 = -20\\ \\mathrm{°C}$, soit $T_{\\text{évap}} = 253{,}15\\ \\mathrm{K}$.\n- Température de condensation du fluide : $t_{\\text{cond}} = 35 + 5 = 40\\ \\mathrm{°C}$, soit $T_{\\text{cond}} = 313{,}15\\ \\mathrm{K}$.\n- Nouvel écart thermodynamique : $\\Delta T' = 313{,}15 - 253{,}15 = 60\\ \\mathrm{K}$.\n\nLe saut vu par le fluide n'est plus de 50 K, mais de 60 K : il a augmenté de 20 %. Le plafond de Carnot se recalcule avec ces nouvelles températures :\n\n$$COP_{\\text{Carnot, ch}}^{\\text{(fluide)}} = \\frac{T_{\\text{cond}}}{T_{\\text{cond}} - T_{\\text{évap}}} = \\frac{313{,}15}{60} \\approx 5{,}2.$$\n\n**Interprétation.** Près de 16 % du plafond « affiché » (de 6,2 à 5,2) a disparu avant même qu'on ne parle du compresseur, uniquement à cause de l'approche des échangeurs. Ce n'est pas une perte au sens habituel : c'est la condition même du transfert thermique à travers une paroi.\n\n---\n\n### Étape 4 — Lecture critique d'un COP annoncé très élevé\n\nComparons maintenant le COP annoncé au plafond réel (5,2), qui est le seul pertinent du point de vue thermodynamique.\n\n**Hypothèse pédagogique** (ordre de grandeur, non une valeur garantie par le chapitre) : une installation réelle soignée dans ces conditions peut atteindre un COP de chauffage de l'ordre de 3,5 à 4. On en déduit la fraction du plafond effectivement parcourue :\n\n$$\\frac{3{,}5}{5{,}2} \\approx 67\\ \\%, \\qquad \\frac{4}{5{,}2} \\approx 77\\ \\%.$$\n\nUne telle machine se situerait donc entre 67 % et 77 % de son plafond réel — performance déjà sérieuse, cohérente avec les efficacités au sens du second principe évoquées dans le chapitre.\n\nÀ l'inverse, un COP annoncé **supérieur au plafond réel de 5,2** (par exemple 6 ou 7) appelle immédiatement la prudence, car il est en contradiction avec la boussole. Plusieurs explications possibles doivent alors être recherchées, conformément à la grille de lecture du chapitre :\n\n1. **Erreur de régime** : le constructeur parle peut-être du COP côté chaud ($COP_{\\text{ch}}$) alors qu'on attend un COP côté froid, ou inversement — les deux diffèrent de 1.\n2. **Températures de mesure différentes** : le COP peut avoir été mesuré dans une condition plus douce (source à 0 °C ou 7 °C) puis présenté comme valable « par grand froid ».\n3. **Périmètre de comptage incomplet** : le chiffre peut exclure les auxiliaires (ventilateurs, circulateurs), le dégivrage et l'électronique, et ne concerner que le compresseur.\n4. **Confusion entre COP instantané et COP saisonnier** : un COP ponctuel relevé lors d'une pointe douce ne décrit pas le comportement par −15 °C.\n\n---\n\n### Conclusion — Ce que la boussole impose comme prudence\n\nL'exercice illustre un principe général énoncé dans le chapitre : quand le froid augmente, le plafond de Carnot s'effondre **plus vite** que les pertes ne se réduisent. Deux mécanismes aggravants se cumulent :\n\n- le numérateur $T_h$ reste imposé par la consigne de chauffage ;\n- le dénominateur $T_h - T_c$ croît fortement, d'abord par la baisse de $T_c$, puis par l'aggravation de l'approche des échangeurs (le fluide doit être encore plus froid que l'air pour en extraire de la chaleur).\n\nAinsi, à −15 °C avec une consigne à 35 °C, le plafond passe de 6,2 (températures affichées) à 5,2 (températures du fluide avec 5 K d'approche). Un COP annoncé « très élevé » dans ces conditions — par exemple 6 ou davantage — n'est donc pas nécessairement une fraude, mais il exige systématiquement que l'on vérifie : les températures réelles du fluide, le périmètre de comptage, le régime (chaud ou froid) et la période de mesure. La première vérification reste la même : **la boussole, en kelvin, avant la publicité**.",
+   "valide": false,
+   "erreurs": "Calculs de base exacts (kelvin, ΔT, COP 6,2 et 5,2, fractions 67 %/77 %, hausse de 20 % du saut, ~16 % de plafond perdu). Mais : (1) mesures inventées non étayées par le chapitre — COP réel « 3,5 à 4 » et pourcentages 67–77 % du plafond, simples hypothèses pédagogiques sans base dans l’extrait ; (2) conclusion imprécise : avec l’approche des échangeurs, le numérateur du plafond devient T_cond = 313,15 K, pas T_h = 308,15 K (le texte mélange les deux lectures) ; (3) pédagogie : on pourrait rappeler COP_ch = COP_froid + 1 (chapitre) et donner aussi COP_froid côté fluide ≈ 4,2, l’énoncé parlant de « grand froid ».",
+   "controles": [
+    {
+     "expression": "308.15/50",
+     "valeur": "6.163",
+     "ok": true,
+     "calcule": "6.163"
+    },
+    {
+     "expression": "313.15/60",
+     "valeur": "5.219",
+     "ok": true,
+     "calcule": "5.21917"
+    },
+    {
+     "expression": "6/6.2",
+     "valeur": "0.9677",
+     "ok": true,
+     "calcule": "0.967742"
+    },
+    {
+     "expression": "3.5/5.2",
+     "valeur": "",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Exercice 1 : Le triptyque temporel",
+   "corrige": "**Démarche attendue et protocole**\nL'étudiant doit mettre en place un dispositif strictement identique pour les trois prises : caméra fixe (trépied), sujet immobile (visage), et une plage de focale allant de $50\\text{ mm}$ à $100\\text{ mm}$. L'acteur doit maintenir une expression intérieure sans mouvement de tête.\n*Préparation du cadre :* Le chapitre énonce ce principe fondamental : « La règle d'or est de composer son cadre en pensant à la focale d'arrivée ». À $50\\text{ mm}$, le visage doit être placé de sorte qu'à $100\\text{ mm}$, le cadre final soit parfait (par exemple, les yeux sur la ligne des tiers supérieure), même si le plan large initial semble audacieux ou mal centré.\n\n**Observations et analyse théorique**\nL'exercice ne nécessite pas de calculs, mais une évaluation empirique de l'impact psychologique de la durée, en se basant strictement sur les seuils définis dans le chapitre :\n1. **Version A (4 secondes) :** En dessous du seuil critique de $6\\text{ s}$, le mouvement perd sa qualité \"lente\". Le cerveau du spectateur n'a pas le temps d'accompagner la transition. L'effet observé sera celui d'un zoom standard, fonctionnel, voire agressif ou journalistique, sans la charge émotionnelle de la prise de conscience.\n2. **Version B (8 secondes) :** C'est la « magie des 8 secondes » évoquée dans le texte. Cette durée correspond au temps nécessaire pour qu'une pensée complexe ou une micro-expression naisse et culmine. L'empathie du spectateur est maximale, le zoom semble émotionnel et juste.\n3. **Version C (12 secondes) :** L'audace du temps long. Le cadre se ferme comme un étau. Si la scène le justifie (révélation tragique), l'effet est oppressant ou contemplatif. Sans justification narrative absolue, l'attention du spectateur risque de vagabonder par lassitude.\n\n**Erreurs fréquentes**\n- **Flou de suivi :** À $100\\text{ mm}$, la profondeur de champ s'effondre. Le moindre micro-mouvement de l'acteur (un souffle) peut le faire sortir de la zone de netteté.\n- **Improvisation spatiale :** Ne pas anticiper le cadre final à $100\\text{ mm}$, résultant en un sujet coupé ou collé à un bord de manière disgracieuse.",
+   "valide": false,
+   "erreurs": "Citation attribuée au chapitre non présente dans l'extrait fourni : « La règle d'or est de composer son cadre en pensant à la focale d'arrivée » est présentée comme un énoncé du chapitre mais n'apparaît pas dans le texte donné (à vérifier dans le chapitre complet ; sinon il s'agit d'une invention). Le reste est cohérent : seuils de 6 s, « magie des 8 secondes », audace des 12 s, effondrement de la PDC à 100 mm, et le parallèle A/B/C (4 s agressive, 8 s juste, 12 s oppressante) correspondent exactement au chapitre et à l'énoncé, sans mesure inventée.",
+   "controles": [
+    {
+     "expression": "100-50",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "12-8",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "8+4",
+     "valeur": "12",
+     "ok": true,
+     "calcule": "12"
+    },
+    {
+     "expression": "8-4",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Exercice 2 : L'archéologie du prompt",
+   "corrige": "**Démarche attendue**\nL'étudiant doit soumettre deux prompts à un générateur de vidéo par IA pour observer l'impact du vocabulaire technique sur l'espace latent du modèle.\n- **Génération 1 (Prompt exact de la Fiche Z-001 du chapitre) :** *« Cinematic slow optical zoom in, 50mm to 85mm, static camera, medium shot of a man realizing a dark truth, ending on a tight close-up of his eyes, shallow depth of field, background melting into soft bokeh, dramatic chiaroscuro lighting, 8 seconds, highly detailed, photorealistic, anamorphic lens flare subtle. »*\n- **Génération 2 (Prompt modifié) :** Remplacement de la mécanique optique par *« camera moves closer to the face »*.\n\n**Analyse comparative et optique**\n- **Génération 1 (Zoom optique) :** Le modèle, guidé par les termes *« optical zoom »*, *« 50mm to 85mm »* et *« static camera »*, doit simuler une modification du champ de vision sans translation spatiale. On doit observer une **compression de l'arrière-plan** (les plans semblent s'écraser et se rapprocher du sujet) et une diminution de la profondeur de champ (le bokeh se prononce). La parallaxe entre le sujet et l'arrière-plan reste figée.\n- **Génération 2 (Travelling avant / Dolly in) :** L'expression *« moves closer »* induit une translation 3D de la caméra virtuelle. On observera un changement de **parallaxe** : les objets en arrière-plan se déplaceront latéralement par rapport au sujet, et la perspective globale de la scène sera modifiée, ce qui trahit l'intention d'un zoom optique.\n\n**Gestion des artefacts (Erreurs fréquentes)**\nSur des durées de 8 secondes, l'IA peut subir ce que le chapitre nomme des « hallucinations temporelles » ou une morphose (le modèle \"oublie\" la texture du visage et génère des détails parasites). L'étudiant doit noter si la cohérence sémantique et optique est maintenue jusqu'à la fin du zoom, et comprendre que l'ancrage dans le vocabulaire technique (Génération 1) aide à structurer l'interpolation de l'IA.",
+   "valide": false,
+   "erreurs": "Raisonnement optique exact (compression vs parallaxe, caméra statique vs dolly) et cohérent avec le chapitre, mais deux attributions invérifiables/douteuses : (1) le « prompt exact de la Fiche Z-001 » est reconstitué intégralement alors que la fiche n'apparaît pas dans l'extrait fourni — le corrigé affirme l'exactitude d'un contenu non fourni ; (2) l'expression « hallucinations temporelles » est présentée comme nommée par le chapitre alors qu'elle n'existe pas dans l'extrait. Aucune mesure physique inventée par ailleurs.",
+   "controles": [
+    {
+     "expression": "50*1",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    },
+    {
+     "expression": "85*1",
+     "valeur": "85",
+     "ok": true,
+     "calcule": "85"
+    },
+    {
+     "expression": "8*1",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "85-85+50",
+     "valeur": "50",
+     "ok": true,
+     "calcule": "50"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Exercice 3 : L'analyse comparative",
+   "corrige": "**Critères d'une bonne réponse**\nUne excellente copie ne se contente pas de lister des films. Elle doit :\n1. Identifier précisément les 4 paramètres (durée, sujet, intention, PDC).\n2. Justifier le lien entre la technique optique et l'effet narratif.\n3. Ne pas inventer de mesures : si l'étudiant n'a pas de chronomètre, il doit donner une estimation raisonnée (ex: \"environ 8 secondes, correspondant au temps d'une micro-expression\").\n4. S'appuyer sur des œuvres réelles vues par l'étudiant (aucun film fictif ne doit être présenté comme réel).\n\n**Exemple de réponse modèle (Grille d'analyse)**\n*Note pédagogique : Les exemples ci-dessous sont des archétypes génériques pour illustrer la méthode d'analyse. L'étudiant doit les remplacer par les mesures réelles issues de ses propres visionnages.*\n\n| Genre | Sujet ciblé | Intention narrative | Durée approx. | Impact de la PDC |\n|---|---|---|---|---|\n| **Thriller** | Objet symbolique | Révélation (sacralisation de l'objet) | $\\sim 10\\text{ s}$ | L'arrière-plan se désintègre dans le flou pour isoler la menace. |\n| **Drame intimiste** | Visage (regard) | Prise de conscience | $\\sim 8\\text{ s}$ | Passage d'un flou léger à un bokeh prononcé, mimant l'hyper-focus cognitif. |\n| **Western** | Horizon / Paysage | Focalisation (menace, immensité) | $\\sim 12\\text{ s}$ | Compression écrasante des plans lointains, l'espace devient une entité menaçante. |\n\n**Comparaison des maîtres du cinéma (Synthèse)**\nL'analyse doit aboutir à une comparaison des intentions, comme suggéré dans le chapitre :\n- **L'approche de Steven Spielberg :** Le zoom lent est souvent utilisé pour créer de l'émerveillement ou de la terreur. Le resserrement de l'attention force le spectateur à partager le choc ou la fascination du personnage face à l'inconnu. La PDC réduite isole le sujet de son environnement pour amplifier l'émotion immédiate.\n- **L'approche de Hou Hsiao-hsien :** Le zoom lent y est employé pour créer de la distance et de la mélancolie. Plutôt que d'envahir l'intimité du personnage, le zoom agit comme un regard qui se penche avec retenue sur la condition humaine, transformant le visage ou le paysage en un tableau contemplatif où le temps semble suspendu.\n\n*Conclusion du corrigé :* Le zoom avant lent est bien un « caméléon émotionnel ». Sa maîtrise réside dans l'alignement parfait entre la physique de la lentille (focale, PDC, temps) et la psychologie du récit.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "12-8",
+     "valeur": "4",
+     "ok": true,
+     "calcule": "4"
+    },
+    {
+     "expression": "10*1",
+     "valeur": "10",
+     "ok": true,
+     "calcule": "10"
+    },
+    {
+     "expression": "8*1",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    },
+    {
+     "expression": "5*1",
+     "valeur": "5",
+     "ok": true,
+     "calcule": "5"
+    }
+   ]
+  }
+ ]
+}

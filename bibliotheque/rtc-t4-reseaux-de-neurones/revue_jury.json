@@ -1,0 +1,144 @@
+{
+ "slug": "rtc-t4-reseaux-de-neurones",
+ "titre": "Les Traductions du Calcul — Tome 4 : Les Réseaux de Neurones comme Machines",
+ "edition": "Bibliothèque historique",
+ "note_jury": 15.0,
+ "verdicts": {
+  "publier": 0,
+  "reviser": 5,
+  "ecarter": 0
+ },
+ "criteres": {
+  "attrait": 11.8,
+  "ecriture": 16.4,
+  "fiabilite": 17.0,
+  "valeur": 15.0,
+  "originalite": 16.4,
+  "revision": 15.6
+ },
+ "jures": 5,
+ "avis": {
+  "Vérificateur des faits": {
+   "attrait": 14,
+   "ecriture": 16,
+   "fiabilite": 13,
+   "valeur": 16,
+   "originalite": 16,
+   "revision": 12,
+   "verdict": "reviser",
+   "forces": "Le projet est clair, pédagogique et original : la comptabilité des ressources et les coûts de traduction donnent une colonne vertébrale solide à un sujet technique, avec une bibliographie historique bien choisie.",
+   "faiblesses": "Quelques affirmations mathématiques sont fausses ou trop absolues — dérivée de la fonction de seuil « infinie », nécessité des activations continues — et la preuve « PROUVÉ » de simulation d'un automate fini par un réseau récurrent à seuil semble incorrecte dans sa construction à une porte par état.",
+   "score": 14.3
+  },
+  "Critique": {
+   "attrait": 12,
+   "ecriture": 16,
+   "fiabilite": 18,
+   "valeur": 15,
+   "originalite": 16,
+   "revision": 16,
+   "verdict": "reviser",
+   "forces": "Cadre unificateur des sept colonnes et thèse nette sur le coût des traductions entre modèles, servis par une écriture directe et des preuves rigoureuses.",
+   "faiblesses": "Cible très technique et apparatus scolaire (marqueurs CONNU/PROUVÉ, preuves intégrales) qui limitent l'attrait pour le grand public.",
+   "score": 15.25
+  },
+  "Pédagogue": {
+   "attrait": 11,
+   "ecriture": 17,
+   "fiabilite": 18,
+   "valeur": 16,
+   "originalite": 17,
+   "revision": 17,
+   "verdict": "reviser",
+   "forces": "Cadre unificateur des sept colonnes de ressources et thèse des traductions entre modèles, exposés avec des preuves rigoureuses et une bibliographie de référence.",
+   "faiblesses": "Densité théorique très élevée (circuits à seuil, profondeur bornée, complétude) qui freine l'attrait et l'accessibilité pour le grand public.",
+   "score": 15.55
+  },
+  "Éditeur grand public": {
+   "attrait": 11,
+   "ecriture": 16,
+   "fiabilite": 18,
+   "valeur": 14,
+   "originalite": 17,
+   "revision": 16,
+   "verdict": "reviser",
+   "forces": "Cadre original et rigoureux — le registre à sept colonnes pour comparer ce que chaque traduction entre modèles conserve ou perd — soutenu par une écriture claire, une progression pédagogique et des preuves soignées.",
+   "faiblesses": "Le traitement reste trop mathématique (énoncés, preuves au fil du texte, jargon de complexité) pour qu'un lecteur ordinaire achète, lira et recommande le livre sans passer un cap d'exigence rarement justifié dans l'annonce.",
+   "score": 14.95
+  },
+  "Directeur commercial": {
+   "attrait": 11,
+   "ecriture": 17,
+   "fiabilite": 18,
+   "valeur": 14,
+   "originalite": 16,
+   "revision": 17,
+   "verdict": "reviser",
+   "forces": "Cadre original de comptabilité des ressources entre modèles, preuves solides et bibliographie canonique sur un sujet porteur.",
+   "faiblesses": "Démarche trop théorique et conditionnée au reste de la série pour séduire un lectorat de grand public.",
+   "score": 15.15
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Corriger la preuve automate fini → réseau récurrent à seuil : une seule porte par état ne peut pas réaliser une transition arbitraire en encodage one-hot ; introduire les portes intermédiaires nécessaires ou requalifier le résultat."
+  },
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Remplacer « gradient infini » par « gradient nul presque partout et non défini au seuil » et nuancer le caractère « nécessaire » des activations continues."
+  },
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Auditer les étiquettes « PROUVÉ » et « CONNU » ainsi que les affirmations historiques, notamment sur McCulloch-Pitts et la simulation exacte par ReLU."
+  },
+  {
+   "juré": "Critique",
+   "texte": "Alléger les marqueurs (CONNU/PROUVÉ) et l'appareil de preuves pour le lecteur non spécialiste"
+  },
+  {
+   "juré": "Critique",
+   "texte": "Corriger les petites incohérences numériques de l'exemple en virgule flottante"
+  },
+  {
+   "juré": "Critique",
+   "texte": "Ancrer chaque partie dans des exemples concrets accessibles sans sacrifier la rigueur"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Ajouter des ponts concrets et exemples accessibles en début de chaque partie"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Encadrer ou alléger les preuves longues pour les lecteurs non théoriciens"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Uniformiser le formatage numérique et vérifier les exemples de précision flottante"
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Basculer les preuves complètes en annexe et ne garder au fil du texte que l'intuition, l'énoncé et les conséquences sur les ressources."
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Ancrer chaque partie dans des exemples concrets et actuels (transformers, LLM, coûts d'entraînement) pour que la comptabilité des machines devienne un enjeu lisible par tous."
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Réécrire l'annonce et l'introduction grand public : lecteur visé, promesse claire, fil rouge sans jargon, et place de ce tome dans la série."
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Clarifier dès l'intro les apports concrets pour un lecteur non spécialiste"
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Alléger le ton académique et réduire la dépendance aux tomes précédents"
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Repositionner le livre sur le marché ML grand public sans trahir la rigueur"
+  }
+ ]
+}

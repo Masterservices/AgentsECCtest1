@@ -1,0 +1,15 @@
+{
+ "id": "E008",
+ "chapitre": 4,
+ "nature": "Théorème",
+ "titre": "4.3 (XOR",
+ "enonce": "$\\mathrm{XOR}\\notin\\mathcal T_2$, quels que soient les poids réels et le seuil réel",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "non prouvé",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 3,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:35:2: error: unsolved goals\ncase h.inl.inr\nw₁ w₂ θ : ℝ\nh : ∀ (x₁ x₂ : ℕ), x₁ ≤ 1 → x₂ ≤ 1 → neurone_seuil w₁ w₂ θ x₁ x₂ = xor_val x₁ x₂\nhx₁ : 0 ≤ 1\nhx₂ : 1 ≤ 1\nh01 : θ ≤ w₂\nhw₂ : w₂ ≥ θ\nh10 : θ ≤ w₁\nhw₁ : w₁ ≥ θ\nht : (w₁ + w₂) / 2 ≥ θ\n⊢ θ ≤ w₁ * 2⁻¹ + w₂ * 2⁻¹\nFichier.lean:57:2: error: unsolved goals\ncase h.inr.inl\nw₁ w₂ θ : ℝ\nh : ∀ (x₁ x₂ : ℕ), x₁ ≤ 1 → x₂ ≤ 1 → neurone_seuil w₁ w₂ θ x₁ x₂ = xor_val x₁ x₂\nhx₁ : 1 ≤ 1\nhx₂ : 0 ≤ 1\nh10 : θ ≤ w₁\nhw₁ : w₁ ≥ θ\nh01 : θ ≤ w₂\nhw₂ : w₂ ≥ θ\nht : (w₁ + w₂) / 2 ≥ θ\n⊢ θ ≤ w₁ * 2⁻¹ + w₂ * 2⁻¹\nFichier.lean:56:10: warning: This simp argument is unused:\n  ht\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:78:10: warning: This simp argument is unused:\n  ht\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:86:12: warning: This simp argument is unused:\n  h_cond\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h_cond'] at h11 ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:86:20: warning: This simp argument is unused:\n  h_cond'\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h_cond] at h11 ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:90:12: warning: This simp argument is unused:\n  h_cond\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h_cond'] at h11 ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:90:20: warning: This simp argument is unused:\n  h_cond'\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h_cond] at h11 ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFichier.lean:96:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead\n\nHint: Replace the deprecated name:\n  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲\nFichier.lean:109:4: error: `simp` made no progress\nFichier.lean:117:2: error: `simp` made no progress\n",
+ "hypotheses_ajoutees": "Aucune hypothèse ajoutée, modélisation fidèle du livre."
+}

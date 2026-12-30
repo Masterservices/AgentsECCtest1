@@ -1,0 +1,40 @@
+{
+ "retouches": [
+  {
+   "id": "R1-VF-roulis-zoom",
+   "type": "inserer_apres",
+   "ancre": "La focale est un traducteur.",
+   "texte": "Il convient de rappeler ici que le zoom est une modification de la focale (et non de la distance caméra-sujet) et qu'il faut distinguer nettement ce geste optique du roulis, lequel est une rotation mécanique.",
+   "justification": "Ajout de la définition du zoom et de sa distinction d'avec le roulis, absentes du texte original."
+  },
+  {
+   "id": "R1-VF-perte-recadrage",
+   "type": "inserer_apres",
+   "ancre": "Le grand angle n'aime pas le désordre : il le rend éloquent, mais il le rend aussi illisible.",
+   "texte": "De plus, le recadrage induit par l'inclinaison ampute d'abord une bande (perte linéaire, proportionnelle à $\\tan \\theta$) avant de réduire l'aire utile (perte de surface, proportionnelle à $\\cos \\theta$) ; la confusion des deux conduit à surestimer la marge de sécurité.",
+   "justification": "Précision sur la nature linéaire puis surfacique de la perte due au recadrage et avertissement sur la marge de sécurité."
+  },
+  {
+   "id": "R13-BU-nuancer-absolus",
+   "type": "remplacer",
+   "ancre": "Le spectateur ne sait pas ce qu'il voit.",
+   "texte": "Le spectateur aura tendance à ne pas percevoir ce qu'il voit.",
+   "justification": "Nuance de l'affirmation absolue sur la perception du spectateur (adaptation de la formule exacte de la consigne à celle présente dans le texte)."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1-VF-perte-recadrage (Chapitre 5)",
+   "raison": "Consigne applicable au chapitre 5, non traité ici."
+  },
+  {
+   "id": "R1-VF-roulis-zoom (Chapitre 14)",
+   "raison": "Consigne applicable au chapitre 14, non traité ici."
+  },
+  {
+   "id": "R13-BU-nuancer-absolus (Chapitre 14)",
+   "raison": "Consigne applicable au chapitre 14, non traité ici."
+  }
+ ],
+ "modele": "qwen-3.7-max-thinking"
+}

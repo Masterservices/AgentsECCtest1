@@ -1,0 +1,19 @@
+[
+ {
+  "accepte": false,
+  "raison": "La retouche renvoie le calcul à un « encadré en fin de section » qui n'apparaît ni dans le passage ni dans le contexte fourni : renvoi invérifiable, donc référence non posée dans le livre. Elle supprime au passage les formules de la pression nette et du flux normalisé ainsi que la définition du TCF (exp[K(1/T_réf − 1/T)], K ≈ 2700), c'est-à-dire le cœur technique de la section, ce qui dépasse la retouche ciblée exigée ; « un tel facteur » ne s'appuie plus que sur une mention lointaine. Le registre passe d'une voix pédagogique à la première personne à un renvoi sec, contraire à la voix du livre. (Le chiffre 1,13 à 29 °C est en revanche exact.)",
+  "texte_corrige": null,
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée et cohérente : insertion d'un encadré de définitions après la phrase d'ancrage, sans changer la numérotation (la section 3 suit intacte), la voix du chapitre ni les notations déjà posées (sous-scripts fr_alim/perm/conc/mes/réf). Formules vérifiées : la pression nette a la bonne structure et les bons signes (moyenne hydraulique − P_perm − (π_moy − π_perm)) ; la normalisation de flux J_norm = (J_mes/TCF)×(P_net,réf/P_net,mes) est correcte ; TCF = exp[K(1/T_réf − 1/T)] avec K ~ 2700 K donne ≈ 3 %/°C près de 25 °C, ordre de grandeur physiquement plausible et explicitement rattaché à la fiche fabricant (pas présenté comme constante universelle). Aucune référence bibliographique, marque ou outil ajouté ; aucun billet inventé. L'encadré éclaire la discussion immédiate sur le flux normalisé sans contredire le reste du passage.",
+  "modele": "xiaomi-mimo-2.6"
+ },
+ {
+  "accepte": true,
+  "raison": "Retouche ciblée, dans la voix du chapitre, sans bouleverser le plan : hypothèses et limites de la normalisation cohérentes avec l'ancre, non-linéarités citées (polarisation de concentration, compression du gâteau, perméabilité pression-dépendante) standards, TCF = 1 exactement à 25 °C vérifié sur la formule en kelvin, distinction TCF/TFC factuellement exacte, aucune référence bibliographique ajoutée. Trois correctifs mineurs restent nécessaires : (1) ΔP désigne déjà la perte de charge dans ce chapitre, et la pression nette P_net du chapitre intègre déjà le terme osmotique — écrire le flux en J_w = A·P_net évite à la fois la collision de symbole et le doublecomptage de Δπ, tout en restant compatible avec J_norm ∝ P_net ; (2) le π majuscule ΔΠ rompt avec la notation π déjà posée ; (3) la mention « introduite au chapitre 3 » est une référence interne invérifiable, à retirer au nom de la règle interdisant toute référence inventée. Avec ces retouches, la proposition devient acceptable.",
+  "texte_corrige": "Cette normalisation repose sur plusieurs hypothèses : une température de référence fixée à 25 °C, un état de propreté initial de la membrane, une pression nette motrice et une salinité de référence constantes. Son domaine de validité se limite aux écarts modérés autour de ces références ; au-delà, les non-linéarités (polarisation de concentration, compression du gâteau, variation de la perméabilité avec la pression) rendent la correction approximative. Par construction, le facteur de correction thermique vaut exactement 1 à 25 °C, et le flux d'eau $J_w = A\\,P_{\\text{net}}$ — où A désigne la perméabilité de la membrane — s'annule quand $P_{\\text{net}} = 0$, c'est-à-dire quand la pression appliquée égale la différence de pression osmotique, puis change de signe si $P_{\\text{net}} < 0$, ce qui correspondrait à un régime d'osmose directe que la normalisation ne décrit plus. Notons enfin que le sigle TCF désigne ici le facteur de correction thermique (*Temperature Correction Factor*) et ne doit pas être confondu avec TFC (*Thin-Film Composite*), qui qualifie une famille de membranes composites.",
+  "modele": "xiaomi-mimo-2.6"
+ }
+]

@@ -1,0 +1,92 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Course d'un vérin à parois plissantes",
+   "corrige": "**Exercice 1 — Course d'un vérin à parois plissantes**\n\n**1. Force axiale exercée par la pression**\n\nL'aire projetée sur laquelle s'applique la pression est donnée par la formule du cours : $A_{\\mathrm{eff}} = \\pi R^2$.\nAvec $R = 10\\,\\mathrm{mm} = 0{,}010\\,\\mathrm{m}$, on obtient :\n$$A_{\\mathrm{eff}} = \\pi \\times (0{,}010)^2 \\approx 3{,}14 \\times 10^{-4}\\,\\mathrm{m^2}$$\nLa force axiale $F$ générée par la pression $p = 120\\,\\mathrm{kPa} = 120 \\times 10^3\\,\\mathrm{Pa}$ est :\n$$F = p A_{\\mathrm{eff}} = 120 \\times 10^3 \\times 3{,}14 \\times 10^{-4} \\approx 37{,}7\\,\\mathrm{N}$$\n\n**2. Raideur équivalente du soufflet**\n\nLe texte précise qu'un soufflet se modélise comme $N$ ressorts en série, chacun de raideur $k_p$. La raideur équivalente $k_{\\mathrm{eq}}$ de $N$ ressorts en série est :\n$$k_{\\mathrm{eq}} = \\frac{k_p}{N}$$\nAvec $N = 6$ et $k_p = 3{,}8 \\times 10^3\\,\\mathrm{N/m}$ :\n$$k_{\\mathrm{eq}} = \\frac{3800}{6} \\approx 633\\,\\mathrm{N/m}$$\n\n**3. Course élastique et comparaison avec la course géométrique**\n\nLa course élastique prédite $\\Delta L_{\\mathrm{élast}}$ sous l'effet de la force $F$ est donnée par la loi de Hooke :\n$$\\Delta L_{\\mathrm{élast}} = \\frac{F}{k_{\\mathrm{eq}}} = \\frac{37{,}7}{633} \\approx 0{,}0595\\,\\mathrm{m} = 59{,}5\\,\\mathrm{mm}$$\n\nLa course géométrique maximale $\\Delta L_{\\mathrm{géom}}$ correspond à l'extension maximale de chaque pli. Le pas initial est $q_0 = 12\\,\\mathrm{mm}$ et le pas maximal est $q_{\\max} = 22\\,\\mathrm{mm}$. L'extension maximale par pli est donc $q_{\\max} - q_0 = 10\\,\\mathrm{mm}$. Pour $N = 6$ plis :\n$$\\Delta L_{\\mathrm{géom}} = N (q_{\\max} - q_0) = 6 \\times 10 = 60\\,\\mathrm{mm}$$\n\n**Conclusion :** La course élastique prédite ($59{,}5\\,\\mathrm{mm}$) est extrêmement proche de la course géométrique maximale ($60\\,\\mathrm{mm}$). Le soufflet travaille donc presque en butée mécanique. En pratique, la raideur d'un pli n'est pas constante : elle augmente fortement en fin d'extension (raidissement géométrique et matériel). Le modèle linéaire surestime donc la course réelle. Une marge de conception est indispensable pour éviter d'endommager les plis par poinçonnement ou fatigue excessive.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "π*(0.010)^2",
+     "valeur": "3.14e-4",
+     "ok": null
+    },
+    {
+     "expression": "120000*π*(0.010)^2",
+     "valeur": "37.7",
+     "ok": null
+    },
+    {
+     "expression": "120000*π*(0.010)^2/(3800/6)",
+     "valeur": "0.0595",
+     "ok": null
+    },
+    {
+     "expression": "6*(22-12)",
+     "valeur": "60",
+     "ok": true,
+     "calcule": "60"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Force d'un muscle SMA",
+   "corrige": "**Exercice 2 — Force d'un muscle SMA**\n\n**1. Force développée par un fil**\n\nLa section droite du fil de diamètre $d = 0{,}5\\,\\mathrm{mm} = 0{,}5 \\times 10^{-3}\\,\\mathrm{m}$ est :\n$$A = \\pi \\left(\\frac{d}{2}\\right)^2 = \\pi \\times (0{,}25 \\times 10^{-3})^2 \\approx 1{,}96 \\times 10^{-7}\\,\\mathrm{m^2}$$\nLa force de contraction $F_1$ s'obtient en multipliant la contrainte de transformation $\\sigma_{\\mathrm{trans}}$ par la section :\n$$F_1 = \\sigma_{\\mathrm{trans}} A = 180 \\times 10^6 \\times 1{,}96 \\times 10^{-7} \\approx 35{,}3\\,\\mathrm{N}$$\n\n**2. Force d'un faisceau de 12 fils**\n\nEn supposant une répartition idéale et uniforme de la charge et de la température, la force totale est la somme des forces individuelles :\n$$F_{12} = 12 \\times F_1 = 12 \\times 35{,}3 \\approx 424\\,\\mathrm{N}$$\n\n**3. Travail mécanique et énergie sensible**\n\nLa course récupérée par le faisceau (identique à celle d'un fil) est :\n$$\\Delta L = \\varepsilon L = 0{,}04 \\times 0{,}10 = 0{,}004\\,\\mathrm{m} = 4\\,\\mathrm{mm}$$\nLe travail mécanique fourni sur un cycle est :\n$$W = F_{12} \\Delta L = 424 \\times 0{,}004 \\approx 1{,}7\\,\\mathrm{J}$$\n\nCalculons maintenant l'énergie thermique nécessaire. Le volume total des 12 fils est :\n$$V_{12} = 12 \\times A \\times L = 12 \\times 1{,}96 \\times 10^{-7} \\times 0{,}10 \\approx 2{,}35 \\times 10^{-7}\\,\\mathrm{m^3}$$\nLa masse totale est :\n$$m = \\rho V_{12} = 6450 \\times 2{,}35 \\times 10^{-7} \\approx 1{,}52 \\times 10^{-3}\\,\\mathrm{kg}$$\nL'énergie sensible (chaleur nécessaire pour élever la température de $\\Delta T = 60\\,\\mathrm{K}$) est :\n$$Q_{\\mathrm{sens}} = m c \\Delta T = 1{,}52 \\times 10^{-3} \\times 500 \\times 60 \\approx 45{,}6\\,\\mathrm{J}$$\n\n**Comparaison et effet de la chaleur latente :**\nLe travail mécanique ($1{,}7\\,\\mathrm{J}$) est très inférieur à l'énergie sensible dépensée ($45{,}6\\,\\mathrm{J}$), ce qui donne un rendement thermomécanique apparent d'environ $3{,}7\\,\\%$. \nDe plus, il faut ajouter la chaleur latente de transformation $m L_t$ (énergie nécessaire au changement de phase martensite-austénite), ainsi que les pertes thermiques vers l'environnement. L'énergie totale à fournir est donc bien supérieure à $45{,}6\\,\\mathrm{J}$, ce qui réduit encore le rendement global. Ce résultat illustre parfaitement la remarque du chapitre : le NiTi offre une grande compacité et une forte densité de déplacement, mais son efficacité énergétique reste très modeste.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "π*(0.25e-3)^2",
+     "valeur": "1.96e-7",
+     "ok": null
+    },
+    {
+     "expression": "180e6*π*(0.25e-3)^2",
+     "valeur": "35.3",
+     "ok": null
+    },
+    {
+     "expression": "12*180e6*π*(0.25e-3)^2*0.04*0.10",
+     "valeur": "1.70",
+     "ok": null
+    },
+    {
+     "expression": "6450*12*π*(0.25e-3)^2*0.10*500*60",
+     "valeur": "45.6",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Comparaison de bandes passantes pour une préhension",
+   "corrige": "**Exercice 3 — Comparaison de bandes passantes pour une préhension**\n\n**Analyse fréquentielle des actionneurs**\n\nPour un système du premier ordre de constante de temps $\\tau$, la fonction de transfert en boucle ouverte a pour module une fréquence de coupure à $-3\\,\\mathrm{dB}$ donnée par $f_c = \\frac{1}{2\\pi\\tau}$, et son déphasage à une fréquence $f$ est $\\varphi = -\\arctan(2\\pi f \\tau)$.\nLa pince doit réagir à un glissement détecté à $5\\,\\mathrm{Hz}$, et on évalue le déphasage à $f = 2\\,\\mathrm{Hz}$ pour comparer les dynamiques.\n\n**1. Muscle pneumatique (PAM)**\n- Constante de temps : $\\tau_{\\mathrm{PAM}} = 0{,}12\\,\\mathrm{s}$\n- Fréquence de coupure : $f_c = \\frac{1}{2\\pi \\times 0{,}12} \\approx 1{,}33\\,\\mathrm{Hz}$\n- Déphasage à $2\\,\\mathrm{Hz}$ : $\\varphi = -\\arctan(2\\pi \\times 2 \\times 0{,}12) = -\\arctan(1{,}51) \\approx -56^\\circ$\n\n**2. Fil à mémoire de forme (SMA)**\n- Constante de temps : $\\tau_{\\mathrm{SMA}} = 2{,}0\\,\\mathrm{s}$\n- Fréquence de coupure : $f_c = \\frac{1}{2\\pi \\times 2{,}0} \\approx 0{,}08\\,\\mathrm{Hz}$\n- Déphasage à $2\\,\\mathrm{Hz}$ : $\\varphi = -\\arctan(2\\pi \\times 2 \\times 2{,}0) = -\\arctan(25{,}1) \\approx -88^\\circ$\n\n**3. Élastomère diélectrique (DEA)**\n- Constante de temps : $\\tau_{\\mathrm{DEA}} = 0{,}008\\,\\mathrm{s}$\n- Fréquence de coupure : $f_c = \\frac{1}{2\\pi \\times 0{,}008} \\approx 19{,}9\\,\\mathrm{Hz}$\n- Déphasage à $2\\,\\mathrm{Hz}$ : $\\varphi = -\\arctan(2\\pi \\times 2 \\times 0{,}008) = -\\arctan(0{,}10) \\approx -6^\\circ$\n\n**Conclusion sur la capacité de réaction anti-glissement**\n\nPour corriger un glissement à $5\\,\\mathrm{Hz}$, l'actionneur doit posséder une bande passante bien supérieure à cette fréquence et un déphasage minimal pour ne pas déstabiliser la boucle de commande.\n- **Le DEA** est le seul candidat viable pour cette tâche rapide : sa fréquence de coupure ($\\sim 20\\,\\mathrm{Hz}$) est largement au-dessus de $5\\,\\mathrm{Hz}$, et son déphasage reste très faible. Il peut assurer le réflexe anti-glissement.\n- **Le PAM** est trop lent ($f_c \\approx 1{,}3\\,\\mathrm{Hz}$). À $2\\,\\mathrm{Hz}$, son amplitude est déjà atténuée et son déphasage important ($-56^\\circ$). Il est inadapté à la correction rapide, mais reste excellent pour la fermeture lente et le maintien de la prise (force importante, douceur).\n- **Le SMA** est quasi-inexistant dans la bande utile ($f_c \\approx 0{,}08\\,\\mathrm{Hz}$, déphasage de $-88^\\circ$). Il ne peut pas participer à une boucle de réflexe. Son usage doit être réservé à de l'anticipation (pré-chauffe, pré-positionnement) ou à des verrouillages lents.\n\n**Ouverture architecturale :** Une solution hybride est souvent retenue en robotique souple. On utilise un actionneur lent mais puissant (PAM ou SMA) pour la préhension globale, et on ajoute une élasticité série (SEA) ou un DEA localisé pour fournir une mesure de force immédiate et absorber le choc initial ou corriger le micro-glissement. La commande vient alors exploiter la complémentarité des échelles de temps.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1/(2*π*0.12)",
+     "valeur": "1.33",
+     "ok": null
+    },
+    {
+     "expression": "1/(2*π*2)",
+     "valeur": "0.08",
+     "ok": null
+    },
+    {
+     "expression": "1/(2*π*0.008)",
+     "valeur": "19.9",
+     "ok": null
+    },
+    {
+     "expression": "-atan(2*π*2*0.12)*180/π",
+     "valeur": "-56",
+     "ok": null
+    }
+   ]
+  }
+ ]
+}

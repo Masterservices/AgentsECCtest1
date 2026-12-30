@@ -1,0 +1,144 @@
+{
+ "slug": "lemoon-app-stack-donnees-api",
+ "titre": "Lemoon, du flux au schéma",
+ "edition": "Lemoon app",
+ "note_jury": 12.3,
+ "verdicts": {
+  "publier": 0,
+  "reviser": 3,
+  "ecarter": 2
+ },
+ "criteres": {
+  "attrait": 7.0,
+  "ecriture": 14.0,
+  "fiabilite": 16.6,
+  "valeur": 12.8,
+  "originalite": 10.0,
+  "revision": 15.0
+ },
+ "jures": 5,
+ "avis": {
+  "Vérificateur des faits": {
+   "attrait": 12,
+   "ecriture": 13,
+   "fiabilite": 15,
+   "valeur": 16,
+   "originalite": 9,
+   "revision": 15,
+   "verdict": "reviser",
+   "forces": "Le plan est cohérent, le périmètre MVP est bien borné et les références classiques sont globalement exactes.",
+   "faiblesses": "La relecture est perfectible (coquille « orderedée », phrase anglaise non traduite) et plusieurs affirmations techniques ou renvois au cadrage restent insuffisamment sourcés ou vérifiables.",
+   "score": 13.5
+  },
+  "Critique": {
+   "attrait": 7,
+   "ecriture": 13,
+   "fiabilite": 17,
+   "valeur": 13,
+   "originalite": 10,
+   "revision": 15,
+   "verdict": "reviser",
+   "forces": "Structure claire en cinq parties, ton direct et honnête sur les limites (juridiques, périmètre MVP), bibliographie solide et raisonnement technique traçable.",
+   "faiblesses": "Public très niche et dépendance forte au cadrage interne Lemoon, avec coquilles et passages entièrement en anglais au milieu du texte français.",
+   "score": 12.3
+  },
+  "Pédagogue": {
+   "attrait": 7,
+   "ecriture": 15,
+   "fiabilite": 17,
+   "valeur": 14,
+   "originalite": 11,
+   "revision": 15,
+   "verdict": "reviser",
+   "forces": "Méthode très concrète et traçable qui livre au lecteur des artefacts exécutables (schémas, OpenAPI, CI) pour construire un MVP sans figer le produit.",
+   "faiblesses": "Ancrage trop spécifique au projet Lemoon et technique pointue, ce qui limite l'attrait et la portée pratique pour le grand public.",
+   "score": 12.85
+  },
+  "Éditeur grand public": {
+   "attrait": 3,
+   "ecriture": 15,
+   "fiabilite": 17,
+   "valeur": 8,
+   "originalite": 9,
+   "revision": 15,
+   "verdict": "ecarter",
+   "forces": "Ouvrage technique clair, structuré et sourcé, avec une méthode rigoureuse de conception d'MVP social-commerce.",
+   "faiblesses": "Très faible attrait pour le lecteur ordinaire : contenu ultra spécialisé, ton de documentation de projet interne, peu d'enjeux humains ou d'histoire.",
+   "score": 10.75
+  },
+  "Directeur commercial": {
+   "attrait": 6,
+   "ecriture": 14,
+   "fiabilite": 17,
+   "valeur": 13,
+   "originalite": 11,
+   "revision": 15,
+   "verdict": "ecarter",
+   "forces": "Socle technique rigoureux, cadrage respecté, contrats OpenAPI et pratiques de sécurité solides, bibliographie de référence.",
+   "faiblesses": "Public très niche adossé au seul projet Lemoon, concurrence directe avec les ouvrages classiques qu'il cite, attrait faible pour le grand public et quelques maladresses de langue.",
+   "score": 12.3
+  }
+ },
+ "revisions": [
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Corriger la langue, les coquilles et traduire la phrase anglaise du chapitre 13."
+  },
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Sourcer précisément les renvois au cadrage, les RFC OAuth/OpenAPI et les choix de dialecte SQL."
+  },
+  {
+   "juré": "Vérificateur des faits",
+   "texte": "Faire valider le contrat OpenAPI et les affirmations juridiques par des experts avant publication."
+  },
+  {
+   "juré": "Critique",
+   "texte": "Corriger les fautes (ex. « orderedée ») et traduire les phrases anglaises isolées"
+  },
+  {
+   "juré": "Critique",
+   "texte": "Alléger les blocs YAML/README pour recentrer sur l'analyse plutôt que le listing"
+  },
+  {
+   "juré": "Critique",
+   "texte": "Détacher les références au cadrage §23/livres suivants pour élargir le lecteur hors équipe projet"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Dédier le cas Lemoon en exemple transposable pour élargir le lecteur"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Alléger le jargon et harmoniser français/anglais technique"
+  },
+  {
+   "juré": "Pédagogue",
+   "texte": "Renforcer les points de décision humaine et les limites du socle"
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Réécrire pour un public élargi en racontant les choix et les écueils du projet"
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Alléger les blocs YAML et les spécifications brutes au profit d'exemples commentés"
+  },
+  {
+   "juré": "Éditeur grand public",
+   "texte": "Ajouter des cas concrets, erreurs évitées et retours d'expérience accessibles"
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Généraliser le positionnement au-delà du projet Lemoon pour élargir le lectorat"
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Corriger anglicismes et coquilles (« orderedée », phrases en anglais)"
+  },
+  {
+   "juré": "Directeur commercial",
+   "texte": "Vérifier l'exécution et la mise en forme des blocs YAML et scripts"
+  }
+ ]
+}

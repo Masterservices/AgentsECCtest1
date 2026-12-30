@@ -1,0 +1,70 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Dimensionnement d'un système à deux étages",
+   "corrige": "**Question 1 : Récupération par étage**\n\nLe chapitre établit la relation entre le taux de conversion global $Y$ et la récupération par étage $y$ lorsque l'effort est réparti également sur $n$ étages :\n$$Y = 1 - (1-y)^n$$\nIci, on a $n = 2$ étages et on vise $Y = 60\\% = 0,60$. On isole $(1-y)$ :\n$$(1-y)^2 = 1 - Y = 1 - 0,60 = 0,40$$\n$$1-y = \\sqrt{0,40} \\approx 0,6325$$\n$$y = 1 - 0,6325 = 0,3675$$\nIl faut donc obtenir une récupération d'environ **36,8 % dans chaque étage**.\n\n---\n\n**Question 2 : Débits et salinités**\n\n**Premier étage :**\n- Débit d'alimentation : $Q_{f1} = 100$ m³/h.\n- Débit de perméat : $Q_{p1} = y \\times Q_{f1} = 0,3675 \\times 100 = 36,75$ m³/h.\n- Débit de rétentat (qui alimente le second étage) : $Q_{r1} = Q_{f1} - Q_{p1} = 100 - 36,75 = 63,25$ m³/h.\n- Salinité du perméat : avec un rejet $R = 99\\% = 0,99$, le perméat laisse passer 1 % du sel. $C_{p1} = C_{f1} \\times (1 - R) = 3000 \\times 0,01 = 30$ mg/L.\n- Salinité du rétentat : on utilise la formule indispensable du chapitre $\\frac{C_r}{C_f} = 1 + \\frac{Y_{étage} R}{1 - Y_{étage}}$ :\n$$C_{r1} = 3000 \\times \\left(1 + \\frac{0,3675 \\times 0,99}{1 - 0,3675}\\right) = 3000 \\times \\left(1 + \\frac{0,3638}{0,6325}\\right) \\approx 3000 \\times 1,575 = 4726 \\text{ mg/L}$$\n\n**Second étage :**\n- L'alimentation du second étage est le rétentat du premier : $Q_{f2} = Q_{r1} = 63,25$ m³/h et $C_{f2} = C_{r1} = 4726$ mg/L.\n- Débit de perméat : $Q_{p2} = y \\times Q_{f2} = 0,3675 \\times 63,25 \\approx 23,25$ m³/h.\n- Débit de rétentat final : $Q_{r2} = Q_{f2} - Q_{p2} = 63,25 - 23,25 = 40,00$ m³/h.\n*(Vérification : $Q_{p1} + Q_{p2} = 36,75 + 23,25 = 60$ m³/h, soit bien 60 % de 100 m³/h).*\n- Salinité du perméat final : $C_{p2} = C_{f2} \\times (1 - R) = 4726 \\times 0,01 \\approx 47,3$ mg/L.\n- Salinité du rétentat final :\n$$C_{r2} = 4726 \\times \\left(1 + \\frac{0,3675 \\times 0,99}{0,6325}\\right) \\approx 4726 \\times 1,575 \\approx 7445 \\text{ mg/L}$$\n*(Vérification : le facteur de concentration global théorique est $1/(1-Y) = 1/0,4 = 2,5$. On trouve $7445/3000 \\approx 2,48$, l'écart s'expliquant par le sel extrait dans les perméats).*\n\n---\n\n**Question 3 : Nombre de pressions et flux réels**\n\nChaque pression contient 6 éléments de 37 m², soit une surface par pression $S_p = 6 \\times 37 = 222$ m².\n\n**Premier étage :**\n- Surface requise pour le flux cible $J_{w1} = 27,5$ LMH (soit 27,5 L/m²/h) :\n$$S_1 = \\frac{Q_{p1}}{J_{w1}} = \\frac{36\\,750 \\text{ L/h}}{27,5 \\text{ L/m}^2\\text{/h}} \\approx 1336 \\text{ m}^2$$\n- Nombre de pressions : $N_1 = 1336 / 222 \\approx 6,02$. On retient **6 pressions**.\n- Surface réelle installée : $S_{1,réelle} = 6 \\times 222 = 1332$ m².\n- Flux réel obtenu : $J_{w1,réel} = 36\\,750 / 1332 \\approx 27,6$ LMH. Ce flux est très proche de la cible et tout à fait acceptable.\n\n**Second étage :**\n- Surface requise pour le flux cible $J_{w2} = 26$ LMH :\n$$S_2 = \\frac{Q_{p2}}{J_{w2}} = \\frac{23\\,250 \\text{ L/h}}{26 \\text{ L/m}^2\\text{/h}} \\approx 894 \\text{ m}^2$$\n- Nombre de pressions : $N_2 = 894 / 222 \\approx 4,03$. On retient **4 pressions**.\n- Surface réelle installée : $S_{2,réelle} = 4 \\times 222 = 888$ m².\n- Flux réel obtenu : $J_{w2,réel} = 23\\,250 / 888 \\approx 26,2$ LMH.\n\nLa disposition finale est donc de **6 pressions au premier étage et 4 au second** (soit un ratio 3:2), ce qui est cohérent avec la diminution du débit à traiter et le besoin de maintenir une vitesse de balayage suffisante.\n\n---\n\n**Question 4 : Rejet global composite**\n\nLe perméat final est le mélange des deux perméats. Sa concentration est la moyenne pondérée par les débits :\n$$C_{p,global} = \\frac{Q_{p1} C_{p1} + Q_{p2} C_{p2}}{Q_{p1} + Q_{p2}} = \\frac{(36,75 \\times 30) + (23,25 \\times 47,3)}{36,75 + 23,25}$$\n$$C_{p,global} = \\frac{1102,5 + 1099,7}{60} = \\frac{2202,2}{60} \\approx 36,7 \\text{ mg/L}$$\nLe rejet global composite vaut donc :\n$$R_{global} = 1 - \\frac{C_{p,global}}{C_f} = 1 - \\frac{36,7}{3000} \\approx 0,9878 \\text{ soit } \\mathbf{98,8\\%}$$\n\n**Explication :** Bien que chaque étage affiche individuellement un rejet de 99 %, le rejet global est inférieur (98,8 %). Cela s'explique par le fait que le second étage traite une eau déjà concentrée par le premier étage ($4726$ mg/L au lieu de $3000$ mg/L). Son perméat est donc mécaniquement plus salé ($47,3$ mg/L contre $30$ mg/L). Comme ce perméat plus chargé représente près de 39 % du débit total produit, il dégrade légèrement la qualité moyenne du produit final. C'est exactement pour cette raison que l'on utilise parfois une « deuxième passe » (retraitement du perméat) lorsque la qualité prime sur la récupération.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1-sqrt(0.4)",
+     "valeur": "0.3675",
+     "ok": true,
+     "calcule": "0.367544"
+    },
+    {
+     "expression": "3000*(1+0.3675*0.99/(1-0.3675))",
+     "valeur": "4726",
+     "ok": true,
+     "calcule": "4725.65"
+    },
+    {
+     "expression": "36750/27.5",
+     "valeur": "1336",
+     "ok": true,
+     "calcule": "1336.36"
+    },
+    {
+     "expression": "(36.75*30+23.25*47.3)/60",
+     "valeur": "36.7",
+     "ok": true,
+     "calcule": "36.7037"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Débit et salinité de la saumure",
+   "corrige": "**Question 1 : Débits de perméat et de rétentat**\n\nLe taux de conversion $Y$ est défini par le rapport du débit de perméat sur le débit d'alimentation : $Y = Q_p / Q_f$.\n- Débit de perméat : \n$$Q_p = Y \\times Q_f = 0,45 \\times 200 = \\mathbf{90 \\text{ m}^3\\text{/h}}$$\n- Débit de rétentat (saumure) : par conservation du volume ($Q_f = Q_p + Q_r$) :\n$$Q_r = Q_f - Q_p = 200 - 90 = \\mathbf{110 \\text{ m}^3\\text{/h}}$$\n\n---\n\n**Question 2 : Salinités par bilan de matière**\n\n- **Salinité du perméat ($C_p$) :**\nLe rejet observé est $R = 99,5\\% = 0,995$. La concentration du perméat est donc :\n$$C_p = C_f \\times (1 - R) = 35\\,000 \\times (1 - 0,995) = 35\\,000 \\times 0,005 = \\mathbf{175 \\text{ mg/L}}$$\n\n- **Salinité de la saumure ($C_r$) :**\nOn applique la conservation du sel : $Q_f C_f = Q_p C_p + Q_r C_r$. En isolant $C_r$ :\n$$C_r = \\frac{Q_f C_f - Q_p C_p}{Q_r} = \\frac{(200 \\times 35\\,000) - (90 \\times 175)}{110}$$\n$$C_r = \\frac{7\\,000\\,000 - 15\\,750}{110} = \\frac{6\\,984\\,250}{110} \\approx \\mathbf{63\\,493 \\text{ mg/L}}$$\n*(Note : on peut aussi utiliser la formule du chapitre $C_r = C_f [1 + Y R / (1-Y)] = 35\\,000 \\times [1 + (0,45 \\times 0,995)/0,55] \\approx 63\\,493$ mg/L, ce qui revient strictement au même).*\n\n---\n\n**Question 3 : Pression osmotique et pression d'alimentation**\n\n- **Pression osmotique de la saumure ($\\pi_r$) :**\nAvec la règle empirique de 0,8 bar par g/L de TDS, et une saumure à $63,5$ g/L (soit $63\\,493$ mg/L) :\n$$\\pi_r \\approx 63,5 \\times 0,8 \\approx \\mathbf{51 \\text{ bar}}$$\n*(À titre de comparaison, l'eau d'alimentation à 35 g/L a une pression osmotique d'environ 28 bar).*\n\n- **Pression d'alimentation requise ($P_f$) :**\nLa pression nette motrice (NDP) est minimale en sortie de module (côté saumure), car c'est là que la pression osmotique est maximale et que la pression hydraulique est amputée des pertes de charge ($\\Delta P$) le long du canal.\nOn souhaite $NDP_{sortie} \\approx 20$ bar. En négligeant la pression osmotique du perméat ($\\pi_p \\approx 0$) et en considérant la pression du perméat comme atmosphérique ($P_p \\approx 0$), la NDP en sortie s'écrit :\n$$NDP_{sortie} \\approx P_{sortie} - \\pi_r$$\n$$20 \\approx (P_f - \\Delta P) - 51 \\implies P_f \\approx 51 + 20 + \\Delta P$$\nEn ajoutant les 2 à 3 bar de perte de charge typiques dans les modules spiralés :\n$$P_f \\approx 71 + (2 \\text{ à } 3) = \\mathbf{73 \\text{ à } 74 \\text{ bar}}$$\nOn retrouve ici la plage de pression classique des usines de dessalement d'eau de mer modernes, ce qui justifie l'usage impératif d'un récupérateur d'énergie sur la saumure.\n\n---\n\n**Question 4 : Bilan massique du sel**\n\n- **Masse de sel dans le perméat :**\n$$m_{sel,p} = Q_p \\times C_p = 90 \\text{ m}^3\\text{/h} \\times 175 \\text{ g/m}^3 = 15\\,750 \\text{ g/h} = \\mathbf{15,75 \\text{ kg/h}}$$\n\n- **Masse de sel entrant :**\n$$m_{sel,f} = Q_f \\times C_f = 200 \\text{ m}^3\\text{/h} \\times 35\\,000 \\text{ g/m}^3 = 7\\,000\\,000 \\text{ g/h} = \\mathbf{7\\,000 \\text{ kg/h}}$$\n\n- **Comparaison :**\nLa fraction de sel qui traverse la membrane est de $15,75 / 7000 \\approx 0,00225$, soit **0,23 %**.\nBien que ce pourcentage soit très faible (cohérent avec un rejet de 99,5 %), cela représente tout de même plus de 15 kg de sel qui partent dans le réseau d'eau douce chaque heure. C'est cette charge saline résiduelle qui dicte souvent la nécessité d'une seconde passe ou d'un post-traitement par mélange ou reminéralisation pour l'eau potable. Les 99,77 % restants (soit près de 6984 kg/h) partent dans la saumure, créant un flux massique considérable qu'il faudra gérer lors du rejet en mer.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.45*200",
+     "valeur": "90",
+     "ok": true,
+     "calcule": "90"
+    },
+    {
+     "expression": "35000*0.005",
+     "valeur": "175",
+     "ok": true,
+     "calcule": "175"
+    },
+    {
+     "expression": "(200*35000-90*175)/110",
+     "valeur": "63493",
+     "ok": true,
+     "calcule": "63493.2"
+    },
+    {
+     "expression": "90*175/1000",
+     "valeur": "15.75",
+     "ok": true,
+     "calcule": "15.75"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Convertir sans additionner",
+   "corrige": "## Corrigé détaillé\n\n### 1. Rappel de la définition utilisée\n\nDans ce chapitre, le COP annuel est défini comme le rapport entre la **chaleur livrée au bâtiment** et l'**électricité appelée par le compresseur** :\n\n$$COP = \\frac{Q_{livrée}\\ [\\text{kWh}_{th}]}{W_{comp}\\ [\\text{kWh}_{el}]}$$\n\nLes deux grandeurs sont de natures différentes (kWhₜₕ ≠ kWhₑₗ) : on ne les additionne jamais. On passe de l'une à l'autre par division ou multiplication par le COP.\n\n### 2. Cas COP = 3,0\n\nDonnées : $Q_{livrée} = 12\\,000\\ \\text{kWh}_{th}$, $COP = 3{,}0$.\n\n$$W_{comp} = \\frac{Q_{livrée}}{COP} = \\frac{12\\,000}{3{,}0} = 4\\,000\\ \\text{kWh}_{el}$$\n\n**Résultat :** le compresseur appelle $\\boxed{4\\,000\\ \\text{kWh}_{el}}$ sur l'année.\n\nVérification d'ordre de grandeur : une PAC air/eau sur logement individuel consomme typiquement quelques milliers de kWhₑₗ pour ~10–15 MWhₜₕ ; 4 000 kWhₑₗ est cohérent.\n\n### 3. Cas COP = 4,0\n\n$$W_{comp} = \\frac{12\\,000}{4{,}0} = 3\\,000\\ \\text{kWh}_{el}$$\n\n**Résultat :** $\\boxed{3\\,000\\ \\text{kWh}_{el}}$.\n\nRemarque pédagogique : la chaleur livrée reste **identique** (12 000 kWhₜₕ) dans les deux cas — c'est le service rendu. Ce qui change, c'est le prélèvement électrique. On ne dit donc pas « on économise 1 000 kWh de chaleur », mais « l'électricité appelée passe de 4 000 à 3 000 kWhₑₗ ».\n\n### 4. Ajout des auxiliaires (cas COP compresseur = 3,0)\n\nLes auxiliaires (pompes de circulation, régulation, ventilateur) consomment $W_{aux} = 150\\ \\text{kWh}_{el}$ par an. L'électricité **totale** de l'installation est :\n\n$$W_{tot} = W_{comp} + W_{aux} = 4\\,000 + 150 = 4\\,150\\ \\text{kWh}_{el}$$\n\nLe COP de l'installation complète (COP système) se calcule avec l'électricité totale au dénominateur :\n\n$$COP_{système} = \\frac{Q_{livrée}}{W_{tot}} = \\frac{12\\,000}{4\\,150} \\approx 2{,}89$$\n\n**Résultat :** $\\boxed{COP_{système} \\approx 2{,}89}$.\n\n### 5. Piège à éviter\n\nIl ne faut **jamais** écrire « consommation totale = 12 000 + 4 000 = 16 000 kWh ». Cette somme additionnerait des kWhₜₕ et des kWhₑₗ, deux positions différentes de l'énergie (chapitre 4). On sépare toujours les colonnes :\n\n| Grandeur | Valeur |\n|---|---|\n| Chaleur livrée | $12\\,000\\ \\text{kWh}_{th}$ |\n| Électricité compresseur | $4\\,000\\ \\text{kWh}_{el}$ |\n| Électricité auxiliaires | $150\\ \\text{kWh}_{el}$ |\n| Électricité totale | $4\\,150\\ \\text{kWh}_{el}$ |\n\nLe service rendu (12 000 kWhₜₕ) est identique ; seul le prélèvement sur le réseau change.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "12000/3",
+     "valeur": "4000",
+     "ok": true,
+     "calcule": "4000"
+    },
+    {
+     "expression": "12000/4",
+     "valeur": "3000",
+     "ok": true,
+     "calcule": "3000"
+    },
+    {
+     "expression": "4000+150",
+     "valeur": "4150",
+     "ok": true,
+     "calcule": "4150"
+    },
+    {
+     "expression": "12000/4150",
+     "valeur": "2.89",
+     "ok": true,
+     "calcule": "2.89157"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Lire un facteur de charge",
+   "corrige": "## Corrigé détaillé\n\n### 1. Données et définition\n\n- Puissance thermique nominale : $P_{th,nom} = 8\\ \\text{kW}$.\n- Heures équivalentes pleine charge : $h_{eq} = 2\\,000\\ \\text{h}$.\n- Durée d'une année : $8\\,760\\ \\text{h}$.\n- $COP_{annuel} = 3{,}0$.\n\nLe facteur de charge est défini dans le chapitre par :\n\n$$FC = \\frac{E_{annuelle}}{P_{nom} \\times 8\\,760} = \\frac{h_{eq}}{8\\,760}$$\n\n### 2. Énergie thermique annuelle\n\nPar définition des heures équivalentes pleine charge :\n\n$$E_{th} = P_{th,nom} \\times h_{eq} = 8 \\times 2\\,000 = 16\\,000\\ \\text{kWh}_{th}$$\n\n**Résultat :** $\\boxed{E_{th} = 16\\,000\\ \\text{kWh}_{th}}$.\n\n### 3. Facteur de charge\n\n$$FC = \\frac{2\\,000}{8\\,760} \\approx 0{,}2283 \\approx 23\\ \\%$$\n\n**Résultat :** $\\boxed{FC \\approx 0{,}23\\ \\text{soit}\\ 23\\ \\%}$.\n\nInterprétation : la machine est disponible 100 % du temps mais n'est utilisée, en moyenne énergétique, qu'environ un quart du temps. Ce n'est pas un « score » de mauvais usage : c'est le prix du dimensionnement pour la nuit la plus froide.\n\n### 4. Électricité consommée (COP annuel = 3,0)\n\n$$W_{el} = \\frac{E_{th}}{COP} = \\frac{16\\,000}{3{,}0} \\approx 5\\,333\\ \\text{kWh}_{el}$$\n\n**Résultat :** $\\boxed{W_{el} \\approx 5\\,333\\ \\text{kWh}_{el}}$.\n\n### 5. Puissance électrique moyenne sur l'année\n\nLa puissance moyenne est l'énergie divisée par la durée totale de l'année (8 760 h), et non par les heures de marche :\n\n$$\\overline{P_{el}} = \\frac{W_{el}}{8\\,760} = \\frac{5\\,333}{8\\,760} \\approx 0{,}609\\ \\text{kW} \\approx 610\\ \\text{W}$$\n\n**Résultat :** $\\boxed{\\overline{P_{el}} \\approx 0{,}61\\ \\text{kW}}$.\n\nVérification par une autre voie : puissance électrique nominale $P_{el,nom} = P_{th,nom}/COP = 8/3 \\approx 2{,}67\\ \\text{kW}$. Puissance moyenne $= 2{,}67 \\times FC = 2{,}67 \\times 0{,}228 \\approx 0{,}61\\ \\text{kW}$. Cohérent.\n\n### 6. Pourquoi « 2 000 heures de fonctionnement » est ambigu\n\nL'expression seule ne précise pas s'il s'agit :\n\n- d'**heures de marche** du compresseur (le temps pendant lequel il tourne, éventuellement à charge partielle), ou\n- d'**heures équivalentes pleine charge** (une énergie rapportée à la puissance nominale).\n\nDeux scénarios peuvent produire exactement la même énergie annuelle de 16 000 kWhₜₕ et le même facteur de charge de 23 % :\n\n| Scénario | Heures de marche | Charge moyenne | Heures éq. pleine charge |\n|---|---:|---:|---:|\n| A | 2 000 h | 100 % | 2 000 h |\n| B | 4 000 h | 50 % | 2 000 h |\n| C | 8 000 h | 25 % | 2 000 h |\n\nLe facteur de charge est un **descripteur énergétique**, pas un compteur de cycles. Il ne dit rien du nombre de démarrages, de la modulation, ni de l'usure. C'est pourquoi, devant toute mention d'heures, la question systématique est : **« heures de marche ou heures équivalentes ? »**, et à quelle puissance moyenne pendant ces heures.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "8*2000",
+     "valeur": "16000",
+     "ok": true,
+     "calcule": "16000"
+    },
+    {
+     "expression": "2000/8760",
+     "valeur": "0.2283",
+     "ok": true,
+     "calcule": "0.228311"
+    },
+    {
+     "expression": "16000/3",
+     "valeur": "5333",
+     "ok": true,
+     "calcule": "5333.33"
+    },
+    {
+     "expression": "5333/8760",
+     "valeur": "0.609",
+     "ok": true,
+     "calcule": "0.60879"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Réécrire une annonce",
+   "corrige": "## Corrigé détaillé — exercice de rédaction\n\n### 1. Diagnostic de l'annonce initiale\n\nLe texte à réécrire : *« Notre pompe à chaleur vous fait économiser jusqu'à 70 % sur votre facture, avec un COP de 5 toute l'année et un retour sur investissement garanti en 4 ans. »*\n\nProblèmes identifiés, conformément aux règles du chapitre :\n\n| Formulation | Problème |\n|---|---|\n| « jusqu'à 70 % » | Scénario unique le plus favorable, sans fourchette ni référence |\n| « sur votre facture » | Base floue : finale ? primaire ? prix ? TVA ? |\n| « COP de 5 toute l'année » | Confusion entre COP nominal (conditions d'essai) et COP saisonnier réel |\n| « retour garanti en 4 ans » | Promesse contractuelle impossible — les prix et l'usage varient |\n| Absence de périmètre | Pas de surface, pas de consigne, pas d'occupation, pas de météo |\n\n### 2. Réponse modèle (exemple de réécriture vérifiable)\n\n> *« Pour un logement de référence de 120 m², consigne 19 °C, occupation inchangée, climat de la zone H1-a et prix de l'énergie fixés à la date de l'étude, la simulation estime un besoin de chauffage d'environ 12 000 kWhₜₕ par an. Dans la situation existante (chaudière gaz, rendement saisonnier 0,95 sur PCI), la consommation finale est d'environ 12 630 kWh de gaz. Avec la pompe à chaleur proposée, l'électricité appelée par le compresseur est estimée à 4 000 kWhₑₗ, à laquelle s'ajoutent environ 150 kWhₑₗ d'auxiliaires, soit 4 150 kWhₑₗ au total. La réduction d'énergie finale achetée pour le chauffage est d'environ 67 % sur ce scénario de référence ; la plage des scénarios explorés (consigne, occupation, météo) donne une fourchette de 45 à 70 %.*\n>\n> *Le COP nominal de 5,0 est celui mesuré en conditions d'essai déclarées (par ex. A7/W35). Le COP saisonnier estimé sur le profil de ce logement est de l'ordre de 3,0, auxiliaires compris.*\n>\n> *Le temps de retour calculé, aux hypothèses de prix, de maintenance et de durée de vie énoncées en annexe, est d'environ 9 ans. Ce chiffre est une estimation, non une garantie : il dépend de l'évolution des tarifs, des usages réels et du bon réglage de l'installation. Il doit être confronté aux factures après une première année d'exploitation. La comparaison en énergie primaire figure en annexe avec le facteur conventionnel retenu (2,3 pour l'électricité, 1,05 pour le gaz). »*\n\n### 3. Critères d'une bonne réponse\n\nUne réponse complète doit impérativement contenir les éléments suivants, dans l'ordre ou non :\n\n1. **Base d'économie** : préciser s'il s'agit d'énergie finale, d'énergie primaire, de facture ou d'émissions. Ici, énergie finale achetée pour le chauffage.\n2. **Référence explicite** : quel système est remplacé (chaudière gaz, rendement donné, sur PCI ou PCS), quel logement, quelle consigne, quelle météo.\n3. **Conditions du COP** : distinguer COP nominal (conditions d'essai normalisées, par ex. A7/W35) et COP saisonnier estimé sur le profil réel. Inclure ou exclure les auxiliaires, et le dire.\n4. **Fourchette plutôt que borne unique** : remplacer « jusqu'à 70 % » par une plage de scénarios (ex. 45–70 %).\n5. **Nature du temps de retour** : présenté comme un calcul sous hypothèses (prix, durée de vie, maintenance), jamais comme une garantie. Mentionner la nécessité d'une confrontation aux factures réelles.\n6. **Réserves d'usage** : occupation, consigne, météo, réglage de la courbe de chauffe, effet rebond.\n7. **Séparation des colonnes** : kWhₜₕ livrés, kWhₑₗ appelés, kWhₚc en annexe si besoin.\n8. **Vocabulaire prudent** : *estimé*, *calculé*, *dans l'hypothèse*, *sous réserve*, *ordre de grandeur*, *sur la base finale*.\n\n### 4. Ce qui est sanctionné\n\n- Conserver « garanti », « jusqu'à » sans fourchette, ou « COP 5 toute l'année ».\n- Mélanger énergie finale et énergie primaire dans la même phrase sans étiquette.\n- Donner un pourcentage d'économie sans préciser par rapport à quoi (système de référence, rendement, périmètre).\n- Oublier les auxiliaires dans le COP annoncé.\n- Présenter un chiffre unique sans hypothèses en regard.\n\nLe geste attendu est exactement celui du chapitre : **garder le chiffre, rendre la phrase honnête**. Le lecteur doit pouvoir vérifier chaque terme, et surtout comprendre qu'un résultat de simulation est un scénario plausible, pas une promesse.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "12000/0.95",
+     "valeur": "12630",
+     "ok": true,
+     "calcule": "12631.6"
+    },
+    {
+     "expression": "4000+150",
+     "valeur": "4150",
+     "ok": true,
+     "calcule": "4150"
+    },
+    {
+     "expression": "100*(12630-4150)/12630",
+     "valeur": "67",
+     "ok": true,
+     "calcule": "67.1417"
+    },
+    {
+     "expression": "12000/4150",
+     "valeur": "2.89",
+     "ok": true,
+     "calcule": "2.89157"
+    }
+   ]
+  }
+ ]
+}

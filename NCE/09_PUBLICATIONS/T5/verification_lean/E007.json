@@ -1,0 +1,15 @@
+{
+ "id": "E007",
+ "chapitre": 1,
+ "nature": "Lemme",
+ "titre": "1.21 (liaisons",
+ "enonce": "$\\mathrm{lia}(M[x:=N]) = \\mathrm{lia}(M) + k\\,\\mathrm{lia}(N)$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "prouvé",
+ "fidele": true,
+ "ecarts": "",
+ "essais": 2,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "Fichier.lean:42:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  lia (subst x N M)\nin the target expression\n  lia (if False then Term.abs y M else Term.abs y (subst x N M)) =\n    1 + lia M + (if False then 0 else freeOcc x M) * lia N\n\ncase neg\nN : Term\nx y : String\nM : Term\nih : lia (subst x N M) = lia M + freeOcc x M * lia N\nh : ¬y = x\n⊢ lia (if False then Term.abs y M else Term.abs y (subst x N M)) =\n    1 + lia M + (if False then 0 else freeOcc x M) * lia N\n",
+ "hypotheses_ajoutees": "Aucune. On modélise fidèlement le lambda-calcul avec des variables nommées (String) et la substitution usuelle (sans capture, car le cas y=x bloque la descente sous λy)."
+}

@@ -1,0 +1,108 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Attribuer un statut",
+   "corrige": "1. **PROUVÉ**. L'existence d'un réseau à une couche cachée (donc deux couches de calcul) pour XOR est un fait mathématique constructif, démontré par l'exemple.\n2. **EXPÉRIMENTAL**. L'énoncé rapporte une mesure sous protocole (élagage grossier, trois tâches) sans prétendre à une borne générale.\n3. **RÉFUTÉ**. Le texte fournit une preuve complète par l'absurde montrant qu'aucun neurone unique ne peut calculer XOR.\n4. **CONJECTURE**. C'est une hypothèse de travail explicite, non démontrée et non mesurée à ce stade.\n5. **CONNU**. Théorème d'approximation universelle établi dans la littérature (Cybenko 1989 ; Hornik et al. 1989), cité avec idée de preuve.\n6. **PROUVÉ**. C'est l'énoncé exact du lemme L-03, démontré dans le tome.\n7. **CONNU**. Résultat de Siegelmann et Sontag (1995), cité avec idée de preuve.\n8. **OUVERT**. Question explicitement listée comme non tranchée par le tome.\n9. **PROUVÉ**. Énoncé démontré (chapitre 13) concernant le déroulement temporel.\n10. **RÉFUTÉ**. Faux : tout le chapitre montre que les traductions entre modèles modifient les valeurs des sept compteurs (ex. précision contre taille).",
+   "valide": true,
+   "erreurs": "Statuts tous défendables et cohérents avec le registre (mesuré ≠ prouvé, CONNU avec référence, hypothèse ≠ fait). Réserve mineure : la justification du 3 affirme « preuve complète par l'absurde » alors que le chapitre annonce un « contre-exemple explicite en 1.5 » tagué CONNU (Minsky et Papert 1969) — RÉFUT reste juste pour une affirmation fausse, mais la glose sur le texte est invérifiable dans l'extrait ; la justification du 8 invoque une « question explicitement listée comme non tranchée » absente de l'extrait (OUVERT admissible via l'indication, mais non vérifiable ici).",
+   "controles": [
+    {
+     "expression": "1+1",
+     "valeur": "2",
+     "ok": true,
+     "calcule": "2"
+    },
+    {
+     "expression": "8+8",
+     "valeur": "16",
+     "ok": true,
+     "calcule": "16"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "La marge (PROUVÉ)",
+   "corrige": "**Preuve de la proposition d'arrondi :**\nSoit $x \\in D$.\n- Si $f(x) = 1$, l'hypothèse $|N(x) - f(x)| \\le \\varepsilon$ donne $|N(x) - 1| \\le \\varepsilon$, soit $N(x) \\ge 1 - \\varepsilon$. Puisque $\\varepsilon < 1/2$, on a $1 - \\varepsilon > 1/2$, donc $N(x) > 1/2$. Le crochet d'Iverson $[N(x) \\ge 1/2]$ vaut $1$, ce qui correspond à $f(x)$.\n- Si $f(x) = 0$, l'hypothèse donne $|N(x) - 0| \\le \\varepsilon$, soit $N(x) \\le \\varepsilon$. Puisque $\\varepsilon < 1/2$, on a $N(x) < 1/2$. Le crochet d'Iverson $[N(x) \\ge 1/2]$ vaut $0$, ce qui correspond à $f(x)$.\n\n**Ce qui casse à $\\varepsilon = 1/2$ :**\nLe réseau constant $N(x) = 1/2$ vérifie $|1/2 - f(x)| = 1/2$ pour toute fonction $f : D \\to \\{0,1\\}$, car $f(x) \\in \\{0,1\\}$. Il approche donc toute fonction avec une marge $\\varepsilon = 1/2$.\nCependant, aucune règle d'arrondi fixe ne peut être correcte pour toutes les fonctions à la fois :\n- Si la règle est l'arrondi au sens large $\\tilde{N}(x) = [N(x) \\ge 1/2]$, alors pour $N(x) = 1/2$, la sortie est toujours $1$. Cette règle échoue pour la fonction constante $f \\equiv 0$.\n- Si la règle est l'arrondi strict $\\tilde{N}(x) = [N(x) > 1/2]$, alors pour $N(x) = 1/2$, la sortie est toujours $0$. Cette règle échoue pour la fonction constante $f \\equiv 1$.\nLa marge $\\varepsilon < 1/2$ est donc indispensable pour garantir l'exactitude de l'arrondi. $\\square$",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "abs(0.5-1)",
+     "valeur": "0.5",
+     "ok": true,
+     "calcule": "0.5"
+    },
+    {
+     "expression": "abs(0.5-0)",
+     "valeur": "0.5",
+     "ok": true,
+     "calcule": "0.5"
+    },
+    {
+     "expression": "1-0.5",
+     "valeur": "0.5",
+     "ok": true,
+     "calcule": "0.5"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Précision des gadgets",
+   "corrige": "**Mesure de précision :**\n- Pour des poids entiers bornés par $W$ ($|w| \\le W$), la précision est $b(W) = \\lceil \\log_2(2W+1) \\rceil$ bits par poids.\n- Pour des seuils entiers $0 \\le \\theta \\le \\Theta$, la précision est $\\lceil \\log_2(\\Theta+1) \\rceil$ bits par seuil.\n- Pour des activations booléennes, la précision est de $1$ bit.\n\n**Calcul pour les gadgets :**\n1. **ET** ($w = (1,1)$, $\\theta = 2$) :\n   - Poids : $W_{\\text{eff}} = 1 \\implies \\lceil \\log_2(3) \\rceil = 2$ bits.\n   - Seuil : $\\Theta_{\\text{eff}} = 2 \\implies \\lceil \\log_2(3) \\rceil = 2$ bits.\n   - Activations : $1$ bit.\n2. **OU** ($w = (1,1)$, $\\theta = 1$) :\n   - Poids : $W_{\\text{eff}} = 1 \\implies 2$ bits.\n   - Seuil : $\\Theta_{\\text{eff}} = 1 \\implies \\lceil \\log_2(2) \\rceil = 1$ bit.\n   - Activations : $1$ bit.\n3. **NON** ($w = (-1)$, $\\theta = 0$) :\n   - Poids : $W_{\\text{eff}} = 1 \\implies 2$ bits.\n   - Seuil : $\\Theta_{\\text{eff}} = 0 \\implies \\lceil \\log_2(1) \\rceil = 0$ bit (le seuil est fixe et connu, aucune information n'est à stocker).\n   - Activations : $1$ bit.\n\n**Distinction avec la borne uniforme $W=2$ :**\nLe lemme L-03 impose une borne uniforme $W = 2$ pour l'ensemble du circuit compilé, ce qui facture $b(2) = \\lceil \\log_2(5) \\rceil = 3$ bits par poids et $\\lceil \\log_2(3) \\rceil = 2$ bits par seuil pour tous les gadgets. Les valeurs effectives montrent qu'une compilation sur mesure permettrait d'économiser des bits (ex. 2 bits au lieu de 3 pour les poids), mais la traduction L-03 garantit un format uniforme au prix de cette compression optimale.",
+   "valide": true,
+   "erreurs": "Calculs tous exacts (log2 3→2, log2 2→1, log2 1→0, log2 5→3) et cohérents avec 1.2/1.3 (3 bits/poids, 2 bits/seuil, 1 bit/activation). Lourdeur : la phrase finale « au prix de cette compression optimale » est boiteuse — c'est l'absence de la compression sur mesure qui est facturée. Nuance implicite à signaler : ici W_eff=1 donne 2 bits (encodage sur {−1,0,1}) alors que l'exercice 4 donne 1 bit pour un poids fixé à 1 ; les deux suivent le chapitre mais les conventions diffèrent.",
+   "controles": [
+    {
+     "expression": "ceil(log2(3))",
+     "valeur": "2",
+     "ok": null
+    },
+    {
+     "expression": "ceil(log2(2))",
+     "valeur": "1",
+     "ok": null
+    },
+    {
+     "expression": "ceil(log2(1))",
+     "valeur": "0",
+     "ok": null
+    },
+    {
+     "expression": "ceil(log2(5))",
+     "valeur": "3",
+     "ok": null
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "Une seule colonne qui explose",
+   "corrige": "**Traduction proposée :**\nRemplacer une connexion unique de poids entier $w = 2^m$ par $2^m$ connexions unitaires parallèles (de poids $1$) reliant la même entrée au même neurone.\n- **Fonction** : conservée exactement, car $\\sum_{i=1}^{2^m} 1 \\cdot x = 2^m x$.\n- **Ressource qui explose** : la **Taille** (nombre de connexions), multipliée par $2^m$.\n- **Autres ressources** :\n  - Profondeur : inchangée (1 couche).\n  - Largeur : inchangée (1 neurone de calcul).\n  - Temps : inchangé (l'évaluation reste en une étape).\n  - Mémoire : inchangée (pas d'état supplémentaire).\n  - Précision : *diminue*, tombant à $1$ bit par poids (puisque $w=1$).\n  - Partage : le fan-out de l'entrée augmente, mais c'est une conséquence directe de la taille.\n\n**Variante (peigne $g_k = g_{k-1} \\wedge g_{k-1}$) :**\n- En passant du graphe partagé à l'arbre déroulé, la **Taille** explose ($2^k - 1$ portes contre $k$).\n- La **Largeur** bouge-t-elle ? Cela dépend du mode d'évaluation (le piège de mesure) :\n  - En temps parallèle (évaluation par couche), la largeur du graphe est $1$ (une porte par niveau), tandis que la largeur de l'arbre est $2^{k-1}$ (la couche finale regroupe la moitié des portes). La largeur explose donc aussi.\n  - En temps séquentiel (évaluation porte par porte), la largeur est toujours $1$ pour les deux, car on n'évalue qu'une porte à la fois en réutilisant la mémoire.\nC'est précisément le piège signalé en 1.2 : comparer un graphe à un arbre sans préciser le mode d'évaluation (et donc la largeur maximale de la couche) masque le coût matériel réel de l'arbre.",
+   "valide": true,
+   "erreurs": "Traduction conforme à 1.3 (taille ×2^m, précision → 1 bit, fonction conservée) et vérification colonne par colonne pédagogique. Réserve : le fan-out de l'entrée passe aussi à 2^m (le corrigé l'avoue en une clause) — la colonne Partage n'est strictement pas « inchangée » ; « la moitié des portes » pour 2^{k−1} sur 2^k−1 est une approximation (8/15 pour k=4). La dépendance de la largeur au mode d'évaluation reprend l'indication de l'exercice et s'entend si les couches sont un ordonnancement, mais elle s'écarte de la définition structurelle de 1.2 (largeur = max de neurones par couche, indépendante du mode d'évaluation).",
+   "controles": [
+    {
+     "expression": "2**4-1",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    },
+    {
+     "expression": "2**0+2**1+2**2+2**3",
+     "valeur": "15",
+     "ok": true,
+     "calcule": "15"
+    },
+    {
+     "expression": "2**3",
+     "valeur": "8",
+     "ok": true,
+     "calcule": "8"
+    }
+   ]
+  }
+ ]
+}

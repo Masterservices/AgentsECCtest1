@@ -26,7 +26,7 @@ La deuxième partie vous a donné les plans de l'édifice. L'allocation d'actifs
 
 Nous avons exploré l'investissement indiciel, cette voie royale du particulier que la finance complexe préfère ne pas trop mettre en avant. Des frais minimaux, une diversification maximale, une simplicité désarmante. Warren Buffett lui-même l'a rappelé à maintes reprises : pour la grande majorité des investisseurs, un fonds indiciel à bas coût est le choix le plus rationnel.
 
-L'immobilier locatif a occupé une place de choix, car il incarne, dans notre culture, la première marche vers le revenu passif tangible. Une rente de pierre, construite brique après brique, crédit après cr��dit, locataire après locataire.
+L'immobilier locatif a occupé une place de choix, car il incarne, dans notre culture, la première marche vers le revenu passif tangible. Une rente de pierre, construite brique après brique, crédit après crédit, locataire après locataire.
 
 Et puis il y a eu cette étape cruciale : le plan d'action chiffré. Transformer l'intention en calendrier. L'épargne mensuelle en capital cible. Le rêve flou en trajectoire mesurable. Parce qu'un objectif sans date reste un souhait.
 

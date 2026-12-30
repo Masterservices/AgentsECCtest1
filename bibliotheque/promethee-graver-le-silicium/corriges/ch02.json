@@ -1,0 +1,53 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Trois contaminants imaginaires",
+   "corrige": "### Corrigé détaillé\n\n**1. Classification des contaminants**\n\n- **Élément A** : Il possède 5 électrons de valence et un niveau à 45 meV sous la bande de conduction ($E_C$). C'est un **donneur peu profond** (similaire au phosphore).\n- **Élément B** : Il possède 3 électrons de valence et un niveau à 45 meV au-dessus de la bande de valence ($E_V$). C'est un **accepteur peu profond** (similaire au bore ou à l'aluminium).\n- **Élément C** : Métal de transition interstitiel avec un niveau profond au milieu de la bande interdite et une forte section de capture. C'est un **piège profond** (centre de recombinaison).\n\n**2. Effet sur la conductivité du silicium de type p ($N_A = 10^{16} \\text{ cm}^{-3}$)**\n\nLa conductivité est donnée par $\\sigma = q \\cdot p \\cdot \\mu_p$ (les électrons libres sont négligeables dans ce matériau de type p).\n\n- **Avec l'élément A (donneur)** : Il compense les accepteurs. La concentration de trous libres devient $p \\approx N_A - N_D$. Comme $p$ diminue, la conductivité **diminue** (la résistivité augmente). La sonde à quatre points le détecte facilement.\n- **Avec l'élément B (accepteur)** : Il s'ajoute au dopage initial. $p \\approx N_A + N_B$. La concentration de trous augmente, donc la conductivité **augmente** (la résistivité diminue).\n- **Avec l'élément C (piège)** : Les niveaux profonds ne s'ionisent pas pour fournir des porteurs libres à température ambiante. La concentration de trous $p$ reste inchangée. La conductivité ne montre **aucun changement notable** à la sonde à quatre points. *Attention* : la durée de vie des porteurs minoritaires, elle, s'effondre, mais cela nécessite une autre mesure (ex. photovoltage de surface ou DLTS).\n\n**3. Effet d'une compensation partielle (A et B à concentrations comparables)**\n\nSi on introduit simultanément A et B avec $N_D \\approx N_B'$, leurs effets sur la concentration de porteurs libres s'annulent : $p \\approx N_A + N_B' - N_D \\approx N_A$. \n\nCependant, la conductivité va tout de même **diminuer légèrement**. Pourquoi ? Parce que la mobilité $\\mu_p$ dépend de la concentration *totale* d'impuretés ionisées, qui agissent comme des centres de diffusion. Ici, $N_{\\text{total}} = N_A + N_B' + N_D$. Le réseau est plus encombré, les porteurs sont plus diffusés, $\\mu_p$ baisse, et donc $\\sigma$ baisse. De plus, le matériau devient très compensé, ce qui le rend extrêmement sensible aux moindres variations de température ou à la présence de pièges.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  },
+  {
+   "num": 2,
+   "titre": "Lire une courbe de ségrégation",
+   "corrige": "### Corrigé détaillé\n\n**1. Tracé et description des courbes**\n\nLa loi de Scheil s'écrit : $C_s = k \\cdot C_0 \\cdot (1 - g)^{k-1}$.\nAvec $k = 0,3$, l'exposant est $k - 1 = -0,7$.\n\n- **Courbe de Scheil (idéale)** : À $g = 0$ (tête du lingot), $C_s = 0,3 \\cdot C_0$. La courbe monte très lentement au début, puis diverge brutalement (tend vers l'infini) lorsque $g \\rightarrow 1$ (queue du lingot).\n- **Courbe réaliste (avec coefficient effectif $k_{\\text{eff}}$)** : En raison de la couche limite et de la vitesse de tirage, $k_{\\text{eff}}$ est plus grand que $k$ (par exemple $k_{\\text{eff}} = 0,5$). La courbe part de plus haut ($0,5 \\cdot C_0$) et l'exposant est moins négatif ($-0,5$). La montée vers la queue est donc **moins abrupte** et la concentration finale est moins extrême que dans le modèle idéal.\n\n**2. Pourquoi la queue est contaminée et pourquoi on la coupe**\n\n- **Contamination de la queue** : Puisque $k < 1$, le solide « refuse » l'impureté et la rejette dans le liquide. Au fur et à mesure de la solidification, le bain liquide s'enrichit continuellement. La dernière fraction solidifiée (la queue) piège ce liquide saturé en contaminants.\n- **Pourquoi couper plutôt que diluer** : Les impuretés sont intégrées dans le réseau cristallin (sites substitutionnels ou interstitielles). On ne peut pas « diluer » un solide. La seule méthode pour éliminer cette zone hautement contaminée est l'usinage mécanique (la coupe).\n\n**3. Deux paramètres de tirage modifiant la pente**\n\n1. **La vitesse de tirage** : Si on l'augmente, l'interface avance plus vite que la diffusion des impuretés dans la couche limite. Le coefficient effectif $k_{\\text{eff}}$ se rapproche de 1. *Conséquence* : la courbe s'aplatit (pente globale diminuée, départ plus haut, queue moins concentrée).\n2. **L'agitation du bain (rotation du creuset / convection)** : Si on l'augmente, la couche limite s'amincit et le liquide est mieux mélangé. Le coefficient effectif $k_{\\text{eff}}$ se rapproche du $k$ thermodynamique réel (0,3). *Conséquence* : la courbe retrouve une pente plus forte (départ plus bas, queue plus concentrée).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "0.3-1",
+     "valeur": "-0.7",
+     "ok": true,
+     "calcule": "-0.7"
+    },
+    {
+     "expression": "0.5-1",
+     "valeur": "-0.5",
+     "ok": true,
+     "calcule": "-0.5"
+    },
+    {
+     "expression": "0.3*(1-0)^(0.3-1)",
+     "valeur": "0.3",
+     "ok": true,
+     "calcule": "0.3"
+    },
+    {
+     "expression": "0.5*(1-0)^(0.5-1)",
+     "valeur": "0.5",
+     "ok": true,
+     "calcule": "0.5"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Mini-procédure de propreté en cinq étapes",
+   "corrige": "### Corrigé détaillé\n\n**1. Tableau de la procédure de propreté**\n\n| Étape | Risque visé | Mesure de vérification |\n|---|---|---|\n| 1. Contrôle de l'air ambiant (flux laminaire) | Particules en suspension retombant sur les wafers ouverts. | Compteur de particules laser (vérification de la classe ISO). |\n| 2. Habillage et port de gants adaptés | Contamination humaine (ions mobiles comme le sodium, squames, organiques). | Test de surface sur un wafer témoin manipulé, analysé par TXRF ou scanner. |\n| 3. Ouverture et inspection du boîtier (FOUP) | Contamination croisée, dégazage de plastiques ou résidus de lots précédents. | Wafer témoin laissé dans le boîtier vide, puis analysé (TXRF pour les métaux). |\n| 4. Nettoyage de surface (ex. bain RCA) | Résidus organiques, particules ou métaux issus du transport ou du sciage. | Photovoltage de surface ou sonde à quatre points (vérification de la résistivité de surface). |\n| 5. Traçabilité et enregistrement du lot | Erreur d'identité, perte de l'historique thermique ou chimique (mémoire du procédé). | Scan code-barres et validation automatique dans le système de contrôle (MES). |\n\n**2. Phrase de conclusion (Limites de la mesure)**\n\nLa dernière mesure ne valide que l'état du wafer à l'instant précis où elle est effectuée ; elle ne garantit pas sa propreté pour la suite car la pureté n'est pas un état acquis mais une discipline continue : toute manipulation ultérieure, transport, ou étape de procédé peut réintroduire des contaminants ou des défauts, rendant nécessaire un contrôle à chaque interface critique.",
+   "valide": true,
+   "erreurs": "",
+   "controles": []
+  }
+ ]
+}

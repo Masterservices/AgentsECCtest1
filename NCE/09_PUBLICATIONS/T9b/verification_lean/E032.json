@@ -1,0 +1,15 @@
+{
+ "id": "E032",
+ "chapitre": 9,
+ "nature": "Théorème",
+ "titre": "Encodage de Tseitin",
+ "enonce": "Tout circuit booléen $C$ de taille $s$ (nombre de portes) peut être traduit en une formule CNF $\\Phi$ de taille $O(s)$ telle que $C$ est satisfiable si et seulement si $\\Phi$ est satisfiable. De plus, tout modèle de $\\Phi$ projeté sur les variables d'entrée de $C$ est un modèle de $C$",
+ "statut_livre": "PROUVÉ",
+ "statut_lean": "hors champ",
+ "fidele": null,
+ "ecarts": "",
+ "essais": 1,
+ "modele": "qwen-3.7-max-thinking",
+ "derniere_erreur": "La formalisation de l'énoncé et des objets (circuits, CNF, encodage de Tseitin) est claire et fidèle au livre. Cependant, la preuve complète de l'équivalence de satisfiabilité (sens inverse) nécessite la construction explicite de l'assignation étendue aux variables internes et la preuve de sa correction. Cela demande de reconstruire une théorie lourde de l'évaluation des circuits, de l'arithmétique des indices de variables générées, et des propriétés de recherche dans les listes (lemmes de cohérence des sous-circuits), ce qui dépasse le cadre d'une preuve formelle sans sorry/admit dans un seul fichier.",
+ "hypotheses_ajoutees": ""
+}

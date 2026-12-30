@@ -1,0 +1,78 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Estimer la puissance nécessaire pour chauffer 300 m³/h d'air neuf de 10 K",
+   "corrige": "**Objectif :** Calculer la puissance thermique sensible pour chauffer un flux d'air, et comprendre les limites de ce calcul.\n\n**Méthode 1 : Utilisation du coefficient pratique volumique**\nLe chapitre fournit une capacité thermique volumique approchée de l'air : $0,33 \\text{ Wh/(m}^3\\cdot\\text{K)}$. Cela signifie qu'il faut $0,33 \\text{ W}$ pendant une heure pour élever d'un kelvin un mètre cube d'air.\nLa puissance s'écrit :\n$$P \\approx 0,33 \\times Q \\times \\Delta T$$\nAvec $Q = 300 \\text{ m}^3\\text{/h}$ et $\\Delta T = 10 \\text{ K}$ :\n$$P \\approx 0,33 \\times 300 \\times 10 = 990 \\text{ W}$$\nSoit environ **$1 \\text{ kW}$**.\n\n**Méthode 2 : Calcul à partir du débit massique**\nOn convertit d'abord le débit volumique en débit massique ($\\dot{m}$) en utilisant la masse volumique $\\rho \\approx 1,2 \\text{ kg/m}^3$ et en divisant par $3600$ pour passer des heures aux secondes :\n$$\\dot{m} = \\frac{\\rho \\times Q}{3600} = \\frac{1,2 \\times 300}{3600} = 0,1 \\text{ kg/s}$$\nLa puissance thermique sensible s'obtient avec la capacité thermique massique $c_p \\approx 1\\,005 \\text{ J/(kg}\\cdot\\text{K)}$ :\n$$P = \\dot{m} \\times c_p \\times \\Delta T = 0,1 \\times 1\\,005 \\times 10 = 1\\,005 \\text{ W}$$\n*Remarque :* On retrouve bien le même ordre de grandeur. Le coefficient $0,33$ provient de $\\frac{1,2 \\times 1\\,005}{3600} \\approx 0,335 \\text{ W/(m}^3\\text{/h}\\cdot\\text{K)}$, arrondi à $0,33$ pour simplifier les estimations.\n\n**Ce que ce résultat exclut :**\nCe calcul ne représente que la **charge thermique du seul flux d'air sec** (chaleur sensible). Il exclut :\n- L'énergie nécessaire pour humidifier l'air (chaleur latente), car l'air froid extérieur est très sec et son humidité relative chute drastiquement une fois chauffé à $20 \\text{ °C}$.\n- Les pertes thermiques à travers les parois du bâtiment.\n- Le rendement de l'émetteur de chauffage (par exemple, les pertes d'un radiateur ou d'un plancher chauffant).\n- La consommation électrique des ventilateurs nécessaires pour déplacer cet air.",
+   "valide": true,
+   "erreurs": "Aucune erreur. Les deux voies (0,33 Wh/(m³·K) et débit massique) concordent : 990 W vs 1 005 W, écart imputable à l'arrondi du coefficient (0,335 → 0,33). Le coefficient 0,335 W/(m³/h·K) est exactement 1,2×1005/3600. Les exclusions citées (latente, parois, rendement de l'émetteur, ventilateur) correspondent bien à celles énoncées dans le chapitre. Formulation « l'air froid extérieur est très sec » cohérente avec le chapitre (chute d'HR à chauffage).",
+   "controles": [
+    {
+     "expression": "0.33*300*10",
+     "valeur": "990",
+     "ok": true,
+     "calcule": "990"
+    },
+    {
+     "expression": "1.2*300/3600",
+     "valeur": "0.1",
+     "ok": true,
+     "calcule": "0.1"
+    },
+    {
+     "expression": "0.1*1005*10",
+     "valeur": "1005",
+     "ok": true,
+     "calcule": "1005"
+    },
+    {
+     "expression": "1.2*1005/3600",
+     "valeur": "0.335",
+     "ok": true,
+     "calcule": "0.335"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Comparer sur une journée un bilan avec et sans récupération",
+   "corrige": "**Objectif :** Quantifier l'impact d'un échangeur de chaleur sur la consommation énergétique journalière et analyser sa sensibilité aux conditions réelles.\n\n**1. Bilan sans récupération de chaleur**\nL'énergie nécessaire sur une durée $t$ (en heures) s'exprime en $\\text{kWh}$ par la formule :\n$$E \\approx 0,000335 \\times Q \\times \\Delta T \\times t$$\nPour $Q = 300 \\text{ m}^3\\text{/h}$, $\\Delta T = 10 \\text{ K}$ et $t = 24 \\text{ h}$ :\n$$E_{\\text{sans}} = 0,000335 \\times 300 \\times 10 \\times 24 \\approx 24,1 \\text{ kWh}$$\nSoit environ **$24 \\text{ kWh}$** thermiques par jour.\n\n**2. Bilan avec récupération ($\\eta = 0,70$)**\nL'échangeur restitue $70 \\%$ de l'écart de température à l'air neuf. L'écart de température restant à fournir par le système de chauffage est :\n$$\\Delta T_{\\text{restant}} = \\Delta T \\times (1 - \\eta) = 10 \\times (1 - 0,70) = 3 \\text{ K}$$\nL'énergie nécessaire devient :\n$$E_{\\text{avec } 0,70} = 0,000335 \\times 300 \\times 3 \\times 24 \\approx 7,2 \\text{ kWh}$$\n**Économie thermique :** $24 - 7,2 = \\mathbf{16,8 \\text{ kWh}}$ (soit environ $17 \\text{ kWh}$) sur la journée.\n\n**3. Bilan avec dégradation due au givre ($\\eta = 0,50$)**\nSi le rendement chute à $50 \\%$, l'écart restant passe à $5 \\text{ K}$ :\n$$E_{\\text{avec } 0,50} = 0,000335 \\times 300 \\times 5 \\times 24 \\approx 12,1 \\text{ kWh}$$\n**Économie thermique :** $24 - 12,1 = \\mathbf{11,9 \\text{ kWh}}$ (soit environ $12 \\text{ kWh}$). L'économie est réduite de près d'un tiers par rapport au rendement nominal.\n\n**4. Cas d'une ventilation intermittente ($12 \\text{ h}$ au lieu de $24 \\text{ h}$)**\nLe temps de fonctionnement est divisé par deux, les besoins énergétiques le sont donc également :\n- Sans récupération : $24 / 2 = \\mathbf{12 \\text{ kWh}}$.\n- Avec $\\eta = 0,70$ : $7,2 / 2 = \\mathbf{3,6 \\text{ kWh}}$.\n\n**Commentaire :**\nCe calcul met en évidence deux enseignements majeurs :\n1. **L'efficacité de la récupération :** Elle permet de diviser par plus de trois la charge thermique liée au renouvellement d'air dans des conditions nominales.\n2. **La sensibilité aux conditions réelles :** La dégradation hivernale (givre, nécessitant un dégivrage ou un bypass) impacte lourdement le bilan. Le rendement saisonnier réel compte bien plus que le rendement de fiche. \nEnfin, il ne faut pas convertir hâtivement ces $\\text{kWh}$ thermiques en euros : il s'agit d'un besoin thermique brut, qui doit être replacé dans le bilan global du bâtiment (incluant les apports gratuits, l'inertie, et le rendement de la chaîne de production de chaleur) et mis en regard du coût réel du système de ventilation (électricité des ventilateurs, maintenance).",
+   "valide": true,
+   "erreurs": "Calculs tous justes. Minière d'arrondi signalée : l'économie en η=0,50 est annoncée « 11,9 kWh » (calculé comme 24 − 12,1) alors que la valeur exacte est 24,12 − 12,06 = 12,06 kWh, ce qui correspond d'ailleurs à « environ 12 kWh » donné juste après ; sans impact pédagogique. Les autres chiffres sont exacts : 24,12 ; 7,236 ; 12,06 ; 16,88 ; 12,06/16,88 ≈ 28,6 % (« près d'un tiers ») ; 24,12/7,236 ≈ 3,3 (« plus de trois »). Formule d'énergie 0,000335×Q×ΔT×h conforme au chapitre.",
+   "controles": [
+    {
+     "expression": "0.000335*300*10*24",
+     "valeur": "24.12",
+     "ok": true,
+     "calcule": "24.12"
+    },
+    {
+     "expression": "0.000335*300*3*24",
+     "valeur": "7.236",
+     "ok": true,
+     "calcule": "7.236"
+    },
+    {
+     "expression": "0.000335*300*5*24",
+     "valeur": "12.06",
+     "ok": true,
+     "calcule": "12.06"
+    },
+    {
+     "expression": "0.000335*300*3*12",
+     "valeur": "3.618",
+     "ok": true,
+     "calcule": "3.618"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Expliquer pourquoi « bien fermé » et « bien ventilé » ne s'opposent pas",
+   "corrige": "**Objectif :** Rédiger une explication structurée montrant la complémentarité entre l'étanchéité à l'air et le renouvellement de l'air.\n\n**Exemple de réponse modèle :**\n\n« Bien fermé » et « bien ventilé » sont deux exigences qui ne s'opposent pas, mais qui s'articulent pour maîtriser les flux du bâtiment. \n\nPremièrement, il faut distinguer l'**infiltration** de la **ventilation**. Une enveloppe « bien fermée » signifie que les passages involontaires d'air (fissures, jonctions, traversées) sont réduits et connus. On ne laisse plus le vent ou le tirage thermique décider du renouvellement. À l'inverse, « bien ventilé » signifie que ce renouvellement est organisé : l'entrée d'air neuf est filtrée, le chemin de l'air est prévu, et l'extraction se fait à la source dans les pièces humides. \n\nDeuxièmement, ces deux concepts sont indissociables pour garantir la **qualité de l'air**. Une enveloppe très étanche mais sans ventilation maîtrisée laisserait s'accumuler les productions internes (CO₂, humidité, composés volatils), transformant le logement en bocal. À l'inverse, ajouter une ventilation mécanique dans une enveloppe perméable revient à payer deux fois le renouvellement : une fois par les fuites subies, une fois par le système contrôlé, tout en créant des déséquilibres de pression néfastes.\n\nEnfin, la **récupération de chaleur** n'a de sens que si le bâtiment est bien fermé. Elle ne supprime pas le besoin d'air neuf, mais évite de jeter la chaleur de l'air extrait. Si l'air s'échappe par des fuites dispersées, il contourne l'échangeur et rend la récupération impossible. \n\nEn conclusion, la vraie opposition n'est pas entre « fermer » et « ventiler », mais entre *subir* les flux et les *gouverner*. On peut et on doit être exigeant sur l'étanchéité tout en étant exigeant sur la ventilation.\n\n**Critères d'une bonne réponse :**\n- **Clarté des définitions :** L'étudiant doit bien séparer l'infiltration (subie, aléatoire, non filtrée) de la ventilation (choisie, dimensionnée, filtrée).\n- **Compréhension du bilan thermique :** Mentionner que l'air qui fuit par les parois échappe à l'échangeur de chaleur, rendant la récupération inefficace.\n- **Enjeu sanitaire :** Expliquer que l'étanchéité sans ventilation dégrade la qualité de l'air intérieur (accumulation de polluants et d'humidité).\n- **Synthèse :** Conclure sur la notion de « frontière maîtrisée » où l'on remplace le hasard par un système conçu et équilibré.",
+   "valide": true,
+   "erreurs": "Réponse qualitative conforme au chapitre : distinction infiltration/ventilation, effet bocal, « payer deux fois », récupération contournée par les fuites, conclusion « subir/gouverner » reprise du chapitre. Aucune mesure inventée, aucun chiffre hors propos. Critères de correction pertinents et pédagogie suffisante (définitions, enjeux sanitaires, synthèse).",
+   "controles": []
+  }
+ ]
+}

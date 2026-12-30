@@ -1,0 +1,50 @@
+{
+ "retouches": [
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "### 17.1 — Du mot à l'image : comment un modèle génératif interprète un adjectif facial",
+   "texte": "### 17.1 — Du mot à l'image : effets observés d'un adjectif facial",
+   "justification": "Retire du titre l'affirmation d'une interprétation certaine et annonce une description d'effets observés."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Il faut se défaire d'une intuition tenace : un adjectif n'est pas un réglage. Écrire « nez busqué » ne fixe pas un angle de convexité en degrés. Le mot déclenche autre chose, qu'il est utile de comprendre même sans entrer dans l'architecture propre à chaque outil.",
+   "texte": "Il faut se défaire d'une intuition tenace : un adjectif n'est pas un réglage. Écrire « nez busqué » ne fixe pas un angle de convexité en degrés. Le mot produit plutôt des effets observables, qu'il vaut mieux décrire sans supposer l'architecture interne de chaque outil.",
+   "justification": "Remplace « déclenche » et « comprendre l'architecture » par une formulation prudente centrée sur les effets visibles."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Un prompt est d'abord découpé en unités lexicales, puis transformé par un encodeur de texte en une représentation numérique. Cette représentation conditionne la génération : à chaque étape de débruitage, l'image en cours de formation est orientée vers ce que le texte évoque. Or ce « ce que le texte évoque » a été appris statistiquement, sur d'immenses ensembles de paires image-légende.",
+   "texte": "Dans l'usage, un prompt ne se comporte pas comme une suite d'instructions anatomiques. On observe plutôt que les mots agissent comme des indices globaux, dont l'effet dépend des associations rencontrées à l'entraînement et varie d'un outil à l'autre. Ce que le texte évoque ainsi reste appris statistiquement, sur d'immenses ensembles de paires image-légende.",
+   "justification": "Décrit des effets constatés en usage au lieu d'affirmer un mécanisme interne certain."
+  },
+  {
+   "id": "R1.2",
+   "type": "remplacer",
+   "ancre": "Un adjectif facial est donc une **direction moyenne** dans un espace de formes apprises, pas une mesure anatomique.",
+   "texte": "En pratique, un adjectif facial se comporte souvent comme une **direction moyenne** dans un espace de formes apprises, plutôt que comme une mesure anatomique.",
+   "justification": "Module la certitude du mécanisme tout en conservant l'idée directrice et le vocabulaire du chapitre."
+  },
+  {
+   "id": "R1.14",
+   "type": "inserer_apres",
+   "ancre": "« Pommettes hautes, marquées, prononcées, saillantes » : un seul axe, quatre mots, trois de trop.",
+   "texte": "Deux paires avant/après, dans le même esprit :\n\n> **Avant :** « grands yeux ». **Après :** « ouverture palpébrale haute, iris large, sclère peu visible ». L'effet attendu est un regard plus ouvert par le rapport entre paupières et iris, sans que le globe oculaire paraisse agrandi.\n>\n> **Avant :** « bouche charnue ». **Après :** « lèvre supérieure pleine, lèvre inférieure pleine, ourlet vermillon net ». L'effet attendu est une bouche pleine et dessinée, au lieu d'un volume diffus qui gagne aussi le pourtour.",
+   "justification": "Ajoute deux conversions vague → précis avec l'effet visuel attendu, sans nommer d'outil ni de marque."
+  }
+ ],
+ "non_traitees": [
+  {
+   "id": "R1.2",
+   "raison": "Les sections 13.1 et 13.7 ne sont pas fournies dans le chapitre 17 ; je n'y touche pas pour ne pas inventer de contenu ni bouleverser un chapitre absent. La reformulation demandée en 17.1 est traitée."
+  },
+  {
+   "id": "R1.14",
+   "raison": "La section 18.6 n'est pas fournie dans le chapitre 17 ; les deux paires demandées y sont donc impossibles à insérer ici. La partie 17.3 est traitée."
+  }
+ ],
+ "modele": "deepseek-v4.1-flash"
+}

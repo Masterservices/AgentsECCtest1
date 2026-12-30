@@ -1,0 +1,91 @@
+{
+ "exercices": [
+  {
+   "num": 1,
+   "titre": "Simuler cinq générations sur papier",
+   "corrige": "**a) Calcul du nombre de neutrons par génération**\n\nOn utilise la relation de récurrence $N_{n+1} = k_{\\text{eff}} \\times N_n$ avec $N_0 = 1\\,000$ et $k_{\\text{eff}} = 1{,}004$.\n\n- $N_1 = 1\\,000 \\times 1{,}004 = 1\\,004$\n- $N_2 = 1\\,004 \\times 1{,}004 = 1\\,008{,}016$\n- $N_3 = 1\\,008{,}016 \\times 1{,}004 \\approx 1\\,012{,}048$\n- $N_4 = 1\\,012{,}048 \\times 1{,}004 \\approx 1\\,016{,}096$\n- $N_5 = 1\\,016{,}096 \\times 1{,}004 \\approx 1\\,020{,}161$\n\n**b) Rapport et perceptibilité**\n\nLe rapport vaut : $$\\frac{N_5}{N_0} = \\frac{1\\,020{,}161}{1\\,000} \\approx 1{,}020$$\nLa population a crû d'environ 2 % en cinq générations.\n\nD'après le chapitre, une génération de neutrons prompts dure environ $10^{-4}$ s. Cinq générations durent donc $5 \\times 10^{-4}$ s, soit 0,5 milliseconde. À l'échelle humaine, cette croissance de 2 % en une demi-milliseconde est strictement imperceptible. C'est précisément pour cela que la montée en puissance d'un réacteur ne peut pas être pilotée sur les seuls neutrons prompts.\n\n**c) Calcul avec $k_{\\text{eff}} = 1{,}05$ et comparaison**\n\n- $N_1 = 1\\,000 \\times 1{,}05 = 1\\,050$\n- $N_2 = 1\\,050 \\times 1{,}05 = 1\\,102{,}5$\n- $N_3 = 1\\,102{,}5 \\times 1{,}05 \\approx 1\\,157{,}625$\n- $N_4 = 1\\,157{,}625 \\times 1{,}05 \\approx 1\\,215{,}506$\n- $N_5 = 1\\,215{,}506 \\times 1{,}05 \\approx 1\\,276{,}282$\n\nLe rapport vaut : $$\\frac{N_5}{N_0} = \\frac{1\\,276{,}282}{1\\,000} \\approx 1{,}276$$\nSoit une croissance de près de 28 % en cinq générations.\n\n**Commentaire :** Bien que $k_{\\text{eff}}$ n'ait augmenté que d'un facteur 1,046 (de 1,004 à 1,05), la croissance sur 5 générations passe de 2 % à 28 %. Cela illustre la nature exponentielle de la cinétique neutronique : en régime prompte, une toute petite variation de la réactivité se traduit par des écarts gigantesques en quelques millisecondes. C'est ce qui rend le régime de criticité prompte structurellement incontrôlable et qu'il faut absolument éviter dans un réacteur de puissance.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "1000*1.004**5",
+     "valeur": "1020.161",
+     "ok": true,
+     "calcule": "1020.16"
+    },
+    {
+     "expression": "1000*1.05**5",
+     "valeur": "1276.282",
+     "ok": true,
+     "calcule": "1276.28"
+    },
+    {
+     "expression": "1.05/1.004",
+     "valeur": "1.046",
+     "ok": true,
+     "calcule": "1.04582"
+    },
+    {
+     "expression": "1102.5*1.05",
+     "valeur": "1157.625",
+     "ok": true,
+     "calcule": "1157.62"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Une phrase sur les neutrons retardés",
+   "corrige": "**Exemple de réponse modèle :**\n\n« Ils allongent la génération neutronique de $10^{-4}$ à $0{,}1$ seconde, offrant aux systèmes de contrôle et aux opérateurs le temps d'agir. » (21 mots)\n\n**Critères d'une bonne réponse :**\n1. **Concision :** Respecter strictement la limite des 25 mots.\n2. **Ordre de grandeur temporel :** Mentionner explicitement le passage de l'échelle de la microseconde ($10^{-4}$ s, temps des neutrons prompts) à la dixième de seconde ($0{,}1$ s, temps moyen avec les retardés).\n3. **Lien avec la conduite :** Expliquer que ce délai est ce qui rend l'observation, la décision et l'action humaine (ou automatique) possibles. Sans eux, la cinétique serait trop rapide pour tout système de régulation.",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "10**-4",
+     "valeur": "1e-4",
+     "ok": true,
+     "calcule": "0.0001"
+    },
+    {
+     "expression": "0.1/0.0001",
+     "valeur": "1000",
+     "ok": true,
+     "calcule": "1000"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "Mini-table des trois états",
+   "corrige": "Voici le tableau complété, suivi des justifications pédagogiques pour chaque ligne.\n\n| État | Condition sur $k_{\\text{eff}}$ | Condition sur $\\rho$ | Évolution de la population neutronique | Exemple de situation |\n|---|---|---|---|---|\n| Sous-critique | $k_{\\text{eff}} < 1$ | $\\rho < 0$ | Décroît exponentiellement ; le flux résiduel n'est entretenu que par une source externe. | Réacteur à l'arrêt, barres de commande insérées, phase de refroidissement. |\n| Critique | $k_{\\text{eff}} = 1$ | $\\rho = 0$ | Reste strictement constante d'une génération à l'autre. | Fonctionnement nominal sur un palier de puissance stable (ex: 100 %). |\n| Supercritique (retardé) | $1 < k_{\\text{eff}} < \\frac{1}{1-\\beta}$ | $0 < \\rho < \\beta$ | Croît de façon exponentielle, mais lentement (période de l'ordre de la seconde à la minute). | Montée en puissance entre deux paliers lors du démarrage du réacteur. |\n\n**Justifications pédagogiques :**\n\n- **Sous-critique :** La réactivité $\\rho = (k_{\\text{eff}}-1)/k_{\\text{eff}}$ est négative. Chaque génération produit moins de neutrons que la précédente. Le réacteur ne peut pas s'entretenir seul et la réaction en chaîne s'éteint (hors apport d'une source externe).\n- **Critique :** C'est l'état d'équilibre dynamique recherché pour produire de l'énergie de façon stable. $\\rho = 0$ signifie que les pertes (absorption, fuites) compensent exactement les créations. C'est un équilibre fragile qui nécessite des micro-corrections permanentes.\n- **Supercritique retardé :** La condition $k_{\\text{eff}} < \\frac{1}{1-\\beta}$ (soit $\\rho < \\beta$) est fondamentale. Elle garantit que la réaction en chaîne ne peut s'entretenir *sans* l'apport des neutrons retardés. C'est ce qui impose la « cinétique lente » et rend le réacteur pilotable. Pour l'U-235, $\\beta \\approx 0{,}0065$, la marge avant la criticité prompte est donc très fine (moins de 1 % de $k_{\\text{eff}}$).",
+   "valide": true,
+   "erreurs": "",
+   "controles": [
+    {
+     "expression": "(1-1)/1",
+     "valeur": "0",
+     "ok": true,
+     "calcule": "0"
+    },
+    {
+     "expression": "(1/(1-0.0065)-1)*(1-0.0065)",
+     "valeur": "0.0065",
+     "ok": true,
+     "calcule": "0.0065"
+    },
+    {
+     "expression": "0.0065*100",
+     "valeur": "0.65",
+     "ok": true,
+     "calcule": "0.65"
+    },
+    {
+     "expression": "1/(1-0.0065)",
+     "valeur": "1.00654",
+     "ok": true,
+     "calcule": "1.00654"
+    }
+   ]
+  }
+ ]
+}
